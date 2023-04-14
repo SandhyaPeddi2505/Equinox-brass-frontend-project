@@ -75,6 +75,9 @@ const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 // ROLES
 const RolesMain = lazy(() => import("@pages/roles/main"));
 
+// SAMPLE CRUD
+const SelectUnselectChips = lazy(() => import("@pages/selectUnselectChips"));
+
 // component
 const AllRoutes = () => {
   const isAuthenticated = useIsAuthenticated();
@@ -138,6 +141,11 @@ const AllRoutes = () => {
                 <Route path={paths.rolesMain} element={<RolesMain />} />
               </Route>
             </Route>
+
+            {/* <Route path={paths.selectChipsTmp} element={<Outlet />}> */}
+              <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
+            {/* </Route> */}
+
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
             <Route

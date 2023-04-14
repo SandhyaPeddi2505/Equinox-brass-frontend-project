@@ -70,28 +70,28 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={dashboardIcon} alt="dashboard-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={schedulerIcon} alt="scheduler-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
-          <ListItem disablePadding>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={servicesIcon} alt="services-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={equipmentIcon} alt="equipment-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>

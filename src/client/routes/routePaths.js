@@ -61,6 +61,9 @@ export const sampleCrudListDetails = `${sampleCrud}/details/:detailsId`;
 export const sampleCrudRegister = `${sampleCrud}/register`;
 export const sampleCrudListEdit = `${sampleCrud}/edit/:details`;
 
+// SAMPLE CRUD
+export const selectChipsTmp = "/select-chips-tmp";
+export const selectChipsTmpPage = "/select-chips-tmp/page";
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
