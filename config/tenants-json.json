@@ -1,0 +1,118 @@
+{
+  "LIGHT": {
+    "breakpoints": {
+      "values": {
+        "xs": 0,
+        "sm": 420,
+        "md": 821,
+        "lg": 1024,
+        "xl": 1440
+      }
+    },
+    "typography": {
+      "fontFamily": "Poppins, sans-serif"
+    },
+    "logo": {
+      "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png"
+    },
+    "palette": {
+      "mode": "light",
+      "primary": {
+        "main": "#3f51b5",
+        "contrastText": "#fff"
+      },
+      "header": {
+        "main": "#FFF",
+        "contrastText": "#151734"
+      },
+      "button": {
+        "main": "#8C71DF",
+        "contrastText": "#FFF"
+      },
+      "secondary": {
+        "main": "rgba(116, 116, 116, 0.8)",
+        "contrastText": "#A9B2BF"
+      },
+      "info": {
+        "main": "#2f80ed",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#27a360",
+        "contrastText": "#fff"
+      },
+      "warning": {
+        "main": "#f2994a",
+        "contrastText": "#fff"
+      },
+      "error": {
+        "main": "#EF4770",
+        "contrastText": "#fff"
+      },
+      "background": {
+        "paper": "#FAFAFA",
+        "default": "#FFF"
+      },
+      "dark": {
+        "main": "#000",
+        "contrastText": "#FFF"
+      }
+    }
+  },
+  "EQUINOX": {
+    "breakpoints": {
+      "values": {
+        "xs": 0,
+        "sm": 420,
+        "md": 821,
+        "lg": 1024,
+        "xl": 1440
+      }
+    },
+    "typography": {
+      "fontFamily": "Poppins, sans-serif"
+    },
+    "logo": {
+      "url": "https://assets.cdn-equinox.com/images/equinox-white.svg"
+    },
+    "palette": {
+      "mode": "dark",
+      "primary": {
+        "main": "#000",
+        "contrastText": "#fff"
+      },
+      "header": {
+        "main": "#232429",
+        "contrastText": "#fff"
+      },
+      "secondary": {
+        "main": "#000",
+        "contrastText": "#fff"
+      },
+      "info": {
+        "main": "#2f80ed",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#16D5A5",
+        "contrastText": "#fff"
+      },
+      "warning": {
+        "main": "#f2994a",
+        "contrastText": "#fff"
+      },
+      "error": {
+        "main": "#d25555",
+        "contrastText": "#fff"
+      },
+      "button": {
+        "main": "#8C71DF",
+        "contrastText": "#fff"
+      },
+      "background": {
+        "paper": "#121212",
+        "default": "#000"
+      }
+    }
+  }
+}

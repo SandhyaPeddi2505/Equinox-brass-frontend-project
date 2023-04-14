@@ -1,0 +1,97 @@
+// import packages
+import React, { lazy, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { Box, useTheme } from "@mui/material";
+import { useIsAuthenticated, useMsal } from "@azure/msal-react";
+import { InteractionStatus } from "@azure/msal-browser";
+import { getCachedUser } from "@config/msal-auth";
+
+// import route paths
+import { pageNotFound, rootPath } from "@routes/routePaths";
+
+// import components
+const Header = lazy(() => import("@components/layout/header"));
+const Sidebar = lazy(() => import("@components/layout/sidebar"));
+
+// global variables
+const drawerWidth = 151;
+
+export default function BaseLayout({ children }) {
+  const isAuthenticated = useIsAuthenticated();
+  const { inProgress } = useMsal();
+  const location = useLocation();
+  const {
+    mixins: { toolbar }
+  } = useTheme();
+
+  const user = isAuthenticated && inProgress === InteractionStatus.None ? getCachedUser() : {};
+  const IsHidden =
+    !isAuthenticated ||
+    inProgress !== InteractionStatus.None ||
+    location.pathname === pageNotFound ||
+    location.pathname === rootPath;
+
+  const [showRender, setShowRender] = useState(false);
+  const [toggleSidebar, setToggleSidebar] = useState(false);
+
+  useEffect(() => {
+    if (IsHidden) {
+      setTimeout(() => {
+        setShowRender(true);
+      }, 100);
+    }
+  }, [IsHidden]);
+
+  const handleDrawerToggle = () => {
+    setToggleSidebar(!toggleSidebar);
+  };
+
+  return (
+    <>
+      <Header
+        IsHidden={IsHidden}
+        user={user}
+        handleDrawerToggle={handleDrawerToggle}
+        sx={{ marginRight: { sm: "12px", md: "12px", lg: "100px" } }}
+      />
+      <Box sx={{ display: "flex" }}>
+        <Sidebar
+          IsHidden={IsHidden}
+          handleDrawerToggle={handleDrawerToggle}
+          toggleSidebar={toggleSidebar}
+          drawerWidth={drawerWidth}
+        />
+        <Box
+          component="main"
+          sx={{
+            flexGrow: 1,
+            height: "100vh",
+            backgroundColor: (theme) => theme.palette.background.default,
+            marginRight: { sm: "12px", md: "12px", lg: "100px" },
+            overflowY: "auto"
+          }}
+        >
+          {IsHidden && showRender && children}
+          {!IsHidden && (
+            <>
+              <Box
+                sx={{
+                  p: 2,
+                  height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
+                  backgroundColor: (theme) => theme.palette.background.default
+                }}
+              >
+                {children}
+              </Box>
+            </>
+          )}
+        </Box>
+      </Box>
+    </>
+  );
+}
+
+BaseLayout.defaultProps = {
+  children: [],
+  user: {}
+};
