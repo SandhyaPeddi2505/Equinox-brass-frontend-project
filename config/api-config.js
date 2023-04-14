@@ -1,0 +1,128 @@
+export function getServicePath() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_ENDPOINT;
+}
+
+export function getServiceLocalTestPath() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_ENDPOINT_LOCAL_TEST;
+}
+export function getCalenderPath() {
+  return process.env.CALENDAR_URL;
+}
+export function getResourcePath() {
+  return process.env.RESOURCE_URL;
+}
+
+// FOR API END POINT VERSION and BASE PATH OF THE API
+const versionType = "v1";
+const BASE_URI = `${getServicePath()}/api/${versionType}`;
+const BASE_URI_LOCAL_TEST = `${getServiceLocalTestPath()}`;
+const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
+const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
+
+// FOR GETITNG THE LOGGED IN USER PERMISSIONS
+export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
+
+export const UPDATE_REGISTER_MEMBER = () => `${BASE_URI}/member/registerMember/put/`; // register member API
+
+// UPDATE EQUIPMENT INFO API URL'S
+export const UPDATE_EQUIPMENT_INFO = {
+  fetch_studio_layouts_listing: (facilityId) => `${BASE_URI}/StudioCycling/${facilityId}/layouts`,
+  fetch_layout_informaion: (facilityStudioLayoutId) => `${BASE_URI}/StudioCycling/layout/${facilityStudioLayoutId}`,
+  change_equip_availability: (payload) =>
+    `${BASE_URI}/StudioCycling/Bike/${payload.statusType}/${payload.reservableEquipId}/${payload.layoutTypeId}/${payload.deviceId}`,
+  equip_reserve_status: (payload) =>
+    `${BASE_URI}/StudioCycling/equipment/${payload.reservableEquipId}/reserve-status/${payload.status}`,
+  show_reservations_info: (payload) => `${BASE_URI}/StudioCycling/MemberReservations/${payload.reservableEquipId}`
+};
+
+// BOOKING PENALTY REPORT API URL'S
+export const BOOKING_PENALTY_REPORT = {
+  class_booking_details: (payload) =>
+    `${BASE_URI}/studioCycling/${payload.facilityId}/bookingDetail/${payload.classInstanceId}`,
+  overRide_penalty: (payload) =>
+    `${BASE_URI}/StudioCycling/Penalty/${payload.reservationPenaltyId}/${payload.reasonId}/${payload.userSecId}`,
+  overRide_peanlty_reasons: () => `${BASE_URI}/studioCycling/Penalty/Reasons`,
+  search_penalty_by_member: (payload) => `${BASE_URI}/studioCycling/Search/User?${payload.type}=${payload.value}`
+};
+
+// ENDPOINTS CYCLING AND BOOKING SECTION
+export const CYCLING_AND_BOOKING = {
+  clubs: `${BASE_URI}/clubs/get/`,
+  print_signUp_classes_list: (clubId) => `${BASE_URI}/StudioCycling/Club/${clubId}/signUp/classes`,
+  print_signUp_class: (classId) => `${BASE_URI}/GroupFitness/Class/${classId}/signUp/print`,
+  club_wise_classes: (clubId, date) => `${BASE_URI}/StudioCycling/${clubId}/class/${String(date).replaceAll("-", " ")}`,
+  bike_reservation: (classId, IsCycling, layoutId) =>
+    `${BASE_URI}/StudioCycling/class/${classId}/${IsCycling}/${layoutId}/BikeReservation`,
+  standby_lsit: (classId) => `${BASE_URI}/standbylist/${classId}`,
+  waitlist: (classId) => `${BASE_URI}/waitlist/${classId}`,
+  get_users: (type, value, classId) =>
+    `${BASE_URI}/studioCycling/Search/UserWithReservation/?${type}=${value}&classInstanceId=${classId}`,
+  book_for_member: (params) => `${BASE_URI}/studioCycling/Book/?${params}`,
+  switch_member: `${BASE_URI}/studioCycling/Switch`,
+  cancel_reservation: (classId) => `${BASE_URI}/StudioCycling/Class/BikeReservation`,
+  toggle_attendance: `${BASE_URI}/StudioCycling/classAttendance`
+};
+
+// STUDIO LAYOUT TYPES URL
+export const STUDIO_LAYOUT = {
+  fetch_studio_layout_types: () => `${BASE_URI}/StudioCycling/layouttypes`
+};
+
+// SEARCH INFO
+export const SEARCH_INFO = {
+  fetch_member_info_by_memberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`,
+  fetch_User_Preferences: () => `${BASE_URI}/member/userpreferences/put/`,
+  fetch_booking_info_by_memberId: (userSecurityId) => `${BASE_URI}/studioCycling/Reservation/History/${userSecurityId}`,
+  update_gender: (memberId, gender) => `${BASE_URI}/member/gender/put/${memberId}/${gender}`,
+  fetch_Time_Zones: () => `${BASE_URI}/get/timezones`,
+  update_timezone: (userSecId, zone) => `${BASE_URI}/member/timezone/put/${userSecId}/${zone}`,
+  fetch_Code_Pin: (userSecurityId) => `${BASE_URI}/member/connectedcode/${userSecurityId}`,
+  update_billing: (userSecId, value) => `${BASE_URI}/member/billing/put/${userSecId}/${value}`
+};
+
+// SEARCH MEMBER
+export const SEARCH_MEMBER = {
+  fetch_search_By_MemberId: (payload) =>
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
+    }`,
+  fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
+};
+
+//json-server
+
+export const EVENTAPI= {
+  fetch_events:()=>`${BASE_URI_CALENDAR_TEST}`,
+  post_events:(payload)=>`${BASE_URI_CALENDAR_TEST}`,
+  edit_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+  delete_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+  // return process.env.CALENDAR_URL;
+}
+export const RESOURCEAPI={
+  fetch_resource:()=>`${BASE_URI_RESOURCE_TEST}`,
+}
+
+export const SAMPLE_CRUD = {
+  getListData: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  }
+};
+
+export const USERS = {
+  usersList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  },
+  createUsers: () => {
+    return `${BASE_URI_LOCAL_TEST}`;
+  },
+  updateUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  },
+  deleteUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  }
+};

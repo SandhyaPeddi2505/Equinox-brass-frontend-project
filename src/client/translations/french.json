@@ -1,0 +1,16 @@
+{
+  "PREFIX": "Préfixe",
+  "FIRST_NAME": "Prénom",
+  "LAST_NAME": "Nom de famille",
+  "DOB": "Date de naissance",
+  "EMAIL": "E-mail",
+  "COUNTRY": "Pays",
+  "STATE": "État",
+  "CITY": "Ville",
+  "ADDRESS_LINE1": "Adresse 1",
+  "ADDRESS_LINE2": "Adresse Ligne 2",
+  "ZIP": "Zip",
+  "REGISTER_EMPLOYEE": "Inscrire un employé",
+  "REGISTER": "Enregistrer",
+  "CANCEL": "Annuler"
+}

@@ -1,0 +1,16 @@
+{
+  "PREFIX": "Prefix",
+  "FIRST_NAME": "First Name",
+  "LAST_NAME": "Last Name",
+  "DOB": "Date of Birth",
+  "EMAIL": "Email",
+  "COUNTRY": "Country",
+  "STATE": "State",
+  "CITY": "City",
+  "ADDRESS_LINE1": "Address Line1",
+  "ADDRESS_LINE2": "Address Line2",
+  "ZIP": "Zip",
+  "REGISTER_EMPLOYEE": "Register Employee",
+  "REGISTER": "Register",
+  "CANCEL": "Cancel"
+}
