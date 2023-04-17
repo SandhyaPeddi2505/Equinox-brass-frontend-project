@@ -91,16 +91,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
 
   if (headerBtnAttr === undefined) {
     headerBtnAttr = { title: "Default Title 1", onClickMethod: () => {}, isVisible: true };
-
-    // headerBtnAttr.title = "Default";
-    // headerBtnAttr.onClickMethod = {};
-    // headerBtnAttr.isVisible = false;
-    //   const aa = {
-    //     title: "Default Title",
-    //     onClickMethod: () => {},
-    //     isVisible: false
-    //   };
-    //   headerBtnAttr(aa);
   }
 
   if (IsHidden) {
@@ -205,7 +195,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               type="submit"
               variant="contained"
               size="large"
-              onClick={headerBtnAttr?.onClickEvent}
+              onClick={headerBtnAttr?.onClickMethod}
               sx={{
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
