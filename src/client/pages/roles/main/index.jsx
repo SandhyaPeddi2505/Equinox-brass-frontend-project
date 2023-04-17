@@ -14,6 +14,8 @@ import {
   IconButton
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import EditIcon from "@mui/icons-material/Edit";
+
 const roles = () => {
   const handleDelete = () => {};
 
@@ -128,7 +130,12 @@ const roles = () => {
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
             <Box sx={{ marginBottom: "48px" }}>
-              <Typography sx={{ fontWeight: "bold" }}>Admin</Typography>
+              <Typography sx={{ fontWeight: "bold" }}>
+                Admin
+                <IconButton>
+                  <EditIcon />
+                </IconButton>
+              </Typography>
               <Typography>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod</Typography>
             </Box>
             <Box>
