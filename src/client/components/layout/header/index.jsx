@@ -21,6 +21,10 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 
 import TranslateIcon from "@mui/icons-material/Translate";
 
+import { useSyncExternalStore } from "react";
+
+import { emitter } from "@utils/emitter";
+
 // import msal hook action
 import { triggerLogout } from "@config/msal-auth";
 
@@ -81,6 +85,14 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     }
   ];
 
+  var headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
+  console.log("🖖 ~ file: index.jsx:89 ~ Header ~ headerBtnAttr:", headerBtnAttr);
+  console.log("🖖 ~ file: index.jsx:89 ~ Header ~ headerBtnAttr:", typeof headerBtnAttr);
+
+  if (headerBtnAttr === undefined) {
+    headerBtnAttr = { title: "Default Title 1", onClickMethod: () => {}, isVisible: true };
+  }
+
   if (IsHidden) {
     return null;
   }
@@ -119,7 +131,12 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               Welcome back, Jimmy Doe
               <br></br>
-              <Typography mr={2} variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+              <Typography
+                mr={2}
+                variant="body2"
+                sx={{ color: (theme) => theme.palette.secondary.main }}
+                component={"span"}
+              >
                 <IconButton p={0}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
@@ -135,6 +152,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             id="free-solo-2-demo"
             sx={{ marginLeft: "auto", minWidth: { lg: "376px", md: "50px", sm: "50px" }, marginRight: "auto" }}
             disableClearable
+            options={[]}
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -177,15 +195,16 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               type="submit"
               variant="contained"
               size="large"
+              onClick={headerBtnAttr?.onClickMethod}
               sx={{
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
-
+                display: headerBtnAttr?.isVisible ? "block" : "none",
                 marginLeft: { lg: "16px", md: "4px", sm: "4px" },
                 marginRight: { lg: "76px", md: "4px", sm: "4px" }
               }}
             >
-              + New Appointment
+              + {headerBtnAttr?.title}
             </Button>
           </Box>
         </Toolbar>
