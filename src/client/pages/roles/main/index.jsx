@@ -55,23 +55,28 @@ const Roles = () => {
   };
 
   const handleDelete = (id) => {
-    dispatch(deleteUserRole(id)).unwrap()
-    .then((resp)=>{
-      dispatch(getUserRoles());
-      dispatch(showSnackBar({
-        open: true,
-        message: "Role Delete Successfully!",
-        type: "success"
-      }))
-    }).catch((err) => {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: err.message,
-          type: "error"
-        })
-      )});
-    console.log(id,"handle delete");
+    dispatch(deleteUserRole(id))
+      .unwrap()
+      .then((resp) => {
+        dispatch(getUserRoles());
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: "Role Delete Successfully!",
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    console.log(id, "handle delete");
   };
 
   const handleClose = () => {};
@@ -126,30 +131,31 @@ const Roles = () => {
                 }}
               />
             </List>
-            {allRoles.length && allRoles?.map((role, index) => {
-              return (
-                <List
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-around"
-                  }}
-                >
-                  <ListItem
-                   key={index}
-                    sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
+            {allRoles.length &&
+              allRoles?.map((role, index) => {
+                return (
+                  <List
+                    key={index}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-around"
+                    }}
                   >
-                    <ListItemButton onClick={getRole} disablePadding>
-                      {role.title}
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                    <IconButton onClick={()=>handleDelete(role.id)}>
-                      <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                    </IconButton>
-                  </ListItem>
-                </List>
-              );
-            })}
+                    <ListItem
+                      sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
+                    >
+                      <ListItemButton onClick={getRole} disablePadding>
+                        {role.title}
+                      </ListItemButton>
+                    </ListItem>
+                    <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                      <IconButton onClick={() => handleDelete(role.id)}>
+                        <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                      </IconButton>
+                    </ListItem>
+                  </List>
+                );
+              })}
           </Paper>
         </Grid>
         <Grid item lg={8}>
@@ -167,8 +173,8 @@ const Roles = () => {
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
               {rolesData?.accessIds?.map((item, index) => {
                 return (
-                  <Grid item lg={3}>
-                    <Chip key={index} label={item?.title} onDelete={handleDelete} />
+                  <Grid item lg={3}  key={index}>
+                    <Chip label={item?.title} onDelete={handleDelete} />
                   </Grid>
                 );
               })}
@@ -188,7 +194,7 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-     <AddNewRoleDialog permissions={userPermissions}/>
+      <AddNewRoleDialog permissions={userPermissions} />
     </>
   );
 };
