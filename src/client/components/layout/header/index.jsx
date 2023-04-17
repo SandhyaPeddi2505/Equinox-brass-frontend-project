@@ -85,13 +85,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     }
   ];
 
-  var headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
-  console.log("🖖 ~ file: index.jsx:89 ~ Header ~ headerBtnAttr:", headerBtnAttr);
-  console.log("🖖 ~ file: index.jsx:89 ~ Header ~ headerBtnAttr:", typeof headerBtnAttr);
-
-  if (headerBtnAttr === undefined) {
-    headerBtnAttr = { title: "Default Title 1", onClickMethod: () => {}, isVisible: true };
-  }
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
 
   if (IsHidden) {
     return null;
@@ -191,21 +185,23 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           </Box>
 
           <Box component="div">
-            <Button
-              type="submit"
-              variant="contained"
-              size="large"
-              onClick={headerBtnAttr?.onClickMethod}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                display: headerBtnAttr?.isVisible ? "block" : "none",
-                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                marginRight: { lg: "76px", md: "4px", sm: "4px" }
-              }}
-            >
-              + {headerBtnAttr?.title}
-            </Button>
+            {headerBtnAttr !== undefined && (
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                onClick={headerBtnAttr?.onClickMethod}
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "76px", md: "4px", sm: "4px" }
+                }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+            )}
           </Box>
         </Toolbar>
       </Container>
