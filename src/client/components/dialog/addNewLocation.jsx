@@ -170,8 +170,6 @@ export default function UserEditDialog(props) {
                   >
                     <TextField
                       label="Search Location"
-                      //   onChange={searchValue}
-                      //   value={value}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">
