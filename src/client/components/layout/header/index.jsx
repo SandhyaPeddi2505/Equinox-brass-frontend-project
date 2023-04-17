@@ -29,8 +29,11 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
+import { useSyncExternalStore } from "react";
+import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
   const dispatch = useDispatch();
   const { name } = user;
 
@@ -135,6 +138,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             id="free-solo-2-demo"
             sx={{ marginLeft: "auto", minWidth: { lg: "376px", md: "50px", sm: "50px" }, marginRight: "auto" }}
             disableClearable
+            options={[]}
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -173,20 +177,23 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           </Box>
 
           <Box component="div">
-            <Button
-              type="submit"
-              variant="contained"
-              size="large"
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-
-                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                marginRight: { lg: "76px", md: "4px", sm: "4px" }
-              }}
-            >
-              + New Appointment
-            </Button>
+            {headerBtnAttr !== undefined && (
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                onClick={headerBtnAttr?.onClickMethod}
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "76px", md: "4px", sm: "4px" }
+                }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+            )}
           </Box>
         </Toolbar>
       </Container>
