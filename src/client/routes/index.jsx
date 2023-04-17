@@ -74,6 +74,8 @@ const SampleCrudRegister = lazy(() => import("@pages/sampleCrud/register"));
 const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 // ROLES
 const RolesMain = lazy(() => import("@pages/roles/main"));
+// users
+const Users = lazy(()=> import("@pages/users"));
 
 // component
 const AllRoutes = () => {
@@ -137,6 +139,7 @@ const AllRoutes = () => {
               <Route path={paths.roles} element={<Outlet />}>
                 <Route path={paths.rolesMain} element={<RolesMain />} />
               </Route>
+              <Route path={paths.users} element={<Users />}/>
             </Route>
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 

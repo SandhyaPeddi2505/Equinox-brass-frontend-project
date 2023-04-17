@@ -64,3 +64,6 @@ export const sampleCrudListEdit = `${sampleCrud}/edit/:details`;
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
+
+// Users
+export const users = `/users`;
