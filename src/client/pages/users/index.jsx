@@ -1,33 +1,38 @@
 import React, { useEffect, lazy, useState } from 'react';
-import { Box, Chip } from "@mui/material";
+import { Box, Chip, TextField } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
-import { getUsers, deleteUser } from "@redux/slices/users";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { getUsers, deleteUser, createUser } from "@redux/slices/users";
+import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
-const DialogBox = lazy(() => import("@components/dialog"));
+const AddNewUserDialog = lazy(() => import("./addNewUser"))
+const DialogBox = lazy(() => import("./userDetails/detailsDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
 const Users = () => {
     const [userList, setUserList] = useState({});
     const [isDeleteOpen, setDeleteOpen] = useState(false);
     const [rowRecord, setRowRecord] = useState({});
-    const [isDetailsDialogOpen, setDetailsOpen]=useState(false);
+    const [isDetailsDialogOpen, setDetailsOpen] = useState(false);
+    const [openCreate, setOpenCreate] = useState(false);
+    const [filteredList, setFilteredList] = useState(userList);
     const dispatch = useDispatch();
     const listData = useSelector((store) => store[REDUX_KEYS]);
-    const getUsersList=()=>{
+    const getUsersList = () => {
         dispatch(getUsers())
-        .unwrap()
-        .then((response) => {
-            setUserList(response);
-            console.log(response);
-        }
-        );
+            .unwrap()
+            .then((response) => {
+                setUserList(response);
+            }
+            );
     }
 
     useEffect(() => {
-           getUsersList(); 
+        getUsersList();
     }, []);
     const handleAction = (rowData, option, event) => {
         setRowRecord(rowData);
@@ -46,14 +51,6 @@ const Users = () => {
             flex: 1,
             align: "center"
         },
-        // {
-        //     field: "externalId",
-        //     headerName: "External ID",
-        //     headerAlign: "center",
-        //     minWidth: 150,
-        //     flex: 1,
-        //     align: "center"
-        // },
         {
             field: "firstName",
             headerName: "First Name",
@@ -86,7 +83,6 @@ const Users = () => {
             flex: 1,
             align: "left",
             renderCell: (params) => {
-                { console.log(params.row.locations, "Row"); }
                 return (
                     <Box>
                         {params?.row?.locations?.map((location) => {
@@ -101,7 +97,6 @@ const Users = () => {
             headerName: "Access Locked",
             width: 144,
             renderCell: (params) => {
-                { console.log(params.row, "Row"); }
                 return (
                     <Box>
                         {params.row.accessLocked ? <Chip
@@ -109,7 +104,6 @@ const Users = () => {
                             sx={{
                                 borderColor: "#16D5A5",
                                 border: 1,
-                                //   color: (theme) => theme.palette.success.contrastText
                                 color: "#16D5A5",
                                 backgroundColor: "transparent"
                             }}
@@ -118,7 +112,6 @@ const Users = () => {
                             sx={{
                                 borderColor: "#ff0000",
                                 border: 1,
-                                //   color: (theme) => theme.palette.success.contrastText
                                 color: "#ff0000",
                                 backgroundColor: "transparent"
                             }}
@@ -147,10 +140,9 @@ const Users = () => {
             }
         }
     ];
-
     const deleteUserRecord = (userId) => {
         console.log(userId);
-        
+
         // setDeleteOpen(!isDeleteOpen);
         dispatch(deleteUser(userId))
             .unwrap()
@@ -177,20 +169,68 @@ const Users = () => {
             });
     };
 
-    const viewDetails = (event, option) =>{
-        // console.log("inside2", event.SyntheticBaseEvent.target);
-        // if(event.target!=="svg.MuiSvgIcon-root.MuiSvgIcon-fontSizeMedium.css-i4bv87-MuiSvgIcon-root")
-        if(event.field!=="actions")
-        setDetailsOpen(!isDetailsDialogOpen);
-        console.log(event.field);
-        
+    const viewDetails = (event, rowData) => {
+        if (event.field !== "actions") {
+            setRowRecord(event.row)
+            setDetailsOpen(!isDetailsDialogOpen);
+        }
+
     }
-    const closeDialog=()=>{
+    const closeDetails = () => {
+        setDetailsOpen(!isDetailsDialogOpen);
+    }
+    const closeDialog = () => {
         setDeleteOpen(!isDeleteOpen)
+    }
+    const handleCreate = () => {
+        setOpenCreate(!openCreate)
+    }
+    const searchValue = (event)=> {
+        console.log(userList);
+        const searchVal = event.target.value;
+        if (searchVal === "") { setFilteredList(userList); return; }
+        const filterBySearch = userList.filter((item) => {
+            if (item.firstName.toLowerCase()
+                .includes(searchVal.toLowerCase())) 
+                { return item; }
+            else if (item.lastName.toLowerCase()
+            .includes(searchVal.toLowerCase())) 
+            { return item; }
+        })
+        console.log(filterBySearch);
+        setFilteredList(filterBySearch);
+        // setProducts(filterBySearch);
     }
     return (
         <>
-            <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={userList.users} columns={columns} />
+            <Button
+                autoFocus
+                sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText
+                }}
+                onClick={handleCreate}
+            >
+                Add new user
+            </Button>
+            <Box display="flex" sx={{ justifyContent: "end" }}>
+                <TextField
+                    size="small"
+                    sx={{ mb: 2, mt: 4 }}
+                    label="Search"
+                    onChange={searchValue}
+                    // value={value}
+                    InputProps={{
+                        endAdornment: (
+                            <InputAdornment position="end">
+                                <AttachMoneyIcon />
+                            </InputAdornment>
+                        )
+                    }}
+                />
+            </Box>
+            <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={filteredList.length>0 ? filteredList : userList} columns={columns} />
+            <AddNewUserDialog open={openCreate} />
             <ConfirmDialog
                 open={isDeleteOpen}
                 onClose={closeDialog}
@@ -201,9 +241,7 @@ const Users = () => {
                     Do you want to Delete this record?
                 </Box>
             </ConfirmDialog>
-            <DialogBox open={isDetailsDialogOpen} onClose={viewDetails} data={rowRecord}>
-                <div>User dialog</div>
-            </DialogBox>
+            <DialogBox open={isDetailsDialogOpen} onClose={closeDetails} data={rowRecord} />
         </>
 
     )

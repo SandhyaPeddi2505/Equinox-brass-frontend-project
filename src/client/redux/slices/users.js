@@ -87,5 +87,11 @@ export const getUsers = createAsyncThunk("getUsers", (data) => {
 });
 
 export const deleteUser = createAsyncThunk("deleteUser", async (userId) => {
-  return apiCall({ url: `http://localhost:3000/users/${userId}`, method: "DELETE" }).then((response) => response);
+  return apiCall({ url: `http://localhost:3000/users/users/${userId}`, method: "DELETE" }).then((response) => response);
 });
+
+export const createUser = createAsyncThunk("createUser", async (data) => {
+  return apiCall({ url: `http://localhost:3000/users`, method: "POST", data }).then((response) => response);
+});
+
+
