@@ -55,7 +55,7 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
   };
 
   const handleAddChip = (newChip) => {
-    // console.log(chip);
+    console.log("aaa");
     // const newData = [...data, {newfiels:1, newField2: 123}];
     // setSelChips((chips) => [...chips, newChip]);
     // setChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
@@ -63,7 +63,7 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
       chips.map((chip, i) => {
         if (newChip.key === chip.key) {
           console.log(i, chips[i]);
-          return { ...chip, selected: true };
+          return { ...chip, selected: !chip.selected };
         }
         return chip;
       })
