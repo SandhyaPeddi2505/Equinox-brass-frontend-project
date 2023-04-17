@@ -44,7 +44,9 @@ module.exports = {
     CREATE_MEMBER: "createMember",
     SAMPLE_CRUD_Details: "sampleCrudDetails",
     UPDATE_MEMBER: "updateMember",
-    USERS: "usersSlice"
+    USER_ROLES:"userRoles",
+    USERS: "usersSlice",
+    USER_ROLE_DATA:"userRolesData"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

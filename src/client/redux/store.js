@@ -11,7 +11,11 @@ import studioLayoutReducers from "@redux/slices/studioLayout";
 import searchInfoReducers from "@redux/slices/searchInfo";
 import searchMemberReducers from "@redux/slices/searchMember";
 import globalReducer from "@redux/slices/global";
-import calendarReducers from "@redux/slices/calendarSlice"
+import calendarReducers from "@redux/slices/calendarSlice";
+import userRoleReducers from "@redux/slices/userRole";
+import userRolesDataReducers from "@redux/slices/userRoleData";
+import userRolePermissionReducers from "@redux/slices/userPermissions";
+
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -25,6 +29,9 @@ export const reducers = combineReducers({
   searchInfo: searchInfoReducers,
   searchMember: searchMemberReducers,
   globalReducer,
+  userRole:userRoleReducers,
+  userRoleData:userRolesDataReducers,
+  userPermissions:userRolePermissionReducers,
   ...cycleAndBookableReducers
 });
 
