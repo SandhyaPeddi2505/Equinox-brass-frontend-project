@@ -20,6 +20,7 @@ const Users = () => {
     const [isDetailsDialogOpen, setDetailsOpen] = useState(false);
     const [openCreate, setOpenCreate] = useState(false);
     const [filteredList, setFilteredList] = useState(userList);
+    const [searchedValue, setsearchedValue] = useState("");
     const dispatch = useDispatch();
     const listData = useSelector((store) => store[REDUX_KEYS]);
     const getUsersList = () => {
@@ -188,6 +189,7 @@ const Users = () => {
     const searchValue = (event)=> {
         console.log(userList);
         const searchVal = event.target.value;
+        setsearchedValue(event.target.value);
         if (searchVal === "") { setFilteredList(userList); return; }
         const filterBySearch = userList.filter((item) => {
             if (item.firstName.toLowerCase()
@@ -199,7 +201,14 @@ const Users = () => {
         })
         console.log(filterBySearch);
         setFilteredList(filterBySearch);
-        // setProducts(filterBySearch);
+    }
+    const usersList=()=>{
+        if(filteredList.length>0){
+            return filteredList;
+        } else if(searchedValue!=="" && filteredList.length<1){
+            return [];
+        }else
+        return userList;
     }
     return (
         <>
@@ -229,7 +238,7 @@ const Users = () => {
                     }}
                 />
             </Box>
-            <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={filteredList.length>0 ? filteredList : userList} columns={columns} />
+            <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
             <AddNewUserDialog open={openCreate} />
             <ConfirmDialog
                 open={isDeleteOpen}
