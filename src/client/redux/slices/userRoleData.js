@@ -64,14 +64,38 @@ export const userRolesData = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(deleteUserRole.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(deleteUserRole.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(deleteUserRole.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
 });
 
 export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
   console.log(data, "shdhdhdh");
-  return apiCall({ url: `http://localhost:3000/myData/?roleName=${data}`, method: "GET", data }).then((response) => {
-    return response;
-  });
+  if (data == null) {
+    return apiCall({ url: `http://localhost:3000/myData`, method: "GET", data }).then((response) => {
+      return response;
+    });
+  } else {
+    return apiCall({ url: `http://localhost:3000/myData/?roleName_like=${data}`, method: "GET", data }).then((response) => {
+      return response;
+    });
+  }
 });
 
 export const createUserRolesData = createAsyncThunk("createRolesData", (data) => {
@@ -80,6 +104,14 @@ export const createUserRolesData = createAsyncThunk("createRolesData", (data) =>
     return response;
   });
 });
+
+export const deleteUserRole = createAsyncThunk("deleteRole",(id) => {
+  console.log(id,"from delete role api");
+  return apiCall({ url: `http://localhost:3000/roles/${id}`, method: "DELETE"}).then((response) => {
+    console.log(response,"from delete");
+    return response;
+  });
+})
 
 export const { registerUser, clearRegisterUser } = userRolesData.actions;
 

@@ -11,54 +11,69 @@ import {
   ListItem,
   ListItemButton,
   Chip,
-  IconButton
+  IconButton,
+  Button
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
-import { getUserRolesData } from "@redux/slices/userRoleData";
+// import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
+import { getUserRolesData,deleteUserRole} from "@redux/slices/userRoleData";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import AddNewRoleDialog from "@components/dialog/addNewRole";
+import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import { showSnackBar } from "@redux/slices/global";
+import { set } from "lodash";
 
 const Roles = () => {
   const dispatch = useDispatch();
   const allRoles = useSelector((state) => state.userRole.data);
-  const rolesData = useSelector((state) => state.userRoleData.data[0]);
+  const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
-  const count = allRoles?.length;
+  const [open,setOpen] = useState(false);
+  const [selectRole,setRole] = useState();
+  const count = rolesData?.length;
+  console.log(rolesData,"???????????????????");
 
   useEffect(() => {
     return () => {
-      dispatch(getUserRoles());
+      // dispatch(getUserRoles());
       dispatch(getUserPermissions());
-      dispatch(getUserRolesData("Hotel"));
+      dispatch(getUserRolesData());
+      setRole(rolesData[0])
     };
   }, []);
+
 
   const [value, setValue] = useState("");
   const searchValue = (event) => {
     setValue(event.target.value);
     const val = event.target.value;
     if (val.length > 1) {
-      dispatch(getUserRoles(event.target.value));
+      dispatch(getUserRolesData(event.target.value));
     } else {
-      dispatch(getUserRoles());
+      dispatch(getUserRolesData());
     }
   };
 
+ 
+
   const getRole = (e) => {
-    dispatch(getUserRolesData(e.target.outerText));
+      rolesData.map((item,index)=>{
+        if(e.target.outerText === item.roleName){
+            setRole(item)
+        }
+      })
+    // dispatch(getUserRolesData(e.target.outerText));
   };
+  console.log(selectRole,"^^^^^^^^^^^^^^^^^");
 
   const handleDelete = (id) => {
+    console.log(id,"fromdelete");
     dispatch(deleteUserRole(id))
       .unwrap()
       .then((resp) => {
-        dispatch(getUserRoles());
         dispatch(
           showSnackBar({
             open: true,
@@ -66,6 +81,7 @@ const Roles = () => {
             type: "success"
           })
         );
+        dispatch(getUserRolesData());
       })
       .catch((err) => {
         dispatch(
@@ -75,11 +91,17 @@ const Roles = () => {
             type: "error"
           })
         );
+        dispatch(getUserRolesData());
       });
     console.log(id, "handle delete");
   };
 
-  const handleClose = () => {};
+  const openDialog = () => {
+      setOpen(true);
+  }
+  const closeDialog = () => {
+    setOpen(false);
+  }
 
   return (
     <>
@@ -131,8 +153,8 @@ const Roles = () => {
                 }}
               />
             </List>
-            {allRoles.length &&
-              allRoles?.map((role, index) => {
+            {rolesData.length == 0?<h6>no data</h6>:rolesData.length &&
+              rolesData?.map((role, index) => {
                 return (
                   <List
                     key={index}
@@ -145,7 +167,7 @@ const Roles = () => {
                       sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
                     >
                       <ListItemButton onClick={getRole} disablePadding>
-                        {role.title}
+                        {role.roleName}
                       </ListItemButton>
                     </ListItem>
                     <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
@@ -159,19 +181,20 @@ const Roles = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
+        <Button variant="outlined" onClick={openDialog}>Primary</Button>
           <Paper
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
             <Box sx={{ marginBottom: "48px" }}>
-              <Typography sx={{ fontWeight: "bold" }}>{rolesData?.roleName}</Typography>
-              <Typography>{rolesData?.roleDescription}</Typography>
+              <Typography sx={{ fontWeight: "bold" }}>{selectRole?.roleName}</Typography>
+              <Typography>{selectRole?.roleDescription}</Typography>
             </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Assigned Permissions</Typography>
             </Box>
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              {rolesData?.accessIds?.map((item, index) => {
+              {selectRole?.accessIds?.map((item, index) => {
                 return (
                   <Grid item lg={3}  key={index}>
                     <Chip label={item?.title} onDelete={handleDelete} />
@@ -194,7 +217,7 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-      {/* <AddNewRoleDialog permissions={userPermissions} /> */}
+      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog}/>
     </>
   );
 };
