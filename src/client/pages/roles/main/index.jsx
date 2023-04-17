@@ -14,10 +14,68 @@ import {
   IconButton
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-const roles = () => {
-  const handleDelete =  () => {};
+import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
+import { getUserRolesData } from "@redux/slices/userRoleData";
+import { getUserPermissions } from "@redux/slices/userPermissions";
+import { useSelector, useDispatch } from "react-redux";
+import { useState, useEffect } from "react";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import AddNewRoleDialog from "@components/dialog/addNewRole";
+import { showSnackBar } from "@redux/slices/global";
+
+const Roles = () => {
+  const dispatch = useDispatch();
+  const allRoles = useSelector((state) => state.userRole.data);
+  const rolesData = useSelector((state) => state.userRoleData.data[0]);
+  const userPermissions = useSelector((state) => state.userPermissions.data);
+  const count = allRoles?.length;
+
+  useEffect(() => {
+    return () => {
+      dispatch(getUserRoles());
+      dispatch(getUserPermissions());
+      dispatch(getUserRolesData("Hotel"));
+    };
+  }, []);
+
+  const [value, setValue] = useState("");
+  const searchValue = (event) => {
+    setValue(event.target.value);
+    const val = event.target.value;
+    if (val.length > 1) {
+      dispatch(getUserRoles(event.target.value));
+    } else {
+      dispatch(getUserRoles());
+    }
+  };
+
+  const getRole = (e) => {
+    dispatch(getUserRolesData(e.target.outerText));
+  };
+
+  const handleDelete = (id) => {
+    dispatch(deleteUserRole(id)).unwrap()
+    .then((resp)=>{
+      dispatch(getUserRoles());
+      dispatch(showSnackBar({
+        open: true,
+        message: "Role Delete Successfully!",
+        type: "success"
+      }))
+    }).catch((err) => {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: err.message,
+          type: "error"
+        })
+      )});
+    console.log(id,"handle delete");
+  };
 
   const handleClose = () => {};
+
   return (
     <>
       <Grid container spacing={2}>
@@ -44,82 +102,54 @@ const roles = () => {
                   Roles
                 </Typography>
                 <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main, marginRight: "8px" }}>
-                  4 Roles
+                  {count} Roles
                 </Link>
               </Box>
-              <Autocomplete
-                freeSolo
+              <TextField
+                label="Search"
+                onChange={searchValue}
+                value={value}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <AttachMoneyIcon />
+                    </InputAdornment>
+                  )
+                }}
+                fullWidth
                 id="free-solo-2-demo"
                 sx={{
-                  marginLeft: "auto",
+                  marginLeft: "15px",
                   maxWidth: { lg: "314px", md: "50px", sm: "50px" },
                   marginRight: "auto",
                   marginTop: "12px"
                 }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Roles"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
-                    }}
-                  />
-                )}
               />
             </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around"
-              }}
-            >
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Book a visit role</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-
-            <List
-              sx={{
-                display: "flex"
-              }}
-            >
-              <ListItem
-                sx={{
-                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                  paddingLeft: "0",
-                  paddingRight: "0"
-                }}
-              >
-                <ListItemButton disablePadding>Class Description</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Club admin</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
+            {allRoles.length && allRoles?.map((role, index) => {
+              return (
+                <List
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-around"
+                  }}
+                >
+                  <ListItem
+                   key={index}
+                    sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
+                  >
+                    <ListItemButton onClick={getRole} disablePadding>
+                      {role.title}
+                    </ListItemButton>
+                  </ListItem>
+                  <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                    <IconButton onClick={()=>handleDelete(role.id)}>
+                      <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                    </IconButton>
+                  </ListItem>
+                </List>
+              );
+            })}
           </Paper>
         </Grid>
         <Grid item lg={8}>
@@ -128,60 +158,39 @@ const roles = () => {
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
             <Box sx={{ marginBottom: "48px" }}>
-              <Typography sx={{ fontWeight: "bold" }}>Admin</Typography>
-              <Typography>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod</Typography>
+              <Typography sx={{ fontWeight: "bold" }}>{rolesData?.roleName}</Typography>
+              <Typography>{rolesData?.roleDescription}</Typography>
             </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Assigned Permissions</Typography>
             </Box>
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              <Grid item lg={3}>
-                <Chip label="Manage Booking" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Book a Visit" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Count Read" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission A" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission B" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission C" onDelete={handleDelete} />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Assign permission" />
-              </Grid>
+              {rolesData?.accessIds?.map((item, index) => {
+                return (
+                  <Grid item lg={3}>
+                    <Chip key={index} label={item?.title} onDelete={handleDelete} />
+                  </Grid>
+                );
+              })}
             </Grid>
             <Box sx={{}}>
               <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Select Permissions</Typography>
             </Box>
             <Grid container spacing={2}>
-              <Grid item lg={3}>
-                <Chip label="Permission A" />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission B" />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission C" />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission D" />
-              </Grid>
-              <Grid item lg={3}>
-                <Chip label="Permission E" />
-              </Grid>
+              {userPermissions?.map((item, index) => {
+                return (
+                  <Grid item lg={3} key={index}>
+                    <Chip label={item.title} />
+                  </Grid>
+                );
+              })}
             </Grid>
           </Paper>
         </Grid>
       </Grid>
+     <AddNewRoleDialog permissions={userPermissions}/>
     </>
   );
 };
 
-export default roles;
+export default Roles;
