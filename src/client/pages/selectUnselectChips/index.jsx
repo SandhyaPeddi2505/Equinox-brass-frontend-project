@@ -72,6 +72,7 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
 
   return (
     <>
+      <BodyHeader heading="Permissions mapping"></BodyHeader>
       <Paper variant="outlined" sx={{ mt: 5, p: 2 }}>
         <Typography variant="h6" sx={{ mb: 3 }}>
           {assignedText}
