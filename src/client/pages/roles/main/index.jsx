@@ -194,7 +194,7 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} />
+      {/* <AddNewRoleDialog permissions={userPermissions} /> */}
     </>
   );
 };

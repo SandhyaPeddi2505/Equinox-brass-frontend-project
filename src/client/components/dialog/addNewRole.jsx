@@ -61,7 +61,7 @@ export default function AddNewRoleDialog(props) {
 
   return (
     <div>
-      <Dialog fullWidth maxWidth="md" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+      <Dialog fullWidth maxWidth="md" open={true} onClose={handleClose} aria-labelledby="responsive-dialog-title">
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogTitle
             id="responsive-dialog-title"
