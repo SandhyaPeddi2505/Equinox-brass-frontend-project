@@ -1,6 +1,7 @@
 // import packages
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { isUndefined } from "lodash";
 import {
   Avatar,
   MenuItem,
@@ -115,6 +116,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           <Box ml={"40px"} sx={{ display: "flex", alignItems: "center" }}>
             <Typography
               mr={2}
+              component="span"
               sx={{
                 display: { xs: "none", md: "block", fontWeight: 600 },
                 color: (theme) => theme.palette.header.contrastText
@@ -122,7 +124,12 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               Welcome back, Jimmy Doe
               <br></br>
-              <Typography mr={2} variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+              <Typography
+                component="span"
+                mr={2}
+                variant="body2"
+                sx={{ color: (theme) => theme.palette.secondary.main }}
+              >
                 <IconButton p={0}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
@@ -170,14 +177,16 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               {languages.map(({ name, action }) => (
                 <MenuItem key={name} onClick={action}>
-                  <Typography textAlign="center">{name}</Typography>
+                  <Typography component="span" textAlign="center">
+                    {name}
+                  </Typography>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
 
           <Box component="div">
-            {headerBtnAttr !== undefined && (
+            {!isUndefined(headerBtnAttr) && (
               <Button
                 type="submit"
                 variant="contained"

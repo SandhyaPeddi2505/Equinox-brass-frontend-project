@@ -20,8 +20,14 @@ const BodyHeader = ({ heading, subTitle, children, onBackClick }) => {
         </IconButton>
       )}
       <Box sx={{ flexGrow: 1, mr: children ? 2 : 0 }}>
-        <Typography variant="h5">{heading}</Typography>
-        {subTitle && <Typography variant="subtitle1">{subTitle}</Typography>}
+        <Typography component={"span"} variant="h5">
+          {heading}
+        </Typography>
+        {subTitle && (
+          <Typography component={"span"} variant="subtitle1">
+            {subTitle}
+          </Typography>
+        )}
       </Box>
       {children}
     </Paper>
