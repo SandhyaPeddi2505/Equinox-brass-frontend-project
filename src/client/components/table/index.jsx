@@ -45,6 +45,7 @@ const defaultProps = {
 const DataGridTable = (props) => {
   const [openEdit, setEditDialogBoxOpen] = useState(false);
   const [openRowDetails, setOpenRowDetails] = useState(false);
+  const [rowData, setRowDetails] = useState();
   const handleClickOpenEditDialog = () => {
     setEditDialogBoxOpen(true);
   };
@@ -200,6 +201,7 @@ const DataGridTable = (props) => {
   };
   const navigate = useNavigate();
   const handleRowClick = (e) => {
+    setRowDetails(e);
     if (e.field !== "actions") {
       const rowID = window.btoa(e.id);
       // navigate(sampleCrudRoutes.details + rowID);
@@ -234,7 +236,7 @@ const DataGridTable = (props) => {
         />
       </div>
       <UserEditDialog open={openEdit} handleCloseDialog={handleCloseEditDialog} />
-      <RowDetails openRowDetails={openRowDetails} rowhandleClose={rowhandleClose} />
+      <RowDetails openRowDetails={openRowDetails} rowhandleClose={rowhandleClose}  rowData={rowData}/>
     </>
   );
 };

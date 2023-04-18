@@ -1,15 +1,19 @@
 import React, { useEffect, lazy, useState } from "react";
 import { Button, TextField } from "@mui/material";
 import { Box, FormControlLabel, IconButton, Chip, Typography } from "@mui/material";
-import {ACTION_OPTIONS, eventTypesRoutes } from "@config/app-config";
+import { ACTION_OPTIONS, eventTypesRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchTypeDeteailsApiCall, deleteTypeDeteailsApiCall,fetchByIdTypeDeteailsApiCall} from "@redux/slices/eventTypeSlice";
+import {
+  fetchTypeDeteailsApiCall,
+  deleteTypeDeteailsApiCall,
+  fetchByIdTypeDeteailsApiCall
+} from "@redux/slices/eventTypeSlice";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
+import { emitter } from "@utils/emitter";
 const Table = lazy(() => import("@components/table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddEventDialog = lazy(() => import("@pages/eventTypes/addNewEventType"));
@@ -17,20 +21,35 @@ const EditEventDialog = lazy(() => import("@pages/eventTypes/editEventType"));
 
 const EventTypes = () => {
   const [isOpen, setOpen] = useState(false);
-  const [dialogopen,setDialogClose]=useState(false);
-  const [editDialogopen,setEditDialogClose]=useState(false);
+  const [dialogopen, setDialogClose] = useState(false);
+  const [editDialogopen, setEditDialogClose] = useState(false);
   const [delID, setDelID] = useState(0);
   const [searchValue, setSearchValue] = useState("");
 
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
 
-  useEffect(() => {
-    return () => {
-      dispatch(fetchTypeDeteailsApiCall());
-    };
-  }, []);
+  // useEffect(() => {
+  //   return () => {
 
+  //   };
+  // }, []);
+
+  useEffect(() => {
+    dispatch(fetchTypeDeteailsApiCall());
+    const onClickMethod = () => {
+      setDialogClose(!dialogopen);
+      console.log("test");
+    };
+
+    const btnAttr = {
+      title: "Add New Event Type",
+      onClickMethod,
+      isVisible: true
+    };
+
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
   const handleClickOpen = () => {
     setOpen(!isOpen);
   };
@@ -191,19 +210,19 @@ const EventTypes = () => {
     );
   };
 
-  const handleCreate=()=>{
+  const handleCreate = () => {
     setDialogClose(!dialogopen);
-  }
-  const handleClose=()=>{
+  };
+  const handleClose = () => {
     setDialogClose(!dialogopen);
-  }
-  const edithandleClose=()=>{
+  };
+  const edithandleClose = () => {
     setEditDialogClose(!editDialogopen);
-  }
-  
+  };
+
   return (
     <>
-      <Button variant="contained" size="large"  onClick={handleCreate}>
+      <Button variant="contained" size="large" onClick={handleCreate}>
         Create
       </Button>
       <Box display="flex" sx={{ justifyContent: "end" }}>
@@ -233,8 +252,8 @@ const EventTypes = () => {
         </Box>
       </ConfirmDialog>
 
-      <EditEventDialog editDialogopen={editDialogopen} edithandleClose={edithandleClose}/>
-      <AddEventDialog open={dialogopen}  handleClose={handleClose}/>
+      <EditEventDialog editDialogopen={editDialogopen} edithandleClose={edithandleClose} />
+      <AddEventDialog open={dialogopen} handleClose={handleClose} />
     </>
   );
 };
