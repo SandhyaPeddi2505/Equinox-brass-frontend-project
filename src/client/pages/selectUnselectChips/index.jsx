@@ -31,8 +31,19 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
 
   const handleClick = () => setChecked(!checked);
 
-  const handleAddChip = (newChip) => {
-    setSelectedData((x) => [...x, newChip]);
+  // const selectedData1 = selectData?.map(() => false);
+  // const selectedData1 = [];
+
+  const handleAddChip = (newChip, idx) => {
+    setSelectedData(newChip);
+    // console.log("🖖 ~ file: index.jsx:37 ~ handleAddChip ~ idx:", idx);
+    // // setSelectedData((x) => [...x, newChip]);
+    // if (selectedData1[idx] == false) {
+    //   selectedData1[idx] = true;
+    // }
+    // selectedData1.push(newChip);
+
+    // console.log("🖖 ~ file: index.jsx:35 ~ SelectUnselectText ~ selectedData1:", selectedData1);
 
     setChips(
       chips.map((chip, i) => {
@@ -77,13 +88,13 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
           <Typography variant="h6" sx={{ mb: 3 }}>
             {selectText}
           </Typography>
-          {chips?.map((chip) => {
+          {chips?.map((chip, idx) => {
             return (
               <Chip
                 key={chip.key}
                 label={chip.value}
                 variant={chip.selected ? "" : "outlined"}
-                onClick={() => handleAddChip(chip)}
+                onClick={() => handleAddChip(chip, idx)}
                 sx={{ mr: 1, mb: 1 }}
               />
             );

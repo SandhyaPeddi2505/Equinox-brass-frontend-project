@@ -1,9 +1,12 @@
-import React from "react";
-import { isUndefined } from "lodash";
+import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { isUndefined, uniqBy } from "lodash";
+import EditIcon from "@mui/icons-material/Edit";
+import TextFieldInput from "@components/textField";
 import {
   Grid,
+  Container,
   Typography,
-  Autocomplete,
   TextField,
   Paper,
   Box,
@@ -16,26 +19,31 @@ import {
   Button,
   Toolbar
 } from "@mui/material";
+
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 // import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
 import { getUserRolesData, deleteUserRole } from "@redux/slices/userRoleData";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { useSelector, useDispatch } from "react-redux";
-import { useState, useEffect } from "react";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import { showSnackBar } from "@redux/slices/global";
-import { set } from "lodash";
+// import { set } from "lodash";
 
 import SelectUnselectChips from "@pages/selectUnselectChips";
 
 const Roles = () => {
+  const { handleSubmit, control } = useForm();
+
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
   console.log("🖖 ~ file: index.jsx:36 ~ Roles ~ userPermissions:", rolesData);
   const [open, setOpen] = useState(false);
+
+  // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
+  const [formState, setFormState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const count = rolesData?.length;
 
@@ -103,11 +111,34 @@ const Roles = () => {
     setOpen(false);
   };
 
-  
-  const handleSaveChanges = () => {
-    console.log(selectedPermissions);
+  const handleSelectPermission = (obj) => {
+    setSelectedPermissions((x) => [...x, obj]);
+    // 
+    console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", selectedPermissions, obj);
+
+    // selectedPermissions.map(perm => {
+    //   console.log("🖖 ~ file: index.jsx:118 ~ handleSelectPermission ~ perm:", perm);
+    // })
   };
 
+  const onSubmit = (data) => {
+    var accessIDs = isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds;
+    // console.log("🖖 ~ file: index.jsx:116 ~ onSubmit ~ accessIDs:", accessIDs);
+    // // if (isUndefined(selectedPermissions)) {
+    // accessIDs = accessIDs.map((x) => [...x, selectedPermissions]);
+    // // }
+    // console.log(selectedPermissions, accessIDs, data);
+    console.log(data, "data from form");
+    console.log(accessIDs, "accesssids");
+    console.log(selectedPermissions, "selected permissions");
+
+    const payload = {
+      name: data.roleName,
+      dd: data.roleDescription,
+      ids: [...accessIDs, ...selectedPermissions]
+    };
+    console.log(payload, "?????????????????");
+  };
 
   return (
     <>
@@ -198,15 +229,38 @@ const Roles = () => {
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
-            <Box sx={{ marginBottom: "48px" }}>
+            <Box sx={{ marginBottom: "48px", display: formState ? "none" : "block" }}>
               <Typography sx={{ fontWeight: "bold" }}>
-                 {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+                {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+                <IconButton sx={{ ml: 4 }} onClick={() => setFormState(!formState)}>
+                  <EditIcon />
+                </IconButton>
               </Typography>
               <Typography>
-                 {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
+                {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
               </Typography>
             </Box>
 
+            <Box component="div" sx={{ mt: 2, textAlign: "center", display: formState ? "block" : "none" }}>
+              <form onSubmit={handleSubmit(onSubmit)}>
+                {/* <Container> */}
+                <Grid container spacing={3}>
+                  <Grid item xs={6} md={4}>
+                    <TextFieldInput type={"text"} isRequired id={"roleName"} label={"Role Name"} control={control} />
+                  </Grid>
+                  <Grid item xs={6} md={8}>
+                    <TextFieldInput
+                      type={"text"}
+                      isRequired
+                      id={"roleDescription"}
+                      label={"Role Description"}
+                      control={control}
+                    />
+                  </Grid>
+                </Grid>
+                {/* </Container> */}
+              </form>
+            </Box>
 
             <SelectUnselectChips
               assignedText={"Assigned Permission"}
@@ -214,15 +268,14 @@ const Roles = () => {
               assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
               // selectData={userPermissions}
               selectData={userPermissions}
-              setSelectedData={setSelectedPermissions}
+              setSelectedData={handleSelectPermission}
             />
 
-<Toolbar sx={{ justifyContent: "flex-end" }}>
-            <Button color="info" variant="outlined" onClick={handleSaveChanges}>
-              Save Changes
-            </Button>
-          </Toolbar>
-
+            <Toolbar sx={{ justifyContent: "flex-end", display: formState ? "block" : "none", mt: 5 }}>
+              <Button color="info" variant="outlined" onClick={handleSubmit(onSubmit)}>
+                Save Changes
+              </Button>
+            </Toolbar>
           </Paper>
         </Grid>
       </Grid>
