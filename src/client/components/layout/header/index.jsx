@@ -1,6 +1,7 @@
 // import packages
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { isUndefined } from "lodash";
 import {
   Avatar,
   MenuItem,
@@ -185,7 +186,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           </Box>
 
           <Box component="div">
-            {headerBtnAttr !== undefined && (
+            {!isUndefined(headerBtnAttr) && (
               <Button
                 type="submit"
                 variant="contained"

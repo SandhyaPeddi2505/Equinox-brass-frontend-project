@@ -10,13 +10,17 @@ import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 
-
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
   console.log(props, "................");
   const { permissions, open, closedialog } = props;
   const theme = useTheme();
-  const { handleSubmit, control, register, reset} = useForm();
+  const { handleSubmit, control, register, reset } = useForm({
+    defaultValues: {
+      roleName: "",
+      roleDescription: ""
+    }
+  });
   const allPermissions = permissions?.map(() => false);
 
   const getPermission = (data, e) => {
@@ -29,7 +33,7 @@ export default function AddNewRoleDialog(props) {
   };
 
   const onSubmit = (data) => {
-    console.log(data,"onsubmit data");
+    console.log(data, "onsubmit data");
     const permissionPayload = [];
     allPermissions.map((item, index) => {
       if (item === true) {
@@ -99,7 +103,7 @@ export default function AddNewRoleDialog(props) {
               label="Role Name"
               variant="outlined"
               fullWidth
-              sx={{ marginBottom: "12px"}}
+              sx={{ marginBottom: "12px" }}
             />
             <TextFieldInput
               isRequired
@@ -109,7 +113,7 @@ export default function AddNewRoleDialog(props) {
               label="Role Description"
               variant="outlined"
               fullWidth
-              sx={{ marginTop: "12px"}}
+              sx={{ marginTop: "12px" }}
             />
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "12px", marginTop: "24px" }}>

@@ -86,13 +86,12 @@ export const userRolesData = createSlice({
 });
 
 export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
-  console.log(data, "shdhdhdh");
   if (data == null) {
-    return apiCall({ url: `http://localhost:3000/myData`, method: "GET", data }).then((response) => {
+    return apiCall({ url: `http://localhost:3000/rolesData`, method: "GET", data }).then((response) => {
       return response;
     });
   } else {
-    return apiCall({ url: `http://localhost:3000/myData/?roleName_like=${data}`, method: "GET", data }).then((response) => {
+    return apiCall({ url: `http://localhost:3000/rolesData/?roleName_like=${data}`, method: "GET", data }).then((response) => {
       return response;
     });
   }
@@ -100,14 +99,13 @@ export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
 
 export const createUserRolesData = createAsyncThunk("createRolesData", (data) => {
   console.log(data, "shdhdhdh");
-  return apiCall({ url: `http://localhost:3000/myData`, method: "POST", data }).then((response) => {
+  return apiCall({ url: `http://localhost:3000/rolesData`, method: "POST", data }).then((response) => {
     return response;
   });
 });
 
 export const deleteUserRole = createAsyncThunk("deleteRole",(id) => {
-  console.log(id,"from delete role api");
-  return apiCall({ url: `http://localhost:3000/roles/${id}`, method: "DELETE"}).then((response) => {
+  return apiCall({ url: `http://localhost:3000/rolesData/${id}`, method: "DELETE"}).then((response) => {
     console.log(response,"from delete");
     return response;
   });

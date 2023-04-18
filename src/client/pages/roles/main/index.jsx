@@ -1,4 +1,5 @@
 import React from "react";
+import { isUndefined } from "lodash";
 import {
   Grid,
   Typography,
@@ -12,11 +13,12 @@ import {
   ListItemButton,
   Chip,
   IconButton,
-  Button
+  Button,
+  Toolbar
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 // import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
-import { getUserRolesData,deleteUserRole} from "@redux/slices/userRoleData";
+import { getUserRolesData, deleteUserRole } from "@redux/slices/userRoleData";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
@@ -26,25 +28,26 @@ import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import { showSnackBar } from "@redux/slices/global";
 import { set } from "lodash";
 
+import SelectUnselectChips from "@pages/selectUnselectChips";
+
 const Roles = () => {
   const dispatch = useDispatch();
-  const allRoles = useSelector((state) => state.userRole.data);
   const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
-  const [open,setOpen] = useState(false);
-  const [selectRole,setRole] = useState();
+  console.log("🖖 ~ file: index.jsx:36 ~ Roles ~ userPermissions:", rolesData);
+  const [open, setOpen] = useState(false);
+  const [selectedPermissions, setSelectedPermissions] = useState([]);
   const count = rolesData?.length;
-  console.log(rolesData,"???????????????????");
 
   useEffect(() => {
     return () => {
       // dispatch(getUserRoles());
       dispatch(getUserPermissions());
       dispatch(getUserRolesData());
-      setRole(rolesData[0])
     };
   }, []);
 
+  const [selectRole, setRole] = useState();
 
   const [value, setValue] = useState("");
   const searchValue = (event) => {
@@ -57,20 +60,17 @@ const Roles = () => {
     }
   };
 
- 
-
   const getRole = (e) => {
-      rolesData.map((item,index)=>{
-        if(e.target.outerText === item.roleName){
-            setRole(item)
-        }
-      })
+    rolesData.map((item, index) => {
+      if (e.target.outerText === item.roleName) {
+        setRole(item);
+      }
+    });
     // dispatch(getUserRolesData(e.target.outerText));
   };
-  console.log(selectRole,"^^^^^^^^^^^^^^^^^");
 
   const handleDelete = (id) => {
-    console.log(id,"fromdelete");
+    console.log(id, "fromdelete");
     dispatch(deleteUserRole(id))
       .unwrap()
       .then((resp) => {
@@ -97,11 +97,17 @@ const Roles = () => {
   };
 
   const openDialog = () => {
-      setOpen(true);
-  }
+    setOpen(true);
+  };
   const closeDialog = () => {
     setOpen(false);
-  }
+  };
+
+  
+  const handleSaveChanges = () => {
+    console.log(selectedPermissions);
+  };
+
 
   return (
     <>
@@ -153,7 +159,10 @@ const Roles = () => {
                 }}
               />
             </List>
-            {rolesData.length == 0?<h6>no data</h6>:rolesData.length &&
+            {rolesData.length == 0 ? (
+              <h6>no data</h6>
+            ) : (
+              rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
                   <List
@@ -177,47 +186,47 @@ const Roles = () => {
                     </ListItem>
                   </List>
                 );
-              })}
+              })
+            )}
           </Paper>
         </Grid>
         <Grid item lg={8}>
-        <Button variant="outlined" onClick={openDialog}>Primary</Button>
+          <Button variant="outlined" onClick={openDialog}>
+            Primary
+          </Button>
           <Paper
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
             <Box sx={{ marginBottom: "48px" }}>
-              <Typography sx={{ fontWeight: "bold" }}>{selectRole?.roleName}</Typography>
-              <Typography>{selectRole?.roleDescription}</Typography>
+              <Typography sx={{ fontWeight: "bold" }}>
+                 {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+              </Typography>
+              <Typography>
+                 {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
+              </Typography>
             </Box>
-            <Box>
-              <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Assigned Permissions</Typography>
-            </Box>
-            <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              {selectRole?.accessIds?.map((item, index) => {
-                return (
-                  <Grid item lg={3}  key={index}>
-                    <Chip label={item?.title} onDelete={handleDelete} />
-                  </Grid>
-                );
-              })}
-            </Grid>
-            <Box sx={{}}>
-              <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Select Permissions</Typography>
-            </Box>
-            <Grid container spacing={2}>
-              {userPermissions?.map((item, index) => {
-                return (
-                  <Grid item lg={3} key={index}>
-                    <Chip label={item.title} />
-                  </Grid>
-                );
-              })}
-            </Grid>
+
+
+            <SelectUnselectChips
+              assignedText={"Assigned Permission"}
+              selectText={"Select Permissions"}
+              assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
+              // selectData={userPermissions}
+              selectData={userPermissions}
+              setSelectedData={setSelectedPermissions}
+            />
+
+<Toolbar sx={{ justifyContent: "flex-end" }}>
+            <Button color="info" variant="outlined" onClick={handleSaveChanges}>
+              Save Changes
+            </Button>
+          </Toolbar>
+
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog}/>
+      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog} />
     </>
   );
 };

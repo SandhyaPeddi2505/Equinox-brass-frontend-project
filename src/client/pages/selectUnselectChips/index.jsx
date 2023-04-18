@@ -1,68 +1,42 @@
-import React, { lazy, useState } from "react";
+import React, { useState, useEffect } from "react";
 
-import { Button, Box, Chip, Collapse, Fade, Paper, span, Typography, Toolbar } from "@mui/material";
+import { Chip, Fade, Paper, Typography } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
-import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
 import { emitter } from "@utils/emitter";
-import { useEffect } from "react";
 
-const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
-
-const SelectUnselectText = ({ assignedText, selectedText }) => {
+const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData, setSelectedData }) => {
   const [checked, setChecked] = useState(false);
+  // ALREADY SELECTED CHIPS DATA
+  const [selChips, setSelChips] = useState([]);
+
+  const [chips, setChips] = useState([]);
 
   useEffect(() => {
-    const onClickMethod = () => {
-      console.log("test");
-    };
+    setSelChips(assignedData);
+    setChips(selectData);
+  }, [assignedData, selectData]);
 
-    const btnAttr = {
-      title: "Add New Permission",
-      onClickMethod,
-      isVisible: true
-    };
+  useEffect(() => {
+    const onClickMethod = () => console.log("test");
+
+    const btnAttr = { title: "Add New Permission", onClickMethod, isVisible: true };
 
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
-
-  const [chips, setChips] = useState([
-    { key: 3, value: "Permission 3", selected: false },
-    { key: 6, value: "Permission 6", selected: false },
-    { key: 7, value: "Permission 7", selected: false },
-    { key: 8, value: "Permission 8", selected: false },
-    { key: 9, value: "Permission 9", selected: false },
-    { key: 10, value: "Permission 10", selected: false }
-  ]);
-
-  const [selChips, setSelChips] = useState([
-    { key: 1, value: "Permission 1" },
-    { key: 2, value: "Permission 2" },
-    { key: 5, value: "Permission 5" }
-  ]);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
     setChips((chips) => [...chips, newChip]);
   };
 
-  const handleClick = () => {
-    console.log(1);
-    setChecked(!checked);
-  };
-
-  const handleSaveChanges = () => {
-    console.log(selChips, chips);
-  };
+  const handleClick = () => setChecked(!checked);
 
   const handleAddChip = (newChip) => {
-    console.log("aaa");
-    // const newData = [...data, {newfiels:1, newField2: 123}];
-    // setSelChips((chips) => [...chips, newChip]);
-    // setChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
+    setSelectedData((x) => [...x, newChip]);
+
     setChips(
       chips.map((chip, i) => {
         if (newChip.key === chip.key) {
-          console.log(i, chips[i]);
           return { ...chip, selected: !chip.selected };
         }
         return chip;
@@ -72,12 +46,12 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
 
   return (
     <>
-      <BodyHeader heading="Permissions mapping"></BodyHeader>
+      {/* <BodyHeader heading="Permissions mapping"></BodyHeader> */}
       <Paper variant="outlined" sx={{ mt: 5, p: 2 }}>
         <Typography variant="h6" sx={{ mb: 3 }}>
           {assignedText}
         </Typography>
-        {selChips.map((chip) => {
+        {selChips?.map((chip) => {
           return (
             <Chip
               key={chip.key}
@@ -101,9 +75,9 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
       <Fade in={checked}>
         <Paper variant="outlined" sx={{ mt: 1, p: 2 }}>
           <Typography variant="h6" sx={{ mb: 3 }}>
-            {selectedText}
+            {selectText}
           </Typography>
-          {chips.map((chip) => {
+          {chips?.map((chip) => {
             return (
               <Chip
                 key={chip.key}
@@ -114,11 +88,6 @@ const SelectUnselectText = ({ assignedText, selectedText }) => {
               />
             );
           })}
-          <Toolbar sx={{ justifyContent: "flex-end" }}>
-            <Button color="info" variant="outlined" onClick={handleSaveChanges}>
-              Save Changes
-            </Button>
-          </Toolbar>
         </Paper>
       </Fade>
     </>
