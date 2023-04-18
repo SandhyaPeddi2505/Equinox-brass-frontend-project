@@ -22,7 +22,7 @@ import {
 
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 // import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
-import { getUserRolesData, deleteUserRole } from "@redux/slices/userRoleData";
+import { getUserRolesData, deleteUserRole, updateUserRolesData } from "@redux/slices/userRoleData";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { useSelector, useDispatch } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -34,12 +34,22 @@ import { showSnackBar } from "@redux/slices/global";
 import SelectUnselectChips from "@pages/selectUnselectChips";
 
 const Roles = () => {
-  const { handleSubmit, control } = useForm();
-
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
   console.log("🖖 ~ file: index.jsx:36 ~ Roles ~ userPermissions:", rolesData);
+
+  const { handleSubmit, control, setValue } = useForm({
+    defaultValues: {
+      roleName: rolesData?.[0]?.roleName,
+      roleDescription: rolesData?.[0]?.roleDescription
+    },
+    values: {
+      roleName: rolesData?.[0]?.roleName,
+      roleDescription: rolesData?.[0]?.roleDescription
+    }
+  });
+
   const [open, setOpen] = useState(false);
 
   // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
@@ -57,9 +67,9 @@ const Roles = () => {
 
   const [selectRole, setRole] = useState();
 
-  const [value, setValue] = useState("");
+  const [value, setValueN] = useState("");
   const searchValue = (event) => {
-    setValue(event.target.value);
+    setValueN(event.target.value);
     const val = event.target.value;
     if (val.length > 1) {
       dispatch(getUserRolesData(event.target.value));
@@ -72,6 +82,8 @@ const Roles = () => {
     rolesData.map((item, index) => {
       if (e.target.outerText === item.roleName) {
         setRole(item);
+        setValue("roleName", item.roleName)
+        setValue("roleDesciption", item.roleDescription)
       }
     });
     // dispatch(getUserRolesData(e.target.outerText));
@@ -112,32 +124,90 @@ const Roles = () => {
   };
 
   const handleSelectPermission = (obj) => {
-    setSelectedPermissions((x) => [...x, obj]);
-    // 
-    console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", selectedPermissions, obj);
-
-    // selectedPermissions.map(perm => {
-    //   console.log("🖖 ~ file: index.jsx:118 ~ handleSelectPermission ~ perm:", perm);
-    // })
+    console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", obj);
+    setSelectedPermissions((prevSelectedPermissions) => {
+      // console.log(
+      //   "🖖 ~ file: index.jsx:116 ~ setSelectedPermissions ~ prevSelectedPermission:",
+      //   prevSelectedPermissions,
+      //   obj
+      // );
+      // if (prevSelectedPermissions.includes(obj)) {
+      //   console.log("in if")
+      //   return prevSelectedPermissions.filter((chip) => chip !== obj);
+      // } else {
+      //   console.log("in if else")
+      //   return [...prevSelectedPermissions, obj];
+      // }
+      return [...obj];
+    });
   };
 
+  // const handleSelectPermission = (obj) => {
+  //   console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", obj);
+  //   // setSelectedPermissions((selectedPermissions) => [...selectedPermissions, obj]);
+
+  //   // const exists = selectedPermissions.some((item) => item.key === obj.key && item.value === obj.value);
+  //   // console.log("🖖 ~ file: index.jsx:119 ~ handleSelectPermission ~ exists:", exists);
+
+  //   // If the object does not exist in the array, update the state
+  //   // if (!exists) {
+  //   //   setSelectedPermissions((prevArray) => [...prevArray, obj]);
+  //   // }
+
+  //   const index = selectedPermissions.findIndex((item) => item.key === obj.key && item.value === obj.value);
+  //   console.log("🖖 ~ file: index.jsx:127 ~ handleSelectPermission ~ index:", index);
+
+  //   if (index !== -1) {
+  //     // If the object exists, remove it from the state array
+  //     const newArray = selectedPermissions.filter((item) => item.key !== obj.key || item.value !== obj.value);
+  //     console.log("🖖 ~ file: index.jsx:132 ~ handleSelectPermission ~ newArray:", newArray);
+  //     setSelectedPermissions(newArray);
+  //   }
+
+  //   // Add the new object to the state array
+  //   setSelectedPermissions((prevArray) => [...prevArray, obj]);
+  // };
+
+  useEffect(() => {
+    console.log("selectedPermissions", selectedPermissions);
+  }, [selectedPermissions]);
+
   const onSubmit = (data) => {
-    var accessIDs = isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds;
+    // var accessIDs = isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds;
+    var selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
+
     // console.log("🖖 ~ file: index.jsx:116 ~ onSubmit ~ accessIDs:", accessIDs);
     // // if (isUndefined(selectedPermissions)) {
     // accessIDs = accessIDs.map((x) => [...x, selectedPermissions]);
     // // }
     // console.log(selectedPermissions, accessIDs, data);
-    console.log(data, "data from form");
-    console.log(accessIDs, "accesssids");
+    console.log(data, "data from form", selRoleID);
+    // console.log(accessIDs, "accesssids");
     console.log(selectedPermissions, "selected permissions");
 
     const payload = {
-      name: data.roleName,
-      dd: data.roleDescription,
-      ids: [...accessIDs, ...selectedPermissions]
+      id: selRoleID,
+      roleName: data.roleName,
+      roleDescription: data.roleDescription,
+      // ids: [...accessIDs, ...selectedPermissions]
+      accessIds: [...selectedPermissions]
     };
     console.log(payload, "?????????????????");
+
+    dispatch(updateUserRolesData(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: "Role Permission Data Updated Successfully!",
+            type: "success"
+          })
+        );
+        setFormState(false);
+        dispatch(getUserPermissions());
+        dispatch(getUserRolesData());
+      });
   };
 
   return (
@@ -246,7 +316,14 @@ const Roles = () => {
                 {/* <Container> */}
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
-                    <TextFieldInput type={"text"} isRequired id={"roleName"} label={"Role Name"} control={control} />
+                    <TextFieldInput
+                      type={"text"}
+                      isRequired
+                      id={"roleName"}
+                      label={"Role Name"}
+                      control={control}
+                      defaultValue={selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+                    />
                   </Grid>
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
@@ -269,6 +346,7 @@ const Roles = () => {
               // selectData={userPermissions}
               selectData={userPermissions}
               setSelectedData={handleSelectPermission}
+              // setSelectedData={setSelectedPermissions}
             />
 
             <Toolbar sx={{ justifyContent: "flex-end", display: formState ? "block" : "none", mt: 5 }}>

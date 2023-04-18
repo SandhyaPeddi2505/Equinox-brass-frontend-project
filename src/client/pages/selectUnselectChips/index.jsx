@@ -5,6 +5,7 @@ import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { emitter } from "@utils/emitter";
 
 const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData, setSelectedData }) => {
+  console.log("🖖 ~ file: index.jsx:8 ~ SelectUnselectText ~ assignedData:", assignedData);
   const [checked, setChecked] = useState(false);
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
@@ -14,6 +15,7 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
   useEffect(() => {
     setSelChips(assignedData);
     setChips(selectData);
+    setChecked(false);
   }, [assignedData, selectData]);
 
   useEffect(() => {
@@ -26,33 +28,41 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
-    setChips((chips) => [...chips, newChip]);
+    console.log("selectedPermissions immedate", selChips);
+    // setChips((chips) => [...chips, newChip]);
   };
+
+  useEffect(() => {
+    console.log("selectedPermissions", selChips, chips);
+    if (selChips?.length && chips?.length) {
+      const chips1 = chips.filter((chip) => chip.selected);
+
+      setSelectedData([...selChips, ...chips1]);
+    }
+  }, [selChips]);
 
   const handleClick = () => setChecked(!checked);
 
-  // const selectedData1 = selectData?.map(() => false);
-  // const selectedData1 = [];
+  // const selectedData1 = selectData.map(() => false);
 
   const handleAddChip = (newChip, idx) => {
-    setSelectedData(newChip);
-    // console.log("🖖 ~ file: index.jsx:37 ~ handleAddChip ~ idx:", idx);
-    // // setSelectedData((x) => [...x, newChip]);
-    // if (selectedData1[idx] == false) {
-    //   selectedData1[idx] = true;
-    // }
-    // selectedData1.push(newChip);
+    // setSelectedData(newChip);
 
-    // console.log("🖖 ~ file: index.jsx:35 ~ SelectUnselectText ~ selectedData1:", selectedData1);
-
-    setChips(
-      chips.map((chip, i) => {
-        if (newChip.key === chip.key) {
-          return { ...chip, selected: !chip.selected };
-        }
-        return chip;
-      })
+    // setChips(
+    const updatedChipsData = chips.map((chip) =>
+      newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
     );
+
+    setChips(updatedChipsData);
+
+    const selectedChips = updatedChipsData
+      .filter((chip) => chip.selected)
+      .map((obj) => ({ key: obj.key, value: obj.value }));
+
+    console.log("🖖 ~ file: index.jsx:49 ~ handleAddChip ~ selectedChips:", [...selChips, ...selectedChips]);
+
+    // setSelectedData(selectedChips);
+    setSelectedData([...selChips, ...selectedChips]);
   };
 
   return (
@@ -94,6 +104,7 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
                 key={chip.key}
                 label={chip.value}
                 variant={chip.selected ? "" : "outlined"}
+                // variant={selectedData1[idx] == true ? "" : "outlined"}
                 onClick={() => handleAddChip(chip, idx)}
                 sx={{ mr: 1, mb: 1 }}
               />

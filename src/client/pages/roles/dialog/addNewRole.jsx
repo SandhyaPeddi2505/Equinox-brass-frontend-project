@@ -12,7 +12,7 @@ import { getUserRolesData } from "@redux/slices/userRoleData";
 
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
-  console.log(props, "................");
+  // console.log(props, "................");
   const { permissions, open, closedialog } = props;
   const theme = useTheme();
   const { handleSubmit, control, register, reset } = useForm({

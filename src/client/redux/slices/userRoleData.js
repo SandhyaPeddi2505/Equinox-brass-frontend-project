@@ -64,6 +64,24 @@ export const userRolesData = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(updateUserRolesData.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateUserRolesData.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateUserRolesData.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
     builder.addCase(deleteUserRole.pending, (state) => {
       state.loading = true;
       state.error = "";
@@ -100,6 +118,12 @@ export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
 export const createUserRolesData = createAsyncThunk("createRolesData", (data) => {
   console.log(data, "shdhdhdh");
   return apiCall({ url: `http://localhost:3000/rolesData`, method: "POST", data }).then((response) => {
+    return response;
+  });
+});
+
+export const updateUserRolesData = createAsyncThunk("updateRolesData", (data) => {
+  return apiCall({ url: `http://localhost:3000/rolesData/${data.id}`, method: "PUT", data }).then((response) => {
     return response;
   });
 });
