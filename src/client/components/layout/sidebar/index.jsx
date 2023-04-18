@@ -54,12 +54,10 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
   const drawer = () => {
     return (
       <>
-        <Toolbar />
-        <Divider />
         <List>
           <ListItem sx={{ justifyContent: "center" }}>
             <Box sx={{ maxWidth: { xs: "14rem", md: "18rem" } }}>
-              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "4rem", width: "44px" }} />
+              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "36px", width: "44px", marginBottom: "36px" }} />
             </Box>
           </ListItem>
         </List>
