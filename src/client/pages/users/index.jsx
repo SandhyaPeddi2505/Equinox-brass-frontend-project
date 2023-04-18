@@ -40,7 +40,6 @@ const Users = () => {
         setRowRecord(rowData);
         setDetailsOpen(false);
         if (option === ACTION_OPTIONS.DELETE) {
-            // handleAlertDeleteOpen();
             setDeleteOpen(!isDeleteOpen);
         }
     };
@@ -85,7 +84,6 @@ const Users = () => {
             flex: 1,
             align: "left",
             renderCell: (params) => {
-                console.log(params)
                 const locations = params?.row?.locations;
                 return (
                     <>
@@ -149,7 +147,6 @@ const Users = () => {
         }
     ];
     const deleteUserRecord = (userId) => {
-        // setDeleteOpen(!isDeleteOpen);
         dispatch(deleteUser(String(userId)))
             .unwrap()
             .then((resp) => {
@@ -192,7 +189,6 @@ const Users = () => {
         setOpenCreate(!openCreate)
     }
     const searchValue = (event) => {
-        console.log(userList);
         const searchVal = event.target.value;
         setsearchedValue(event.target.value);
         if (searchVal === "") { setFilteredList(userList); return; }
@@ -201,8 +197,9 @@ const Users = () => {
                 .includes(searchVal.toLowerCase())) { return item; }
             else if (item.lastName.toLowerCase()
                 .includes(searchVal.toLowerCase())) { return item; }
+            else if (item.email.toLowerCase()
+                .includes(searchVal.toLowerCase())) { return item; }
         })
-        console.log(filterBySearch);
         setFilteredList(filterBySearch);
     }
     const usersList = () => {
@@ -232,7 +229,6 @@ const Users = () => {
                     sx={{ mb: 2, mt: 4 }}
                     label="Search"
                     onChange={searchValue}
-                    // value={value}
                     InputProps={{
                         endAdornment: (
                             <InputAdornment position="end">

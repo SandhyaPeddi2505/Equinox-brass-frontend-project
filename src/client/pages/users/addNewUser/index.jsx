@@ -5,7 +5,6 @@ import {
   Grid,
   DialogActions,
   DialogContent,
-  TextField,
   Typography,
   List,
   ListItem,
@@ -15,20 +14,23 @@ import { useForm, Controller } from "react-hook-form";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
 import TextFieldInput from "@components/textField";
+import SelectDropdown from "@components/select-dropdown";
 import addNewUserImg from "@assets/images/add-new-user-sidenav-img.png";
 import { useDispatch } from "react-redux";
 import { createUser, getUsers } from "@redux/slices/users";
+import { gender, REGEX, errorMessage } from "@config/app-config";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 export default function AddNewUserDialog(props) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const schema = yup.object().shape({
-    firstName: yup.string().required("First Name is Required"),
-    middleName: yup.string().required("Middle Name is Required"),
-    lastName: yup.string().required("Last Name is Required"),
-    email: yup.string().matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, "Invalid Email Address").required("Email is required"),
-    mobileNo: yup.string().required("Phone Number is required"),
+    firstName: yup.string().required(errorMessage.Required),
+    middleName: yup.string().required(errorMessage.Required),
+    lastName: yup.string().required(errorMessage.Required),
+    email: yup.string().matches(REGEX.EMAIL, errorMessage.validEmail).required(errorMessage.Required),
+    mobileNo: yup.string().matches(REGEX.PHONE_NUMBER, errorMessage.validPhoneNumber).required(errorMessage.Required),
+    gender: yup.string().required(errorMessage.selectGender)
   });
   const { handleSubmit, control, reset } = useForm({
     resolver: yupResolver(schema)
@@ -40,7 +42,6 @@ export default function AddNewUserDialog(props) {
   };
 
   const onSubmit = (data) => {
-    console.log(data);
     const payload = {
       accessLocked: true,
       applicationId: 0,
@@ -59,7 +60,7 @@ export default function AddNewUserDialog(props) {
       );
   }
 
-  const onError = (data)=>{  }
+  const onError = (data) => { }
 
   return (
     <div>
@@ -104,11 +105,13 @@ export default function AddNewUserDialog(props) {
                     <TextFieldInput isRequired type={"text"} id={"lastName"} label={"Last Name"} control={control} />
                   </Grid>
                   <Grid item lg={6}>
-                    <TextFieldInput id={"email"} pattern={{ value: "/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/", message: "Invalid Input" }} type={"text"} label={"Email"} control={control} />
+                    <TextFieldInput isRequired id={"email"}  type={"text"} label={"Email"} control={control} />
                   </Grid>
                   <Grid item lg={6}>
                     <TextFieldInput isRequired id={"mobileNo"} type={"number"} label={"Mobile Number"} control={control} />
                   </Grid>
+                  <Grid item lg={6}>
+                    <SelectDropdown id={"gender"} label={"Gender"} control={control} options={gender} /></Grid>
                 </Grid>
               </DialogContent>
               <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>

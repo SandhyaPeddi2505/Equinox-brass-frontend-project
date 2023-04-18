@@ -27,7 +27,7 @@ export default function UserEditDialog(props) {
   React.useEffect(()=>{
     setUserInfo(props.data)
   })
-  console.log(props.data, userInfo,"?????????????props????????????")
+  
   const handleDelete = () => {
     console.info("You clicked the delete icon.");
   };
@@ -109,13 +109,6 @@ export default function UserEditDialog(props) {
                     </ListItemButton>
                   </ListItem>
                 </List>
-                {/* <List>
-                  <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                      Darien
-                    </ListItemButton>
-                  </ListItem>
-                </List> */}
                 <List>
                   <ListItem>
                     <ListItemButton disablePadding sx={{}}>
