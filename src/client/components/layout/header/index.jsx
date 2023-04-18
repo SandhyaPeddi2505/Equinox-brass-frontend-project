@@ -1,6 +1,7 @@
 // import packages
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { isUndefined } from "lodash";
 import {
   Avatar,
   MenuItem,
@@ -29,8 +30,11 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
+import { useSyncExternalStore } from "react";
+import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
   const dispatch = useDispatch();
   const { name } = user;
 
@@ -112,6 +116,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           <Box ml={"40px"} sx={{ display: "flex", alignItems: "center" }}>
             <Typography
               mr={2}
+              component="span"
               sx={{
                 display: { xs: "none", md: "block", fontWeight: 600 },
                 color: (theme) => theme.palette.header.contrastText
@@ -119,7 +124,12 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               Welcome back, Jimmy Doe
               <br></br>
-              <Typography mr={2} variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
+              <Typography
+                component="span"
+                mr={2}
+                variant="body2"
+                sx={{ color: (theme) => theme.palette.secondary.main }}
+              >
                 <IconButton p={0}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
@@ -135,6 +145,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             id="free-solo-2-demo"
             sx={{ marginLeft: "auto", minWidth: { lg: "376px", md: "50px", sm: "50px" }, marginRight: "auto" }}
             disableClearable
+            options={[]}
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -166,27 +177,32 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               {languages.map(({ name, action }) => (
                 <MenuItem key={name} onClick={action}>
-                  <Typography textAlign="center">{name}</Typography>
+                  <Typography component="span" textAlign="center">
+                    {name}
+                  </Typography>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
 
           <Box component="div">
-            <Button
-              type="submit"
-              variant="contained"
-              size="large"
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-
-                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                marginRight: { lg: "76px", md: "4px", sm: "4px" }
-              }}
-            >
-              + New Appointment
-            </Button>
+            {!isUndefined(headerBtnAttr) && (
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                onClick={headerBtnAttr?.onClickMethod}
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "76px", md: "4px", sm: "4px" }
+                }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+            )}
           </Box>
         </Toolbar>
       </Container>
