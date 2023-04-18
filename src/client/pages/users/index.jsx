@@ -7,6 +7,7 @@ import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getUsers, deleteUser, createUser } from "@redux/slices/users";
 import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
+
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./addNewUser"))
@@ -85,12 +86,17 @@ const Users = () => {
             align: "left",
             renderCell: (params) => {
                 console.log(params)
+                const locations = params?.row?.locations;
                 return (
-                    <Box>
-                        {params?.row?.locations?.map((location) => {
-                            return <span>{location.name}{", "}</span>
-                        })}
-                    </Box>
+                    <>
+                        {locations?.length > 0 && <Box>
+                            {locations?.slice(0, 2).map((location, index) => {
+                                return <span>{location.name}{index !== 1 && ", "}</span>
+                            })
+                            }
+                            <span>{`+${locations?.length - 2}`}</span>
+                        </Box>}
+                    </>
                 );
             }
         },
@@ -211,10 +217,11 @@ const Users = () => {
         <>
             <Box display="flex" sx={{ justifyContent: "end" }}>
                 <Button
-                    autoFocus
+                    size="small"
                     sx={{
                         bgcolor: (theme) => theme.palette.button.main,
-                        color: (theme) => theme.palette.button.contrastText
+                        color: (theme) => theme.palette.button.contrastText,
+                        mb: 2, mt: 4, mr: 4
                     }}
                     onClick={handleCreate}
                 >
@@ -236,7 +243,7 @@ const Users = () => {
                 />
             </Box>
             <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-            <AddNewUserDialog open={openCreate} close={handleCreate} />
+            <AddNewUserDialog open={openCreate} close={handleCreate} getUsersList={getUsersList} />
             <ConfirmDialog
                 open={isDeleteOpen}
                 onClose={closeDialog}

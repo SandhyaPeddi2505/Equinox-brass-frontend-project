@@ -53,7 +53,7 @@ export default function AddNewUserDialog(props) {
     dispatch(createUser(payload))
       .unwrap()
       .then((response) => {
-        dispatch(getUsers());
+        props.getUsersList()
         props.close();
       }
       );
