@@ -9,18 +9,19 @@ import { Grid, Button, Typography, Box, styled } from "@mui/material";
 import { homePath } from "@routes/routePaths";
 
 // import images
-import mtLogo from "@assets/images/MT-Logo.png";
+import dtLogo from "@assets/images/DT-Logo.png";
 import outlookSiginIcon from "@assets/images/svg/outlook-signin-img.svg";
 import BGIMG from "@assets/images/login-background.png";
+import BGIMG2 from "@assets/images/login-overlay.png";
 
 const StyledButton = styled(Button)(({ theme }) => ({
-  color: "#fff",
+  color: "#000",
   transition:
     "background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms",
-  border: "1px solid rgba(255, 255, 255, 0.5)",
+  border: "1px solid rgba(0, 0, 0, 0.5)",
   "&:hover": {
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
-    border: "1px solid #fff"
+    backgroundColor: "rgba(0, 0, 0, 0.08)",
+    border: "1px solid #000"
   }
 }));
 
@@ -33,16 +34,31 @@ const Login = () => {
   }
 
   return (
-    <Grid container sx={{ height: "100vh", background: "#000" }}>
-      <Grid item xs={6} justifyContent="center" alignItems="center" sx={{ height: "inherit" }}>
+    <Grid container sx={{ height: "100vh", background: "#fff" }}>
+      <Grid
+        item
+        xs={6}
+        justifyContent="center"
+        alignItems="center"
+        sx={{
+          backgroundImage: `url(${BGIMG2})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          height: "inherit"
+        }}
+      >
         <Grid
           container
           sx={{ height: "inherit", width: "50%", margin: "0 auto" }}
           direction="column"
           justifyContent="center"
         >
-          <img src={mtLogo} alt="brass-logo" width="365" height="72" />
-          <Box mt={12}>
+          <img src={dtLogo} alt="brass-logo" width="265" height="64" />
+          <Typography variant="subtiltle1" mt={3}>
+            Please use your Equinox Outlook
+            <br /> account to sign in.
+          </Typography>
+          <Box mt={6}>
             <StyledButton
               variant="outlined"
               size="large"
@@ -54,10 +70,6 @@ const Login = () => {
               Sign in with Outlook
             </StyledButton>
           </Box>
-          <Typography variant="subtiltle1" mt={3} sx={{ color: "#fff" }}>
-            Please use your Outlook
-            <br /> account to sign in.
-          </Typography>
         </Grid>
       </Grid>
       <Grid
