@@ -69,7 +69,12 @@ const Home = () => {
           <Grid item lg={3} md={6} sm={12}>
             <Paper
               elevation={0}
-              style={{ backgroundImage: `url(${bookingImage})`, textAlign: "center", padding: "12px" }}
+              style={{
+                backgroundImage: `url(${bookingImage})`,
+                backgroundRepeat: "no-repeat",
+                textAlign: "center",
+                padding: "12px"
+              }}
             >
               <img src={bookingIcon} alt="dashboard-icon" width="56" height="56" />
               <Typography variant="h4" pt={1} pb={2}>
@@ -81,7 +86,12 @@ const Home = () => {
           <Grid item lg={3} md={6} sm={12}>
             <Paper
               elevation={0}
-              sx={{ backgroundImage: `url(${waitlistImage})`, textAlign: "center", padding: "12px" }}
+              sx={{
+                backgroundImage: `url(${waitlistImage})`,
+                backgroundRepeat: "no-repeat",
+                textAlign: "center",
+                padding: "12px"
+              }}
             >
               <img src={waitlistIcon} alt="dashboard-icon" width="56" height="56" />
               <Typography variant="h4" pt={1} pb={2}>
@@ -91,7 +101,15 @@ const Home = () => {
             </Paper>
           </Grid>
           <Grid item lg={3} md={6} sm={12}>
-            <Paper elevation={0} sx={{ backgroundImage: `url(${cancelImage})`, textAlign: "center", padding: "10px" }}>
+            <Paper
+              elevation={0}
+              sx={{
+                backgroundImage: `url(${cancelImage})`,
+                backgroundRepeat: "no-repeat",
+                textAlign: "center",
+                padding: "10px"
+              }}
+            >
               <img src={cancelIcon} alt="dashboard-icon" width="56" height="56" />
               <Typography variant="h4" pt={1} pb={2}>
                 05
@@ -100,7 +118,15 @@ const Home = () => {
             </Paper>
           </Grid>
           <Grid item lg={3} md={6} sm={12}>
-            <Paper elevation={0} sx={{ backgroundImage: `url(${noImage})`, textAlign: "center", padding: "12px" }}>
+            <Paper
+              elevation={0}
+              sx={{
+                backgroundImage: `url(${noImage})`,
+                backgroundRepeat: "no-repeat",
+                textAlign: "center",
+                padding: "12px"
+              }}
+            >
               <img src={noIcon} alt="dashboard-icon" width="56" height="56" />
               <Typography variant="h4" pt={1} pb={2}>
                 03
