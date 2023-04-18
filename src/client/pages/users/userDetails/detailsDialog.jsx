@@ -19,7 +19,15 @@ import dialogUserImg from "@assets/images/user-img.png";
 
 export default function UserEditDialog(props) {
   const theme = useTheme();
-  console.log(props.data, "?????????????props????????????")
+  const [userInfo, setUserInfo]=React.useState(()=>{
+  const initialState=props.data
+  return initialState;
+  });
+
+  React.useEffect(()=>{
+    setUserInfo(props.data)
+  })
+  console.log(props.data, userInfo,"?????????????props????????????")
   const handleDelete = () => {
     console.info("You clicked the delete icon.");
   };
@@ -71,15 +79,15 @@ export default function UserEditDialog(props) {
                     Locations{" "}
                   </Typography>
                 </List>
-                {props && props.data && props.data.locations && props.data.locations.map(() => {
+                {/* {userInfo?.locations.map((location) => {
                   <List>
                     <ListItem>
                       <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                        Dallas Market Place
+                        {location.name}
                       </ListItemButton>
                     </ListItem>
                   </List>
-                })}
+                })} */}
                 <List>
                   <ListItem>
                     <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>

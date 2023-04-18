@@ -84,6 +84,7 @@ const Users = () => {
             flex: 1,
             align: "left",
             renderCell: (params) => {
+                console.log(params)
                 return (
                     <Box>
                         {params?.row?.locations?.map((location) => {
@@ -103,18 +104,18 @@ const Users = () => {
                         {params.row.accessLocked ? <Chip
                             label="ACTIVE"
                             sx={{
-                                borderColor: "#16D5A5",
+                                borderColor: (theme) => theme.palette.success.main,
                                 border: 1,
-                                color: "#16D5A5",
-                                backgroundColor: "transparent"
+                                color: (theme) => theme.palette.success.main,
+                                backgroundColor: (theme) => theme.palette.error.contrastText
                             }}
                         /> : <Chip
                             label="INACTIVE"
                             sx={{
-                                borderColor: "#ff0000",
+                                borderColor: (theme) => theme.palette.error.main,
                                 border: 1,
-                                color: "#ff0000",
-                                backgroundColor: "transparent"
+                                color: (theme) => theme.palette.error.main,
+                                backgroundColor: (theme) => theme.palette.error.contrastText
                             }}
                         />}
                     </Box>
@@ -142,10 +143,8 @@ const Users = () => {
         }
     ];
     const deleteUserRecord = (userId) => {
-        console.log(userId);
-
         // setDeleteOpen(!isDeleteOpen);
-        dispatch(deleteUser(userId))
+        dispatch(deleteUser(String(userId)))
             .unwrap()
             .then((resp) => {
                 dispatch(
@@ -186,43 +185,41 @@ const Users = () => {
     const handleCreate = () => {
         setOpenCreate(!openCreate)
     }
-    const searchValue = (event)=> {
+    const searchValue = (event) => {
         console.log(userList);
         const searchVal = event.target.value;
         setsearchedValue(event.target.value);
         if (searchVal === "") { setFilteredList(userList); return; }
         const filterBySearch = userList.filter((item) => {
             if (item.firstName.toLowerCase()
-                .includes(searchVal.toLowerCase())) 
-                { return item; }
+                .includes(searchVal.toLowerCase())) { return item; }
             else if (item.lastName.toLowerCase()
-            .includes(searchVal.toLowerCase())) 
-            { return item; }
+                .includes(searchVal.toLowerCase())) { return item; }
         })
         console.log(filterBySearch);
         setFilteredList(filterBySearch);
     }
-    const usersList=()=>{
-        if(filteredList.length>0){
+    const usersList = () => {
+        if (filteredList.length > 0) {
             return filteredList;
-        } else if(searchedValue!=="" && filteredList.length<1){
+        } else if (searchedValue !== "" && filteredList.length < 1) {
             return [];
-        }else
-        return userList;
+        } else
+            return userList;
     }
     return (
         <>
-            <Button
-                autoFocus
-                sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText
-                }}
-                onClick={handleCreate}
-            >
-                Add new user
-            </Button>
             <Box display="flex" sx={{ justifyContent: "end" }}>
+                <Button
+                    autoFocus
+                    sx={{
+                        bgcolor: (theme) => theme.palette.button.main,
+                        color: (theme) => theme.palette.button.contrastText
+                    }}
+                    onClick={handleCreate}
+                >
+                    Add new user
+                </Button>
                 <TextField
                     size="small"
                     sx={{ mb: 2, mt: 4 }}
@@ -239,7 +236,7 @@ const Users = () => {
                 />
             </Box>
             <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-            <AddNewUserDialog open={openCreate} />
+            <AddNewUserDialog open={openCreate} close={handleCreate} />
             <ConfirmDialog
                 open={isDeleteOpen}
                 onClose={closeDialog}

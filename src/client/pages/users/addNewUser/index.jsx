@@ -1,5 +1,5 @@
 import * as React from "react";
-import Select, {
+import {
   Button,
   Dialog,
   Grid,
@@ -16,36 +16,51 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
 import TextFieldInput from "@components/textField";
 import addNewUserImg from "@assets/images/add-new-user-sidenav-img.png";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { useDispatch, useSelector } from "react-redux";
-import { createUser } from "@redux/slices/users";
+import { useDispatch } from "react-redux";
+import { createUser, getUsers } from "@redux/slices/users";
+import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 export default function AddNewUserDialog(props) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { handleSubmit, control, reset } = useForm({});
+  const schema = yup.object().shape({
+    firstName: yup.string().required("First Name is Required"),
+    middleName: yup.string().required("Middle Name is Required"),
+    lastName: yup.string().required("Last Name is Required"),
+    email: yup.string().matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, "Invalid Email Address").required("Email is required"),
+    mobileNo: yup.string().required("Phone Number is required"),
+  });
+  const { handleSubmit, control, reset } = useForm({
+    resolver: yupResolver(schema)
+  });
   const handleDelete = () => { };
 
-  const handleClose = () => { };
+  const handleClose = () => {
+    props.close();
+  };
+
   const onSubmit = (data) => {
+    console.log(data);
     const payload = {
-        accessLocked: true,
-        applicationId: 0,
-        email: data.email,
-        externalId: "123",
-        firstName: data.firstName,
-        middleName:data.middleName,
-        lastName: data.lastName,
-        userId: 0
+      accessLocked: true,
+      applicationId: 0,
+      email: data.email,
+      externalId: "123",
+      firstName: data.firstName,
+      middleName: data.middleName,
+      lastName: data.lastName
     }
     dispatch(createUser(payload))
-    .unwrap()
-    .then((response) => {
-        // setUserList(response);
-        console.log(response);
-    }
-    );
-    console.log(payload, "Payload");
+      .unwrap()
+      .then((response) => {
+        dispatch(getUsers());
+        props.close();
+      }
+      );
   }
+
+  const onError = (data)=>{  }
+
   return (
     <div>
       <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
@@ -76,7 +91,7 @@ export default function AddNewUserDialog(props) {
               <Typography variant="h6">Create new User</Typography>
             </DialogTitle>
             <hr></hr>
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit, onError)}>
               <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
                 <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
                   <Grid item lg={6}>
@@ -89,24 +104,10 @@ export default function AddNewUserDialog(props) {
                     <TextFieldInput isRequired type={"text"} id={"lastName"} label={"Last Name"} control={control} />
                   </Grid>
                   <Grid item lg={6}>
-                    <TextFieldInput isRequired id={"email"} type={"text"} label={"Email"} control={control} />
+                    <TextFieldInput id={"email"} pattern={{ value: "/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/", message: "Invalid Input" }} type={"text"} label={"Email"} control={control} />
                   </Grid>
                   <Grid item lg={6}>
                     <TextFieldInput isRequired id={"mobileNo"} type={"number"} label={"Mobile Number"} control={control} />
-                  </Grid>
-                  <Grid item lg={6}>
-                    <Controller
-                      name={"dob"}
-                      control={control}
-                      render={({ field: { value, ...rest }, fieldState: { error } }) => (
-                        <DatePicker
-                          name={"dob"}
-                          sx={{ width: "100%" }}
-                          label="Date of Birth"
-                          {...rest}
-                        />
-                      )}
-                    />
                   </Grid>
                 </Grid>
               </DialogContent>
@@ -121,25 +122,16 @@ export default function AddNewUserDialog(props) {
                 >
                   Cancel
                 </Button>
-                {/* <Button
+                <Button
                   autoFocus
                   sx={{
                     bgcolor: (theme) => theme.palette.button.main,
                     color: (theme) => theme.palette.button.contrastText
                   }}
-                  // type="submit"
+                  type="submit"
                 >
                   Proceed
-                </Button> */}
-                <Button
-                  type="submit"
-                  // variant="contained"
-                  // size="large"
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText
-                  }}
-                >Proceed</Button>
+                </Button>
               </DialogActions>
             </form>
           </Grid>
