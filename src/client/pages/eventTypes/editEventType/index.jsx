@@ -78,7 +78,7 @@ export default function EditEventTypeDialog(props) {
             type: "success"
           })
         );
-        handleClose();
+        edithandleClose();
       })
       .catch((err) => {
         dispatch(fetchTypeDeteailsApiCall());

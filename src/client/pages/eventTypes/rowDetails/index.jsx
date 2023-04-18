@@ -14,8 +14,6 @@ import { fetchTypeDeteailsApiCall, editTypeDeteailsApiCall } from "@redux/slices
 
 export default function RowDetailsDialog(props) {
   const { openRowDetails, rowhandleClose, rowData } = props;
-  console.log("rowData", rowData?.row);
-
   return (
     <>
       <div>

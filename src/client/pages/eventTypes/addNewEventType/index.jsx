@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useEffect, lazy, useState } from "react";
 import {
   Button,
   Container,
@@ -23,7 +23,7 @@ import { useDispatch } from "react-redux";
 import { addTypeDeteailsApiCall, fetchTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
 
 export default function AddNewEventTypeDialog(props) {
-  const IOSSwitch = styled((props) => <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />)(
+  const IOSSwitch = styled((props) => <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props}  />)(
     ({ theme }) => ({
       width: 42,
       height: 26,
@@ -76,9 +76,9 @@ export default function AddNewEventTypeDialog(props) {
   const {
     control,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    reset
   } = useForm();
-
   const onSubmit = (data) => {
     const AddEventTypeObj = {
       basePrice: parseInt(data.basePrice),
@@ -121,6 +121,7 @@ export default function AddNewEventTypeDialog(props) {
       .catch((err) => {
         dispatch(fetchTypeDeteailsApiCall());
       });
+      reset()
   };
 
   return (
@@ -133,26 +134,26 @@ export default function AddNewEventTypeDialog(props) {
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
           >
-            <Typography variant="h6">Add New Event Types</Typography>
+            <Typography variant="h6">Create Event Type</Typography>
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             <Container sx={{ textAlign: "end" }}>
-              <FormControlLabel control={<IOSSwitch sx={{ m: 1 }} defaultChecked />} label="Active" />
+              <FormControlLabel control={<IOSSwitch sx={{ m: 1 }}  />} label="Active" />
               <Grid container spacing={3}>
                 <Grid item xs={6} md={4}>
                   <Controller
                     name="name"
                     control={control}
                     rules={{
-                      required: "Event Type Name is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Type" }
+                      required: " Name is required",
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Name" }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Event Type Name"
+                        label="Name"
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -185,143 +186,28 @@ export default function AddNewEventTypeDialog(props) {
                     )}
                   />
                 </Grid>
+
                 <Grid item xs={6} md={4}>
                   <Controller
-                    name="event_service_type"
+                    name="basePrice"
                     control={control}
                     rules={{
-                      required: "Event Service Type is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Service Type" }
+                      required: "Base Price is required",
+                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-999)" },
+                      minLength: { value: 1, message: "Base Price must be at least 0 " },
+                      maxLength: { value: 3, message: "Base Price cannot exceed 999 " }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Event Service Type"
+                        label="Base Price"
                         variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.event_service_type}
-                        helperText={errors.event_service_type ? errors.event_service_type.message : null}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item xs={6} md={4}>
-                  <Controller
-                    name="description"
-                    control={control}
-                    rules={{
-                      required: "Description is required",
-                      minLength: { value: 10, message: "Description must be at least 10 characters long" },
-                      maxLength: { value: 200, message: "Description cannot exceed 200 characters" }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label="Description"
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.description}
-                        helperText={errors.description ? errors.description.message : null}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item xs={6} md={4}>
-                  <Controller
-                    name="remarks"
-                    control={control}
-                    rules={{
-                      required: "Remarks is required",
-                      minLength: { value: 5, message: "Remarks must be at least 5 characters long" },
-                      maxLength: { value: 100, message: "Remarks cannot exceed 100 characters" }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label="Remarks"
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.remarks}
-                        helperText={errors.remarks ? errors.remarks.message : null}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item xs={6} md={4}>
-                  <Controller
-                    name="instructions"
-                    control={control}
-                    rules={{
-                      required: "Instructions is required",
-                      minLength: { value: 5, message: "Instructions must be at least 5 characters long" },
-                      maxLength: { value: 100, message: "Instructions cannot exceed 100 characters" }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label="Instructions"
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.instructions}
-                        helperText={errors.instructions ? errors.instructions.message : null}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item xs={6} md={4}>
-                  <Controller
-                    name="prepTime"
-                    control={control}
-                    rules={{
-                      required: "Prep Time is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Prep Time must be at least 1 " },
-                      maxLength: { value: 2, message: "Prep Time cannot exceed 99 " }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label="Prep Time"
-                        variant="outlined"
-                        fullWidth
                         type="number"
-                        margin="normal"
-                        error={!!errors.prepTime}
-                        helperText={errors.prepTime ? errors.prepTime.message : null}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item xs={6} md={4}>
-                  <Controller
-                    name="cleanUpTime"
-                    control={control}
-                    rules={{
-                      required: "Clean UP Time is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Clean UP Time must be at least 0 " },
-                      maxLength: { value: 2, message: "Clean UP Time cannot exceed 99 " }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label="Clean UP Time"
-                        variant="outlined"
                         fullWidth
-                        type="number"
                         margin="normal"
-                        error={!!errors.cleanUpTime}
-                        helperText={errors.cleanUpTime ? errors.cleanUpTime.message : null}
+                        error={!!errors.basePrice}
+                        helperText={errors.basePrice ? errors.basePrice.message : null}
                       />
                     )}
                   />
@@ -340,7 +226,7 @@ export default function AddNewEventTypeDialog(props) {
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Min Client"
+                        label="Minimum Clients"
                         variant="outlined"
                         fullWidth
                         type="number"
@@ -365,13 +251,126 @@ export default function AddNewEventTypeDialog(props) {
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Max Client"
+                        label="Maximum Clients"
                         variant="outlined"
                         fullWidth
                         type="number"
                         margin="normal"
                         error={!!errors.maxClient}
                         helperText={errors.maxClient ? errors.maxClient.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item xs={6} md={4}>
+                  <Controller
+                    name="event_service_type"
+                    control={control}
+                    rules={{
+                      required: "Event Service Type is required",
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Service Type" }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Event Service Type"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.event_service_type}
+                        helperText={errors.event_service_type ? errors.event_service_type.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item xs={6} md={4}>
+                  <Controller
+                    name="eventCategory"
+                    control={control}
+                    rules={{
+                      required: "event Category is required",
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Category" }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Event Category"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.eventCategory}
+                        helperText={errors.eventCategory ? errors.eventCategory.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item xs={6} md={4}>
+                  <Controller
+                    name="eventSubCategory"
+                    control={control}
+                    rules={{
+                      required: "Event SubCategory is required",
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event SubCategory" }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Event SubCategory"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.eventSubCategory}
+                        helperText={errors.eventSubCategory ? errors.eventSubCategory.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item xs={6} md={4}>
+                  <Controller
+                    name="evetClassification"
+                    control={control}
+                    rules={{
+                      required: " Event Classification is required",
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Classification" }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Event Classification"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.evetClassification}
+                        helperText={errors.evetClassification ? errors.evetClassification.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item xs={6} md={4}>
+                  <Controller
+                    name="prepTime"
+                    control={control}
+                    rules={{
+                      required: "Preparation Time is required",
+                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
+                      minLength: { value: 1, message: "Preparation Time must be at least 1 " },
+                      maxLength: { value: 2, message: "Preparation Time cannot exceed 99 " }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Preparation Time"
+                        variant="outlined"
+                        fullWidth
+                        type="number"
+                        margin="normal"
+                        error={!!errors.prepTime}
+                        helperText={errors.prepTime ? errors.prepTime.message : null}
                       />
                     )}
                   />
@@ -401,33 +400,33 @@ export default function AddNewEventTypeDialog(props) {
                     )}
                   />
                 </Grid>
-
                 <Grid item xs={6} md={4}>
                   <Controller
-                    name="basePrice"
+                    name="cleanUpTime"
                     control={control}
                     rules={{
-                      required: "Base Price is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-999)" },
-                      minLength: { value: 1, message: "Base Price must be at least 0 " },
-                      maxLength: { value: 3, message: "Base Price cannot exceed 999 " }
+                      required: "Cleanup Time is required",
+                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
+                      minLength: { value: 1, message: "Cleanup Time  must be at least 0 " },
+                      maxLength: { value: 2, message: "Cleanup Time cannot exceed 99 " }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="basePrice"
+                        label="Cleanup Time"
                         variant="outlined"
-                        type="number"
                         fullWidth
+                        type="number"
                         margin="normal"
-                        error={!!errors.basePrice}
-                        helperText={errors.basePrice ? errors.basePrice.message : null}
+                        error={!!errors.cleanUpTime}
+                        helperText={errors.cleanUpTime ? errors.cleanUpTime.message : null}
                       />
                     )}
                   />
                 </Grid>
-                <Grid item xs={6} md={1}>
+              
+                {/* <Grid item xs={6} md={1}>
                   <FormControl component="fieldset" error={!!errors.color}>
                     <FormLabel component="legend">Status</FormLabel>
                     <Controller
@@ -444,7 +443,7 @@ export default function AddNewEventTypeDialog(props) {
                     />
                     {errors.status && <p>{errors.status.message}</p>}
                   </FormControl>
-                </Grid>
+                </Grid> */}
               </Grid>
             </Container>
           </DialogContent>
@@ -467,7 +466,7 @@ export default function AddNewEventTypeDialog(props) {
                 color: (theme) => theme.palette.button.contrastText
               }}
             >
-              Add Event Type
+              Save Event 
             </Button>
           </DialogActions>
         </form>

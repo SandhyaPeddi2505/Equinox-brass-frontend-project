@@ -6,7 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchTypeDeteailsApiCall,
   deleteTypeDeteailsApiCall,
-  fetchByIdTypeDeteailsApiCall
+  fetchByIdTypeDeteailsApiCall,
+  editTypeDeteailsApiCall
 } from "@redux/slices/eventTypeSlice";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -29,17 +30,10 @@ const EventTypes = () => {
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
 
-  // useEffect(() => {
-  //   return () => {
-
-  //   };
-  // }, []);
-
   useEffect(() => {
     dispatch(fetchTypeDeteailsApiCall());
     const onClickMethod = () => {
       setDialogClose(!dialogopen);
-      console.log("test");
     };
 
     const btnAttr = {
@@ -151,35 +145,35 @@ const EventTypes = () => {
         );
       }
     },
-    {
-      field: "isActive",
-      headerName: "Status",
-      headerAlign: "center",
-      align: "center",
-      renderCell: (params) => {
-        return params.row.isActive === 1 ? (
-          <Box>
-            <Chip
-              label="ACTIVE"
-              sx={{
-                backgroundColor: "#16D5A5",
-                color: (theme) => theme.palette.success.contrastText
-              }}
-            ></Chip>
-          </Box>
-        ) : (
-          <Box>
-            <Chip
-              label="INACTIVE"
-              sx={{
-                backgroundColor: "#F26469",
-                color: (theme) => theme.palette.success.contrastText
-              }}
-            />
-          </Box>
-        );
-      }
-    },
+    // {
+    //   field: "isActive",
+    //   headerName: "Status",
+    //   headerAlign: "center",
+    //   align: "center",
+    //   renderCell: (params) => {
+    //     return params.row.isActive === 1 ? (
+    //       <Box>
+    //         <Chip
+    //           label="ACTIVE"
+    //           sx={{
+    //             backgroundColor: "#16D5A5",
+    //             color: (theme) => theme.palette.success.contrastText
+    //           }}
+    //         ></Chip>
+    //       </Box>
+    //     ) : (
+    //       <Box>
+    //         <Chip
+    //           label="INACTIVE"
+    //           sx={{
+    //             backgroundColor: "#F26469",
+    //             color: (theme) => theme.palette.success.contrastText
+    //           }}
+    //         />
+    //       </Box>
+    //     );
+    //   }
+    // },
     {
       field: "actions",
       headerName: "Actions",
@@ -188,15 +182,44 @@ const EventTypes = () => {
         return (
           <div className="d-flex justify-content-between align-items-center" style={{ cursor: "pointer" }}>
             <MatEdit index={params.row.id} />
-            <MatDelete index={params.row.id}></MatDelete>
+            {params.row.isActive===1?  
+            <MatDelete index={params.row}></MatDelete>
+          :''  
+          }
           </div>
         );
       }
     }
   ];
 
-  const deleteRow = (id) => {
-    dispatch(deleteTypeDeteailsApiCall(id))
+  const deleteRow = (data) => {
+    const deleteEventTypeObj = {
+      id:data.id,
+      basePrice: parseInt(data.basePrice),
+      cleanUpTime: parseInt(data.cleanUpTime),
+      description: data.description,
+      displayName: data.displayName,
+      duration: parseInt(data.duration),
+      eventServiceType: data.eventServiceType,
+      instructions: data.instructions,
+      maxClient: parseInt(data.maxClient),
+      minClient: parseInt(data.minClient),
+      name: data.name,
+      prepTime: parseInt(data.prepTime),
+      remarks: data.remarks,
+      isActive: 0,
+      orgClientId: 1,
+      createdOn: "2023-01-29T00:00:00.000+00:00",
+      modifiedOn: null,
+      createdBy: 1,
+      modifiedBy: null,
+      eventCategory: null,
+      eventSubCategory: null,
+      evetClassification: null,
+      eventCode: null,
+      complimentaryEventTypeId: null
+    };
+    dispatch(editTypeDeteailsApiCall(deleteEventTypeObj))
       .unwrap()
       .then((resp) => {
         dispatch(fetchTypeDeteailsApiCall());
@@ -214,9 +237,6 @@ const EventTypes = () => {
     );
   };
 
-  const handleCreate = () => {
-    setDialogClose(!dialogopen);
-  };
   const handleClose = () => {
     setDialogClose(!dialogopen);
   };
@@ -226,9 +246,6 @@ const EventTypes = () => {
 
   return (
     <>
-      <Button variant="contained" size="large" onClick={handleCreate}>
-        Create
-      </Button>
       <Box display="flex" sx={{ justifyContent: "end" }}>
         <TextField
           size="small"
