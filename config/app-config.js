@@ -32,6 +32,13 @@ module.exports = {
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
   },
+  eventTypesRoutes: {
+    root: "/event-types/",
+    mainPage: "/event-types/event-view",
+    edit: "/event-types/edit/",
+    details: "/event-types/details/",
+    register: "/event-types/register"
+  },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
     REGISTER_MEMBER: "registerMember",

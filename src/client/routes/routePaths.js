@@ -64,3 +64,9 @@ export const sampleCrudListEdit = `${sampleCrud}/edit/:details`;
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
+//eventTypes
+export const events = `/event-types`;
+export const eventsView = `${events}/event-view`;
+export const eventstDetails = `${events}/details/:detailsId`;
+
+
