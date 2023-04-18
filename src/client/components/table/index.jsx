@@ -53,9 +53,9 @@ const DataGridTable = (props) => {
   const handleCloseEditDialog = () => {
     setEditDialogBoxOpen(false);
   };
-  const rowhandleClose=()=>{
+  const rowhandleClose = () => {
     setOpenRowDetails(!openRowDetails);
-  }
+  };
   const columnsData = [
     { field: "id", headerName: "User ID", width: 62 },
     { field: "externalId", headerName: "External ID", width: 102 },
@@ -210,7 +210,7 @@ const DataGridTable = (props) => {
   };
   return (
     <>
-      <div style={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
@@ -234,9 +234,9 @@ const DataGridTable = (props) => {
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
         />
-      </div>
+      </Box>
       <UserEditDialog open={openEdit} handleCloseDialog={handleCloseEditDialog} />
-      <RowDetails openRowDetails={openRowDetails} rowhandleClose={rowhandleClose}  rowData={rowData}/>
+      <RowDetails openRowDetails={openRowDetails} rowhandleClose={rowhandleClose} rowData={rowData} />
     </>
   );
 };

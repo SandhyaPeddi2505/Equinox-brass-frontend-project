@@ -1,6 +1,6 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Button, TextField } from "@mui/material";
-import { Box, FormControlLabel, IconButton, Chip, Typography } from "@mui/material";
+import { Button, TextField, Box, FormControlLabel, IconButton, Chip, Typography } from "@mui/material";
+
 import { ACTION_OPTIONS, eventTypesRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -100,61 +100,65 @@ const EventTypes = () => {
     {
       field: "name",
       headerName: "Name",
-      headerAlign: "center",
+      headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "center"
+      align: "left"
     },
     {
       field: "description",
       headerName: "Description",
-      headerAlign: "center",
+      headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "center"
+      align: "left"
     },
     {
       field: "displayName",
-      headerName: "Dispay Name",
-      headerAlign: "center",
+      headerName: "Display Name",
+      headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "center"
+      align: "left"
     },
     {
       field: "duration",
       headerName: "Duration",
-      headerAlign: "center",
+      headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "center"
+      align: "left"
     },
     {
       field: "basePrice",
       headerName: "Base Price",
-      headerAlign: "center",
+      headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "center"
+      align: "left"
     },
     {
       field: "Client Range",
       headerName: "Client Range",
+      headerAlign: "left",
       width: 104,
+      align: "left",
       renderCell: (params) => {
         return (
-          <div className="d-flex justify-content-between align-items-center" style={{ cursor: "pointer" }}>
+          <Box style={{ cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "left" }}>
             ({params.row.minClient}-{params.row.maxClient})
-          </div>
+          </Box>
         );
       }
     },
     {
       field: "isActive",
       headerName: "Status",
+      headerAlign: "center",
+      align: "center",
       renderCell: (params) => {
         return params.row.isActive === 1 ? (
-          <div>
+          <Box>
             <Chip
               label="ACTIVE"
               sx={{
@@ -162,9 +166,9 @@ const EventTypes = () => {
                 color: (theme) => theme.palette.success.contrastText
               }}
             ></Chip>
-          </div>
+          </Box>
         ) : (
-          <div>
+          <Box>
             <Chip
               label="INACTIVE"
               sx={{
@@ -172,7 +176,7 @@ const EventTypes = () => {
                 color: (theme) => theme.palette.success.contrastText
               }}
             />
-          </div>
+          </Box>
         );
       }
     },

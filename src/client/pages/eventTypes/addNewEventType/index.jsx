@@ -17,11 +17,10 @@ import {
 } from "@mui/material";
 import { closeSnackBar } from "@redux/slices/global";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme } from "@mui/material/styles";
+import { useTheme, styled } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { addTypeDeteailsApiCall, fetchTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
-import { styled } from "@mui/material/styles";
 
 export default function AddNewEventTypeDialog(props) {
   const IOSSwitch = styled((props) => <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />)(
@@ -138,7 +137,7 @@ export default function AddNewEventTypeDialog(props) {
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-            <Container>
+            <Container sx={{ textAlign: "end" }}>
               <FormControlLabel control={<IOSSwitch sx={{ m: 1 }} defaultChecked />} label="Active" />
               <Grid container spacing={3}>
                 <Grid item xs={6} md={4}>
@@ -428,7 +427,7 @@ export default function AddNewEventTypeDialog(props) {
                     )}
                   />
                 </Grid>
-                <Grid item xs={6} md={4}>
+                <Grid item xs={6} md={1}>
                   <FormControl component="fieldset" error={!!errors.color}>
                     <FormLabel component="legend">Status</FormLabel>
                     <Controller
@@ -437,7 +436,7 @@ export default function AddNewEventTypeDialog(props) {
                       rules={{ required: "Please select a Status" }}
                       defaultValue=""
                       render={({ field }) => (
-                        <RadioGroup {...field}>
+                        <RadioGroup {...field} sx={{ display: "flex" }}>
                           <FormControlLabel value={1} control={<Radio />} label="Active" />
                           <FormControlLabel value={0} control={<Radio />} label="Inactive" />
                         </RadioGroup>
@@ -449,7 +448,7 @@ export default function AddNewEventTypeDialog(props) {
               </Grid>
             </Container>
           </DialogContent>
-          <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
+          <DialogActions sx={{ display: "flex", justifyContent: "end" }}>
             <Button
               autoFocus
               onClick={handleClose}
