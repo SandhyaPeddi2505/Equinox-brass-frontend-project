@@ -38,7 +38,6 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
-  console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData);
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
   const { handleSubmit, control, setValue } = useForm({
@@ -82,10 +81,6 @@ const Roles = () => {
   }, []);
 
   const [selectRole, setRole] = useState();
-
-  useEffect(() => {
-    console.log("selectRole updated", selectRole);
-  }, [selectRole]);
 
   const [value, setValueN] = useState("");
   const searchValue = (event) => {
@@ -172,13 +167,9 @@ const Roles = () => {
     });
   };
 
-  useEffect(() => {
-    console.log("selectedPermissions", selectedPermissions);
-  }, [selectedPermissions]);
 
   const onSubmit = (data) => {
     const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
-    console.log("🖖 ~ file: index.jsx:180 ~ onSubmit ~ rolesData:", rolesData, selectRole, selectedPermissions);
 
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIDs: [...selectedPermissions] });
 
@@ -352,7 +343,6 @@ const Roles = () => {
                   onClick={() => {
                     setFormInputState(false);
                     setFormChipsState(false);
-                    console.log("Clicked cancel");
                   }}
                 >
                   Cancel
