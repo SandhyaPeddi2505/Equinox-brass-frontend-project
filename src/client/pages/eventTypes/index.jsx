@@ -29,6 +29,7 @@ const EventTypes = () => {
 
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
+  const eventTypesActiveData = eventTypesData.filter(word => word.isActive === 1);
 
   useEffect(() => {
     dispatch(fetchTypeDeteailsApiCall());
@@ -47,7 +48,6 @@ const EventTypes = () => {
   const handleClickOpen = () => {
     setOpen(!isOpen);
   };
-
   const handleSearchValue = (event) => {
     setSearchValue(event.target.value);
     const val = event.target.value;
@@ -234,8 +234,8 @@ const EventTypes = () => {
         />
       </Box>
       <Box mt={2}>
-        {eventTypesData ? (
-          <Table labelRowsPerPage={"Per"} rows={eventTypesData} columns={columns} rowRoute={eventTypesRoutes} />
+        {eventTypesActiveData ? (
+          <Table labelRowsPerPage={"Per"} rows={eventTypesActiveData} columns={columns} rowRoute={eventTypesRoutes} />
         ) : null}
       </Box>
       <ConfirmDialog open={isOpen} onClose={handleClickOpen} btnTxt="Yes" onSave={() => deleteRow(delID)}>
