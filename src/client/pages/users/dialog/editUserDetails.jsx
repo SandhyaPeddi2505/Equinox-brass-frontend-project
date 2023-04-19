@@ -109,7 +109,7 @@ export default function AddNewUserDialog(props) {
                 backgroundColor: (theme) => theme.palette.primary.contrastText
               }}
             >
-              <Typography variant="h6">Create new User</Typography>
+              <Typography variant="h6">Edit User Details</Typography>
             </DialogTitle>
             <hr></hr>
             <form onSubmit={handleSubmit(onSubmit, onError)}>

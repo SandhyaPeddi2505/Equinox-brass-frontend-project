@@ -10,9 +10,9 @@ import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
-const AddNewUserDialog = lazy(() => import("./addNewUser"));
-const EditUserDialog = lazy(() => import("./editUserDetails"));
-const DialogBox = lazy(() => import("./userDetails/detailsDialog"));
+const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
+const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
+const DialogBox = lazy(() => import("./dialog/userDetails"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
 const Users = () => {
