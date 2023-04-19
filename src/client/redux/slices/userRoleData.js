@@ -109,14 +109,15 @@ export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
       return response;
     });
   } else {
-    return apiCall({ url: `http://localhost:3000/rolesData/?roleName_like=${data}`, method: "GET", data }).then((response) => {
-      return response;
-    });
+    return apiCall({ url: `http://localhost:3000/rolesData/?roleName_like=${data}`, method: "GET", data }).then(
+      (response) => {
+        return response;
+      }
+    );
   }
 });
 
 export const createUserRolesData = createAsyncThunk("createRolesData", (data) => {
-  console.log(data, "shdhdhdh");
   return apiCall({ url: `http://localhost:3000/rolesData`, method: "POST", data }).then((response) => {
     return response;
   });
@@ -128,11 +129,11 @@ export const updateUserRolesData = createAsyncThunk("updateRolesData", (data) =>
   });
 });
 
-export const deleteUserRole = createAsyncThunk("deleteRole",(id) => {
-  return apiCall({ url: `http://localhost:3000/rolesData/${id}`, method: "DELETE"}).then((response) => {
+export const deleteUserRole = createAsyncThunk("deleteRole", (id) => {
+  return apiCall({ url: `http://localhost:3000/rolesData/${id}`, method: "DELETE" }).then((response) => {
     return response;
   });
-})
+});
 
 export const { registerUser, clearRegisterUser } = userRolesData.actions;
 

@@ -12,8 +12,6 @@ const SelectUnselectText = ({
   setFormChipsState,
   formChipsState
 }) => {
-  console.log("🖖 ~ file: index.jsx:15 ~ selectData:", selectData);
-  console.log("🖖 ~ file: index.jsx:15 ~ assignedData:", assignedData);
   const [checked, setChecked] = useState(formChipsState);
 
   // ALREADY SELECTED CHIPS DATA

@@ -38,7 +38,6 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
-  console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData);
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
   const { handleSubmit, control, setValue } = useForm({
@@ -82,7 +81,6 @@ const Roles = () => {
   }, []);
 
   const [selectRole, setRole] = useState();
-  // console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData, selectRole);
 
   useEffect(() => {
     console.log("selectRole updated", selectRole);
@@ -106,15 +104,7 @@ const Roles = () => {
 
   const getRole = (e) => {
     rolesData.map((item, index) => {
-      console.log("🖖 ~ file: index", typeof item.roleName, typeof e.target.outerText);
-      console.log(
-        "🖖 ~ file: index.jsx:108 ~ rolesData.map ~ item:",
-        item.roleName,
-        e.target.outerText,
-        item.roleName === e.target.outerText ? "true" : "fasle"
-      );
       if (e.target.outerText == item.roleName) {
-        console.log("🖖 ~ file: index.jsx:102 ~ getRole ~ getRole:", e.target.outerText, rolesData, item);
         setRole(item);
         setValue("roleName", item.roleName);
         setValue("roleDescription", item.roleDescription);
