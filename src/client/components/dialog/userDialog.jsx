@@ -54,7 +54,10 @@ export default function UserEditDialog(props) {
         <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <Grid container spacing={2}>
             <Grid item lg={4}>
-              <Paper variant="outlined" sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+              <Paper
+                variant="outlined"
+                sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, height: "100%" }}
+              >
                 <List>
                   <Typography
                     variant="h6"
@@ -104,6 +107,7 @@ export default function UserEditDialog(props) {
                         sx={{
                           borderColor: (theme) => theme.palette.button.main,
                           borderRadius: "4px",
+                          border: 1,
                           bgcolor: (theme) => theme.palette.button.contrastText,
                           color: (theme) => theme.palette.button.main,
                           borderWidth: "1px",

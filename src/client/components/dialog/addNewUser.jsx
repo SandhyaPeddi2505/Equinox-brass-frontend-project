@@ -109,7 +109,8 @@ export default function AddNewUserDialog(props) {
                 onClick={handleClose}
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
                 }}
               >
                 Cancel

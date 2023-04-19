@@ -24,7 +24,15 @@ const roles = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Paper
+            variant="outlined"
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.contrastText,
+              height: "100%",
+              maxHeight: "500px",
+              overflowY: "auto"
+            }}
+          >
             <List>
               <Box
                 sx={{
@@ -86,7 +94,51 @@ const roles = () => {
                 </IconButton>
               </ListItem>
             </List>
-
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around"
+              }}
+            >
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton disablePadding>Book a visit role</ListItemButton>
+              </ListItem>
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around"
+              }}
+            >
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton disablePadding>Book a visit role</ListItemButton>
+              </ListItem>
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around"
+              }}
+            >
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton disablePadding>Book a visit role</ListItemButton>
+              </ListItem>
+              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
             <List
               sx={{
                 display: "flex"
@@ -127,7 +179,13 @@ const roles = () => {
         <Grid item lg={8}>
           <Paper
             variant="outlined"
-            sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
+            sx={{
+              padding: "24px",
+              height: "100%",
+              maxHeight: "500px",
+              overflowY: "auto",
+              backgroundColor: (theme) => theme.palette.primary.contrastText
+            }}
           >
             <Box sx={{ marginBottom: "48px" }}>
               <Typography sx={{ fontWeight: "bold" }}>
