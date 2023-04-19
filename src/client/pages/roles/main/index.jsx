@@ -38,6 +38,7 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
+  console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData);
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
   const { handleSubmit, control, setValue } = useForm({
@@ -177,8 +178,9 @@ const Roles = () => {
 
   const onSubmit = (data) => {
     const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
+    console.log("🖖 ~ file: index.jsx:180 ~ onSubmit ~ rolesData:", rolesData, selectRole, selectedPermissions);
 
-    setRole({ roleName: data.roleName, roleDescription: data.roleDescription });
+    setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIDs: [...selectedPermissions] });
 
     const payload = {
       id: selRoleID,
@@ -332,6 +334,7 @@ const Roles = () => {
               assignedText={"Assigned Permission"}
               selectText={"Select Permissions"}
               assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
+              assignedData1={[ rolesData?.[0]?.accessIds, selectRole?.accessIds]}
               // selectData={userPermissions}
               selectData={userPermissions}
               addForm={true}

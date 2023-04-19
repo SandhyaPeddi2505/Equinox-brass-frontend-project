@@ -34,11 +34,8 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
-import { useSyncExternalStore } from "react";
-import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
-  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
   const dispatch = useDispatch();
   const { name } = user;
 

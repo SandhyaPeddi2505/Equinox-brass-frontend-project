@@ -12,6 +12,7 @@ const SelectUnselectText = ({
   setFormChipsState,
   formChipsState
 }) => {
+  console.log("🖖 ~ file: index.jsx:15 ~ assignedText:", assignedData, assignedData1);
   const [checked, setChecked] = useState(formChipsState);
 
   // ALREADY SELECTED CHIPS DATA
@@ -64,17 +65,18 @@ const SelectUnselectText = ({
           <Typography variant="h6" sx={{ mb: 3 }}>
             {assignedText}
           </Typography>
-          {selChips?.map((chip) => {
-            return (
-              <Chip
-                key={chip.key}
-                label={chip.value}
-                color="info"
-                onDelete={() => handleDelete(chip)}
-                sx={{ mr: 1, mb: 1 }}
-              />
-            );
-          })}
+          {selChips?.length>0 &&
+            selChips?.map((chip) => {
+              return (
+                <Chip
+                  key={chip.key}
+                  label={chip.value}
+                  color="info"
+                  onDelete={() => handleDelete(chip)}
+                  sx={{ mr: 1, mb: 1 }}
+                />
+              );
+            })}
 
           <Chip
             label={"Add New"}
