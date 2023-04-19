@@ -13,14 +13,9 @@ import {
   Select,
   Paper
 } from "@mui/material";
-// import { createTheme, ThemeProvider } from "@mui/material/styles";
 import DialogTitle from "@mui/material/DialogTitle";
-// import MUIRichTextEditor from "mui-rte";
 export default function AddLocation(props) {
   const handleClose = () => {};
-  // const save = (data) => {};
-
-  // const myTheme = createTheme({});
   return (
     <div>
       <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
@@ -98,11 +93,7 @@ export default function AddLocation(props) {
                   + Add Notes
                 </Button>
               </Grid>
-              <Grid item lg={12}>
-                {/* <ThemeProvider theme={myTheme}>
-                <MUIRichTextEditor label="Type something here..." onSave={save} inlineToolbar={true} />
-              </ThemeProvider> */}
-              </Grid>
+              <Grid item lg={12}></Grid>
             </Grid>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "right" }}>
