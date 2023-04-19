@@ -124,7 +124,11 @@ export default function UserEditDialog(props) {
             <Grid item lg={8}>
               <Paper
                 variant="outlined"
-                sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
+                sx={{
+                  padding: "24px",
+                  height: "100%",
+                  backgroundColor: (theme) => theme.palette.primary.contrastText
+                }}
               >
                 <Box sx={{ display: "flex", marginBottom: "12px" }}>
                   <Typography sx={{ paddingRight: "8px" }}>Location Name</Typography>

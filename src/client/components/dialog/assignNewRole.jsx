@@ -201,7 +201,10 @@ export default function AssignNewRole(props) {
                 autoFocus
                 sx={{
                   bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText
+                  color: (theme) => theme.palette.button.contrastText,
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
                 }}
               >
                 Proceed
