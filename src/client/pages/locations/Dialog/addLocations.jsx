@@ -70,7 +70,6 @@ const AddLocation = ({ isOpen, onClose }) => {
   };
 
   const handleStateChange = (event) => {
-    console.log(event);
     setStateId(event.target.value);
     dispatch(cityList(event.target.value));
   };
@@ -104,9 +103,7 @@ const AddLocation = ({ isOpen, onClose }) => {
     }
   });
   const onSubmit = (data) => {
-    console.log(data, muiInput);
     data.notes= muiInput;
-    console.log(data);
     setLoading(true);
     dispatch(createLocation(data))
       .unwrap()
@@ -221,7 +218,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                         <Select
                           value={value}
                           onChange={(value) => {
-                            console.log("Amogh  ", value);
                             onChange(value);
                             handleCountryChange(value);
                           }}

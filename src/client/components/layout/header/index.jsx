@@ -22,7 +22,6 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 
 import TranslateIcon from "@mui/icons-material/Translate";
 
-import { useSyncExternalStore } from "react";
 
 
 // import msal hook action
