@@ -108,26 +108,30 @@ export default function AddNewRoleDialog(props) {
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-            <TextFieldInput
-              isRequired
-              type={"text"}
-              control={control}
-              id="roleName"
-              label="Role Name"
-              variant="outlined"
-              fullWidth
-              sx={{ marginBottom: "12px" }}
-            />
-            <TextFieldInput
-              isRequired
-              type={"text"}
-              control={control}
-              id="roleDescription"
-              label="Role Description"
-              variant="outlined"
-              fullWidth
-              sx={{ marginTop: "12px" }}
-            />
+            <Box sx={{ marginBottom: "15px" }}>
+              <TextFieldInput
+                isRequired
+                type={"text"}
+                control={control}
+                id="roleName"
+                label="Role Name"
+                variant="outlined"
+                fullWidth
+                sx={{ marginBottom: "12px" }}
+              />
+            </Box>
+            <Box sx={{ marginBottom: "15px" }}>
+              <TextFieldInput
+                isRequired
+                type={"text"}
+                control={control}
+                id="roleDescription"
+                label="Role Description"
+                variant="outlined"
+                fullWidth
+                sx={{ marginTop: "12px" }}
+              />
+            </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "12px", marginTop: "24px" }}>
                 Assign Permissions

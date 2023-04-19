@@ -26,13 +26,13 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
     setChecked(false);
   }, [assignedData, selectData]);
 
-  useEffect(() => {
-    const onClickMethod = () => console.log("test");
+  // useEffect(() => {
+  //   const onClickMethod = () => console.log("test");
 
-    const btnAttr = { title: "Add New Permission", onClickMethod, isVisible: true };
+  //   const btnAttr = { title: "Add New Permission", onClickMethod, isVisible: true };
 
-    emitter.setHeaderButtonAttr(btnAttr);
-  }, []);
+  //   emitter.setHeaderButtonAttr(btnAttr);
+  // }, []);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));

@@ -30,6 +30,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import { showSnackBar } from "@redux/slices/global";
+import ConfirmDialog from "@components/dialog/confirmDialog";
 // import { set } from "lodash";
 
 import SelectUnselectChips from "@pages/selectUnselectChips";
@@ -57,6 +58,10 @@ const Roles = () => {
   const [formState, setFormState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const count = rolesData?.length;
+
+  //  DELETE DIALOGUE
+  const [isOpen, setIsOpen] = useState(false);
+  const [delID, setDelID] = useState(0);
 
   useEffect(() => {
     return () => {
@@ -100,31 +105,51 @@ const Roles = () => {
     // dispatch(getUserRolesData(e.target.outerText));
   };
 
+  const handleClickClose = (row) => {
+    setIsOpen(!isOpen);
+  };
+
   const handleDelete = (id) => {
-    console.log(id, "fromdelete");
     dispatch(deleteUserRole(id))
       .unwrap()
+
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
+
             message: "Role Delete Successfully!",
+
             type: "success"
           })
         );
+
         dispatch(getUserRolesData());
+
+        handleClickClose();
       })
+
       .catch((err) => {
         dispatch(
           showSnackBar({
             open: true,
+
             message: err.message,
+
             type: "error"
           })
         );
+
         dispatch(getUserRolesData());
+
+        handleClickClose();
       });
-    console.log(id, "handle delete");
+  };
+
+  const openConfirmDialog = (id) => {
+    setDelID(id);
+
+    setIsOpen(!isOpen);
   };
 
   const openDialog = () => {
@@ -272,7 +297,7 @@ const Roles = () => {
               />
             </List>
             {rolesData.length == 0 ? (
-              <h6>no data</h6>
+              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>No Data</Typography>
             ) : (
               rolesData.length &&
               rolesData?.map((role, index) => {
@@ -292,7 +317,7 @@ const Roles = () => {
                       </ListItemButton>
                     </ListItem>
                     <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                      <IconButton onClick={() => handleDelete(role.id)}>
+                      <IconButton onClick={() => openConfirmDialog(role.id)}>
                         <DeleteOutlinedIcon></DeleteOutlinedIcon>
                       </IconButton>
                     </ListItem>
@@ -351,7 +376,7 @@ const Roles = () => {
               selectData={userPermissions}
               addForm={true}
               setSelectedData={handleSelectPermission}
-              // setSelectedData={setSelectedPermissions}
+              // setSelectedData={set`SelectedPermissions}
             />
 
             {formState && (
@@ -385,6 +410,11 @@ const Roles = () => {
         // selectData={userPermissions}
         selectData={userPermissions}
       />
+      <ConfirmDialog open={isOpen} onClose={handleClickClose} btnTxt="Yes" onSave={() => handleDelete(delID)}>
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          Do you want to Delete this record?
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };
