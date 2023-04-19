@@ -94,51 +94,7 @@ const roles = () => {
                 </IconButton>
               </ListItem>
             </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around"
-              }}
-            >
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Book a visit role</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around"
-              }}
-            >
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Book a visit role</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around"
-              }}
-            >
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Book a visit role</ListItemButton>
-              </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
+
             <List
               sx={{
                 display: "flex"
