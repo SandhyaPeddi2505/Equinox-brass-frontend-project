@@ -203,7 +203,12 @@ const Roles = () => {
         <Grid item lg={4}>
           <Paper
             variant="outlined"
-            sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, height: "100%" }}
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.contrastText,
+              height: "100%",
+              maxHeight: "500px",
+              overflowY: "auto"
+            }}
           >
             <List>
               <Box
@@ -284,7 +289,13 @@ const Roles = () => {
         <Grid item lg={8}>
           <Paper
             variant="outlined"
-            sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
+            sx={{
+              padding: "24px",
+              height: "100%",
+              maxHeight: "500px",
+              overflowY: "auto",
+              backgroundColor: (theme) => theme.palette.primary.contrastText
+            }}
           >
             {rolesData.length > 0 && (
               <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>

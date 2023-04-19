@@ -105,7 +105,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         borderBottom: "1px solid #eee"
       }}
     >
-      <Container maxWidth="false" p={0}>
+      <Container maxWidth="false">
         <Toolbar disableGutters>
           <IconButton
             color="inherit"
@@ -116,7 +116,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             <MenuRounded />
           </IconButton>
-          <Box ml={"40px"} sx={{ display: "flex", alignItems: "center" }}>
+          <Box ml={"16px"} sx={{ display: "flex", alignItems: "center" }}>
             <Typography
               mr={2}
               component="span"
@@ -133,7 +133,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{ color: (theme) => theme.palette.secondary.main }}
                 component={"span"}
               >
-                <IconButton p={0}>
+                <IconButton sx={{ paddingLeft: "0" }}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
                 Dallas Market Place
@@ -200,7 +200,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   color: (theme) => theme.palette.button.contrastText,
                   display: headerBtnAttr?.isVisible ? "block" : "none",
                   marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                  marginRight: { lg: "76px", md: "4px", sm: "4px" }
+                  marginRight: { lg: "0", md: "4px", sm: "4px" }
                 }}
               >
                 + {headerBtnAttr?.title}
