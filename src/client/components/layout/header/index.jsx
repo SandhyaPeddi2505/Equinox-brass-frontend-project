@@ -34,8 +34,11 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
+import { useSyncExternalStore } from "react";
+import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
   const dispatch = useDispatch();
   const { name } = user;
 
@@ -119,6 +122,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           <Box ml={"40px"} sx={{ display: "flex", alignItems: "center" }}>
             <Typography
               mr={2}
+              component="span"
               sx={{
                 display: { xs: "none", md: "block", fontWeight: 600 },
                 color: (theme) => theme.palette.header.contrastText
@@ -179,7 +183,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               {languages.map(({ name, action }) => (
                 <MenuItem key={name} onClick={action}>
-                  <Typography textAlign="center">{name}</Typography>
+                  <Typography component="span" textAlign="center">
+                    {name}
+                  </Typography>
                 </MenuItem>
               ))}
             </Menu>

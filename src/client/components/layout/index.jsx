@@ -48,12 +48,6 @@ export default function BaseLayout({ children }) {
 
   return (
     <>
-      <Header
-        IsHidden={IsHidden}
-        user={user}
-        handleDrawerToggle={handleDrawerToggle}
-        sx={{ marginRight: { sm: "12px", md: "12px", lg: "100px" } }}
-      />
       <Box sx={{ display: "flex" }}>
         <Sidebar
           IsHidden={IsHidden}
@@ -67,10 +61,16 @@ export default function BaseLayout({ children }) {
             flexGrow: 1,
             height: "100vh",
             backgroundColor: (theme) => theme.palette.background.default,
-            marginRight: { sm: "12px", md: "12px", lg: "100px" },
+            paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
             overflowY: "auto"
           }}
         >
+          <Header
+            IsHidden={IsHidden}
+            user={user}
+            handleDrawerToggle={handleDrawerToggle}
+            sx={{ paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
+          />
           {IsHidden && showRender && children}
           {!IsHidden && (
             <>
