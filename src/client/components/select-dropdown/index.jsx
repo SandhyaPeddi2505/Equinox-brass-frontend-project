@@ -13,7 +13,7 @@ const SelectDropdown = ({ id, type, label, control, options }) => {
       render={({ field: { onChange, value }, fieldState: { error } }) => (
         <TextField
           id="outlined-select-currency"
-          sx={{ minWidth: "350px" }}
+          sx={{ minWidth: "100%" }}
           select
           onChange={onChange}
           error={!!error}
@@ -23,7 +23,7 @@ const SelectDropdown = ({ id, type, label, control, options }) => {
         >
           {options &&
             options.map((option) => (
-              <MenuItem key={option.key} value={option.value} sx={{ minWidth: "350px" }}>
+              <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
                 {option.label}
               </MenuItem>
             ))}

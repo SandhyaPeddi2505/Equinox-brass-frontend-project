@@ -11,6 +11,7 @@ import { emitter } from "@utils/emitter";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./addNewUser"));
+const EditUserDialog = lazy(() => import("./editUserDetails"));
 const DialogBox = lazy(() => import("./userDetails/detailsDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
@@ -54,7 +55,7 @@ const Users = () => {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT){
       setIsEdit(!isEdit);
-      setOpenCreate(!openCreate);
+      // setOpenCreate(!openCreate)
     }
   };
   const columns = [
@@ -154,8 +155,8 @@ const Users = () => {
     },
     {
       field: "actions",
-      headerAlign: "center",
-      align: "center",
+      headerAlign: "left",
+      align: "left",
       headerName: "Actions",
       width: 120,
       renderCell: (params) => {
@@ -213,6 +214,9 @@ const Users = () => {
   const handleCreate = () => {
     setOpenCreate(!openCreate);
   };
+  const closeEdit = () =>{
+    setIsEdit(!isEdit);
+  }
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
@@ -257,7 +261,7 @@ const Users = () => {
         />
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-      <AddNewUserDialog isEdit={isEdit} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
+      <AddNewUserDialog data={rowRecord}  setRowRecord={setRowRecord} isEdit={isEdit} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={closeDialog}
@@ -268,6 +272,7 @@ const Users = () => {
           Do you want to Delete this user?
         </Box>
       </ConfirmDialog>
+      <EditUserDialog open={isEdit} onClose={closeEdit} data={rowRecord} />
       <DialogBox open={isDetailsDialogOpen} onClose={closeDetails} data={rowRecord} />
     </>
   );

@@ -38,6 +38,7 @@ export default function AddNewUserDialog(props) {
   const handleDelete = () => { };
 
   const handleClose = () => {
+    reset();
     props.close();
   };
 
