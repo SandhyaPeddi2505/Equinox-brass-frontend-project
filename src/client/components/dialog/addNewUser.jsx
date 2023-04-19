@@ -30,14 +30,14 @@ export default function AddNewUserDialog(props) {
           <Grid item lg={3}>
             <List>
               <ListItem>
-                <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                <ListItemButton sx={{ p: 0, borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
                   <img src={addNewUserImg} alt="dashboard-icon" height="154" />
                 </ListItemButton>
               </ListItem>
             </List>
             <List>
               <ListItem sx={{ color: (theme) => theme.palette.header.contrastText }}>
-                <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                <ListItemButton sx={{ p:0, borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
                   Assign Location & Roles
                 </ListItemButton>
               </ListItem>

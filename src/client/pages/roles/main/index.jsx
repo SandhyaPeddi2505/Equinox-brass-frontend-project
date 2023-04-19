@@ -43,8 +43,8 @@ const Roles = () => {
 
   const { handleSubmit, control, setValue } = useForm({
     defaultValues: {
-      roleName: rolesData?.[0]?.roleName,
-      roleDescription: rolesData?.[0]?.roleDescription
+      roleName: "",
+      roleDescription: ""
     },
     values: {
       roleName: rolesData?.[0]?.roleName,
@@ -112,7 +112,6 @@ const Roles = () => {
   const handleDelete = (id) => {
     dispatch(deleteUserRole(id))
       .unwrap()
-
       .then((resp) => {
         dispatch(
           showSnackBar({
@@ -128,7 +127,6 @@ const Roles = () => {
 
         handleClickClose();
       })
-
       .catch((err) => {
         dispatch(
           showSnackBar({
@@ -160,75 +158,24 @@ const Roles = () => {
   };
 
   const handleSelectPermission = (obj) => {
-    console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", obj);
     setSelectedPermissions((prevSelectedPermissions) => {
-      // console.log(
-      //   "🖖 ~ file: index.jsx:116 ~ setSelectedPermissions ~ prevSelectedPermission:",
-      //   prevSelectedPermissions,
-      //   obj
-      // );
-      // if (prevSelectedPermissions.includes(obj)) {
-      //   console.log("in if")
-      //   return prevSelectedPermissions.filter((chip) => chip !== obj);
-      // } else {
-      //   console.log("in if else")
-      //   return [...prevSelectedPermissions, obj];
-      // }
       return [...obj];
     });
   };
-
-  // const handleSelectPermission = (obj) => {
-  //   console.log("🖖 ~ file: index.jsx:115 ~ handleSelectPermission ~ obj:", obj);
-  //   // setSelectedPermissions((selectedPermissions) => [...selectedPermissions, obj]);
-
-  //   // const exists = selectedPermissions.some((item) => item.key === obj.key && item.value === obj.value);
-  //   // console.log("🖖 ~ file: index.jsx:119 ~ handleSelectPermission ~ exists:", exists);
-
-  //   // If the object does not exist in the array, update the state
-  //   // if (!exists) {
-  //   //   setSelectedPermissions((prevArray) => [...prevArray, obj]);
-  //   // }
-
-  //   const index = selectedPermissions.findIndex((item) => item.key === obj.key && item.value === obj.value);
-  //   console.log("🖖 ~ file: index.jsx:127 ~ handleSelectPermission ~ index:", index);
-
-  //   if (index !== -1) {
-  //     // If the object exists, remove it from the state array
-  //     const newArray = selectedPermissions.filter((item) => item.key !== obj.key || item.value !== obj.value);
-  //     console.log("🖖 ~ file: index.jsx:132 ~ handleSelectPermission ~ newArray:", newArray);
-  //     setSelectedPermissions(newArray);
-  //   }
-
-  //   // Add the new object to the state array
-  //   setSelectedPermissions((prevArray) => [...prevArray, obj]);
-  // };
 
   useEffect(() => {
     console.log("selectedPermissions", selectedPermissions);
   }, [selectedPermissions]);
 
   const onSubmit = (data) => {
-    // var accessIDs = isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds;
-    var selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
-
-    // console.log("🖖 ~ file: index.jsx:116 ~ onSubmit ~ accessIDs:", accessIDs);
-    // // if (isUndefined(selectedPermissions)) {
-    // accessIDs = accessIDs.map((x) => [...x, selectedPermissions]);
-    // // }
-    // console.log(selectedPermissions, accessIDs, data);
-    console.log(data, "data from form", selRoleID);
-    // console.log(accessIDs, "accesssids");
-    console.log(selectedPermissions, "selected permissions");
+    const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
 
     const payload = {
       id: selRoleID,
       roleName: data.roleName,
       roleDescription: data.roleDescription,
-      // ids: [...accessIDs, ...selectedPermissions]
       accessIds: [...selectedPermissions]
     };
-    console.log(payload, "?????????????????");
 
     dispatch(updateUserRolesData(payload))
       .unwrap()
@@ -250,7 +197,10 @@ const Roles = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Paper
+            variant="outlined"
+            sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, height: "100%" }}
+          >
             <List>
               <Box
                 sx={{
@@ -312,7 +262,7 @@ const Roles = () => {
                     <ListItem
                       sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
                     >
-                      <ListItemButton onClick={getRole} disablePadding>
+                      <ListItemButton onClick={getRole} p={0}>
                         {role.roleName}
                       </ListItemButton>
                     </ListItem>
@@ -328,9 +278,6 @@ const Roles = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
-          {/* <Button variant="outlined" onClick={openDialog}>
-            Primary
-          </Button> */}
           <Paper
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
