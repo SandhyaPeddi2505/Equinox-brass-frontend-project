@@ -13,6 +13,8 @@ import searchMemberReducers from "@redux/slices/searchMember";
 import globalReducer from "@redux/slices/global";
 import calendarReducers from "@redux/slices/calendarSlice"
 import locationsSlice from "@redux/slices/locations.slice"
+import EventTypeReducers from "@redux/slices/eventTypeSlice"
+
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -27,6 +29,7 @@ export const reducers = combineReducers({
   searchInfo: searchInfoReducers,
   searchMember: searchMemberReducers,
   globalReducer,
+  eventTypeReducer:EventTypeReducers,
   ...cycleAndBookableReducers
 });
 

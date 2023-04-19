@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Box, TextField } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
+import { emitter } from "@utils/emitter";
 
 import { getListData, deleteMemberData } from "@redux/slices/sampleCRUD";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -23,6 +24,20 @@ const MemberAccess = () => {
     return () => {
       dispatch(getListData());
     };
+  }, []);
+
+  useEffect(() => {
+    const onClickMethod = () => {
+      console.log("test");
+    };
+
+    const btnAttr = {
+      title: "Add New Permission",
+      onClickMethod,
+      isVisible: true
+    };
+
+    emitter.setHeaderButtonAttr(btnAttr);
   }, []);
 
   const listDataFormated = listData.data.map((o) => ({ ...o, dob: getDateTime(new Date(o.dob)) }));

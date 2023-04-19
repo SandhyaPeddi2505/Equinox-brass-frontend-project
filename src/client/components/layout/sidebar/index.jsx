@@ -54,12 +54,10 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
   const drawer = () => {
     return (
       <>
-        <Toolbar />
-        <Divider />
         <List>
           <ListItem sx={{ justifyContent: "center" }}>
             <Box sx={{ maxWidth: { xs: "14rem", md: "18rem" } }}>
-              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "4rem", width: "44px" }} />
+              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "36px", width: "44px", marginBottom: "36px" }} />
             </Box>
           </ListItem>
         </List>
@@ -70,28 +68,28 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={dashboardIcon} alt="dashboard-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={schedulerIcon} alt="scheduler-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
-          <ListItem disablePadding>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={servicesIcon} alt="services-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
         </List>
         <List>
           <ListItem>
-            <ListItemButton disablePadding sx={{ justifyContent: "center" }}>
+            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
               <img src={equipmentIcon} alt="equipment-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>

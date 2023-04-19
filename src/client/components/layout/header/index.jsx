@@ -24,7 +24,6 @@ import TranslateIcon from "@mui/icons-material/Translate";
 
 import { useSyncExternalStore } from "react";
 
-import { emitter } from "@utils/emitter";
 
 // import msal hook action
 import { triggerLogout } from "@config/msal-auth";
@@ -34,6 +33,8 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
+import { useSyncExternalStore } from "react";
+import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const dispatch = useDispatch();
@@ -105,7 +106,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         borderBottom: "1px solid #eee"
       }}
     >
-      <Container maxWidth="false" p={0}>
+      <Container maxWidth="false">
         <Toolbar disableGutters>
           <IconButton
             color="inherit"
@@ -116,9 +117,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             <MenuRounded />
           </IconButton>
-          <Box ml={"40px"} sx={{ display: "flex", alignItems: "center" }}>
+          <Box ml={"16px"} sx={{ display: "flex", alignItems: "center" }}>
             <Typography
               mr={2}
+              component="span"
               sx={{
                 display: { xs: "none", md: "block", fontWeight: 600 },
                 color: (theme) => theme.palette.header.contrastText
@@ -179,7 +181,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             >
               {languages.map(({ name, action }) => (
                 <MenuItem key={name} onClick={action}>
-                  <Typography textAlign="center">{name}</Typography>
+                  <Typography component="span" textAlign="center">
+                    {name}
+                  </Typography>
                 </MenuItem>
               ))}
             </Menu>
@@ -197,7 +201,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   color: (theme) => theme.palette.button.contrastText,
                   display: headerBtnAttr?.isVisible ? "block" : "none",
                   marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                  marginRight: { lg: "76px", md: "4px", sm: "4px" }
+                  marginRight: { lg: "0", md: "4px", sm: "4px" }
                 }}
               >
                 + {headerBtnAttr?.title}
