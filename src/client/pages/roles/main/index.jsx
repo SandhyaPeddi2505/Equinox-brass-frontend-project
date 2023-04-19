@@ -33,13 +33,12 @@ import { showSnackBar } from "@redux/slices/global";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 // import { set } from "lodash";
 
-import SelectUnselectChips from "@pages/selectUnselectChips";
+import SelectUnselectChips from "@components/selectUnselectChips";
 
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
-  console.log("🖖 ~ file: index.jsx:36 ~ Roles ~ userPermissions:", rolesData);
 
   const { handleSubmit, control, setValue } = useForm({
     defaultValues: {
@@ -55,7 +54,8 @@ const Roles = () => {
   const [open, setOpen] = useState(false);
 
   // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
-  const [formState, setFormState] = useState(false);
+  const [formInputState, setFormInputState] = useState(false);
+  const [formChipsState, setFormChipsState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const count = rolesData?.length;
 
@@ -92,6 +92,11 @@ const Roles = () => {
       dispatch(getUserRolesData());
     }
   };
+
+  // // UPDATES CHIPS EDIT STATE FROM FORM
+  // const handleSetFormState = (inputState, chipState) => {
+  //   setFormState({ inputEdit: inputState || formState.inputEdit, chipsEdit: chipState || formState.chipsEdit });
+  // };
 
   const getRole = (e) => {
     rolesData.map((item, index) => {
@@ -187,9 +192,10 @@ const Roles = () => {
             type: "success"
           })
         );
-        setFormState(false);
         dispatch(getUserPermissions());
         dispatch(getUserRolesData());
+        setFormInputState(false);
+        setFormChipsState(false);
       });
   };
 
@@ -282,10 +288,10 @@ const Roles = () => {
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
-            <Box sx={{ marginBottom: "48px", display: formState ? "none" : "block" }}>
+            <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
               <Typography sx={{ fontWeight: "bold" }}>
                 {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
-                <IconButton sx={{ ml: 4 }} onClick={() => setFormState(!formState)}>
+                <IconButton sx={{ ml: 4 }} onClick={() => setFormInputState(true)}>
                   <EditIcon />
                 </IconButton>
               </Typography>
@@ -294,7 +300,7 @@ const Roles = () => {
               </Typography>
             </Box>
 
-            <Box component="div" sx={{ mt: 2, textAlign: "center", display: formState ? "block" : "none" }}>
+            <Box component="div" sx={{ mt: 2, textAlign: "center", display: formInputState ? "block" : "none" }}>
               <form onSubmit={handleSubmit(onSubmit)}>
                 {/* <Container> */}
                 <Grid container spacing={3}>
@@ -323,10 +329,11 @@ const Roles = () => {
               selectData={userPermissions}
               addForm={true}
               setSelectedData={handleSelectPermission}
+              setFormChipsState={setFormChipsState}
               // setSelectedData={set`SelectedPermissions}
             />
 
-            {formState && (
+            {(formInputState || formChipsState) && (
               <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
                 <Button color="info" variant="outlined" onClick={handleSubmit(onSubmit)}>
                   Save Changes
@@ -337,7 +344,10 @@ const Roles = () => {
                   sx={{
                     ml: 2
                   }}
-                  onClick={() => setFormState(false)}
+                  onClick={() => {
+                    setFormInputState(false);
+                    setFormChipsState(false);
+                  }}
                 >
                   Cancel
                 </Button>

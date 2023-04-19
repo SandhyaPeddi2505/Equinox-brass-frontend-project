@@ -2,7 +2,15 @@ import React, { useState, useEffect } from "react";
 import { Chip, Fade, Paper, Typography } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 
-const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData, setSelectedData, addForm }) => {
+const SelectUnselectText = ({
+  assignedText,
+  selectText,
+  assignedData,
+  selectData,
+  setSelectedData,
+  addForm,
+  setFormChipsState
+}) => {
   const [checked, setChecked] = useState(false);
 
   // ALREADY SELECTED CHIPS DATA
@@ -12,7 +20,7 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
 
   useEffect(() => {
     setSelChips(assignedData);
-    setChips(selectData)
+    setChips(selectData);
     setChecked(false);
   }, [assignedData, selectData]);
 
@@ -28,7 +36,10 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
     }
   }, [selChips]);
 
-  const handleClick = () => setChecked(!checked);
+  const handleClick = () => {
+    setChecked(!checked);
+    // console.log("aa")
+  };
 
   const handleAddChip = (newChip, idx) => {
     const updatedChipsData = chips.map((chip) =>

@@ -130,7 +130,6 @@ export const updateUserRolesData = createAsyncThunk("updateRolesData", (data) =>
 
 export const deleteUserRole = createAsyncThunk("deleteRole",(id) => {
   return apiCall({ url: `http://localhost:3000/rolesData/${id}`, method: "DELETE"}).then((response) => {
-    console.log(response,"from delete");
     return response;
   });
 })
