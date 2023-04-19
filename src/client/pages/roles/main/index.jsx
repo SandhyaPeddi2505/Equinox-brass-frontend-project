@@ -354,11 +354,23 @@ const Roles = () => {
               // setSelectedData={setSelectedPermissions}
             />
 
-            <Toolbar sx={{ justifyContent: "flex-end", display: formState ? "block" : "none", mt: 5 }}>
-              <Button color="info" variant="outlined" onClick={handleSubmit(onSubmit)}>
-                Save Changes
-              </Button>
-            </Toolbar>
+            {formState && (
+              <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
+                <Button color="info" variant="outlined" onClick={handleSubmit(onSubmit)}>
+                  Save Changes
+                </Button>
+                <Button
+                  color="info"
+                  type="button"
+                  sx={{
+                    ml: 2
+                  }}
+                  onClick={() => setFormState(false)}
+                >
+                  Cancel
+                </Button>
+              </Toolbar>
+            )}
           </Paper>
         </Grid>
       </Grid>

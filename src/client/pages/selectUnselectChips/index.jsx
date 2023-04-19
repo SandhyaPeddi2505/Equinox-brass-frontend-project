@@ -90,7 +90,7 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
                 label={chip.value}
                 color="info"
                 onDelete={() => handleDelete(chip)}
-                sx={{ mr: 1, mb: 1 }}
+                sx={{ mr: 1, mb: 1   }}
               />
             );
           })}
@@ -120,7 +120,7 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
                 variant={chip.selected ? "" : "outlined"}
                 // variant={selectedData1[idx] == true ? "" : "outlined"}
                 onClick={() => handleAddChip(chip, idx)}
-                sx={{ mr: 1, mb: 1 }}
+                sx={{ mr: 1, mb: 1,  }}
               />
             );
           })}
