@@ -395,24 +395,7 @@ export default function EditEventTypeDialog(props) {
                         )}
                       />
                     </Grid>
-                    <Grid item xs={6} md={4}>
-                      <FormControl component="fieldset" error={!!errors.color}>
-                        <FormLabel component="legend">Status</FormLabel>
-                        <Controller
-                          name="status"
-                          control={control}
-                          rules={{ required: "Please select a Status" }}
-                          defaultValue=""
-                          render={({ field }) => (
-                            <RadioGroup {...field}>
-                              <FormControlLabel value={1} control={<Radio />} label="Active" />
-                              <FormControlLabel value={0} control={<Radio />} label="Inactive" />
-                            </RadioGroup>
-                          )}
-                        />
-                        {errors.status && <p>{errors.status.message}</p>}
-                      </FormControl>
-                    </Grid>
+
                   </Grid>
                 </Container>
               </DialogContent>
