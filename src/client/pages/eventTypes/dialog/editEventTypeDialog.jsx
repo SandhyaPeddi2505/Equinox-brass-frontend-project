@@ -5,6 +5,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { useForm, Controller } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTypeDeteailsApiCall, editTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
+import { EVENT_TYPE_VALIDATION } from "@config/app-config";
 
 export default function EditEventTypeDialog(props) {
   const { editDialogopen, edithandleClose } = props;
@@ -50,7 +51,7 @@ export default function EditEventTypeDialog(props) {
       remarks: data.remarks,
       isActive: parseInt(data.status),
       orgClientId: 1,
-      createdOn: "2023-01-29T00:00:00.000+00:00",
+      createdOn: null,
       modifiedOn: null,
       createdBy: 1,
       modifiedBy: null,
@@ -107,8 +108,8 @@ export default function EditEventTypeDialog(props) {
                         name="name"
                         control={control}
                         rules={{
-                          required: "Event Type Name is required",
-                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Type" }
+                          required:EVENT_TYPE_VALIDATION.name,
+                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.namePattern }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -130,8 +131,8 @@ export default function EditEventTypeDialog(props) {
                         name="display_name"
                         control={control}
                         rules={{
-                          required: "Display Name is required",
-                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Display Name" }
+                          required:EVENT_TYPE_VALIDATION.displayName,
+                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.displayNamePattern }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -152,8 +153,8 @@ export default function EditEventTypeDialog(props) {
                         name="event_service_type"
                         control={control}
                         rules={{
-                          required: "Event Service Type is required",
-                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Service Type" }
+                          required: EVENT_TYPE_VALIDATION.event_service_type,
+                          pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.event_service_typePattern }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -174,9 +175,9 @@ export default function EditEventTypeDialog(props) {
                         name="description"
                         control={control}
                         rules={{
-                          required: "Description is required",
-                          minLength: { value: 10, message: "Description must be at least 10 characters long" },
-                          maxLength: { value: 200, message: "Description cannot exceed 200 characters" }
+                          required: EVENT_TYPE_VALIDATION.description,
+                          minLength: { value: 10, message: EVENT_TYPE_VALIDATION.descriptionMinLength},
+                          maxLength: { value: 200, message:EVENT_TYPE_VALIDATION.descriptionMaxLength}
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -197,9 +198,9 @@ export default function EditEventTypeDialog(props) {
                         name="remarks"
                         control={control}
                         rules={{
-                          required: "Remarks is required",
-                          minLength: { value: 5, message: "Remarks must be at least 5 characters long" },
-                          maxLength: { value: 100, message: "Remarks cannot exceed 100 characters" }
+                          required: EVENT_TYPE_VALIDATION.remarks,
+                          minLength: { value: 5, message: EVENT_TYPE_VALIDATION.remarksMinLength },
+                          maxLength: { value: 100, message: EVENT_TYPE_VALIDATION.remarksMaxLength }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -220,9 +221,9 @@ export default function EditEventTypeDialog(props) {
                         name="instructions"
                         control={control}
                         rules={{
-                          required: "Instructions is required",
-                          minLength: { value: 5, message: "Instructions must be at least 5 characters long" },
-                          maxLength: { value: 100, message: "Instructions cannot exceed 100 characters" }
+                          required: EVENT_TYPE_VALIDATION,
+                          minLength: { value: 5, message:EVENT_TYPE_VALIDATION.instructionsMinLength},
+                          maxLength: { value: 100, message:EVENT_TYPE_VALIDATION.instructionstMaxLength}
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -243,10 +244,10 @@ export default function EditEventTypeDialog(props) {
                         name="prepTime"
                         control={control}
                         rules={{
-                          required: "Prep Time is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                          minLength: { value: 1, message: "Prep Time must be at least 1 " },
-                          maxLength: { value: 2, message: "Prep Time cannot exceed 99 " }
+                          required: EVENT_TYPE_VALIDATION.prepTime,
+                          pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.prepTimePattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.prepTimeMinLength },
+                          maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.prepTimetMaxLength}
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -268,10 +269,10 @@ export default function EditEventTypeDialog(props) {
                         name="cleanUpTime"
                         control={control}
                         rules={{
-                          required: "Clean UP Time is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                          minLength: { value: 1, message: "Clean UP Time must be at least 0 " },
-                          maxLength: { value: 2, message: "Clean UP Time cannot exceed 99 " }
+                          required: EVENT_TYPE_VALIDATION.cleanUpTime,
+                          pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.cleanUpTimePattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.cleanUpTimeMinLength },
+                          maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.cleanUpTimetMaxLength }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -293,10 +294,10 @@ export default function EditEventTypeDialog(props) {
                         name="minClient"
                         control={control}
                         rules={{
-                          required: "Min Client is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                          minLength: { value: 1, message: "Min Client must be at least 0 " },
-                          maxLength: { value: 2, message: "Min Client cannot exceed 99 " }
+                          required: EVENT_TYPE_VALIDATION.minClient,
+                          pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.minClientPattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.minClientMinLength },
+                          maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.minClientMaxLength}
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -318,10 +319,10 @@ export default function EditEventTypeDialog(props) {
                         name="maxClient"
                         control={control}
                         rules={{
-                          required: "Max Client is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                          minLength: { value: 1, message: "Max Client must be at least 0 " },
-                          maxLength: { value: 2, message: "Max Client cannot exceed 99 " }
+                          required: EVENT_TYPE_VALIDATION.maxClient,
+                          pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.maxClientPattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.maxClientMinLength },
+                          maxLength: { value: 2, message:EVENT_TYPE_VALIDATION.maxClientMaxLength }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -343,10 +344,10 @@ export default function EditEventTypeDialog(props) {
                         name="duration"
                         control={control}
                         rules={{
-                          required: "Duration is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                          minLength: { value: 1, message: "Duration must be at least 0 " },
-                          maxLength: { value: 2, message: "Duration cannot exceed 99 " }
+                          required:EVENT_TYPE_VALIDATION.duration,
+                          pattern: { value: /^[0-9.]+$/, message:EVENT_TYPE_VALIDATION.durationPattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.durationMinLength },
+                          maxLength: { value: 2, message:EVENT_TYPE_VALIDATION.durationtMaxLength}
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -369,10 +370,10 @@ export default function EditEventTypeDialog(props) {
                         name="basePrice"
                         control={control}
                         rules={{
-                          required: "Base Price is required",
-                          pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-999)" },
-                          minLength: { value: 1, message: "Base Price must be at least 0 " },
-                          maxLength: { value: 3, message: "Base Price cannot exceed 999 " }
+                          required: EVENT_TYPE_VALIDATION.basePrice,
+                          pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.basePricePattern },
+                          minLength: { value: 1, message: EVENT_TYPE_VALIDATION.basePriceMinLength },
+                          maxLength: { value: 3, message:EVENT_TYPE_VALIDATION.basePriceMaxLength }
                         }}
                         defaultValue=""
                         render={({ field }) => (

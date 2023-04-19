@@ -1,6 +1,5 @@
 import React, { useEffect, lazy, useState } from "react";
 import { TextField, Box, FormControlLabel, IconButton } from "@mui/material";
-
 import { eventTypesRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import {

@@ -15,6 +15,9 @@ import { useTheme } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { addTypeDeteailsApiCall, fetchTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
+import { EVENT_TYPE_VALIDATION } from "@config/app-config";
+
+
 
 export default function AddNewEventTypeDialog(props) {
   const { open, handleClose } = props;
@@ -94,8 +97,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="name"
                     control={control}
                     rules={{
-                      required: " Name is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Name" }
+                      required:EVENT_TYPE_VALIDATION.name,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.namePattern }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -117,8 +120,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="display_name"
                     control={control}
                     rules={{
-                      required: "Display Name is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Display Name" }
+                      required:EVENT_TYPE_VALIDATION.displayName,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.displayNamePattern }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -140,10 +143,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="basePrice"
                     control={control}
                     rules={{
-                      required: "Base Price is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-999)" },
-                      minLength: { value: 1, message: "Base Price must be at least 0 " },
-                      maxLength: { value: 3, message: "Base Price cannot exceed 999 " }
+                      required: EVENT_TYPE_VALIDATION.basePrice,
+                      pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.basePricePattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.basePriceMinLength },
+                      maxLength: { value: 3, message:EVENT_TYPE_VALIDATION.basePriceMaxLength }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -165,10 +168,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="minClient"
                     control={control}
                     rules={{
-                      required: "Min Client is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Min Client must be at least 0 " },
-                      maxLength: { value: 2, message: "Min Client cannot exceed 99 " }
+                      required: EVENT_TYPE_VALIDATION.minClient,
+                      pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.minClientPattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.minClientMinLength },
+                      maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.minClientMaxLength}
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -190,10 +193,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="maxClient"
                     control={control}
                     rules={{
-                      required: "Max Client is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Max Client must be at least 0 " },
-                      maxLength: { value: 2, message: "Max Client cannot exceed 99 " }
+                      required: EVENT_TYPE_VALIDATION.maxClient,
+                      pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.maxClientPattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.maxClientMinLength },
+                      maxLength: { value: 2, message:EVENT_TYPE_VALIDATION.maxClientMaxLength }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -215,8 +218,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="event_service_type"
                     control={control}
                     rules={{
-                      required: "Event Service Type is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Service Type" }
+                      required: EVENT_TYPE_VALIDATION.event_service_type,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.event_service_typePattern }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -237,8 +240,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="eventCategory"
                     control={control}
                     rules={{
-                      required: "event Category is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Category" }
+                      required:EVENT_TYPE_VALIDATION.eventCategory,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message:EVENT_TYPE_VALIDATION.eventCategoryPattern }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -259,8 +262,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="eventSubCategory"
                     control={control}
                     rules={{
-                      required: "Event SubCategory is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event SubCategory" }
+                      required: EVENT_TYPE_VALIDATION.eventSubCategory,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.eventSubCategoryPattern}
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -281,8 +284,8 @@ export default function AddNewEventTypeDialog(props) {
                     name="evetClassification"
                     control={control}
                     rules={{
-                      required: " Event Classification is required",
-                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: "Invalid Event Classification" }
+                      required: EVENT_TYPE_VALIDATION.evetClassification,
+                      pattern: { value: /[a-zA-Z]+([\s][a-zA-Z]+)*/, message: EVENT_TYPE_VALIDATION.evetClassificationPattern }
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -303,10 +306,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="prepTime"
                     control={control}
                     rules={{
-                      required: "Preparation Time is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Preparation Time must be at least 1 " },
-                      maxLength: { value: 2, message: "Preparation Time cannot exceed 99 " }
+                      required: EVENT_TYPE_VALIDATION.prepTime,
+                      pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.prepTimePattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.prepTimeMinLength },
+                      maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.prepTimetMaxLength}
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -328,10 +331,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="duration"
                     control={control}
                     rules={{
-                      required: "Duration is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Duration must be at least 0 " },
-                      maxLength: { value: 2, message: "Duration cannot exceed 99 " }
+                      required:EVENT_TYPE_VALIDATION.duration,
+                      pattern: { value: /^[0-9.]+$/, message:EVENT_TYPE_VALIDATION.durationPattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.durationMinLength },
+                      maxLength: { value: 2, message:EVENT_TYPE_VALIDATION.durationtMaxLength}
                     }}
                     defaultValue=""
                     render={({ field }) => (
@@ -353,10 +356,10 @@ export default function AddNewEventTypeDialog(props) {
                     name="cleanUpTime"
                     control={control}
                     rules={{
-                      required: "Cleanup Time is required",
-                      pattern: { value: /^[0-9.]+$/, message: "Enter inbetween (0-99)" },
-                      minLength: { value: 1, message: "Cleanup Time  must be at least 0 " },
-                      maxLength: { value: 2, message: "Cleanup Time cannot exceed 99 " }
+                      required: EVENT_TYPE_VALIDATION.cleanUpTime,
+                      pattern: { value: /^[0-9.]+$/, message: EVENT_TYPE_VALIDATION.cleanUpTimePattern },
+                      minLength: { value: 1, message: EVENT_TYPE_VALIDATION.cleanUpTimeMinLength },
+                      maxLength: { value: 2, message: EVENT_TYPE_VALIDATION.cleanUpTimetMaxLength }
                     }}
                     defaultValue=""
                     render={({ field }) => (
