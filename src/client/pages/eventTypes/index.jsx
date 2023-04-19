@@ -145,35 +145,6 @@ const EventTypes = () => {
         );
       }
     },
-    // {
-    //   field: "isActive",
-    //   headerName: "Status",
-    //   headerAlign: "center",
-    //   align: "center",
-    //   renderCell: (params) => {
-    //     return params.row.isActive === 1 ? (
-    //       <Box>
-    //         <Chip
-    //           label="ACTIVE"
-    //           sx={{
-    //             backgroundColor: "#16D5A5",
-    //             color: (theme) => theme.palette.success.contrastText
-    //           }}
-    //         ></Chip>
-    //       </Box>
-    //     ) : (
-    //       <Box>
-    //         <Chip
-    //           label="INACTIVE"
-    //           sx={{
-    //             backgroundColor: "#F26469",
-    //             color: (theme) => theme.palette.success.contrastText
-    //           }}
-    //         />
-    //       </Box>
-    //     );
-    //   }
-    // },
     {
       field: "actions",
       headerName: "Actions",
