@@ -126,3 +126,29 @@ export const USERS = {
     return `${BASE_URI_LOCAL_TEST}/${userId}`;
   }
 };
+
+export const LOCATIONS = {
+  locationsList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  },
+  countryList: (data) => {
+    if (data) return `http://localhost:4000/myData/${data}`;
+    else return `http://localhost:4000/myData`;
+  },
+  stateList: (countryId) => {
+    return `http://localhost:5000/myData/?countryId=${countryId}`;
+  },
+  cityList: (stateId) => {
+    return `http://localhost:4001/myData/?stateId=${stateId}`;
+  },
+  createLocation: () => {
+    return `${BASE_URI_LOCAL_TEST}`;
+  },
+  updateLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/${id}`;
+  },
+  deleteLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/${id}`;
+  }
+};

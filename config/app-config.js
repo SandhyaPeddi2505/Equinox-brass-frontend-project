@@ -15,7 +15,10 @@ module.exports = {
   },
   successMessage: {
     userCreated: "User Created Successfully!",
-    userUpdated: "User Updated Successfully!"
+    userUpdated: "User Updated Successfully!",
+    locationCreated: "Location Created Successfully!",
+    locationUpdated: "Location Updated Successfully!",
+    locationDeleted: "Location Deleted Successfully!"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -44,7 +47,8 @@ module.exports = {
     CREATE_MEMBER: "createMember",
     SAMPLE_CRUD_Details: "sampleCrudDetails",
     UPDATE_MEMBER: "updateMember",
-    USERS: "usersSlice"
+    USERS: "usersSlice",
+    LOCATIONS:"locationsSlice"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

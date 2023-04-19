@@ -12,5 +12,22 @@
   "ZIP": "Zip",
   "REGISTER_EMPLOYEE": "Register Employee",
   "REGISTER": "Register",
-  "CANCEL": "Cancel"
+  "CANCEL": "Cancel",
+  "LOCATION":"Location",
+  "LOCATIONS":"Locations",
+  "ADDRESS":"Address",
+  "PHONE_NUMBER":"Phone Number",
+  "FAX":"Fax",
+  "DELETE_RECORD": "Do you want to Delete this record?",
+  "LOCATION_CREATED": "Location Created Successfully!",
+  "LOCATION_UPDATED": "Location Updated Successfully!",
+  "LOCATION_DELETED": "Location Deleted Successfully!",
+  "CREATE_LOCATION": "Create Location",
+  "SAVE": "Save",
+  "VIEW_LOCATION": "View Location Details",
+  "UPDATE_LOCATION": "Update Location",
+  "CLOSE": "Close",
+  "CODE": "Code",
+  "NOTES": "Notes"
+
 }

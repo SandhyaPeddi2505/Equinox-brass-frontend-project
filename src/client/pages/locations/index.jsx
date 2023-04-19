@@ -1,0 +1,222 @@
+import React, { useEffect, lazy, useState } from "react";
+import { Button, Box, TextField } from "@mui/material";
+import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
+import { showSnackBar } from "@redux/slices/global";
+import { locales } from "@translations";
+import { emitter } from "@utils/emitter";
+import { errorMessage, successMessage } from "@config/app-config";
+
+const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
+const Table = lazy(() => import("./table/index"));
+const ActionMenu = lazy(() => import("@components/actionMenu"));
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
+const AddLocation = lazy(() => import("./Dialog/addLocations"));
+const EditLocation = lazy(() => import("./Dialog/editLocation"));
+const DetailLocation = lazy(() => import("./Dialog/detailLocation"));
+
+const Locations = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  const dispatch = useDispatch();
+  const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
+  useEffect(() => {
+    return () => {
+      dispatch(locationsList());
+    };
+  }, []); 
+  
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    const onClickMethod = handleDialogCreateOpen;
+    const btnAttr = { title: "Add New Location", onClickMethod, isVisible: true };
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
+
+  const [isOpen, setOpen] = useState(false);
+  const [isEditOpen, setEditOpen] = useState(false);
+  const [isDeleteOpen, setDeleteOpen] = useState(false);
+  const [isDetailOpen, setDetailOpen] = useState(false);
+  const [locationRowRecord, setLocationRowRecord] = useState({});
+  const [value, setValue] = useState("");
+
+  const handleDialogCreateOpen = () => {
+    setOpen(!isOpen);
+  };
+  const handleAlertDeleteOpen = () => {
+    setDeleteOpen(!isDeleteOpen);
+  };
+  const handleDialogEditOpen = () => {
+    setEditOpen(!isEditOpen);
+  };
+  const handleDialogDetailOpen = () => {
+    setDetailOpen(!isDetailOpen);
+  };
+  const handleAction = (rowData, option) => {
+    setLocationRowRecord(rowData);
+    switch (option) {
+      case ACTION_OPTIONS.EDIT:
+        handleDialogEditOpen();
+        break;
+      case ACTION_OPTIONS.DELETE:
+        handleAlertDeleteOpen();
+    }
+  };
+  const handleCellClick = (rowData) => {
+    handleDialogDetailOpen();
+    setLocationRowRecord(rowData);
+  };
+
+  const searchValue = (event) => {
+    setValue(event.target.value);
+    const val = event.target.value;
+    if (val.length > 2) {
+      dispatch(locationsList(event.target.value));
+    }
+    if (val.length === 2) {
+      dispatch(locationsList());
+    }
+  };
+
+  const columns = [
+    {
+      field: "name",
+      headerName: locales[language].LOCATION,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "phone",
+      headerName: locales[language].PHONE_NUMBER,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "address1",
+      headerName: locales[language].ADDRESS_LINE1,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "address2",
+      headerName: locales[language].ADDRESS_LINE2,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "code",
+      headerName: "Location Code",
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "zip",
+      headerName: locales[language].ZIP,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "actions",
+      headerAlign: "center",
+      align: "center",
+      headerName: "Actions",
+      width: 120,
+      renderCell: (params) => {
+        return (
+          <Box>
+            <ActionMenu
+              options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
+              handleAction={handleAction}
+              rowData={params.row}
+              isIconMenu={true}
+            />
+          </Box>
+        );
+      }
+    }
+  ];
+
+  const deleteLocationRecord = (id) => {
+    dispatch(deleteLocation(id))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.locationDeleted,
+            type: "success"
+          })
+        );
+        dispatch(locationsList());
+        setDeleteOpen(!isDeleteOpen);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setDeleteOpen(!isDeleteOpen);
+      });
+  };
+  // columns for Data Grid
+  return (
+    <>
+         <Box display="flex" sx={{ justifyContent: "end" }}>
+        <TextField
+          size="small"
+          placeholder="Search"
+          sx={{ mb: 2, mt: 4 }}
+          label={locales[language].SEARCH}
+          onChange={searchValue}
+          value={value}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <AttachMoneyIcon />
+              </InputAdornment>
+            )
+          }}
+        />
+      </Box>
+      <Box mt={2}>
+        {listData.data ? (
+          <Table labelRowsPerPage={"Per"} handleCellClick={handleCellClick} rows={listData.data} columns={columns} />
+        ) : null}
+      </Box>
+      <AddLocation isOpen={isOpen} onClose={handleDialogCreateOpen} />
+      <EditLocation isOpen={isEditOpen} onClose={handleDialogEditOpen} data={locationRowRecord} />
+      <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={locationRowRecord} />
+      <ConfirmDialog
+        open={isDeleteOpen}
+        onClose={handleAlertDeleteOpen}
+        btnTxt="Yes"
+        onSave={() => deleteLocationRecord(locationRowRecord.id)}
+      > 
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+        {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog> 
+    </>
+  );
+};
+
+export default Locations;
