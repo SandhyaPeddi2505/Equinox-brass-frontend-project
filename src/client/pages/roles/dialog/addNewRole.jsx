@@ -19,7 +19,7 @@ import { useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
-import SelectUnselectChips from "@pages/selectUnselectChips";
+import SelectUnselectChips from "@components/selectUnselectChips";
 
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
@@ -87,7 +87,7 @@ export default function AddNewRoleDialog(props) {
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
           >
-            <Typography variant="h6">Add New Role</Typography>
+            <Typography component="span">Add New Role</Typography>
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
@@ -116,18 +116,19 @@ export default function AddNewRoleDialog(props) {
               />
             </Box>
             <Box>
-              <Typography sx={{ fontWeight: "bold", marginBottom: "12px", marginTop: "24px" }}>
+              <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
                 Assign Permissions
               </Typography>
               <Typography variant="body2">To create a new role please select at least one permission</Typography>
             </Box>
             <SelectUnselectChips
               assignedText={"Assigned Permission"}
-              selectText={"Select Permissions"}
+              selectText={null}
               assignedData={[]}
               selectData={props.permissions}
               // selectData={{}}
               addForm={false}
+              formChipsState={true}
               // setSelectedData={{}}
               setSelectedData={handleSelectPermission1}
             />

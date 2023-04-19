@@ -38,6 +38,7 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
+  console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData);
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
   const { handleSubmit, control, setValue } = useForm({
@@ -81,6 +82,11 @@ const Roles = () => {
   }, []);
 
   const [selectRole, setRole] = useState();
+  // console.log("🖖 ~ file: index.jsx:41 ~ Roles ~ rolesData:", rolesData, selectRole);
+
+  useEffect(() => {
+    console.log("selectRole updated", selectRole);
+  }, [selectRole]);
 
   const [value, setValueN] = useState("");
   const searchValue = (event) => {
@@ -100,7 +106,14 @@ const Roles = () => {
 
   const getRole = (e) => {
     rolesData.map((item, index) => {
-      if (e.target.outerText === item.roleName) {
+      console.log("🖖 ~ file: index", typeof item.roleName, typeof e.target.outerText);
+      console.log(
+        "🖖 ~ file: index.jsx:108 ~ rolesData.map ~ item:",
+        item.roleName,
+        e.target.outerText,
+        item.roleName === e.target.outerText ? "true" : "fasle"
+      );
+      if (e.target.outerText == item.roleName) {
         console.log("🖖 ~ file: index.jsx:102 ~ getRole ~ getRole:", e.target.outerText, rolesData, item);
         setRole(item);
         setValue("roleName", item.roleName);
@@ -174,6 +187,8 @@ const Roles = () => {
 
   const onSubmit = (data) => {
     const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
+
+    setRole({ roleName: data.roleName, roleDescription: data.roleDescription });
 
     const payload = {
       id: selRoleID,
@@ -288,17 +303,19 @@ const Roles = () => {
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
           >
-            <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
-              <Typography sx={{ fontWeight: "bold" }}>
-                {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
-                <IconButton sx={{ ml: 4 }} onClick={() => setFormInputState(true)}>
-                  <EditIcon />
-                </IconButton>
-              </Typography>
-              <Typography>
-                {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
-              </Typography>
-            </Box>
+            {rolesData.length > 0 && (
+              <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
+                <Typography sx={{ fontWeight: "bold" }}>
+                  {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+                  <IconButton sx={{ ml: 4 }} onClick={() => setFormInputState(true)}>
+                    <EditIcon />
+                  </IconButton>
+                </Typography>
+                <Typography>
+                  {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
+                </Typography>
+              </Box>
+            )}
 
             <Box component="div" sx={{ mt: 2, textAlign: "center", display: formInputState ? "block" : "none" }}>
               <form onSubmit={handleSubmit(onSubmit)}>
@@ -330,26 +347,32 @@ const Roles = () => {
               addForm={true}
               setSelectedData={handleSelectPermission}
               setFormChipsState={setFormChipsState}
+              formChipsState={formChipsState}
               // setSelectedData={set`SelectedPermissions}
             />
 
             {(formInputState || formChipsState) && (
               <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
-                <Button color="info" variant="outlined" onClick={handleSubmit(onSubmit)}>
-                  Save Changes
-                </Button>
                 <Button
                   color="info"
                   type="button"
-                  sx={{
-                    ml: 2
-                  }}
                   onClick={() => {
                     setFormInputState(false);
                     setFormChipsState(false);
+                    console.log("Clicked cancel");
                   }}
                 >
                   Cancel
+                </Button>
+                <Button
+                  color="info"
+                  variant="outlined"
+                  onClick={handleSubmit(onSubmit)}
+                  sx={{
+                    ml: 2
+                  }}
+                >
+                  Save Changes
                 </Button>
               </Toolbar>
             )}
@@ -364,6 +387,7 @@ const Roles = () => {
         // assignedText={undefined}
         selectText={"Select Permissions"}
         assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
+        formChipsState={formChipsState}
         // selectData={userPermissions}
         selectData={userPermissions}
       />

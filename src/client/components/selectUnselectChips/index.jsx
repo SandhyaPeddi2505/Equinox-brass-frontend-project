@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Chip, Fade, Paper, Typography } from "@mui/material";
+import { Box, Chip, Fade, Paper, Typography } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 
 const SelectUnselectText = ({
@@ -9,9 +9,12 @@ const SelectUnselectText = ({
   selectData,
   setSelectedData,
   addForm,
-  setFormChipsState
+  setFormChipsState,
+  formChipsState
 }) => {
-  const [checked, setChecked] = useState(false);
+  console.log("🖖 ~ file: index.jsx:15 ~ selectData:", selectData);
+  console.log("🖖 ~ file: index.jsx:15 ~ assignedData:", assignedData);
+  const [checked, setChecked] = useState(formChipsState);
 
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
@@ -38,7 +41,8 @@ const SelectUnselectText = ({
 
   const handleClick = () => {
     setChecked(!checked);
-    // console.log("aa")
+    setFormChipsState((prevState) => !prevState);
+    console.log("aa");
   };
 
   const handleAddChip = (newChip, idx) => {
@@ -58,7 +62,7 @@ const SelectUnselectText = ({
   return (
     <>
       {addForm && (
-        <Paper variant="outlined" sx={{ mt: 5, p: 2 }}>
+        <Box sx={{ mt: 2 }}>
           <Typography variant="h6" sx={{ mb: 3 }}>
             {assignedText}
           </Typography>
@@ -83,12 +87,13 @@ const SelectUnselectText = ({
             onDelete={handleClick}
             sx={{ mr: 1, mb: 1 }}
           />
-        </Paper>
+        </Box>
       )}
 
-      <Fade in={addForm ? checked : !checked}>
-        <Paper variant="outlined" sx={{ mt: 1, p: 2 }}>
-          <Typography variant="h6" sx={{ mb: 3 }}>
+      {/* {addForm && ( */}
+      <Fade in={formChipsState}>
+        <Box sx={{ mt: 1, py: 2 }}>
+          <Typography variant="h6" sx={{ mb: selectText ? 3 : 0 }}>
             {selectText}
           </Typography>
           {chips?.map((chip, idx) => {
@@ -103,8 +108,9 @@ const SelectUnselectText = ({
               />
             );
           })}
-        </Paper>
+        </Box>
       </Fade>
+      {/* )} */}
     </>
   );
 };

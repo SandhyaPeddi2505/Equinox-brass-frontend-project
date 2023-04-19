@@ -76,7 +76,7 @@ const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 const RolesMain = lazy(() => import("@pages/roles/main"));
 
 // SAMPLE CRUD
-const SelectUnselectChips = lazy(() => import("@pages/selectUnselectChips"));
+const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips"));
 
 // component
 const AllRoutes = () => {
