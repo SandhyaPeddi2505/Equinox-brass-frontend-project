@@ -1,12 +1,20 @@
 import React, { useState, useEffect } from "react";
-
+import { isUndefined } from "lodash";
 import { Chip, Fade, Paper, Typography } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import { emitter } from "@utils/emitter";
 
-const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData, setSelectedData }) => {
-  console.log("🖖 ~ file: index.jsx:8 ~ SelectUnselectText ~ assignedData:", assignedData);
+const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData, setSelectedData, addForm }) => {
+  // console.log("🖖 ~ file: index.jsx:8 ~ SelectUnselectText ~ assignedText:", addForm ? 1 : 2);
+
+  // console.log("🖖 ~ file: index.jsx:8 ~ SelectUnselectText ~ assignedData:", assignedData);
   const [checked, setChecked] = useState(false);
+
+  // if (addForm) {
+  //   console.log("hereeee");
+  //     setChecked(!checked);
+  // }
+
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
 
@@ -58,8 +66,9 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
     const selectedChips = updatedChipsData
       .filter((chip) => chip.selected)
       .map((obj) => ({ key: obj.key, value: obj.value }));
+    console.log("🖖 ~ file: index.jsx:69 ~ handleAddChip ~ selectedChips:", selectedChips);
 
-    console.log("🖖 ~ file: index.jsx:49 ~ handleAddChip ~ selectedChips:", [...selChips, ...selectedChips]);
+    // console.log("🖖 ~ file: index.jsx:49 ~ handleAddChip ~ selectedChips:", [...selChips, ...selectedChips]);
 
     // setSelectedData(selectedChips);
     setSelectedData([...selChips, ...selectedChips]);
@@ -68,32 +77,37 @@ const SelectUnselectText = ({ assignedText, selectText, assignedData, selectData
   return (
     <>
       {/* <BodyHeader heading="Permissions mapping"></BodyHeader> */}
-      <Paper variant="outlined" sx={{ mt: 5, p: 2 }}>
-        <Typography variant="h6" sx={{ mb: 3 }}>
-          {assignedText}
-        </Typography>
-        {selChips?.map((chip) => {
-          return (
-            <Chip
-              key={chip.key}
-              label={chip.value}
-              color="info"
-              onDelete={() => handleDelete(chip)}
-              sx={{ mr: 1, mb: 1 }}
-            />
-          );
-        })}
-        <Chip
-          label={"Add New"}
-          color="info"
-          variant="outlined"
-          deleteIcon={<AddCircleIcon />}
-          onClick={handleClick}
-          onDelete={handleClick}
-          sx={{ mr: 1, mb: 1 }}
-        />
-      </Paper>
-      <Fade in={checked}>
+
+      {addForm && (
+        <Paper variant="outlined" sx={{ mt: 5, p: 2 }}>
+          <Typography variant="h6" sx={{ mb: 3 }}>
+            {assignedText}
+          </Typography>
+          {selChips?.map((chip) => {
+            return (
+              <Chip
+                key={chip.key}
+                label={chip.value}
+                color="info"
+                onDelete={() => handleDelete(chip)}
+                sx={{ mr: 1, mb: 1 }}
+              />
+            );
+          })}
+
+          <Chip
+            label={"Add New"}
+            color="info"
+            variant="outlined"
+            deleteIcon={<AddCircleIcon />}
+            onClick={handleClick}
+            onDelete={handleClick}
+            sx={{ mr: 1, mb: 1 }}
+          />
+        </Paper>
+      )}
+
+      <Fade in={addForm ? checked : !checked}>
         <Paper variant="outlined" sx={{ mt: 1, p: 2 }}>
           <Typography variant="h6" sx={{ mb: 3 }}>
             {selectText}

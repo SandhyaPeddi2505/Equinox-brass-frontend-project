@@ -1,4 +1,5 @@
 import * as React from "react";
+import { isUndefined } from "lodash";
 import { useState, useEffect } from "react";
 import { Button, Dialog, Grid, DialogActions, DialogContent, TextField, Typography, Box, Chip } from "@mui/material";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -9,8 +10,10 @@ import { createUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
 import { getUserRolesData } from "@redux/slices/userRoleData";
+import SelectUnselectChips from "@pages/selectUnselectChips";
 
 export default function AddNewRoleDialog(props) {
+  console.log("🖖 ~ file: addNewRole.jsx:14 ~ AddNewRoleDialog ~ props:", props);
   const dispatch = useDispatch();
   // console.log(props, "................");
   const { permissions, open, closedialog } = props;
@@ -22,6 +25,7 @@ export default function AddNewRoleDialog(props) {
     }
   });
   const allPermissions = permissions?.map(() => false);
+  const [addedPerm, setAddedPerm] = useState([]);
 
   const getPermission = (data, e) => {
     let index = data - 1;
@@ -33,15 +37,15 @@ export default function AddNewRoleDialog(props) {
   };
 
   const onSubmit = (data) => {
-    console.log(data, "onsubmit data");
+    console.log(data, "onsubmit data", myData);
     const permissionPayload = [];
-    allPermissions.map((item, index) => {
-      if (item === true) {
-        permissionPayload.push(permissions[index]);
-      }
-    });
-    console.log(permissionPayload, "permissionpayload");
-    if (permissionPayload.length == 0) {
+    // allPermissions.map((item, index) => {
+    //   if (item === true) {
+    //     permissionPayload.push(permissions[index]);
+    //   }
+    // });
+    // console.log(permissionPayload, "permissionpayload");
+    if (myData.length == 0) {
       dispatch(
         showSnackBar({
           open: true,
@@ -52,8 +56,10 @@ export default function AddNewRoleDialog(props) {
     } else {
       const rolesData = {
         ...data,
-        accessIds: [...permissionPayload]
+        accessIds: [...myData]
       };
+      console.log("🖖 ~ file: addNewRole.jsx:59 ~ payload ~ rolesData:", rolesData);
+      // }
       dispatch(createUserRolesData(rolesData))
         .unwrap()
         .then((resp) => {
@@ -79,6 +85,13 @@ export default function AddNewRoleDialog(props) {
           dispatch(getUserRolesData());
         });
     }
+  };
+  var myData = [];
+  const handleSelectPermission1 = (obj) => {
+    console.log("🖖 ~ file: index.jsx:115 ~ From Add Role ~ obj:", obj);
+    myData = obj;
+    console.log("🖖 ~ file: addNewRole.jsx:91 ~ handleSelectPermission1 ~ myData:", myData);
+    // setAddedPerm([{ a: 1 }]);
   };
 
   return (
@@ -121,7 +134,17 @@ export default function AddNewRoleDialog(props) {
               </Typography>
               <Typography variant="body2">To create a new role please select at least one permission</Typography>
             </Box>
-            <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
+            <SelectUnselectChips
+              assignedText={"Assigned Permission"}
+              selectText={"Select Permissions"}
+              assignedData={[]}
+              selectData={props.permissions}
+              // selectData={{}}
+              addForm={false}
+              // setSelectedData={{}}
+              setSelectedData={handleSelectPermission1}
+            />
+            {/* <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
               {permissions?.map((item, index) => {
                 return (
                   <Grid item lg={2} key={index}>
@@ -134,7 +157,7 @@ export default function AddNewRoleDialog(props) {
                   </Grid>
                 );
               })}
-            </Grid>
+            </Grid> */}
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
             <Button

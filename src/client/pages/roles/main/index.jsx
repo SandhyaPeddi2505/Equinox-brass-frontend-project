@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { isUndefined, uniqBy } from "lodash";
+import { emitter } from "@utils/emitter";
 import EditIcon from "@mui/icons-material/Edit";
 import TextFieldInput from "@components/textField";
 import {
@@ -65,6 +66,15 @@ const Roles = () => {
     };
   }, []);
 
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    const onClickMethod = openDialog;
+
+    const btnAttr = { title: "Add New Role", onClickMethod, isVisible: true };
+
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
+
   const [selectRole, setRole] = useState();
 
   const [value, setValueN] = useState("");
@@ -81,9 +91,10 @@ const Roles = () => {
   const getRole = (e) => {
     rolesData.map((item, index) => {
       if (e.target.outerText === item.roleName) {
+        console.log("🖖 ~ file: index.jsx:102 ~ getRole ~ getRole:", e.target.outerText, rolesData, item);
         setRole(item);
-        setValue("roleName", item.roleName)
-        setValue("roleDesciption", item.roleDescription)
+        setValue("roleName", item.roleName);
+        setValue("roleDescription", item.roleDescription);
       }
     });
     // dispatch(getUserRolesData(e.target.outerText));
@@ -292,9 +303,9 @@ const Roles = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
-          <Button variant="outlined" onClick={openDialog}>
+          {/* <Button variant="outlined" onClick={openDialog}>
             Primary
-          </Button>
+          </Button> */}
           <Paper
             variant="outlined"
             sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
@@ -316,14 +327,7 @@ const Roles = () => {
                 {/* <Container> */}
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
-                    <TextFieldInput
-                      type={"text"}
-                      isRequired
-                      id={"roleName"}
-                      label={"Role Name"}
-                      control={control}
-                      defaultValue={selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
-                    />
+                    <TextFieldInput type={"text"} isRequired id={"roleName"} label={"Role Name"} control={control} />
                   </Grid>
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
@@ -345,6 +349,7 @@ const Roles = () => {
               assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
               // selectData={userPermissions}
               selectData={userPermissions}
+              addForm={true}
               setSelectedData={handleSelectPermission}
               // setSelectedData={setSelectedPermissions}
             />
@@ -357,7 +362,17 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog} />
+      <AddNewRoleDialog
+        permissions={userPermissions}
+        open={open}
+        closedialog={closeDialog}
+        assignedText={"Assigned Permission"}
+        // assignedText={undefined}
+        selectText={"Select Permissions"}
+        assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
+        // selectData={userPermissions}
+        selectData={userPermissions}
+      />
     </>
   );
 };
