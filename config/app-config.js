@@ -20,7 +20,8 @@ module.exports = {
   },
   successMessage: {
     userCreated: "User Created Successfully!",
-    userUpdated: "User Updated Successfully!"
+    userUpdated: "User Updated Successfully!",
+    userDeleted: "User Deleted Successfully!"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"

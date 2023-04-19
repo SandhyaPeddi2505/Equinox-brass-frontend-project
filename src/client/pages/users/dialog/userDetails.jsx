@@ -79,15 +79,6 @@ export default function UserEditDialog(props) {
                     Locations{" "}
                   </Typography>
                 </List>
-                {/* {userInfo?.locations.map((location) => {
-                  <List>
-                    <ListItem>
-                      <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                        {location.name}
-                      </ListItemButton>
-                    </ListItem>
-                  </List>
-                })} */}
                 <List>
                   <ListItem>
                     <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>

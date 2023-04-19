@@ -1,6 +1,6 @@
 import React, { useEffect, lazy, useState } from "react";
 import { Box, Chip, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -30,7 +30,6 @@ const Users = () => {
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
-        console.log(response);
         setUserList(response);
       });
   };
@@ -55,7 +54,6 @@ const Users = () => {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT){
       setIsEdit(!isEdit);
-      // setOpenCreate(!openCreate)
     }
   };
   const columns = [
@@ -180,7 +178,7 @@ const Users = () => {
         dispatch(
           showSnackBar({
             open: true,
-            message: "User Deleted Successfully!",
+            message: successMessage.userDeleted,
             type: "success"
           })
         );
@@ -242,7 +240,6 @@ const Users = () => {
       return [];
     } else return userList;
   };
-  console.log(userList);
   return (
     <>
       <Box display="flex" sx={{ justifyContent: "end" }}>
