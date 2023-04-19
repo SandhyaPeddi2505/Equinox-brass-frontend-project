@@ -1,11 +1,10 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Button, TextField, Box, FormControlLabel, IconButton, Chip, Typography } from "@mui/material";
+import { TextField, Box, FormControlLabel, IconButton } from "@mui/material";
 
-import { ACTION_OPTIONS, eventTypesRoutes } from "@config/app-config";
+import { eventTypesRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchTypeDeteailsApiCall,
-  deleteTypeDeteailsApiCall,
   fetchByIdTypeDeteailsApiCall,
   editTypeDeteailsApiCall
 } from "@redux/slices/eventTypeSlice";
@@ -17,8 +16,8 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import { emitter } from "@utils/emitter";
 const Table = lazy(() => import("@components/table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
-const AddEventDialog = lazy(() => import("@pages/eventTypes/addNewEventType"));
-const EditEventDialog = lazy(() => import("@pages/eventTypes/editEventType"));
+const AddEventDialog = lazy(() => import("@pages/eventTypes/dialog/addNewEventTypeDialog"));
+const EditEventDialog = lazy(() => import("@pages/eventTypes/dialog/editEventTypeDialog"));
 
 const EventTypes = () => {
   const [isOpen, setOpen] = useState(false);
@@ -29,7 +28,7 @@ const EventTypes = () => {
 
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
-  const eventTypesActiveData = eventTypesData.filter(word => word.isActive === 1);
+  const eventTypesActiveData = eventTypesData.filter(eventData => eventData.isActive === 1);
 
   useEffect(() => {
     dispatch(fetchTypeDeteailsApiCall());
@@ -180,7 +179,7 @@ const EventTypes = () => {
       remarks: data.remarks,
       isActive: 0,
       orgClientId: 1,
-      createdOn: "2023-01-29T00:00:00.000+00:00",
+      createdOn: null,
       modifiedOn: null,
       createdBy: 1,
       modifiedBy: null,

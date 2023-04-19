@@ -3,14 +3,8 @@ import { Button, Container, Dialog, Grid, DialogActions, DialogContent, TextFiel
 import { closeSnackBar } from "@redux/slices/global";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useForm, Controller } from "react-hook-form";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormLabel from "@mui/material/FormLabel";
-import FormControl from "@mui/material/FormControl";
-import RadioGroup from "@mui/material/RadioGroup";
-import Radio from "@mui/material/Radio";
 import { useDispatch, useSelector } from "react-redux";
-
-import { fetchTypeDeteailsApiCall,editTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
+import { fetchTypeDeteailsApiCall, editTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
 
 export default function EditEventTypeDialog(props) {
   const { editDialogopen, edithandleClose } = props;
@@ -41,7 +35,7 @@ export default function EditEventTypeDialog(props) {
 
   const onSubmit = (data) => {
     const EditEventTypeObj = {
-      id:eventTypesData.id,
+      id: eventTypesData.id,
       basePrice: parseInt(data.basePrice),
       cleanUpTime: parseInt(data.cleanUpTime),
       description: data.description,
@@ -395,7 +389,6 @@ export default function EditEventTypeDialog(props) {
                         )}
                       />
                     </Grid>
-
                   </Grid>
                 </Container>
               </DialogContent>

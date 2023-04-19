@@ -1,16 +1,6 @@
 import * as React from "react";
 import { Button, Container, Dialog, Grid, DialogActions, DialogContent, TextField, Typography } from "@mui/material";
-import { closeSnackBar } from "@redux/slices/global";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useForm, Controller } from "react-hook-form";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormLabel from "@mui/material/FormLabel";
-import FormControl from "@mui/material/FormControl";
-import RadioGroup from "@mui/material/RadioGroup";
-import Radio from "@mui/material/Radio";
-import { useDispatch, useSelector } from "react-redux";
-
-import { fetchTypeDeteailsApiCall, editTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
 
 export default function RowDetailsDialog(props) {
   const { openRowDetails, rowhandleClose, rowData } = props;

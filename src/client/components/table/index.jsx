@@ -7,7 +7,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import PropTypes from "prop-types";
 const UserEditDialog = lazy(() => import("@components/dialog/userDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
-const RowDetails = lazy(() => import("@pages/eventTypes/rowDetails"));
+const RowDetails = lazy(() => import("@pages/eventTypes/dialog/rowDetailsDialog"));
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -203,8 +203,6 @@ const DataGridTable = (props) => {
   const handleRowClick = (e) => {
     setRowDetails(e);
     if (e.field !== "actions") {
-      const rowID = window.btoa(e.id);
-      // navigate(sampleCrudRoutes.details + rowID);
       setOpenRowDetails(true);
     }
   };

@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, useState } from "react";
+import React from "react";
 import {
   Button,
   Container,
@@ -6,18 +6,12 @@ import {
   Grid,
   DialogActions,
   DialogContent,
-  FormLabel,
-  FormControlLabel,
   TextField,
   Typography,
-  Switch,
-  Radio,
-  RadioGroup,
-  FormControl
 } from "@mui/material";
 import { closeSnackBar } from "@redux/slices/global";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme, styled } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { addTypeDeteailsApiCall, fetchTypeDeteailsApiCall } from "@redux/slices/eventTypeSlice";
@@ -26,7 +20,7 @@ export default function AddNewEventTypeDialog(props) {
   const { open, handleClose } = props;
   const dispatch = useDispatch();
   const theme = useTheme();
- 
+
   const {
     control,
     handleSubmit,
@@ -34,7 +28,6 @@ export default function AddNewEventTypeDialog(props) {
     reset
   } = useForm();
   const onSubmit = (data) => {
- 
     const AddEventTypeObj = {
       basePrice: parseInt(data.basePrice),
       cleanUpTime: parseInt(data.cleanUpTime),
@@ -50,7 +43,7 @@ export default function AddNewEventTypeDialog(props) {
       remarks: data.remarks,
       isActive: parseInt(data.status),
       orgClientId: 1,
-      createdOn: "2023-01-29T00:00:00.000+00:00",
+      createdOn: null,
       modifiedOn: null,
       createdBy: 1,
       modifiedBy: null,
@@ -71,7 +64,7 @@ export default function AddNewEventTypeDialog(props) {
             type: "success"
           })
         );
-        setActive(true)
+        setActive(true);
         handleClose();
       })
       .catch((err) => {
@@ -380,25 +373,6 @@ export default function AddNewEventTypeDialog(props) {
                     )}
                   />
                 </Grid>
-
-                {/* <Grid item xs={6} md={1}>
-                  <FormControl component="fieldset" error={!!errors.color}>
-                    <FormLabel component="legend">Status</FormLabel>
-                    <Controller
-                      name="status"
-                      control={control}
-                      rules={{ required: "Please select a Status" }}
-                      defaultValue=""
-                      render={({ field }) => (
-                        <RadioGroup {...field} sx={{ display: "flex" }}>
-                          <FormControlLabel value={1} control={<Radio />} label="Active" />
-                          <FormControlLabel value={0} control={<Radio />} label="Inactive" />
-                        </RadioGroup>
-                      )}
-                    />
-                    {errors.status && <p>{errors.status.message}</p>}
-                  </FormControl>
-                </Grid> */}
               </Grid>
             </Container>
           </DialogContent>
