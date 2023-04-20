@@ -5,17 +5,24 @@ module.exports = {
   REGEX: {
     NUMERIC: /\/([0-9]+)/,
     LEADING_SLASH: /^\/+/,
-    ALL_SLASHES: /\//g
+    ALL_SLASHES: /\//g,
+    EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+    PHONE_NUMBER: /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
+    // matches: 073-386-2612 , 0443862612 , 076 858 7777 , +27 76 858 7777 , 0027 765877777 , 0956 33 8881234
   },
   errorMessage: {
     Required: "This field is required",
-    validEmail: "Please enter valid email.",
+    validEmail: "Please enter valid email address.",
+    validPhoneNumber: "Please enter valid phone number.",
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
-    validLastName: "Please enter valid name."
+    validLastName: "Please enter valid name.",
+    selectGender: "Please select the gender.",
+    notAvailable: "not available"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
-    userUpdated: "User Updated Successfully!"
+    userUpdated: "User Updated Successfully!",
+    userDeleted: "User Deleted Successfully!"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -24,6 +31,11 @@ module.exports = {
     { key: "1", value: "mr", label: "Mr" },
     { key: "2", value: "mrs", label: "Mrs" },
     { key: "3", value: "ms", label: "Miss" }
+  ],
+  genders: [
+    { key: "1", value: "male", label: "Male" },
+    { key: "2", value: "female", label: "Female" },
+    { key: "3", value: "other", label: "Other" }
   ],
   sampleCrudRoutes: {
     root: "/sample-crud/",
