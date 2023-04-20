@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Box, Chip, Fade, Paper, Typography } from "@mui/material";
+import { Box, Chip, Fade, Typography } from "@mui/material";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
+import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
 
 const SelectUnselectText = ({
   assignedText,
@@ -40,7 +41,6 @@ const SelectUnselectText = ({
   const handleClick = () => {
     setChecked(!checked);
     setFormChipsState((prevState) => !prevState);
-    console.log("aa");
   };
 
   const handleAddChip = (newChip, idx) => {
@@ -64,7 +64,7 @@ const SelectUnselectText = ({
           <Typography variant="h6" sx={{ mb: 3 }}>
             {assignedText}
           </Typography>
-          {selChips?.length>0 &&
+          {selChips?.length > 0 &&
             selChips?.map((chip) => {
               return (
                 <Chip
@@ -72,7 +72,13 @@ const SelectUnselectText = ({
                   label={chip.value}
                   color="info"
                   onDelete={() => handleDelete(chip)}
-                  sx={{ mr: 1, mb: 1 }}
+                  sx={{
+                    mr: 1,
+                    mb: 1,
+                    "& .MuiChip-deleteIcon": {
+                      display: checked ? "block" : "none"
+                    }
+                  }}
                 />
               );
             })}
@@ -81,7 +87,7 @@ const SelectUnselectText = ({
             label={"Add New"}
             color="info"
             variant="outlined"
-            deleteIcon={<AddCircleIcon />}
+            deleteIcon={checked ? <RemoveCircleIcon /> : <AddCircleIcon />}
             onClick={handleClick}
             onDelete={handleClick}
             sx={{ mr: 1, mb: 1 }}

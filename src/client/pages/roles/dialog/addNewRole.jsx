@@ -23,7 +23,6 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
-  // console.log(props, "................");
   const { permissions, open, closedialog } = props;
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
