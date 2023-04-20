@@ -67,6 +67,9 @@ export const rolesMain = `${roles}/main`;
 
 //LOCATIONS
 export const locations = "/locations";
+// Users
+export const users = `/users`;
+export const usersMain = `${users}/main`;
 //eventTypes
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;
