@@ -22,8 +22,6 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 
 import TranslateIcon from "@mui/icons-material/Translate";
 
-
-
 // import msal hook action
 import { triggerLogout } from "@config/msal-auth";
 

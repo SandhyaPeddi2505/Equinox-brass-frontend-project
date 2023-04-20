@@ -8,9 +8,8 @@ import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
-import { errorMessage, successMessage } from "@config/app-config";
+import { successMessage } from "@config/app-config";
 
-const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -43,6 +42,9 @@ const Locations = () => {
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
   const [value, setValue] = useState("");
+  // const [locationTableList, setlocationTableList] = useState([]);
+  const [filteredList, setFilteredList] = useState(listData);
+  const [searchedValue, setsearchedValue] = useState("");
 
   const handleDialogCreateOpen = () => {
     setOpen(!isOpen);
@@ -72,14 +74,28 @@ const Locations = () => {
   };
 
   const searchValue = (event) => {
-    setValue(event.target.value);
-    const val = event.target.value;
-    if (val.length > 2) {
-      dispatch(locationsList(event.target.value));
+    const searchVal = event.target.value;
+   
+    setsearchedValue(event.target.value);
+    if (searchVal === "") {
+      setFilteredList(listData);
+      return;
     }
-    if (val.length === 2) {
-      dispatch(locationsList());
-    }
+    const filterBySearch = listData.data?.filter((item) => {
+      if (item.name.toLowerCase().includes(searchVal.toLowerCase())) {
+        return item;
+      } else if (item.zip.includes(searchVal)) {
+        return item;
+      }
+    });
+    setFilteredList(filterBySearch);
+  };
+  const locationsTableList = () => {
+    if (filteredList.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList.length < 1) {
+      return [];
+    } else return listData.data;
   };
 
   const columns = [
@@ -187,7 +203,6 @@ const Locations = () => {
           sx={{ mb: 2, mt: 4 }}
           label={locales[language].SEARCH}
           onChange={searchValue}
-          value={value}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
@@ -199,7 +214,7 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table labelRowsPerPage={"Per"} handleCellClick={handleCellClick} rows={listData.data} columns={columns} />
+          <Table labelRowsPerPage={"Per"} handleCellClick={handleCellClick} rows={locationsTableList()} columns={columns} />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpen} onClose={handleDialogCreateOpen} />

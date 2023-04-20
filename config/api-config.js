@@ -130,27 +130,27 @@ export const USERS = {
 
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
   },
   countryList: (data) => {
-    if (data) return `http://localhost:4000/myData/${data}`;
-    else return `http://localhost:4000/myData`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/countries`;
   },
   stateList: (countryId) => {
-    return `http://localhost:5000/myData/?countryId=${countryId}`;
+    return `${BASE_URI_LOCAL_TEST}/states/?countryId=${countryId}`;
   },
   cityList: (stateId) => {
-    return `http://localhost:4001/myData/?stateId=${stateId}`;
+    return `${BASE_URI_LOCAL_TEST}/cities/?stateId=${stateId}`;
   },
   createLocation: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/locations`;
   },
   updateLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   },
   deleteLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
 export function getEventTypePath() {

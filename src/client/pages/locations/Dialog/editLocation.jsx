@@ -12,7 +12,6 @@ import {
   FormControl,
   Select, IconButton
 } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
 import { showSnackBar } from "@redux/slices/global";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,7 +23,6 @@ import { updateLocation, countryList, stateList, cityList, locationsList } from 
 import { useForm, Controller } from "react-hook-form";
 import MUIRichTextEditor from "mui-rte";
 
-// import MUIRichTextEditor from "mui-rte";
 const AddLocation = ({ isOpen, onClose, data }) => {
   const dispatch = useDispatch();
   const listCountries = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
@@ -46,7 +44,6 @@ const AddLocation = ({ isOpen, onClose, data }) => {
   };
 
   const handleStateChange = (event) => {
-    console.log(event);
     setStateId(event.target.value);
     dispatch(cityList(event.target.value));
   };
@@ -111,7 +108,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.locationCreated,
+            message: successMessage.locationUpdated,
             type: "success"
           })
         );
@@ -137,7 +134,6 @@ const AddLocation = ({ isOpen, onClose, data }) => {
 
   const onEditorChange= event =>{
     const plainText= event.getCurrentContent().getPlainText();
-    console.log(plainText);
     setMUIInput(plainText);
   }
 
@@ -331,7 +327,8 @@ const AddLocation = ({ isOpen, onClose, data }) => {
               <Grid item lg={12}>
                 <ThemeProvider theme={myTheme}>
                   <MUIRichTextEditor onChange={onEditorChange}
-                  defaultValue= {JSON.stringify({"blocks":[{"text":data?.notes?data.notes:null,}],"entityMap":{}} )} label="Type something here..." onSave={save} inlineToolbar={true} />
+                  defaultValue= {JSON.stringify({"blocks":[{"text":data && Object.hasOwn(data, "notes")?data.notes:null,}],"entityMap":{}} )} 
+                  label="Type something here..." onSave={save} inlineToolbar={true} />
                 </ThemeProvider>
               </Grid>
             </Grid>

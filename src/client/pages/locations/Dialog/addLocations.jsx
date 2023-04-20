@@ -11,13 +11,11 @@ import {
   MenuItem,
   FormControl,
   Select,
-  IconButton
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import { showSnackBar } from "@redux/slices/global";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage } from "@config/app-config";
+import { errorMessage, successMessage} from "@config/app-config";
 import TextFieldInput from "@components/textField";
 import DialogTitle from "@mui/material/DialogTitle";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
@@ -89,7 +87,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   const myTheme = createTheme({});
 
-  const { handleSubmit, control, reset } = useForm({
+  const { handleSubmit, control, reset} = useForm({
     defaultValues: {
       name: "",
       phone: "",
@@ -235,7 +233,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" // make sure to set up defaultValue
+                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -266,7 +264,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" // make sure to set up defaultValue
+                    defaultValue="" 
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -297,7 +295,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" // make sure to set up defaultValue
+                    defaultValue="" 
                   />
                 </Grid>
                 <Grid item lg={3}>

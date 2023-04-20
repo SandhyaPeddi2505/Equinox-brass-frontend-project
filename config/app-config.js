@@ -5,7 +5,8 @@ module.exports = {
   REGEX: {
     NUMERIC: /\/([0-9]+)/,
     LEADING_SLASH: /^\/+/,
-    ALL_SLASHES: /\//g
+    ALL_SLASHES: /\//g,
+    PHONE_NUMBER: /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
   },
   errorMessage: {
     Required: "This field is required",
