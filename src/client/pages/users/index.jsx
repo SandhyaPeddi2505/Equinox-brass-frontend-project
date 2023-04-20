@@ -117,7 +117,7 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: "Access Locked",
+      headerName: "Status",
       width: 144,
       headerAlign: "left",
       align: "left",
