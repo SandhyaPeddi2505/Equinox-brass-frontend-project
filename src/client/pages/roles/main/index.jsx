@@ -171,7 +171,7 @@ const Roles = () => {
   const onSubmit = (data) => {
     const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
 
-    setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIDs: [...selectedPermissions] });
+    setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
     const payload = {
       id: selRoleID,
@@ -335,15 +335,12 @@ const Roles = () => {
             <SelectUnselectChips
               assignedText={"Assigned Permission"}
               selectText={"Select Permissions"}
-              assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
-              assignedData1={[ rolesData?.[0]?.accessIds, selectRole?.accessIds]}
-              // selectData={userPermissions}
+              assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole?.accessIds}
               selectData={userPermissions}
               addForm={true}
               setSelectedData={handleSelectPermission}
               setFormChipsState={setFormChipsState}
               formChipsState={formChipsState}
-              // setSelectedData={set`SelectedPermissions}
             />
 
             {(formInputState || formChipsState) && (
