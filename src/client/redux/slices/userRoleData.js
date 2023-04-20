@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { SAMPLE_CRUD } from "@config/api-config";
+import { SAMPLE_CRUD, ROLES } from "@config/api-config";
 
 const initialState = {
   loading: false,
@@ -104,33 +104,25 @@ export const userRolesData = createSlice({
 });
 
 export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
-  if (data == null) {
-    return apiCall({ url: `http://localhost:3000/rolesData`, method: "GET", data }).then((response) => {
-      return response;
-    });
-  } else {
-    return apiCall({ url: `http://localhost:3000/rolesData/?roleName_like=${data}`, method: "GET", data }).then(
-      (response) => {
-        return response;
-      }
-    );
-  }
+  return apiCall({ url: ROLES.getRoleData(data), method: "GET", data }).then((response) => {
+    return response;
+  });
 });
 
 export const createUserRolesData = createAsyncThunk("createRolesData", (data) => {
-  return apiCall({ url: `http://localhost:3000/rolesData`, method: "POST", data }).then((response) => {
+  return apiCall({ url: ROLES.createRole(), method: "POST", data }).then((response) => {
     return response;
   });
 });
 
 export const updateUserRolesData = createAsyncThunk("updateRolesData", (data) => {
-  return apiCall({ url: `http://localhost:3000/rolesData/${data.id}`, method: "PUT", data }).then((response) => {
+  return apiCall({ url: ROLES.updateRole(data.id), method: "PUT", data }).then((response) => {
     return response;
   });
 });
 
-export const deleteUserRole = createAsyncThunk("deleteRole", (id) => {
-  return apiCall({ url: `http://localhost:3000/rolesData/${id}`, method: "DELETE" }).then((response) => {
+export const deleteUserRole = createAsyncThunk("deleteRole", (roleId) => {
+  return apiCall({ url: ROLES.deleteRole(roleId), method: "DELETE" }).then((response) => {
     return response;
   });
 });

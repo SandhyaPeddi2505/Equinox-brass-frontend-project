@@ -169,7 +169,9 @@ const Roles = () => {
 
 
   const onSubmit = (data) => {
-    const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
+    // const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
+    const selRoleID = rolesData?.[0]?.id;
+    // console.log("🖖 ~ file: index.jsx:173 ~ onSubmit ~ selRoleID:", selectRole.id, rolesData);
 
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 

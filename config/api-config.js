@@ -93,16 +93,16 @@ export const SEARCH_MEMBER = {
 
 //json-server
 
-export const EVENTAPI= {
-  fetch_events:()=>`${BASE_URI_CALENDAR_TEST}`,
-  post_events:(payload)=>`${BASE_URI_CALENDAR_TEST}`,
-  edit_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
-  delete_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+export const EVENTAPI = {
+  fetch_events: () => `${BASE_URI_CALENDAR_TEST}`,
+  post_events: (payload) => `${BASE_URI_CALENDAR_TEST}`,
+  edit_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+  delete_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`
   // return process.env.CALENDAR_URL;
-}
-export const RESOURCEAPI={
-  fetch_resource:()=>`${BASE_URI_RESOURCE_TEST}`,
-}
+};
+export const RESOURCEAPI = {
+  fetch_resource: () => `${BASE_URI_RESOURCE_TEST}`
+};
 
 export const SAMPLE_CRUD = {
   getListData: (data) => {
@@ -124,5 +124,24 @@ export const USERS = {
   },
   deleteUser: (userId) => {
     return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  }
+};
+
+export const ROLES = {
+  getRoleData: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/?roleName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  },
+
+  createRole: () => {
+    return `${BASE_URI_LOCAL_TEST}`;
+  },
+
+  deleteRole: (roleId) => {
+    return `${BASE_URI_LOCAL_TEST}/${roleId}`;
+  },
+
+  updateRole: (roleId) => {
+    return `${BASE_URI_LOCAL_TEST}/${roleId}`;
   }
 };
