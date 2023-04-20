@@ -14,7 +14,6 @@ const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
 const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
 const DialogBox = lazy(() => import("./dialog/userDetails"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
-const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
 const Users = () => {
   const [userList, setUserList] = useState([]);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
@@ -25,7 +24,6 @@ const Users = () => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isEdit, setIsEdit]=useState(false);
   const dispatch = useDispatch();
-  const listData = useSelector((store) => store[REDUX_KEYS]);
   const getUsersList = () => {
     dispatch(getUsers())
       .unwrap()
@@ -126,23 +124,23 @@ const Users = () => {
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.accessLocked ? (
-              <Chip
-                label="ACTIVE"
-                sx={{
-                  borderColor: (theme) => theme.palette.success.main,
-                  border: 1,
-                  color: (theme) => theme.palette.success.main,
-                  backgroundColor: (theme) => theme.palette.error.contrastText
-                }}
-              />
-            ) : (
+            {!params.row.accessLocked ? (
               <Chip
                 label="INACTIVE"
                 sx={{
                   borderColor: (theme) => theme.palette.error.main,
                   border: 1,
                   color: (theme) => theme.palette.error.main,
+                  backgroundColor: (theme) => theme.palette.error.contrastText
+                }}
+              />
+            ) : (
+              <Chip
+                label="ACTIVE"
+                sx={{
+                  borderColor: (theme) => theme.palette.success.main,
+                  border: 1,
+                  color: (theme) => theme.palette.success.main,
                   backgroundColor: (theme) => theme.palette.error.contrastText
                 }}
               />
@@ -258,7 +256,7 @@ const Users = () => {
         />
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-      <AddNewUserDialog data={rowRecord}  setRowRecord={setRowRecord} isEdit={isEdit} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
+      <AddNewUserDialog data={rowRecord} setRowRecord={setRowRecord} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={closeDialog}
@@ -269,8 +267,8 @@ const Users = () => {
           Do you want to Delete this user?
         </Box>
       </ConfirmDialog>
-      <EditUserDialog open={isEdit} onClose={closeEdit} data={rowRecord} />
-      <DialogBox open={isDetailsDialogOpen} onClose={closeDetails} data={rowRecord} />
+      <EditUserDialog open={isEdit} onClose={closeEdit} getUsersList={getUsersList} data={rowRecord} />
+      <DialogBox open={isDetailsDialogOpen} userList={userList} onClose={closeDetails} data={rowRecord} />
     </>
   );
 };

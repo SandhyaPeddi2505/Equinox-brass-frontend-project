@@ -16,7 +16,8 @@ module.exports = {
     validPhoneNumber: "Please enter valid phone number.",
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
     validLastName: "Please enter valid name.",
-    selectGender: "Please select the gender."
+    selectGender: "Please select the gender.",
+    notAvailable: "not available"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -31,7 +32,7 @@ module.exports = {
     { key: "2", value: "mrs", label: "Mrs" },
     { key: "3", value: "ms", label: "Miss" }
   ],
-  gender: [
+  genders: [
     { key: "1", value: "male", label: "Male" },
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }

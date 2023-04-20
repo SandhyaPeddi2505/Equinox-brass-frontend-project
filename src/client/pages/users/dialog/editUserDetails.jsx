@@ -8,32 +8,27 @@ import {
   Typography,
   List,
   ListItem,
+  TextField,
   ListItemButton
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
-import TextFieldInput from "@components/textField";
-import SelectDropdown from "@components/select-dropdown";
+import MenuItem from "@mui/material/MenuItem";
 import addNewUserImg from "@assets/images/add-new-user-sidenav-img.png";
 import { useDispatch } from "react-redux";
 import { updateUser } from "@redux/slices/users";
-import { gender, REGEX, errorMessage } from "@config/app-config";
-import * as yup from "yup";
-import { yupResolver } from "@hookform/resolvers/yup";
-export default function AddNewUserDialog(props) {
+import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
+const EditUser = (props)=> {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const schema = yup.object().shape({
-    firstName: yup.string().required(errorMessage.Required).default(props?.data?.firstName),
-    middleName: yup.string().required(errorMessage.Required),
-    lastName: yup.string().required(errorMessage.Required),
-    email: yup.string().matches(REGEX.EMAIL, errorMessage.validEmail).required(errorMessage.Required),
-    mobileNo: yup.string().matches(REGEX.PHONE_NUMBER, errorMessage.validPhoneNumber).required(errorMessage.Required),
-    gender: yup.string().required(errorMessage.selectGender)
-  });
-  const { handleSubmit, control, reset } = useForm({
-    resolver: yupResolver(schema),
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
     defaultValues: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
@@ -60,23 +55,38 @@ export default function AddNewUserDialog(props) {
 
   const onSubmit = (data) => {
     const payload = {
-      accessLocked: true,
-      applicationId: 0,
-      email: data.email,
-      externalId: "123",
-      firstName: data.firstName,
-      middleName: data.middleName,
-      lastName: data.lastName,
+      applicationId: 1,
+      email: data?.email,
+      firstName: data?.firstName,
+      middleName: data?.middleName,
+      lastName: data?.lastName,
+      mobileNo: data?.mobileNo,
+      gender: data?.gender,
       userId: props?.data?.userId
     };
     dispatch(updateUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList()
-        .unwrap()
-        .then((response)=>{
-          props.onClose();
-        })
+        props.onClose();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.userUpdated,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        reset();
+        props.onClose();
       });
   };
 
@@ -116,34 +126,134 @@ export default function AddNewUserDialog(props) {
               <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
                 <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
                   <Grid item lg={6}>
-                    <TextFieldInput isRequired type={"text"} id={"firstName"} label={"First Name"} control={control} />
-                  </Grid>
-                  <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      type={"text"}
-                      id={"middleName"}
-                      label={"Middle Name"}
+                    <Controller
+                      name="firstName"
                       control={control}
+                      rules={{
+                        required: errorMessage.Required
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label="First Name"
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.firstName}
+                          helperText={errors.firstName ? errors.firstName.message : null}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={6}>
-                    <TextFieldInput isRequired type={"text"} id={"lastName"} label={"Last Name"} control={control} />
-                  </Grid>
-                  <Grid item lg={6}>
-                    <TextFieldInput isRequired id={"email"} type={"text"} label={"Email"} control={control} />
-                  </Grid>
-                  <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      id={"mobileNo"}
-                      type={"number"}
-                      label={"Mobile Number"}
+                    <Controller
+                      name="middleName"
                       control={control}
+                      rules={{
+                        required: errorMessage.Required
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label="Middle Name"
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.middleName}
+                          helperText={errors.middleName ? errors.middleName.message : null}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={6}>
-                    <SelectDropdown id={"gender"} label={"Gender"} control={control} options={gender} />
+                    <Controller
+                      name="lastName"
+                      control={control}
+                      rules={{
+                        required: errorMessage.Required
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label="Last Name"
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.lastName}
+                          helperText={errors.lastName ? errors.lastName.message : null}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="email"
+                      control={control}
+                      rules={{
+                        required: errorMessage.Required,
+                        pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label="Email"
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.email}
+                          helperText={errors.email ? errors.email.message : null}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="mobileNo"
+                      control={control}
+                      rules={{
+                        required: errorMessage.Required,
+                        pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label="Mobile Number"
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.mobileNo}
+                          helperText={errors.mobileNo ? errors.mobileNo.message : null}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="gender"
+                      control={control}
+                      rules={{
+                        required: errorMessage.Required
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          id="outlined-select-currency"
+                          sx={{ minWidth: "100%", mt: 2 }}
+                          select
+                          error={!!errors.gender}
+                          label={"Gender"}
+                          value={String(field?.value)}
+                          helperText={errors.gender ? errors.gender.message : null}
+                        >
+                          {genders &&
+                            genders.map((option) => (
+                              <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                                {option.label}
+                              </MenuItem>
+                            ))}
+                        </TextField>
+                      )}
+                    />
                   </Grid>
                 </Grid>
               </DialogContent>
@@ -176,3 +286,5 @@ export default function AddNewUserDialog(props) {
     </div>
   );
 }
+
+export default EditUser;

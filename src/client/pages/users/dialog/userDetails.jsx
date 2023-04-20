@@ -13,30 +13,27 @@ import {
   Box,
   Chip
 } from "@mui/material";
+import { errorMessage } from "@config/app-config";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
 import dialogUserImg from "@assets/images/user-img.png";
 
 export default function UserEditDialog(props) {
+  const { data, userList } = props;
+  const getUser = () => {
+    return userList.filter((user) => user.userId === data?.userId);
+  };
+  const user = getUser();
   const theme = useTheme();
-  const [userInfo, setUserInfo]=React.useState(()=>{
-  const initialState=props.data
-  return initialState;
-  });
-
-  React.useEffect(()=>{
-    setUserInfo(props.data)
-  })
-  
   const handleDelete = () => {
     console.info("You clicked the delete icon.");
   };
 
   const handleClose = () => {
     const { onClose } = props;
-    onClose()
+    onClose();
   };
-  const { data } = props;
+
   return (
     <div>
       <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
@@ -51,15 +48,15 @@ export default function UserEditDialog(props) {
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <img src={dialogUserImg} alt="logo-icon" style={{ width: "55px", marginRight: "12px" }} />
             <Typography variant="h6">
-              {`${props?.data?.firstName} ${props?.data?.lastName}`} <br />
+              {`${props?.data?.firstName || ""} ${props?.data?.lastName || ""}`} <br />
               <Typography>
-                User <span>{`ID ${props?.data?.userId}`}</span>
+                User <span>{`ID ${props?.data?.userId || ""}`}</span>
               </Typography>
             </Typography>
           </Box>
-          <Typography>Phone +1 716 553 1234</Typography>
-          <Typography>{`Email: ${props?.data?.email}`}</Typography>
-          <Typography>Address 765, Chill bay, Dallas</Typography>
+          <Typography>{`Phone ${user[0]?.mobileNumber || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Email: ${props?.data?.email || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Address ${user[0]?.address || errorMessage.notAvailable}`}</Typography>
         </DialogTitle>
         <hr></hr>
         <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
