@@ -82,13 +82,27 @@ const roles = () => {
             <List
               sx={{
                 display: "flex",
-                justifyContent: "space-around"
+                justifyContent: "space-around",
+                bgcolor: (theme) => theme.palette.background.paper,
+                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
               }}
             >
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Book a visit role</ListItemButton>
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Book a visit role
+                </ListItemButton>
               </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+              <ListItem sx={{ justifyContent: "end" }}>
                 <IconButton>
                   <DeleteOutlinedIcon></DeleteOutlinedIcon>
                 </IconButton>
@@ -97,19 +111,31 @@ const roles = () => {
 
             <List
               sx={{
-                display: "flex"
+                display: "flex",
+                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
               }}
             >
               <ListItem
                 sx={{
-                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
                   paddingLeft: "0",
                   paddingRight: "0"
                 }}
               >
-                <ListItemButton disablePadding>Class Description</ListItemButton>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Class Description
+                </ListItemButton>
               </ListItem>
-              <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+              <ListItem sx={{ justifyContent: "end" }}>
                 <IconButton>
                   <DeleteOutlinedIcon></DeleteOutlinedIcon>
                 </IconButton>
@@ -122,7 +148,19 @@ const roles = () => {
               }}
             >
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton disablePadding>Club admin</ListItemButton>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Club admin
+                </ListItemButton>
               </ListItem>
               <ListItem sx={{ justifyContent: "end" }}>
                 <IconButton>
