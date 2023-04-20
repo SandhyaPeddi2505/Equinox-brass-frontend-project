@@ -7,7 +7,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import PropTypes from "prop-types";
 const UserEditDialog = lazy(() => import("@components/dialog/userDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
-
+const RowDetails = lazy(() => import("@pages/eventTypes/dialog/rowDetailsDialog"));
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -44,7 +44,8 @@ const defaultProps = {
 
 const DataGridTable = (props) => {
   const [openEdit, setEditDialogBoxOpen] = useState(false);
-
+  const [openRowDetails, setOpenRowDetails] = useState(false);
+  const [rowData, setRowDetails] = useState();
   const handleClickOpenEditDialog = () => {
     setEditDialogBoxOpen(true);
   };
@@ -52,7 +53,9 @@ const DataGridTable = (props) => {
   const handleCloseEditDialog = () => {
     setEditDialogBoxOpen(false);
   };
-
+  const rowhandleClose = () => {
+    setOpenRowDetails(!openRowDetails);
+  };
   const columnsData = [
     { field: "id", headerName: "User ID", width: 62 },
     { field: "externalId", headerName: "External ID", width: 102 },
@@ -162,7 +165,8 @@ const DataGridTable = (props) => {
 
   const {
     id,
-
+    rows,
+    columns,
     paginationModel,
     rowsPerPageOptions,
     autoHeight,
@@ -197,17 +201,17 @@ const DataGridTable = (props) => {
   };
   const navigate = useNavigate();
   const handleRowClick = (e) => {
+    setRowDetails(e);
     if (e.field !== "actions") {
-      const rowID = window.btoa(e.id);
-      navigate(sampleCrudRoutes.details + rowID);
+      setOpenRowDetails(true);
     }
   };
   return (
     <>
-      <div style={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
-          rows={rowsData}
-          columns={columnsData}
+          rows={rows}
+          columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
           sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
@@ -228,8 +232,9 @@ const DataGridTable = (props) => {
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
         />
-      </div>
+      </Box>
       <UserEditDialog open={openEdit} handleCloseDialog={handleCloseEditDialog} />
+      <RowDetails openRowDetails={openRowDetails} rowhandleClose={rowhandleClose} rowData={rowData} />
     </>
   );
 };

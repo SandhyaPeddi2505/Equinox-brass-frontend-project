@@ -92,7 +92,22 @@ export const MENU_LIST = (userPermissions) => {
         }
       ]
     },
-
+    {
+      menu: {
+        id: "events",
+        name: "Event Types",
+        route: "/events",
+        hasPermission: getPermissionFlag(userPermissions, menuPermissions("Calendar")),
+        menu_icon: PayPerEventIcon
+      },
+      submenu: [
+        {
+          name: "Event Types",
+          route: "/events/eventTypes",
+          hasPermission: getPermissionFlag(userPermissions, menuPermissions("Calendar"))
+        }
+      ]
+    },
     {
       menu: {
         id: "cyclingbookable",

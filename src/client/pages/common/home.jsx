@@ -73,7 +73,8 @@ const Home = () => {
                 backgroundImage: `url(${bookingImage})`,
                 backgroundRepeat: "no-repeat",
                 textAlign: "center",
-                padding: "12px"
+                padding: "12px",
+                minHeight: "182px"
               }}
             >
               <img src={bookingIcon} alt="dashboard-icon" width="56" height="56" />
@@ -90,7 +91,8 @@ const Home = () => {
                 backgroundImage: `url(${waitlistImage})`,
                 backgroundRepeat: "no-repeat",
                 textAlign: "center",
-                padding: "12px"
+                padding: "12px",
+                minHeight: "182px"
               }}
             >
               <img src={waitlistIcon} alt="dashboard-icon" width="56" height="56" />
@@ -107,7 +109,8 @@ const Home = () => {
                 backgroundImage: `url(${cancelImage})`,
                 backgroundRepeat: "no-repeat",
                 textAlign: "center",
-                padding: "10px"
+                padding: "10px",
+                minHeight: "182px"
               }}
             >
               <img src={cancelIcon} alt="dashboard-icon" width="56" height="56" />
@@ -124,7 +127,8 @@ const Home = () => {
                 backgroundImage: `url(${noImage})`,
                 backgroundRepeat: "no-repeat",
                 textAlign: "center",
-                padding: "12px"
+                padding: "12px",
+                minHeight: "182px"
               }}
             >
               <img src={noIcon} alt="dashboard-icon" width="56" height="56" />
