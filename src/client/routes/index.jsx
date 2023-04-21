@@ -48,11 +48,13 @@ const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 const RolesMain = lazy(() => import("@pages/roles/main"));
 // users
 const Users = lazy(() => import("@pages/users"));
-//EVENTSTYPES
+// EVENTSTYPES
 const EventTypes = lazy(() => import("@pages/eventTypes"));
 
 // SAMPLE CRUD
 const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips"));
+// LOCATIONS
+const Locations = lazy(() => import("@pages/locations"));
 
 // component
 const AllRoutes = () => {
@@ -128,6 +130,7 @@ const AllRoutes = () => {
 
             <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
 
+            <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
             <Route

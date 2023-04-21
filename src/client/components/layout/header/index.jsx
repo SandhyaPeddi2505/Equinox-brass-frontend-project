@@ -133,7 +133,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{ color: (theme) => theme.palette.secondary.main }}
                 component={"span"}
               >
-                <IconButton sx={{ paddingLeft: "0" }}>
+                <IconButton p={0}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
                 Dallas Market Place
