@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { SAMPLE_CRUD } from "@config/api-config";
+import { PERMISSIONS } from "@config/api-config";
 
 const initialState = {
   loading: false,
@@ -13,7 +13,7 @@ const initialState = {
 
 // REGISTER MEMBER REDUCER
 export const userPermission = createSlice({
-  name: REDUX_KEYS.USER_ROLES,
+  name: REDUX_KEYS.USER_PERMISSIONS,
   initialState,
   reducers: {
     registerUser: (state, { payload }) => {
@@ -50,7 +50,8 @@ export const userPermission = createSlice({
 });
 
 export const getUserPermissions = createAsyncThunk("userPermissions", (data) => {
-  return apiCall({ url: `http://localhost:3000/permissions`, method: "GET", data }).then((response) => {
+  console.log("Slice api", PERMISSIONS.getPermissionsData());
+  return apiCall({ url: PERMISSIONS.getPermissionsData(), method: "GET", data }).then((response) => {
     return response;
   });
 });

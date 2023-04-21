@@ -126,22 +126,26 @@ export const USERS = {
   }
 };
 
+export const PERMISSIONS = {
+  getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
+};
+
 export const ROLES = {
   getRoleData: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?roleName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/rolesData/?roleName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/rolesData`;
   },
 
   createRole: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/rolesData`;
   },
 
   deleteRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/${roleId}`;
+    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
   },
 
   updateRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/${roleId}`;
+    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
   }
 };
 export function getEventTypePath() {

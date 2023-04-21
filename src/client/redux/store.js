@@ -12,7 +12,6 @@ import searchInfoReducers from "@redux/slices/searchInfo";
 import searchMemberReducers from "@redux/slices/searchMember";
 import globalReducer from "@redux/slices/global";
 import calendarReducers from "@redux/slices/calendarSlice";
-import userRoleReducers from "@redux/slices/userRole";
 import userRolesDataReducers from "@redux/slices/userRoleData";
 import userRolePermissionReducers from "@redux/slices/userPermissions";
 import EventTypeReducers from "@redux/slices/eventTypeSlice";
@@ -30,7 +29,6 @@ export const reducers = combineReducers({
   searchInfo: searchInfoReducers,
   searchMember: searchMemberReducers,
   globalReducer,
-  userRole: userRoleReducers,
   userRoleData: userRolesDataReducers,
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
