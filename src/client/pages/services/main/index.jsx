@@ -352,35 +352,45 @@ const services = () => {
               <TabPanel value={value} index={0}>
                 <Grid container spacing={2}>
                   <Grid item lg={3}>
-                    <Typography sx={{ marginBottom: "12px" }}>Service Group Name</Typography>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Body Treatment</Typography>
-                  </Grid>
-                  <Grid item lg={3}>
-                    <Typography sx={{ marginBottom: "12px" }}>Service Type</Typography>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Regular</Typography>
-                  </Grid>
-                  <Grid item lg={3}>
-                    <Typography sx={{ marginBottom: "12px" }}>Base Price</Typography>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>$200.00</Typography>
-                  </Grid>
-                  <Grid item lg={3}>
-                    <Typography sx={{ marginBottom: "12px" }}>
-                      {" "}
-                      <Typography sx={{ marginBottom: "12px" }}>Base Price</Typography>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Service Group Name</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>
+                      Body Treatment
                     </Typography>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>sr9349</Typography>
                   </Grid>
                   <Grid item lg={3}>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Yes</Typography>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Service Type</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>Regular</Typography>
                   </Grid>
                   <Grid item lg={3}>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>50 Min</Typography>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Base Price</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>$200.00</Typography>
                   </Grid>
                   <Grid item lg={3}>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>15 min</Typography>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Service Code</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>sr9349</Typography>
                   </Grid>
                   <Grid item lg={3}>
-                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>15 min</Typography>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Pricing by Location</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>Yes</Typography>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Duration</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>50 Min</Typography>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Preparation Time</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>15 min</Typography>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Clean-up Time</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>15 min</Typography>
+                  </Grid>
+                  <Grid item lg={12}>
+                    <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Instructions</Typography>
+                    <Typography sx={{ fontWeight: "bold", marginBottom: "12px", fontSize: "12px" }}>
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                      labore
+                    </Typography>
                   </Grid>
                 </Grid>
               </TabPanel>
