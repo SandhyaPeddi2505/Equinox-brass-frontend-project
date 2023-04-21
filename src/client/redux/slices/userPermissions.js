@@ -50,7 +50,6 @@ export const userPermission = createSlice({
 });
 
 export const getUserPermissions = createAsyncThunk("userPermissions", (data) => {
-  console.log("Slice api", PERMISSIONS.getPermissionsData());
   return apiCall({ url: PERMISSIONS.getPermissionsData(), method: "GET", data }).then((response) => {
     return response;
   });
