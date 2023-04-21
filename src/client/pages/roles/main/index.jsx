@@ -32,10 +32,15 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 
 import SelectUnselectChips from "@components/selectUnselectChips";
 
+import { locales } from "@translations";
+
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
   const userPermissions = useSelector((state) => state.userPermissions.data);
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   const { handleSubmit, control, setValue } = useForm({
     defaultValues: {
@@ -69,12 +74,8 @@ const Roles = () => {
 
   // SETTING UP HEADER BUTTON
   useEffect(() => {
-    const onClickMethod = openDialog;
-
-    const btnAttr = { title: "Add New Role", onClickMethod, isVisible: true };
-
-    emitter.setHeaderButtonAttr(btnAttr);
-  }, []);
+    emitter.setHeaderButtonAttr({ title: locales[language].ADD_NEW_ROLE, onClickMethod: openDialog, isVisible: true });
+  }, [language]);
 
   const [selectRole, setRole] = useState();
 
@@ -110,7 +111,7 @@ const Roles = () => {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Role Delete Successfully!",
+            message: locales[language].ROLE.concat(" ", locales[language].DELETED, " ", locales[language].SUCCESSFULLY),
             type: "success"
           })
         );
@@ -170,7 +171,7 @@ const Roles = () => {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Role Permission Data Updated Successfully!",
+            message: locales[language].ROLE.concat(" ", locales[language].UPDATED, " ", locales[language].SUCCESSFULLY),
             type: "success"
           })
         );
@@ -212,14 +213,14 @@ const Roles = () => {
                     paddingLeft: "24px"
                   }}
                 >
-                  Roles
+                  {locales[language].ROLES}
                 </Typography>
                 <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main, marginRight: "8px" }}>
-                  {count} Roles
+                  {count} {locales[language].ROLES}
                 </Link>
               </Box>
               <TextField
-                label="Search"
+                label={locales[language].SEARCH}
                 onChange={searchValue}
                 value={value}
                 InputProps={{
@@ -240,7 +241,7 @@ const Roles = () => {
               />
             </List>
             {rolesData.length === 0 ? (
-              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>No Data</Typography>
+              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>{locales[language].NO_DATA}</Typography>
             ) : (
               rolesData.length &&
               rolesData?.map((role, index) => {
@@ -310,14 +311,20 @@ const Roles = () => {
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
-                    <TextFieldInput type={"text"} isRequired id={"roleName"} label={"Role Name"} control={control} />
+                    <TextFieldInput
+                      type={"text"}
+                      isRequired
+                      id={"roleName"}
+                      label={locales[language].ROLE.concat(" ", locales[language].NAME)}
+                      control={control}
+                    />
                   </Grid>
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
                       type={"text"}
                       isRequired
                       id={"roleDescription"}
-                      label={"Role Description"}
+                      label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
                     />
                   </Grid>
@@ -326,8 +333,8 @@ const Roles = () => {
             </Box>
 
             <SelectUnselectChips
-              assignedText={"Assigned Permission"}
-              selectText={"Select Permissions"}
+              assignedText={locales[language].ASSIGN_PERMISSIONS}
+              selectText={locales[language].SELECT_PERMISSIONS}
               assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole?.accessIds}
               selectData={userPermissions}
               addForm={true}
@@ -346,7 +353,7 @@ const Roles = () => {
                     setFormChipsState(false);
                   }}
                 >
-                  Cancel
+                  {locales[language].CANCEL}
                 </Button>
                 <Button
                   color="info"
@@ -356,26 +363,22 @@ const Roles = () => {
                     ml: 2
                   }}
                 >
-                  Save Changes
+                  {locales[language].SAVE_CHANGES}
                 </Button>
               </Toolbar>
             )}
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog
-        permissions={userPermissions}
-        open={open}
-        closedialog={closeDialog}
-        assignedText={"Assigned Permission"}
-        selectText={"Select Permissions"}
-        assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
-        formChipsState={formChipsState}
-        selectData={userPermissions}
-      />
-      <ConfirmDialog open={isOpen} onClose={handleClickClose} btnTxt="Yes" onSave={() => handleDelete(delID)}>
+      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog} />
+      <ConfirmDialog
+        open={isOpen}
+        onClose={handleClickClose}
+        btnTxt={locales[language].YES}
+        onSave={() => handleDelete(delID)}
+      >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          Do you want to Delete this record?
+          {locales[language].DELETE_RECORD}
         </Box>
       </ConfirmDialog>
     </>

@@ -1,13 +1,17 @@
 import * as React from "react";
 import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle } from "@mui/material";
 import { useForm } from "react-hook-form";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
 import SelectUnselectChips from "@components/selectUnselectChips";
 
+import { locales } from "@translations";
 export default function AddNewRoleDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
   const dispatch = useDispatch();
   const { open, closedialog } = props;
   const { handleSubmit, control, reset } = useForm({
@@ -22,7 +26,7 @@ export default function AddNewRoleDialog(props) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Select atleast One Permission",
+          message: locales[language].ATLEAST_ONE_PERMISSION,
           type: "error"
         })
       );
@@ -37,7 +41,7 @@ export default function AddNewRoleDialog(props) {
           dispatch(
             showSnackBar({
               open: true,
-              message: "Role Registered Successfully!",
+              message: locales[language].ROLE.concat( " ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY ),
               type: "success"
             })
           );
@@ -72,7 +76,7 @@ export default function AddNewRoleDialog(props) {
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
           >
-            <Typography component="span">Add New Role</Typography>
+            <Typography component="span">{locales[language].ADD_NEW_ROLE}}</Typography>
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
@@ -82,7 +86,7 @@ export default function AddNewRoleDialog(props) {
                 type={"text"}
                 control={control}
                 id="roleName"
-                label="Role Name"
+                label={locales[language].ROLE.concat(" ", locales[language].NAME)}
                 variant="outlined"
                 fullWidth
                 sx={{ marginBottom: "12px" }}
@@ -94,7 +98,7 @@ export default function AddNewRoleDialog(props) {
                 type={"text"}
                 control={control}
                 id="roleDescription"
-                label="Role Description"
+                label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                 variant="outlined"
                 fullWidth
                 sx={{ marginTop: "12px" }}
@@ -102,12 +106,12 @@ export default function AddNewRoleDialog(props) {
             </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
-                Assign Permissions
+              {locales[language].ASSIGN_PERMISSIONS}
               </Typography>
-              <Typography variant="body2">To create a new role please select at least one permission</Typography>
+              <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
             </Box>
             <SelectUnselectChips
-              assignedText={"Assigned Permission"}
+              assignedText={locales[language].ASSIGN_PERMISSIONS}
               selectText={null}
               assignedData={[]}
               selectData={props.permissions}
@@ -125,7 +129,7 @@ export default function AddNewRoleDialog(props) {
                 color: (theme) => theme.palette.button.main
               }}
             >
-              Cancel
+              {locales[language].CANCEL}
             </Button>
             <Button
               type="submit"
@@ -135,7 +139,7 @@ export default function AddNewRoleDialog(props) {
                 color: (theme) => theme.palette.button.contrastText
               }}
             >
-              Add Role
+              {locales[language].ADD_NEW_ROLE}
             </Button>
           </DialogActions>
         </form>

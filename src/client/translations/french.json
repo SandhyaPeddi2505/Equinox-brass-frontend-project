@@ -12,5 +12,20 @@
   "ZIP": "Zip",
   "REGISTER_EMPLOYEE": "Inscrire un employé",
   "REGISTER": "Enregistrer",
-  "CANCEL": "Annuler"
+  "CANCEL": "Annuler",
+
+  "ADDED": "Ajoutée", "UPDATED": "Mis à jour",  "DELETED": "Supprimé", "SUCCESSFULLY": "Avec succès", "SEARCH": "Trouver", "YES": "Bien sûr",
+
+  "NO_DATA": "Pas de données",
+  "ROLES": "Les rôles",
+  "ROLE": "Rôle",
+  "NAME": "nom",
+  "DESCRIPTION": "Description",
+  "ADD_NEW_ROLE": "Ajouter un nouveau rôle",
+  "ASSIGN_PERMISSIONS": "Attribuer des autorisations",
+  "SELECT_PERMISSIONS": "Sélectionnez les autorisations",
+  "SAVE_CHANGES": "Sauvegarder les modifications",
+  "ATLEAST_ONE_PERMISSION": "Sélectionnez au moins une autorisation",
+  "TO_CREATE_ATLEAST_ONE_PERMISSION": "Pour créer un nouveau rôle, veuillez sélectionner au moins une autorisation",
+  "DELETE_RECORD": "voulez-vous supprimer cet enregistrement ?"
 }
