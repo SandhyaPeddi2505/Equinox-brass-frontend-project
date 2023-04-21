@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { SAMPLE_CRUD, ROLES } from "@config/api-config";
+import { ROLES } from "@config/api-config";
 
 const initialState = {
   loading: false,
@@ -22,8 +22,8 @@ export const userRolesData = createSlice({
     },
     clearRegisterUser: (state) => {
       state.loading = false;
-      state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
+      state.success = { IsSuccess: false };
+      state.error = "";
       state.data = [];
     }
   },
@@ -42,8 +42,8 @@ export const userRolesData = createSlice({
     });
     builder.addCase(getUserRolesData.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
+      state.success = { IsSuccess: true };
+      state.error = "";
       state.data = [];
     });
     builder.addCase(createUserRolesData.pending, (state) => {
@@ -60,8 +60,8 @@ export const userRolesData = createSlice({
     });
     builder.addCase(createUserRolesData.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
+      state.success = { IsSuccess: true };
+      state.error = "";
       state.data = [];
     });
     builder.addCase(updateUserRolesData.pending, (state) => {
@@ -78,8 +78,8 @@ export const userRolesData = createSlice({
     });
     builder.addCase(updateUserRolesData.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
+      state.success = { IsSuccess: true };
+      state.error = "";
       state.data = [];
     });
     builder.addCase(deleteUserRole.pending, (state) => {
@@ -96,8 +96,8 @@ export const userRolesData = createSlice({
     });
     builder.addCase(deleteUserRole.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
+      state.success = { IsSuccess: true };
+      state.error = "";
       state.data = [];
     });
   }

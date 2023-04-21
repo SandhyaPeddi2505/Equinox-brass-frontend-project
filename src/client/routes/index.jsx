@@ -23,16 +23,6 @@ const MemberDetails = lazy(() => import("@pages/members/memberDetails"));
 const EmployeeList = lazy(() => import("@pages/employees/employeeList"));
 const EmployeeCreate = lazy(() => import("@pages/employees/employeeCreate"));
 
-// GROUP FITNESS
-const GFprintInstructorSignin = lazy(() => import("@pages/groupFitness/printInstructorSignInSheet"));
-const GFclassCount = lazy(() => import("@pages/groupFitness/classCounts"));
-const GFclassInfo = lazy(() => import("@pages/groupFitness/classInfo"));
-const GFpastUpcommingClasses = lazy(() => import("@pages/groupFitness/pastAndUpcomingClasses"));
-const GFschedules = lazy(() => import("@pages/groupFitness/schedules"));
-const GFinstructorInfo = lazy(() => import("@pages/groupFitness/instructorInfo"));
-const GFclubSummaryReport = lazy(() => import("@pages/groupFitness/clubSummaryReport"));
-const GFglobalMsg = lazy(() => import("@pages/groupFitness/globalMessage")); //
-
 // CYCLING BOOKABLE CLASSES
 const CBCprintClassSignup = lazy(() => import("@pages/cyclingBookableClasses/printClassSignUpSheet"));
 const CBCmanageBooking = lazy(() => import("@pages/cyclingBookableClasses/manageBooking"));
@@ -40,30 +30,12 @@ const CBCupdateEquipmentInfo = lazy(() => import("@pages/cyclingBookableClasses/
 const CBCstudioLayout = lazy(() => import("@pages/cyclingBookableClasses/studioLayout"));
 const CBCbookingPenaltyReport = lazy(() => import("@pages/cyclingBookableClasses/bookingAndPenaltyReport"));
 
-// BOOK A VISIT
-const BACupdateSlotCapacity = lazy(() => import("@pages/bookVisit/updateSlotCapacity"));
-const BACmanageBooking = lazy(() => import("@pages/bookVisit/manageBooking"));
-const BACbulkUpdateCapacity = lazy(() => import("@pages/bookVisit/bulkUpdateCapacity"));
-
 // SECURITIES
 const SCadminUser = lazy(() => import("@pages/securities/users"));
 const SCadminUserAccess = lazy(() => import("@pages/securities/adminUserAccess"));
 const SCroles = lazy(() => import("@pages/securities/roles"));
 const SCpermissions = lazy(() => import("@pages/securities/permissions"));
 const SCadminUserBookingReport = lazy(() => import("@pages/securities/adminUserBookingReport"));
-
-// ANCILLARY
-const ANCsearchPt = lazy(() => import("@pages/ancillary/searchPT"));
-const ANCsearchPilates = lazy(() => import("@pages/ancillary/searchPilates"));
-const ANCsearchKidsClubStaff = lazy(() => import("@pages/ancillary/searchKidsClubStaff"));
-
-// PAY PER EVENT
-const PPEeventInfo = lazy(() => import("@pages/payPerEvent/eventInfo"));
-const PPEschedules = lazy(() => import("@pages/payPerEvent/schedules"));
-const PPEinstructorInfo = lazy(() => import("@pages/payPerEvent/instructorInfo"));
-
-// IN CLUB AUDIO
-const ICmanageClubAudio = lazy(() => import("@pages/inClubAudio/manageInClubAudio"));
 
 // CALENDAR
 const Calendar = lazy(() => import("@pages/calendar"));
@@ -142,9 +114,7 @@ const AllRoutes = () => {
               </Route>
             </Route>
 
-            {/* <Route path={paths.selectChipsTmp} element={<Outlet />}> */}
-              <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
-            {/* </Route> */}
+            <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
 
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 

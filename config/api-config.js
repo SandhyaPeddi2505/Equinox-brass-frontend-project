@@ -91,8 +91,6 @@ export const SEARCH_MEMBER = {
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
 
-//json-server
-
 export const EVENTAPI = {
   fetch_events: () => `${BASE_URI_CALENDAR_TEST}`,
   post_events: (payload) => `${BASE_URI_CALENDAR_TEST}`,

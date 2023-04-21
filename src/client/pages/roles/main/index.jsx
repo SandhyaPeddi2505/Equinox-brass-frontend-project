@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { isUndefined, uniqBy } from "lodash";
+import { isUndefined } from "lodash";
 import { emitter } from "@utils/emitter";
 import EditIcon from "@mui/icons-material/Edit";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+
 import TextFieldInput from "@components/textField";
 import {
   Grid,
-  Container,
   Typography,
   TextField,
   Paper,
@@ -15,23 +17,18 @@ import {
   List,
   ListItem,
   ListItemButton,
-  Chip,
   IconButton,
   Button,
   Toolbar
 } from "@mui/material";
 
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-// import { getUserRoles, deleteUserRole } from "@redux/slices/userRole";
 import { getUserRolesData, deleteUserRole, updateUserRolesData } from "@redux/slices/userRoleData";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { useSelector, useDispatch } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import { showSnackBar } from "@redux/slices/global";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-// import { set } from "lodash";
 
 import SelectUnselectChips from "@components/selectUnselectChips";
 
@@ -65,7 +62,6 @@ const Roles = () => {
 
   useEffect(() => {
     return () => {
-      // dispatch(getUserRoles());
       dispatch(getUserPermissions());
       dispatch(getUserRolesData());
     };
@@ -93,11 +89,6 @@ const Roles = () => {
     }
   };
 
-  // // UPDATES CHIPS EDIT STATE FROM FORM
-  // const handleSetFormState = (inputState, chipState) => {
-  //   setFormState({ inputEdit: inputState || formState.inputEdit, chipsEdit: chipState || formState.chipsEdit });
-  // };
-
   const getRole = (e) => {
     rolesData.map((item, index) => {
       if (e.target.outerText == item.roleName) {
@@ -106,7 +97,6 @@ const Roles = () => {
         setValue("roleDescription", item.roleDescription);
       }
     });
-    // dispatch(getUserRolesData(e.target.outerText));
   };
 
   const handleClickClose = (row) => {
@@ -120,9 +110,7 @@ const Roles = () => {
         dispatch(
           showSnackBar({
             open: true,
-
             message: "Role Delete Successfully!",
-
             type: "success"
           })
         );
@@ -135,9 +123,7 @@ const Roles = () => {
         dispatch(
           showSnackBar({
             open: true,
-
             message: err.message,
-
             type: "error"
           })
         );
@@ -150,7 +136,6 @@ const Roles = () => {
 
   const openConfirmDialog = (id) => {
     setDelID(id);
-
     setIsOpen(!isOpen);
   };
 
@@ -167,11 +152,8 @@ const Roles = () => {
     });
   };
 
-
   const onSubmit = (data) => {
-    // const selRoleID = isUndefined(selectRole) ? rolesData?.[0]?.id : selectRole.id;
     const selRoleID = rolesData?.[0]?.id;
-    // console.log("🖖 ~ file: index.jsx:173 ~ onSubmit ~ selRoleID:", selectRole.id, rolesData);
 
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
@@ -315,7 +297,6 @@ const Roles = () => {
 
             <Box component="div" sx={{ mt: 2, textAlign: "center", display: formInputState ? "block" : "none" }}>
               <form onSubmit={handleSubmit(onSubmit)}>
-                {/* <Container> */}
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
                     <TextFieldInput type={"text"} isRequired id={"roleName"} label={"Role Name"} control={control} />
@@ -330,7 +311,6 @@ const Roles = () => {
                     />
                   </Grid>
                 </Grid>
-                {/* </Container> */}
               </form>
             </Box>
 
@@ -377,11 +357,9 @@ const Roles = () => {
         open={open}
         closedialog={closeDialog}
         assignedText={"Assigned Permission"}
-        // assignedText={undefined}
         selectText={"Select Permissions"}
         assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole.accessIds}
         formChipsState={formChipsState}
-        // selectData={userPermissions}
         selectData={userPermissions}
       />
       <ConfirmDialog open={isOpen} onClose={handleClickClose} btnTxt="Yes" onSave={() => handleDelete(delID)}>

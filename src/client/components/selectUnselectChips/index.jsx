@@ -32,9 +32,9 @@ const SelectUnselectText = ({
 
   useEffect(() => {
     if (selChips?.length && chips?.length) {
-      const chips1 = chips.filter((chip) => chip.selected);
+      const filteredChips = chips.filter((chip) => chip.selected);
 
-      setSelectedData([...selChips, ...chips1]);
+      setSelectedData([...selChips, ...filteredChips]);
     }
   }, [selChips]);
 
@@ -95,7 +95,6 @@ const SelectUnselectText = ({
         </Box>
       )}
 
-      {/* {addForm && ( */}
       <Fade in={formChipsState}>
         <Box sx={{ mt: 1, py: 2 }}>
           <Typography variant="h6" sx={{ mb: selectText ? 3 : 0 }}>
@@ -107,7 +106,6 @@ const SelectUnselectText = ({
                 key={chip.key}
                 label={chip.value}
                 variant={chip.selected ? "" : "outlined"}
-                // variant={selectedData1[idx] == true ? "" : "outlined"}
                 onClick={() => handleAddChip(chip, idx)}
                 sx={{ mr: 1, mb: 1 }}
               />
@@ -115,7 +113,6 @@ const SelectUnselectText = ({
           })}
         </Box>
       </Fade>
-      {/* )} */}
     </>
   );
 };

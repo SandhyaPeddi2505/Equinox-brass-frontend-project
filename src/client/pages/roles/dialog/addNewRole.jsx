@@ -1,19 +1,5 @@
 import * as React from "react";
-import { isUndefined } from "lodash";
-import { useState, useEffect } from "react";
-import {
-  Button,
-  Dialog,
-  Grid,
-  DialogActions,
-  DialogContent,
-  TextField,
-  Typography,
-  Box,
-  Chip,
-  DialogTitle,
-  useTheme
-} from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
@@ -23,7 +9,7 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
-  const { permissions, open, closedialog } = props;
+  const { open, closedialog } = props;
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
       roleName: "",
@@ -32,7 +18,7 @@ export default function AddNewRoleDialog(props) {
   });
 
   const onSubmit = (data) => {
-    if (myData.length == 0) {
+    if (myData.length === 0) {
       dispatch(
         showSnackBar({
           open: true,
@@ -125,10 +111,8 @@ export default function AddNewRoleDialog(props) {
               selectText={null}
               assignedData={[]}
               selectData={props.permissions}
-              // selectData={{}}
               addForm={false}
               formChipsState={true}
-              // setSelectedData={{}}
               setSelectedData={handleSelectPermission1}
             />
           </DialogContent>
