@@ -126,15 +126,27 @@ export default function UserEditDialog(props) {
                     <List
                       sx={{
                         display: "flex",
-                        justifyContent: "space-around"
+                        justifyContent: "space-around",
+                        borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+                        bgcolor: (theme) => theme.palette.background.paper
                       }}
                     >
-                      <ListItem
-                        sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
-                      >
-                        <ListItemButton disablePadding>Book a visit role</ListItemButton>
+                      <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                        <ListItemButton
+                          disablePadding
+                          disableRipple
+                          disableFocusRipple
+                          sx={{
+                            "&:hover": {
+                              bgcolor: "transparent",
+                              cursor: "pointer"
+                            }
+                          }}
+                        >
+                          Book a visit role
+                        </ListItemButton>
                       </ListItem>
-                      <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                      <ListItem sx={{ justifyContent: "end" }}>
                         <IconButton>
                           <DeleteOutlinedIcon></DeleteOutlinedIcon>
                         </IconButton>
@@ -143,7 +155,17 @@ export default function UserEditDialog(props) {
 
                     <List>
                       <ListItem>
-                        <ListItemButton disablePadding sx={{}}>
+                        <ListItemButton
+                          disablePadding
+                          disableRipple
+                          disableFocusRipple
+                          sx={{
+                            "&:hover": {
+                              bgcolor: "transparent",
+                              cursor: "pointer"
+                            }
+                          }}
+                        >
                           <Button
                             type="submit"
                             sx={{
