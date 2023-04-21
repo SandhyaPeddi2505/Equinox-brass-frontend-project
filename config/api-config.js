@@ -143,8 +143,8 @@ export const EVENTTYPEEAPI={
 
 export const LOCATIONS = {
   getLocations: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/?name=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
   },
   createUsers: () => {
     return `${BASE_URI_LOCAL_TEST}`;

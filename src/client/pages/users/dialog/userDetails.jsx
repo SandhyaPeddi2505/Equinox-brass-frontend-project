@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
   Button,
   Dialog,
@@ -13,68 +13,72 @@ import {
   Box,
   TextField
 } from "@mui/material";
+import { REDUX_KEYS } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
 import { errorMessage } from "@config/app-config";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme } from "@mui/material/styles";
 import dialogUserImg from "@assets/images/user-img.png";
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import Autocomplete from '@mui/material/Autocomplete';
-import SelectUnselectText from "../../../components/selectUnselectChips"
+import { locationsList } from "@redux/slices/locations.slice";
+import SelectUnselectText from "../../../components/selectUnselectChips";
+import UserHeaderInfo from "./userHeaderInfo";
 import "./detailsDialog.scss"
+
+const allRoles = [
+  {
+    "key": 1,
+    "value": "Admin"
+  },
+  {
+    "key": 2,
+    "value": "Spa Manager"
+  },
+  {
+    "key": 3,
+    "value": "Practitioner"
+  },
+  {
+    "key": 4,
+    "value": "Assign Role"
+  },
+  {
+    "key": 5,
+    "value": "Super Admin"
+  },
+  {
+    "key": 6,
+    "value": "Super Spa Manager"
+  },
+  {
+    "key": 7,
+    "value": "Super Practitioner"
+  },
+  {
+    "key": 8,
+    "value": "Super Assign Role"
+  }
+];
 
 export default function UserEditDialog(props) {
   const { data, userList } = props;
   const getUser = () => {
     return userList.filter((user) => user.userId === data?.userId);
   };
+
+  const dispatch = useDispatch();
+  const locationListData = useSelector((store) => {
+    return store[REDUX_KEYS.LOCATIONS]
+  });
+  useEffect(() => {
+    return () => {
+      dispatch(locationsList());
+    };
+  }, []);
+  //console.log("locationListData", locationListData);
   const user = getUser();
-  const theme = useTheme();
-  const allLocations = [
-    {
-      "locationId": 0,
-      "locationName": "Select All Location",
-    },
-    {
-      "locationId": 1,
-      "locationName": "California",
-      "roles": [
-        {
-          "roleId": 1,
-          "roleName": "Provider",
-          "roleDescription": "Trainer Role",
-          "accessIds": [
-            12,
-            13,
-            14,
-            15,
-            17,
-            18,
-            19,
-            20
-          ],
-          "applicationId": 1
-        },
-        {
-          "roleId": 1,
-          "roleName": "Provider",
-          "roleDescription": "Trainer Role",
-          "accessIds": [
-            12,
-            13,
-            14,
-            15,
-            17,
-            18,
-            19,
-            20
-          ],
-          "applicationId": 1
-        }
-      ]
-    }
-  ];
   const [currentLocation, setCurrentLocation] = useState({})
-  const [showNewRoles, setShowNewRoles] = useState(false)
+  const [formChipsState, setFormChipsState] = useState(false);
   const [selectedData, setSelectedData] = useState([])
   const [isSetupNewLocation, setupNewLocation] = useState(false)
   const [userInfo, setUserInfo]=useState(()=>{
@@ -102,27 +106,7 @@ export default function UserEditDialog(props) {
   return (
     <div>
       <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <DialogTitle
-          id="responsive-dialog-title"
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            backgroundColor: (theme) => theme.palette.primary.contrastText
-          }}
-        >
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <img src={dialogUserImg} alt="logo-icon" style={{ width: "55px", marginRight: "12px" }} />
-            <Typography variant="h6">
-              {`${props?.data?.firstName || ""} ${props?.data?.lastName || ""}`} <br />
-              <Typography>
-                Employee ID <span>{`${props?.data?.userId}`}</span>
-              </Typography>
-            </Typography>
-          </Box>
-          <Typography>{`Phone ${user[0]?.mobileNumber || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Email: ${props?.data?.email || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Address ${user[0]?.address || errorMessage.notAvailable}`}</Typography>
-        </DialogTitle>
+        <UserHeaderInfo data={props?.data}></UserHeaderInfo>
         <hr></hr>
         <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <Grid container spacing={2}>
@@ -183,10 +167,37 @@ export default function UserEditDialog(props) {
               </Paper>
             </Grid>
             <Grid item lg={8}>
-            {!isSetupNewLocation && <Paper
-                variant="outlined"
-                sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
-              >
+               <Paper variant="outlined" sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+               {isSetupNewLocation ? <>
+                <Autocomplete
+                    id="search"
+                    options={locationListData?.data?.map((option) => option.locationName)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Search input"
+                        InputProps={{
+                          ...params.InputProps,
+                          type: 'search',
+                        }}
+                      />
+                    )}
+                  />
+                  <SelectUnselectText 
+                  addForm={true}
+                  assignedText="Assigned Roles" 
+                  selectText="Select Roles" 
+                  assignedData={currentLocation?.roles} 
+                  selectData={allRoles} 
+                  formChipsState={formChipsState}
+                  setSelectedData={setSelectedData}
+                  setFormChipsState={setFormChipsState}
+                  />  
+                  <Box>
+                    <Button onClick={() => setupNewLocation(false)}>Cancel</Button>
+                    <Button>Save</Button>
+                  </Box>
+              </> : <>
                 <Box sx={{ display: "flex", marginBottom: "12px" }}>
                   <Typography sx={{ paddingRight: "8px" }}>Location Name</Typography>
                   <Typography sx={{ fontWeight: "bold" }}>{currentLocation?.name}</Typography>
@@ -200,30 +211,14 @@ export default function UserEditDialog(props) {
                   assignedText="Assigned Roles" 
                   selectText="Select Roles" 
                   assignedData={currentLocation?.roles} 
-                  selectData={selectedData} 
+                  selectData={allRoles} 
+                  formChipsState={formChipsState}
                   setSelectedData={setSelectedData}
-                  />
-              </Paper>}
-              {isSetupNewLocation && <Paper variant="outlined" sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-                <Autocomplete
-                    id="search"
-                    options={allLocations.map((option) => option.locationName)}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Search input"
-                        InputProps={{
-                          ...params.InputProps,
-                          type: 'search',
-                        }}
-                      />
-                    )}
-                  />
-                  <Box>
-                    <Button onClick={() => setupNewLocation(false)}>Cancel</Button>
-                    <Button>Save</Button>
-                  </Box>
-              </Paper>}
+                  setFormChipsState={setFormChipsState}
+                  />  
+              </>
+              }
+              </Paper>
             </Grid>
           </Grid>
         </DialogContent>

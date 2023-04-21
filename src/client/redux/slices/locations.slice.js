@@ -20,19 +20,19 @@ export const locationsSlice = createSlice({
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(locationList.pending, (state) => {
+    builder.addCase(locationsList.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(locationList.fulfilled, (state, action) => {
+    builder.addCase(locationsList.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(locationList.rejected, (state, action) => {
+    builder.addCase(locationsList.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
@@ -41,7 +41,7 @@ export const locationsSlice = createSlice({
   }
 });
 
-export const locationList = createAsyncThunk("getLocations", (data) => {
+export const locationsList = createAsyncThunk("getLocations", (data) => {
   return apiCall({ url: LOCATIONS.getLocations(), method: "GET", data }).then((response) => response);
 });
 

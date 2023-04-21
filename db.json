@@ -26,6 +26,8 @@
       "lastName": "Thomas",
       "userId": 1469,
       "id": 1469,
+      "mobileNumber": "9960799799",
+      "address": "2100 N Stemmons Fwy, Dallas",
       "locations": [
         {
           "id": 1,
@@ -33,16 +35,16 @@
           "address": "2100 N Stemmons Fwy, Dallas, TX 75207, United States",
           "roles": [
             {
-              "id": 2,
-              "name": "Spa Manager"
+              "key": 2,
+              "value": "Spa Manager"
             },
             {
-              "id": 3,
-              "name": "Practitioner"
+              "key": 3,
+              "value": "Practitioner"
             },
             {
-              "id": 4,
-              "name": "Assign Role"
+              "key": 4,
+              "value": "Assign Role"
             }
           ],
           "isDefault": true
@@ -53,12 +55,12 @@
           "address": "302 Woodlake Cir, Austin, TX. 302 Woodlake Cir is in Austin, TX and in ZIP code 78733",
           "roles": [
             {
-              "id": 1,
-              "name": "Admin"
+              "key": 1,
+              "value": "Admin"
             },
             {
-              "id": 2,
-              "name": "Spa Manager"
+              "key": 2,
+              "value": "Spa Manager"
             }
           ]
         },
@@ -68,8 +70,8 @@
           "address": "441 4th Street, NW. GIS Address: 441 4th Street, NW. City: Washington. State: DC.",
           "roles": [
             {
-              "id": 3,
-              "name": "Practitioner"
+              "key": 3,
+              "value": "Practitioner"
             }
           ]
         }
@@ -91,12 +93,12 @@
           "address": "302 Woodlake Cir, Austin, TX. 302 Woodlake Cir is in Austin, TX and in ZIP code 78733",
           "roles": [
             {
-              "id": 1,
-              "name": "Admin"
+              "key": 1,
+              "value": "Admin"
             },
             {
-              "id": 2,
-              "name": "Spa Manager"
+              "key": 2,
+              "value": "Spa Manager"
             }
           ],
           "isDefault": true
@@ -107,22 +109,66 @@
           "address": "441 4th Street, NW. GIS Address: 441 4th Street, NW. City: Washington. State: DC.",
           "roles": [
             {
-              "id": 1,
-              "name": "Admin"
+              "key": 1,
+              "value": "Admin"
             },
             {
-              "id": 2,
-              "name": "Spa Manager"
+              "key": 2,
+              "value": "Spa Manager"
             },
             {
-              "id": 3,
-              "name": "Practitioner"
+              "key": 3,
+              "value": "Practitioner"
             },
             {
-              "id": 4,
-              "name": "Assign Role"
+              "key": 4,
+              "value": "Assign Role"
             }
           ]
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "locationId": 0,
+      "locationName": "Select All Location"
+    },
+    {
+      "locationId": 1,
+      "locationName": "California",
+      "roles": [
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
+        },
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
         }
       ]
     }
