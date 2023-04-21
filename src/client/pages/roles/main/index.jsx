@@ -296,13 +296,13 @@ const Roles = () => {
             {rolesData.length > 0 && (
               <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
                 <Typography sx={{ fontWeight: "bold" }}>
-                  {selectRole === undefined ? rolesData?.[0]?.roleName : selectRole.roleName}
+                  {isUndefined(selectRole) ? rolesData?.[0]?.roleName : selectRole.roleName}
                   <IconButton sx={{ ml: 4 }} onClick={() => setFormInputState(true)}>
                     <EditIcon />
                   </IconButton>
                 </Typography>
                 <Typography>
-                  {selectRole === undefined ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
+                  {isUndefined(selectRole) ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>
             )}
