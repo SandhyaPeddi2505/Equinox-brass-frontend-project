@@ -79,6 +79,9 @@ const Users = lazy(() => import("@pages/users"));
 //EVENTSTYPES
 const EventTypes = lazy(() => import("@pages/eventTypes"));
 
+//LOCATIONS
+const Locations = lazy(() => import("@pages/locations"));
+
 // component
 const AllRoutes = () => {
   const isAuthenticated = useIsAuthenticated();
@@ -150,6 +153,7 @@ const AllRoutes = () => {
                 <Route path={paths.usersMain} element={<RolesMain />} />
               </Route>
             </Route>
+            <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
 
             <Route

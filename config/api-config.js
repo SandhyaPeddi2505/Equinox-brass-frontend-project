@@ -128,6 +128,31 @@ export const USERS = {
   }
 };
 
+export const LOCATIONS = {
+  locationsList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
+  },
+  countryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/countries`;
+  },
+  stateList: (countryId) => {
+    return `${BASE_URI_LOCAL_TEST}/states/?countryId=${countryId}`;
+  },
+  cityList: (stateId) => {
+    return `${BASE_URI_LOCAL_TEST}/cities/?stateId=${stateId}`;
+  },
+  createLocation: () => {
+    return `${BASE_URI_LOCAL_TEST}/locations`;
+  },
+  updateLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+  },
+  deleteLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+  }
+};
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
