@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, {useState} from "react";
 import {
   Button,
   Dialog,
@@ -17,6 +17,10 @@ import { errorMessage } from "@config/app-config";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
 import dialogUserImg from "@assets/images/user-img.png";
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import Divider from '@mui/material/Divider';
+import "./detailsDialog.scss"
 
 export default function UserEditDialog(props) {
   const { data, userList } = props;
@@ -25,7 +29,28 @@ export default function UserEditDialog(props) {
   };
   const user = getUser();
   const theme = useTheme();
-  const handleDelete = () => {
+  const allRoles = [
+    { "id": 1, "name": "Admin" },
+    { "id": 2, "name": "Spa Manager" },
+    { "id": 3, "name": "Practitioner" },
+    { "id": 4, "name": "Assign Role" }
+  ]
+  const [currentLocation, setCurrentLocation] = useState({})
+  const [showNewRoles, setShowNewRoles] = useState(false)
+  const [userInfo, setUserInfo]=useState(()=>{
+    const initialState=props.data
+    return initialState;
+  });
+
+  React.useEffect(()=>{
+    setUserInfo(props.data)
+  })
+
+  React.useEffect(()=>{
+    setCurrentLocation(userInfo?.locations?.length && userInfo?.locations[0])
+  }, [userInfo])
+  
+  const handleDelete = (id) => {
     console.info("You clicked the delete icon.");
   };
 
@@ -50,7 +75,7 @@ export default function UserEditDialog(props) {
             <Typography variant="h6">
               {`${props?.data?.firstName || ""} ${props?.data?.lastName || ""}`} <br />
               <Typography>
-                User <span>{`ID ${props?.data?.userId || ""}`}</span>
+                Employee ID <span>{`${props?.data?.userId}`}</span>
               </Typography>
             </Typography>
           </Box>
@@ -77,25 +102,21 @@ export default function UserEditDialog(props) {
                   </Typography>
                 </List>
                 <List>
-                  <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                      Location1
-                    </ListItemButton>
-                  </ListItem>
-                </List>
-                <List>
-                  <ListItem sx={{ color: (theme) => theme.palette.header.contrastText }}>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                      Location2
-                    </ListItemButton>
-                  </ListItem>
-                </List>
-                <List>
-                  <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
-                      Location3
-                    </ListItemButton>
-                  </ListItem>
+                  {userInfo?.locations?.map((location) => {
+                    return <ListItem 
+                      sx={{                          
+                        borderColor: (theme) => theme.palette.button.main,
+                        bgcolor: (theme) => theme.palette.button.contrastText,
+                        color: (theme) => theme.palette.button.main
+                      }}
+                      onClick={() => {setCurrentLocation(location)}} 
+                      className={location?.id === currentLocation?.id && "selectedLocation"}>
+                      <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"}}>
+                        {location.name}
+                        {location?.isDefault && <HomeOutlinedIcon sx={{ alignContent: "flex-end" }}/>}
+                      </ListItemButton>
+                    </ListItem>
+                    })}
                 </List>
                 <List>
                   <ListItem>
@@ -125,19 +146,29 @@ export default function UserEditDialog(props) {
               >
                 <Box sx={{ display: "flex", marginBottom: "12px" }}>
                   <Typography sx={{ paddingRight: "8px" }}>Location Name</Typography>
-                  <Typography sx={{ fontWeight: "bold" }}>Dallas Market Place</Typography>
+                  <Typography sx={{ fontWeight: "bold" }}>{currentLocation?.name}</Typography>
                 </Box>
                 <Box sx={{ display: "flex", marginBottom: "12px" }}>
                   <Typography sx={{ paddingRight: "8px" }}>Address</Typography>
-                  <Typography>2100 N Stemmons Fwy, Dallas, TX 75207, United States</Typography>
+                  <Typography>{currentLocation?.address}</Typography>
                 </Box>
                 <Typography sx={{ marginBottom: "12px" }}>Assigned Roles</Typography>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Chip label="Admin" onDelete={handleDelete} />
-                  <Chip label="Spa Manager" onDelete={handleDelete} />
-                  <Chip label="Practitioner" onDelete={handleDelete} />
-                  <Chip label="Assign Role" />
+                <Box sx={{ display: "flex", justifyContent: "start" }}>
+                  {
+                    currentLocation?.roles?.map((role) => {
+                      return <Chip sx={{ marginRight: "10px" }} label={role.name} onDelete={() => handleDelete(role.id)} />
+                    })
+                  }
+                  <Chip color="primary" icon={<AddCircleIcon />} label="Add new role" onClick={() => setShowNewRoles(!showNewRoles)}/>
                 </Box>
+                <Divider sx={{ marginTop: "15px", marginBottom: "15px"}}/>
+                {showNewRoles && <Box>
+                  {
+                    allRoles?.length && allRoles?.map((role) => {
+                      return !currentLocation?.roles?.some((currentRole) => currentRole.id === role.id) && <Chip sx={{ marginRight: "10px" }} label={role.name} onDelete={() => handleDelete(role.id)} />
+                    })
+                  }
+                </Box>}
               </Paper>
             </Grid>
           </Grid>

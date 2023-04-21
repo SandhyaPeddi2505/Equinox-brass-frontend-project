@@ -140,3 +140,19 @@ export const EVENTTYPEEAPI={
   edit_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
 }
+
+export const LOCATIONS = {
+  getLocations: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  },
+  createUsers: () => {
+    return `${BASE_URI_LOCAL_TEST}`;
+  },
+  updateUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  },
+  deleteUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  }
+};
