@@ -340,10 +340,6 @@ const services = () => {
             <Typography sx={{ marginBottom: "48px" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
             </Typography>
-
-            {/* <Box>
-              <Typography sx={{ fontWeight: "bold", marginBottom: "12px" }}>Assigned Permissions</Typography>
-            </Box> */}
             <Box sx={{ width: "100%" }}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
