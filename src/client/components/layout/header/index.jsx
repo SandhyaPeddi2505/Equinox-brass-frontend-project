@@ -22,6 +22,10 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 
 import TranslateIcon from "@mui/icons-material/Translate";
 
+import { useSyncExternalStore } from "react";
+
+import { emitter } from "@utils/emitter";
+
 // import msal hook action
 import { triggerLogout } from "@config/msal-auth";
 
@@ -30,8 +34,6 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
-import { useSyncExternalStore } from "react";
-import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const dispatch = useDispatch();
