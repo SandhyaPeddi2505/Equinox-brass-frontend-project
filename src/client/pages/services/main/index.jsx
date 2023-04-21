@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, lazy, useState } from "react";
 import PropTypes from "prop-types";
 import {
   Grid,
@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
-
+const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -395,7 +395,7 @@ const services = () => {
                 </Grid>
               </TabPanel>
               <TabPanel value={value} index={1}>
-                Item Two
+              <Table/>
               </TabPanel>
               <TabPanel value={value} index={2}>
                 Item Three
