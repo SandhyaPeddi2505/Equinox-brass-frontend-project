@@ -15,6 +15,7 @@ import calendarReducers from "@redux/slices/calendarSlice";
 import userRoleReducers from "@redux/slices/userRole";
 import userRolesDataReducers from "@redux/slices/userRoleData";
 import userRolePermissionReducers from "@redux/slices/userPermissions";
+import EventTypeReducers from "@redux/slices/eventTypeSlice";
 
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
@@ -25,13 +26,14 @@ export const reducers = combineReducers({
   [REDUX_KEYS.USERS]: usersSlice,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
-  calendarReducer:calendarReducers,
+  calendarReducer: calendarReducers,
   searchInfo: searchInfoReducers,
   searchMember: searchMemberReducers,
   globalReducer,
-  userRole:userRoleReducers,
-  userRoleData:userRolesDataReducers,
-  userPermissions:userRolePermissionReducers,
+  userRole: userRoleReducers,
+  userRoleData: userRolesDataReducers,
+  [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
+  eventTypeReducer: EventTypeReducers,
   ...cycleAndBookableReducers
 });
 

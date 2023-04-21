@@ -46,6 +46,10 @@ const SampleCrudRegister = lazy(() => import("@pages/sampleCrud/register"));
 const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 // ROLES
 const RolesMain = lazy(() => import("@pages/roles/main"));
+// users
+const Users = lazy(() => import("@pages/users"));
+//EVENTSTYPES
+const EventTypes = lazy(() => import("@pages/eventTypes"));
 
 // SAMPLE CRUD
 const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips"));
@@ -76,6 +80,7 @@ const AllRoutes = () => {
               <Route path={paths.calendar} element={<Outlet />}>
                 <Route path={paths.calendarView} element={<Calendar />} />
               </Route>
+
               <Route path={paths.members} element={<Outlet />}>
                 <Route path={paths.searchMembers} element={<SearchMembers />} />
                 <Route path={paths.registerMember} element={<RegisterMember />} />
@@ -109,8 +114,15 @@ const AllRoutes = () => {
                 <Route path={paths.sampleCrudListEdit} element={<SampleCrudEdit />} />
                 <Route path={paths.sampleCrudRegister} element={<SampleCrudRegister />} />
               </Route>
+              <Route path={paths.events} element={<Outlet />}>
+                <Route path={paths.eventsView} element={<EventTypes />} />
+              </Route>
+
               <Route path={paths.roles} element={<Outlet />}>
                 <Route path={paths.rolesMain} element={<RolesMain />} />
+              </Route>
+              <Route path={paths.users} element={<Users />}>
+                <Route path={paths.usersMain} element={<RolesMain />} />
               </Route>
             </Route>
 

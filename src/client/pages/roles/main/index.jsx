@@ -91,7 +91,7 @@ const Roles = () => {
 
   const getRole = (e) => {
     rolesData.map((item, index) => {
-      if (e.target.outerText == item.roleName) {
+      if (e.target.outerText === item.roleName) {
         setRole(item);
         setValue("roleName", item.roleName);
         setValue("roleDescription", item.roleDescription);
@@ -239,7 +239,7 @@ const Roles = () => {
                 }}
               />
             </List>
-            {rolesData.length == 0 ? (
+            {rolesData.length === 0 ? (
               <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>No Data</Typography>
             ) : (
               rolesData.length &&
@@ -249,17 +249,28 @@ const Roles = () => {
                     key={index}
                     sx={{
                       display: "flex",
-                      justifyContent: "space-around"
+                      justifyContent: "space-around",
+                      bgcolor: (theme) => theme.palette.background.paper,
+                      borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
                     }}
                   >
-                    <ListItem
-                      sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", paddingLeft: "0", paddingRight: "0" }}
-                    >
-                      <ListItemButton onClick={getRole} p={0}>
+                    <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                      <ListItemButton
+                        onClick={getRole}
+                        disablePadding
+                        disableRipple
+                        disableFocusRipple
+                        sx={{
+                          "&:hover": {
+                            bgcolor: "transparent",
+                            cursor: "pointer"
+                          }
+                        }}
+                      >
                         {role.roleName}
                       </ListItemButton>
                     </ListItem>
-                    <ListItem sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", justifyContent: "end" }}>
+                    <ListItem sx={{ justifyContent: "end" }}>
                       <IconButton onClick={() => openConfirmDialog(role.id)}>
                         <DeleteOutlinedIcon></DeleteOutlinedIcon>
                       </IconButton>

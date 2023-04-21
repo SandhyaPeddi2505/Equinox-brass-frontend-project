@@ -23,6 +23,7 @@ const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
+const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
 
 export const UPDATE_REGISTER_MEMBER = () => `${BASE_URI}/member/registerMember/put/`; // register member API
 
@@ -142,4 +143,16 @@ export const ROLES = {
   updateRole: (roleId) => {
     return `${BASE_URI_LOCAL_TEST}/${roleId}`;
   }
+};
+export function getEventTypePath() {
+  return process.env.API_EVENT_TYPE;
+}
+export const EVENTTYPEEAPI = {
+  fetch_types: (payload) => {
+    if (payload) return `${BASE_URI_EVENT_TYPE_TEST}/?displayName_like=${payload}`;
+    else return `${BASE_URI_EVENT_TYPE_TEST}`;
+  },
+  post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
+  edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
+  delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
