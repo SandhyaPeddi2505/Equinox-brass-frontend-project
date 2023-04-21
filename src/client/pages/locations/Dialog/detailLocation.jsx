@@ -33,7 +33,7 @@ const [onClose, setClose] = useState(openRow);
             backgroundColor: (theme) => theme.palette.primary.contrastText
           }}
         >
-          <Typography variant="h6">Location Details</Typography>
+          <Typography variant="h6">{locales[language].LOCATION_DETAILS}s</Typography>
           <IconButton   sx={{
             position: 'absolute',
             right: 8,
@@ -51,8 +51,8 @@ const [onClose, setClose] = useState(openRow);
             <Typography variant="h6">{data?.name ? data.name : "--"}</Typography>
             </Grid>
             <Grid item lg={6}>
-            <Typography name="phone">{locales[language].PHONE_NUMBER}</Typography>
-            <Typography variant="h6">{data?.phone ? data.phone : "--"}</Typography>
+            <Typography name="code">{locales[language].CODE}</Typography>
+            <Typography variant="h6">{data?.code ? data.code : "--"}</Typography>
             </Grid>
             <Grid item lg={6}>
             <Typography name="address"> {locales[language].ADDRESS_LINE1}</Typography>
@@ -75,8 +75,8 @@ const [onClose, setClose] = useState(openRow);
             <Typography variant="h6">{data?.city ? data.city : "--"}</Typography>
             </Grid>
             <Grid item lg={3}>
-            <Typography name="code">{locales[language].CODE}</Typography>
-            <Typography variant="h6">{data?.code ? data.code : "--"}</Typography>
+            <Typography name="phone">{locales[language].PHONE_NUMBER}</Typography>
+            <Typography variant="h6">{data?.phone ? data.phone : "--"}</Typography>
             </Grid>
             <Grid item lg={6}>
             <Typography name="zip">{locales[language].ZIP}</Typography>

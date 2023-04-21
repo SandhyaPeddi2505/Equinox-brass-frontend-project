@@ -22,8 +22,11 @@ import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
 import { updateLocation, countryList, stateList, cityList, locationsList } from "@redux/slices/locations.slice";
 import { useForm, Controller } from "react-hook-form";
 import MUIRichTextEditor from "mui-rte";
+import { locales } from "@translations";
 
-const AddLocation = ({ isOpen, onClose, data }) => {
+const EditLocation = ({ isOpen, onClose, data }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const dispatch = useDispatch();
   const listCountries = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
   const listStates = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
@@ -108,7 +111,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.locationUpdated,
+            message: locales[language].LOCATION_UPDATED,
             type: "success"
           })
         );
@@ -154,7 +157,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
             backgroundColor: (theme) => theme.palette.primary.contrastText
           }}
         >
-          <Typography variant="h6">Edit Location</Typography>
+          <Typography variant="h6">{locales[language].EDIT_LOCATION}</Typography>
         </DialogTitle>
         <hr></hr>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -164,7 +167,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 <TextFieldInput
                   isRequired
                   id="name"
-                  label="Name"
+                  label= {locales[language].LOCATION}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -172,10 +175,10 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 />
               </Grid>
               <Grid item lg={6}>
-                <TextFieldInput
+              <TextFieldInput
                   isRequired
-                  id="phone"
-                  label="Phone Number"
+                  id="code"
+                  label= {locales[language].LOCATION_CODE}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -186,7 +189,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 <TextFieldInput
                   isRequired
                   id="address1"
-                  label="Address Line 1"
+                  label= {locales[language].ADDRESS_LINE1}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -197,7 +200,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 <TextFieldInput
                   isRequired
                   id="address2"
-                  label="Address Line 2"
+                  label= {locales[language].ADDRESS_LINE2}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
@@ -211,7 +214,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                   rules={{ required: "Country Required" }}
                   render={({ field: { onChange, value } }) => (
                     <FormControl fullWidth>
-                      <InputLabel id="demo-simple-select-label">Country</InputLabel>
+                      <InputLabel id="demo-simple-select-label">{locales[language].COUNTRY}</InputLabel>
                       <Select
                       fullWidth
                         value={value}
@@ -243,7 +246,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                   rules={{ required: "State Required" }}
                   render={({ field: { onChange, value } }) => (
                     <FormControl fullWidth>
-                      <InputLabel id="demo-simple-select-label">State</InputLabel>
+                      <InputLabel id="demo-simple-select-label">{locales[language].STATE}</InputLabel>
                       <Select
                       fullWidth
                         value={value}
@@ -275,7 +278,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                   rules={{ required: "City Required" }}
                   render={({ field: { onChange, value } }) => (
                     <FormControl fullWidth>
-                      <InputLabel id="demo-simple-select-label">City</InputLabel>
+                      <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
                       <Select
                       fullWidth
                         value={value}
@@ -301,25 +304,31 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 />
               </Grid>
               <Grid item lg={3}>
-                <TextFieldInput
+              <TextFieldInput
                   isRequired
-                  id="code"
-                  label="Location Code"
+                  id="phone"
+                  label= {locales[language].PHONE_NUMBER}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  pattern= {{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                  error={!!errors.phone}
+                  helperText={errors.phone ? errors.phone.message : null}
                 />
               </Grid>
               <Grid item lg={6}>
                 <TextFieldInput
                   isRequired
                   id="zip"
-                  label="Zip"
+                  label= {locales[language].ZIP}
                   variant="outlined"
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  pattern= {{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
+                  error={!!errors.zip}
+                  helperText={errors.zip ? errors.zip.message : null}
                 />
               </Grid>
               <Grid item lg={6}>
@@ -328,7 +337,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 <ThemeProvider theme={myTheme}>
                   <MUIRichTextEditor onChange={onEditorChange}
                   defaultValue= {JSON.stringify({"blocks":[{"text":data && Object.hasOwn(data, "notes")?data.notes:null,}],"entityMap":{}} )} 
-                  label="Type something here..." onSave={save} inlineToolbar={true} />
+                  label= {locales[language].TYPE_HERE} onSave={save} inlineToolbar={true} />
                 </ThemeProvider>
               </Grid>
             </Grid>
@@ -342,7 +351,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                   color: (theme) => theme.palette.button.main, border: 1
                 }}
             >
-              Cancel
+              {locales[language].CANCEL}
             </Button>
             <Button
               autoFocus
@@ -355,7 +364,7 @@ const AddLocation = ({ isOpen, onClose, data }) => {
                 }}
               onClick={handleSubmit(onSubmit)}
             >
-              Update Location
+              {locales[language].UPDATE_LOCATION}
             </Button>
           </DialogActions>
         </form>
@@ -365,4 +374,4 @@ const AddLocation = ({ isOpen, onClose, data }) => {
   );
 };
 
-export default AddLocation;
+export default EditLocation;

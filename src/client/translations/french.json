@@ -7,7 +7,7 @@
   "COUNTRY": "Pays",
   "STATE": "État",
   "CITY": "Ville",
-  "ADDRESS_LINE1": "Adresse 1",
+  "ADDRESS_LINE1": "Adresse Ligne 1",
   "ADDRESS_LINE2": "Adresse Ligne 2",
   "ZIP": "Zip",
   "REGISTER_EMPLOYEE": "Inscrire un employé",
@@ -24,10 +24,18 @@
   "LOCATION_UPDATED": "Emplacement mis à jour avec succès !",
   "LOCATION_DELETED": "Emplacement supprimé avec succès!",
   "CREATE_LOCATION": "Créer un Emplacement",
-  "SAVE": "Sauvegarder",
+  "SAVE_LOCATION": "Enregistrer l’emplacement",
   "VIEW_LOCATION": "Afficher les détails de l'emplacement",
   "UPDATE_LOCATION": "Mettre à jour l'emplacement",
   "CLOSE": "fermer",
   "CODE": "Code",
-  "NOTES": "Remarques"
+  "NOTES": "Remarques",
+  "ADD_NEW_LOCATION":"Ajouter un nouvel emplacement",
+  "LOCATION_CODE":"code de localisation",
+  "ADD_NOTES": "Ajouter des notes",
+  "TYPE_HERE": "Tapez quelque chose ici...",
+  "ADD_LOCATION": "Ajouter un emplacement",
+  "EDIT_LOCATION": "Modifier l’emplacement",
+  "LOCATION_DETAILS": "Détails de l’emplacement"
+
 }

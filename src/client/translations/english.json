@@ -23,11 +23,18 @@
   "LOCATION_UPDATED": "Location Updated Successfully!",
   "LOCATION_DELETED": "Location Deleted Successfully!",
   "CREATE_LOCATION": "Create Location",
-  "SAVE": "Save",
+  "SAVE_LOCATION": "Save Location",
   "VIEW_LOCATION": "View Location Details",
   "UPDATE_LOCATION": "Update Location",
   "CLOSE": "Close",
   "CODE": "Code",
-  "NOTES": "Notes"
+  "NOTES": "Notes",
+  "ADD_NEW_LOCATION":"Add New Location", 
+  "LOCATION_CODE":"Location Code",
+  "ADD_NOTES": "Add Notes",
+  "TYPE_HERE": "Type something here...",
+  "ADD_LOCATION": "Add Location",
+  "EDIT_LOCATION": "Edit Location",
+  "LOCATION_DETAILS": "Location Details"
 
 }

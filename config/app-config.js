@@ -7,6 +7,7 @@ module.exports = {
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+    ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/, 
     PHONE_NUMBER: /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
     // matches: 073-386-2612 , 0443862612 , 076 858 7777 , +27 76 858 7777 , 0027 765877777 , 0956 33 8881234
   },
@@ -14,6 +15,7 @@ module.exports = {
     Required: "This field is required",
     validEmail: "Please enter valid email address.",
     validPhoneNumber: "Please enter valid phone number.",
+    validZipCode: "Please enter valid Zip Code.",
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",

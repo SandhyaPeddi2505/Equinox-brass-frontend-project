@@ -32,9 +32,9 @@ const Locations = () => {
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     const onClickMethod = handleDialogCreateOpen;
-    const btnAttr = { title: "Add New Location", onClickMethod, isVisible: true };
+    const btnAttr = { title: locales[language].ADD_NEW_LOCATION , onClickMethod, isVisible: true };
     emitter.setHeaderButtonAttr(btnAttr);
-  }, []);
+  }, [language]);
 
   const [isOpen, setOpen] = useState(false);
   const [isEditOpen, setEditOpen] = useState(false);
@@ -74,8 +74,7 @@ const Locations = () => {
   };
 
   const searchValue = (event) => {
-    const searchVal = event.target.value;
-   
+    const searchVal = event.target.value;   
     setsearchedValue(event.target.value);
     if (searchVal === "") {
       setFilteredList(listData);
@@ -175,7 +174,7 @@ const Locations = () => {
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.locationDeleted,
+            message: locales[language].LOCATION_DELETED,
             type: "success"
           })
         );
@@ -193,7 +192,7 @@ const Locations = () => {
         setDeleteOpen(!isDeleteOpen);
       });
   };
-  // columns for Data Grid
+
   return (
     <>
          <Box display="flex" sx={{ justifyContent: "end" }}>
