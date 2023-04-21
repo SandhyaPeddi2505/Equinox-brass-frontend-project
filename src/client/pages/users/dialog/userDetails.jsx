@@ -11,15 +11,15 @@ import {
   Typography,
   ListItemButton,
   Box,
-  Chip
+  TextField
 } from "@mui/material";
 import { errorMessage } from "@config/app-config";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useTheme } from "@mui/material/styles";
 import dialogUserImg from "@assets/images/user-img.png";
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
-import Divider from '@mui/material/Divider';
+import Autocomplete from '@mui/material/Autocomplete';
+import SelectUnselectText from "../../../components/selectUnselectChips"
 import "./detailsDialog.scss"
 
 export default function UserEditDialog(props) {
@@ -29,14 +29,54 @@ export default function UserEditDialog(props) {
   };
   const user = getUser();
   const theme = useTheme();
-  const allRoles = [
-    { "id": 1, "name": "Admin" },
-    { "id": 2, "name": "Spa Manager" },
-    { "id": 3, "name": "Practitioner" },
-    { "id": 4, "name": "Assign Role" }
-  ]
+  const allLocations = [
+    {
+      "locationId": 0,
+      "locationName": "Select All Location",
+    },
+    {
+      "locationId": 1,
+      "locationName": "California",
+      "roles": [
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
+        },
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
+        }
+      ]
+    }
+  ];
   const [currentLocation, setCurrentLocation] = useState({})
   const [showNewRoles, setShowNewRoles] = useState(false)
+  const [selectedData, setSelectedData] = useState([])
+  const [isSetupNewLocation, setupNewLocation] = useState(false)
   const [userInfo, setUserInfo]=useState(()=>{
     const initialState=props.data
     return initialState;
@@ -118,11 +158,14 @@ export default function UserEditDialog(props) {
                     </ListItem>
                     })}
                 </List>
-                <List>
+                {
+                  <List>
                   <ListItem>
                     <ListItemButton disablePadding sx={{}}>
                       <Button
-                        type="submit"
+                        type="button"
+                        onClick={() => setupNewLocation(true)}
+                        disabled={isSetupNewLocation}
                         sx={{
                           borderColor: (theme) => theme.palette.button.main,
                           borderRadius: "4px",
@@ -136,11 +179,11 @@ export default function UserEditDialog(props) {
                       </Button>
                     </ListItemButton>
                   </ListItem>
-                </List>
+                </List>}
               </Paper>
             </Grid>
             <Grid item lg={8}>
-              <Paper
+            {!isSetupNewLocation && <Paper
                 variant="outlined"
                 sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}
               >
@@ -152,24 +195,35 @@ export default function UserEditDialog(props) {
                   <Typography sx={{ paddingRight: "8px" }}>Address</Typography>
                   <Typography>{currentLocation?.address}</Typography>
                 </Box>
-                <Typography sx={{ marginBottom: "12px" }}>Assigned Roles</Typography>
-                <Box sx={{ display: "flex", justifyContent: "start" }}>
-                  {
-                    currentLocation?.roles?.map((role) => {
-                      return <Chip sx={{ marginRight: "10px" }} label={role.name} onDelete={() => handleDelete(role.id)} />
-                    })
-                  }
-                  <Chip color="primary" icon={<AddCircleIcon />} label="Add new role" onClick={() => setShowNewRoles(!showNewRoles)}/>
-                </Box>
-                <Divider sx={{ marginTop: "15px", marginBottom: "15px"}}/>
-                {showNewRoles && <Box>
-                  {
-                    allRoles?.length && allRoles?.map((role) => {
-                      return !currentLocation?.roles?.some((currentRole) => currentRole.id === role.id) && <Chip sx={{ marginRight: "10px" }} label={role.name} onDelete={() => handleDelete(role.id)} />
-                    })
-                  }
-                </Box>}
-              </Paper>
+                <SelectUnselectText 
+                  addForm={true}
+                  assignedText="Assigned Roles" 
+                  selectText="Select Roles" 
+                  assignedData={currentLocation?.roles} 
+                  selectData={selectedData} 
+                  setSelectedData={setSelectedData}
+                  />
+              </Paper>}
+              {isSetupNewLocation && <Paper variant="outlined" sx={{ padding: "24px", height: "100%", backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+                <Autocomplete
+                    id="search"
+                    options={allLocations.map((option) => option.locationName)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Search input"
+                        InputProps={{
+                          ...params.InputProps,
+                          type: 'search',
+                        }}
+                      />
+                    )}
+                  />
+                  <Box>
+                    <Button onClick={() => setupNewLocation(false)}>Cancel</Button>
+                    <Button>Save</Button>
+                  </Box>
+              </Paper>}
             </Grid>
           </Grid>
         </DialogContent>

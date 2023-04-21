@@ -1,0 +1,123 @@
+import React, { useState, useEffect } from "react";
+import { Box, Chip, Fade, Typography } from "@mui/material";
+import AddCircleIcon from "@mui/icons-material/AddCircle";
+import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
+
+const SelectUnselectText = ({
+  assignedText,
+  selectText,
+  assignedData,
+  selectData,
+  setSelectedData,
+  addForm,
+  setFormChipsState,
+  formChipsState
+}) => {
+  const [checked, setChecked] = useState(formChipsState);
+
+  // ALREADY SELECTED CHIPS DATA
+  const [selChips, setSelChips] = useState([]);
+
+  const [chips, setChips] = useState([]);
+
+  useEffect(() => {
+    setSelChips(assignedData);
+    setChips(selectData);
+    setChecked(false);
+  }, [assignedData, selectData]);
+
+  const handleDelete = (newChip) => {
+    setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
+  };
+
+  useEffect(() => {
+    if (selChips?.length && chips?.length) {
+      const chips1 = chips.filter((chip) => chip.selected);
+
+      setSelectedData([...selChips, ...chips1]);
+    }
+  }, [selChips]);
+
+  const handleClick = () => {
+    setChecked(!checked);
+    setFormChipsState((prevState) => !prevState);
+  };
+
+  const handleAddChip = (newChip, idx) => {
+    const updatedChipsData = chips.map((chip) =>
+      newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
+    );
+
+    setChips(updatedChipsData);
+
+    const selectedChips = updatedChipsData
+      .filter((chip) => chip.selected)
+      .map((obj) => ({ key: obj.key, value: obj.value }));
+
+    setSelectedData([...selChips, ...selectedChips]);
+  };
+
+  return (
+    <>
+      {addForm && (
+        <Box sx={{ mt: 2 }}>
+          <Typography variant="h6" sx={{ mb: 3 }}>
+            {assignedText}
+          </Typography>
+          {selChips?.length > 0 &&
+            selChips?.map((chip) => {
+              return (
+                <Chip
+                  key={chip.id}
+                  label={chip.name}
+                  color="info"
+                  onDelete={() => handleDelete(chip)}
+                  sx={{
+                    mr: 1,
+                    mb: 1,
+                    "& .MuiChip-deleteIcon": {
+                      display: checked ? "block" : "none"
+                    }
+                  }}
+                />
+              );
+            })}
+
+          <Chip
+            label={"Add New"}
+            color="info"
+            variant="outlined"
+            deleteIcon={formChipsState ? <RemoveCircleIcon /> : <AddCircleIcon />}
+            onClick={handleClick}
+            onDelete={handleClick}
+            sx={{ mr: 1, mb: 1 }}
+          />
+        </Box>
+      )}
+
+      {/* {addForm && ( */}
+      <Fade in={formChipsState}>
+        <Box sx={{ mt: 1, py: 2 }}>
+          <Typography variant="h6" sx={{ mb: selectText ? 3 : 0 }}>
+            {selectText}
+          </Typography>
+          {chips?.map((chip, idx) => {
+            return (
+              <Chip
+                key={chip.key}
+                label={chip.value}
+                variant={chip.selected ? "" : "outlined"}
+                // variant={selectedData1[idx] == true ? "" : "outlined"}
+                onClick={() => handleAddChip(chip, idx)}
+                sx={{ mr: 1, mb: 1 }}
+              />
+            );
+          })}
+        </Box>
+      </Fade>
+      {/* )} */}
+    </>
+  );
+};
+
+export default SelectUnselectText;

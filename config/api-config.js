@@ -115,7 +115,7 @@ export const SAMPLE_CRUD = {
 export const USERS = {
   usersList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
     return `${BASE_URI_LOCAL_TEST}`;
