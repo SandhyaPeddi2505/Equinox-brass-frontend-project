@@ -6,21 +6,14 @@ import {
 } from "@mui/material";
 import { errorMessage } from "@config/app-config";
 import dialogUserImg from "@assets/images/user-img.png";
+import UserStyles from "./userStyleConstants";
 
 const UserHeaderInfo = ({ data }) => {
-    const style = { //Move this style to common place later
-        box: { display: "flex", justifyContent: "space-between" },
-        profileImageStyle: { width: "55px",  marginRight: "12px" }
-    }
     return <DialogTitle
         id="responsive-dialog-title"
-        sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        backgroundColor: (theme) => theme.palette.primary.contrastText
-        }}>
-    <Box sx={style.box}>
-      <img src={dialogUserImg} alt="logo-icon" style={style.profileImageStyle} />
+        sx={UserStyles().userDetailsHeader}>
+    <Box sx={UserStyles().userHeaderBoxContent}>
+      <img src={dialogUserImg} alt="logo-icon" style={UserStyles().profileImageStyle} />
       <Typography variant="h6">
         {`${data?.firstName || ""} ${data?.lastName || ""}`} <br />
         <Typography>
