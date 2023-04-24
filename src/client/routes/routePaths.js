@@ -67,15 +67,16 @@ export const selectChipsTmpPage = "/select-chips-tmp/page";
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
+// ROLES
+export const services = "/services";
+export const servicesMain = `${services}/main`;
 
 //LOCATIONS
 export const locations = "/locations";
 // Users
 export const users = `/users`;
 export const usersMain = `${users}/main`;
-//eventTypes
+// eventTypes
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;
 export const eventstDetails = `${events}/details/:detailsId`;
-
-

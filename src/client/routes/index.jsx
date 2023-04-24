@@ -46,6 +46,8 @@ const SampleCrudRegister = lazy(() => import("@pages/sampleCrud/register"));
 const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 // ROLES
 const RolesMain = lazy(() => import("@pages/roles/main"));
+// SERVICES
+const ServicesMain = lazy(() => import("@pages/services/main"));
 // users
 const Users = lazy(() => import("@pages/users"));
 // EVENTSTYPES
@@ -125,6 +127,9 @@ const AllRoutes = () => {
               </Route>
               <Route path={paths.users} element={<Users />}>
                 <Route path={paths.usersMain} element={<RolesMain />} />
+              </Route>
+              <Route path={paths.services} element={<Outlet />}>
+                <Route path={paths.servicesMain} element={<ServicesMain />} />
               </Route>
             </Route>
 
