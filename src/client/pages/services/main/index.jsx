@@ -1,26 +1,29 @@
 import React, { useState, lazy } from "react";
 import PropTypes from "prop-types";
 import {
-  Grid,
-  Typography,
   Autocomplete,
-  TextField,
-  Paper,
   Box,
+  Chip,
+  Grid,
+  IconButton,
   Link,
   List,
   ListItem,
   ListItemButton,
-  Chip,
+  Typography,
+  TextField,
   Tabs,
+  Paper,
   Tab,
   Button,
-  IconButton,
   Badge
 } from "@mui/material";
+
+import AddOns from "./AddOns";
+import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
-const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
+// const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -538,16 +541,16 @@ const services = () => {
                 Item Two
               </TabPanel>
               <TabPanel value={value} index={2}>
-                Item Three
+                <AddOns />
               </TabPanel>
               <TabPanel value={value} index={3}>
-                Complimentary Service
+                <ComplimentaryService />
               </TabPanel>
             </Box>
           </Paper>
         </Box>
       </Box>
-      <AddServiceDialog isOpen={isOpen} />
+      {/* <AddServiceDialog isOpen={isOpen} /> */}
     </>
   );
 };
