@@ -92,18 +92,16 @@ export const SEARCH_MEMBER = {
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
 
-//json-server
-
-export const EVENTAPI= {
-  fetch_events:()=>`${BASE_URI_CALENDAR_TEST}`,
-  post_events:(payload)=>`${BASE_URI_CALENDAR_TEST}`,
-  edit_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
-  delete_by_id_events:(payload)=>`${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+export const EVENTAPI = {
+  fetch_events: () => `${BASE_URI_CALENDAR_TEST}`,
+  post_events: (payload) => `${BASE_URI_CALENDAR_TEST}`,
+  edit_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+  delete_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`
   // return process.env.CALENDAR_URL;
-}
-export const RESOURCEAPI={
-  fetch_resource:()=>`${BASE_URI_RESOURCE_TEST}`,
-}
+};
+export const RESOURCEAPI = {
+  fetch_resource: () => `${BASE_URI_RESOURCE_TEST}`
+};
 
 export const SAMPLE_CRUD = {
   getListData: (data) => {
@@ -128,15 +126,63 @@ export const USERS = {
   }
 };
 
+export const PERMISSIONS = {
+  getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
+};
+
+export const ROLES = {
+  getRoleData: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/rolesData/?roleName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/rolesData`;
+  },
+
+  createRole: () => {
+    return `${BASE_URI_LOCAL_TEST}/rolesData`;
+  },
+
+  deleteRole: (roleId) => {
+    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+  },
+
+  updateRole: (roleId) => {
+    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+  }
+};
+
+export const LOCATIONS = {
+  locationsList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
+  },
+  countryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/countries`;
+  },
+  stateList: (countryId) => {
+    return `${BASE_URI_LOCAL_TEST}/states/?countryId=${countryId}`;
+  },
+  cityList: (stateId) => {
+    return `${BASE_URI_LOCAL_TEST}/cities/?stateId=${stateId}`;
+  },
+  createLocation: () => {
+    return `${BASE_URI_LOCAL_TEST}/locations`;
+  },
+  updateLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+  },
+  deleteLocation: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+  }
+};
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
-export const EVENTTYPEEAPI={
-  fetch_types:(payload)=>{
-    if(payload) return `${BASE_URI_EVENT_TYPE_TEST}/?displayName_like=${payload}`;
+export const EVENTTYPEEAPI = {
+  fetch_types: (payload) => {
+    if (payload) return `${BASE_URI_EVENT_TYPE_TEST}/?displayName_like=${payload}`;
     else return `${BASE_URI_EVENT_TYPE_TEST}`;
   },
-  post_types:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}`,
-  edit_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
-  delete_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
-}
+  post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
+  edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
+  delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
+};
