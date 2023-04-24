@@ -1,6 +1,6 @@
 import React, { useState, lazy } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, FormControlLabel, Chip, Typography } from "@mui/material";
+import { Box, FormControlLabel, Chip, Typography,Checkbox} from "@mui/material";
 import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
@@ -47,23 +47,29 @@ const LocationGridTable = (props) => {
   const [editcheck, seteditCheck] = useState(false);
 
   const columnsData = [
-    { field: "id", headerName: "Sr.No.", width: 62 },
     {
       field: "Location",
       headerName: "Location",
-      width: 175
+      width: 212
     },
     {
       field: "Stock",
       headerName: "Stock",
-      width: 160
+      width: 34,
+      renderCell: (params) => {
+        return (
+          <Box>
+            <Checkbox checked={params.row}  inputProps={{ "aria-label": "controlled" }} />
+          </Box>
+        );
+      }
     },
-    { field: "Taxgroup", headerName: "Tax group", width: 82 },
-    { field: "Price", headerName: "Price", width: 82 },
+    { field: "Taxgroup", headerName: "Tax group", width: 88 },
+    { field: "Price", headerName: "Price", width: 57 },
     {
       field: "actions",
       headerName: "Actions",
-      width: 104,
+      width: 38,
       renderCell: (params) => {
         return (
           <Box>
@@ -73,11 +79,12 @@ const LocationGridTable = (props) => {
               </IconButton>
             ) : (
               <Box>
-                <IconButton >
-                <DoneIcon index={params.row} />
-              </IconButton><IconButton >
-                <CloseIcon index={params.row} />
-              </IconButton>
+                <IconButton>
+                  <DoneIcon index={params.row} />
+                </IconButton>
+                <IconButton>
+                  <CloseIcon index={params.row} />
+                </IconButton>
               </Box>
             )}
           </Box>
@@ -91,7 +98,7 @@ const LocationGridTable = (props) => {
       console.log("index", index);
       seteditCheck(true);
     };
-    
+
     return (
       <FormControlLabel
         control={
