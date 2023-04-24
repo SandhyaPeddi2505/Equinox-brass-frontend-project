@@ -71,37 +71,82 @@ export default function UserEditDialog(props) {
                     Locations{" "}
                   </Typography>
                 </List>
-                <List>
+                <List sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
                   <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                    <ListItemButton
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      sx={{
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       Dallas Market Place
                     </ListItemButton>
                   </ListItem>
                 </List>
-                <List>
+                <List sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
                   <ListItem sx={{ color: (theme) => theme.palette.header.contrastText }}>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                    <ListItemButton
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      sx={{
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       Yorkville
                     </ListItemButton>
                   </ListItem>
                 </List>
-                <List>
+                <List
+                  sx={{
+                    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+                    bgcolor: (theme) => theme.palette.background.paper
+                  }}
+                >
                   <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                    <ListItemButton
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      sx={{
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       Lincoln Park
                     </ListItemButton>
                   </ListItem>
                 </List>
-                <List>
+                <List sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
                   <ListItem>
-                    <ListItemButton disablePadding sx={{ borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}>
+                    <ListItemButton
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      sx={{
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       Darien
                     </ListItemButton>
                   </ListItem>
                 </List>
                 <List>
                   <ListItem>
-                    <ListItemButton disablePadding sx={{}}>
+                    <ListItemButton disablePadding>
                       <Button
                         type="submit"
                         sx={{

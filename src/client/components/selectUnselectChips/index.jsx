@@ -114,5 +114,3 @@ const SelectUnselectText = ({
     </>
   );
 };
-
-export default SelectUnselectText;

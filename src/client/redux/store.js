@@ -12,8 +12,13 @@ import studioLayoutReducers from "@redux/slices/studioLayout";
 import searchInfoReducers from "@redux/slices/searchInfo";
 import searchMemberReducers from "@redux/slices/searchMember";
 import globalReducer from "@redux/slices/global";
+import userRolesDataReducers from "@redux/slices/userRoleData";
+import userRolePermissionReducers from "@redux/slices/userPermissions";
+import EventTypeReducers from "@redux/slices/eventTypeSlice";
 import calendarReducers from "@redux/slices/calendarSlice";
 import EventTypeReducers from "@redux/slices/eventTypeSlice"
+import locationsSlice from "@redux/slices/locations.slice";
+
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -24,11 +29,13 @@ export const reducers = combineReducers({
   [REDUX_KEYS.LOCATIONS]: locationsSlice,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
-  calendarReducer:calendarReducers,
+  calendarReducer: calendarReducers,
   searchInfo: searchInfoReducers,
   searchMember: searchMemberReducers,
   globalReducer,
-  eventTypeReducer:EventTypeReducers,
+  userRoleData: userRolesDataReducers,
+  [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
+  eventTypeReducer: EventTypeReducers,
   ...cycleAndBookableReducers
 });
 
