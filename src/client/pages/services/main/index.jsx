@@ -18,13 +18,13 @@ import {
   Button,
   Badge
 } from "@mui/material";
-
 import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 // const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
+const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -538,7 +538,7 @@ const services = () => {
                 </Grid>
               </TabPanel>
               <TabPanel value={value} index={1}>
-                Item Two
+                <Table />
               </TabPanel>
               <TabPanel value={value} index={2}>
                 <AddOns />
