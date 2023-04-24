@@ -1,3 +1,4 @@
+import React, { useEffect, lazy, useState } from "react";
 import {
   Autocomplete,
   Box,
@@ -14,14 +15,12 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { useState } from "react";
-
+import PropTypes from "prop-types";
 import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
-import PropTypes from "prop-types";
-
+const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -398,7 +397,7 @@ const services = () => {
                 </Grid>
               </TabPanel>
               <TabPanel value={value} index={1}>
-                Item Two
+              <Table/>
               </TabPanel>
               <TabPanel value={value} index={2}>
                  <AddOns/>
