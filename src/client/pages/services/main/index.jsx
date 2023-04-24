@@ -1,21 +1,23 @@
 import React, { useEffect, lazy, useState } from "react";
-import PropTypes from "prop-types";
 import {
-  Grid,
-  Typography,
   Autocomplete,
-  TextField,
-  Paper,
   Box,
+  Chip,
+  Grid,
+  IconButton,
   Link,
   List,
   ListItem,
   ListItemButton,
-  Chip,
-  Tabs,
+  Paper,
   Tab,
-  IconButton
+  Tabs,
+  TextField,
+  Typography
 } from "@mui/material";
+import PropTypes from "prop-types";
+import AddOns from "./AddOns";
+import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 const Table = lazy(() => import("@pages/services/table"));
@@ -398,10 +400,10 @@ const services = () => {
               <Table/>
               </TabPanel>
               <TabPanel value={value} index={2}>
-                Item Three
+                 <AddOns/>
               </TabPanel>
               <TabPanel value={value} index={3}>
-                Complimentary Service
+                <ComplimentaryService />
               </TabPanel>
             </Box>
           </Paper>
