@@ -1,4 +1,5 @@
-import React, { useEffect, lazy, useState } from "react";
+import React, { useState, lazy } from "react";
+import PropTypes from "prop-types";
 import {
   Autocomplete,
   Box,
@@ -9,17 +10,20 @@ import {
   List,
   ListItem,
   ListItemButton,
+  Typography,
+  TextField,
+  Tabs,
   Paper,
   Tab,
-  Tabs,
-  TextField,
-  Typography
+  Button,
+  Badge
 } from "@mui/material";
-import PropTypes from "prop-types";
 import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+// const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
+
 const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -56,20 +60,26 @@ function a11yProps(index) {
 
 const services = () => {
   const [value, setValue] = React.useState(0);
+  const [isOpen, setOpen] = useState(false);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  const onEditClickHandler = () => {
+    setOpen(true);
+  };
+
   return (
     <>
-      <Grid container spacing={2}>
-        <Grid item lg={4}>
+      <Box sx={{ display: "flex" }}>
+        <Box sx={{ width: "208px", marginRight: "24px" }}>
           <Paper
             variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",
-              maxHeight: "500px",
+              maxHeight: "638px",
               overflowY: "auto"
             }}
           >
@@ -88,13 +98,17 @@ const services = () => {
                     color: (theme) => theme.palette.header.contrastText,
 
                     fontWeight: "bold",
-                    paddingLeft: "24px"
+                    paddingLeft: "12px"
                   }}
                 >
-                  Body Treatment
+                  Service Group
                 </Typography>
-                <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main, marginRight: "8px" }}>
-                  21 Services
+                <Link
+                  variant="body1"
+                  href="#"
+                  sx={{ color: (theme) => theme.palette.button.main, marginRight: "12px" }}
+                >
+                  <Badge badgeContent={4} color="primary" />
                 </Link>
               </Box>
               <Autocomplete
@@ -102,7 +116,173 @@ const services = () => {
                 id="free-solo-2-demo"
                 sx={{
                   marginLeft: "auto",
-                  maxWidth: { lg: "314px", md: "50px", sm: "50px" },
+                  maxWidth: { lg: "158px", md: "50px", sm: "50px" },
+                  marginRight: "auto",
+                  marginTop: "12px"
+                }}
+                disableClearable
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Search Groups"
+                    InputProps={{
+                      ...params.InputProps,
+                      type: "search"
+                    }}
+                  />
+                )}
+              />
+            </List>
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around",
+                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
+              }}
+            >
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Bodywork
+                </ListItemButton>
+              </ListItem>
+              <ListItem sx={{ justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around",
+                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
+              }}
+            >
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Skincare
+                </ListItemButton>
+              </ListItem>
+              <ListItem sx={{ justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
+            <List
+              sx={{
+                display: "flex",
+                justifyContent: "space-around",
+                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
+              }}
+            >
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Specialities
+                </ListItemButton>
+              </ListItem>
+              <ListItem sx={{ justifyContent: "end" }}>
+                <IconButton>
+                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                </IconButton>
+              </ListItem>
+            </List>
+
+            <List>
+              <ListItem disablePadding>
+                <ListItemButton disablePadding>
+                  <Button
+                    type="submit"
+                    sx={{
+                      borderColor: (theme) => theme.palette.button.main,
+                      borderRadius: "4px",
+                      border: 1,
+                      bgcolor: (theme) => theme.palette.button.contrastText,
+                      color: (theme) => theme.palette.button.main,
+                      borderWidth: "1px",
+                      width: "100%"
+                    }}
+                  >
+                    Add Service Group
+                  </Button>
+                </ListItemButton>
+              </ListItem>
+            </List>
+          </Paper>
+        </Box>
+        <Box sx={{ width: "276px", marginRight: "24px" }}>
+          <Paper
+            variant="outlined"
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.contrastText,
+              height: "100%",
+              maxHeight: "639px",
+              overflowY: "auto"
+            }}
+          >
+            <List>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+                  paddingBottom: "12px"
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: (theme) => theme.palette.header.contrastText,
+                    fontWeight: "bold",
+                    paddingLeft: "12px"
+                  }}
+                >
+                  Services
+                </Typography>
+                <Link
+                  variant="body1"
+                  href="#"
+                  sx={{ color: (theme) => theme.palette.button.main, marginRight: "12px" }}
+                >
+                  <Badge badgeContent={4} color="primary" />
+                </Link>
+              </Box>
+              <Autocomplete
+                freeSolo
+                id="free-solo-2-demo"
+                sx={{
+                  marginLeft: "auto",
+                  maxWidth: { lg: "230px", md: "50px", sm: "50px" },
                   marginRight: "auto",
                   marginTop: "12px"
                 }}
@@ -142,11 +322,6 @@ const services = () => {
                   Body Scrub
                 </ListItemButton>
               </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
             </List>
 
             <List
@@ -171,11 +346,6 @@ const services = () => {
                   Chiro Massage
                 </ListItemButton>
               </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
             </List>
             <List
               sx={{
@@ -198,11 +368,6 @@ const services = () => {
                 >
                   Facials
                 </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
               </ListItem>
             </List>
             <List
@@ -227,11 +392,6 @@ const services = () => {
                   Rocktape
                 </ListItemButton>
               </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
             </List>
             <List
               sx={{
@@ -254,11 +414,6 @@ const services = () => {
                 >
                   Sports club massage
                 </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
               </ListItem>
             </List>
             <List
@@ -283,49 +438,38 @@ const services = () => {
                   Waxing specialists
                 </ListItemButton>
               </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
             </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Cabana
+
+            <List>
+              <ListItem>
+                <ListItemButton disablePadding>
+                  <Button
+                    type="submit"
+                    onClick={onEditClickHandler}
+                    sx={{
+                      borderColor: (theme) => theme.palette.button.main,
+                      borderRadius: "4px",
+                      border: 1,
+                      bgcolor: (theme) => theme.palette.button.contrastText,
+                      color: (theme) => theme.palette.button.main,
+                      borderWidth: "1px",
+                      width: "100%"
+                    }}
+                  >
+                    Add new Service
+                  </Button>
                 </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
               </ListItem>
             </List>
           </Paper>
-        </Grid>
-        <Grid item lg={8}>
+        </Box>
+        <Box sx={{ width: "600px" }}>
           <Paper
             variant="outlined"
             sx={{
               padding: "24px",
               height: "100%",
-              maxHeight: "500px",
+              maxHeight: "639px",
               overflowY: "auto",
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
@@ -333,13 +477,10 @@ const services = () => {
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography sx={{ fontWeight: "bold" }}>
                 Body Scrub
-                <Chip label="Regular Category" sx={{ ml: 1 }} />
+                <Chip label="Regular" sx={{ ml: 1 }} />
               </Typography>
-              <IconButton>
-                <EditIcon />
-              </IconButton>
             </Box>
-            <Typography sx={{ marginBottom: "48px" }}>
+            <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
             </Typography>
             <Box sx={{ width: "100%" }}>
@@ -397,18 +538,19 @@ const services = () => {
                 </Grid>
               </TabPanel>
               <TabPanel value={value} index={1}>
-              <Table/>
+                <Table />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                 <AddOns/>
+                <AddOns />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ComplimentaryService />
               </TabPanel>
             </Box>
           </Paper>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
+      {/* <AddServiceDialog isOpen={isOpen} /> */}
     </>
   );
 };
