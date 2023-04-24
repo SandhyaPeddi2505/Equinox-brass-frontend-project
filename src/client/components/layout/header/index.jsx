@@ -22,6 +22,10 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 
 import TranslateIcon from "@mui/icons-material/Translate";
 
+import { useSyncExternalStore } from "react";
+
+import { emitter } from "@utils/emitter";
+
 // import msal hook action
 import { triggerLogout } from "@config/msal-auth";
 
@@ -30,11 +34,8 @@ import { darkModeAction, languageAction } from "@redux/slices/global";
 
 // import images
 import theme from "../../../theme.js";
-import { useSyncExternalStore } from "react";
-import { emitter } from "@utils/emitter";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
-  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
   const dispatch = useDispatch();
   const { name } = user;
 
@@ -85,6 +86,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     }
   ];
 
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
+
   if (IsHidden) {
     return null;
   }
@@ -125,12 +128,12 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               Welcome back, Jimmy Doe
               <br></br>
               <Typography
-                component="span"
                 mr={2}
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.main }}
+                component={"span"}
               >
-                <IconButton sx={{ paddingLeft: "0" }}>
+                <IconButton p={0}>
                   <LocationOnOutlinedIcon sx={{ mr: 1 }} />
                 </IconButton>
                 Dallas Market Place
