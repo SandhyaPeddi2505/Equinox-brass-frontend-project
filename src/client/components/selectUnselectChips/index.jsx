@@ -14,6 +14,7 @@ const SelectUnselectText = ({
   formChipsState
 }) => {
   const [checked, setChecked] = useState(formChipsState);
+
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
 
@@ -81,6 +82,7 @@ const SelectUnselectText = ({
                 />
               );
             })}
+
           <Chip
             label={"Add New"}
             color="info"
@@ -114,3 +116,5 @@ const SelectUnselectText = ({
     </>
   );
 };
+
+export default SelectUnselectText;
