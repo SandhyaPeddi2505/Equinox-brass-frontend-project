@@ -18,10 +18,12 @@ import {
   Button,
   Badge
 } from "@mui/material";
-import AddOns from "./AddOns";
-import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import AddOns from "./AddOns";
+import ComplimentaryService from "./ComplimentaryService";
+import ServicesList from "./ServicesList";
+
 // const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
@@ -72,7 +74,7 @@ const services = () => {
 
   return (
     <>
-      <Box sx={{ display: "flex" }}>
+      <Box sx={{ display: "flex", height: "650px" }}>
         <Box sx={{ width: "208px", marginRight: "24px" }}>
           <Paper
             variant="outlined"
@@ -240,229 +242,7 @@ const services = () => {
             </List>
           </Paper>
         </Box>
-        <Box sx={{ width: "276px", marginRight: "24px" }}>
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "639px",
-              overflowY: "auto"
-            }}
-          >
-            <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                  paddingBottom: "12px"
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-                    fontWeight: "bold",
-                    paddingLeft: "12px"
-                  }}
-                >
-                  Services
-                </Typography>
-                <Link
-                  variant="body1"
-                  href="#"
-                  sx={{ color: (theme) => theme.palette.button.main, marginRight: "12px" }}
-                >
-                  <Badge badgeContent={4} color="primary" />
-                </Link>
-              </Box>
-              <Autocomplete
-                freeSolo
-                id="free-solo-2-demo"
-                sx={{
-                  marginLeft: "auto",
-                  maxWidth: { lg: "230px", md: "50px", sm: "50px" },
-                  marginRight: "auto",
-                  marginTop: "12px"
-                }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Services"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
-                    }}
-                  />
-                )}
-              />
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                bgcolor: (theme) => theme.palette.background.paper,
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Body Scrub
-                </ListItemButton>
-              </ListItem>
-            </List>
-
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Chiro Massage
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Facials
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Rocktape
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Sports club massage
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Waxing specialists
-                </ListItemButton>
-              </ListItem>
-            </List>
-
-            <List>
-              <ListItem>
-                <ListItemButton disablePadding>
-                  <Button
-                    type="submit"
-                    onClick={onEditClickHandler}
-                    sx={{
-                      borderColor: (theme) => theme.palette.button.main,
-                      borderRadius: "4px",
-                      border: 1,
-                      bgcolor: (theme) => theme.palette.button.contrastText,
-                      color: (theme) => theme.palette.button.main,
-                      borderWidth: "1px",
-                      width: "100%"
-                    }}
-                  >
-                    Add new Service
-                  </Button>
-                </ListItemButton>
-              </ListItem>
-            </List>
-          </Paper>
-        </Box>
+        <ServicesList></ServicesList>
         <Box sx={{ width: "600px" }}>
           <Paper
             variant="outlined"
