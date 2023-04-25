@@ -22,7 +22,7 @@ import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
-// const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
+const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
@@ -550,7 +550,7 @@ const services = () => {
           </Paper>
         </Box>
       </Box>
-      {/* <AddServiceDialog isOpen={isOpen} /> */}
+      <AddServiceDialog isOpen={isOpen} />
     </>
   );
 };
