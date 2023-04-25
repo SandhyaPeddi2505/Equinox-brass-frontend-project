@@ -49,7 +49,6 @@ export default function AddNewServiceDialog(props) {
 
   const handleStep = (selectedStep) => {
     setActiveStep(selectedStep);
-    console.log(selectedStep);
   };
 
   const handleBack = () => {
