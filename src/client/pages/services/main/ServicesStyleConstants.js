@@ -17,8 +17,13 @@ const ServiceStyles = () => {
         justifyContent: "space-between"        
     }
 
-    const parentBox = { 
-        width: "276px", 
+    const parentBoxList = { 
+        width: "30%", 
+        marginRight: "24px" 
+    }
+
+    const parentBoxMeta = { 
+        width: "70%", 
         marginRight: "24px" 
     }
 
@@ -79,7 +84,6 @@ const ServiceStyles = () => {
 
     return {
         servicePaper,
-        parentBox,
         listItemParentBox,
         listHeaderTypograph,
         serviceListHeaderCountBadge,
@@ -87,7 +91,9 @@ const ServiceStyles = () => {
         serviceAutoComplete,
         serviceListItem,
         listItemButton,
-        addServiceButton
+        addServiceButton,
+        parentBoxList,
+        parentBoxMeta
     }
 }
 
