@@ -10,21 +10,14 @@ const initialState = {
   data: []
 };
 
-// LOCATIONS REDUCER
 export const locationsSlice = createSlice({
   name: REDUX_KEYS.LOCATIONS,
   initialState,
   reducers: {
-    registerUser: (state, { payload }) => {
+    getLocations: (state, { payload }) => {
       state.data = { ...payload.data };
       payload.callBack();
     },
-    clearRegisterUser: (state) => {
-      state.loading = false;
-      state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
-      state.data = [];
-    }
   },
   extraReducers: (builder) => {
     builder.addCase(locationsList.pending, (state) => {
@@ -45,6 +38,15 @@ export const locationsSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+  }
+});
+
+export const locationsList = createAsyncThunk("getLocations", (data) => {
+  return apiCall({ url: LOCATIONS.getLocations(), method: "GET", data }).then((response) => response);
+});
+
+
+export const { getLocations } = locationsSlice.actions;
     builder.addCase(createLocation.pending, (state) => {
       state.loading = true;
       state.error = "";

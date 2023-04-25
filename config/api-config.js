@@ -113,7 +113,7 @@ export const SAMPLE_CRUD = {
 export const USERS = {
   usersList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
     return `${BASE_URI_LOCAL_TEST}`;
@@ -182,6 +182,16 @@ export const EVENTTYPEEAPI = {
     if (payload) return `${BASE_URI_EVENT_TYPE_TEST}/?displayName_like=${payload}`;
     else return `${BASE_URI_EVENT_TYPE_TEST}`;
   },
+  post_types:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}`,
+  edit_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
+  delete_types_by_id:(payload)=>`${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
+}
+
+export const LOCATIONS = {
+  getLocations: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/?name=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
+  }
   post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
   edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`

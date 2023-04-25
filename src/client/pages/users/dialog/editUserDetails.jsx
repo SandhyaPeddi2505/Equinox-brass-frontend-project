@@ -113,15 +113,7 @@ const EditUser = (props)=> {
             </List>
           </Grid>
           <Grid item lg={9}>
-            <DialogTitle
-              id="responsive-dialog-title"
-              sx={{
-                backgroundColor: (theme) => theme.palette.primary.contrastText
-              }}
-            >
-              <Typography variant="h6">Edit User Details</Typography>
-            </DialogTitle>
-            <hr></hr>
+            
             <form onSubmit={handleSubmit(onSubmit, onError)}>
               <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
                 <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
