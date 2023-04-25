@@ -71,7 +71,7 @@ export const rolesMain = `${roles}/main`;
 export const services = "/services";
 export const servicesMain = `${services}/main`;
 
-//LOCATIONS
+// LOCATIONS
 export const locations = "/locations";
 // Users
 export const users = `/users`;
