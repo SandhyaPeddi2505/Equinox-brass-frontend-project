@@ -57,6 +57,7 @@ const editUserForm = (props) => {
       gender: data?.gender,
       userId: props?.data?.userId
     };
+    props.setUserData(payload)
     dispatch(updateUser(payload))
       .unwrap()
       .then((response) => {

@@ -32,6 +32,8 @@ const addNewUserForm = (props) => {
       mobileNo: data.mobileNo,
       gender: data.gender
     };
+    payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
+    props.setUserData(payload)
     dispatch(createUser(payload))
       .unwrap()
       .then((response) => {
