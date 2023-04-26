@@ -1,0 +1,36 @@
+{
+    "allRoles": [
+    {
+      "key": 1,
+      "value": "Admin"
+    },
+    {
+      "key": 2,
+      "value": "Spa Manager"
+    },
+    {
+      "key": 3,
+      "value": "Practitioner"
+    },
+    {
+      "key": 4,
+      "value": "Assign Role"
+    },
+    {
+      "key": 5,
+      "value": "Super Admin"
+    },
+    {
+      "key": 6,
+      "value": "Super Spa Manager"
+    },
+    {
+      "key": 7,
+      "value": "Super Practitioner"
+    },
+    {
+      "key": 8,
+      "value": "Super Assign Role"
+    }
+  ]
+}

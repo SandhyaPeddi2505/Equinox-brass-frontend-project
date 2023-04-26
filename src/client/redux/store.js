@@ -4,6 +4,7 @@ import permissionsReducer from "@redux/slices/permissions";
 import registerMemberReducer from "@redux/slices/registerMember";
 import sampleCRUD from "@redux/slices/sampleCRUD";
 import usersSlice from "@redux/slices/users.slice";
+import locationsSlice from "@redux/slices/locations.slice";
 import sampleCRUDDetails from "@redux/slices/sampleCRUDDetails";
 import updateEquipInfoReducer from "@redux/slices/updateEquipInfo";
 import cycleAndBookableReducers from "@redux/slices/cyclingAndBookable";
@@ -15,9 +16,6 @@ import userRolesDataReducers from "@redux/slices/userRoleData";
 import userRolePermissionReducers from "@redux/slices/userPermissions";
 import EventTypeReducers from "@redux/slices/eventTypeSlice";
 import calendarReducers from "@redux/slices/calendarSlice";
-import locationsSlice from "@redux/slices/locations.slice";
-import serviceGroupDetails  from "@redux/slices/serviceGroup";
-
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
