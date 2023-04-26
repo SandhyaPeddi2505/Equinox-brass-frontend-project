@@ -22,6 +22,10 @@ import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
+import skincareIcon from "@assets/images/svg/skincare-icon.svg";
+import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
+
 const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
@@ -72,6 +76,66 @@ const services = () => {
 
   return (
     <>
+      <Box sx={{ display: "flex", marginBottom: "18px" }}>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.button.main,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.active,
+            color: (theme) => theme.palette.dark.main,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={bodyworkIcon} alt="bodywork-icon" width="24" height="24" />
+          Bodywork
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={skincareIcon} alt="bodywork-icon" width="24" height="24" /> Skincare
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={specialitiesIcon} alt="bodywork-icon" width="24" height="24" />
+          Specialties
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            borderStyle: "dotted",
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px"
+          }}
+        >
+          + Add new service group
+        </Button>
+      </Box>
       <Grid container spacing={2} sx={{ display: "flex" }}>
         <Grid item lg={3}>
           <Paper
