@@ -1,11 +1,8 @@
 import React, { useState, lazy } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, TextField, FormControlLabel, Chip, Typography, Checkbox } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { IconButton } from "@mui/material";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 const propTypes = {
@@ -43,117 +40,6 @@ const defaultProps = {
 };
 
 const PractitionerGridTable = (props) => {
-  const columnsData = [
-    {
-      field: "IDNo",
-      headerName: "ID No.",
-      width: 200
-    },
-    {
-      field: "PractitionerName",
-      headerName: "Practitioner Name",
-      width: 200
-    },
-    { field: "Gender", headerName: "Gender", width: 300 },
-    { field: "Location", headerName: "Location", width: 300 },
-    {
-      field: "actions",
-      headerName: "Actions",
-      width: 100,
-      renderCell: (params) => {
-        return (
-          <Box>
-            {
-              <>
-                <IconButton>
-                  <MatEdit index={params.row} />
-                </IconButton>
-                <IconButton>
-                  <MatDelete index={params.row}></MatDelete>
-                </IconButton>
-              </>
-            }
-          </Box>
-        );
-      }
-    }
-  ];
-
-  const MatEdit = ({ index }) => {
-    const handleEditClick = () => {
-      console.log("index", index);
-      seteditCheck(true);
-    };
-
-    return (
-      <FormControlLabel
-        control={
-          <IconButton color="secondary" aria-label="edit" onClick={handleEditClick}>
-            <EditOutlinedIcon />
-          </IconButton>
-        }
-      />
-    );
-  };
-
-  const MatDelete = ({ index }) => {
-    const handleDeleteClick = () => {
-      setDelID(index);
-      setOpen(!isOpen);
-    };
-    return (
-      <FormControlLabel
-        control={
-          <IconButton color="secondary" aria-label="delete" onClick={handleDeleteClick}>
-            <DeleteOutlineOutlinedIcon />
-          </IconButton>
-        }
-      />
-    );
-  };
-
-  const rowsData = [
-    {
-      id: 1,
-      IDNo: "10015",
-      PractitionerName: "Snow",
-      Stock: true,
-      Gender: "CA Tax",
-      Location: "$200"
-    },
-    {
-      id: 2,
-      IDNo: "10015",
-      PractitionerName: "Lannister",
-      Stock: false,
-      Gender: "No Tax",
-      Location: "$200"
-    },
-    {
-      id: 3,
-      IDNo: "10015",
-      PractitionerName: "Lannister",
-      Stock: true,
-      Gender: "No Tax",
-      Location: "$200"
-    },
-    {
-      id: 4,
-      IDNo: "10015",
-      PractitionerName: "Stark",
-      Stock: true,
-      Gender: "NY Service Tax",
-      Location: "$200"
-    },
-    {
-      id: 5,
-      IDNo: "10015",
-      PractitionerName: "Targaryen",
-      Stock: true,
-      Gender: "NY Service Tax",
-      Location: "$200"
-    }
-  ];
 
   const {
     id,
@@ -194,12 +80,8 @@ const PractitionerGridTable = (props) => {
   const handleSearchValue = (event) => {
    
   };
-  const navigate = useNavigate();
   const handleRowClick = (e) => {
-    setRowDetails(e);
-    if (e.field !== "actions") {
-      setOpenRowDetails(true);
-    }
+
   };
   return (
     <>
@@ -221,8 +103,8 @@ const PractitionerGridTable = (props) => {
       </Box>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
-          rows={rowsData}
-          columns={columnsData}
+          rows={rows}
+          columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
           sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0",borderBottom:"0" }}
