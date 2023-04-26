@@ -1,11 +1,11 @@
 import React, { useState, lazy } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, FormControlLabel, Chip, Typography,Checkbox} from "@mui/material";
+import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton } from "@mui/material";
 import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import { IconButton } from "@mui/material";
+
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -59,7 +59,7 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            <Checkbox checked={params.row}  inputProps={{ "aria-label": "controlled" }} />
+            <Checkbox checked={params.row} inputProps={{ "aria-label": "controlled" }} />
           </Box>
         );
       }
@@ -69,7 +69,7 @@ const LocationGridTable = (props) => {
     {
       field: "actions",
       headerName: "Actions",
-      width: 38,
+      width: 100,
       renderCell: (params) => {
         return (
           <Box>

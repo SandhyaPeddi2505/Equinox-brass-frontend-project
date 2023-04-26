@@ -22,6 +22,10 @@ import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
+import skincareIcon from "@assets/images/svg/skincare-icon.svg";
+import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
+
 const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
@@ -72,175 +76,68 @@ const services = () => {
 
   return (
     <>
-      <Box sx={{ display: "flex" }}>
-        <Box sx={{ width: "208px", marginRight: "24px" }}>
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "638px",
-              overflowY: "auto"
-            }}
-          >
-            <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                  paddingBottom: "12px"
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-
-                    fontWeight: "bold",
-                    paddingLeft: "12px"
-                  }}
-                >
-                  Service Group
-                </Typography>
-                <Link
-                  variant="body1"
-                  href="#"
-                  sx={{ color: (theme) => theme.palette.button.main, marginRight: "12px" }}
-                >
-                  <Badge badgeContent={4} color="primary" />
-                </Link>
-              </Box>
-              <Autocomplete
-                freeSolo
-                id="free-solo-2-demo"
-                sx={{
-                  marginLeft: "auto",
-                  maxWidth: { lg: "158px", md: "50px", sm: "50px" },
-                  marginRight: "auto",
-                  marginTop: "12px"
-                }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Groups"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
-                    }}
-                  />
-                )}
-              />
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Bodywork
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Skincare
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Specialities
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-
-            <List>
-              <ListItem disablePadding>
-                <ListItemButton disablePadding>
-                  <Button
-                    type="submit"
-                    sx={{
-                      borderColor: (theme) => theme.palette.button.main,
-                      borderRadius: "4px",
-                      border: 1,
-                      bgcolor: (theme) => theme.palette.button.contrastText,
-                      color: (theme) => theme.palette.button.main,
-                      borderWidth: "1px",
-                      width: "100%"
-                    }}
-                  >
-                    Add Service Group
-                  </Button>
-                </ListItemButton>
-              </ListItem>
-            </List>
-          </Paper>
-        </Box>
-        <Box sx={{ width: "276px", marginRight: "24px" }}>
+      <Box sx={{ display: "flex", marginBottom: "18px" }}>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.button.main,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.active,
+            color: (theme) => theme.palette.dark.main,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={bodyworkIcon} alt="bodywork-icon" width="24" height="24" />
+          Bodywork
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={skincareIcon} alt="bodywork-icon" width="24" height="24" /> Skincare
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px",
+            marginRight: "16px"
+          }}
+        >
+          <img src={specialitiesIcon} alt="bodywork-icon" width="24" height="24" />
+          Specialties
+        </Button>
+        <Button
+          type="submit"
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            borderStyle: "dotted",
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            borderWidth: "1px"
+          }}
+        >
+          + Add new service group
+        </Button>
+      </Box>
+      <Grid container spacing={2} sx={{ display: "flex" }}>
+        <Grid item lg={3}>
           <Paper
             variant="outlined"
             sx={{
@@ -462,8 +359,8 @@ const services = () => {
               </ListItem>
             </List>
           </Paper>
-        </Box>
-        <Box sx={{ width: "600px" }}>
+        </Grid>
+        <Grid item lg={9}>
           <Paper
             variant="outlined"
             sx={{
@@ -548,8 +445,8 @@ const services = () => {
               </TabPanel>
             </Box>
           </Paper>
-        </Box>
-      </Box>
+        </Grid>
+      </Grid>
       <AddServiceDialog isOpen={isOpen} />
     </>
   );
