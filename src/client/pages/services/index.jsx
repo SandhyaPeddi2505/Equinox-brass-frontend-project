@@ -18,8 +18,8 @@ import {
   Button,
   Badge
 } from "@mui/material";
-import AddOns from "./AddOns";
-import ComplimentaryService from "./ComplimentaryService";
+import AddOns from "@pages/services/main/AddOns";
+import ComplimentaryService from "@pages/services/main/ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
