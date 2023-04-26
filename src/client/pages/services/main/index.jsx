@@ -1,4 +1,4 @@
-import React, { useState, lazy } from "react";
+import React, { useState, lazy, useEffect } from "react";
 import PropTypes from "prop-types";
 import {
   Autocomplete,
@@ -22,6 +22,12 @@ import AddOns from "./AddOns";
 import ComplimentaryService from "./ComplimentaryService";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
+import { useSelector, useDispatch } from "react-redux";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { REDUX_KEYS } from "@config/app-config";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
+import ServiceGroup from "./serviceGroup";
 // const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
@@ -62,6 +68,25 @@ const services = () => {
   const [value, setValue] = React.useState(0);
   const [isOpen, setOpen] = useState(false);
 
+  const dispatch = useDispatch();
+  const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const serviceCount = serviceData?.length;
+
+  useEffect(() => {
+    dispatch(getServiceGroups());
+  }, []);
+
+  const [searchvalue, setValueN] = useState("");
+  const searchValue = (event) => {
+    setValueN(event.target.value);
+    const val = event.target.value;
+    if (val.length > 1) {
+      dispatch(getServiceGroups(event.target.value));
+    } else {
+      dispatch(getServiceGroups());
+    }
+  };
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -72,6 +97,7 @@ const services = () => {
 
   return (
     <>
+    <ServiceGroup></ServiceGroup>
       <Box sx={{ display: "flex" }}>
         <Box sx={{ width: "208px", marginRight: "24px" }}>
           <Paper
@@ -108,116 +134,64 @@ const services = () => {
                   href="#"
                   sx={{ color: (theme) => theme.palette.button.main, marginRight: "12px" }}
                 >
-                  <Badge badgeContent={4} color="primary" />
+                  <Badge badgeContent={serviceCount} color="primary" />
                 </Link>
               </Box>
-              <Autocomplete
-                freeSolo
+              {/* <TextField
+                label={locales[language].SEARCH}
+                onChange={searchValue}
+                value={value}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <AttachMoneyIcon />
+                    </InputAdornment>
+                  )
+                }}
+                fullWidth
                 id="free-solo-2-demo"
                 sx={{
-                  marginLeft: "auto",
-                  maxWidth: { lg: "158px", md: "50px", sm: "50px" },
+                  marginLeft: "15px",
+                  maxWidth: { lg: "314px", md: "50px", sm: "50px" },
                   marginRight: "auto",
                   marginTop: "12px"
                 }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Groups"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
+              /> */}
+            </List>
+            {serviceData.length &&
+              serviceData?.map((object, index) => {
+                return (
+                  <List
+                    key={index}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-around",
+                      borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
                     }}
-                  />
-                )}
-              />
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Bodywork
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Skincare
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-            <List
-              sx={{
-                display: "flex",
-                justifyContent: "space-around",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-              }}
-            >
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Specialities
-                </ListItemButton>
-              </ListItem>
-              <ListItem sx={{ justifyContent: "end" }}>
-                <IconButton>
-                  <DeleteOutlinedIcon></DeleteOutlinedIcon>
-                </IconButton>
-              </ListItem>
-            </List>
-
+                  >
+                    <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                      <ListItemButton
+                        disablePadding
+                        disableRipple
+                        disableFocusRipple
+                        sx={{
+                          "&:hover": {
+                            bgcolor: "transparent",
+                            cursor: "pointer"
+                          }
+                        }}
+                      >
+                        {object.name}
+                      </ListItemButton>
+                    </ListItem>
+                    <ListItem sx={{ justifyContent: "end" }}>
+                      <IconButton>
+                        <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                      </IconButton>
+                    </ListItem>
+                  </List>
+                );
+              })}
             <List>
               <ListItem disablePadding>
                 <ListItemButton disablePadding>

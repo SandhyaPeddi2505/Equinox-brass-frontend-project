@@ -186,3 +186,10 @@ export const EVENTTYPEEAPI = {
   edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
+
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+}
