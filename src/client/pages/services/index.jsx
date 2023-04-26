@@ -6,8 +6,8 @@ import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
-import ServicesList from "./ServicesList";
-import ServiceMeta from "./ServiceMeta";
+import ServicesList from "./main/ServicesList";
+import ServiceMeta from "./main/ServiceMeta";
 
 const Services = (props) => {
   const dispatch = useDispatch();
