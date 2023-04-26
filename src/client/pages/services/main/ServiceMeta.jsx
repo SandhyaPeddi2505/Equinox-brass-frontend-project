@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import {
   Chip,
   Typography,
@@ -10,27 +10,36 @@ import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import ServiceProfile from "./ServiceProfile";
-import AddOns from "./AddOns"
-import ComplimentaryService from "./ComplimentaryService"
 import ServiceStyles from "./ServicesStyleConstants";
+import { getServiceDetails } from "@redux/slices/serviceDetails";
+import { REDUX_KEYS } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
 
 const ServiceMeta = (props) => {
     const [activeTab, setActiveTab] = useState(1)
-
+    const dispatch = useDispatch();
+    const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  
+    useEffect(() => {
+        dispatch(getServiceDetails());
+    }, []);
+  
     const handleChange = (event, newValue) => {
         setActiveTab(newValue);
     };
+
+    console.log(serviceDetails);
     
     return <Box sx={ServiceStyles().parentBoxMeta}>
         <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={{ fontWeight: "bold" }}>
-                Body Scrub
+                {serviceDetails?.serviceGroupName}
                 <Chip label="Regular" sx={{ ml: 1 }} />
                 </Typography>
             </Box>
             <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                {serviceDetails?.description}
             </Typography>
             <Box sx={{ width: '100%', height: 'inherit', typography: 'body1' }}>
                 <TabContext value={activeTab}>
@@ -43,7 +52,7 @@ const ServiceMeta = (props) => {
                     </TabList>
                     </Box>
                     <TabPanel value="1">
-                        <ServiceProfile />
+                        <ServiceProfile Profile={serviceDetails?.profile} ServiceType={serviceDetails?.serviceType} ServiceGroupName={serviceDetails?.serviceGroupName}/>
                     </TabPanel>
                     <TabPanel value="2">Item Two</TabPanel>
                     <TabPanel value="3">Item Three</TabPanel>

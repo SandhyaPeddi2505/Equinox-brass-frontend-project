@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import ServiceStyles from "./ServicesStyleConstants";
 
-const ServicesList = ({ servicesListData }) => {
+const ServicesList = ({servicesListData}) => {
     return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>
@@ -23,11 +23,11 @@ const ServicesList = ({ servicesListData }) => {
             Services
           </Typography>
           <Link variant="body1" href="#" sx={ServiceStyles().serviceListHeaderCountBadge}>
-            <Badge badgeContent={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]?.length || "0"} color="primary" />
+            <Badge badgeContent={servicesListData?.length || "0"} color="primary" />
           </Link>
         </Box>
         <Autocomplete freeSolo id="servicesAutoComplete" sx={ServiceStyles().serviceAutoComplete} disableClearable
-        options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}
+        //options={servicesListData}
           renderInput={(params) => (
             <TextField
               {...params}
@@ -41,14 +41,13 @@ const ServicesList = ({ servicesListData }) => {
         />
       </List>
       <List sx={ServiceStyles().serviceList}>
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((value) => (
+      {servicesListData?.map((service) => (
         <ListItem 
           sx={ServiceStyles().serviceListItem}
-          key={value}
-          disableGutters
-        >
+          key={service.name + '_' + service.id}
+          disableGutters>
           <ListItemButton>
-          Body Scrub ${value}
+          {service.name}
           </ListItemButton>
         </ListItem>
       ))}

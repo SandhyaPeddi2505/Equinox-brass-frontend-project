@@ -71,7 +71,9 @@ module.exports = {
     USER_PERMISSIONS: "userPermissions",
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
-    LOCATIONS: "locationsSlice"
+    LOCATIONS: "locationsSlice",
+    SERVICE_GROUP:"serviceGroupDetails",
+    SERVICE_DETAILS:"serviceDetails"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
