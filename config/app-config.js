@@ -49,6 +49,9 @@ module.exports = {
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
   },
+  practitioner:{
+   details: '/practitioner/details'
+  },
   eventTypesRoutes: {
     root: "/event-types/",
     mainPage: "/event-types/event-view",
