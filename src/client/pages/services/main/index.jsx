@@ -28,7 +28,7 @@ import { REDUX_KEYS } from "@config/app-config";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import ServiceGroup from "./serviceGroup";
-// const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
+const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
 
 const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
