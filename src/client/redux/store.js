@@ -4,6 +4,7 @@ import permissionsReducer from "@redux/slices/permissions";
 import registerMemberReducer from "@redux/slices/registerMember";
 import sampleCRUD from "@redux/slices/sampleCRUD";
 import usersSlice from "@redux/slices/users.slice";
+import locationsSlice from "@redux/slices/locations.slice";
 import sampleCRUDDetails from "@redux/slices/sampleCRUDDetails";
 import updateEquipInfoReducer from "@redux/slices/updateEquipInfo";
 import cycleAndBookableReducers from "@redux/slices/cyclingAndBookable";

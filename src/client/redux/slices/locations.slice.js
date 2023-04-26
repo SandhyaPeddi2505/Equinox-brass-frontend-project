@@ -15,7 +15,7 @@ export const locationsSlice = createSlice({
   name: REDUX_KEYS.LOCATIONS,
   initialState,
   reducers: {
-    registerUser: (state, { payload }) => {
+    getLocations: (state, { payload }) => {
       state.data = { ...payload.data };
       payload.callBack();
     },
@@ -158,6 +158,8 @@ export const locationsSlice = createSlice({
     });
   }
 });
+
+export const { getLocations } = locationsSlice.actions;
 
 export const createLocation = createAsyncThunk("createLocation", (data) => {
   data.id = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
