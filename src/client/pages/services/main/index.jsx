@@ -524,7 +524,7 @@ const services = () => {
           </Paper>
         </Box>
       </Box>
-      {/* <AddServiceDialog isOpen={isOpen} /> */}
+      <AddServiceDialog isOpen={isOpen} />
     </>
   );
 };

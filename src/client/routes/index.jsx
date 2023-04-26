@@ -1,15 +1,19 @@
 // import packages
-import React, { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
-import { useIsAuthenticated, useMsal } from "@azure/msal-react";
-import { InteractionStatus } from "@azure/msal-browser";
-import { Backdrop, CircularProgress } from "@mui/material";
 
-// import route paths
 import * as paths from "./routePaths";
 
-// import components
+import { Backdrop, CircularProgress } from "@mui/material";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import { useIsAuthenticated, useMsal } from "@azure/msal-react";
+
+import { InteractionStatus } from "@azure/msal-browser";
 import ProtectedRoute from "./protectedRoute";
+
+// import route paths
+
+// import components
+
 const BaseLayout = lazy(() => import("@components/layout"));
 const Login = lazy(() => import("@pages/login"));
 const Home = lazy(() => import("@pages/common/home"));
@@ -48,6 +52,8 @@ const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 const RolesMain = lazy(() => import("@pages/roles/main"));
 // SERVICES
 const ServicesMain = lazy(() => import("@pages/services/main"));
+// Practitioner
+const PractitionerMain = lazy(() => import("@pages/practitioner/main"));
 // users
 const Users = lazy(() => import("@pages/users"));
 // EVENTSTYPES
@@ -130,6 +136,9 @@ const AllRoutes = () => {
               </Route>
               <Route path={paths.services} element={<Outlet />}>
                 <Route path={paths.servicesMain} element={<ServicesMain />} />
+              </Route>
+              <Route path={paths.practitioner} element={<Outlet />}>
+                <Route path={paths.practitionerMain} element={<PractitionerMain />} />
               </Route>
             </Route>
 
