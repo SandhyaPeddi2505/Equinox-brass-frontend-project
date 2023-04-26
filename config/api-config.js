@@ -191,5 +191,5 @@ export const SERVICEGROUP = {
   getServiceGroup: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
-  },
-}
+  }
+};

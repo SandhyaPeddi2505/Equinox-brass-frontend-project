@@ -76,7 +76,7 @@ export default function AddNewRoleDialog(props) {
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
           >
-            <Typography component="span">{locales[language].ADD_NEW_ROLE}}</Typography>
+            <Typography component="span">{locales[language].ADD_NEW_ROLE}</Typography>
           </DialogTitle>
           <hr></hr>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
