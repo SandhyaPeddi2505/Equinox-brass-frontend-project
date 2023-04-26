@@ -1,9 +1,12 @@
+import { ArrowForwardIosOutlined, Search } from "@mui/icons-material";
 import {
   Autocomplete,
+  Avatar,
   Box,
   Grid,
   List,
   ListItem,
+  ListItemAvatar,
   ListItemButton,
   ListItemText,
   Paper,
@@ -13,7 +16,8 @@ import {
   Typography
 } from "@mui/material";
 
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import PractitionerServices from "./services";
+import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
 import React from "react";
 import { useState } from "react";
@@ -59,6 +63,24 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
+          <Paper>
+            <Box sx={{ display: "flex", gap: "5rem" }}>
+              <List sx={{ width: "100%", maxWidth: 360 }}>
+                <ListItem>
+                  <ListItemAvatar>
+                    <Avatar></Avatar>
+                  </ListItemAvatar>
+                  <ListItemText primary="Alley D'Souza" secondary="Employee ID - 01 3763" />
+                </ListItem>
+              </List>
+              <ArrowForwardIosOutlined />
+            </Box>
+          </Paper>
+        </Grid>
+      </Grid>
+      <br />
+      <Grid container spacing={2}>
+        <Grid item lg={4}>
           <Paper
             variant="outlined"
             sx={{
@@ -89,27 +111,12 @@ const PractitionerEdit = () => {
               </Typography>
               <Typography>21 Services</Typography>
             </Box>
-            <Autocomplete
-              freeSolo
-              id="free-solo-2-demo"
-              sx={{
-                marginLeft: "auto",
-                maxWidth: { lg: "314px", md: "50px", sm: "50px" },
-                marginRight: "auto",
-                marginTop: "12px"
-              }}
-              disableClearable
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Search Practitioner Name"
-                  InputProps={{
-                    ...params.InputProps,
-                    type: "search"
-                  }}
-                />
-              )}
-            />
+
+            <Box>
+              <TextField id="outlined-basic" variant="outlined" placeholder="Search Practitioner Name" />
+              <Search />
+            </Box>
+
             <List>
               <ListItem disablePadding>
                 <ListItemButton>
@@ -155,10 +162,10 @@ const PractitionerEdit = () => {
                   </Tabs>
                 </Box>
                 <TabPanel value={value} index={0}>
-                  Profile
+                  <ProfileDetails />
                 </TabPanel>
                 <TabPanel value={value} index={1}>
-                  Services
+                  <PractitionerServices />
                 </TabPanel>
                 <TabPanel value={value} index={2}>
                   Standard Availability
