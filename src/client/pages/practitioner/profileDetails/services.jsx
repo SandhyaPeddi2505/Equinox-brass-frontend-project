@@ -1,4 +1,4 @@
-import { Box, Checkbox, FormControlLabel, FormGroup, Grid, Typography } from "@mui/material";
+import { Box, Checkbox, FormControlLabel, FormGroup, Grid, TextField, Typography } from "@mui/material";
 
 import React from "react";
 
@@ -15,8 +15,14 @@ const PractitionerServices = () => {
   };
   return (
     <>
+      <TextField
+        id="outlined-basic"
+        variant="outlined"
+        placeholder="Search Locations"
+        sx={{ alignContent: "center", marginRight: "50px", width: "35%", marginBottom: "25px" }}
+      />
       <Box>
-        <Grid container spacing={3}>
+        <Grid container spacing={3} sx={{ marginBottom: "25px" }}>
           <Grid item={6}>
             <FormGroup>
               <Typography sx={{ fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" }}>
@@ -44,7 +50,7 @@ const PractitionerServices = () => {
             </FormGroup>
           </Grid>
         </Grid>
-        <br /> <br />
+
         <Grid container spacing={12.5}>
           <Grid item={6}>
             <FormGroup>

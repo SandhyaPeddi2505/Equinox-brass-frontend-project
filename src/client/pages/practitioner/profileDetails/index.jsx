@@ -1,4 +1,3 @@
-import { ArrowForwardIosOutlined, Search } from "@mui/icons-material";
 import {
   Autocomplete,
   Avatar,
@@ -16,6 +15,7 @@ import {
   Typography
 } from "@mui/material";
 
+import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import PractitionerServices from "./services";
 import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
@@ -63,9 +63,18 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper>
-            <Box sx={{ display: "flex", gap: "5rem" }}>
-              <List sx={{ width: "100%", maxWidth: 360 }}>
+          <Box
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.contrastText,
+              boxSizing: "border-box",
+              height: "103px",
+              border: "1px solid",
+              borderRadius: "8px",
+              marginBottom: "15px"
+            }}
+          >
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "50px" }}>
+              <List>
                 <ListItem>
                   <ListItemAvatar>
                     <Avatar></Avatar>
@@ -73,37 +82,25 @@ const PractitionerEdit = () => {
                   <ListItemText primary="Alley D'Souza" secondary="Employee ID - 01 3763" />
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined />
+              <ArrowForwardIosOutlined sx={{ marginTop: "30px", marginRight: "30px" }} />
             </Box>
-          </Paper>
-        </Grid>
-      </Grid>
-      <br />
-      <Grid container spacing={2}>
-        <Grid item lg={4}>
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "500px",
-              overflowY: "auto"
-            }}
-          >
+          </Box>
+
+          <Box sx={{ boxSizing: "border-box", border: "1px solid", borderRadius: "8px" }}>
             <Box
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                paddingBottom: "12px"
+                alignContent: "center",
+                marginLeft: "50px",
+                marginRight: "50px",
+                marginTop: "25px"
               }}
             >
               <Typography
-                variant="h6"
                 sx={{
                   color: (theme) => theme.palette.header.contrastText,
-
-                  fontWeight: "bold",
+                  fontWeight: "700",
                   paddingLeft: "24px"
                 }}
               >
@@ -112,12 +109,14 @@ const PractitionerEdit = () => {
               <Typography>21 Services</Typography>
             </Box>
 
-            <Box>
-              <TextField id="outlined-basic" variant="outlined" placeholder="Search Practitioner Name" />
-              <Search />
-            </Box>
+            <TextField
+              id="outlined-basic"
+              variant="outlined"
+              placeholder="Search Practitioner Name"
+              sx={{ alignContent: "center", marginLeft: "50px", marginRight: "50px", width: "80%", marginTop: "25px" }}
+            />
 
-            <List>
+            <List sx={{ alignContent: "center", marginLeft: "50px", marginRight: "50px" }}>
               <ListItem disablePadding>
                 <ListItemButton>
                   <ListItemText primary="Dallas Market Place" />
@@ -134,7 +133,7 @@ const PractitionerEdit = () => {
                 </ListItemButton>
               </ListItem>
             </List>
-          </Paper>
+          </Box>
         </Grid>
 
         <Grid item lg={8}>

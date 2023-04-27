@@ -69,7 +69,8 @@ export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
 //  SERVICES
 export const services = "/services";
-export const servicesMain = `${services}/main`;
+// export const servicesMain = `${services}/main`;
+
 // PRCTITIONER
 export const practitioner = "/practitioner";
 export const practitionerMain = `${practitioner}/details`;

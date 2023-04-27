@@ -16,7 +16,7 @@ export const ProfileDetails = () => {
           backgroundColor: (theme) => theme.palette.primary.contrastText
         }}
       >
-        <Box sx={{ display: "flex", gap: "25rem" }}>
+        <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
           <List sx={{ width: "100%", maxWidth: 360 }}>
             <ListItem>
               <ListItemAvatar>
@@ -27,8 +27,6 @@ export const ProfileDetails = () => {
           </List>
           <Edit />
         </Box>
-        <br />
-        <br />
         <Grid container spacing={2}>
           <Grid item lg={12}>
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
