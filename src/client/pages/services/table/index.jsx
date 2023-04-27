@@ -1,11 +1,14 @@
-import React, { useState, lazy } from "react";
+import React, { useState } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton } from "@mui/material";
-import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
+import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import { useDispatch, useSelector } from "react-redux";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -45,7 +48,34 @@ const defaultProps = {
 
 const LocationGridTable = (props) => {
   const [editcheck, seteditCheck] = useState(false);
+  const [rowDetails, setRowDetails] = useState();
+  const [age, setAge] = React.useState("");
 
+  const AvailabilityDrop = [
+    { key: "1", label: "AVAILABLE", value: true },
+    { key: "2", label: "UNAVAILABLE", value: false }
+  ];
+  const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
+  console.log("locationTaxData", locationTaxData);
+  const onEditDone = (details) => {
+    console.log("rowDetails", details);
+
+    const editLocationObj = {
+      // Location: rowDetails.row.Location
+    };
+    console.log("editLocationObj", editLocationObj);
+  };
+  const onEditClose = () => {
+    seteditCheck(false);
+    console.log("event");
+  };
+
+  console.log("editcheck", editcheck);
+  const handleChange = (event) => {
+    setAge(event.target.value);
+    // seteditCheck(true)
+    console.log("event", event.target.value);
+  };
   const columnsData = [
     {
       field: "Location",
@@ -54,18 +84,100 @@ const LocationGridTable = (props) => {
     },
     {
       field: "Stock",
-      headerName: "Stock",
-      width: 34,
+      headerName: "Availability",
+      width: 130,
       renderCell: (params) => {
         return (
           <Box>
-            <Checkbox checked={params.row} inputProps={{ "aria-label": "controlled" }} />
+            {editcheck && params.row.id === rowDetails?.id ? (
+              <Box>
+                <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <InputLabel id="demo-simple-select-standard-label">Availability</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-standard-label"
+                    id="demo-simple-select-standard"
+                    value={age}
+                    onChange={handleChange}
+                    label="Availability"
+                  >
+                    {AvailabilityDrop &&
+                      AvailabilityDrop.map((option) => (
+                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                          {option.label}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+            ) : (
+              <Box>
+                <Chip
+                  label={params.row.Stock === true ? "AVAILABLE" : "UNAVAILABLE"}
+                  sx={{
+                    backgroundColor: "#16D5A5",
+                    color: (theme) => theme.palette.success.contrastText
+                  }}
+                ></Chip>
+              </Box>
+            )}
           </Box>
         );
       }
     },
-    { field: "Taxgroup", headerName: "Tax group", width: 88 },
-    { field: "Price", headerName: "Price", width: 57 },
+    {
+      field: "Taxgroup",
+      headerName: "Tax group",
+      width: 150,
+
+      renderCell: (params) => {
+        return (
+          <Box>
+            {params.row.id === rowDetails?.id && editcheck ? (
+              <Box>
+                <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <InputLabel id="demo-simple-select-standard-label">Age</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-standard-label"
+                    id="demo-simple-select-standard"
+                    value={age}
+                    onChange={handleChange}
+                    label="Age"
+                  >
+                    {locationTaxData &&
+                      locationTaxData.map((option) => (
+                        <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                          {option.name}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+            ) : (
+              params.row.Taxgroup
+            )}
+          </Box>
+        );
+      }
+    },
+    {
+      field: "Price",
+      headerName: "Price",
+      width: 150,
+
+      renderCell: (params) => {
+        return (
+          <Box>
+            {params.row.id === rowDetails?.id && editcheck ? (
+              <Box>
+                <TextField id="outlined-basic" label="Outlined" size="small" variant="outlined" />
+              </Box>
+            ) : (
+              params.row.Price
+            )}
+          </Box>
+        );
+      }
+    },
     {
       field: "actions",
       headerName: "Actions",
@@ -73,19 +185,19 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            {!editcheck ? (
-              <IconButton>
-                <MatEdit index={params.row} />
-              </IconButton>
-            ) : (
+            {params.row.id === rowDetails?.id && editcheck ? (
               <Box>
-                <IconButton>
+                <IconButton onClick={() => onEditDone(params.row)}>
                   <DoneIcon index={params.row} />
                 </IconButton>
-                <IconButton>
+                <IconButton onClick={() => onEditClose()}>
                   <CloseIcon index={params.row} />
                 </IconButton>
               </Box>
+            ) : (
+              <IconButton>
+                <MatEdit index={params.row} />
+              </IconButton>
             )}
           </Box>
         );
@@ -97,6 +209,7 @@ const LocationGridTable = (props) => {
     const handleEditClick = () => {
       console.log("index", index);
       seteditCheck(true);
+      setRowDetails(index);
     };
 
     return (
@@ -200,12 +313,19 @@ const LocationGridTable = (props) => {
     );
   };
   const navigate = useNavigate();
-  const handleRowClick = (e) => {
-    setRowDetails(e);
-    if (e.field !== "actions") {
-      setOpenRowDetails(true);
-    }
-  };
+  // const handleRowClick = (e) => {
+
+  //   console.log("getting called", e.field);
+  //   setRowDetails(e);
+  //   if (e.field !== "actions") {
+  //     if (e.field === "Stock" || "Taxgroup" || "Price") {
+  //       seteditCheck(true);
+  //     } else seteditCheck(false);
+  //   }
+  //   if (e.field === "Location") {
+  //     seteditCheck(false);
+  //   }
+  // };
   return (
     <>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
@@ -230,7 +350,7 @@ const LocationGridTable = (props) => {
           }}
           hideFooter={hideFooter}
           disableRowSelectionOnClick
-          onCellClick={handleRowClick}
+          // onCellClick={handleRowClick}
         />
       </Box>
     </>

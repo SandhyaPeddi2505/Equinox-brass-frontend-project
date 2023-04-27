@@ -1,4 +1,4 @@
-import React, { useState, lazy } from "react";
+import React, { useState,useEffect, lazy } from "react";
 import PropTypes from "prop-types";
 import {
   Autocomplete,
@@ -22,10 +22,12 @@ import ComplimentaryService from "@pages/services/main/ComplimentaryService";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
-
+import Table from "@pages/services/table";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchLocationTaxApiCall,
+} from "@redux/slices/locationDefultSlice";
 const AddServiceDialog = lazy(() => import("@pages/services/dialog/addNewService"));
-
-const Table = lazy(() => import("@pages/services/table"));
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -70,7 +72,10 @@ const Services = () => {
   const onEditClickHandler = () => {
     setOpen(true);
   };
-
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(fetchLocationTaxApiCall());
+  }, []);
   return (
     <>
       <Box sx={{ display: "flex", marginBottom: "18px" }}>
