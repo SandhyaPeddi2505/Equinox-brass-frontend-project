@@ -113,7 +113,7 @@ export const SAMPLE_CRUD = {
 export const USERS = {
   usersList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
     return `${BASE_URI_LOCAL_TEST}`;
@@ -148,6 +148,20 @@ export const ROLES = {
     return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
   }
 };
+
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+      if(data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+      else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+}
+
+export const SERVICEDETAILS = {
+  getServiceDetails: (data) => {
+      if(data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+      else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+}
 
 export const LOCATIONS = {
   locationsList: (data) => {
