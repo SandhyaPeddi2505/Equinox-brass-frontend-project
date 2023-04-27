@@ -149,6 +149,20 @@ export const ROLES = {
   }
 };
 
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+      if(data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+      else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+}
+
+export const SERVICEDETAILS = {
+  getServiceDetails: (data) => {
+      if(data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+      else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+}
+
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
