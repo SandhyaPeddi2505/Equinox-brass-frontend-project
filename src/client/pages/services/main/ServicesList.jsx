@@ -14,7 +14,8 @@ import {
 } from "@mui/material";
 import ServiceStyles from "./ServicesStyleConstants";
 
-const ServicesList = ({servicesListData}) => {
+const ServicesList = ({servicesListData}) => { 
+  
     return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>
@@ -23,7 +24,7 @@ const ServicesList = ({servicesListData}) => {
             Services
           </Typography>
           <Link variant="body1" href="#" sx={ServiceStyles().serviceListHeaderCountBadge}>
-            <Badge badgeContent={servicesListData?.length || "0"} color="primary" />
+            <Badge badgeContent={servicesListData?.services?.length || "0"} color="primary" />
           </Link>
         </Box>
         <Autocomplete freeSolo id="servicesAutoComplete" sx={ServiceStyles().serviceAutoComplete} disableClearable
@@ -41,7 +42,7 @@ const ServicesList = ({servicesListData}) => {
         />
       </List>
       <List sx={ServiceStyles().serviceList}>
-      {servicesListData?.map((service) => (
+      {servicesListData?.services?.map((service) => (
         <ListItem 
           sx={ServiceStyles().serviceListItem}
           key={service.name + '_' + service.id}

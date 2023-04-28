@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button } from "@mui/material";
-import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
-import skincareIcon from "@assets/images/svg/skincare-icon.svg";
-import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
+import { Box, Button, Typography } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { REDUX_KEYS } from "@config/app-config";
 import ServiceGroupDialog from "../dialog/addNewServiceGroup";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import Icons from "@assets/images/icons";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 
-function ServiceGroup() {
+function ServiceGroup(props) {
+  const { getname } = props;
   const dispatch = useDispatch();
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const [open, setOpen] = useState(false);
@@ -30,55 +29,70 @@ function ServiceGroup() {
     setOpen(true);
   };
 
+  const getGroupData = (grpName) => {
+    getname(grpName);
+  };
+
+  const demo = () => {
+    console.log("on click log");
+  };
+
   return (
     <>
       <Box sx={{ display: "flex", marginBottom: "18px" }}>
-        <Box
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          variant="scrollable"
+          scrollButtons
+          aria-label="visible arrows tabs example"
           sx={{
             flexGrow: 1,
-            maxWidth: { xs: 500, sm: 500 },
-            bgcolor: "background.paper"
+            maxWidth: { xs: 700, sm: 500, lg: "100%" },
+            paddingTop: "0",
+            paddingBottom: "0",
+            [`& .${tabsClasses.scrollButtons}`]: {
+              "&.Mui-disabled": { opacity: 0.3 }
+            }
           }}
         >
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            variant="scrollable"
-            scrollButtons
-            aria-label="visible arrows tabs example"
-            sx={{
-              [`& .${tabsClasses.scrollButtons}`]: {
-                "&.Mui-disabled": { opacity: 0.3 }
-              }
-            }}
-          >
-            {serviceData.length &&
-              serviceData.map((serviceGrp, index) => {
-                return Icons.map((item, index) => {
-                  if (item.name == serviceGrp.iconUrl) {
-                    return (
-                      <Button
-                        key={index}
-                        type="submit"
-                        sx={{
-                          borderColor: (theme) => theme.palette.button.main,
-                          borderRadius: "4px",
-                          border: 1,
-                          bgcolor: (theme) => theme.palette.button.active,
-                          color: (theme) => theme.palette.dark.main,
-                          borderWidth: "1px",
-                          marginRight: "16px"
-                        }}
-                      >
-                        <img src={item.url} alt="bodywork-icon" width="24" height="24" />
-                        {serviceGrp.name}
-                      </Button>
-                    );
-                  }
-                });
-              })}
-          </Tabs>
-        </Box>
+          {serviceData.length &&
+            serviceData.map((serviceGrp, index) => {
+              return Icons.map((item, index) => {
+                if (item.name == serviceGrp.iconUrl) {
+                  return (
+                    <Tab
+                      onClick={() => {
+                        getGroupData(serviceGrp.name);
+                      }}
+                      sx={{
+                        border: 1,
+                        borderColor: (theme) => theme.palette.button.main,
+                        borderRadius: "4px",
+                        marginRight: "8px",
+                      
+
+                      }}
+                      key={index}
+                      iconPosition="start"
+                      icon={
+                        <Box sx={{ display: "flex" }}>
+                          <img src={item.url} alt="no-icon" />{" "}
+                          <Typography
+                            variant="body2"
+                            sx={{ paddingLeft: "8px", paddingRight: "8px" }}
+                          >
+                            {serviceGrp.name}
+                          </Typography>
+                          <EditOutlinedIcon onClick={demo} />
+                        </Box>
+                      }
+                    ></Tab>
+                  );
+                }
+              });
+            })}
+        </Tabs>
         <Button
           type="submit"
           sx={{
@@ -88,7 +102,7 @@ function ServiceGroup() {
             borderStyle: "dotted",
             bgcolor: (theme) => theme.palette.button.contrastText,
             color: (theme) => theme.palette.secondary.grey,
-            borderWidth: "1px"
+            fontSize: "12px", width: "220px"
           }}
           onClick={handleClickOpen}
         >

@@ -12,16 +12,28 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
-
+  const [name ,setGrpName] = useState({});
+ 
   useEffect(() => {
     dispatch(getServiceGroups());
   }, []);
 
+  const getName = (n) => {
+    serviceData.map((data,index)=>{
+        if(data.name === n){
+          setGrpName(data);
+        }
+    })
+  }
+
+  console.log('✅ name  from index   ', name)
+  
+
   return (
     <>
-      <ServiceGroup />
+      <ServiceGroup getname={getName}/>
       <Box sx={{ display: "flex", height: "650px" }}>
-        <ServicesList servicesListData={serviceData?.data?.[0]?.services}></ServicesList>
+        <ServicesList servicesListData={Object.keys(name)==0 ?serviceData[0]:name}></ServicesList>
         <ServiceMeta></ServiceMeta>
       </Box>
     </>
