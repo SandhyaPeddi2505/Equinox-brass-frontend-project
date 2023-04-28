@@ -123,43 +123,56 @@ const GroupwiseCheckbox = () => {
 
       setSearchedValue(event.target.value);
       if (searchVal === "") {
-        setFilteredList(checkboxData);
-        return;
+        if (!filterSelectIds.length) {
+          setFilteredList(checkboxData);
+          return;
+        } else {
+          const newData = checkboxData.filter((data, idx) => filterSelectIds.includes(data.id));
+          setFilteredList(newData);
+          return;
+        }
+        // }
       }
 
-      checkboxData.map((data, idx) => {
+      filteredList.map((data, idx) => {
         if (data.groupName.toLowerCase().includes(searchVal.toLowerCase())) {
-          checkboxData[idx] = data;
+          filteredList[idx] = data;
         } else {
           const sGroup = data.subGroup.filter((nm) => {
             return nm.name.toLowerCase().includes(searchVal) ? nm : 0;
           });
 
-          checkboxData[idx].subGroup = sGroup.length ? sGroup : [];
+          filteredList[idx].subGroup = sGroup.length ? sGroup : [];
         }
       });
 
-      console.log("hree")
-
-      setFilteredList(checkboxData);
+      setFilteredList(filteredList);
     } else {
       const newData = [];
-      checkboxData.map((data, idx) => {
-        if (filterSelectIds.includes(data.id)) return newData.push(data);
-      });
-      setFilteredList(newData.length ? newData : checkboxData);
+      if (filterSelectIds.length) {
+        filteredList.map((data, idx) => {
+          if (filterSelectIds.includes(data.id)) return newData.push(data);
+        });
+        setFilteredList(newData.length ? newData : filteredList);
+      } else {
+        setFilteredList(checkboxData);
+      }
     }
   };
 
   const handleChange = () => {
-    setEditState(true);
-    console.log(1);
+    console.log("checkedItems", checkedItems);
   };
 
   const [filterSelectIds, setFilterSelectIds] = useState([]);
 
   useEffect(() => {
-    console.log("filterSelectIds", filterSelectIds);
+    console.log("🖖 UseEffect: filteredList:", filteredList);
+    // searchValue();
+  }, [filteredList]);
+
+  useEffect(() => {
+    console.log("🖖 UseEffect: filterSelectIds:", filterSelectIds);
     searchValue();
   }, [filterSelectIds]);
 
@@ -173,22 +186,31 @@ const GroupwiseCheckbox = () => {
     setAnchorEl(null);
   };
   const handleFilterSelect = (e) => {
-    // console.log(filterSelectIds);
-
-    // setFilterSelectIds((prevIDs) => [...prevIDs, e]);
     setFilterSelectIds((prevIDs) => {
-      // console.log("prev", prevIDs);
       if (!prevIDs.includes(e)) {
         return [...prevIDs, e];
       } else {
         const cID = prevIDs.indexOf(e);
-        if (cID > -1) {
-          prevIDs.splice(cID, 1);
-        }
+        if (cID > -1) prevIDs.splice(cID, 1);
         return [...prevIDs];
       }
     });
-    console.log("🖖 ~ file: index.jsx:119 ~ handleFilterSelect ~ e:", e);
+  };
+
+  const [checkedItems, setCheckedItems] = useState([]);
+
+  const handleChecked = (chkID) => {
+    setEditState(true);
+    // setCheckedItems((it) => [...it, chkID]);
+    setCheckedItems((its) => {
+      if (!its.includes(chkID)) {
+        return [...its, chkID];
+      } else {
+        const cID = its.indexOf(chkID);
+        if (cID > -1) its.splice(cID, 1);
+        return [...its];
+      }
+    });
   };
 
   return (
@@ -197,7 +219,7 @@ const GroupwiseCheckbox = () => {
         <TextField
           size="small"
           placeholder="Search"
-          sx={{ mb: 2, mt: 4, justifyContent: "end" }}
+          sx={{ mt: 4, justifyContent: "end" }}
           label={locales[language].SEARCH}
           onChange={searchValue}
           InputProps={{
@@ -232,7 +254,7 @@ const GroupwiseCheckbox = () => {
             checkboxData.map((mapData) => {
               return (
                 <MenuItem key={mapData.id} onClick={() => handleFilterSelect(mapData.id)}>
-                  <Checkbox />
+                  <Checkbox checked={filterSelectIds.includes(mapData.id)} />
                   {mapData.groupName}
                 </MenuItem>
               );
@@ -251,13 +273,13 @@ const GroupwiseCheckbox = () => {
                       <Typography sx={{ fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" }}>
                         {mapData.groupName}
                       </Typography>
-                      {mapData.subGroup?.map((subGroupData) => {
+                      {mapData.subGroup?.map(({ id, name }) => {
                         return (
                           <FormControlLabel
-                            key={subGroupData.id}
+                            key={id}
                             sx={{ checkBoxLabel }}
-                            control={<Checkbox onChange={handleChange} />}
-                            label={subGroupData.name}
+                            control={<Checkbox onChange={() => handleChecked(id)} />}
+                            label={name}
                           />
                         );
                       })}
