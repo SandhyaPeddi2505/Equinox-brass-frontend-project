@@ -4,6 +4,21 @@ import { Avatar, Box, Grid, List, ListItem, ListItemAvatar, ListItemText, Paper,
 import React from "react";
 
 export const ProfileDetails = () => {
+  const profileDataTitle = {
+    marginBottom: "12px",
+    fontSize: "12px",
+    fontWeight: "700"
+  };
+  const profileDataLabel = {
+    marginBottom: "6px",
+    fontSize: "12px"
+  };
+
+  const profileData = {
+    marginBottom: "12px",
+    fontSize: "12px"
+  };
+
   return (
     <>
       <Paper
@@ -16,8 +31,8 @@ export const ProfileDetails = () => {
           backgroundColor: (theme) => theme.palette.primary.contrastText
         }}
       >
-        <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
-          <List sx={{ width: "100%", maxWidth: 360 }}>
+        <Box sx={{ display: "flex", marginBottom: "25px", justifyContent: "space-between" }}>
+          <List>
             <ListItem>
               <ListItemAvatar>
                 <Avatar></Avatar>
@@ -27,60 +42,55 @@ export const ProfileDetails = () => {
           </List>
           <Edit />
         </Box>
-        <Grid container spacing={2}>
+        <Grid container spacing={3}>
           <Grid item lg={12}>
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
               <AssignmentIndOutlined />
-              <Typography sx={{ marginBottom: "12px", fontSize: "12px", fontWeight: "700" }}>
-                Personal Information
-              </Typography>
+              <Typography sx={profileDataTitle}>Personal Information</Typography>
             </Box>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Phone</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>+1 716 553 1234</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Phone</Typography>
+            <Typography sx={profileData}>+1 716 553 1234</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Alternate Phone No.</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>+1 716 553 2453</Typography>
+          <Grid item lg={8}>
+            <Typography sx={profileDataLabel}>Alternate Phone No.</Typography>
+            <Typography sx={profileData}>+1 716 553 2453</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Email</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>alien12@xyz.com</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Gender</Typography>
+            <Typography sx={profileData}>Male</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Alternate Email</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>alleyrock25@xyz.com</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Email</Typography>
+            <Typography sx={profileData}>alien12@xyz.com</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Gender</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>Male</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Alternate Email</Typography>
+            <Typography sx={profileData}>alleyrock25@xyz.com</Typography>
           </Grid>
-          <Grid item lg={6}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Personal Address</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>
-              2032 Richmond Avenue , Texas, 77098, United States
-            </Typography>
-          </Grid>
+
           <Grid item lg={12}>
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
               <BusinessCenterOutlined />
-              <Typography sx={{ marginBottom: "12px", fontSize: "12px", fontWeight: "700" }}>
-                Professional Information
-              </Typography>
+              <Typography sx={profileDataTitle}>Professional Information</Typography>
             </Box>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Joining Date </Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}> 01 Jan, 2022</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Joining Date </Typography>
+            <Typography sx={profileData}> 01 Jan, 2022</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Blood Group</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}>O Rh Positive</Typography>
+          <Grid item lg={8}>
+            <Typography sx={profileDataLabel}>License</Typography>
+            <Typography sx={profileData}>A123-4557-B901</Typography>
           </Grid>
-          <Grid item lg={3}>
-            <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Manager</Typography>
-            <Typography sx={{ marginBottom: "12px", fontSize: "12px" }}> Lisa George</Typography>
+          <Grid item lg={4}>
+            <Typography sx={profileDataLabel}>Role</Typography>
+            <Typography sx={profileData}> LN</Typography>
+          </Grid>
+          <Grid item lg={8}>
+            <Typography sx={profileDataLabel}>Manager</Typography>
+            <Typography sx={profileData}> Lisa George</Typography>
           </Grid>
         </Grid>
       </Paper>
