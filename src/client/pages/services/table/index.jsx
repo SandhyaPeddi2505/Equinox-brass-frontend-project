@@ -114,10 +114,19 @@ const LocationGridTable = (props) => {
                 <Chip
                   label={params.row.Stock === true ? "AVAILABLE" : "UNAVAILABLE"}
                   sx={{
-                    backgroundColor: "#16D5A5",
-                    color: (theme) => theme.palette.success.contrastText
+                    backgroundColor: (theme) => theme.palette.success.contrastText,
+                    color: (theme) => theme.palette.success.main,
+                    border: 1,
+                    borderColor: (theme) => theme.palette.success.main
                   }}
                 ></Chip>
+                {/* <Chip
+                  label={params.row.Stock === true ? "AVAILABLE" : "UNAVAILABLE"}
+                  sx={{
+                    backgroundColor: (theme) => theme.palette.error.contrastText,
+                    color: (theme) => theme.palette.error.main, border: 1, borderColor: (theme) => theme.palette.error.main
+                  }}
+                ></Chip> */}
               </Box>
             )}
           </Box>
@@ -162,7 +171,7 @@ const LocationGridTable = (props) => {
     {
       field: "Price",
       headerName: "Price",
-      width: 150,
+      width: 100,
 
       renderCell: (params) => {
         return (
