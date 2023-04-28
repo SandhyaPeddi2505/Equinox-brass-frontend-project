@@ -63,6 +63,10 @@ const EventTypes = lazy(() => import("@pages/eventTypes"));
 
 // SAMPLE CRUD
 const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips"));
+
+// TMP GROUPWISE CHECKBOXES
+const GroupwiseCheckboxes = lazy(() => import("@components/groupwiseCheckboxes"));
+
 // LOCATIONS
 const Locations = lazy(() => import("@pages/locations"));
 
@@ -144,6 +148,7 @@ const AllRoutes = () => {
             </Route>
 
             <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
+            <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
 
             <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />
