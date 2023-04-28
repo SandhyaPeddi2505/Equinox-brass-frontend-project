@@ -1,12 +1,33 @@
+import {
+  Autocomplete,
+  Badge,
+  Box,
+  Button,
+  Chip,
+  Grid,
+  Link,
+  List,
+  ListItem,
+  ListItemButton,
+  Paper,
+  Tab,
+  Tabs,
+  TextField,
+  Typography
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { Box } from "@mui/material";
-import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-
-import ServicesList from "./main/ServicesList";
+import AddOns from "@pages/services/main/AddOns";
+import ComplimentaryService from "@pages/services/main/ComplimentaryService";
+import PropTypes from "prop-types";
+import { REDUX_KEYS } from "@config/app-config";
 import ServiceMeta from "./main/ServiceMeta";
 import ServiceGroup from "./main/serviceGroup";
+import ServicesList from "./main/ServicesList";
+import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import skincareIcon from "@assets/images/svg/skincare-icon.svg";
+import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
 
 const Services = (props) => {
   const dispatch = useDispatch();
