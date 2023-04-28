@@ -84,7 +84,7 @@ export default function ServiceGroupDialog(props) {
   };
 
   const onSubmit = (data) => {
-    const serviceGroupData = { ...data, iconUrl: iconName };
+    const serviceGroupData = { ...data, iconUrl: iconName, isActive: true };
     dispatch(createServiceGroup(serviceGroupData))
       .unwrap()
       .then((resp) => {

@@ -36,7 +36,7 @@ function ServiceGroup() {
         <Box
           sx={{
             flexGrow: 1,
-            maxWidth: { xs: 700, sm: 800 },
+            maxWidth: { xs: 500, sm: 500 },
             bgcolor: "background.paper"
           }}
         >
