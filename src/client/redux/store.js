@@ -16,6 +16,7 @@ import userRolesDataReducers from "@redux/slices/userRoleData";
 import userRolePermissionReducers from "@redux/slices/userPermissions";
 import EventTypeReducers from "@redux/slices/eventTypeSlice";
 import calendarReducers from "@redux/slices/calendarSlice";
+import serviceGroupDetails from "@redux/slices/serviceGroup";
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,

@@ -28,19 +28,37 @@ export const serviceGroupDetails = createSlice({
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(getServiceGroups.pending, (state) => {
+    builder.addCase(getServiceGroups .pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(getServiceGroups.fulfilled, (state, action) => {
+    builder.addCase(getServiceGroups .fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(getServiceGroups.rejected, (state, action) => {
+    builder.addCase(getServiceGroups .rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
+    builder.addCase(createServiceGroup.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(createServiceGroup.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(createServiceGroup.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = "";
@@ -54,6 +72,12 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
     return response;
   });
 });
+
+export const createServiceGroup = createAsyncThunk("createServiceGroup",(data)=>{
+  return apiCall({ url: SERVICEGROUP.createServiceGroup(), method: "POST", data }).then((response) => {
+    return response;
+  });
+})
 
 export const { registerUser, clearRegisterUser } = serviceGroupDetails.actions;
 
