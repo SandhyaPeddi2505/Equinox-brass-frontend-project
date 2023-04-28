@@ -279,6 +279,12 @@ const PractitionerEdit = () => {
                     <Grid item lg={5}>
                       <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px" }}>
                         <DateCalendar sx={{ width: "100%" }} views={["day"]} />
+                        <Paper variant="outlined" sx={{ margin: "12px", padding: "8px" }}>
+                          Notes
+                          <Typography variant="body2" sx={{ paddingTop: "8px" }}>
+                            Xyx
+                          </Typography>
+                        </Paper>
                       </Paper>
                     </Grid>
                   </Grid>
