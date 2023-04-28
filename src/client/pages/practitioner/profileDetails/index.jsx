@@ -1,9 +1,15 @@
 import {
   Autocomplete,
+  Avatar,
+  Badge,
   Box,
+  Button,
+  Chip,
   Grid,
+  Link,
   List,
   ListItem,
+  ListItemAvatar,
   ListItemButton,
   ListItemText,
   Paper,
@@ -13,7 +19,9 @@ import {
   Typography
 } from "@mui/material";
 
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import { ArrowForwardIosOutlined } from "@mui/icons-material";
+import PractitionerServices from "./services";
+import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
 import React from "react";
 import { useState } from "react";
@@ -59,71 +67,132 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
+          <Box
+            sx={{
+              backgroundColor: (theme) => theme.palette.primary.contrastText,
+              boxSizing: "border-box",
+              height: "103px",
+              border: "1px solid",
+              borderRadius: "8px",
+              marginBottom: "15px"
+            }}
+          >
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "50px" }}>
+              <List>
+                <ListItem>
+                  <ListItemAvatar>
+                    <Avatar></Avatar>
+                  </ListItemAvatar>
+                  <ListItemText primary="Alley D'Souza" secondary="Employee ID - 01 3763" />
+                </ListItem>
+              </List>
+              <ArrowForwardIosOutlined sx={{ marginTop: "30px", marginRight: "30px" }} />
+            </Box>
+          </Box>
+
           <Paper
             variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",
-              maxHeight: "500px",
+              maxHeight: "639px",
               overflowY: "auto"
             }}
           >
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                paddingBottom: "12px"
-              }}
-            >
-              <Typography
-                variant="h6"
+            <List>
+              <Box
                 sx={{
-                  color: (theme) => theme.palette.header.contrastText,
-
-                  fontWeight: "bold",
-                  paddingLeft: "24px"
+                  display: "flex",
+                  justifyContent: "space-between",
+                  paddingBottom: "12px",
+                  marginTop: "15px",
+                  marginRight: "20px",
+                  marginLeft: "20px"
                 }}
               >
-                Locations
-              </Typography>
-              <Typography>21 Services</Typography>
-            </Box>
-            <Autocomplete
-              freeSolo
-              id="free-solo-2-demo"
-              sx={{
-                marginLeft: "auto",
-                maxWidth: { lg: "314px", md: "50px", sm: "50px" },
-                marginRight: "auto",
-                marginTop: "12px"
-              }}
-              disableClearable
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Search Practitioner Name"
-                  InputProps={{
-                    ...params.InputProps,
-                    type: "search"
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: (theme) => theme.palette.header.contrastText,
+                    fontWeight: "bold",
+                    paddingLeft: "12px"
                   }}
-                />
-              )}
-            />
-            <List>
-              <ListItem disablePadding>
-                <ListItemButton>
-                  <ListItemText primary="Dallas Market Place" />
+                >
+                  Locations
+                </Typography>
+                <Typography sx={{ marginRight: "12px" }}>3</Typography>
+              </Box>
+              <Autocomplete
+                freeSolo
+                id="free-solo-2-demo"
+                sx={{
+                  marginLeft: "auto",
+                  maxWidth: { lg: "290px", md: "50px", sm: "50px" },
+                  marginRight: "auto",
+                  marginTop: "12px"
+                }}
+                disableClearable
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Search Locations"
+                    InputProps={{
+                      ...params.InputProps,
+                      type: "search"
+                    }}
+                  />
+                )}
+              />
+            </List>
+
+            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.background.paper,
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Dallas Market Place
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding>
-                <ListItemButton>
-                  <ListItemText primary="Princeton" />
+            </List>
+            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.background.paper,
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Princeton
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding>
-                <ListItemButton>
-                  <ListItemText primary="Highland Park Dallas" />
+            </List>
+            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
+              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                <ListItemButton
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={{
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.background.paper,
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  Highland Park Dallas
                 </ListItemButton>
               </ListItem>
             </List>
@@ -136,7 +205,6 @@ const PractitionerEdit = () => {
             sx={{
               padding: "24px",
               height: "100%",
-              maxHeight: "500px",
               overflowY: "auto",
               backgroundColor: (theme) => theme.palette.primary.contrastText
             }}
@@ -155,10 +223,10 @@ const PractitionerEdit = () => {
                   </Tabs>
                 </Box>
                 <TabPanel value={value} index={0}>
-                  Profile
+                  <ProfileDetails />
                 </TabPanel>
                 <TabPanel value={value} index={1}>
-                  Services
+                  <PractitionerServices />
                 </TabPanel>
                 <TabPanel value={value} index={2}>
                   Standard Availability
