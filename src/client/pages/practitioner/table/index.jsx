@@ -1,10 +1,7 @@
-import React, { useState, lazy } from "react";
+import React, { useState } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, TextField, Typography } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { Box, Typography } from "@mui/material";
 import PropTypes from "prop-types";
-import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -40,7 +37,6 @@ const defaultProps = {
 };
 
 const PractitionerGridTable = (props) => {
-
   const {
     id,
     rows,
@@ -52,8 +48,7 @@ const PractitionerGridTable = (props) => {
     sortBy,
     filters,
     title,
-    toggleTitle,
-    hideFooter
+    toggleTitle
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
 
@@ -77,37 +72,16 @@ const PractitionerGridTable = (props) => {
       </Box>
     );
   };
-  const handleSearchValue = (event) => {
-   
-  };
-  const handleRowClick = (e) => {
-
-  };
+  const handleRowClick = (e) => {};
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
-        <TextField
-          size="small"
-          sx={{ mb: 2, mt: 4  , width:"299px"}}
-          label="Search employee ID, Name, email"
-          onChange={handleSearchValue}
-          value={''}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <AttachMoneyIcon />
-              </InputAdornment>
-            )
-          }}
-        />
-      </Box>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0",borderBottom:"0" }}
+          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
           getRowId={(row) => row[id]}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
@@ -121,7 +95,7 @@ const PractitionerGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-            hideFooter={true}
+          hideFooter={true}
           hideFooterPagination={true}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
