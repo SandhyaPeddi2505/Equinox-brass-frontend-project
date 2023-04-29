@@ -47,34 +47,40 @@ const defaultProps = {
 };
 
 const LocationGridTable = (props) => {
+  const { locationDetailsData } = props;
   const [editcheck, seteditCheck] = useState(false);
   const [rowDetails, setRowDetails] = useState();
-  const [age, setAge] = React.useState("");
-
+  const [price, setPrice] = React.useState("");
+  const [taxes, setSelectedTaxes] = useState("");
+  const [availability, setAvailability] = useState("");
   const AvailabilityDrop = [
     { key: "1", label: "AVAILABLE", value: true },
     { key: "2", label: "UNAVAILABLE", value: false }
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
-  console.log("locationTaxData", locationTaxData);
   const onEditDone = (details) => {
-    console.log("rowDetails", details);
-
     const editLocationObj = {
-      // Location: rowDetails.row.Location
+      Location: rowDetails.Location,
+      locationId:rowDetails.locationId,
+      eventTypeId:1,
+      price:price,
+      taxGroupId:taxes,
+      Availability:availability
     };
-    console.log("editLocationObj", editLocationObj);
+    console.log('editLocationObj',editLocationObj);
   };
   const onEditClose = () => {
     seteditCheck(false);
-    console.log("event");
   };
 
-  console.log("editcheck", editcheck);
-  const handleChange = (event) => {
-    setAge(event.target.value);
-    // seteditCheck(true)
-    console.log("event", event.target.value);
+  const handlePriceChange =(event)=>{
+    setPrice(event.target.value)
+  }
+  const handleAvailabilityChange = (event) => {
+    setAvailability(event.target.value);
+  };
+  const handleTaxChange = (event) => {
+    setSelectedTaxes(event.target.value);
   };
   const columnsData = [
     {
@@ -83,7 +89,7 @@ const LocationGridTable = (props) => {
       width: 212
     },
     {
-      field: "Stock",
+      field: "Availability",
       headerName: "Availability",
       width: 130,
       renderCell: (params) => {
@@ -96,8 +102,8 @@ const LocationGridTable = (props) => {
                   <Select
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
-                    value={age}
-                    onChange={handleChange}
+                    value={availability}
+                    onChange={handleAvailabilityChange}
                     label="Availability"
                   >
                     {AvailabilityDrop &&
@@ -111,22 +117,27 @@ const LocationGridTable = (props) => {
               </Box>
             ) : (
               <Box>
-                <Chip
-                  label={params.row.Stock === true ? "AVAILABLE" : "UNAVAILABLE"}
-                  sx={{
-                    backgroundColor: (theme) => theme.palette.success.contrastText,
-                    color: (theme) => theme.palette.success.main,
-                    border: 1,
-                    borderColor: (theme) => theme.palette.success.main
-                  }}
-                ></Chip>
-                {/* <Chip
-                  label={params.row.Stock === true ? "AVAILABLE" : "UNAVAILABLE"}
-                  sx={{
-                    backgroundColor: (theme) => theme.palette.error.contrastText,
-                    color: (theme) => theme.palette.error.main, border: 1, borderColor: (theme) => theme.palette.error.main
-                  }}
-                ></Chip> */}
+                {params.row.Availability === true ? (
+                  <Chip
+                    label="AVAILABLE"
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.success.contrastText,
+                      color: (theme) => theme.palette.success.main,
+                      border: 1,
+                      borderColor: (theme) => theme.palette.success.main
+                    }}
+                  ></Chip>
+                ) : (
+                  <Chip
+                    label="UNAVAILABLE"
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.error.contrastText,
+                      color: (theme) => theme.palette.error.main,
+                      border: 1,
+                      borderColor: (theme) => theme.palette.error.main
+                    }}
+                  ></Chip>
+                )}
               </Box>
             )}
           </Box>
@@ -134,23 +145,23 @@ const LocationGridTable = (props) => {
       }
     },
     {
-      field: "Taxgroup",
+      field: "taxGroupId",
       headerName: "Tax group",
       width: 150,
 
       renderCell: (params) => {
         return (
-          <Box>
+          <>
             {params.row.id === rowDetails?.id && editcheck ? (
               <Box>
                 <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
-                  <InputLabel id="demo-simple-select-standard-label">Age</InputLabel>
+                  <InputLabel id="demo-simple-select-standard-label">Select Taxes</InputLabel>
                   <Select
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
-                    value={age}
-                    onChange={handleChange}
-                    label="Age"
+                    value={taxes}
+                    onChange={handleTaxChange}
+                    label="select Taxes"
                   >
                     {locationTaxData &&
                       locationTaxData.map((option) => (
@@ -162,14 +173,14 @@ const LocationGridTable = (props) => {
                 </FormControl>
               </Box>
             ) : (
-              params.row.Taxgroup
+              <Box>{locationTaxData?.find((e) => e?.id === params?.row.taxGroupId)?.name}</Box>
             )}
-          </Box>
+          </>
         );
       }
     },
     {
-      field: "Price",
+      field: "price",
       headerName: "Price",
       width: 100,
 
@@ -178,10 +189,10 @@ const LocationGridTable = (props) => {
           <Box>
             {params.row.id === rowDetails?.id && editcheck ? (
               <Box>
-                <TextField id="outlined-basic" label="Outlined" size="small" variant="outlined" />
+                <TextField onChange={(e)=>handlePriceChange(e)} id="outlined-basic" label="Outlined" size="small" variant="outlined" />
               </Box>
             ) : (
-              params.row.Price
+              params.row.price
             )}
           </Box>
         );
@@ -216,7 +227,6 @@ const LocationGridTable = (props) => {
 
   const MatEdit = ({ index }) => {
     const handleEditClick = () => {
-      console.log("index", index);
       seteditCheck(true);
       setRowDetails(index);
     };
@@ -235,9 +245,8 @@ const LocationGridTable = (props) => {
   const rowsData = [
     {
       id: 1,
-      SrNo: "10015",
       Location: "Snow",
-      Stock: true,
+      Availability: true,
       Taxgroup: "CA Tax",
       Price: "$200",
       actions: "+1 335 245 6345",
@@ -245,9 +254,8 @@ const LocationGridTable = (props) => {
     },
     {
       id: 2,
-      SrNo: "10015",
       Location: "Lannister",
-      Stock: false,
+      Availability: false,
       Taxgroup: "No Tax",
       Price: "$200",
       actions: "+1 335 245 6345",
@@ -255,9 +263,8 @@ const LocationGridTable = (props) => {
     },
     {
       id: 3,
-      SrNo: "10015",
       Location: "Lannister",
-      Stock: true,
+      Availability: true,
       Taxgroup: "No Tax",
       Price: "$200",
       actions: "+1 335 245 6345",
@@ -265,9 +272,8 @@ const LocationGridTable = (props) => {
     },
     {
       id: 4,
-      SrNo: "10015",
       Location: "Stark",
-      Stock: true,
+      Availability: true,
       Taxgroup: "NY Service Tax",
       Price: "$200",
       actions: "+1 335 245 6345",
@@ -275,9 +281,8 @@ const LocationGridTable = (props) => {
     },
     {
       id: 5,
-      SrNo: "10015",
       Location: "Targaryen",
-      Stock: true,
+      Availability: true,
       Taxgroup: "NY Service Tax",
       Price: "$200",
       actions: "+1 335 245 6345",
@@ -321,25 +326,12 @@ const LocationGridTable = (props) => {
       </Box>
     );
   };
-  const navigate = useNavigate();
-  // const handleRowClick = (e) => {
 
-  //   console.log("getting called", e.field);
-  //   setRowDetails(e);
-  //   if (e.field !== "actions") {
-  //     if (e.field === "Stock" || "Taxgroup" || "Price") {
-  //       seteditCheck(true);
-  //     } else seteditCheck(false);
-  //   }
-  //   if (e.field === "Location") {
-  //     seteditCheck(false);
-  //   }
-  // };
   return (
     <>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
-          rows={rowsData}
+          rows={locationDetailsData}
           columns={columnsData}
           pageSize={9}
           rowsPerPageOptions={[10]}

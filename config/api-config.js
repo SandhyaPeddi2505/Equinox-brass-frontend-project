@@ -16,6 +16,9 @@ export function getResourcePath() {
 export function getLocationTax() {
   return process.env.LOCATION_TAX;
 }
+export function getLocationDetails() {
+  return process.env.LOCATION_DETAILS;
+}
 
 // FOR API END POINT VERSION and BASE PATH OF THE API
 const versionType = "v1";
@@ -24,6 +27,7 @@ const BASE_URI_LOCAL_TEST = `${getServiceLocalTestPath()}`;
 const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
 const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
 const LOCATION_TAX_URI = `${getLocationTax()}`;
+const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -108,6 +112,10 @@ export const RESOURCEAPI = {
 };
 export const LOCATION_TAX = {
   fetch_location_tax: () => `${LOCATION_TAX_URI}`
+};
+export const LOCATION_DETAILS = {
+  fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
 };
 
 export const SAMPLE_CRUD = {
