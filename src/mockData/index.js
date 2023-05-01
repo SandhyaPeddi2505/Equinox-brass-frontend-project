@@ -1,7 +1,7 @@
-const serviceDetails = require('./serviceDetails.json');
-const serviceGroup = require('./serviceGroup.json');
+const serviceDetails = require("./serviceDetails.json");
+const serviceGroup = require("./serviceGroup.json");
 
 module.exports = () => ({
-    serviceDetails,
-    serviceGroup
+  serviceDetails,
+  serviceGroup
 });
