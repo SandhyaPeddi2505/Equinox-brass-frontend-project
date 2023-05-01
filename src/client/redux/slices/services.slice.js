@@ -7,32 +7,34 @@ const initialState = {
   addOnsData: { loading: false, success: "", data: [], error: "" }
 };
 
-// REGISTER MEMBER REDUCER
-export const userRolesData = createSlice({
+// SERVICE MANAGEMENT: ADD_ON, COMPLEMENTORY SERVICES
+
+export const services = createSlice({
   name: REDUX_KEYS.SERVICES,
   initialState,
 
   extraReducers: (builder) => {
     builder.addCase(addServicesData.pending, (state) => {
-      state.addOnData.loading = true;
-      state.addOnData.error = "";
-      state.addOnData.success = "";
-      state.addOnData.data = [];
+      state.addOnsData.loading = true;
+      state.addOnsData.error = "";
+      state.addOnsData.success = "";
+      state.addOnsData.data = [];
     });
     builder.addCase(addServicesData.fulfilled, (state, action) => {
-      state.addOnData.loading = false;
-      state.addOnData.success = "success";
-      state.addOnData.data = action.payload;
-      state.addOnData.error = "";
+      state.addOnsData.loading = false;
+      state.addOnsData.success = "success";
+      state.addOnsData.data = action.payload;
+      state.addOnsData.error = "";
     });
     builder.addCase(addServicesData.rejected, (state, action) => {
-      state.addOnData.loading = false;
-      state.addOnData.success = { IsSuccess: true };
-      state.addOnData.error = "";
-      state.addOnData.data = [];
+      state.addOnsData.loading = false;
+      state.addOnsData.success = { IsSuccess: true };
+      state.addOnsData.error = "";
+      state.addOnsData.data = [];
     });
   }
 });
+
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   return apiCall({ url: SERVICES.addServices("addOns"), method: "POST", data }).then((response) => {
@@ -42,4 +44,4 @@ export const addServicesData = createAsyncThunk("addServicesData", (data) => {
 
 // export const { registerUser, clearRegisterUser } = userRolesData.actions;
 
-export default userRolesData.reducer;
+export default services.reducer;
