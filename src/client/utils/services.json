@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1,
+    "groupName": "BodyWork",
+    "subGroup": [ 
+      { "id": 1, "name": "Chiro", "type": "regular" },
+      { "id": 2, "name": "Facial", "type": "addOn" },
+      { "id": 3, "name": "Waxing", "type": "addOn" },
+      { "id": 4, "name": "Msg", "type": "regular"}
+    ]
+  },
+  {
+    "id": 2,
+    "groupName": "Skincare",
+    "subGroup": [
+      { "id": 5, "name": "Hand Care", "type": "addOn" },
+      { "id": 6, "name": "Neck care", "type": "regular" },
+      { "id": 7, "name": "Legs Care", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 3,
+    "groupName": "Specialist",
+    "subGroup": [
+      { "id": 8, "name": "Nail care", "type": "addOn" },
+      { "id": 9, "name": "rocktape", "type": "regular" },
+      { "id": 10, "name": "cabana", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 4,
+    "groupName": "Special Moments",
+    "subGroup": [
+      { "id": 11, "name": "Ultimate", "type": "regular" },
+      { "id": 12, "name": "Diamond", "type": "addOn" },
+      { "id": 13, "name": "Gold", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 5,
+    "groupName": "Enhancements",
+    "subGroup": [
+      { "id": 14, "name": "Oxygen Therepy", "type": "addOn" },
+      { "id": 15, "name": "Biomatrix mask", "type": "regular" },
+      { "id": 16, "name": "Salt Scrub", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 6,
+    "groupName": "Classics",
+    "subGroup": [
+      { "id": 16, "name": "Sweedish Massage", "type": "regular" },
+      { "id": 17, "name": "Deep Tissue", "type": "addOn" },
+      { "id": 18, "name": "Hot Stone", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 7,
+    "groupName": "Wellbeing",
+    "subGroup": [
+      { "id": 19, "name": "Immune Boost", "type": "addOn" },
+      { "id": 20, "name": "Sleep", "type": "regular" },
+      { "id": 21, "name": "Music healing", "type": "addOn" }
+    ]
+  },
+  {
+    "id": 8,
+    "groupName": "Special Occasion",
+    "subGroup": [
+      { "id": 22, "name": "Chiro SO", "type": "regular" },
+      { "id": 23, "name": "Facial SO", "type": "addOn" },
+      { "id": 24, "name": "Waxing SO", "type": "addOn" },
+      { "id": 25, "name": "Msg SO", "type": "regular" }
+    ]
+  }
+]
