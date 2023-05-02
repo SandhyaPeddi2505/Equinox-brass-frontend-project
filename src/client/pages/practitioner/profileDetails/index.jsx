@@ -84,7 +84,6 @@ const PractitionerEdit = () => {
   };
 
   const getLocation = (e) => {
-    console.log(e.target.outerText, e.target.id, e);
     setSelectedLocation(e.target.id);
   };
   const openEmployeeDetails = () => {
