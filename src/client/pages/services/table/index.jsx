@@ -51,7 +51,7 @@ const defaultProps = {
 
 const LocationGridTable = (props) => {
   const { locationDetailsData } = props;
-  const [editcheck, seteditCheck] = useState(false);
+  const [editCheck, setEditCheck] = useState(false);
   const [rowDetails, setRowDetails] = useState();
   const [price, setPrice] = React.useState("");
   const [taxes, setSelectedTaxes] = useState("");
@@ -96,7 +96,7 @@ const LocationGridTable = (props) => {
     });
   };
   const onEditClose = () => {
-    seteditCheck(false);
+    setEditCheck(false);
   };
 
   const handlePriceChange =(event)=>{
@@ -121,7 +121,7 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            {editcheck && params.row.id === rowDetails?.id ? (
+            {editCheck && params.row.id === rowDetails?.id ? (
               <Box>
                 <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
                   <InputLabel id="demo-simple-select-standard-label">Availability</InputLabel>
@@ -178,7 +178,7 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <>
-            {params.row.id === rowDetails?.id && editcheck ? (
+            {params.row.id === rowDetails?.id && editCheck ? (
               <Box>
                 <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
                   <InputLabel id="demo-simple-select-standard-label">Select Taxes</InputLabel>
@@ -213,7 +213,7 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.id === rowDetails?.id && editcheck ? (
+            {params.row.id === rowDetails?.id && editCheck ? (
               <Box>
                 <TextField onChange={(e)=>handlePriceChange(e)} id="outlined-basic" label="Outlined" size="small" variant="outlined" />
               </Box>
@@ -233,7 +233,7 @@ const LocationGridTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.id === rowDetails?.id && editcheck ? (
+            {params.row.id === rowDetails?.id && editCheck ? (
               <Box>
                 <IconButton onClick={() => onEditDone(params.row)}>
                   <DoneIcon index={params.row} />
@@ -255,7 +255,7 @@ const LocationGridTable = (props) => {
 
   const MatEdit = ({ index }) => {
     const handleEditClick = () => {
-      seteditCheck(true);
+      setEditCheck(true);
       setRowDetails(index);
     };
 
