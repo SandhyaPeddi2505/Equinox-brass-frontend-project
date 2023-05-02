@@ -9,6 +9,7 @@ import {
   ListItemButton,
   ListItemText,
   Paper,
+  Switch,
   Tab,
   Tabs,
   TextField,
@@ -17,6 +18,8 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
 import React, { useEffect, lazy } from "react";
