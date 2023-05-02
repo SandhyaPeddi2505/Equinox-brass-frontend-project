@@ -1,17 +1,19 @@
-import React, { useState, useEffect } from "react";
-import { Chip, Typography, Paper } from "@mui/material";
+import { Chip, Paper, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import Box from "@mui/material/Box";
+import { REDUX_KEYS } from "@config/app-config";
+import ServiceProfile from "./ServiceProfile";
+import ServiceStyles from "../ServicesStyleConstants";
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import ServiceProfile from "./ServiceProfile";
-import ServiceStyles from "./ServicesStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { REDUX_KEYS } from "@config/app-config";
-import { useDispatch, useSelector } from "react-redux";
 import Table from "@pages/services/table";
+
 const ServiceMeta = (props) => {
   const [activeTab, setActiveTab] = useState(1);
   const dispatch = useDispatch();
@@ -26,6 +28,8 @@ const ServiceMeta = (props) => {
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
+
+
 
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
@@ -54,9 +58,7 @@ const ServiceMeta = (props) => {
                 ServiceGroupName={serviceDetails?.serviceGroupName}
               />
             </TabPanel>
-            <TabPanel value="2">
-              <Table locationDetailsData={locationDetailsData} />
-            </TabPanel>
+            <TabPanel value="2"><Table locationDetailsData={locationDetailsData} /></TabPanel>
             <TabPanel value="3">Item Three</TabPanel>
             <TabPanel value="4">Complimentry</TabPanel>
           </TabContext>
