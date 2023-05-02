@@ -13,6 +13,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import _ from 'lodash';
 import { useTheme } from "@mui/material/styles";
+import { locationDefault } from "@config/app-config";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -57,8 +58,8 @@ const LocationGridTable = (props) => {
   const [availability, setAvailability] = useState("");
   const [isDefault, setIsDefault] = useState(false);
   const AvailabilityDrop = [
-    { key: "1", label: "AVAILABLE", value: true },
-    { key: "2", label: "UNAVAILABLE", value: false }
+    { key: "1", label:locationDefault.AVAILABLE, value: true },
+    { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
   const theme = useTheme();
   const myConstant = () => {
@@ -83,8 +84,6 @@ const LocationGridTable = (props) => {
       }
       return obj;
     });
-
-    console.log('newArray',editLocationArray);
   };
 
   const onSelectAllHandler = () => {
@@ -95,7 +94,6 @@ const LocationGridTable = (props) => {
         Availability: true
       };
     });
-    console.log("chekAllAvailability", chekAllAvailability);
   };
   const onEditClose = () => {
     seteditCheck(false);

@@ -9,19 +9,19 @@ const initialState = {
 };
 
 // FOR FETCHING TAX
-export const fetchLocationTaxApiCall = createAsyncThunk("locationDefultSlice/fetchLocationTaxApiCall", (payload) => {
+export const fetchLocationTax = createAsyncThunk("locationDefultSlice/fetchLocationTax", (payload) => {
   return apiCall({ url: LOCATION_TAX.fetch_location_tax(), method: "GET" }).then((response) => {
     return response;
   });
 });
 // FOR FETCHING Location Details
-export const fetchLocationDetailsApiCall = createAsyncThunk("locationDefultSlice/fetchLocationDetailsApiCall", (payload) => {
+export const fetchLocationDetails = createAsyncThunk("locationDefultSlice/fetchLocationDetails", (payload) => {
   return apiCall({ url: LOCATION_DETAILS.fetch_location_details(), method: "GET" }).then((response) => {
     return response;
   });
 });
 // FOR Editing Location Details
-export const editLocationDetailsApiCall = createAsyncThunk("locationDefultSlice/editLocationDetailsApiCall", (payload) => {
+export const editLocationDetails = createAsyncThunk("locationDefultSlice/editLocationDetails", (payload) => {
   return apiCall({ url: LOCATION_DETAILS.edit_location_details(payload), method: "POST" }).then((response) => {
     return response;
   });
@@ -33,45 +33,45 @@ export const locationDefultSlice = createSlice({
   
     extraReducers: (builder) => {
       // FOR FETCHING api call fun  DATA
-      builder.addCase(fetchLocationTaxApiCall.pending, (state) => {
+      builder.addCase(fetchLocationTax.pending, (state) => {
         state.taxListing.loading = true;
         state.taxListing.data = [];
         state.taxListing.error = "";
       });
-      builder.addCase(fetchLocationTaxApiCall.fulfilled, (state, action) => {
+      builder.addCase(fetchLocationTax.fulfilled, (state, action) => {
         state.taxListing.loading = false;
         state.taxListing.data = action.payload;
         state.taxListing.error = "";
       });
-      builder.addCase(fetchLocationTaxApiCall.rejected, (state, action) => {
+      builder.addCase(fetchLocationTax.rejected, (state, action) => {
         state.taxListing.loading = false;
         state.taxListing.error = action.error.message;
       });
-      builder.addCase(fetchLocationDetailsApiCall.pending, (state) => {
+      builder.addCase(fetchLocationDetails.pending, (state) => {
         state.LocationListing.loading = true;
         state.LocationListing.data = [];
         state.LocationListing.error = "";
       });
-      builder.addCase(fetchLocationDetailsApiCall.fulfilled, (state, action) => {
+      builder.addCase(fetchLocationDetails.fulfilled, (state, action) => {
         state.LocationListing.loading = false;
         state.LocationListing.data = action.payload;
         state.LocationListing.error = "";
       });
-      builder.addCase(fetchLocationDetailsApiCall.rejected, (state, action) => {
+      builder.addCase(fetchLocationDetails.rejected, (state, action) => {
         state.LocationListing.loading = false;
         state.LocationListing.error = action.error.message;
       });
-      builder.addCase(editLocationDetailsApiCall.pending, (state) => {
+      builder.addCase(editLocationDetails.pending, (state) => {
         state.EditLocationListing.loading = true;
         state.EditLocationListing.data = [];
         state.EditLocationListing.error = "";
       });
-      builder.addCase(editLocationDetailsApiCall.fulfilled, (state, action) => {
+      builder.addCase(editLocationDetails.fulfilled, (state, action) => {
         state.EditLocationListing.loading = false;
         state.EditLocationListing.data = action.payload;
         state.EditLocationListing.error = "";
       });
-      builder.addCase(editLocationDetailsApiCall.rejected, (state, action) => {
+      builder.addCase(editLocationDetails.rejected, (state, action) => {
         state.EditLocationListing.loading = false;
         state.EditLocationListing.error = action.error.message;
       });

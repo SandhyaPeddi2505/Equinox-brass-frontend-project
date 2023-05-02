@@ -19,7 +19,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import {
-  fetchLocationTaxApiCall,
+  fetchLocationTax,
 } from "@redux/slices/locationDefultSlice";
 import ServicesList from "./main/ServicesList";
 
@@ -39,7 +39,7 @@ const Services = (props) => {
 
   useEffect(() => {
       dispatch(getServiceGroups());
-      dispatch(fetchLocationTaxApiCall());
+      dispatch(fetchLocationTax());
   }, []);
 
   return (

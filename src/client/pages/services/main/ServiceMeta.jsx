@@ -8,7 +8,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import ServiceProfile from "./ServiceProfile";
 import ServiceStyles from "./ServicesStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
-import { fetchLocationDetailsApiCall } from "@redux/slices/locationDefultSlice";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import Table from "@pages/services/table";
@@ -20,7 +20,7 @@ const ServiceMeta = (props) => {
 
   useEffect(() => {
     dispatch(getServiceDetails());
-    dispatch(fetchLocationDetailsApiCall());
+    dispatch(fetchLocationDetails());
   }, []);
 
   const handleChange = (event, newValue) => {
@@ -61,9 +61,6 @@ const ServiceMeta = (props) => {
             <TabPanel value="4">Complimentry</TabPanel>
           </TabContext>
         </Box>
-        {/* <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-            </Typography> */}
       </Paper>
     </Box>
   );
