@@ -11,7 +11,7 @@ import Select from "@mui/material/Select";
 import { useDispatch, useSelector } from "react-redux";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
-
+import _ from 'lodash';
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -59,15 +59,31 @@ const LocationGridTable = (props) => {
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
   const onEditDone = (details) => {
-    const editLocationObj = {
-      Location: rowDetails.Location,
-      locationId:rowDetails.locationId,
-      eventTypeId:1,
-      price:price,
-      taxGroupId:taxes,
-      Availability:availability
-    };
-    console.log('editLocationObj',editLocationObj);
+    const editLocationArray = _.map(locationDetailsData, (obj) => {
+      if (obj.locationId === rowDetails.locationId) {
+        return {
+          ...obj,
+          Availability: availability,
+          taxGroupId: taxes,
+          price: price,
+          eventTypeId:5
+        };
+      }
+      return obj;
+    });
+
+    console.log('newArray',editLocationArray);
+  };
+
+  const onSelectAllHandler = () => {
+    const chekAllAvailability = _.map(locationDetailsData, (obj) => {
+      return {
+        ...obj,
+        eventTypeId: 5,
+        Availability: true
+      };
+    });
+    console.log("chekAllAvailability", chekAllAvailability);
   };
   const onEditClose = () => {
     seteditCheck(false);

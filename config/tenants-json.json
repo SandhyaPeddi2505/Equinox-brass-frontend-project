@@ -116,7 +116,7 @@
         "paper": "#121212",
         "default": "#000"
       }, 
-      "isLocationDefault":true
+      "isLocationDefault":false
     }
   }
 }
