@@ -14,7 +14,7 @@ import { useForm, Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { useDispatch } from "react-redux";
 import { updateTechnicianDetails } from "@redux/slices/technicianSlice";
-import { genders, REGEX, errorMessage } from "@config/app-config";
+import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 
 const details = (props) => {
@@ -70,7 +70,7 @@ const details = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Employee Details Updated Successfully!",
+            message: successMessage.employeeDetailsUpdate,
             type: "success"
           })
         );
