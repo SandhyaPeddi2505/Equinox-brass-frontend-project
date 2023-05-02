@@ -27,8 +27,8 @@ import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import PractitionerServices from "./services";
-import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
+import { styleData } from "../practitionerStyles";
 
 const timeSlots = Array.from(new Array(24 * 2)).map(
   (_, index) => `${index < 20 ? "0" : ""}${Math.floor(index / 2)}:${index % 2 === 0 ? "00" : "30"}`
@@ -67,14 +67,6 @@ function a11yProps(index) {
 
 const PractitionerEdit = () => {
   const [value, setValue] = React.useState(0);
-
-  const searchItems = {
-    paddingLeft: "0",
-    paddingRight: "0",
-    marginLeft: "20px",
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    width: "300px"
-  };
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -165,7 +157,7 @@ const PractitionerEdit = () => {
             </List>
 
             <List>
-              <ListItem sx={searchItems}>
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
@@ -181,7 +173,7 @@ const PractitionerEdit = () => {
                 </ListItemButton>
               </ListItem>
 
-              <ListItem sx={searchItems}>
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
@@ -197,7 +189,7 @@ const PractitionerEdit = () => {
                 </ListItemButton>
               </ListItem>
 
-              <ListItem sx={searchItems}>
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
