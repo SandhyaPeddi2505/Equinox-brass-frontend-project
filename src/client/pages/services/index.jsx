@@ -46,8 +46,6 @@ const Services = (props) => {
         }
     })
   }
-
-  console.log('✅ name  from index   ', name)
   
 
   return (

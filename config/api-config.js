@@ -201,4 +201,10 @@ export const SERVICEGROUP = {
   createServiceGroup: () => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
   },
+  updateServiceGroup: (groupId) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${groupId}`;
+  },
+  deleteServiceGroup: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
+  }
 };
