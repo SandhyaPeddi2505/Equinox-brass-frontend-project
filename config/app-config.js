@@ -76,7 +76,8 @@ module.exports = {
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
     SERVICE_GROUP:"serviceGroupDetails",
-    SERVICE_DETAILS:"serviceDetails"
+    SERVICE_DETAILS:"serviceDetails",
+    TECHNICIANS: "technicians"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

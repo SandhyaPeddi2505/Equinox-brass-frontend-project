@@ -19,7 +19,8 @@ const propTypes = {
   title: PropTypes.string,
   toggleTitle: PropTypes.bool,
   hideFooter: PropTypes.bool,
-  emptyData: PropTypes.string
+  emptyData: PropTypes.string,
+  rowClickAction: PropTypes.func
 };
 
 const defaultProps = {
@@ -40,7 +41,6 @@ const defaultProps = {
 };
 
 const PractitionerGridTable = (props) => {
-
   const {
     id,
     rows,
@@ -53,7 +53,8 @@ const PractitionerGridTable = (props) => {
     filters,
     title,
     toggleTitle,
-    hideFooter
+    hideFooter,
+    rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
 
@@ -77,37 +78,20 @@ const PractitionerGridTable = (props) => {
       </Box>
     );
   };
-  const handleSearchValue = (event) => {
-   
-  };
+  const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
-
+    rowClickAction(e?.row?.employeeId);
+    console.log(e);
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
-        <TextField
-          size="small"
-          sx={{ mb: 2, mt: 4  , width:"299px"}}
-          label="Search employee ID, Name, email"
-          onChange={handleSearchValue}
-          value={''}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <AttachMoneyIcon />
-              </InputAdornment>
-            )
-          }}
-        />
-      </Box>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0",borderBottom:"0" }}
+          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
           getRowId={(row) => row[id]}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
@@ -121,7 +105,7 @@ const PractitionerGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-            hideFooter={true}
+          hideFooter={true}
           hideFooterPagination={true}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}

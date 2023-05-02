@@ -1,128 +1,66 @@
-import React, { useState, lazy } from "react";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import { Box, FormControlLabel } from "@mui/material";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { IconButton } from "@mui/material";
+import React, { useState, useEffect, lazy } from "react";
+import { Box, TextField } from "@mui/material";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { useDispatch } from "react-redux";
+import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { useNavigate } from "react-router-dom";
 import { practitioner } from "@config/app-config";
+import { filterTechnicianList, columnsData } from "./utility";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
+  const [technicianList, settechnicianList] = useState([]);
+  const [filteredList, setFilteredList] = useState(technicianList);
+  const [searchedValue, setsearchedValue] = useState("");
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(getAllTechnicians())
+      .unwrap()
+      .then((response) => {
+        settechnicianList(response);
+      });
+  }, []);
   const navigate = useNavigate();
-  const columnsData = [
-    {
-      field: "IDNo",
-      headerName: "ID No.",
-      width: 200
-    },
-    {
-      field: "PractitionerName",
-      headerName: "Practitioner Name",
-      width: 200
-    },
-    { field: "Gender", headerName: "Gender", width: 300 },
-    { field: "Location", headerName: "Location", width: 300 },
-    {
-      field: "actions",
-      headerName: "Actions",
-      width: 100,
-      renderCell: (params) => {
-        return (
-          <Box>
-            {
-              <>
-                <IconButton >
-                  <MatEdit index={params.row} />
-                </IconButton>
-                <IconButton>
-                  <MatDelete index={params.row}></MatDelete>
-                </IconButton>
-              </>
-            }
-          </Box>
-        );
-      }
-    }
-  ];
 
-  const MatEdit = ({ index }) => {
-    const handleEditClick = () => {
-      console.log("index", practitioner.details);
-      navigate(practitioner.details);
-    };
-
-    return (
-      <FormControlLabel
-        control={
-          <IconButton color="secondary" aria-label="edit" onClick={handleEditClick}>
-            <EditOutlinedIcon />
-          </IconButton>
-        }
-      />
-    );
+  const viewDetails = (id) => {
+    console.log(id);
+    const params = { employeeId: id };
+    navigate({
+      pathname: `${practitioner.details}/${id}`
+    });
   };
 
-  const MatDelete = ({ index }) => {
-    const handleDeleteClick = () => {
-   
-    };
-    return (
-      <FormControlLabel
-        control={
-          <IconButton color="secondary" aria-label="delete" onClick={handleDeleteClick}>
-            <DeleteOutlineOutlinedIcon />
-          </IconButton>
-        }
-      />
-    );
+  const searchValue = (event) => {
+    filterTechnicianList(event, setsearchedValue, setFilteredList, technicianList);
   };
-  const rowsData = [
-    {
-      id: 1,
-      IDNo: "10015",
-      PractitionerName: "Snow",
-      Stock: true,
-      Gender: "CA Tax",
-      Location: "$200"
-    },
-    {
-      id: 2,
-      IDNo: "10015",
-      PractitionerName: "Lannister",
-      Stock: false,
-      Gender: "No Tax",
-      Location: "$200"
-    },
-    {
-      id: 3,
-      IDNo: "10015",
-      PractitionerName: "Lannister",
-      Stock: true,
-      Gender: "No Tax",
-      Location: "$200"
-    },
-    {
-      id: 4,
-      IDNo: "10015",
-      PractitionerName: "Stark",
-      Stock: true,
-      Gender: "NY Service Tax",
-      Location: "$200"
-    },
-    {
-      id: 5,
-      IDNo: "10015",
-      PractitionerName: "Targaryen",
-      Stock: true,
-      Gender: "NY Service Tax",
-      Location: "$200"
-    }
-  ];
 
+  const techniciansList = () => {
+    if (filteredList.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList.length < 1) {
+      return [];
+    } else return technicianList;
+  };
   return (
     <>
-      <Table rows={rowsData} columns={columnsData} />
+      <Box display="flex" sx={{ justifyContent: "end" }}>
+        <TextField
+          size="small"
+          sx={{ mb: 2, mt: 4, width: "299px" }}
+          label="Search employee ID, Name"
+          onChange={searchValue}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <AttachMoneyIcon />
+              </InputAdornment>
+            )
+          }}
+        />
+      </Box>
+      <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData} />
     </>
   );
 };

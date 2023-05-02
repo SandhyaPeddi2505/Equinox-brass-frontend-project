@@ -1,12 +1,8 @@
 import {
   Autocomplete,
   Avatar,
-  Badge,
   Box,
-  Button,
-  Chip,
   Grid,
-  Link,
   List,
   ListItem,
   ListItemAvatar,
@@ -18,13 +14,18 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import PractitionerServices from "./services";
-import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
-import React from "react";
+import React, { useEffect, lazy } from "react";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useState } from "react";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { getDataBasedOnLocations, searchLocation } from "./../utility";
+const ProfileDetails = lazy(() => import("./profileDetails"));
 
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
@@ -59,10 +60,45 @@ function a11yProps(index) {
 
 const PractitionerEdit = () => {
   const [value, setValue] = React.useState(0);
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [employeeDetails, setEmployeeDetails] = useState(false);
+  const dispatch = useDispatch();
+  const [technicianDetails, setTechnicianDetails] = useState({});
+  const [searchedValue, setsearchedValue] = useState("");
+  const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
+  const { employeeId } = useParams();
+  useEffect(() => {
+    dispatch(getTechnicianDetails(employeeId))
+      .unwrap()
+      .then((response) => {
+        setTechnicianDetails(response);
+        setSelectedLocation(response?.locations[0]?.id);
+      });
+  }, []);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  const getLocation = (e) => {
+    console.log(e.target.outerText, e.target.id, e);
+    setSelectedLocation(e.target.id);
+  };
+  const openEmployeeDetails = () => {
+    setEmployeeDetails(!employeeDetails);
+  };
+  const searchValue = (event) => {
+    searchLocation(event, technicianDetails, setsearchedValue, setFilteredList);
+  };
+  const locationsList = () => {
+    if (filteredList?.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
+      return [];
+    } else return technicianDetails?.locations || [];
+  };
+  const locations = locationsList();
+  const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
       <Grid container spacing={2}>
@@ -77,16 +113,27 @@ const PractitionerEdit = () => {
               marginBottom: "15px"
             }}
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "50px" }}>
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "10px" }}>
               <List>
-                <ListItem>
+                <ListItem onClick={openEmployeeDetails}>
                   <ListItemAvatar>
-                    <Avatar></Avatar>
+                    {!technicianDetails.profileImage ? (
+                      <Avatar></Avatar>
+                    ) : (
+                      <Avatar>
+                        <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
+                      </Avatar>
+                    )}
                   </ListItemAvatar>
-                  <ListItemText primary="Alley D'Souza" secondary="Employee ID - 01 3763" />
+                  <ListItemText
+                    primary={`${technicianDetails.technicianName || "--"} ${
+                      technicianDetails.technicianLastName || "--"
+                    }`}
+                    secondary={`Employee ID - ${technicianDetails.employeeId}`}
+                  />
+                  <ArrowForwardIosOutlined sx={{ margin: "30px" }} />
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined sx={{ marginTop: "30px", marginRight: "30px" }} />
             </Box>
           </Box>
 
@@ -120,123 +167,86 @@ const PractitionerEdit = () => {
                 >
                   Locations
                 </Typography>
-                <Typography sx={{ marginRight: "12px" }}>3</Typography>
+                <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
-              <Autocomplete
-                freeSolo
-                id="free-solo-2-demo"
-                sx={{
-                  marginLeft: "auto",
-                  maxWidth: { lg: "290px", md: "50px", sm: "50px" },
-                  marginRight: "auto",
-                  marginTop: "12px"
+              <TextField
+                size="small"
+                sx={{ mb: 2, mt: 4, ml: 1, width: "299px" }}
+                label="Search Locations"
+                onChange={searchValue}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <AttachMoneyIcon />
+                    </InputAdornment>
+                  )
                 }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Locations"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
-                    }}
-                  />
-                )}
               />
             </List>
-
             <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Dallas Market Place
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Princeton
-                </ListItemButton>
-              </ListItem>
-            </List>
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Highland Park Dallas
-                </ListItemButton>
-              </ListItem>
+              {locations?.map((loc) => {
+                return (
+                  <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                    <ListItemButton
+                      onClick={getLocation}
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      selected={String(selectedLocation) === String(loc.id)}
+                      id={loc.id}
+                      sx={{
+                        "&:hover": {
+                          bgcolor: (theme) => theme.palette.background.paper,
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
+                      {loc.locationName}
+                    </ListItemButton>
+                  </ListItem>
+                );
+              })}
             </List>
           </Paper>
         </Grid>
-
         <Grid item lg={8}>
-          <Paper
-            variant="outlined"
-            sx={{
-              padding: "24px",
-              height: "100%",
-              overflowY: "auto",
-              backgroundColor: (theme) => theme.palette.primary.contrastText
-            }}
-          >
-            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-              <Typography sx={{ fontWeight: "bold" }}>Dallas Market Place</Typography>
-            </Box>
-            <Box>
-              <Box sx={{ width: "100%" }}>
-                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                  <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-                    <Tab label="Profile" {...a11yProps(0)} />
-                    <Tab label="Services" {...a11yProps(1)} />
-                    <Tab label="Standard Availability" {...a11yProps(2)} />
-                    <Tab label="Custom Availability" {...a11yProps(3)} />
-                  </Tabs>
-                </Box>
-                <TabPanel value={value} index={0}>
-                  <ProfileDetails />
-                </TabPanel>
-                <TabPanel value={value} index={1}>
-                  <PractitionerServices />
-                </TabPanel>
-                <TabPanel value={value} index={2}>
-                  Standard Availability
-                </TabPanel>
-                <TabPanel value={value} index={3}>
-                  Custom Availability
-                </TabPanel>
+          {!employeeDetails ? (
+            <Paper
+              variant="outlined"
+              sx={{
+                padding: "24px",
+                height: "100%",
+                overflowY: "scroll",
+                backgroundColor: (theme) => theme.palette.primary.contrastText
+              }}
+            >
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={{ fontWeight: "bold" }}>{locationData?.locationName}</Typography>
               </Box>
-            </Box>
-          </Paper>
+              <Box>
+                <Box sx={{ width: "100%" }}>
+                  <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                    <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+                      <Tab label="Services" {...a11yProps(0)} />
+                      <Tab label="Standard Availability" {...a11yProps(1)} />
+                      <Tab label="Custom Availability" {...a11yProps(2)} />
+                    </Tabs>
+                  </Box>
+                  <TabPanel value={value} index={0}>
+                    <PractitionerServices />
+                  </TabPanel>
+                  <TabPanel value={value} index={1}>
+                    Standard Availability
+                  </TabPanel>
+                  <TabPanel value={value} index={2}>
+                    Custom Availability
+                  </TabPanel>
+                </Box>
+              </Box>
+            </Paper>
+          ) : (
+            <ProfileDetails technicianDetails={technicianDetails} />
+          )}
         </Grid>
       </Grid>
     </>
