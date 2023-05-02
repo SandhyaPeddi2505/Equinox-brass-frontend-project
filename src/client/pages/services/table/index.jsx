@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -12,6 +12,8 @@ import { useDispatch, useSelector } from "react-redux";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import _ from 'lodash';
+import { useTheme } from "@mui/material/styles";
+
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -53,10 +55,20 @@ const LocationGridTable = (props) => {
   const [price, setPrice] = React.useState("");
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
+  const [isDefault, setIsDefault] = useState(false);
   const AvailabilityDrop = [
     { key: "1", label: "AVAILABLE", value: true },
     { key: "2", label: "UNAVAILABLE", value: false }
   ];
+  const theme = useTheme();
+  const myConstant = () => {
+    setIsDefault(theme.palette.isLocationDefault);
+  };
+
+  useEffect(() => {
+    myConstant();
+  }, []);
+
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
   const onEditDone = (details) => {
     const editLocationArray = _.map(locationDetailsData, (obj) => {
