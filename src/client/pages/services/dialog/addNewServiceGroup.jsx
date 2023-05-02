@@ -121,7 +121,7 @@ export default function ServiceGroupDialog(props) {
         fullWidth
         maxWidth="md"
       >
-        <Box sx={{ border: "1px solid black", margin: "10px", borderRadius: "5px" }}>
+        <Box sx={{ margin: "10px" }}>
           <BootstrapDialogTitle
             id="customized-dialog-title"
             onClose={() => {
@@ -169,18 +169,51 @@ export default function ServiceGroupDialog(props) {
                     imgValue === undefined ? "" : <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
                 }}
               >
-                <MenuItem>
-                  <List component="div" disablePadding>
-                    <ListItemButton sx={{ pl: 4 }}>
+                <Typography variant="body2" sx={{ padding: "0 26px" }}>
+                  Scroll through the available icons to find one that fits your needs.
+                </Typography>
+                <MenuItem
+                  sx={{
+                    padding: "0 26px",
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}
+                >
+                  <List component="div">
+                    <ListItemButton
+                      height="24"
+                      sx={{
+                        padding: "0",
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       {Icons.map((item, index) => {
                         return (
                           <ListItemIcon
+                            disablePadding
+                            height="24"
                             onClick={() => {
                               selectIcon(item.name, item.url);
                             }}
                             key={index}
                           >
-                            <img src={item.url} alt="bodywork-icon" width="24" height="24" />
+                            <img
+                              src={item.url}
+                              alt="icons"
+                              width="32"
+                              height="32"
+                              style={{
+                                border: "1px solid #84858F",
+                                borderRadius: "2px",
+                                padding: "6px",
+                                marginLeft: "8px"
+                              }}
+                            />
                           </ListItemIcon>
                         );
                       })}
