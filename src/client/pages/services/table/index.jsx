@@ -226,6 +226,8 @@ const LocationGridTable = (props) => {
         );
       }
     },
+    isDefault
+      ?
     {
       field: "actions",
       headerName: "Actions",
@@ -250,7 +252,7 @@ const LocationGridTable = (props) => {
           </Box>
         );
       }
-    }
+    }:''
   ];
 
   const MatEdit = ({ index }) => {
