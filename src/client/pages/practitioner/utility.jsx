@@ -3,7 +3,6 @@ export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => 
   let locationObject = {};
   if (locations.length > 0) {
     locations.filter((loc) => {
-      console.log(String(loc.id), selectedLocation);
       if (String(loc.id) === String(selectedLocation)) {
         locationObject = loc;
       }
@@ -48,7 +47,6 @@ export const searchLocation = (event, technicianDetails, setsearchedValue, setFi
   const searchVal = event.target.value;
   const locations = technicianDetails?.locations || [];
   setsearchedValue(event.target.value);
-  console.log(technicianDetails.locations);
   if (searchVal === "") {
     setFilteredList(locations);
     return;

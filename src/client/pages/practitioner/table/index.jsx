@@ -81,7 +81,6 @@ const PractitionerGridTable = (props) => {
   const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
     rowClickAction(e?.row?.employeeId);
-    console.log(e);
   };
   return (
     <>

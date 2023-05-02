@@ -51,7 +51,6 @@ const details = (props) => {
     }
   });
   const onSubmit = (data) => {
-    console.log(data);
     const { technicianDetails } = props;
     const payload = technicianDetails;
     (payload.technicianName = data.technicianName),
@@ -67,7 +66,6 @@ const details = (props) => {
     dispatch(updateTechnicianDetails(payload))
       .unwrap()
       .then((response) => {
-        console.log(response);
         props.handleEdit();
         dispatch(
           showSnackBar({
