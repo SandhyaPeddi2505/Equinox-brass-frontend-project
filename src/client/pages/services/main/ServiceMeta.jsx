@@ -11,21 +11,25 @@ import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import Table from "@pages/services/table";
 
 const ServiceMeta = (props) => {
   const [activeTab, setActiveTab] = useState(1);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
     dispatch(getServiceDetails());
+    dispatch(fetchLocationDetails());
   }, []);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
-  console.log(serviceDetails);
+
 
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
@@ -54,14 +58,11 @@ const ServiceMeta = (props) => {
                 ServiceGroupName={serviceDetails?.serviceGroupName}
               />
             </TabPanel>
-            <TabPanel value="2">Item Two</TabPanel>
+            <TabPanel value="2"><Table locationDetailsData={locationDetailsData} /></TabPanel>
             <TabPanel value="3">Item Three</TabPanel>
             <TabPanel value="4">Complimentry</TabPanel>
           </TabContext>
         </Box>
-        <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        </Typography>
       </Paper>
     </Box>
   );

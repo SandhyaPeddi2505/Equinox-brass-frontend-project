@@ -1,0 +1,77 @@
+{
+  "locationDetails": [
+    {
+      "id": 1,
+
+      "locationId": 1,
+
+      "Location": "Hyderabad",
+
+      "Availability": true,
+
+      "taxGroupId": 1,
+
+      "price": 10
+    },
+
+    {
+      "id": 2,
+
+      "locationId": 2,
+
+      "Location": "Kolapur",
+
+      "Availability": false,
+
+      "taxGroupId": 2,
+
+      "price": 20.0
+    },
+
+    {
+      "id": 3,
+
+      "locationId": 3,
+
+      "Location": "Delhi",
+
+      "Availability": true,
+
+      "taxGroupId": 3,
+
+      "price": 30.0
+    },
+
+    {
+      "id": 4,
+
+      "locationId": 4,
+
+      "Location": "Munbai",
+
+      "Availability": false,
+
+      "taxGroupId": 4,
+
+      "price": 40.0
+    },
+
+    {
+      "id": 5,
+
+      "locationId": 5,
+
+      "Location": "AndhraPradesh",
+
+      "Availability": true,
+
+      "taxGroupId": 1,
+
+      "price": 50.0
+    }
+  ],
+
+  "addOns": [1, 2, 3],
+
+  "complimentaryServices": [1, 2, 3]
+}
