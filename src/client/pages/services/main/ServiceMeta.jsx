@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import addOnsData from "@utils/services.json";
+import tenants from "@config/tenants-json.json";
 import { addServicesData } from "@redux/slices/services.slice";
 
 const ServiceMeta = (props) => {
@@ -65,14 +66,16 @@ const ServiceMeta = (props) => {
               <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
-                currentDataID={1}
-                selectedDataIDs={[6, 10]}
+                type="addOn"
+                currentDataID={3}
+                selectedDataIDs={[8, 10]}
               />
             </TabPanel>
             <TabPanel value="4">
             <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
+                type="regular"
                 currentDataID={1}
                 selectedDataIDs={[5]}
               />

@@ -204,5 +204,5 @@ export const EVENTTYPEEAPI = {
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
-  }
+  },
 };
