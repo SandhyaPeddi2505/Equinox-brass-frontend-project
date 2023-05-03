@@ -30,8 +30,8 @@ const GroupwiseCheckbox = (props) => {
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
-  const [checkBoxDataListOrig, setCheckBoxDataListOrig] = useState(servicesData);
+ 
+  const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
 
   useEffect(() => {
@@ -39,13 +39,13 @@ const GroupwiseCheckbox = (props) => {
       dispatch(getServicesData())
         .unwrap()
         .then((resp) => {
-          setCheckBoxDataListOrig(resp);
+          setCheckBoxDataListInit(resp);
           setServicesData(resp);
           setCheckBoxDataList(resp);
         });
     } else {
       setCheckBoxDataList(servicesData);
-      setCheckBoxDataListOrig(servicesData);
+      setCheckBoxDataListInit(servicesData);
     }
   }, []);
 
@@ -64,7 +64,7 @@ const GroupwiseCheckbox = (props) => {
   const [searchedValue, setSearchedValue] = useState("");
 
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
 
   const searchValue = (event) => {
     if (event) {
@@ -73,10 +73,10 @@ const GroupwiseCheckbox = (props) => {
       setSearchedValue(event.target.value);
       if (searchVal === "") {
         if (!selectedCheckBoxIDs.length) {
-          setCheckBoxDataList(checkBoxDataListOrig);
+          setCheckBoxDataList(checkBoxDataListInit);
           return;
         } else {
-          const newData = checkBoxDataListOrig.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
+          const newData = checkBoxDataListInit.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
 
           setCheckBoxDataList(newData);
           return;
@@ -85,9 +85,7 @@ const GroupwiseCheckbox = (props) => {
 
       const newFilteredList = [];
 
-      const loopData = checkBoxDataList;
-
-      loopData.map((obj, idx) => {
+      checkBoxDataList.map((obj, idx) => {
         if (obj.groupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
         } else {
@@ -102,13 +100,13 @@ const GroupwiseCheckbox = (props) => {
     } else {
       if (selectedCheckBoxIDs.length) {
         const newData = [];
-        checkBoxDataListOrig.map((data, idx) => {
+        checkBoxDataListInit.map((data, idx) => {
           if (selectedCheckBoxIDs.includes(data.id)) return newData.push(data);
         });
 
-        setCheckBoxDataList(newData.length ? newData : checkBoxDataListOrig);
+        setCheckBoxDataList(newData.length ? newData : checkBoxDataListInit);
       } else {
-        setCheckBoxDataList(checkBoxDataListOrig);
+        setCheckBoxDataList(checkBoxDataListInit);
       }
     }
   };
@@ -193,8 +191,8 @@ const GroupwiseCheckbox = (props) => {
             "aria-labelledby": "basic-button"
           }}
         >
-          {!isEmpty(checkBoxDataListOrig) &&
-            checkBoxDataListOrig.map(({ id, groupName }) => {
+          {!isEmpty(checkBoxDataListInit) &&
+            checkBoxDataListInit.map(({ id, groupName }) => {
               return (
                 <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
                   <Checkbox checked={selectedCheckBoxIDs.includes(id)} />
