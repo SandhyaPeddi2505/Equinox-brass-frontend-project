@@ -15,7 +15,7 @@ export const services = createSlice({
   initialState,
 
   reducers: {
-    setMyData: (state, action) => {
+    setServicesData: (state, action) => {
       state.setData.data = action.payload;
     }
   },
@@ -62,7 +62,6 @@ export const services = createSlice({
 
 export const getServicesData = createAsyncThunk("getServicesData", (data) => {
   return apiCall({ url: SERVICES.addServices("services"), method: "GET", data }).then((response) => {
-    // initialState.setData.data = response;
     return response;
   });
 });
@@ -73,6 +72,6 @@ export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   });
 });
 
-export const { setMyData } = services.actions;
+export const { setServicesData } = services.actions;
 
 export default services.reducer;

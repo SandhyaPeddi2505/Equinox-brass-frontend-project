@@ -5,7 +5,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { REDUX_KEYS } from "@config/app-config";
 
 import { get, includes } from "lodash";
-import { setMyData, getServicesData } from "@redux/slices/services.slice";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 import {
   Button,
@@ -40,29 +40,15 @@ const GroupwiseCheckbox = (props) => {
   const [newAd, setNewAd] = useState([]);
 
   useEffect(() => {
-    console.log("🖖 ~ file: index.jsx:32:", !servicesData.length ? "t" : servicesData);
-
     if (!servicesData.length) {
-      console.log("Data not found, Dispatching again");
       dispatch(getServicesData())
         .unwrap()
         .then((resp) => {
-          console.log("🖖 ~ file: index.jsx:31 ~ GroupwiseCheckbox ~ addOnsData: now: ", resp);
-          // checkBoxInitData = resp;
           setCheckBoxDataListOrig(resp);
           setCheckBoxDataList(resp);
         });
     }
-    //  else {
-    //   console.log("🖖 ~ in else part", servicesData, checkBoxDataList);
-    //   setCheckBoxDataList(servicesData);
-    //   setNewAd(servicesData);
-    // }
   }, []);
-
-  // useEffect(() => {
-  //   console.log(servicesData);
-  // }, [servicesData.setMyData]);
 
   const checkBoxLabel = {
     fontWeight: "400",

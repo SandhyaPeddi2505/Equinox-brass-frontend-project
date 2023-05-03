@@ -12,16 +12,15 @@ import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
-import { setMyData, getServicesData } from "@redux/slices/services.slice";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 const Services = (props) => {
   const dispatch = useDispatch();
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
 
-  // const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
-  console.log("🖖 ~ file: index.jsx:24 ~ Services ~ servicesData:", servicesData);
 
   useEffect(() => {
     dispatch(getServiceGroups());
@@ -33,8 +32,7 @@ const Services = (props) => {
   }, []);
 
   useEffect(() => {
-    console.log("Setting Services Data to Redux,", servicesData);
-    dispatch(setMyData(servicesData));
+    dispatch(setServicesData(servicesData));
   }, [servicesData]);
 
   return (

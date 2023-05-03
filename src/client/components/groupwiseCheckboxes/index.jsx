@@ -5,7 +5,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { REDUX_KEYS } from "@config/app-config";
 
 import { get, includes } from "lodash";
-import { setMyData, getServicesData } from "@redux/slices/services.slice";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 import {
   Button,
@@ -30,8 +30,6 @@ const GroupwiseCheckbox = (props) => {
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-  // const { addOnsData } = servicesRedux;
-  console.log("🖖 ~ file: index.jsx:31 ~ GroupwiseCheckbox ~ addOnsData:", servicesData);
 
   var checkBoxInitData;
 
@@ -39,30 +37,21 @@ const GroupwiseCheckbox = (props) => {
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
 
   useEffect(() => {
-    console.log("🖖 ~ file: index.jsx:32:", !servicesData.length ? "t" : servicesData);
 
     if (!servicesData.length) {
-      console.log("Data not found, Dispatching again");
       dispatch(getServicesData())
         .unwrap()
         .then((resp) => {
-          console.log("🖖 ~ file: index.jsx:31 ~ GroupwiseCheckbox ~ addOnsData: now: ", resp);
-          // checkBoxInitData = resp;
+
           setCheckBoxDataListOrig(resp);
-          setMyData(resp);
+          setServicesData(resp);
           setCheckBoxDataList(resp);
         });
     } else {
-      console.log("🖖 ~ in else part", servicesData, checkBoxDataList);
       setCheckBoxDataList(servicesData);
       setCheckBoxDataListOrig(servicesData);
-      // setNewAd(servicesData);
     }
   }, []);
-
-  // useEffect(() => {
-  //   console.log(servicesData);
-  // }, [servicesData.setMyData]);
 
   const checkBoxLabel = {
     fontWeight: "400",
@@ -75,21 +64,9 @@ const GroupwiseCheckbox = (props) => {
     textEdge: "cap"
   };
 
-  // const checkBoxInitData = props.checkBoxData.slice();
-  // const checkBoxInitData = servicesData;
-  // const allBackendDataIDs = [props.currentDataID, ...props.selectedDataIDs];
-  console.log("🖖 ~ file: index.jsx:40 ~ GroupwiseCheckbox ~ allBackendDataIDs:", checkBoxInitData);
 
   const [editState, setEditState] = useState(false);
   const [searchedValue, setSearchedValue] = useState("");
-
-  useEffect(() => {
-    console.log("Found Original data", checkBoxDataListOrig);
-  }, [checkBoxDataListOrig]);
-
-  useEffect(() => {
-    console.log("Found data", checkBoxDataList);
-  }, [checkBoxDataList]);
 
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -101,17 +78,12 @@ const GroupwiseCheckbox = (props) => {
       setSearchedValue(event.target.value);
       if (searchVal === "") {
         if (!selectedCheckBoxIDs.length) {
-          console.log(
-            "🖖 ~ file: index.jsx:102 ~ searchValue Setting data:",
-            selectedCheckBoxIDs,
-            checkBoxDataList,
-            checkBoxDataListOrig
-          );
+          
           setCheckBoxDataList(checkBoxDataListOrig);
           return;
         } else {
           const newData = checkBoxDataListOrig.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
-          console.log("🖖 ~ file: index.jsx:102 ~ searchValue Setting data 2:", selectedCheckBoxIDs);
+          
           setCheckBoxDataList(newData);
           return;
         }
@@ -121,7 +93,7 @@ const GroupwiseCheckbox = (props) => {
 
       // const loopData = selectedCheckBoxIDs.length ? checkBoxDataList : checkBoxInitData;
       const loopData = checkBoxDataList;
-      console.log("🖖 ~ file: index.jsx:116 ~ searchValue ~ loopData:", loopData);
+     
       loopData.map((obj, idx) => {
         if (obj.groupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
@@ -132,7 +104,6 @@ const GroupwiseCheckbox = (props) => {
           }
         }
       });
-      console.log("🖖 ~ file: index.jsx:143 ~ searchValue ~ newFilteredList:", newFilteredList);
 
       setCheckBoxDataList(newFilteredList);
     } else {
@@ -142,21 +113,16 @@ const GroupwiseCheckbox = (props) => {
           if (selectedCheckBoxIDs.includes(data.id)) return newData.push(data);
         });
 
-        console.log("🖖Setting Data if", newData);
+        
         setCheckBoxDataList(newData.length ? newData : checkBoxDataListOrig);
       } else {
-        console.log("🖖Setting Data else", checkBoxDataListOrig);
         setCheckBoxDataList(checkBoxDataListOrig);
       }
     }
   };
 
-  // useEffect(() => {
-  //   console.log("🖖 From UseEffect: checkBoxDataList:", checkBoxDataList);
-  // }, [checkBoxDataList]);
 
   useEffect(() => {
-    // console.log("🖖 UseEffect: selectedCheckBoxIDs:", selectedCheckBoxIDs);
     searchValue();
   }, [selectedCheckBoxIDs]);
 
@@ -183,9 +149,7 @@ const GroupwiseCheckbox = (props) => {
 
   const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
 
-  useEffect(() => {
-    console.log("Got checked items", checkedItems);
-  }, [checkedItems]);
+
   const handleFilterItemChecked = (chkID) => {
     setEditState(true);
     setCheckedItems((cts) => {
@@ -196,12 +160,10 @@ const GroupwiseCheckbox = (props) => {
         return [...cts];
       }
     });
-    // console.log(props.selectedDataIDs, chkID, checkedItems)
   };
   // *** SAVE CHANGES CLICKED
   const handleSave = () => {
     props.saveCheckBoxData(checkedItems);
-    console.log("checkedItems", checkedItems);
   };
 
   return (
@@ -278,7 +240,7 @@ const GroupwiseCheckbox = (props) => {
                               control={
                                 <Checkbox
                                   onChange={() => handleFilterItemChecked(id)}
-                                  checked={checkedItems.includes(id) ? "checked" : ""}
+                                  checked={checkedItems.includes(id)}
                                 />
                               }
                               label={name}
