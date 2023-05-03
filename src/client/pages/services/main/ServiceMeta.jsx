@@ -30,7 +30,7 @@ const ServiceMeta = (props) => {
 
     console.log(serviceDetails);
     
-    return <Box sx={ServiceStyles().parentBoxMeta}>
+    return <Box sx={ServiceStyles()?.parentBoxMeta}>
         <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Typography sx={{ fontWeight: "bold" }}>
@@ -45,18 +45,18 @@ const ServiceMeta = (props) => {
                 <TabContext value={activeTab}>
                     <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                     <TabList onChange={handleChange}>
-                        <Tab label="Profile" value="1" />
-                        <Tab label="Location Default" value="2" />
-                        <Tab label="Add Ons" value="3" />
-                        <Tab label="Complimentry" value="4" />
+                        <Tab label="Profile" value={1} />
+                        <Tab label="Location Default" value={2} />
+                        <Tab label="Add Ons" value={3} />
+                        <Tab label="Complimentry" value={4} />
                     </TabList>
                     </Box>
-                    <TabPanel value="1">
+                    <TabPanel value={1}>
                         <ServiceProfile Profile={serviceDetails?.profile} ServiceType={serviceDetails?.serviceType} ServiceGroupName={serviceDetails?.serviceGroupName}/>
                     </TabPanel>
-                    <TabPanel value="2">Item Two</TabPanel>
-                    <TabPanel value="3">Item Three</TabPanel>
-                    <TabPanel value="4">Complimentry</TabPanel>
+                    <TabPanel value={2}>Item Two</TabPanel>
+                    <TabPanel value={3}>Item Three</TabPanel>
+                    <TabPanel value={4}>Complimentry</TabPanel>
                 </TabContext>
             </Box>
             <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>

@@ -91,6 +91,7 @@ function ServiceGroup(props) {
                           ) : null}
                         </Box>
                       }
+                      key={index}
                     ></Tab>
                   );
                 }
