@@ -28,6 +28,7 @@ module.exports = {
     locationUpdated: "Location Updated Successfully!",
     locationDeleted: "Location Deleted Successfully!",
     userDeleted: "User Deleted Successfully!",
+    employeeDetailsUpdate: "Employee Details Updated Successfully!"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -49,8 +50,8 @@ module.exports = {
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
   },
-  practitioner:{
-   details: '/practitioner/details'
+  practitioner: {
+    details: "/practitioner/details"
   },
   eventTypesRoutes: {
     root: "/event-types/",
@@ -79,8 +80,9 @@ module.exports = {
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
-    SERVICE_GROUP:"serviceGroupDetails",
-    SERVICE_DETAILS:"serviceDetails"
+    SERVICE_GROUP: "serviceGroupDetails",
+    SERVICE_DETAILS: "serviceDetails",
+    TECHNICIANS: "technicians"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

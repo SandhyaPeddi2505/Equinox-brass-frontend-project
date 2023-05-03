@@ -223,3 +223,11 @@ export const SERVICEGROUP = {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
   }
 };
+export const TECHNICIANS = {
+  getTechniciansData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/technicians`;
+  },
+  getTechniciansDetails :()=> {
+    return `${BASE_URI_LOCAL_TEST}/technicianDetails`
+  }
+};
