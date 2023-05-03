@@ -75,7 +75,7 @@ const ServiceMeta = (props) => {
                 saveCheckBoxData={saveAddOnsData}
                 type="regular"
                 currentDataID={1}
-                selectedDataIDs={[5]}
+                selectedDataIDs={[9]}
               />
             </TabPanel>
           </TabContext>

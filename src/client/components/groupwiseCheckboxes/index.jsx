@@ -257,7 +257,7 @@ const GroupwiseCheckbox = (props) => {
               position: "absolute",
               bottom: "0",
               backgroundColor: "white",
-              width: "100%"
+              width: "100%",
             }}
           >
             <Button
