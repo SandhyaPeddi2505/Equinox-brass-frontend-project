@@ -10,18 +10,21 @@ import ServiceStyles from "./ServicesStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
-
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import Table from "@pages/services/table";
 
 const ServiceMeta = (props) => {
   const [activeTab, setActiveTab] = useState(1);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
     dispatch(getServiceDetails());
+    dispatch(fetchLocationDetails());
   }, []);
 
   const handleChange = (event, newValue) => {

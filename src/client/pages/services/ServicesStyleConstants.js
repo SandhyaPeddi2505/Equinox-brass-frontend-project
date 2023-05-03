@@ -14,9 +14,7 @@ const ServiceStyles = () => {
     padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between",
-    postition: "absolute"
-
+    justifyContent: "space-between"
   };
 
   const parentBoxList = {
@@ -84,6 +82,21 @@ const ServiceStyles = () => {
     width: "100%"
   };
 
+  const checkBoxRadioLabel = {
+    fontWeight: "400",
+    alignItems: "center",
+    size: "12px",
+    lineHeight: "16px",
+    marginTop: "5px",
+    textEdge: "cap"
+  };
+  const checkBoxRadioListTitle = {
+    fontWeight: "700",
+    alignItems: "center",
+    size: "13px",
+    lineHeight: "16px"
+  };
+
   return {
     servicePaper,
     listItemParentBox,
@@ -95,7 +108,9 @@ const ServiceStyles = () => {
     listItemButton,
     addServiceButton,
     parentBoxList,
-    parentBoxMeta
+    parentBoxMeta,
+    checkBoxRadioLabel,
+    checkBoxRadioListTitle
   };
 };
 
