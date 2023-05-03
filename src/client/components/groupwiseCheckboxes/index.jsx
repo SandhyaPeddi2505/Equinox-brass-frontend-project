@@ -193,7 +193,7 @@ const GroupwiseCheckbox = (props) => {
             "aria-labelledby": "basic-button"
           }}
         >
-          {isEmpty(checkBoxDataListOrig) &&
+          {!isEmpty(checkBoxDataListOrig) &&
             checkBoxDataListOrig.map(({ id, groupName }) => {
               return (
                 <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>

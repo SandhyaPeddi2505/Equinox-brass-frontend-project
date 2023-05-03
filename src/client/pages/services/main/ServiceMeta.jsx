@@ -6,7 +6,7 @@ import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import ServiceProfile from "./ServiceProfile";
-import ServiceStyles from "./ServicesStyleConstants";
+import ServiceStyles from "../ServicesStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
