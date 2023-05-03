@@ -11,36 +11,26 @@ import { showSnackBar } from "@redux/slices/global";
 const details = (props) => {
   const dispatch = useDispatch();
   const { technicianDetails } = props;
+  const formValues = {
+    technicianName: technicianDetails?.technicianName || "",
+    technicianLastName: technicianDetails?.technicianLastName || "",
+    phone: technicianDetails?.phone || "",
+    email: technicianDetails?.email || "",
+    alternatePhone: technicianDetails?.alternatePhone || "",
+    alternateEmail: technicianDetails?.alternateEmail || "",
+    gender: technicianDetails?.gender || "",
+    joiningDate: technicianDetails?.joiningDate || "",
+    licence: technicianDetails?.licence || "",
+    manager: technicianDetails?.manager || ""
+  };
   const {
     handleSubmit,
     control,
     reset,
     formState: { errors }
   } = useForm({
-    defaultValues: {
-      technicianName: technicianDetails?.technicianName || "",
-      technicianLastName: technicianDetails?.technicianLastName || "",
-      phone: technicianDetails?.phone || "",
-      email: technicianDetails?.email || "",
-      alternatePhone: technicianDetails?.alternatePhone || "",
-      alternateEmail: technicianDetails?.alternateEmail || "",
-      gender: technicianDetails?.gender || "",
-      joiningDate: technicianDetails?.joiningDate || "",
-      licence: technicianDetails?.licence || "",
-      manager: technicianDetails?.manager || ""
-    },
-    values: {
-      technicianName: technicianDetails?.technicianName || "",
-      technicianLastName: technicianDetails?.technicianLastName || "",
-      phone: technicianDetails?.phone || "",
-      email: technicianDetails?.email || "",
-      alternatePhone: technicianDetails?.alternatePhone || "",
-      alternateEmail: technicianDetails?.alternateEmail || "",
-      gender: technicianDetails?.gender || "",
-      joiningDate: technicianDetails?.joiningDate || "",
-      licence: technicianDetails?.licence || "",
-      manager: technicianDetails?.manager || ""
-    }
+    defaultValues: formValues,
+    values: formValues
   });
   const onSubmit = (data) => {
     const { technicianDetails } = props;
