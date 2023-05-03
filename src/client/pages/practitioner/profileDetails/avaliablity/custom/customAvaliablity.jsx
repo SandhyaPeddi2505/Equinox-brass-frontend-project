@@ -9,7 +9,7 @@ const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const ActionMenu = lazy(() => import("@components/actionMenu"));
-const CustomAvaliablity = ({ setCustomUpdateView }) => {
+const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isLoading, setLoading] = useState(false);
@@ -19,7 +19,7 @@ const CustomAvaliablity = ({ setCustomUpdateView }) => {
   const dispatch = useDispatch();
   useEffect(() => {
     return () => {
-      dispatch(customAvaiablityList(1));
+      dispatch(customAvaiablityList({ locationId, employeeId }));
     };
   }, []);
   const deleteAvaiablityRecord = (id) => {

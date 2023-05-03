@@ -27,12 +27,11 @@ import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { locales } from "@translations";
-const ProfileDetails = lazy(() => import("./profileDetails"));
 
-import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+const ProfileDetails = lazy(() => import("./profileDetails"));
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
   return (
@@ -91,13 +90,20 @@ const PractitionerEdit = () => {
   };
   function renderOperationalView() {
     if (isCustomCreateView) {
-      return <CreateCustomAvaliablity setCustomCreateView={setCustomCreateView} locationId={1} />;
+      return (
+        <CreateCustomAvaliablity
+          setCustomCreateView={setCustomCreateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
     } else if (customUpdateView.viewState) {
       return (
         <UpdateCustomAvaliablity
           setCustomUpdateView={setCustomUpdateView}
           customUpdateView={customUpdateView}
-          locationId={1}
+          locationId={selectedLocation}
+          employeeId={employeeId}
         />
       );
     } else {
@@ -118,7 +124,12 @@ const PractitionerEdit = () => {
               {locales[language].ADD_NEW}
             </Button>
           </Box>
-          <CustomAvaliablity setCustomUpdateView={setCustomUpdateView} />;
+          <CustomAvaliablity
+            setCustomUpdateView={setCustomUpdateView}
+            locationId={selectedLocation}
+            employeeId={employeeId}
+          />
+          ;
         </>
       );
     }

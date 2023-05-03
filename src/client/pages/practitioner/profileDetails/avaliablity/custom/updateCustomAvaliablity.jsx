@@ -14,7 +14,7 @@ import { timeSlots } from "@utils/countDownTimer";
 import { locales } from "@translations";
 import DateCalendarNotes from "./dateCalendarNotes";
 
-const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId }) => {
+const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -61,6 +61,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           end: data.endTime
         };
     const payload = {
+      employeeId,
       locationId,
       avaiablity: {
         id: customUpdateView?.data?.id,

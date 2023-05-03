@@ -152,7 +152,9 @@ export const deleteAvaiablity = createAsyncThunk("deleteAvaiablity", (id) => {
 });
 
 export const customAvaiablityList = createAsyncThunk("customAvaiablityList", (data) => {
-  return apiCall({ url: CUSTOMAVAIABLITY.customAvaiablityList(data), method: "GET" }).then((response) => response);
+  return apiCall({ url: CUSTOMAVAIABLITY.customAvaiablityList(data.locationId), method: "GET" }).then(
+    (response) => response
+  );
 });
 
 export const calanderNotesList = createAsyncThunk("calanderNotesList", (data) => {

@@ -12,7 +12,7 @@ import { showSnackBar } from "@redux/slices/global";
 import DateCalendarNotes from "./dateCalendarNotes";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
-const CreateCustomAvaliablity = ({ setCustomCreateView, locationId }) => {
+const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -43,6 +43,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId }) => {
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
+      employeeId,
       locationId,
       avaiablity: {
         fromDate: data.fromDate,
