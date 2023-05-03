@@ -1,0 +1,89 @@
+{
+  "customAvaiablity": [
+    {
+      "id": 1,
+      "locationId": 1,
+      "avaiablity": [
+        {
+          "id": 1,
+          "fromDate": "2023-05-01T18:30:00.000Z",
+          "toDate": "2023-05-04T18:30:00.000Z",
+          "isDayOff": true,
+          "note": "this are ",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        },
+        {
+          "id": 2,
+          "fromDate": "2023-05-06T18:30:00.000Z",
+          "toDate": "2023-05-20T18:30:00.000Z",
+          "isDayOff": false,
+          "note": "new note ",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "locationId": 2,
+      "avaiablity": [
+        {
+          "id": 3,
+          "fromDate": "2023-20-5",
+          "toDate": "2023-30-5",
+          "isDayOff": false,
+          "note": "new note",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        }
+      ]
+    }
+  ],
+  "calendarData":  [
+    {
+      "id": 1,
+      "locationId": 1,
+      "month":5,
+      "notes":[
+        { 
+          "date": "2023-05-01T18:30:00.000Z",
+          "note": "this is the note for date 1"
+        },
+        { 
+          "date": "2023-05-05T18:30:00.000Z",
+          "note": "this is the note for date 5"
+        },
+        { 
+          "date": "2023-05-07T18:30:00.000Z",
+          "note": "this is the note for date 7"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "locationId": 1,
+      "month":6,
+      "notes":[
+        { 
+          "date": "2023-05-06T18:30:00.000Z",
+          "note": "this is the note for date 6"
+        },
+        { 
+          "date": "2023-05-10T18:30:00.000Z",
+          "note": "this is the note for date 10"
+        },
+        { 
+          "date": "2023-05-12T18:30:00.000Z",
+          "note": "this is the note for date 12"
+        }
+      ]
+    }
+  ]
+}

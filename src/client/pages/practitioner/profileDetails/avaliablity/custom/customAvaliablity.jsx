@@ -1,41 +1,88 @@
-import React, { lazy } from "react";
-import { Box } from "@mui/material";
-import { ACTION_OPTIONS } from "@config/app-config";
-
+import React, { lazy, useEffect, useState } from "react";
+import { Box, CircularProgress } from "@mui/material";
+import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+import { showSnackBar } from "@redux/slices/global";
+import { customAvaiablityList, deleteAvaiablity } from "@redux/slices/customAvaiablity.slice";
+import { locales } from "@translations";
 const Table = lazy(() => import("../../../table"));
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const ActionMenu = lazy(() => import("@components/actionMenu"));
+const CustomAvaliablity = ({ setCustomUpdateView }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [isLoading, setLoading] = useState(false);
+  const [isDeleteOpen, setDeleteOpen] = useState(false);
+  const [rowRecord, setRowRecord] = useState({});
+  const avaiablityList = useSelector((store) => store[REDUX_KEYS.CUSTOM_AVAIABLITY]);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    return () => {
+      dispatch(customAvaiablityList(1));
+    };
+  }, []);
+  const deleteAvaiablityRecord = (id) => {
+    setLoading(true);
+    dispatch(deleteAvaiablity(id))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.genericDelete,
+            type: "success"
+          })
+        );
+        dispatch(customAvaiablityList(1));
+        setDeleteOpen(!isDeleteOpen);
+        setLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setDeleteOpen(!isDeleteOpen);
+        setLoading(false);
+      });
+  };
 
-function customList() {
-  return [
-    {
-      id: 1,
-      days: "May 1, 2023",
-      startTime: "11:00 AM",
-      endTime: "05:00 PM",
-      notes: "This are the notes"
-    },
-    {
-      id: 2,
-      days: "May 2, 2023",
-      startTime: "12:00 AM",
-      endTime: "08:00 PM",
-      notes: "This are the notes"
-    }
-  ];
-}
-const CustomAvaliablity = () => {
   const handleAction = (rowData, option, event) => {
-    if (option === ACTION_OPTIONS.DELETE) {
-      console.log("Delete");
-    } else if (option === ACTION_OPTIONS.EDIT) {
-      console.log("Edit");
+    setRowRecord(rowData);
+    switch (option) {
+      case ACTION_OPTIONS.DELETE:
+        handleAlertDeleteOpen();
+        break;
+      case ACTION_OPTIONS.EDIT:
+        setCustomUpdateView({ viewState: true, data: rowData });
+        break;
     }
   };
+
+  const handleAlertDeleteOpen = () => {
+    setDeleteOpen(!isDeleteOpen);
+  };
+
   const columns = [
     {
+      field: "id"
+    },
+    {
+      field: "fromDate"
+    },
+    {
+      field: "toDate"
+    },
+    {
+      field: "isDayOff"
+    },
+    {
       field: "days",
-      headerName: "Days",
+      headerName: locales[language].DAYS,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -43,7 +90,7 @@ const CustomAvaliablity = () => {
     },
     {
       field: "startTime",
-      headerName: "Start Time",
+      headerName: locales[language].START_TIME,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -51,15 +98,15 @@ const CustomAvaliablity = () => {
     },
     {
       field: "endTime",
-      headerName: "End Time",
+      headerName: locales[language].END_TIME,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
       align: "left"
     },
     {
-      field: "notes",
-      headerName: "Notes",
+      field: "note",
+      headerName: locales[language].NOTES,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -69,7 +116,7 @@ const CustomAvaliablity = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: "Actions",
+      headerName: locales[language].ACTIONS,
       width: 120,
       renderCell: (params) => {
         return (
@@ -87,7 +134,32 @@ const CustomAvaliablity = () => {
   ];
   return (
     <>
-      <Table labelRowsPerPage={"Per"} rows={customList()} columns={columns} />
+      {isLoading ? (
+        <CircularProgress color="inherit" size={16} />
+      ) : avaiablityList.data ? (
+        <Table
+          hiddenColumnData={{
+            // Hide columns status and traderName, the other columns will remain visible
+            id: false,
+            fromDate: false,
+            toDate: false,
+            isDayOff: false
+          }}
+          labelRowsPerPage={"Per"}
+          rows={avaiablityList.data}
+          columns={columns}
+        />
+      ) : null}
+      <ConfirmDialog
+        open={isDeleteOpen}
+        onClose={handleAlertDeleteOpen}
+        btnTxt="Yes"
+        onSave={() => deleteAvaiablityRecord(rowRecord.id)}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };

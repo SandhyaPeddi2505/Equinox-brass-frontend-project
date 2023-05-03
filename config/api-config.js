@@ -126,6 +126,25 @@ export const USERS = {
   }
 };
 
+export const CUSTOMAVAIABLITY = {
+  customAvaiablityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  calanderNotesList: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  }
+};
+
 export const PERMISSIONS = {
   getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
 };
@@ -151,17 +170,17 @@ export const ROLES = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  }
+};
 
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
 
 export const LOCATIONS = {
   locationsList: (data) => {

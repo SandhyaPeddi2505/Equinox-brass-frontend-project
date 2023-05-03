@@ -1,8 +1,7 @@
 import React, { useState, lazy } from "react";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import { Box, FormControlLabel } from "@mui/material";
+import { Box, FormControlLabel, IconButton } from "@mui/material";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { IconButton } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { practitioner } from "@config/app-config";
 
@@ -32,7 +31,7 @@ const index = () => {
           <Box>
             {
               <>
-                <IconButton >
+                <IconButton>
                   <MatEdit index={params.row} />
                 </IconButton>
                 <IconButton>
@@ -48,7 +47,6 @@ const index = () => {
 
   const MatEdit = ({ index }) => {
     const handleEditClick = () => {
-      console.log("index", practitioner.details);
       navigate(practitioner.details);
     };
 
@@ -64,9 +62,7 @@ const index = () => {
   };
 
   const MatDelete = ({ index }) => {
-    const handleDeleteClick = () => {
-   
-    };
+    const handleDeleteClick = () => {};
     return (
       <FormControlLabel
         control={

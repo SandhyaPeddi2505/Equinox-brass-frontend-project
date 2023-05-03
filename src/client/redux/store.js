@@ -18,6 +18,7 @@ import calendarReducers from "@redux/slices/calendarSlice";
 import locationsSlice from "@redux/slices/locations.slice";
 import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
+import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
 
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
@@ -36,8 +37,9 @@ export const reducers = combineReducers({
   userRoleData: userRolesDataReducers,
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
-  [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
+  [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
+  [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,
   ...cycleAndBookableReducers
 });
 

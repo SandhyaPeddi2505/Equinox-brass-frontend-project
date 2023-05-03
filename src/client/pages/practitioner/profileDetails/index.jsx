@@ -16,15 +16,17 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-
+import { useSelector } from "react-redux";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import PractitionerServices from "./services";
 import { ProfileDetails } from "./profileDetails";
 import PropTypes from "prop-types";
+import { locales } from "@translations";
 
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
-import CustomAvaliablityDetails from "./avaliablity/custom/customAvaliablityDetails";
+import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
@@ -58,11 +60,48 @@ function a11yProps(index) {
 }
 
 const Practitioner = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [value, setValue] = React.useState(0);
-  const [isCustomDetailView, setCustomDetailView] = useState(true);
+  const [isCustomCreateView, setCustomCreateView] = useState(() => false);
+  const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  function renderOperationalView() {
+    if (isCustomCreateView) {
+      return <CreateCustomAvaliablity setCustomCreateView={setCustomCreateView} locationId={1} />;
+    } else if (customUpdateView.viewState) {
+      return (
+        <UpdateCustomAvaliablity
+          setCustomUpdateView={setCustomUpdateView}
+          customUpdateView={customUpdateView}
+          locationId={1}
+        />
+      );
+    } else {
+      return (
+        <>
+          <Box display="flex" sx={{ justifyContent: "end" }}>
+            <Button
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                },
+                marginBottom: "12px"
+              }}
+              onClick={() => setCustomCreateView(!isCustomCreateView)}
+            >
+              {locales[language].ADD_NEW}
+            </Button>
+          </Box>
+          <CustomAvaliablity setCustomUpdateView={setCustomUpdateView} />;
+        </>
+      );
+    }
+  }
   return (
     <>
       <Grid container spacing={2}>
@@ -118,7 +157,7 @@ const Practitioner = () => {
                     paddingLeft: "12px"
                   }}
                 >
-                  Locations
+                  {locales[language].LOCATIONS}
                 </Typography>
                 <Typography sx={{ marginRight: "12px" }}>3</Typography>
               </Box>
@@ -232,28 +271,7 @@ const Practitioner = () => {
                   <StandardAvaliablity />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
-                  <Box display="flex" sx={{ justifyContent: "end" }}>
-                    {isCustomDetailView && (
-                      <Button
-                        sx={{
-                          bgcolor: (theme) => theme.palette.button.main,
-                          color: (theme) => theme.palette.button.contrastText,
-                          "&:hover": {
-                            bgcolor: (theme) => theme.palette.button.main
-                          },
-                          marginBottom: "12px"
-                        }}
-                        onClick={() => setCustomDetailView(!isCustomDetailView)}
-                      >
-                        Add New
-                      </Button>
-                    )}
-                  </Box>
-                  {isCustomDetailView ? (
-                    <CustomAvaliablity />
-                  ) : (
-                    <CustomAvaliablityDetails setCustomDetailView={setCustomDetailView} />
-                  )}
+                  {renderOperationalView()}
                 </TabPanel>
               </Box>
             </Box>
