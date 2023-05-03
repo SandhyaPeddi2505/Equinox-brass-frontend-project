@@ -9,22 +9,26 @@ import {
   ListItemButton,
   ListItemText,
   Paper,
+  Switch,
   Tab,
   Tabs,
   TextField,
   Typography
 } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import InputAdornment from "@mui/material/InputAdornment";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
-import React, { useEffect, lazy } from "react";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
-import { useState } from "react";
-import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
-import { getDataBasedOnLocations, searchLocation } from "./../utility";
+import { useParams } from "react-router-dom";
+
 const ProfileDetails = lazy(() => import("./profileDetails"));
 
 const TabPanel = (props) => {

@@ -59,6 +59,10 @@ module.exports = {
     details: "/event-types/details/",
     register: "/event-types/register"
   },
+  locationDefault: {
+    AVAILABLE: "AVAILABLE",
+    UNAVAILABLE:"UNAVAILABLE"
+  },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
     REGISTER_MEMBER: "registerMember",
