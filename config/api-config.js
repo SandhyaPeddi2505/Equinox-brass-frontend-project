@@ -166,17 +166,17 @@ export const ROLES = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  }
+};
 
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
 
 export const LOCATIONS = {
   locationsList: (data) => {
@@ -216,6 +216,11 @@ export const EVENTTYPEEAPI = {
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
 
+export const SERVICES = {
+  addServices: (type) => {
+    return `${BASE_URI_LOCAL_TEST}/${type}`;
+  },
+};
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
     return `${BASE_URI_LOCAL_TEST}/technicians`;

@@ -19,6 +19,7 @@ import calendarReducers from "@redux/slices/calendarSlice";
 import locationsSlice from "@redux/slices/locations.slice";
 import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
+import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
 
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
@@ -40,6 +41,7 @@ export const reducers = combineReducers({
   locationDefultReducer: locationDefultReducers,
   [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
+  [REDUX_KEYS.SERVICES]: services,
   ...cycleAndBookableReducers
 });
 
