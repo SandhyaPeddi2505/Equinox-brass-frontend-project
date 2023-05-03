@@ -4,6 +4,8 @@ import TuneIcon from "@mui/icons-material/Tune";
 import SearchIcon from "@mui/icons-material/Search";
 import { REDUX_KEYS } from "@config/app-config";
 
+import CommonStyleConstants from "../CommonStyleConstants";
+
 import { isEmpty } from "lodash";
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
@@ -30,7 +32,7 @@ const GroupwiseCheckbox = (props) => {
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
- 
+
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
 
@@ -64,7 +66,7 @@ const GroupwiseCheckbox = (props) => {
   const [searchedValue, setSearchedValue] = useState("");
 
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
-  const [anchorEl, setAnchorEl] = useState(null);
+  const [anchorEl, setAnchorEl] = React.useState(null);
 
   const searchValue = (event) => {
     if (event) {
@@ -204,16 +206,14 @@ const GroupwiseCheckbox = (props) => {
       </Grid>
 
       <Box sx={{ position: "relative" }}>
-        <Grid container sx={{ height: "350px", overflow: "auto", mt: 2 }} spacing={3}>
+        <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
           {!isEmpty(checkBoxDataList) ? (
             checkBoxDataList?.map(({ id, groupName, subGroup }) => {
               return (
                 !isEmpty(subGroup) && (
                   <Grid item md={6} key={id}>
                     <FormGroup>
-                      <Typography sx={{ fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" }}>
-                        {groupName}
-                      </Typography>
+                      <Typography sx={CommonStyleConstants().checkBoxGroupName}>{groupName}</Typography>
                       {subGroup?.map(({ id, name, type, addOnIDs, complemIDs }) => {
                         const parentMapped =
                           props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
@@ -249,15 +249,7 @@ const GroupwiseCheckbox = (props) => {
         </Grid>
 
         {editState && (
-          <Toolbar
-            sx={{
-              justifyContent: "flex-end",
-              position: "absolute",
-              bottom: "0",
-              backgroundColor: "white",
-              width: "100%",
-            }}
-          >
+          <Toolbar sx={CommonStyleConstants().saveChangesButton}>
             <Button
               color="info"
               type="button"
