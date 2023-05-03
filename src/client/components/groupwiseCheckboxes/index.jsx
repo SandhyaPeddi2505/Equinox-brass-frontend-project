@@ -49,6 +49,7 @@ const GroupwiseCheckbox = (props) => {
           console.log("🖖 ~ file: index.jsx:31 ~ GroupwiseCheckbox ~ addOnsData: now: ", resp);
           // checkBoxInitData = resp;
           setCheckBoxDataListOrig(resp);
+          setMyData(resp);
           setCheckBoxDataList(resp);
         });
     } else {
