@@ -1,18 +1,18 @@
 import React from "react";
+import ServiceStyles from "../ServicesStyleConstants";
 import {
   Autocomplete,
+  Badge,
   Box,
+  Button,
   Link,
   List,
   ListItem,
   ListItemButton,
-  Typography,
-  TextField,
   Paper,
-  Badge,
-  Button
+  TextField,
+  Typography
 } from "@mui/material";
-import ServiceStyles from "./ServicesStyleConstants";
 
 const ServicesList = ({servicesListData}) => { 
   
@@ -60,5 +60,7 @@ const ServicesList = ({servicesListData}) => {
     </Paper>
   </Box>
 }
+
+
 
 export default ServicesList;

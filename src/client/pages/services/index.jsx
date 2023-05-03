@@ -1,3 +1,4 @@
+import React, { useState,useEffect, lazy } from "react";
 import {
   Autocomplete,
   Badge,
@@ -15,8 +16,13 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import {
+  fetchLocationTax,
+} from "@redux/slices/locationDefultSlice";
+import ServicesList from "./main/ServicesList";
+
 import AddOns from "@pages/services/main/AddOns";
 import ComplimentaryService from "@pages/services/main/ComplimentaryService";
 import PropTypes from "prop-types";
@@ -25,7 +31,6 @@ import ServiceMeta from "./main/ServiceMeta";
 import ServiceGroup from "./main/serviceGroup";
 import ServicesList from "./main/ServicesList";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
 
@@ -36,7 +41,8 @@ const Services = (props) => {
   const [name ,setGrpName] = useState({});
  
   useEffect(() => {
-    dispatch(getServiceGroups());
+      dispatch(getServiceGroups());
+      dispatch(fetchLocationTax());
   }, []);
 
   const getName = (n) => {

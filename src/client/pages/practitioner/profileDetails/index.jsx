@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import {
   Autocomplete,
   Avatar,
@@ -6,6 +5,8 @@ import {
   Box,
   Button,
   Chip,
+  FormControlLabel,
+  FormGroup,
   Grid,
   Link,
   List,
@@ -13,22 +14,22 @@ import {
   ListItemAvatar,
   ListItemButton,
   ListItemText,
-  Switch,
   Paper,
+  Switch,
   Tab,
   Tabs,
   TextField,
-  Typography,
-  FormGroup,
-  FormControlLabel
+  Typography
 } from "@mui/material";
+import React, { useState } from "react";
 
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
-import PractitionerServices from "./services";
-import { ProfileDetails } from "./profileDetails";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import PractitionerServices from "./services";
 import PropTypes from "prop-types";
+import { styleData } from "../practitionerStyles";
+
 const timeSlots = Array.from(new Array(24 * 2)).map(
   (_, index) => `${index < 20 ? "0" : ""}${Math.floor(index / 2)}:${index % 2 === 0 ? "00" : "30"}`
 );
@@ -84,13 +85,16 @@ const PractitionerEdit = () => {
               marginBottom: "15px"
             }}
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "50px" }}>
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px" }}>
               <List>
                 <ListItem>
                   <ListItemAvatar>
-                    <Avatar></Avatar>
+                    <Avatar sx={{ width: "60px", height: "55px", marginRight: "10px" }}></Avatar>
                   </ListItemAvatar>
-                  <ListItemText primary="Alley D'Souza" secondary="Employee ID - 01 3763" />
+                  <Box>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "4px" }}>Alley D'Souza</Typography>
+                    <Typography sx={{ fontWeight: "400" }}>Employee ID - 01 3763</Typography>
+                  </Box>
                 </ListItem>
               </List>
               <ArrowForwardIosOutlined sx={{ marginTop: "30px", marginRight: "30px" }} />
@@ -152,8 +156,8 @@ const PractitionerEdit = () => {
               />
             </List>
 
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+            <List>
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
@@ -168,9 +172,8 @@ const PractitionerEdit = () => {
                   Dallas Market Place
                 </ListItemButton>
               </ListItem>
-            </List>
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
@@ -185,9 +188,8 @@ const PractitionerEdit = () => {
                   Princeton
                 </ListItemButton>
               </ListItem>
-            </List>
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
-              <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+
+              <ListItem sx={styleData.searchItems}>
                 <ListItemButton
                   disablePadding
                   disableRipple
@@ -223,19 +225,16 @@ const PractitionerEdit = () => {
               <Box sx={{ width: "100%" }}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                   <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-                    <Tab label="Profile" {...a11yProps(0)} />
-                    <Tab label="Services" {...a11yProps(1)} />
-                    <Tab label="Standard Availability" {...a11yProps(2)} />
-                    <Tab label="Custom Availability" {...a11yProps(3)} />
+                    <Tab label="Services" {...a11yProps(0)} />
+                    <Tab label="Standard Availability" {...a11yProps(1)} />
+                    <Tab label="Custom Availability" {...a11yProps(2)} />
                   </Tabs>
                 </Box>
+
                 <TabPanel value={value} index={0}>
-                  <ProfileDetails />
-                </TabPanel>
-                <TabPanel value={value} index={1}>
                   <PractitionerServices />
                 </TabPanel>
-                <TabPanel value={value} index={2}>
+                <TabPanel value={value} index={1}>
                   Standard Availability
                 </TabPanel>
                 <TabPanel value={value} index={3}>
