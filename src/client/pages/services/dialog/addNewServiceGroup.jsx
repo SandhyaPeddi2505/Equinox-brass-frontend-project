@@ -1,63 +1,26 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
-import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
-import { styled } from "@mui/material/styles";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
-import IconButton from "@mui/material/IconButton";
-import CloseIcon from "@mui/icons-material/Close";
-import Typography from "@mui/material/Typography";
-import { Box, TextField, MenuItem } from "@mui/material";
+import {
+  Box,
+  TextField,
+  MenuItem,
+  Typography,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Dialog,
+  Paper,
+  Button,
+  ListItemIcon,
+  ListItemButton,
+  List
+} from "@mui/material";
+import CloseIcon from '@mui/icons-material/Close';
 import { useForm } from "react-hook-form";
 import TextFieldInput from "@components/textField";
-import List from "@mui/material/List";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
 import Icons from "@assets/images/icons";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { createServiceGroup, getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
-
-const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-  "& .MuiDialogContent-root": {
-    padding: theme.spacing(2)
-  },
-  "& .MuiDialogActions-root": {
-    padding: theme.spacing(1)
-  }
-}));
-
-function BootstrapDialogTitle(props) {
-  const { children, onClose, ...other } = props;
-
-  return (
-    <DialogTitle sx={{ m: 0, p: 2 }} {...other}>
-      {children}
-      {onClose ? (
-        <IconButton
-          aria-label="close"
-          onClick={onClose}
-          sx={{
-            position: "absolute",
-            right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500]
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      ) : null}
-    </DialogTitle>
-  );
-}
-
-BootstrapDialogTitle.propTypes = {
-  children: PropTypes.node,
-  onClose: PropTypes.func.isRequired
-};
 
 export default function ServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -115,23 +78,18 @@ export default function ServiceGroupDialog(props) {
 
   return (
     <>
-      <Dialog
-        aria-labelledby="customized-dialog-title"
-        open={open}
-        fullWidth
-        maxWidth="md"
-      >
-         <Paper variant="outlined" sx={{ margin: "24px" }}>
-          <Box sx={{display: "flex", justifyContent: "space-between"}}>
-          <DialogTitle
-            id="customized-dialog-title"
-            onClose={() => {
-              handleClose();
-            }}
-          >
-            Add New Service Group
-          </DialogTitle>
-          <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+      <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
+        <Paper variant="outlined" sx={{ margin: "24px" }}>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <DialogTitle
+              id="customized-dialog-title"
+              onClose={() => {
+                handleClose();
+              }}
+            >
+              Add New Service Group
+            </DialogTitle>
+            <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
           </Box>
           <hr></hr>
           <form onSubmit={handleSubmit(onSubmit)}>
@@ -227,19 +185,24 @@ export default function ServiceGroupDialog(props) {
               </TextField>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" autoFocus variant="contained"  sx={{
+              <Button
+                type="submit"
+                autoFocus
+                variant="contained"
+                sx={{
                   bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText, margin: "auto",
+                  color: (theme) => theme.palette.button.contrastText,
+                  margin: "auto",
                   "&:hover": {
                     bgcolor: (theme) => theme.palette.button.main
                   }
-                }}>
+                }}
+              >
                 Create Group
               </Button>
             </DialogActions>
           </form>
-         </Paper>
-        
+        </Paper>
       </Dialog>
     </>
   );

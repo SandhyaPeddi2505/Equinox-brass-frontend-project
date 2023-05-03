@@ -83,7 +83,8 @@ function ServiceGroup(props) {
                             {serviceGrp.name}
                           </Typography>
                           {serviceGrp.id === selectedGroupId ? (
-                            <EditOutlinedIcon sx={{height: "16px", width: "16px"}}
+                            <EditOutlinedIcon
+                              sx={{ height: "16px", width: "16px" }}
                               onClick={() => {
                                 openEditDialog(serviceGrp);
                               }}
