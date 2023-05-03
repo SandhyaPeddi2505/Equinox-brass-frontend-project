@@ -4,7 +4,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import SearchIcon from "@mui/icons-material/Search";
 import { REDUX_KEYS } from "@config/app-config";
 
-import { get, includes } from "lodash";
+import { isEmpty } from "lodash";
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 import {
@@ -31,18 +31,14 @@ const GroupwiseCheckbox = (props) => {
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
 
-  var checkBoxInitData;
-
   const [checkBoxDataListOrig, setCheckBoxDataListOrig] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
 
   useEffect(() => {
-
     if (!servicesData.length) {
       dispatch(getServicesData())
         .unwrap()
         .then((resp) => {
-
           setCheckBoxDataListOrig(resp);
           setServicesData(resp);
           setCheckBoxDataList(resp);
@@ -64,7 +60,6 @@ const GroupwiseCheckbox = (props) => {
     textEdge: "cap"
   };
 
-
   const [editState, setEditState] = useState(false);
   const [searchedValue, setSearchedValue] = useState("");
 
@@ -78,12 +73,11 @@ const GroupwiseCheckbox = (props) => {
       setSearchedValue(event.target.value);
       if (searchVal === "") {
         if (!selectedCheckBoxIDs.length) {
-          
           setCheckBoxDataList(checkBoxDataListOrig);
           return;
         } else {
           const newData = checkBoxDataListOrig.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
-          
+
           setCheckBoxDataList(newData);
           return;
         }
@@ -91,9 +85,8 @@ const GroupwiseCheckbox = (props) => {
 
       const newFilteredList = [];
 
-      // const loopData = selectedCheckBoxIDs.length ? checkBoxDataList : checkBoxInitData;
       const loopData = checkBoxDataList;
-     
+
       loopData.map((obj, idx) => {
         if (obj.groupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
@@ -113,14 +106,12 @@ const GroupwiseCheckbox = (props) => {
           if (selectedCheckBoxIDs.includes(data.id)) return newData.push(data);
         });
 
-        
         setCheckBoxDataList(newData.length ? newData : checkBoxDataListOrig);
       } else {
         setCheckBoxDataList(checkBoxDataListOrig);
       }
     }
   };
-
 
   useEffect(() => {
     searchValue();
@@ -148,7 +139,6 @@ const GroupwiseCheckbox = (props) => {
   };
 
   const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
-
 
   const handleFilterItemChecked = (chkID) => {
     setEditState(true);
@@ -203,7 +193,7 @@ const GroupwiseCheckbox = (props) => {
             "aria-labelledby": "basic-button"
           }}
         >
-          {checkBoxDataListOrig?.length &&
+          {isEmpty(checkBoxDataListOrig) &&
             checkBoxDataListOrig.map(({ id, groupName }) => {
               return (
                 <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
@@ -217,10 +207,10 @@ const GroupwiseCheckbox = (props) => {
 
       <Box sx={{ position: "relative" }}>
         <Grid container sx={{ height: "350px", overflow: "auto", mt: 2 }} spacing={3}>
-          {checkBoxDataList?.length > 0 ? (
+          {!isEmpty(checkBoxDataList) ? (
             checkBoxDataList?.map(({ id, groupName, subGroup }) => {
               return (
-                subGroup.length > 0 && (
+                !isEmpty(subGroup) && (
                   <Grid item md={6} key={id}>
                     <FormGroup>
                       <Typography sx={{ fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" }}>
