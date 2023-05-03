@@ -49,8 +49,8 @@ module.exports = {
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
   },
-  practitioner:{
-   details: '/practitioner/details'
+  practitioner: {
+    details: "/practitioner/details"
   },
   eventTypesRoutes: {
     root: "/event-types/",
@@ -75,9 +75,9 @@ module.exports = {
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
-    SERVICE_GROUP:"serviceGroupDetails",
-    SERVICE_DETAILS:"serviceDetails",
-    SERVICES:"services"
+    SERVICE_GROUP: "serviceGroupDetails",
+    SERVICE_DETAILS: "serviceDetails",
+    SERVICES: "services"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

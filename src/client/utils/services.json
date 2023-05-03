@@ -2,11 +2,11 @@
   {
     "id": 1,
     "groupName": "BodyWork",
-    "subGroup": [ 
+    "subGroup": [
       { "id": 1, "name": "Chiro", "type": "regular" },
       { "id": 2, "name": "Facial", "type": "addOn" },
       { "id": 3, "name": "Waxing", "type": "addOn" },
-      { "id": 4, "name": "Msg", "type": "regular"}
+      { "id": 4, "name": "Msg", "type": "regular" }
     ]
   },
   {

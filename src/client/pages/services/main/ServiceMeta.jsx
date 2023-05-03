@@ -29,7 +29,6 @@ const ServiceMeta = (props) => {
   };
 
   const saveAddOnsData = (data) => {
-    console.log("🖖 ~ file: ServiceMeta.jsx:31 ~ saveAddOnsData ~ data:", data);
     dispatch(addServicesData(data));
   };
 
@@ -65,23 +64,22 @@ const ServiceMeta = (props) => {
               <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
-                currentDataID={1}
-                selectedDataIDs={[6, 10]}
+                type="addOn"
+                currentDataID={3}
+                selectedDataIDs={[8, 10]}
               />
             </TabPanel>
             <TabPanel value="4">
-            <GroupwiseCheckBoxes
+              <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
-                currentDataID={2}
+                type="regular"
+                currentDataID={1}
                 selectedDataIDs={[5]}
               />
             </TabPanel>
           </TabContext>
         </Box>
-        {/* <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        </Typography> */}
       </Paper>
     </Box>
   );

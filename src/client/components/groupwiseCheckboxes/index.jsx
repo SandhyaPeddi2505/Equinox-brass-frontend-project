@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import TuneIcon from "@mui/icons-material/Tune";
 import SearchIcon from "@mui/icons-material/Search";
-import { get, includes } from "lodash";
+import { REDUX_KEYS } from "@config/app-config";
+
+import { isEmpty } from "lodash";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 import {
   Button,
@@ -21,8 +24,30 @@ import {
 
 import { locales } from "@translations";
 const GroupwiseCheckbox = (props) => {
+  const dispatch = useDispatch();
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
+
+  const [checkBoxDataListOrig, setCheckBoxDataListOrig] = useState(servicesData);
+  const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
+
+  useEffect(() => {
+    if (!servicesData.length) {
+      dispatch(getServicesData())
+        .unwrap()
+        .then((resp) => {
+          setCheckBoxDataListOrig(resp);
+          setServicesData(resp);
+          setCheckBoxDataList(resp);
+        });
+    } else {
+      setCheckBoxDataList(servicesData);
+      setCheckBoxDataListOrig(servicesData);
+    }
+  }, []);
 
   const checkBoxLabel = {
     fontWeight: "400",
@@ -35,12 +60,7 @@ const GroupwiseCheckbox = (props) => {
     textEdge: "cap"
   };
 
-  const checkBoxInitData = props.checkBoxData.slice();
-  // const allBackendDataIDs = [props.currentDataID, ...props.selectedDataIDs];
-  console.log("🖖 ~ file: index.jsx:40 ~ GroupwiseCheckbox ~ allBackendDataIDs:", props.selectedDataIDs);
-
   const [editState, setEditState] = useState(false);
-  const [checkBoxDataList, setCheckBoxDataList] = useState(checkBoxInitData);
   const [searchedValue, setSearchedValue] = useState("");
 
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
@@ -53,10 +73,11 @@ const GroupwiseCheckbox = (props) => {
       setSearchedValue(event.target.value);
       if (searchVal === "") {
         if (!selectedCheckBoxIDs.length) {
-          setCheckBoxDataList(checkBoxInitData);
+          setCheckBoxDataList(checkBoxDataListOrig);
           return;
         } else {
-          const newData = checkBoxInitData.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
+          const newData = checkBoxDataListOrig.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
+
           setCheckBoxDataList(newData);
           return;
         }
@@ -64,7 +85,8 @@ const GroupwiseCheckbox = (props) => {
 
       const newFilteredList = [];
 
-      const loopData = selectedCheckBoxIDs.length ? checkBoxDataList : checkBoxInitData;
+      const loopData = checkBoxDataList;
+
       loopData.map((obj, idx) => {
         if (obj.groupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
@@ -75,29 +97,23 @@ const GroupwiseCheckbox = (props) => {
           }
         }
       });
-      console.log("🖖 ~ file: index.jsx:143 ~ searchValue ~ newFilteredList:", newFilteredList);
 
       setCheckBoxDataList(newFilteredList);
     } else {
       if (selectedCheckBoxIDs.length) {
         const newData = [];
-        checkBoxInitData.map((data, idx) => {
+        checkBoxDataListOrig.map((data, idx) => {
           if (selectedCheckBoxIDs.includes(data.id)) return newData.push(data);
         });
 
-        setCheckBoxDataList(newData.length ? newData : checkBoxInitData);
+        setCheckBoxDataList(newData.length ? newData : checkBoxDataListOrig);
       } else {
-        setCheckBoxDataList(checkBoxInitData);
+        setCheckBoxDataList(checkBoxDataListOrig);
       }
     }
   };
 
-  // useEffect(() => {
-  //   console.log("🖖 From UseEffect: checkBoxDataList:", checkBoxDataList);
-  // }, [checkBoxDataList]);
-
   useEffect(() => {
-    // console.log("🖖 UseEffect: selectedCheckBoxIDs:", selectedCheckBoxIDs);
     searchValue();
   }, [selectedCheckBoxIDs]);
 
@@ -122,7 +138,7 @@ const GroupwiseCheckbox = (props) => {
     });
   };
 
-  const [checkedItems, setCheckedItems] = useState([]);
+  const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
 
   const handleFilterItemChecked = (chkID) => {
     setEditState(true);
@@ -138,7 +154,6 @@ const GroupwiseCheckbox = (props) => {
   // *** SAVE CHANGES CLICKED
   const handleSave = () => {
     props.saveCheckBoxData(checkedItems);
-    console.log("checkedItems", checkedItems);
   };
 
   return (
@@ -146,7 +161,7 @@ const GroupwiseCheckbox = (props) => {
       <Grid container direction="row" justifyContent="space-between" alignItems="center">
         <TextField
           size="small"
-          placeholder="Search"
+          placeholder={locales[language].SEARCH}
           sx={{ justifyContent: "end" }}
           label={locales[language].SEARCH}
           onChange={searchValue}
@@ -167,7 +182,7 @@ const GroupwiseCheckbox = (props) => {
           aria-expanded={filterVisibleState ? "true" : undefined}
           onClick={showHideFilter}
         >
-          Filter <TuneIcon sx={{ ml: 2 }} />
+          {locales[language].FILTER} <TuneIcon sx={{ ml: 2 }} />
         </Button>
         <Menu
           id="basic-menu"
@@ -178,8 +193,8 @@ const GroupwiseCheckbox = (props) => {
             "aria-labelledby": "basic-button"
           }}
         >
-          {checkBoxInitData?.length &&
-            checkBoxInitData.map(({ id, groupName }) => {
+          {isEmpty(checkBoxDataListOrig) &&
+            checkBoxDataListOrig.map(({ id, groupName }) => {
               return (
                 <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
                   <Checkbox checked={selectedCheckBoxIDs.includes(id)} />
@@ -190,27 +205,32 @@ const GroupwiseCheckbox = (props) => {
         </Menu>
       </Grid>
 
-      <Box>
-        <Grid container spacing={3} sx={{ mt: 2 }}>
-          {checkBoxDataList.length > 0 ? (
-            checkBoxDataList.map(({ id, groupName, subGroup }) => {
+      <Box sx={{ position: "relative" }}>
+        <Grid container sx={{ height: "350px", overflow: "auto", mt: 2 }} spacing={3}>
+          {!isEmpty(checkBoxDataList) ? (
+            checkBoxDataList?.map(({ id, groupName, subGroup }) => {
               return (
-                subGroup.length > 0 && (
+                !isEmpty(subGroup) && (
                   <Grid item md={6} key={id}>
                     <FormGroup>
                       <Typography sx={{ fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" }}>
                         {groupName}
                       </Typography>
-                      {subGroup?.map(({ id, name }) => {
+                      {subGroup?.map(({ id, name, type, addOnIDs, complemIDs }) => {
+                        const parentMapped =
+                          props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
+
                         return (
-                          props.currentDataID !== id && (
+                          type === props.type &&
+                          props.currentDataID !== id &&
+                          !parentMapped && (
                             <FormControlLabel
                               key={id}
                               sx={{ checkBoxLabel }}
                               control={
                                 <Checkbox
                                   onChange={() => handleFilterItemChecked(id)}
-                                  checked={props.selectedDataIDs.includes(id) ? "checked" : ""}
+                                  checked={checkedItems.includes(id)}
                                 />
                               }
                               label={name}
@@ -225,35 +245,42 @@ const GroupwiseCheckbox = (props) => {
             })
           ) : (
             <Grid item md={12} alignItems="center">
-              No Data
+              {locales[language].NO_DATA}
             </Grid>
           )}
         </Grid>
-        <Grid>
-          {editState && (
-            <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
-              <Button
-                color="info"
-                type="button"
-                onClick={() => {
-                  setEditState(false);
-                }}
-              >
-                {locales[language].CANCEL}
-              </Button>
-              <Button
-                color="info"
-                variant="outlined"
-                onClick={() => handleSave()}
-                sx={{
-                  ml: 2
-                }}
-              >
-                {locales[language].SAVE_CHANGES}
-              </Button>
-            </Toolbar>
-          )}
-        </Grid>
+
+        {editState && (
+          <Toolbar
+            sx={{
+              justifyContent: "flex-end",
+              position: "absolute",
+              bottom: "0",
+              backgroundColor: "white",
+              width: "100%"
+            }}
+          >
+            <Button
+              color="info"
+              type="button"
+              onClick={() => {
+                setEditState(false);
+              }}
+            >
+              {locales[language].CANCEL}
+            </Button>
+            <Button
+              color="info"
+              variant="outlined"
+              onClick={() => handleSave()}
+              sx={{
+                ml: 2
+              }}
+            >
+              {locales[language].SAVE_CHANGES}
+            </Button>
+          </Toolbar>
+        )}
       </Box>
     </>
   );
