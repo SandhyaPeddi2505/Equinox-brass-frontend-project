@@ -73,7 +73,7 @@ export const services = "/services";
 
 // PRCTITIONER
 export const practitioner = "/practitioner";
-export const practitionerMain = `${practitioner}/details`;
+export const practitionerMain = `${practitioner}/details/:employeeId`;
 
 // LOCATIONS
 export const locations = "/locations";
