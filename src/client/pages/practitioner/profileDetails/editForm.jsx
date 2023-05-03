@@ -1,15 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import {
-  Button,
-  Box,
-  Container,
-  Grid,
-  DialogActions,
-  DialogContent,
-  TextField,
-  Typography
-} from "@mui/material";
+import { Button, Box, Container, Grid, DialogActions, DialogContent, TextField, Typography } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { useDispatch } from "react-redux";
@@ -19,6 +10,7 @@ import { showSnackBar } from "@redux/slices/global";
 
 const details = (props) => {
   const dispatch = useDispatch();
+  const { technicianDetails } = props;
   const {
     handleSubmit,
     control,
@@ -26,28 +18,28 @@ const details = (props) => {
     formState: { errors }
   } = useForm({
     defaultValues: {
-      technicianName: props?.technicianDetails?.technicianName,
-      technicianLastName: props?.technicianDetails?.technicianLastName,
-      phone: props?.technicianDetails?.phone,
-      email: props?.technicianDetails?.email,
-      alternatePhone: props?.technicianDetails?.alternatePhone,
-      alternateEmail: props?.technicianDetails?.alternateEmail,
-      gender: props?.technicianDetails?.gender,
-      joiningDate: props?.technicianDetails?.joiningDate,
-      licence: props?.technicianDetails?.licence,
-      manager: props?.technicianDetails?.manager
+      technicianName: technicianDetails?.technicianName || "",
+      technicianLastName: technicianDetails?.technicianLastName || "",
+      phone: technicianDetails?.phone || "",
+      email: technicianDetails?.email || "",
+      alternatePhone: technicianDetails?.alternatePhone || "",
+      alternateEmail: technicianDetails?.alternateEmail || "",
+      gender: technicianDetails?.gender || "",
+      joiningDate: technicianDetails?.joiningDate || "",
+      licence: technicianDetails?.licence || "",
+      manager: technicianDetails?.manager || ""
     },
     values: {
-      technicianName: props?.technicianDetails?.technicianName,
-      technicianLastName: props?.technicianDetails?.technicianLastName,
-      phone: props?.technicianDetails?.phone,
-      email: props?.technicianDetails?.email,
-      alternatePhone: props?.technicianDetails?.alternatePhone,
-      alternateEmail: props?.technicianDetails?.alternateEmail,
-      gender: props?.technicianDetails?.gender,
-      joiningDate: props?.technicianDetails?.joiningDate,
-      licence: props?.technicianDetails?.licence,
-      manager: props?.technicianDetails?.manager
+      technicianName: technicianDetails?.technicianName || "",
+      technicianLastName: technicianDetails?.technicianLastName || "",
+      phone: technicianDetails?.phone || "",
+      email: technicianDetails?.email || "",
+      alternatePhone: technicianDetails?.alternatePhone || "",
+      alternateEmail: technicianDetails?.alternateEmail || "",
+      gender: technicianDetails?.gender || "",
+      joiningDate: technicianDetails?.joiningDate || "",
+      licence: technicianDetails?.licence || "",
+      manager: technicianDetails?.manager || ""
     }
   });
   const onSubmit = (data) => {

@@ -1,5 +1,4 @@
 import {
-  Autocomplete,
   Avatar,
   Box,
   Grid,
@@ -15,34 +14,17 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-<<<<<<< HEAD
-import React, { lazy, useEffect, useState } from "react";
-import { getDataBasedOnLocations, searchLocation } from "./../utility";
-import { useDispatch, useSelector } from "react-redux";
-
-=======
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
->>>>>>> 9731326eb3c036a51f907880f810c1e41dcd0cea
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
-import AttachMoneyIcon from "@mui/icons-material/Search";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import InputAdornment from "@mui/material/InputAdornment";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
-<<<<<<< HEAD
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
-import { useParams } from "react-router-dom";
-
-=======
 import React, { useEffect, lazy } from "react";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useState } from "react";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
->>>>>>> 9731326eb3c036a51f907880f810c1e41dcd0cea
 const ProfileDetails = lazy(() => import("./profileDetails"));
 
 const TabPanel = (props) => {
@@ -77,12 +59,12 @@ function a11yProps(index) {
 }
 
 const PractitionerEdit = () => {
-  const [value, setValue] = React.useState(0);
+  const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);
   const dispatch = useDispatch();
   const [technicianDetails, setTechnicianDetails] = useState({});
-  const [searchedValue, setsearchedValue] = useState("");
+  const [searchedValue, setSearchedValue] = useState("");
   const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
   const { employeeId } = useParams();
   useEffect(() => {
@@ -95,7 +77,7 @@ const PractitionerEdit = () => {
   }, []);
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    setTab(newValue);
   };
 
   const getLocation = (e) => {
@@ -105,7 +87,7 @@ const PractitionerEdit = () => {
     setEmployeeDetails(!employeeDetails);
   };
   const searchValue = (event) => {
-    searchLocation(event, technicianDetails, setsearchedValue, setFilteredList);
+    searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
   };
   const locationsList = () => {
     if (filteredList?.length > 0) {
@@ -243,19 +225,19 @@ const PractitionerEdit = () => {
               <Box>
                 <Box sx={{ width: "100%" }}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                    <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+                    <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
                       <Tab label="Services" {...a11yProps(0)} />
                       <Tab label="Standard Availability" {...a11yProps(1)} />
                       <Tab label="Custom Availability" {...a11yProps(2)} />
                     </Tabs>
                   </Box>
-                  <TabPanel value={value} index={0}>
+                  <TabPanel value={tab} index={0}>
                     <PractitionerServices />
                   </TabPanel>
-                  <TabPanel value={value} index={1}>
+                  <TabPanel value={tab} index={1}>
                     Standard Availability
                   </TabPanel>
-                  <TabPanel value={value} index={2}>
+                  <TabPanel value={tab} index={2}>
                     Custom Availability
                   </TabPanel>
                 </Box>

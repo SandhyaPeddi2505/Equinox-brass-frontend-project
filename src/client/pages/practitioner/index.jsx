@@ -11,7 +11,7 @@ import { filterTechnicianList, columnsData } from "./utility";
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
-  const [technicianList, settechnicianList] = useState([]);
+  const [technicianList, setTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
   const dispatch = useDispatch();
@@ -19,7 +19,7 @@ const index = () => {
     dispatch(getAllTechnicians())
       .unwrap()
       .then((response) => {
-        settechnicianList(response);
+        setTechnicianList(response);
       });
   }, []);
   const navigate = useNavigate();
