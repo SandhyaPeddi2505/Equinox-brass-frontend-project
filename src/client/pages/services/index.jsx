@@ -29,7 +29,6 @@ import PropTypes from "prop-types";
 import { REDUX_KEYS } from "@config/app-config";
 import ServiceMeta from "./main/ServiceMeta";
 import ServiceGroup from "./main/serviceGroup";
-import ServicesList from "./main/ServicesList";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
