@@ -19,7 +19,6 @@ function ServiceGroup(props) {
   const [editData, setEditData] = useState({});
   const [selectedGroupId, setSelectedGroupId] = useState();
 
-
   useEffect(() => {
     dispatch(getServiceGroups());
   }, []);
@@ -46,6 +45,7 @@ function ServiceGroup(props) {
     <>
       <Box sx={{ display: "flex", marginBottom: "18px" }}>
         <Tabs
+          value={false}
           variant="scrollable"
           scrollButtons
           aria-label="visible arrows tabs example"
@@ -62,7 +62,7 @@ function ServiceGroup(props) {
           {serviceData.length &&
             serviceData.map((serviceGrp, index) => {
               return Icons.map((item, index) => {
-                if (item.name == serviceGrp.iconUrl) {
+                if (item.name === serviceGrp.iconUrl) {
                   return (
                     <Tab
                       onClick={() => {
@@ -71,12 +71,11 @@ function ServiceGroup(props) {
                       sx={{
                         minWidth: "40px",
                         border: 0,
-                        borderColor: (theme) => theme.palette.button.main,
+                        borderColor: (theme) => theme.palette.button.active,
                         borderRadius: "4px",
                         marginRight: "8px",
                         bgcolor: (theme) => theme.palette.button.active
                       }}
-                      key={index}
                       icon={
                         <Box sx={{ display: "flex" }}>
                           <img src={item.url} alt="no-icon" />

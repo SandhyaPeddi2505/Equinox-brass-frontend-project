@@ -89,7 +89,6 @@ export default function EditServiceGroupDialog(props) {
             type: "success"
           })
         );
-
         dispatch(getServiceGroups());
         handleClickClose();
         handleClose();
@@ -121,6 +120,7 @@ export default function EditServiceGroupDialog(props) {
     setValue("name", editdata.name);
     setValue("description", editdata.description);
     setDelID(editdata.id);
+    setIconName(editdata.iconUrl);
   }, [editdata]);
 
   const selectIcon = (name, url) => {
@@ -136,6 +136,8 @@ export default function EditServiceGroupDialog(props) {
 
   const onSubmit = (data) => {
     const serviceGroupData = { ...editdata, ...data, iconUrl: iconName, isActive: true };
+    console.log('✅ serviceGroupData    ', serviceGroupData)
+    
     dispatch(updateServiceGroup(serviceGroupData))
       .unwrap()
       .then((resp) => {
@@ -265,3 +267,4 @@ export default function EditServiceGroupDialog(props) {
     </div>
   );
 }
+
