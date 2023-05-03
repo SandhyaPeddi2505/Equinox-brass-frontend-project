@@ -1,18 +1,19 @@
-import React from "react";
 import {
   Autocomplete,
+  Badge,
   Box,
+  Button,
   Link,
   List,
   ListItem,
   ListItemButton,
-  Typography,
-  TextField,
   Paper,
-  Badge,
-  Button
+  TextField,
+  Typography
 } from "@mui/material";
-import ServiceStyles from "./ServicesStyleConstants";
+
+import React from "react";
+import ServiceStyles from "../ServicesStyleConstants";
 
 const ServicesList = ({ servicesListData }) => {
   return (
@@ -32,7 +33,7 @@ const ServicesList = ({ servicesListData }) => {
             id="servicesAutoComplete"
             sx={ServiceStyles().serviceAutoComplete}
             disableClearable
-            //options={servicesListData}
+            options={servicesListData}
             renderInput={(params) => (
               <TextField
                 {...params}

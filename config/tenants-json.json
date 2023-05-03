@@ -58,7 +58,8 @@
       "dark": {
         "main": "#000",
         "contrastText": "#FFF"
-      }
+      }, 
+      "isLocationDefault":false
     }
   },
   "EQUINOX": {
@@ -114,7 +115,8 @@
       "background": {
         "paper": "#121212",
         "default": "#000"
-      }
+      }, 
+      "isLocationDefault":false
     }
   }
 }
