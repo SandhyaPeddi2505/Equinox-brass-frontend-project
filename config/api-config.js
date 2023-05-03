@@ -215,3 +215,12 @@ export const EVENTTYPEEAPI = {
   edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
+
+export const TECHNICIANS = {
+  getTechniciansData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/technicians`;
+  },
+  getTechniciansDetails :()=> {
+    return `${BASE_URI_LOCAL_TEST}/technicianDetails`
+  }
+};
