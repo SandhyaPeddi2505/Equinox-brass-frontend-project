@@ -116,16 +116,12 @@ export const createServiceGroup = createAsyncThunk("createServiceGroup",(data)=>
 });
 
 export const updateServiceGroup = createAsyncThunk("updateServiceGroup", (data) => {
-  console.log('✅ data from submit edit   ', data)
-  
   return apiCall({ url: SERVICEGROUP.updateServiceGroup(data.id), method: "PUT", data }).then((response) => {
     return response;
   });
 });
 
 export const deleteServiceGroup = createAsyncThunk("deleteServiceGroup", (id) => {
-  console.log('✅ id from delete grp   ', id)
-  
   return apiCall({ url: SERVICEGROUP.deleteServiceGroup(id), method: "DELETE" }).then((response) => {
     return response;
   });

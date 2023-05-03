@@ -27,7 +27,7 @@ module.exports = {
     locationCreated: "Location Created Successfully!",
     locationUpdated: "Location Updated Successfully!",
     locationDeleted: "Location Deleted Successfully!",
-    userDeleted: "User Deleted Successfully!"
+    userDeleted: "User Deleted Successfully!",
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"

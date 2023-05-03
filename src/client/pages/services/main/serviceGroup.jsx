@@ -9,6 +9,9 @@ import Icons from "@assets/images/icons";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import EditServiceGroupDialog from "../dialog/editServiceGroup";
+import { get } from "lodash";
+import { locales } from "@translations";
+import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
   const { getname } = props;
@@ -18,13 +21,15 @@ function ServiceGroup(props) {
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
   const [selectedGroupId, setSelectedGroupId] = useState();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   useEffect(() => {
     dispatch(getServiceGroups());
   }, []);
 
   useEffect(() => {
-    setSelectedGroupId(serviceData[0]?.id);
+    setSelectedGroupId(get(serviceData[0], "id"));
   }, [serviceData]);
 
   const handleClickOpen = () => {
@@ -59,7 +64,12 @@ function ServiceGroup(props) {
             }
           }}
         >
-          {serviceData.length &&
+          {serviceData.length === 0 ? (
+            <Typography variant="body2" sx={{ padding: "0 26px" }}>
+              {locales[language].GROUPS_NOT_AVAILABLES}
+            </Typography>
+          ) : (
+            serviceData.length &&
             serviceData.map((serviceGrp, index) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconUrl) {
@@ -68,14 +78,11 @@ function ServiceGroup(props) {
                       onClick={() => {
                         getGroupData(serviceGrp.name, serviceGrp.id);
                       }}
-                      sx={{
-                        minWidth: "40px",
-                        border: 1,
-                        borderColor: (theme) => theme.palette.primary.main,
-                        borderRadius: "4px",
-                        marginRight: "8px",
-                        bgcolor: (theme) => theme.palette.button.active
-                      }}
+                      sx={
+                        selectedGroupId === serviceGrp.id
+                          ? ServiceStyles().activeServiceGroup
+                          : ServiceStyles().deactiveServiceGroup
+                      }
                       icon={
                         <Box sx={{ display: "flex" }}>
                           <img src={item.url} alt="no-icon" />
@@ -97,7 +104,8 @@ function ServiceGroup(props) {
                   );
                 }
               });
-            })}
+            })
+          )}
         </Tabs>
         <Button
           type="submit"
@@ -113,7 +121,7 @@ function ServiceGroup(props) {
           }}
           onClick={handleClickOpen}
         >
-          + Add new service group
+          + {locales[language].ADD_NEW_SERVICE_GROUP}
         </Button>
       </Box>
       <ServiceGroupDialog open={open} setopen={setOpen}></ServiceGroupDialog>

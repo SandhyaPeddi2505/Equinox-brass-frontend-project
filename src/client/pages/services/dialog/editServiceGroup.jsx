@@ -10,20 +10,24 @@ import {
   DialogContent,
   DialogActions,
   List,
+  Typography,
   ListItemButton,
-  ListItemIcon,
+  ListItemIcon
 } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
 import TextFieldInput from "@components/textField";
 import Icons from "@assets/images/icons";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { updateServiceGroup } from "@redux/slices/serviceGroup";
 import DeleteIcon from "@mui/icons-material/Delete";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import { deleteServiceGroup } from "@redux/slices/serviceGroup";
+import ServiceStyles from "../ServicesStyleConstants";
+import { isUndefined } from "lodash";
+import { locales } from "@translations";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -34,6 +38,8 @@ export default function EditServiceGroupDialog(props) {
       description: ""
     }
   });
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   const [imgValue, setImgValue] = useState(undefined);
   const [iconName, setIconName] = useState("");
@@ -48,7 +54,7 @@ export default function EditServiceGroupDialog(props) {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Service Group Deleted Successfully",
+            message: locales[language].SERVICE_GROUP_DELETED,
             type: "success"
           })
         );
@@ -105,7 +111,7 @@ export default function EditServiceGroupDialog(props) {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Service Group Updated Successfully",
+            message: locales[language].SERVICE_GROUP_UPDATED,
             type: "success"
           })
         );
@@ -125,7 +131,6 @@ export default function EditServiceGroupDialog(props) {
         dispatch(getServiceGroups());
       });
   };
-
   return (
     <>
       <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
@@ -137,7 +142,7 @@ export default function EditServiceGroupDialog(props) {
                 handleClose();
               }}
             >
-              Edit Service Group{" "}
+              {locales[language].EDIT_SERVICE_GROUP}
               <DeleteIcon
                 sx={{ height: "16px", width: "16px", marginTop: "4px", marginLeft: "4px" }}
                 onClick={oepnDeleteDialog}
@@ -155,7 +160,7 @@ export default function EditServiceGroupDialog(props) {
                   type={"text"}
                   control={control}
                   id="name"
-                  label={"Service Group Name"}
+                  label={locales[language].SERVICE_GROUP_NAME}
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
@@ -167,7 +172,7 @@ export default function EditServiceGroupDialog(props) {
                   type={"text"}
                   control={control}
                   id="description"
-                  label={"Description"}
+                  label={locales[language].DESCRIPTION}
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
@@ -180,20 +185,22 @@ export default function EditServiceGroupDialog(props) {
                 control={control}
                 defaultValue=""
                 fullWidth
-                label="Select Group Icon"
+                label={locales[language].SELECT_GROUP_ICON}
                 InputProps={{
-                  startAdornment:
-                    imgValue === undefined ? (
-                      Icons.map((item) => {
-                        if (item.name === editdata.iconUrl) {
-                          return <img src={item.url} alt="bodywork-icon" width="auto" height="24" />;
-                        }
-                      })
-                    ) : (
-                      <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
-                    )
+                  startAdornment: isUndefined(imgValue) ? (
+                    Icons.map((item) => {
+                      if (item.name === editdata.iconUrl) {
+                        return <img src={item.url} alt="bodywork-icon" width="auto" height="24" />;
+                      }
+                    })
+                  ) : (
+                    <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
+                  )
                 }}
               >
+                <Typography variant="body2" sx={{ padding: "0 26px" }}>
+                  {locales[language].ICONS_SELECT_MESSAGE}
+                </Typography>
                 <MenuItem
                   sx={{
                     padding: "0 26px",
@@ -241,22 +248,9 @@ export default function EditServiceGroupDialog(props) {
                 </MenuItem>
               </TextField>
             </DialogContent>
-
             <DialogActions>
-              <Button
-                type="submit"
-                autoFocus
-                variant="contained"
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  margin: "auto",
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  }
-                }}
-              >
-                Create Group
+              <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                {locales[language].UPDATE_GROUP}
               </Button>
             </DialogActions>
           </form>
@@ -264,7 +258,7 @@ export default function EditServiceGroupDialog(props) {
       </Dialog>
       <ConfirmDialog open={isOpen} onClose={handleClickClose} onSave={() => handleDelete(delID)}>
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          Delete the Service Group
+          {locales[language].DELETE_RECORD}
         </Box>
       </ConfirmDialog>
     </>

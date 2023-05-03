@@ -14,17 +14,23 @@ import {
   ListItemButton,
   List
 } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
 import TextFieldInput from "@components/textField";
 import Icons from "@assets/images/icons";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { createServiceGroup, getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
+import ServiceStyles from "../ServicesStyleConstants";
+import { isUndefined } from "lodash";
+import { locales } from "@translations";
 
 export default function ServiceGroupDialog(props) {
   const dispatch = useDispatch();
   const { open, setopen } = props;
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
@@ -55,7 +61,7 @@ export default function ServiceGroupDialog(props) {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Service Group Created Successfully",
+            message: locales[language].SERVICE_GROUP_CREATED,
             type: "success"
           })
         );
@@ -87,7 +93,7 @@ export default function ServiceGroupDialog(props) {
                 handleClose();
               }}
             >
-              Add New Service Group
+              {locales[language].ADD_NEW_SERVICE_GROUP}
             </DialogTitle>
             <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
           </Box>
@@ -100,7 +106,7 @@ export default function ServiceGroupDialog(props) {
                   type={"text"}
                   control={control}
                   id="name"
-                  label={"Service Group Name"}
+                  label={locales[language].SERVICE_GROUP_NAME}
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
@@ -112,7 +118,7 @@ export default function ServiceGroupDialog(props) {
                   type={"text"}
                   control={control}
                   id="description"
-                  label={"Description"}
+                  label={locales[language].DESCRIPTION}
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
@@ -125,14 +131,17 @@ export default function ServiceGroupDialog(props) {
                 control={control}
                 defaultValue=""
                 fullWidth
-                label="Select Group Icon"
+                label={locales[language].SELECT_GROUP_ICON}
                 InputProps={{
-                  startAdornment:
-                    imgValue === undefined ? "" : <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
+                  startAdornment: isUndefined(imgValue) ? (
+                    ""
+                  ) : (
+                    <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
+                  )
                 }}
               >
                 <Typography variant="body2" sx={{ padding: "0 26px" }}>
-                  Scroll through the available icons to find one that fits your needs.
+                  {locales[language].ICONS_SELECT_MESSAGE}
                 </Typography>
                 <MenuItem
                   sx={{
@@ -185,20 +194,8 @@ export default function ServiceGroupDialog(props) {
               </TextField>
             </DialogContent>
             <DialogActions>
-              <Button
-                type="submit"
-                autoFocus
-                variant="contained"
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  margin: "auto",
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  }
-                }}
-              >
-                Create Group
+              <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                {locales[language].CREATE_GROUP}
               </Button>
             </DialogActions>
           </form>
