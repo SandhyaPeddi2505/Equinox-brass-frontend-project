@@ -87,9 +87,7 @@ const GroupwiseCheckbox = (props) => {
 
       const newFilteredList = [];
 
-      const loopData = checkBoxDataList;
-
-      loopData.map((obj, idx) => {
+      checkBoxDataList.map((obj, idx) => {
         if (obj.groupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
         } else {
