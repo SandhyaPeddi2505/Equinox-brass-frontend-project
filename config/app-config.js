@@ -29,7 +29,8 @@ module.exports = {
     locationDeleted: "Location Deleted Successfully!",
     userDeleted: "User Deleted Successfully!",
     avaiablityCreated: "Avaiablity Created Successfully",
-    genericDelete: "Deleted Successfully!"
+    genericDelete: "Deleted Successfully!",
+    employeeDetailsUpdate: "Employee Details Updated Successfully!"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -61,6 +62,10 @@ module.exports = {
     details: "/event-types/details/",
     register: "/event-types/register"
   },
+  locationDefault: {
+    AVAILABLE: "AVAILABLE",
+    UNAVAILABLE: "UNAVAILABLE"
+  },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
     REGISTER_MEMBER: "registerMember",
@@ -79,7 +84,8 @@ module.exports = {
     LOCATIONS: "locationsSlice",
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
-    CUSTOM_AVAIABLITY: "customAvaiablity"
+    CUSTOM_AVAIABLITY: "customAvaiablity",
+    TECHNICIANS: "technicians"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
