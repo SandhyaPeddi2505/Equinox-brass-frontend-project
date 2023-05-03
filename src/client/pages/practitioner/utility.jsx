@@ -1,9 +1,9 @@
+// get data for selected location
 export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => {
   const locations = technicianDetails?.locations || [];
   let locationObject = {};
   if (locations.length > 0) {
     locations.filter((loc) => {
-      console.log(String(loc.id), selectedLocation);
       if (String(loc.id) === String(selectedLocation)) {
         locationObject = loc;
       }
@@ -12,6 +12,7 @@ export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => 
   return locationObject;
 };
 
+// method to filter technicians list based on name and ID
 export const filterTechnicianList = (event, setsearchedValue, setFilteredList, technicianList) => {
   const searchVal = event.target.value;
   setsearchedValue(event.target.value);
@@ -44,11 +45,11 @@ export const columnsData = [
   { field: "location", headerName: "Location", width: 300 }
 ];
 
+// Search location method
 export const searchLocation = (event, technicianDetails, setsearchedValue, setFilteredList) => {
   const searchVal = event.target.value;
   const locations = technicianDetails?.locations || [];
   setsearchedValue(event.target.value);
-  console.log(technicianDetails.locations);
   if (searchVal === "") {
     setFilteredList(locations);
     return;

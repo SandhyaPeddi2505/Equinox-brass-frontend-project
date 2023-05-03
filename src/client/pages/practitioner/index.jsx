@@ -25,7 +25,6 @@ const index = () => {
   const navigate = useNavigate();
 
   const viewDetails = (id) => {
-    console.log(id);
     const params = { employeeId: id };
     navigate({
       pathname: `${practitioner.details}/${id}`

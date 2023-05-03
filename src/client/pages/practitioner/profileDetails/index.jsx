@@ -15,10 +15,15 @@ import {
   TextField,
   Typography
 } from "@mui/material";
+<<<<<<< HEAD
 import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
 
+=======
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+>>>>>>> 9731326eb3c036a51f907880f810c1e41dcd0cea
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
@@ -26,9 +31,18 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import InputAdornment from "@mui/material/InputAdornment";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
+<<<<<<< HEAD
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useParams } from "react-router-dom";
 
+=======
+import React, { useEffect, lazy } from "react";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { useState } from "react";
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { getDataBasedOnLocations, searchLocation } from "./../utility";
+>>>>>>> 9731326eb3c036a51f907880f810c1e41dcd0cea
 const ProfileDetails = lazy(() => import("./profileDetails"));
 
 const TabPanel = (props) => {
@@ -85,7 +99,6 @@ const PractitionerEdit = () => {
   };
 
   const getLocation = (e) => {
-    console.log(e.target.outerText, e.target.id, e);
     setSelectedLocation(e.target.id);
   };
   const openEmployeeDetails = () => {

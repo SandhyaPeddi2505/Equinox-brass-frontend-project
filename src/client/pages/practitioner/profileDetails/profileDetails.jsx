@@ -84,6 +84,7 @@ const ProfileDetails = (props) => {
                 {technicianDetails?.licence || "--"}
               </Typography>
             </Grid>
+
             <Grid item lg={4}></Grid>
             <Grid item lg={4}>
               <Typography sx={{ marginBottom: "6px", fontSize: "12px" }}>Role</Typography>
