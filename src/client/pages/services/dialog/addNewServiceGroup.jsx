@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -113,23 +114,26 @@ export default function ServiceGroupDialog(props) {
   };
 
   return (
-    <div>
-      <BootstrapDialog
-        onClose={handleClose}
+    <>
+      <Dialog
         aria-labelledby="customized-dialog-title"
         open={open}
         fullWidth
         maxWidth="md"
       >
-        <Box sx={{ margin: "10px" }}>
-          <BootstrapDialogTitle
+         <Paper variant="outlined" sx={{ margin: "24px" }}>
+          <Box sx={{display: "flex", justifyContent: "space-between"}}>
+          <DialogTitle
             id="customized-dialog-title"
             onClose={() => {
               handleClose();
             }}
           >
             Add New Service Group
-          </BootstrapDialogTitle>
+          </DialogTitle>
+          <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+          </Box>
+          <hr></hr>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent>
               <Box sx={{ marginBottom: "15px" }}>
@@ -163,7 +167,7 @@ export default function ServiceGroupDialog(props) {
                 control={control}
                 defaultValue=""
                 fullWidth
-                label="Select group icon"
+                label="Select Group Icon"
                 InputProps={{
                   startAdornment:
                     imgValue === undefined ? "" : <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
@@ -223,13 +227,20 @@ export default function ServiceGroupDialog(props) {
               </TextField>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" autoFocus variant="contained" sx={{ margin: "auto" }}>
+              <Button type="submit" autoFocus variant="contained"  sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText, margin: "auto",
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
+                }}>
                 Create Group
               </Button>
             </DialogActions>
           </form>
-        </Box>
-      </BootstrapDialog>
-    </div>
+         </Paper>
+        
+      </Dialog>
+    </>
   );
 }

@@ -70,8 +70,8 @@ function ServiceGroup(props) {
                       }}
                       sx={{
                         minWidth: "40px",
-                        border: 0,
-                        borderColor: (theme) => theme.palette.button.active,
+                        border: 1,
+                        borderColor: (theme) => theme.palette.primary.main,
                         borderRadius: "4px",
                         marginRight: "8px",
                         bgcolor: (theme) => theme.palette.button.active
@@ -83,7 +83,7 @@ function ServiceGroup(props) {
                             {serviceGrp.name}
                           </Typography>
                           {serviceGrp.id === selectedGroupId ? (
-                            <EditOutlinedIcon
+                            <EditOutlinedIcon sx={{height: "16px", width: "16px"}}
                               onClick={() => {
                                 openEditDialog(serviceGrp);
                               }}

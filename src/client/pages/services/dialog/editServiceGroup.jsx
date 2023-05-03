@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -166,23 +168,27 @@ export default function EditServiceGroupDialog(props) {
   };
 
   return (
-    <div>
-      <BootstrapDialog
-        onClose={handleClose}
+    <>
+      <Dialog
         aria-labelledby="customized-dialog-title"
         open={open}
         fullWidth
         maxWidth="md"
       >
-        <Box sx={{ border: "1px solid black", margin: "10px", borderRadius: "5px" }}>
-          <BootstrapDialogTitle
+        <Paper variant="outlined" sx={{ margin: "24px" }}>
+          <Box sx={{display: "flex", justifyContent: "space-between"}}>
+          <DialogTitle
             id="customized-dialog-title"
             onClose={() => {
               handleClose();
             }}
           >
-            Add New Service Group
-          </BootstrapDialogTitle>
+            Edit Service Group <DeleteIcon sx={{height: "16px", width: "16px", marginTop: "4px", marginLeft: "4px"}} onClick={oepnDeleteDialog}></DeleteIcon>
+          </DialogTitle>
+           <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+          </Box>
+          <hr></hr>
+
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent>
               <Box sx={{ marginBottom: "15px" }}>
@@ -216,7 +222,7 @@ export default function EditServiceGroupDialog(props) {
                 control={control}
                 defaultValue=""
                 fullWidth
-                label="Select group icon"
+                label="Select Group Icon"
                 InputProps={{
                   startAdornment:
                     imgValue === undefined ? (
@@ -230,9 +236,21 @@ export default function EditServiceGroupDialog(props) {
                     )
                 }}
               >
-                <MenuItem>
+                <MenuItem  sx={{
+                    padding: "0 26px",
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
+                  }}>
                   <List component="div" disablePadding>
-                    <ListItemButton sx={{ pl: 4 }}>
+                    <ListItemButton sx={{
+                        padding: "0",
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}>
                       {Icons.map((item, index) => {
                         return (
                           <ListItemIcon
@@ -241,7 +259,14 @@ export default function EditServiceGroupDialog(props) {
                             }}
                             key={index}
                           >
-                            <img src={item.url} alt="bodywork-icon" width="24" height="24" />
+                            <img src={item.url} alt="bodywork-icon" width="32"
+                              height="32"
+                              style={{
+                                border: "1px solid #84858F",
+                                borderRadius: "2px",
+                                padding: "6px",
+                                marginLeft: "8px"
+                              }} />
                           </ListItemIcon>
                         );
                       })}
@@ -250,21 +275,28 @@ export default function EditServiceGroupDialog(props) {
                 </MenuItem>
               </TextField>
             </DialogContent>
-            <DeleteIcon onClick={oepnDeleteDialog}></DeleteIcon>
+            
             <DialogActions>
-              <Button type="submit" autoFocus variant="contained" sx={{ margin: "auto" }}>
+              <Button type="submit" autoFocus variant="contained" sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText, margin: "auto",
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
+                }}>
                 Create Group
               </Button>
             </DialogActions>
           </form>
-        </Box>
-      </BootstrapDialog>
+        </Paper>
+        
+      </Dialog>
       <ConfirmDialog open={isOpen} onClose={handleClickClose} onSave={() => handleDelete(delID)}>
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           Delete the Service Group
         </Box>
       </ConfirmDialog>
-    </div>
+    </>
   );
 }
 
