@@ -191,6 +191,7 @@ export const SERVICEDETAILS = {
   }
 };
 
+//LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -216,6 +217,7 @@ export const LOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
+
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
