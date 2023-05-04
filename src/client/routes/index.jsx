@@ -143,7 +143,7 @@ const AllRoutes = () => {
               <Route path={paths.services} element={<Services />} />
               <Route path={paths.practitioner} element={<Outlet />}>
                 <Route path={paths.practitionerMain} element={<PractitionerMain />} />
-                <Route path={paths.practitioner} element={<Practitioner/>} />
+                <Route path={paths.practitioner} element={<Practitioner />} />
               </Route>
             </Route>
 

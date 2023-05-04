@@ -23,11 +23,12 @@ import {
   MenuItem,
   InputAdornment
 } from "@mui/material";
-
 import { locales } from "@translations";
+
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
 
+  //LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -68,6 +69,7 @@ const GroupwiseCheckbox = (props) => {
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
 
+  //SEARCH AND FILTER DATA BY GROUP AND SUBGROUP
   const searchValue = (event) => {
     if (event) {
       const searchVal = event.target.value.toLowerCase();
@@ -151,7 +153,8 @@ const GroupwiseCheckbox = (props) => {
       }
     });
   };
-  // *** SAVE CHANGES CLICKED
+
+  // SAVE CHANGES CLICKED
   const handleSave = () => {
     props.saveCheckBoxData(checkedItems, checkBoxDataListInit);
   };
@@ -248,7 +251,7 @@ const GroupwiseCheckbox = (props) => {
         </Grid>
 
         {editState && (
-          <Toolbar sx={CommonStyleConstants().saveChangesButton}>
+          <Toolbar  sx={CommonStyleConstants().saveChangesButton}>
             <Button
               color="info"
               type="button"

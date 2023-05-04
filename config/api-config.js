@@ -141,6 +141,25 @@ export const USERS = {
   }
 };
 
+export const CUSTOMAVAIABLITY = {
+  customAvaiablityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  calanderNotesList: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  }
+};
+
 export const PERMISSIONS = {
   getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
 };
@@ -178,6 +197,7 @@ export const SERVICEDETAILS = {
   }
 };
 
+//LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -203,6 +223,7 @@ export const LOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
+
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }

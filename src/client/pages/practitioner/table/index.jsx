@@ -1,10 +1,7 @@
-import React, { useState, lazy } from "react";
+import React, { useState } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, TextField, Typography } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { Box, Typography } from "@mui/material";
 import PropTypes from "prop-types";
-import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -20,6 +17,7 @@ const propTypes = {
   toggleTitle: PropTypes.bool,
   hideFooter: PropTypes.bool,
   emptyData: PropTypes.string,
+  hiddenColumnData: PropTypes.object,
   rowClickAction: PropTypes.func
 };
 
@@ -37,7 +35,9 @@ const defaultProps = {
   title: "",
   toggleTitle: true,
   hideFooter: false,
-  emptyData: "No Data Found"
+  emptyData: "No Data Found",
+  hiddenColumnData: {},
+  rowClickAction: () => {}
 };
 
 const PractitionerGridTable = (props) => {
@@ -53,6 +53,7 @@ const PractitionerGridTable = (props) => {
     filters,
     title,
     toggleTitle,
+    hiddenColumnData,
     hideFooter,
     rowClickAction
   } = props;
@@ -78,6 +79,7 @@ const PractitionerGridTable = (props) => {
       </Box>
     );
   };
+  const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
     rowClickAction(e?.row?.employeeId);
@@ -108,6 +110,8 @@ const PractitionerGridTable = (props) => {
           hideFooterPagination={true}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
+          columnVisibilityModel={columnVisibilityModel}
+          onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
         />
       </Box>
     </>
