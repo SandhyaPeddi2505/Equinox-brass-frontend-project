@@ -32,6 +32,7 @@ import ServiceGroup from "./main/serviceGroup";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 
 const Services = (props) => {
   const dispatch = useDispatch();
@@ -39,6 +40,15 @@ const Services = (props) => {
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const [name ,setGrpName] = useState({});
  
+
+
+  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+
+  useEffect(() => {
+    dispatch(getServiceGroups());
+    dispatch(getServicesData());
+  }, []);
+
   useEffect(() => {
       dispatch(getServiceGroups());
       dispatch(fetchLocationTax());
@@ -52,6 +62,9 @@ const Services = (props) => {
     })
   }
   
+  useEffect(() => {
+    dispatch(setServicesData(servicesData));
+  }, [servicesData]);
 
   return (
     <>

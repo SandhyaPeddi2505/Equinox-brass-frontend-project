@@ -84,3 +84,6 @@ export const usersMain = `${users}/main`;
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;
 export const eventstDetails = `${events}/details/:detailsId`;
+
+// TMP GROUPWISE CHECKBOXES
+export const groupwiseCheckboxes = "/groupwiseCheckboxes";
