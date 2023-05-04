@@ -50,7 +50,6 @@ ServerDay.propTypes = {
 export default function DateCalendarNotes({ locationId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  // daysTohighlighted={[6, 7, 8]}
   const [highlightedDays, setHighlightedDays] = useState([]);
   const [notesRecord, setNotesRecord] = useState();
   const [note, setNote] = useState("");

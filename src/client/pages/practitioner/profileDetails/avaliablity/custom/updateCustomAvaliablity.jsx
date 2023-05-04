@@ -15,6 +15,7 @@ import { locales } from "@translations";
 import DateCalendarNotes from "./dateCalendarNotes";
 
 const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId, employeeId }) => {
+  const { data } = customUpdateView;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
     formState: { errors }
   } = useForm({
     defaultValues: {
-      fromDate: customUpdateView?.data?.fromDate,
+      fromDate: data?.fromDate,
       endDate: "",
       isDayOff: "",
       startTime: "",
@@ -37,17 +38,17 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
       note: ""
     },
     values: {
-      fromDate: getDateTime(customUpdateView?.data?.fromDate, true),
-      toDate: getDateTime(customUpdateView?.data?.toDate, true),
-      isDayOff: customUpdateView?.data?.isDayOff,
-      startTime: customUpdateView?.data?.startTime,
-      endTime: customUpdateView?.data?.endTime,
-      note: customUpdateView?.data?.note
+      fromDate: getDateTime(data?.fromDate, true),
+      toDate: getDateTime(data?.toDate, true),
+      isDayOff: data?.isDayOff,
+      startTime: data?.startTime,
+      endTime: data?.endTime,
+      note: data?.note
     }
   });
 
   useEffect(() => {
-    setDayOff(customUpdateView?.data?.isDayOff);
+    setDayOff(data?.isDayOff);
     return () => {
       dispatch(customAvaiablityList(1));
     };
@@ -64,7 +65,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
       employeeId,
       locationId,
       avaiablity: {
-        id: customUpdateView?.data?.id,
+        id: data?.id,
         fromDate: getDateTime(data.fromDate, true),
         toDate: getDateTime(data.toDate, true),
         isDayOff: data.isDayOff,
@@ -118,7 +119,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
-                      value={new Date(getDateTime(value || customUpdateView?.data?.fromDate))}
+                      value={new Date(getDateTime(value || data?.fromDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -136,7 +137,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       onChange={(event) => {
                         onChange(event);
                       }}
-                      value={new Date(getDateTime(value || customUpdateView?.data?.toDate))}
+                      value={new Date(getDateTime(value || data?.toDate))}
                       renderInput={(params) => <TextField {...params} />}
                     />
                   </LocalizationProvider>
@@ -220,7 +221,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                 </Box>
               </>
             )}
-            {(customUpdateView?.data?.note || (isStartTimeSet && isEndTimeSet) || isDayOff) && (
+            {(data?.note || (isStartTimeSet && isEndTimeSet) || isDayOff) && (
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <TextFieldInput type={"text"} id={"note"} label={"Note"} control={control} />
               </Box>
