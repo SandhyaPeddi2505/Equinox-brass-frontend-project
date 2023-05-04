@@ -1,0 +1,42 @@
+{
+    "data": [
+      {
+        "serviceGroupId": 1,
+        "serviceGroupName": "BodyGroup",
+        "isActive": true,
+        "colorCode": "Red",
+        "iconURL": "D://Images",
+        "services": [
+          {
+            "id": 1,
+            "name": "Venkatesh 01"
+          },
+          {
+            "id": 3,
+            "name": "Venkatesh 03"
+          },
+          {
+            "id": 7,
+            "name": "Venky"
+          }
+        ]
+      },
+      {
+        "serviceGroupId": 2,
+        "serviceGroupName": "BodyGroup1",
+        "isActive": true,
+        "colorCode": "Yellow",
+        "iconURL": "C://Images",
+        "services": [
+          {
+            "id": 8,
+            "name": "Rahul"
+          },
+          {
+            "id": 10,
+            "name": "Sai"
+          }
+        ]
+      }
+    ]
+  }

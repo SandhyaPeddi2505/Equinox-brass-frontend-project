@@ -1,0 +1,79 @@
+import {
+    createSlice,
+    createAsyncThunk
+} from "@reduxjs/toolkit";
+import {
+    apiCall
+} from "@config/http-config";
+import {
+    REDUX_KEYS
+} from "@config/app-config";
+import {
+    SERVICEGROUP
+} from "@config/api-config";
+const initialState = {
+    loading: false,
+    error: "",
+    success: "",
+    data: [],
+    createData: []
+};
+// REGISTER MEMBER REDUCER
+export const serviceGroupDetails = createSlice({
+    name: REDUX_KEYS.SERVICE_GROUP,
+    initialState,
+    reducers: {
+        registerUser: (state, {
+            payload
+        }) => {
+            state.data = {
+                ...payload.data
+            };
+            payload.callBack();
+        },
+        clearRegisterUser: (state) => {
+            state.loading = false;
+            state.success = {
+                IsSuccess: false
+            };
+            state.error = "";
+            state.data = [];
+        }
+    },
+    extraReducers: (builder) => {
+        builder.addCase(getServiceGroups.pending, (state) => {
+            state.loading = true;
+            state.error = "";
+            state.success = "";
+            state.data = [];
+        });
+        builder.addCase(getServiceGroups.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = "success";
+            state.data = action.payload;
+            state.error = "";
+        });
+        builder.addCase(getServiceGroups.rejected, (state, action) => {
+            state.loading = false;
+            state.success = {
+                IsSuccess: true
+            };
+            state.error = "";
+            state.data = [];
+        });
+    }
+});
+export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) => {
+    return apiCall({
+        url: SERVICEGROUP.getServiceGroup(data),
+        method: "GET",
+        data
+    }).then((response) => {
+        return response;
+    });
+});
+export const {
+    registerUser,
+    clearRegisterUser
+} = serviceGroupDetails.actions;
+export default serviceGroupDetails.reducer;

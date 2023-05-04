@@ -67,9 +67,13 @@ export const selectChipsTmpPage = "/select-chips-tmp/page";
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
-// ROLES
+//  SERVICES
 export const services = "/services";
-export const servicesMain = `${services}/main`;
+// export const servicesMain = `${services}/main`;
+
+// PRCTITIONER
+export const practitioner = "/practitioner";
+export const practitionerMain = `${practitioner}/details/:employeeId`;
 
 // LOCATIONS
 export const locations = "/locations";
@@ -80,3 +84,6 @@ export const usersMain = `${users}/main`;
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;
 export const eventstDetails = `${events}/details/:detailsId`;
+
+// TMP GROUPWISE CHECKBOXES
+export const groupwiseCheckboxes = "/groupwiseCheckboxes";
