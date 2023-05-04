@@ -2,9 +2,7 @@ import { Box } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
-import {
-  fetchLocationTax,
-} from "@redux/slices/locationDefultSlice";
+import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
 import ServicesList from "./main/ServicesList";
 
 import AddOns from "@pages/services/main/AddOns";
@@ -22,7 +20,6 @@ const Services = (props) => {
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
 
-
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
   useEffect(() => {
@@ -31,8 +28,8 @@ const Services = (props) => {
   }, []);
 
   useEffect(() => {
-      dispatch(getServiceGroups());
-      dispatch(fetchLocationTax());
+    dispatch(getServiceGroups());
+    dispatch(fetchLocationTax());
   }, []);
 
   useEffect(() => {

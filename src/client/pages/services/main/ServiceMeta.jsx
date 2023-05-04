@@ -35,6 +35,10 @@ const ServiceMeta = (props) => {
     dispatch(addServicesData(data));
   };
 
+  const saveCompleData = (data) => {
+    dispatch(addServicesData(data));
+  };
+
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
@@ -75,10 +79,10 @@ const ServiceMeta = (props) => {
             <TabPanel value="4">
               <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
-                saveCheckBoxData={saveAddOnsData}
+                saveCheckBoxData={saveCompleData}
                 type="regular"
                 currentDataID={1}
-                selectedDataIDs={[5]}
+                selectedDataIDs={[9]}
               />
             </TabPanel>
           </TabContext>

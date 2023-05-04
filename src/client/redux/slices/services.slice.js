@@ -5,6 +5,7 @@ import { SERVICES } from "@config/api-config";
 
 const initialState = {
   addOnsData: { loading: false, success: "", data: [], error: "" },
+  compleData: { loading: false, success: "", data: [], error: "" },
   setData: { loading: false, success: "", data: [], error: "" }
 };
 
@@ -13,11 +14,16 @@ const initialState = {
 export const services = createSlice({
   name: REDUX_KEYS.SERVICES,
   initialState,
-
   reducers: {
     setServicesData: (state, action) => {
       state.setData.data = action.payload;
     }
+  },
+
+  reducers: {
+  setServicesData: (state, action) => {    
+  state.setData.data = action.payload;    
+  }    
   },
 
   extraReducers: (builder) => {
@@ -38,6 +44,24 @@ export const services = createSlice({
       state.addOnsData.success = { IsSuccess: true };
       state.addOnsData.error = "";
       state.addOnsData.data = [];
+    });
+    builder.addCase(compleServicesData.pending, (state) => {
+      state.compleData.loading = true;
+      state.compleData.error = "";
+      state.compleData.success = "";
+      state.compleData.data = [];
+    });
+    builder.addCase(compleServicesData.fulfilled, (state, action) => {
+      state.compleData.loading = false;
+      state.compleData.success = "success";
+      state.compleData.data = action.payload;
+      state.compleData.error = "";
+    });
+    builder.addCase(compleServicesData.rejected, (state, action) => {
+      state.compleData.loading = false;
+      state.compleData.success = { IsSuccess: true };
+      state.compleData.error = "";
+      state.compleData.data = [];
     });
     builder.addCase(getServicesData.pending, (state) => {
       state.addOnsData.loading = true;
@@ -72,6 +96,15 @@ export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   });
 });
 
-export const { setServicesData } = services.actions;
 
+export const compleServicesData = createAsyncThunk("compleServicesData", (data) => {
+  return apiCall({ url: SERVICES.compleServices("complementary"), method: "POST", data }).then((response) => {
+    return response;
+  });
+});
+
+
+
+export const { setServicesData } = services.actions;
 export default services.reducer;
+
