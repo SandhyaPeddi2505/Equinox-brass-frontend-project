@@ -33,7 +33,7 @@ const [onClose, setClose] = useState(openRow);
             backgroundColor: (theme) => theme.palette.primary.contrastText
           }}
         >
-          <Typography variant="h6">{locales[language].LOCATION_DETAILS}s</Typography>
+          <Typography variant="h6">{locales[language].LOCATION_DETAILS}</Typography>
           <IconButton   sx={{
             position: 'absolute',
             right: 8,

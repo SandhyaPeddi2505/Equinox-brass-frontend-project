@@ -115,7 +115,7 @@ export const LOCATION_TAX = {
 };
 export const LOCATION_DETAILS = {
   fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`
 };
 
 export const SAMPLE_CRUD = {
@@ -166,17 +166,17 @@ export const ROLES = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  }
+};
 
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
-      if(data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-      else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  },
-}
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
 
 export const LOCATIONS = {
   locationsList: (data) => {
@@ -214,4 +214,18 @@ export const EVENTTYPEEAPI = {
   post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
   edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
+};
+
+export const SERVICES = {
+  addServices: (type) => {
+    return `${BASE_URI_LOCAL_TEST}/${type}`;
+  }
+};
+export const TECHNICIANS = {
+  getTechniciansData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/technicians`;
+  },
+  getTechniciansDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  }
 };

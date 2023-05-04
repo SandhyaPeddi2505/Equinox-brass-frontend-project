@@ -15,7 +15,7 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage } from "@config/app-config";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 import TextFieldInput from "@components/textField";
 import DialogTitle from "@mui/material/DialogTitle";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
@@ -65,7 +65,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   const myTheme = createTheme({});
 
-  const { handleSubmit, control, reset } = useForm({
+  const { handleSubmit, control, reset, formState: { errors } } = useForm({
     defaultValues: {
       id: data.id,
       name: data.name,
