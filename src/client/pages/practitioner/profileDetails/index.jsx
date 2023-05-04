@@ -28,6 +28,7 @@ import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { locales } from "@translations";
 
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
@@ -290,7 +291,7 @@ const PractitionerEdit = () => {
                     <PractitionerServices />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    Standard Availability
+                    <StandardAvaliablity />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

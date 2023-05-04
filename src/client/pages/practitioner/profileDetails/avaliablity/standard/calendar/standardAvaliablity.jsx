@@ -1,11 +1,16 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useCallback, lazy } from "react";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import moment from "moment";
 import "./react-big-calendar.css";
 const localizer = momentLocalizer(moment);
+const DragAndDropCalendar = withDragAndDrop(Calendar);
 
+const CreateAvaiablity = lazy(() => import("./dialog/createAvaiablityDialog"));
 const StandardAvaliablity = () => {
-  // const [myEvents, setEvents] = useState(events);
+  const [eventDetails, setevent] = useState([]);
+  const [state, setstate] = useState([]);
+  const [isOpen, setOpen] = useState(false);
   const { views, formats } = useMemo(
     () => ({
       views: {
@@ -25,10 +30,44 @@ const StandardAvaliablity = () => {
     }),
     []
   );
-
+  const handleDialogCreateOpen = () => {
+    setOpen(!isOpen);
+  };
+  const onEventDrop = ({ event, start, end }) => {
+    console.log("onEventDrop", event);
+  };
+  const handleSelectSlot = useCallback(
+    ({ start, end }) => {
+      handleDialogCreateOpen();
+      console.log("handleSelectSlot ", start);
+      console.log("handleSelectSlot ", end);
+      // localStorage.setItem("start", start);
+      // localStorage.setItem("end", end);
+    },
+    [state]
+  );
+  const handleSelectedEvent = (event) => {
+    const { id, title, start, end, desc } = event;
+    console.log("handleSelectedEvent", start);
+    console.log("handleSelectedEvent", end);
+  };
+  const resizeEvent = useCallback(
+    ({ event, start, end }) => {
+      const existing = eventDetails.find((ev) => ev.id === event.id) ?? {};
+      const filtered = eventDetails.filter((ev) => ev.id !== event.id);
+      console.log("resizeEvent", existing);
+      console.log("resizeEvent", filtered);
+    },
+    [eventDetails]
+  );
   return (
     <>
-      <Calendar
+      <DragAndDropCalendar
+        // events={eventDetails}
+        onEventDrop={onEventDrop}
+        onSelectSlot={handleSelectSlot}
+        onSelectEvent={(e) => handleSelectedEvent(e)}
+        onEventResize={resizeEvent}
         defaultView={Views.WEEK}
         views={views}
         localizer={localizer}
@@ -38,7 +77,10 @@ const StandardAvaliablity = () => {
         toolbar={false}
         step={30}
         formats={formats}
+        selectable
+        resizable
       />
+      <CreateAvaiablity isOpen={isOpen} onClose={handleDialogCreateOpen} />
     </>
   );
 };
