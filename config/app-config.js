@@ -28,6 +28,8 @@ module.exports = {
     locationUpdated: "Location Updated Successfully!",
     locationDeleted: "Location Deleted Successfully!",
     userDeleted: "User Deleted Successfully!",
+    avaiablityCreated: "Avaiablity Created Successfully",
+    genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!"
   },
   sampleCrudMssage: {
@@ -62,7 +64,7 @@ module.exports = {
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
-    UNAVAILABLE:"UNAVAILABLE"
+    UNAVAILABLE: "UNAVAILABLE"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -82,6 +84,7 @@ module.exports = {
     LOCATIONS: "locationsSlice",
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
+    CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
     TECHNICIANS: "technicians"
   },

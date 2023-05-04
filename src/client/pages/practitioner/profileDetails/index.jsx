@@ -9,6 +9,7 @@ import {
   ListItemText,
   Paper,
   Switch,
+  Button,
   Tab,
   Tabs,
   TextField,
@@ -19,14 +20,18 @@ import { useParams } from "react-router-dom";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
-import React, { useEffect, lazy } from "react";
+import React, { useEffect, lazy, useState } from "react";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
-import { useState } from "react";
+
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
-const ProfileDetails = lazy(() => import("./profileDetails"));
+import { locales } from "@translations";
 
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
+import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+const ProfileDetails = lazy(() => import("./profileDetails"));
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
   return (
@@ -59,6 +64,8 @@ function a11yProps(index) {
 }
 
 const PractitionerEdit = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);
@@ -66,6 +73,8 @@ const PractitionerEdit = () => {
   const [technicianDetails, setTechnicianDetails] = useState({});
   const [searchedValue, setSearchedValue] = useState("");
   const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
+  const [isCustomCreateView, setCustomCreateView] = useState(() => false);
+  const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
   useEffect(() => {
     dispatch(getTechnicianDetails(employeeId))
@@ -79,6 +88,52 @@ const PractitionerEdit = () => {
   const handleChange = (event, newValue) => {
     setTab(newValue);
   };
+  function renderOperationalView() {
+    if (isCustomCreateView) {
+      return (
+        <CreateCustomAvaliablity
+          setCustomCreateView={setCustomCreateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else if (customUpdateView.viewState) {
+      return (
+        <UpdateCustomAvaliablity
+          setCustomUpdateView={setCustomUpdateView}
+          customUpdateView={customUpdateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else {
+      return (
+        <>
+          <Box display="flex" sx={{ justifyContent: "end" }}>
+            <Button
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                },
+                marginBottom: "12px"
+              }}
+              onClick={() => setCustomCreateView(!isCustomCreateView)}
+            >
+              {locales[language].ADD_NEW}
+            </Button>
+          </Box>
+          <CustomAvaliablity
+            setCustomUpdateView={setCustomUpdateView}
+            locationId={selectedLocation}
+            employeeId={employeeId}
+          />
+          ;
+        </>
+      );
+    }
+  }
 
   const getLocation = (e) => {
     setSelectedLocation(e.target.id);
@@ -164,7 +219,7 @@ const PractitionerEdit = () => {
                     paddingLeft: "12px"
                   }}
                 >
-                  Locations
+                  {locales[language].LOCATIONS}
                 </Typography>
                 <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
@@ -238,7 +293,7 @@ const PractitionerEdit = () => {
                     Standard Availability
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
-                    Custom Availability
+                    {renderOperationalView()}
                   </TabPanel>
                 </Box>
               </Box>
