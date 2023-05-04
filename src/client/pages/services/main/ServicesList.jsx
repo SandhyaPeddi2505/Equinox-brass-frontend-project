@@ -61,6 +61,4 @@ const ServicesList = ({servicesListData}) => {
   </Box>
 }
 
-
-
 export default ServicesList;
