@@ -1,16 +1,18 @@
-import { Chip, Paper, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
+import React, { useState, useEffect } from "react";
+import { Chip, Typography, Paper } from "@mui/material";
 import Box from "@mui/material/Box";
-import { REDUX_KEYS } from "@config/app-config";
-import ServiceProfile from "./ServiceProfile";
-import ServiceStyles from "../ServicesStyleConstants";
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
+import ServiceProfile from "./ServiceProfile";
+import ServiceStyles from "../ServicesStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
+import { REDUX_KEYS } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import addOnsData from "@utils/services.json";
+import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 
@@ -29,7 +31,13 @@ const ServiceMeta = (props) => {
     setActiveTab(newValue);
   };
 
+  const saveAddOnsData = (data) => {
+    dispatch(addServicesData(data));
+  };
 
+  const saveCompleData = (data) => {
+    dispatch(addServicesData(data));
+  };
 
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
@@ -48,7 +56,7 @@ const ServiceMeta = (props) => {
                 <Tab label="Profile" value="1" />
                 <Tab label="Location Default" value="2" />
                 <Tab label="Add Ons" value="3" />
-                <Tab label="Complimentry" value="4" />
+                <Tab label="Complementry" value="4" />
               </TabList>
             </Box>
             <TabPanel value="1">
@@ -58,9 +66,25 @@ const ServiceMeta = (props) => {
                 ServiceGroupName={serviceDetails?.serviceGroupName}
               />
             </TabPanel>
-            <TabPanel value="2"><Table locationDetailsData={locationDetailsData} /></TabPanel>
-            <TabPanel value="3">Item Three</TabPanel>
-            <TabPanel value="4">Complimentry</TabPanel>
+            <TabPanel value="2">Item Two</TabPanel>
+            <TabPanel value="3">
+              <GroupwiseCheckBoxes
+                checkBoxData={addOnsData}
+                saveCheckBoxData={saveAddOnsData}
+                type="addOn"
+                currentDataID={3}
+                selectedDataIDs={[8, 10]}
+              />
+            </TabPanel>
+            <TabPanel value="4">
+              <GroupwiseCheckBoxes
+                checkBoxData={addOnsData}
+                saveCheckBoxData={saveCompleData}
+                type="regular"
+                currentDataID={1}
+                selectedDataIDs={[9]}
+              />
+            </TabPanel>
           </TabContext>
         </Box>
       </Paper>
