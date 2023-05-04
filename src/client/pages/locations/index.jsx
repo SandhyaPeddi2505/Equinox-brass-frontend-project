@@ -42,7 +42,6 @@ const Locations = () => {
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
   const [value, setValue] = useState("");
-  // const [locationTableList, setlocationTableList] = useState([]);
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
 
@@ -68,11 +67,14 @@ const Locations = () => {
         handleAlertDeleteOpen();
     }
   };
+
+  //TO CLICK ANY CELL TO OPEN DETAILS
   const handleCellClick = (rowData) => {
     handleDialogDetailOpen();
     setLocationRowRecord(rowData);
   };
 
+  //SEARCH LOCATION
   const searchValue = (event) => {
     const searchVal = event.target.value;   
     setsearchedValue(event.target.value);
@@ -97,6 +99,7 @@ const Locations = () => {
     } else return listData.data;
   };
 
+  //DATA COLUMNS
   const columns = [
     {
       field: "name",
@@ -167,6 +170,7 @@ const Locations = () => {
     }
   ];
 
+  //TO DELETE ROW DATA
   const deleteLocationRecord = (id) => {
     dispatch(deleteLocation(id))
       .unwrap()
