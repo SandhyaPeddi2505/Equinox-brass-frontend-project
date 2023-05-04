@@ -39,7 +39,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
   locationDefultReducer: locationDefultReducers,
-  [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
+  [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.SERVICES]: services,
   ...cycleAndBookableReducers
