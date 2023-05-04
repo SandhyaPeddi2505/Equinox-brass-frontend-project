@@ -17,7 +17,7 @@ import ServiceStyles from "../ServicesStyleConstants";
 
 const ServicesList = ({ servicesListData }) => {
   return (
-    <Box sx={ }>
+    <Box>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <List>
           <Box sx={ServiceStyles().listItemParentBox}>

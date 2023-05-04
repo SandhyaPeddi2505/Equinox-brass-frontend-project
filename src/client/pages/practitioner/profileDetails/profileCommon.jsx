@@ -1,31 +1,28 @@
-import React from "react";
-import {
-  Avatar,
-  Button,
-  Box,
-  List,
-  ListItem,
-  ListItemAvatar,
-  ListItemText,
-} from "@mui/material";
+import { Avatar, Box, Button, List, ListItem, ListItemAvatar, ListItemText, Typography } from "@mui/material";
+
 import { Edit } from "@mui/icons-material";
+import React from "react";
+import { styleData } from "../practitionerStyles";
 
 const nameAndImageComponent = (technicianDetails) => {
   return (
     <ListItem>
       <ListItemAvatar>
         {!technicianDetails.profileImage ? (
-          <Avatar></Avatar>
+          <Avatar sx={styleData.avatarStyle}></Avatar>
         ) : (
-          <Avatar>
+          <Avatar sx={styleData.avatarStyle}>
             <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
           </Avatar>
         )}
       </ListItemAvatar>
-      <ListItemText
-        primary={`${technicianDetails.technicianName || "--"} ${technicianDetails.technicianLastName || "--"}`}
-        secondary={`Employee ID - ${technicianDetails.employeeId}`}
-      />
+      <Box sx={{ marginLeft: "5px" }}>
+        <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${technicianDetails.technicianName || "--"} ${
+          technicianDetails.technicianLastName || "--"
+        }`}</Typography>
+
+        <Typography sx={{ fontWeight: "400" }}>{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+      </Box>
     </ListItem>
   );
 };
@@ -35,8 +32,8 @@ const profileCommon = (props) => {
   return (
     <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
       <List sx={{ width: "100%", minWidth: 360, display: "flex" }}>
-      {nameAndImageComponent(technicianDetails)}
-        <ListItem>
+        {nameAndImageComponent(technicianDetails)}
+        <ListItem sx={{ justifyContent: "end" }}>
           <Button
             onClick={props.handleEdit}
             sx={{

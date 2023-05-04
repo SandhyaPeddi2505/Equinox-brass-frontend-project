@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Button, Box, Container, Grid, DialogActions, DialogContent, TextField, Typography } from "@mui/material";
-import { useForm, Controller } from "react-hook-form";
+import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+
 import MenuItem from "@mui/material/MenuItem";
-import { useDispatch } from "react-redux";
-import { updateTechnicianDetails } from "@redux/slices/technicianSlice";
-import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../practitionerStyles";
+import { updateTechnicianDetails } from "@redux/slices/technicianSlice";
+import { useDispatch } from "react-redux";
 
 const details = (props) => {
   const dispatch = useDispatch();
@@ -78,9 +80,7 @@ const details = (props) => {
               <Grid item lg={12}>
                 <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
                   <AssignmentIndOutlined />
-                  <Typography sx={{ marginBottom: "12px", fontSize: "12px", fontWeight: "700" }}>
-                    Personal Information
-                  </Typography>
+                  <Typography sx={styleData.profileDataTitle}>Personal Information</Typography>
                 </Box>
               </Grid>
               <Grid item lg={6}>
@@ -244,9 +244,7 @@ const details = (props) => {
               <Grid item lg={12}>
                 <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
                   <BusinessCenterOutlined />
-                  <Typography sx={{ marginBottom: "12px", fontSize: "12px", fontWeight: "700" }}>
-                    Professional Information
-                  </Typography>
+                  <Typography sx={styleData.profileDataTitle}>Professional Information</Typography>
                 </Box>
               </Grid>
               <Grid item lg={4}>

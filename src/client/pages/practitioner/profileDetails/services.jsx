@@ -1,24 +1,39 @@
-import { Box, Checkbox, FormControlLabel, FormGroup, Grid, TextField, Typography } from "@mui/material";
+import { Box, Checkbox, FormControlLabel, FormGroup, Grid, InputAdornment, TextField, Typography } from "@mui/material";
 
 import React from "react";
+import { Search } from "@mui/icons-material";
 import { styleData } from "../practitionerStyles";
 
 const PractitionerServices = () => {
   return (
     <>
       <TextField
-        id="outlined-basic"
-        variant="outlined"
-        placeholder="Search Locations"
-        sx={{ alignContent: "center", marginRight: "50px", width: "35%", marginBottom: "25px" }}
+        size="small"
+        sx={{ mt: 1, mb: 3, width: "250px," }}
+        label="Search Services"
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end" sx={{ size: "2px" }}>
+              <Search />
+            </InputAdornment>
+          )
+        }}
       />
       <Box>
-        <Grid container spacing={3} sx={{ marginBottom: "25px" }}>
+        <Grid container spacing={6} sx={{ marginBottom: "25px" }}>
           <Grid item={6}>
             <FormGroup>
               <Typography sx={styleData.checkBoxListTitle}>Bodywork</Typography>
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="The ultimate" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Diamond and Gold Royal" />
+              <FormControlLabel
+                sx={styleData.checkBoxLabel}
+                control={<Checkbox defaultChecked />}
+                label="The ultimate"
+              />
+              <FormControlLabel
+                sx={styleData.checkBoxLabel}
+                control={<Checkbox defaultChecked />}
+                label="Diamond and Gold Royal"
+              />
               <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Golden Opulence Ritual" />
               <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Chardonnay Grapes Luxury" />
               <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Love is..." />
