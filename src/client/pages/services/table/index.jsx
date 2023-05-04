@@ -451,54 +451,6 @@ const LocationGridTable = (props) => {
     );
   };
 
-  const rowsData = [
-    {
-      id: 1,
-      Location: "Snow",
-      Availability: true,
-      Taxgroup: "CA Tax",
-      Price: "$200",
-      actions: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 2,
-      Location: "Lannister",
-      Availability: false,
-      Taxgroup: "No Tax",
-      Price: "$200",
-      actions: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 3,
-      Location: "Lannister",
-      Availability: true,
-      Taxgroup: "No Tax",
-      Price: "$200",
-      actions: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 4,
-      Location: "Stark",
-      Availability: true,
-      Taxgroup: "NY Service Tax",
-      Price: "$200",
-      actions: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 5,
-      Location: "Targaryen",
-      Availability: true,
-      Taxgroup: "NY Service Tax",
-      Price: "$200",
-      actions: "+1 335 245 6345",
-      city: "Dallas"
-    }
-  ];
-
   const {
     id,
     rows,
