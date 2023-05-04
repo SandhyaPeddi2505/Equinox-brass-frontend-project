@@ -41,6 +41,7 @@ export const reducers = combineReducers({
   eventTypeReducer: EventTypeReducers,
   [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   locationDefultReducer: locationDefultReducers,
+  [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,
   [REDUX_KEYS.SERVICES]: services,
