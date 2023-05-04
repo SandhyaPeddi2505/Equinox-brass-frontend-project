@@ -85,6 +85,7 @@ module.exports = {
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
+    STANDARD_AVAIABLITY: "standardAvailablity",
     SERVICES: "services",
     TECHNICIANS: "technicians"
   },

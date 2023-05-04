@@ -160,6 +160,22 @@ export const CUSTOMAVAIABLITY = {
   }
 };
 
+export const STANDARDAVAIABLITY = {
+  standardAvaiablityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvaiablity?locationId=${data.locationId}&userId=${data.userId}`;
+    else return `${BASE_URI_LOCAL_TEST}/standardAvaiablity`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity/${id}`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity/${id}`;
+  }
+};
+
 export const PERMISSIONS = {
   getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
 };
