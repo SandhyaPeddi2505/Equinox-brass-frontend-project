@@ -25,8 +25,10 @@ import MUIRichTextEditor from "mui-rte";
 import { locales } from "@translations";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
+  //LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  
   const dispatch = useDispatch();
   const listCountries = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
   const listStates = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
