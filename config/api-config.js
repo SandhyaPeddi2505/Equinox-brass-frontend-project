@@ -149,6 +149,21 @@ export const ROLES = {
   }
 };
 
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  }
+};
+
+export const SERVICEDETAILS = {
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
+
+//LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -174,6 +189,7 @@ export const LOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
+
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }

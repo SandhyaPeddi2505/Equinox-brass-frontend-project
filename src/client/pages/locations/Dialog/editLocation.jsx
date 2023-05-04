@@ -15,7 +15,7 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage } from "@config/app-config";
+import { errorMessage, successMessage,REGEX } from "@config/app-config";
 import TextFieldInput from "@components/textField";
 import DialogTitle from "@mui/material/DialogTitle";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
@@ -39,7 +39,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const [isRte, setRte] = useState(false);
   const [muiInput, setMUIInput] = useState("");
 
-
+//TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
     dispatch(stateList(event.target.value));
@@ -65,7 +65,8 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   const myTheme = createTheme({});
 
-  const { handleSubmit, control, reset } = useForm({
+  //EDIT LOCATION FORM
+  const { handleSubmit, control, reset, formState: { errors } } = useForm({
     defaultValues: {
       id: data.id,
       name: data.name,
@@ -102,6 +103,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     }
   }, [data]);
 
+  //TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
     data.notes= muiInput;
     setLoading(true);
@@ -135,6 +137,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
       });
   };
 
+  //MUI RTE
   const onEditorChange= event =>{
     const plainText= event.getCurrentContent().getPlainText();
     setMUIInput(plainText);
@@ -236,7 +239,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       </Select>
                     </FormControl>
                   )}
-                  defaultValue="" // make sure to set up defaultValue
+                  defaultValue="" 
                 />
               </Grid>
               <Grid item lg={3}>
@@ -268,7 +271,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       </Select>
                     </FormControl>
                   )}
-                  defaultValue="" // make sure to set up defaultValue
+                  defaultValue="" 
                 />
               </Grid>
               <Grid item lg={3}>
@@ -300,7 +303,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       </Select>
                     </FormControl>
                   )}
-                  defaultValue="" // make sure to set up defaultValue
+                  defaultValue="" 
                 />
               </Grid>
               <Grid item lg={3}>
