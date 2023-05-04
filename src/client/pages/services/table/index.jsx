@@ -11,10 +11,11 @@ import Select from "@mui/material/Select";
 import { useDispatch, useSelector } from "react-redux";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
-import _ from 'lodash';
+import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
+import { showSnackBar } from "@redux/slices/global";
+import { editLocationDetails } from "@redux/slices/locationDefultSlice";
 import { locationDefault } from "@config/app-config";
-
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -50,18 +51,19 @@ const defaultProps = {
 };
 
 const LocationGridTable = (props) => {
+  const theme = useTheme();
+  const [isDefault, setIsDefault] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  const [initLoadChip, setInitLoadChip] = useState();
+
   const { locationDetailsData } = props;
   const [editCheck, setEditCheck] = useState(false);
   const [rowDetails, setRowDetails] = useState();
   const [price, setPrice] = React.useState("");
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
-  const [isDefault, setIsDefault] = useState(false);
-  const AvailabilityDrop = [
-    { key: "1", label:locationDefault.AVAILABLE, value: true },
-    { key: "2", label: locationDefault.UNAVAILABLE, value: false }
-  ];
-  const theme = useTheme();
+  const [defaultLocations, setDefaultLocations] = useState(locationDetailsData);
+
   const myConstant = () => {
     setIsDefault(theme.palette.isLocationDefault);
   };
@@ -70,40 +72,96 @@ const LocationGridTable = (props) => {
     myConstant();
   }, []);
 
+  const AvailabilityDrop = [
+    { key: "1", label: locationDefault.AVAILABLE, value: true },
+    { key: "2", label: locationDefault.UNAVAILABLE, value: false }
+  ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
   const onEditDone = (details) => {
-    const editLocationArray = _.map(locationDetailsData, (obj) => {
+    const editLocationArray = _.map(defaultLocations, (obj) => {
       if (obj.locationId === rowDetails.locationId) {
         return {
           ...obj,
-          Availability: availability,
-          taxGroupId: taxes,
-          price: price,
-          eventTypeId:5
+          Availability: (availability) !==''? (availability):(obj.Availability) ,
+          taxGroupId: taxes?taxes:obj.taxGroupId ,
+          price: price?price:obj.price ,
+          eventTypeId: 5
         };
       }
       return obj;
     });
-  };
-
-  const onSelectAllHandler = () => {
-    const chekAllAvailability = _.map(locationDetailsData, (obj) => {
-      return {
-        ...obj,
-        eventTypeId: 5,
-        Availability: true
-      };
-    });
+    setDefaultLocations(editLocationArray);
+    setPrice('');
+    setSelectedTaxes('');
+    setAvailability('');
+    setEditCheck(false);
+    dispatch(editLocationDetails(editLocationArray)) //
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locationDefault.SUCCESS_MESSAGE, //app .config
+            type: "success"
+          })
+        );
+        // setPrice('');
+        // setSelectedTaxes('');
+        // setAvailability('');
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
   const onEditClose = () => {
     setEditCheck(false);
   };
 
-  const handlePriceChange =(event)=>{
-    setPrice(event.target.value)
-  }
+  const onSelectAllHandler = () => {
+    const chekAllAvailability = _.map(defaultLocations, (obj) => {
+      return {
+        ...obj,
+        eventTypeId: 5,
+        Availability: isChecked ? false : true
+      };
+    });
+    setIsChecked(!isChecked);
+    setInitLoadChip(true);
+    setDefaultLocations(chekAllAvailability);
+    console.log("chekAllAvailability", chekAllAvailability);
+    dispatch(editLocationDetails(chekAllAvailability)) //
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locationDefault.SUCCESS_MESSAGE, //app .config
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+  const handlePriceChange = (event) => {
+    setPrice(event.target.value);
+  };
   const handleAvailabilityChange = (event) => {
     setAvailability(event.target.value);
+    console.log('event.target.value',event.target.value);
   };
   const handleTaxChange = (event) => {
     setSelectedTaxes(event.target.value);
@@ -116,8 +174,17 @@ const LocationGridTable = (props) => {
     },
     {
       field: "Availability",
-      headerName: "Availability",
-      width: 130,
+      headerName: " ",
+      renderHeader: () => (
+        <Box>
+          <Checkbox checked={isChecked} onChange={onSelectAllHandler} />
+          Availability
+        </Box>
+      ),
+      width: 160,
+      disableColumnFilter: true,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: (params) => {
         return (
           <Box>
@@ -128,7 +195,6 @@ const LocationGridTable = (props) => {
                   <Select
                     labelId="demo-simple-select-standard-label"
                     id="demo-simple-select-standard"
-                    value={availability}
                     onChange={handleAvailabilityChange}
                     label="Availability"
                   >
@@ -142,29 +208,18 @@ const LocationGridTable = (props) => {
                 </FormControl>
               </Box>
             ) : (
-              <Box>
-                {params.row.Availability === true ? (
-                  <Chip
-                    label="AVAILABLE"
-                    sx={{
-                      backgroundColor: (theme) => theme.palette.success.contrastText,
-                      color: (theme) => theme.palette.success.main,
-                      border: 1,
-                      borderColor: (theme) => theme.palette.success.main
-                    }}
-                  ></Chip>
-                ) : (
-                  <Chip
-                    label="UNAVAILABLE"
-                    sx={{
-                      backgroundColor: (theme) => theme.palette.error.contrastText,
-                      color: (theme) => theme.palette.error.main,
-                      border: 1,
-                      borderColor: (theme) => theme.palette.error.main
-                    }}
-                  ></Chip>
-                )}
-              </Box>
+              <>
+                <Chip
+                  label={(params.row.Availability === true ) ? "AVAILABLE" : "UNAVAILABLE"}
+                  sx={{
+                    backgroundColor: (theme) =>
+                    (params.row.Availability === true )? theme.palette.success.contrastText : theme.palette.error.contrastText,
+                    color: (theme) => ((params.row.Availability === true ) ? theme.palette.success.main : theme.palette.error.main),
+                    border: 1,
+                    borderColor: (theme) => ((params.row.Availability === true ) ? theme.palette.success.main : theme.palette.error.main)
+                  }}
+                ></Chip>
+              </>
             )}
           </Box>
         );
@@ -215,7 +270,14 @@ const LocationGridTable = (props) => {
           <Box>
             {params.row.id === rowDetails?.id && editCheck ? (
               <Box>
-                <TextField onChange={(e)=>handlePriceChange(e)} id="outlined-basic" label="Outlined" size="small" variant="outlined" />
+                <TextField
+                  onChange={(e) => handlePriceChange(e)}
+                  id="outlined-basic"
+                  label="Price"
+                  size="small"
+                  variant="outlined"
+                  type="number"
+                />
               </Box>
             ) : (
               params.row.price
@@ -225,32 +287,32 @@ const LocationGridTable = (props) => {
       }
     },
     isDefault
-      ?
-    {
-      field: "actions",
-      headerName: "Actions",
-      width: 100,
-      renderCell: (params) => {
-        return (
-          <Box>
-            {params.row.id === rowDetails?.id && editCheck ? (
+      ? {
+          field: "actions",
+          headerName: "Actions",
+          width: 100,
+          renderCell: (params) => {
+            return (
               <Box>
-                <IconButton onClick={() => onEditDone(params.row)}>
-                  <DoneIcon index={params.row} />
-                </IconButton>
-                <IconButton onClick={() => onEditClose()}>
-                  <CloseIcon index={params.row} />
-                </IconButton>
+                {params.row.id === rowDetails?.id && editCheck ? (
+                  <Box>
+                    <IconButton onClick={() => onEditDone(params.row)}>
+                      <DoneIcon index={params.row} />
+                    </IconButton>
+                    <IconButton onClick={() => onEditClose()}>
+                      <CloseIcon index={params.row} />
+                    </IconButton>
+                  </Box>
+                ) : (
+                  <IconButton>
+                    <MatEdit index={params.row} />
+                  </IconButton>
+                )}
               </Box>
-            ) : (
-              <IconButton>
-                <MatEdit index={params.row} />
-              </IconButton>
-            )}
-          </Box>
-        );
-      }
-    }:''
+            );
+          }
+        }
+      : ""
   ];
 
   const MatEdit = ({ index }) => {
@@ -269,6 +331,54 @@ const LocationGridTable = (props) => {
       />
     );
   };
+
+  const rowsData = [
+    {
+      id: 1,
+      Location: "Snow",
+      Availability: true,
+      Taxgroup: "CA Tax",
+      Price: "$200",
+      actions: "+1 335 245 6345",
+      city: "Dallas"
+    },
+    {
+      id: 2,
+      Location: "Lannister",
+      Availability: false,
+      Taxgroup: "No Tax",
+      Price: "$200",
+      actions: "+1 335 245 6345",
+      city: "Dallas"
+    },
+    {
+      id: 3,
+      Location: "Lannister",
+      Availability: true,
+      Taxgroup: "No Tax",
+      Price: "$200",
+      actions: "+1 335 245 6345",
+      city: "Dallas"
+    },
+    {
+      id: 4,
+      Location: "Stark",
+      Availability: true,
+      Taxgroup: "NY Service Tax",
+      Price: "$200",
+      actions: "+1 335 245 6345",
+      city: "Dallas"
+    },
+    {
+      id: 5,
+      Location: "Targaryen",
+      Availability: true,
+      Taxgroup: "NY Service Tax",
+      Price: "$200",
+      actions: "+1 335 245 6345",
+      city: "Dallas"
+    }
+  ];
 
   const {
     id,
@@ -311,7 +421,7 @@ const LocationGridTable = (props) => {
     <>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
-          rows={locationDetailsData}
+          rows={defaultLocations}
           columns={columnsData}
           pageSize={9}
           rowsPerPageOptions={[10]}
