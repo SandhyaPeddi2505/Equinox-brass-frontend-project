@@ -97,6 +97,34 @@ const ServiceStyles = () => {
     lineHeight: "16px"
   };
 
+  const serviceGroupDialogButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    margin: "auto",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+
+  const activeServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.active
+  };
+
+  const deactiveServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor:(theme) => theme.palette.button.active,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+
+
   return {
     servicePaper,
     listItemParentBox,
@@ -110,7 +138,10 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     checkBoxRadioLabel,
-    checkBoxRadioListTitle
+    checkBoxRadioListTitle,
+    serviceGroupDialogButton,
+    activeServiceGroup,
+    deactiveServiceGroup
   };
 };
 

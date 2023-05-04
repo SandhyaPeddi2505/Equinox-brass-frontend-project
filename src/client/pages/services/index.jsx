@@ -10,6 +10,7 @@ import ComplimentaryService from "@pages/services/main/ComplimentaryService";
 import PropTypes from "prop-types";
 import { REDUX_KEYS } from "@config/app-config";
 import ServiceMeta from "./main/ServiceMeta";
+import ServiceGroup from "./main/serviceGroup";
 import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 import skincareIcon from "@assets/images/svg/skincare-icon.svg";
 import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
@@ -19,6 +20,8 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const [name ,setGrpName] = useState({});
+ 
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
@@ -32,14 +35,23 @@ const Services = (props) => {
     dispatch(fetchLocationTax());
   }, []);
 
+  const getName = (n) => {
+    serviceData.map((data,index)=>{
+        if(data.name === n){
+          setGrpName(data);
+        }
+    })
+  }
+  
   useEffect(() => {
     dispatch(setServicesData(servicesData));
   }, [servicesData]);
 
   return (
     <>
+      <ServiceGroup getname={getName}/>
       <Box sx={{ display: "flex", height: "650px" }}>
-        <ServicesList servicesListData={serviceData?.data?.[0]?.services}></ServicesList>
+        <ServicesList servicesListData={Object.keys(name)==0 ?serviceData[0]:name}></ServicesList>
         <ServiceMeta></ServiceMeta>
       </Box>
     </>
