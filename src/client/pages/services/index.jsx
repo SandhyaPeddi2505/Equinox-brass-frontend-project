@@ -1,26 +1,8 @@
-import React, { useState,useEffect, lazy } from "react";
-import {
-  Autocomplete,
-  Badge,
-  Box,
-  Button,
-  Chip,
-  Grid,
-  Link,
-  List,
-  ListItem,
-  ListItemButton,
-  Paper,
-  Tab,
-  Tabs,
-  TextField,
-  Typography
-} from "@mui/material";
+import { Box } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
-import {
-  fetchLocationTax,
-} from "@redux/slices/locationDefultSlice";
+import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
 import ServicesList from "./main/ServicesList";
 
 import AddOns from "@pages/services/main/AddOns";
@@ -41,7 +23,6 @@ const Services = (props) => {
   const [name ,setGrpName] = useState({});
  
 
-
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
   useEffect(() => {
@@ -50,8 +31,8 @@ const Services = (props) => {
   }, []);
 
   useEffect(() => {
-      dispatch(getServiceGroups());
-      dispatch(fetchLocationTax());
+    dispatch(getServiceGroups());
+    dispatch(fetchLocationTax());
   }, []);
 
   const getName = (n) => {
