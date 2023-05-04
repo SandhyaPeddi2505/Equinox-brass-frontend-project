@@ -21,7 +21,6 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import PractitionerServices from "./services";
 import PropTypes from "prop-types";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { styleData } from "../practitionerStyles";
@@ -29,6 +28,7 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
+const PractitionerServices = lazy(() => import("./services"));
 
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
@@ -70,13 +70,16 @@ const PractitionerEdit = () => {
   const [searchedValue, setSearchedValue] = useState("");
   const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
   const { employeeId } = useParams();
-  useEffect(() => {
+  const getData = () => {
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response);
         setSelectedLocation(response?.locations[0]?.id);
       });
+  };
+  useEffect(() => {
+    getData();
   }, []);
 
   const handleChange = (event, newValue) => {
@@ -260,7 +263,7 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices />
+                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     Standard Availability
@@ -272,7 +275,7 @@ const PractitionerEdit = () => {
               </Box>
             </Paper>
           ) : (
-            <ProfileDetails technicianDetails={technicianDetails} />
+            <ProfileDetails technicianDetails={technicianDetails} getData={getData} />
           )}
         </Grid>
       </Grid>

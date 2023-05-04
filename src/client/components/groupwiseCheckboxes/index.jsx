@@ -153,7 +153,7 @@ const GroupwiseCheckbox = (props) => {
   };
   // *** SAVE CHANGES CLICKED
   const handleSave = () => {
-    props.saveCheckBoxData(checkedItems);
+    props.saveCheckBoxData(checkedItems, checkBoxDataListInit);
   };
 
   return (
@@ -219,9 +219,8 @@ const GroupwiseCheckbox = (props) => {
                           props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
 
                         return (
-                          type === props.type &&
-                          props.currentDataID !== id &&
-                          !parentMapped && (
+                          (props.type === "all" ||
+                            (type === props.type && props.currentDataID !== id && !parentMapped)) && (
                             <FormControlLabel
                               key={id}
                               sx={{ checkBoxLabel }}

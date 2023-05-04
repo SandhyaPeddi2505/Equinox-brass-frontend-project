@@ -4,7 +4,10 @@ import { Edit } from "@mui/icons-material";
 import React from "react";
 import { styleData } from "../practitionerStyles";
 
-const nameAndImageComponent = (technicianDetails) => {
+const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen) => {
+  const deleteImage = () => {
+    setProfileImage(null);
+  };
   return (
     <ListItem>
       <ListItemAvatar>
@@ -14,6 +17,28 @@ const nameAndImageComponent = (technicianDetails) => {
           <Avatar sx={styleData.avatarStyle}>
             <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
           </Avatar>
+        )}
+        {isEditOpen && (
+          <>
+            <Button
+              onClick={deleteImage}
+              sx={{
+                borderColor: (theme) => theme.palette.header.contrastText,
+                color: (theme) => theme.palette.header.contrastText
+              }}
+            >
+              <Edit />
+            </Button>
+            <Button
+              onClick={deleteImage}
+              sx={{
+                borderColor: (theme) => theme.palette.header.contrastText,
+                color: (theme) => theme.palette.header.contrastText
+              }}
+            >
+              <Delete />
+            </Button>
+          </>
         )}
       </ListItemAvatar>
       <Box sx={{ marginLeft: "5px" }}>
@@ -28,11 +53,11 @@ const nameAndImageComponent = (technicianDetails) => {
 };
 
 const profileCommon = (props) => {
-  const { technicianDetails } = props;
+  const { technicianDetails, setProfileImage, profileImage, isEditOpen } = props;
   return (
     <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
       <List sx={{ width: "100%", minWidth: 360, display: "flex" }}>
-        {nameAndImageComponent(technicianDetails)}
+      {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen)}
         <ListItem sx={{ justifyContent: "end" }}>
           <Button
             onClick={props.handleEdit}

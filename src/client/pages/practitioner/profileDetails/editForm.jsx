@@ -12,7 +12,7 @@ import { useDispatch } from "react-redux";
 
 const details = (props) => {
   const dispatch = useDispatch();
-  const { technicianDetails } = props;
+  const { technicianDetails, getData } = props;
   const formValues = {
     technicianName: technicianDetails?.technicianName || "",
     technicianLastName: technicianDetails?.technicianLastName || "",
@@ -37,6 +37,7 @@ const details = (props) => {
   const onSubmit = (data) => {
     const { technicianDetails } = props;
     const payload = technicianDetails;
+    (payload.profileImage = props.payload.profileImage),
     (payload.technicianName = data.technicianName),
       (payload.technicianLastName = data.technicianLastName),
       (payload.phone = data.phone),
@@ -51,6 +52,7 @@ const details = (props) => {
       .unwrap()
       .then((response) => {
         props.handleEdit();
+        getData();
         dispatch(
           showSnackBar({
             open: true,

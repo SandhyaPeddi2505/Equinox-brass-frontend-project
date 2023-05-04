@@ -8,11 +8,16 @@ const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
 
 const ProfileDetails = (props) => {
-  const { technicianDetails } = props;
+  const { technicianDetails, getData } = props;
+  const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);
   const handleEdit = useCallback(() => {
     setEditOpen(!isEditOpen);
   });
+  const setProfileImage = (image) => {
+    payload.profileImage = image;
+    setPayload(payload);
+  };
   return (
     <>
       <Paper
@@ -81,7 +86,7 @@ const ProfileDetails = (props) => {
             </Grid>
           </Grid>
         )}
-        {isEditOpen && <EditForm technicianDetails={technicianDetails} handleEdit={handleEdit} />}
+        {isEditOpen && <EditForm technicianDetails={technicianDetails} payload={payload} handleEdit={handleEdit} getData={getData}/>}
       </Paper>
     </>
   );
