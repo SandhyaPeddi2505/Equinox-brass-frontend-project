@@ -3,7 +3,7 @@ const CommonStyleConstants = () => {
   const checkBoxGroupName = { fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" };
   const saveChangesButton = {
     justifyContent: "flex-end",
-    position: "absolute",
+    position: "sticky",
     bottom: "0",
     backgroundColor: "white",
     width: "100%"

@@ -50,6 +50,17 @@
   "TYPE_HERE": "Type something here...",
   "ADD_LOCATION": "Add Location",
   "EDIT_LOCATION": "Edit Location",
-  "LOCATION_DETAILS": "Location Details"
+  "LOCATION_DETAILS": "Location Details",
+  "DAYS":"Days",
+  "START_TIME": "Start Time",
+  "END_TIME": "End Time",
+  "ACTIONS": "Actions",
+  "ADD_NEW": "ADD NEW",
+  "SELECT_DATE": "Select Date",
+  "START_DATE": "Start Date",
+  "END_DATE": "End Date",
+  "DAY_OFF": "Day Off",
+  "ENTER_AVAILABILITY_TIME" : "Enter Availability Time",
+  "SAVE": "Save"
 
 }

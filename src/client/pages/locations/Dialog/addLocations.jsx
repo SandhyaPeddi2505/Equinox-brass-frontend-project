@@ -25,6 +25,7 @@ import { useForm, Controller } from "react-hook-form";
 import MUIRichTextEditor from "mui-rte";
 import { locales } from "@translations";
 
+//TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -65,6 +66,7 @@ const AddLocation = ({ isOpen, onClose }) => {
   const [city, setCity] = useState([]);
   const [muiInput, setMUIInput] = useState("");
 
+  //TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
     dispatch(stateList(event.target.value));
@@ -91,6 +93,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   const myTheme = createTheme({});
 
+  //ADD NEW LOCATION FORM
   const { handleSubmit, control, reset,  formState: { errors }} = useForm({
     defaultValues: {
       name: "",
@@ -104,6 +107,8 @@ const AddLocation = ({ isOpen, onClose }) => {
       zip: ""
     }
   });
+
+  //TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
     data.notes= muiInput;
     setLoading(true);
@@ -137,6 +142,7 @@ const AddLocation = ({ isOpen, onClose }) => {
       });
   };
 
+  //MUI RTE
   const onEditorChange= event =>{
     const plainText= event.getCurrentContent().getPlainText();
     setMUIInput(plainText);

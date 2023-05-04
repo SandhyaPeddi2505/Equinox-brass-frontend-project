@@ -50,6 +50,16 @@
   "TYPE_HERE": "Tapez quelque chose ici...",
   "ADD_LOCATION": "Ajouter un emplacement",
   "EDIT_LOCATION": "Modifier l’emplacement",
-  "LOCATION_DETAILS": "Détails de l’emplacement"
-
+  "LOCATION_DETAILS": "Détails de l’emplacement",
+  "DAYS":"Jours",
+  "START_TIME": "Heure de début",
+  "END_TIME": "Heure de fin",
+  "ACTIONS": "Actions",
+  "ADD_NEW": "Ajouter nouveau",
+  "SELECT_DATE": "Sélectionner une date",
+  "START_DATE": "Date de début",
+  "END_DATE": "Date de fin",
+  "DAY_OFF": "Jour de congé",
+  "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
+  "SAVE": "Sauvegarder"
 }
