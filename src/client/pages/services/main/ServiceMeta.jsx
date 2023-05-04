@@ -66,7 +66,7 @@ const ServiceMeta = (props) => {
                 ServiceGroupName={serviceDetails?.serviceGroupName}
               />
             </TabPanel>
-            <TabPanel value="2">Item Two</TabPanel>
+            <TabPanel value="2"><Table locationDetailsData={locationDetailsData} /></TabPanel>
             <TabPanel value="3">
               <GroupwiseCheckBoxes
                 checkBoxData={addOnsData}
