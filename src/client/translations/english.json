@@ -64,5 +64,6 @@
  "AVAILABILITY":"Availability",
  "TAX_GROUP":"Tax group",
  "PRICE":"Price",
- "Actions":"Actions"
+ "ACTIONS":"Actions",
+ "SELECT_TAXES":"select Taxes"
 }

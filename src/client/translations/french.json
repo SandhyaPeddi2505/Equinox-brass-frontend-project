@@ -66,5 +66,6 @@
   "AVAILABILITY":"Disponibilité",
   "TAX-GROUP":"Groupe fiscal",
   "PRICE":"Prix",
-  "Actions":"Actions"
+  "ACTIONS":"Actions",
+  "SELECT_TAXES":"sélectionnez Impôts"
 }
