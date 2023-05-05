@@ -1,10 +1,11 @@
 import { Avatar, Box, Button, List, ListItem, ListItemAvatar, ListItemText, Typography } from "@mui/material";
-
-import { Edit } from "@mui/icons-material";
+import { Edit, Delete } from "@mui/icons-material";
 import React from "react";
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 
-const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen) => {
+const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
     setProfileImage(null);
   };
@@ -46,18 +47,20 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
           technicianDetails.technicianLastName || "--"
         }`}</Typography>
 
-        <Typography sx={{ fontWeight: "400" }}>{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+        <Typography sx={{ fontWeight: "400" }}>{`${locales[language].EMPLOYEE_ID} - ${technicianDetails.employeeId}`}</Typography>
       </Box>
     </ListItem>
   );
 };
 
 const profileCommon = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const { technicianDetails, setProfileImage, profileImage, isEditOpen } = props;
   return (
     <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
       <List sx={{ width: "100%", minWidth: 360, display: "flex" }}>
-      {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen)}
+      {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen, language)}
         <ListItem sx={{ justifyContent: "end" }}>
           <Button
             onClick={props.handleEdit}

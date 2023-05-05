@@ -77,7 +77,7 @@ const PractitionerEdit = () => {
   const [isCustomCreateView, setCustomCreateView] = useState(() => false);
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
-  const getData = () => {
+  const getTechniciansData = () => {
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
@@ -86,7 +86,7 @@ const PractitionerEdit = () => {
       });
   };
   useEffect(() => {
-    getData();
+    getTechniciansData();
   }, []);
 
   const handleChange = (event, newValue) => {
@@ -245,7 +245,7 @@ const PractitionerEdit = () => {
               <TextField
                 size="small"
                 sx={{ mt: 1, ml: 4, width: "280px" }}
-                label="Search Practitioner Name"
+                label={locales[language].SEARCH_LOCATIONS}
                 onChange={searchValue}
                 InputProps={{
                   endAdornment: (
@@ -328,7 +328,7 @@ const PractitionerEdit = () => {
               </Box>
             </Paper>
           ) : (
-            <ProfileDetails technicianDetails={technicianDetails} getData={getData} />
+            <ProfileDetails technicianDetails={technicianDetails} getData={getTechniciansData} />
           )}
         </Grid>
       </Grid>

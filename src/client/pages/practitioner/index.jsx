@@ -7,10 +7,13 @@ import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { useNavigate } from "react-router-dom";
 import { practitioner } from "@config/app-config";
 import { filterTechnicianList, columnsData } from "./utility";
-
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [technicianList, setTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
@@ -48,7 +51,7 @@ const index = () => {
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}
-          label="Search employee ID, Name"
+          label={locales[language].SEARCH_EMPLOYEE_AND_ID}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
@@ -59,7 +62,7 @@ const index = () => {
           }}
         />
       </Box>
-      <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData} />
+      <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData(locales, language)} />
     </>
   );
 };
