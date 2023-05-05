@@ -61,5 +61,10 @@
   "END_DATE": "Date de fin",
   "DAY_OFF": "Jour de congé",
   "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
-  "SAVE": "Sauvegarder"
+  "SAVE": "Sauvegarder",
+  "LOCATION_DEFAULT":"EMPLACEMENT PAR DÉFAUT",
+  "AVAILABILITY":"Disponibilité",
+  "TAX-GROUP":"Groupe fiscal",
+  "PRICE":"Prix",
+  "Actions":"Actions"
 }

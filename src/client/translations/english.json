@@ -14,9 +14,7 @@
   "REGISTER": "Register",
   "CANCEL": "Cancel",
   "FILTER": "Filter",
-  
   "ADDED": "Added", "UPDATED": "Updated",  "DELETED": "Deleted", "SUCCESSFULLY": "Successfully", "SEARCH": "Search", "YES": "Yes",
-
   "NO_DATA": "No Data",
   "ROLES": "Roles",
   "ROLE": "Role",
@@ -61,6 +59,10 @@
   "END_DATE": "End Date",
   "DAY_OFF": "Day Off",
   "ENTER_AVAILABILITY_TIME" : "Enter Availability Time",
-  "SAVE": "Save"
-
+  "SAVE": "Save",
+  "LOCATION_DEFAULT":"LOCATION DEFAULT",
+  "AVAILABILITY":"Availability",
+  "TAX_GROUP":"Tax group",
+  "PRICE":"Price",
+  "Actions":"Actions"
 }

@@ -65,7 +65,8 @@ module.exports = {
   locationDefault: {
     AVAILABLE: "AVAILABLE",
     UNAVAILABLE:"UNAVAILABLE",
-    SUCCESS_MESSAGE:"Record edited Successfully !"
+    SUCCESS_MESSAGE:"Record edited Successfully !",
+    AVAILABILITY:"Availability"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
