@@ -22,7 +22,8 @@ const propTypes = {
   title: PropTypes.string,
   toggleTitle: PropTypes.bool,
   hideFooter: PropTypes.bool,
-  emptyData: PropTypes.string
+  emptyData: PropTypes.string,
+  hiddenColumnData: PropTypes.object
 };
 
 const defaultProps = {
@@ -39,7 +40,8 @@ const defaultProps = {
   title: "",
   toggleTitle: true,
   hideFooter: false,
-  emptyData: "No Data Found"
+  emptyData: "No Data Found",
+  hiddenColumnData: {}
 };
 
 const DataGridTable = (props) => {
@@ -175,7 +177,8 @@ const DataGridTable = (props) => {
     filters,
     title,
     toggleTitle,
-    hideFooter
+    hideFooter,
+    hiddenColumnData
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
 
@@ -206,6 +209,7 @@ const DataGridTable = (props) => {
       setOpenRowDetails(true);
     }
   };
+  const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   return (
     <>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
@@ -231,6 +235,8 @@ const DataGridTable = (props) => {
           hideFooter={hideFooter}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
+          columnVisibilityModel={columnVisibilityModel}
+          onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
         />
       </Box>
       <UserEditDialog open={openEdit} handleCloseDialog={handleCloseEditDialog} />

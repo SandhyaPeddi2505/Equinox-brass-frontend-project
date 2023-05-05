@@ -115,9 +115,7 @@ const Roles = () => {
             type: "success"
           })
         );
-
         dispatch(getUserRolesData());
-
         handleClickClose();
       })
       .catch((err) => {
@@ -130,7 +128,6 @@ const Roles = () => {
         );
 
         dispatch(getUserRolesData());
-
         handleClickClose();
       });
   };

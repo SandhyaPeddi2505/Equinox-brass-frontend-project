@@ -73,7 +73,7 @@ export const services = "/services";
 
 // PRCTITIONER
 export const practitioner = "/practitioner";
-export const practitionerMain = `${practitioner}/details`;
+export const practitionerMain = `${practitioner}/details/:employeeId`;
 
 // LOCATIONS
 export const locations = "/locations";
@@ -84,3 +84,6 @@ export const usersMain = `${users}/main`;
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;
 export const eventstDetails = `${events}/details/:detailsId`;
+
+// TMP GROUPWISE CHECKBOXES
+export const groupwiseCheckboxes = "/groupwiseCheckboxes";

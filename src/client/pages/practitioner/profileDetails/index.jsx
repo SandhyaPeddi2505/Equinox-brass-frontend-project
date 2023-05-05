@@ -1,14 +1,7 @@
 import {
-  Autocomplete,
   Avatar,
-  Badge,
   Box,
-  Button,
-  Chip,
-  FormControlLabel,
-  FormGroup,
   Grid,
-  Link,
   List,
   ListItem,
   ListItemAvatar,
@@ -16,24 +9,29 @@ import {
   ListItemText,
   Paper,
   Switch,
+  Button,
   Tab,
   Tabs,
   TextField,
   Typography
 } from "@mui/material";
-import React, { useState } from "react";
-
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import PractitionerServices from "./services";
 import PropTypes from "prop-types";
-import { styleData } from "../practitionerStyles";
+import React, { useEffect, lazy, useState } from "react";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 
-const timeSlots = Array.from(new Array(24 * 2)).map(
-  (_, index) => `${index < 20 ? "0" : ""}${Math.floor(index / 2)}:${index % 2 === 0 ? "00" : "30"}`
-);
+import InputAdornment from "@mui/material/InputAdornment";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import { getDataBasedOnLocations, searchLocation } from "./../utility";
+import { locales } from "@translations";
 
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
+import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+const ProfileDetails = lazy(() => import("./profileDetails"));
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
   return (
@@ -66,11 +64,95 @@ function a11yProps(index) {
 }
 
 const PractitionerEdit = () => {
-  const [value, setValue] = React.useState(0);
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [tab, setTab] = React.useState(0);
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [employeeDetails, setEmployeeDetails] = useState(false);
+  const dispatch = useDispatch();
+  const [technicianDetails, setTechnicianDetails] = useState({});
+  const [searchedValue, setSearchedValue] = useState("");
+  const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
+  const [isCustomCreateView, setCustomCreateView] = useState(() => false);
+  const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
+  const { employeeId } = useParams();
+  useEffect(() => {
+    dispatch(getTechnicianDetails(employeeId))
+      .unwrap()
+      .then((response) => {
+        setTechnicianDetails(response);
+        setSelectedLocation(response?.locations[0]?.id);
+      });
+  }, []);
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    setTab(newValue);
   };
+  function renderOperationalView() {
+    if (isCustomCreateView) {
+      return (
+        <CreateCustomAvaliablity
+          setCustomCreateView={setCustomCreateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else if (customUpdateView.viewState) {
+      return (
+        <UpdateCustomAvaliablity
+          setCustomUpdateView={setCustomUpdateView}
+          customUpdateView={customUpdateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else {
+      return (
+        <>
+          <Box display="flex" sx={{ justifyContent: "end" }}>
+            <Button
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                },
+                marginBottom: "12px"
+              }}
+              onClick={() => setCustomCreateView(!isCustomCreateView)}
+            >
+              {locales[language].ADD_NEW}
+            </Button>
+          </Box>
+          <CustomAvaliablity
+            setCustomUpdateView={setCustomUpdateView}
+            locationId={selectedLocation}
+            employeeId={employeeId}
+          />
+          ;
+        </>
+      );
+    }
+  }
+
+  const getLocation = (e) => {
+    setSelectedLocation(e.target.id);
+  };
+  const openEmployeeDetails = () => {
+    setEmployeeDetails(!employeeDetails);
+  };
+  const searchValue = (event) => {
+    searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
+  };
+  const locationsList = () => {
+    if (filteredList?.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
+      return [];
+    } else return technicianDetails?.locations || [];
+  };
+  const locations = locationsList() || [];
+  const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
       <Grid container spacing={2}>
@@ -85,19 +167,27 @@ const PractitionerEdit = () => {
               marginBottom: "15px"
             }}
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px" }}>
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "10px" }}>
               <List>
-                <ListItem>
+                <ListItem onClick={openEmployeeDetails}>
                   <ListItemAvatar>
-                    <Avatar sx={{ width: "60px", height: "55px", marginRight: "10px" }}></Avatar>
+                    {!technicianDetails.profileImage ? (
+                      <Avatar></Avatar>
+                    ) : (
+                      <Avatar>
+                        <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
+                      </Avatar>
+                    )}
                   </ListItemAvatar>
-                  <Box>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "4px" }}>Alley D'Souza</Typography>
-                    <Typography sx={{ fontWeight: "400" }}>Employee ID - 01 3763</Typography>
-                  </Box>
+                  <ListItemText
+                    primary={`${technicianDetails.technicianName || "--"} ${
+                      technicianDetails.technicianLastName || "--"
+                    }`}
+                    secondary={`Employee ID - ${technicianDetails.employeeId}`}
+                  />
+                  <ArrowForwardIosOutlined sx={{ margin: "30px" }} />
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined sx={{ marginTop: "30px", marginRight: "30px" }} />
             </Box>
           </Box>
 
@@ -129,168 +219,88 @@ const PractitionerEdit = () => {
                     paddingLeft: "12px"
                   }}
                 >
-                  Locations
+                  {locales[language].LOCATIONS}
                 </Typography>
-                <Typography sx={{ marginRight: "12px" }}>3</Typography>
+                <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
-              <Autocomplete
-                freeSolo
-                id="free-solo-2-demo"
-                sx={{
-                  marginLeft: "auto",
-                  maxWidth: { lg: "290px", md: "50px", sm: "50px" },
-                  marginRight: "auto",
-                  marginTop: "12px"
+              <TextField
+                size="small"
+                sx={{ mb: 2, mt: 4, ml: 1, width: "299px" }}
+                label="Search Locations"
+                onChange={searchValue}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <AttachMoneyIcon />
+                    </InputAdornment>
+                  )
                 }}
-                disableClearable
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Search Locations"
-                    InputProps={{
-                      ...params.InputProps,
-                      type: "search"
-                    }}
-                  />
-                )}
               />
             </List>
-
-            <List>
-              <ListItem sx={styleData.searchItems}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Dallas Market Place
-                </ListItemButton>
-              </ListItem>
-
-              <ListItem sx={styleData.searchItems}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Princeton
-                </ListItemButton>
-              </ListItem>
-
-              <ListItem sx={styleData.searchItems}>
-                <ListItemButton
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={{
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      cursor: "pointer"
-                    }
-                  }}
-                >
-                  Highland Park Dallas
-                </ListItemButton>
-              </ListItem>
+            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
+              {locations?.map((loc) => {
+                return (
+                  <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                    <ListItemButton
+                      onClick={getLocation}
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      selected={String(selectedLocation) === String(loc.id)}
+                      id={loc.id}
+                      sx={{
+                        "&:hover": {
+                          bgcolor: (theme) => theme.palette.background.paper,
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
+                      {loc.locationName}
+                    </ListItemButton>
+                  </ListItem>
+                );
+              })}
             </List>
           </Paper>
         </Grid>
-
         <Grid item lg={8}>
-          <Paper
-            variant="outlined"
-            sx={{
-              padding: "24px",
-              height: "100%",
-              overflowY: "auto",
-              backgroundColor: (theme) => theme.palette.primary.contrastText
-            }}
-          >
-            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-              <Typography sx={{ fontWeight: "bold" }}>Dallas Market Place</Typography>
-            </Box>
-            <Box>
-              <Box sx={{ width: "100%" }}>
-                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                  <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-                    <Tab label="Services" {...a11yProps(0)} />
-                    <Tab label="Standard Availability" {...a11yProps(1)} />
-                    <Tab label="Custom Availability" {...a11yProps(2)} />
-                  </Tabs>
-                </Box>
-
-                <TabPanel value={value} index={0}>
-                  <PractitionerServices />
-                </TabPanel>
-                <TabPanel value={value} index={1}>
-                  Standard Availability
-                </TabPanel>
-                <TabPanel value={value} index={3}>
-                  <Grid container spacing={2}>
-                    <Grid item lg={7}>
-                      <Typography variant="h6" sx={{ marginBottom: "24px" }}>
-                        Select Date
-                      </Typography>
-                      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                        <DatePicker label="Start Date" sx={{ width: 180, marginRight: "12px" }} />
-                        <DatePicker label="End Date" sx={{ width: 180 }} />
-                      </Box>
-                      <FormGroup aria-label="position" sx={{ marginBottom: "24px" }} row>
-                        <FormControlLabel
-                          value="start"
-                          control={<Switch color="primary" />}
-                          label="Day Off"
-                          labelPlacement="start"
-                        />
-                      </FormGroup>
-                      <Typography variant="h6" sx={{ marginBottom: "24px" }}>
-                        Enter Availability Time
-                      </Typography>
-                      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                        <Autocomplete
-                          id="disabled-options-demo"
-                          options={timeSlots}
-                          getOptionDisabled={(option) => option === timeSlots[0] || option === timeSlots[2]}
-                          sx={{ width: 180, marginRight: "12px" }}
-                          renderInput={(params) => <TextField {...params} label="Start Time" />}
-                        />
-                        <Autocomplete
-                          id="disabled-options-demo"
-                          options={timeSlots}
-                          getOptionDisabled={(option) => option === timeSlots[0] || option === timeSlots[2]}
-                          sx={{ width: 180 }}
-                          renderInput={(params) => <TextField {...params} label="End Time" />}
-                        />
-                      </Box>
-                    </Grid>
-                    <Grid item lg={5}>
-                      <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px" }}>
-                        <DateCalendar sx={{ width: "100%" }} views={["day"]} />
-                        <Paper variant="outlined" sx={{ margin: "12px", padding: "8px" }}>
-                          Notes
-                          <Typography variant="body2" sx={{ paddingTop: "8px" }}>
-                            Xyx
-                          </Typography>
-                        </Paper>
-                      </Paper>
-                    </Grid>
-                  </Grid>
-                </TabPanel>
+          {!employeeDetails ? (
+            <Paper
+              variant="outlined"
+              sx={{
+                padding: "24px",
+                height: "100%",
+                overflowY: "scroll",
+                backgroundColor: (theme) => theme.palette.primary.contrastText
+              }}
+            >
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={{ fontWeight: "bold" }}>{locationData?.locationName}</Typography>
               </Box>
-            </Box>
-          </Paper>
+              <Box>
+                <Box sx={{ width: "100%" }}>
+                  <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                    <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
+                      <Tab label="Services" {...a11yProps(0)} />
+                      <Tab label="Standard Availability" {...a11yProps(1)} />
+                      <Tab label="Custom Availability" {...a11yProps(2)} />
+                    </Tabs>
+                  </Box>
+                  <TabPanel value={tab} index={0}>
+                    <PractitionerServices />
+                  </TabPanel>
+                  <TabPanel value={tab} index={1}>
+                    Standard Availability
+                  </TabPanel>
+                  <TabPanel value={tab} index={2}>
+                    {renderOperationalView()}
+                  </TabPanel>
+                </Box>
+              </Box>
+            </Paper>
+          ) : (
+            <ProfileDetails technicianDetails={technicianDetails} />
+          )}
         </Grid>
       </Grid>
     </>

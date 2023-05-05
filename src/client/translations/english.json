@@ -13,6 +13,7 @@
   "REGISTER_EMPLOYEE": "Register Employee",
   "REGISTER": "Register",
   "CANCEL": "Cancel",
+  "FILTER": "Filter",
   
   "ADDED": "Added", "UPDATED": "Updated",  "DELETED": "Deleted", "SUCCESSFULLY": "Successfully", "SEARCH": "Search", "YES": "Yes",
 
@@ -49,6 +50,16 @@
   "TYPE_HERE": "Type something here...",
   "ADD_LOCATION": "Add Location",
   "EDIT_LOCATION": "Edit Location",
-  "LOCATION_DETAILS": "Location Details"
-
+  "LOCATION_DETAILS": "Location Details",
+ "SERVICE_GROUP_NAME":"Service Group Name",
+ "SELECT_GROUP_ICON":"Select Group Icon",
+ "ADD_NEW_SERVICE_GROUP":"Add New Service Group",
+ "CREATE_GROUP":"Create Group",
+ "UPDATE_GROUP":"Update Group",
+ "ICONS_SELECT_MESSAGE":" Scroll through the available icons to find one that fits your needs.",
+ "EDIT_SERVICE_GROUP":"Edit Service Group",
+ "SERVICE_GROUP_CREATED":"Service Group Created Successfully",
+ "SERVICE_GROUP_DELETED":"Service Group Deleted Successfully",
+ "SERVICE_GROUP_UPDATED":"Service Group Updated Successfully",
+ "GROUPS_NOT_AVAILABLES":"Groups Are Not Available"
 }
