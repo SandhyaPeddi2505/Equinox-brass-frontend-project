@@ -15,7 +15,7 @@ import {
 import { spacing } from '@mui/system';
 import ServiceStyles from "./ServicesStyleConstants";
 
-const ServicesList = ({servicesListData, openAddNewService, setSelectedService, selectedService}) => {
+function ServicesList ({servicesListData, openAddNewService, setSelectedService, selectedService}) {
     return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>

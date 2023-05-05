@@ -22,7 +22,7 @@ const AddNewServiceDialog = ({open, handleClose}) => {
           onClose={handleClose}
           PaperProps={dialogStyle().dialogBoxPaperProps}
         >
-          <Stepper stepDefinations={stepDefinations}/>
+          <Stepper stepDefinations={stepDefinations} handleClose={handleClose}/>
         </Dialog>
   </>
 }

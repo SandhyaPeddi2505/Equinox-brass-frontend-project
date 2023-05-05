@@ -127,17 +127,17 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/users`;
   },
   updateUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   },
   deleteUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   }
 };
 
