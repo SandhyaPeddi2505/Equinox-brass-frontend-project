@@ -30,6 +30,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SAMPLE_CRUD_Details]: sampleCRUDDetails,
   [REDUX_KEYS.USERS]: usersSlice,
   [REDUX_KEYS.LOCATIONS]: locationsSlice,
+  [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
   calendarReducer: calendarReducers,

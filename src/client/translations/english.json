@@ -51,16 +51,15 @@
   "ADD_LOCATION": "Add Location",
   "EDIT_LOCATION": "Edit Location",
   "LOCATION_DETAILS": "Location Details",
-  "DAYS":"Days",
-  "START_TIME": "Start Time",
-  "END_TIME": "End Time",
-  "ACTIONS": "Actions",
-  "ADD_NEW": "ADD NEW",
-  "SELECT_DATE": "Select Date",
-  "START_DATE": "Start Date",
-  "END_DATE": "End Date",
-  "DAY_OFF": "Day Off",
-  "ENTER_AVAILABILITY_TIME" : "Enter Availability Time",
-  "SAVE": "Save"
-
+ "SERVICE_GROUP_NAME":"Service Group Name",
+ "SELECT_GROUP_ICON":"Select Group Icon",
+ "ADD_NEW_SERVICE_GROUP":"Add New Service Group",
+ "CREATE_GROUP":"Create Group",
+ "UPDATE_GROUP":"Update Group",
+ "ICONS_SELECT_MESSAGE":" Scroll through the available icons to find one that fits your needs.",
+ "EDIT_SERVICE_GROUP":"Edit Service Group",
+ "SERVICE_GROUP_CREATED":"Service Group Created Successfully",
+ "SERVICE_GROUP_DELETED":"Service Group Deleted Successfully",
+ "SERVICE_GROUP_UPDATED":"Service Group Updated Successfully",
+ "GROUPS_NOT_AVAILABLES":"Groups Are Not Available"
 }
