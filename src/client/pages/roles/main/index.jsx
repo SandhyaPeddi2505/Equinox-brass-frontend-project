@@ -151,7 +151,8 @@ const Roles = () => {
   };
 
   const onSubmit = (data) => {
-    const selRoleID = rolesData?.[0]?.id;
+    // const selRoleID = rolesData?.[0]?.id;
+    const selRoleID = selectRole ? selectRole.id : rolesData?.[0]?.id;
 
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
