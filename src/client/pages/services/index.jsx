@@ -1,59 +1,66 @@
+import React, { useState,useEffect } from "react";
 import { Box } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
-import ServicesList from "./main/ServicesList";
-
-import AddOns from "@pages/services/main/AddOns";
-import ComplimentaryService from "@pages/services/main/ComplimentaryService";
-import PropTypes from "prop-types";
 import { REDUX_KEYS } from "@config/app-config";
+import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
 import ServiceMeta from "./main/ServiceMeta";
+import ServicesList from "./main/ServicesList";
 import ServiceGroup from "./main/serviceGroup";
-import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
-import skincareIcon from "@assets/images/svg/skincare-icon.svg";
-import specialitiesIcon from "@assets/images/svg/specialities-icon.svg";
-import { setServicesData, getServicesData } from "@redux/slices/services.slice";
+import AddNewServiceDialog from "./dialog/addNewService";
+import serciceManagerStyle from "./ServicesStyleConstants";
+import "./index.scss";
 
 const Services = (props) => {
   const dispatch = useDispatch();
   const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
-  const [name ,setGrpName] = useState({});
- 
+  const [selectedService, setSelectedService] = useState(serviceData?.data?.[0]?.services?.[0])
+  const [isOpen, setIsOpen] = useState(false)
 
-  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+  const fetchData = {
+    fnGetServiceGroups: async () => {
+      await dispatch(getServiceGroups());
+    },
+    fnGetLocationTax: async () => {
+      await dispatch(fetchLocationTax());
+    } 
+  };
 
-  useEffect(() => {
-    dispatch(getServiceGroups());
-    dispatch(getServicesData());
+  useEffect(() => { //Component Load fetch data
+    fetchData.fnGetServiceGroups().then(fetchData.fnGetLocationTax())
   }, []);
 
-  useEffect(() => {
-    dispatch(getServiceGroups());
-    dispatch(fetchLocationTax());
-  }, []);
+  useEffect(() => {//Update on isOpen Change
+  }, [isOpen])
 
-  const getName = (n) => {
-    serviceData.map((data,index)=>{
-        if(data.name === n){
-          setGrpName(data);
-        }
-    })
-  }
+  useEffect(() => {//Update on selectedService Change
+  }, [selectedService])
+
+  useEffect(() => {
+    setSelectedService(serviceData?.data?.[0]?.services?.[0])
+  }, serviceData?.data?.[0]?.services)
   
-  useEffect(() => {
-    dispatch(setServicesData(servicesData));
-  }, [servicesData]);
+  const handleClose = () => {
+    setIsOpen(false)
+  }
+
+  const handleSelectedService = (e) => {
+    setSelectedService(e);
+  };
 
   return (
     <>
-      <ServiceGroup getname={getName}/>
-      <Box sx={{ display: "flex", height: "650px" }}>
-        <ServicesList servicesListData={Object.keys(name)==0 ?serviceData[0]:name}></ServicesList>
-        <ServiceMeta></ServiceMeta>
+      <ServiceGroup/>
+      <Box sx={serciceManagerStyle().serviceManagerMidSection}>
+        <ServicesList 
+          servicesListData={serviceData?.data?.[0]?.services} 
+          openAddNewService={setIsOpen}
+          setSelectedService={handleSelectedService}
+          selectedService={selectedService}
+        />
+        <ServiceMeta selectedService={selectedService}></ServiceMeta>
       </Box>
+      <AddNewServiceDialog open={isOpen} handleClose={handleClose}></AddNewServiceDialog>
     </>
   );
 };
