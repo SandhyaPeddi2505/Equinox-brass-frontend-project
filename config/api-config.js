@@ -183,12 +183,6 @@ export const ROLES = {
   }
 };
 
-export const SERVICEGROUP = {
-  getServiceGroup: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/serviceGroup/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
-  }
-};
 
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
@@ -197,6 +191,7 @@ export const SERVICEDETAILS = {
   }
 };
 
+//LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -222,6 +217,7 @@ export const LOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
+
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
@@ -235,11 +231,29 @@ export const EVENTTYPEEAPI = {
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
 
+
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+  createServiceGroup: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+  updateServiceGroup: (groupId) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${groupId}`;
+  },
+  deleteServiceGroup: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
+  }
+
+};
+
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
   }
 };
+
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
     return `${BASE_URI_LOCAL_TEST}/technicians`;
