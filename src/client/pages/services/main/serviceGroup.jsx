@@ -64,14 +64,13 @@ function ServiceGroup(props) {
             }
           }}
         >
-          {serviceData?.length === 0 ? (
+          {serviceData.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
             serviceData.length &&
-            serviceData?.map((serviceGrp, index) => {
-              console.log(serviceGrp);
+            serviceData.map((serviceGrp, index) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconUrl) {
                   return (
@@ -110,7 +109,16 @@ function ServiceGroup(props) {
         </Tabs>
         <Button
           type="submit"
-          sx={ServiceStyles().serviceGroupAddButton}
+          sx={{
+            borderColor: (theme) => theme.palette.secondary.grey,
+            borderRadius: "4px",
+            border: 1,
+            borderStyle: "dotted",
+            bgcolor: (theme) => theme.palette.button.contrastText,
+            color: (theme) => theme.palette.secondary.grey,
+            fontSize: "12px",
+            width: "220px"
+          }}
           onClick={handleClickOpen}
         >
           + {locales[language].ADD_NEW_SERVICE_GROUP}
