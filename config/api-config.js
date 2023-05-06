@@ -260,5 +260,8 @@ export const TECHNICIANS = {
   },
   getTechniciansDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  },
+  getSelectedServices:()=>{
+    return `${BASE_URI_LOCAL_TEST}/selectedService`
   }
 };

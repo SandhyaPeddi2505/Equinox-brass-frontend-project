@@ -30,20 +30,22 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
   setFilteredList(filterBySearch);
 };
 
-export const columnsData = [
-  {
-    field: "employeeId",
-    headerName: "Employee ID",
-    width: 200
-  },
-  {
-    field: "technicianName",
-    headerName: "Name",
-    width: 200
-  },
-  { field: "gender", headerName: "Gender", width: 300 },
-  { field: "location", headerName: "Location", width: 300 }
-];
+export const columnsData = (locales, language) => {
+  return [
+    {
+      field: "employeeId",
+      headerName: locales[language].EMPLOYEE_ID,
+      width: 200
+    },
+    {
+      field: "technicianName",
+      headerName: locales[language].NAME,
+      width: 200
+    },
+    { field: "gender", headerName: locales[language].GENDER, width: 300 },
+    { field: "location", headerName: locales[language].LOCATION, width: 300 }
+  ];
+};
 
 // Search location method
 export const searchLocation = (event, technicianDetails, setsearchedValue, setFilteredList) => {
