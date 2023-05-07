@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Dialog,
 } from "@mui/material";
@@ -6,9 +6,10 @@ import AddNewServiceForm from "@pages/services/main/AddNewServiceForm"
 import Stepper from "@components/stepper";
 import dialogStyle from "../ServicesStyleConstants"
 
-const AddNewServiceDialog = ({open, handleClose}) => {
+const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
+  const [isLoading, setLoading] = useState(false);
   const stepDefinations = [
-    {stepCount: 0, caption: "Details", renderComponent: <AddNewServiceForm/>},
+    {stepCount: 0, caption: "Details", renderComponent: <AddNewServiceForm serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading}/>},
     {stepCount: 1, caption: "Locations", renderComponent: <AddNewServiceForm/>},
     {stepCount: 2, caption: "Add Ons", renderComponent: <AddNewServiceForm/>},
     {stepCount: 3, caption: "Complimentry", renderComponent: <AddNewServiceForm/>}
@@ -17,6 +18,7 @@ const AddNewServiceDialog = ({open, handleClose}) => {
   return <>
         <Dialog
           open={open}
+          loading={isLoading}
           sx={dialogStyle().dialogBoxWidth}
           maxWidth={dialogStyle().dialogBoxMaxWidth}
           onClose={handleClose}

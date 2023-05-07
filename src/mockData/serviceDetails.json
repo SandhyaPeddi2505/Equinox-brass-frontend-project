@@ -1,5 +1,5 @@
-{
-  "id": 5,
+[{
+  "id": 1,
   "name": "Test Eq 01",
   "serviceGroupName": "Body Work",
   "description": "Test Equinox",
@@ -16,4 +16,40 @@
   "locationDefault": null,
   "addOns": null,
   "complementaryServices": null
-}
+},
+{
+  "id": 2,
+  "name": "Chiro Massage",
+  "description": "The best massage in world :)",
+  "serviceType": "regular",
+  "profile": {
+    "basePrice": 200,
+    "serviceCode": "BW1456",
+    "isPricingByLocation": true,
+    "duration": 45,
+    "preparationTime": 15,
+    "cleanUpTime": 20,
+    "instructions": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+  },
+  "locationDefault": [],
+  "addOns": [],
+  "complementaryServices": []
+},
+{
+  "id": 936,
+  "name": "Chiro Massage",
+  "description": "The best massage in world :)",
+  "serviceType": "regular",
+  "profile": {
+    "basePrice": 200,
+    "serviceCode": "BW1456",
+    "isPricingByLocation": true,
+    "duration": 45,
+    "preparationTime": 15,
+    "cleanUpTime": 20,
+    "instructions": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+  },
+  "locationDefault": [],
+  "addOns": [],
+  "complementaryServices": []
+}]

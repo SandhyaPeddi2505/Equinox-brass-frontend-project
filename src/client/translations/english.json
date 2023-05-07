@@ -72,5 +72,6 @@
  "PROFESSIONAL_INFORMATION": "Professional Information",
  "EMPLOYEE_ID": "Employee Id",
  "SEARCH_LOCATIONS": "Search Locations",
- "SEARCH_EMPLOYEE_AND_ID":"Search employee ID, Name"
+ "SEARCH_EMPLOYEE_AND_ID":"Search employee ID, Name",
+ "SERVICE_CREATED": "Service created Successfully"
 }

@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { REDUX_KEYS } from "@config/app-config";
 import ServiceGroupDialog from "../dialog/addNewServiceGroup";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import Icons from "@assets/images/icons";
@@ -14,31 +12,36 @@ import { locales } from "@translations";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { getname } = props;
-  const dispatch = useDispatch();
-  const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const { serviceData, getSelectedGroupId } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
   const [selectedGroupId, setSelectedGroupId] = useState();
+  const [name ,setGrpName] = useState({});
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  useEffect(() => {
-    dispatch(getServiceGroups());
-  }, []);
+  const getName = (n) => {
+    serviceData.map((data)=>{
+        if(data.name === n){
+          setGrpName(data);
+        }
+    })
+  }
 
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "id"));
-  }, [serviceData]);
+  }, []);
 
   const handleClickOpen = () => {
     setOpen(true);
   };
 
   const getGroupData = (grpName, id) => {
+    getSelectedGroupId(id)
     setSelectedGroupId(id);
-    getname(grpName);
+    getName(grpName);
   };
 
   const openEditDialog = (service) => {
@@ -70,8 +73,7 @@ function ServiceGroup(props) {
             </Typography>
           ) : (
             serviceData.length &&
-            serviceData?.map((serviceGrp, index) => {
-              console.log(serviceGrp);
+            serviceData?.map((serviceGrp) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconUrl) {
                   return (

@@ -13,7 +13,7 @@ import IconButton from '@mui/material/IconButton';
 import EditIcon from '@mui/icons-material/Edit';
 import DoneIcon from '@mui/icons-material/Done';
 import CloseIcon from '@mui/icons-material/Close';
-import { getServiceDetails } from "@redux/slices/serviceDetails";
+import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
@@ -29,7 +29,7 @@ const ServiceMeta = ({selectedService}) => {
     const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
     
     useEffect(() => {
-        dispatch(getServiceDetails());
+        dispatch(getServiceDetailsById(selectedService?.id));
         dispatch(fetchLocationDetails());
     }, []);
   
@@ -44,8 +44,6 @@ const ServiceMeta = ({selectedService}) => {
     const saveCompleData = (data) => {
         dispatch(addServicesData(data));
     };
-
-    console.log(serviceDetails);
     
     return <Box sx={ServiceStyles().parentBoxMeta}>
           <Paper variant="outlined" sx={ServiceStyles().servicePaper}>

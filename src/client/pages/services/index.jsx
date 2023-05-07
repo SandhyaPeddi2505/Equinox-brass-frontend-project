@@ -1,66 +1,85 @@
-import React, { useState,useEffect } from "react";
 import { Box } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getServiceDetailsById } from "@redux/slices/serviceDetails";
+//import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
+//import ServicesList from "./main/ServicesList";
 import { REDUX_KEYS } from "@config/app-config";
 import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
-import ServiceMeta from "./main/ServiceMeta";
-import ServicesList from "./main/ServicesList";
 import ServiceGroup from "./main/serviceGroup";
+import ServicesList from "./main/ServicesList";
+import ServiceMeta from "./main/ServiceMeta";
 import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
 import "./index.scss";
 
 const Services = (props) => {
   const dispatch = useDispatch();
-  const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
-  const [selectedService, setSelectedService] = useState(serviceData?.data?.[0]?.services?.[0])
+  const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const [selectedGroupId, setSelectedGroupId] = useState()
+  const [selectedService, setSelectedService] = useState(serviceGroup && serviceGroup.length && serviceGroup[selectedGroupId]?.services[0]);
   const [isOpen, setIsOpen] = useState(false)
-
-  const fetchData = {
-    fnGetServiceGroups: async () => {
-      await dispatch(getServiceGroups());
-    },
-    fnGetLocationTax: async () => {
-      await dispatch(fetchLocationTax());
-    } 
-  };
-
+  console.log(serviceDetails);
   useEffect(() => { //Component Load fetch data
-    fetchData.fnGetServiceGroups().then(fetchData.fnGetLocationTax())
+    dispatch(getServiceGroups())
+    dispatch(fetchLocationTax())
+    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id)
   }, []);
 
   useEffect(() => {//Update on isOpen Change
   }, [isOpen])
 
-  useEffect(() => {//Update on selectedService Change
+  useEffect(() => {
+    dispatch(getServiceDetailsById(selectedService?.id))
   }, [selectedService])
 
   useEffect(() => {
-    setSelectedService(serviceData?.data?.[0]?.services?.[0])
-  }, serviceData?.data?.[0]?.services)
+    console.log(serviceDetails);
+  }, [serviceDetails])
+  
+
+  useEffect(() => {
+    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
+  }, [serviceGroup && serviceGroup?.length])
+  
   
   const handleClose = () => {
     setIsOpen(false)
   }
 
   const handleSelectedService = (e) => {
+    dispatch(getServiceDetailsById(e?.id))
     setSelectedService(e);
   };
 
+  const getSelectedGroupId = (groupId) => {
+    setSelectedGroupId(groupId)
+  };
+
+  const getAllServicesByGroupId = (getAllServicesByGroupId) => {
+    return serviceGroup && serviceGroup?.length && serviceGroup.find((item) => item.id === getAllServicesByGroupId)?.services;
+  }
+
+
   return (
     <>
-      <ServiceGroup/>
-      <Box sx={serciceManagerStyle().serviceManagerMidSection}>
+      {serviceGroup && serviceGroup?.length && <ServiceGroup serviceData={serviceGroup} getSelectedGroupId={getSelectedGroupId}/>}
+      {serviceGroup && serviceGroup?.length ? <Box sx={serciceManagerStyle().serviceManagerMidSection}>
         <ServicesList 
-          servicesListData={serviceData?.data?.[0]?.services} 
+          servicesListData={getAllServicesByGroupId(selectedGroupId)} 
           openAddNewService={setIsOpen}
           setSelectedService={handleSelectedService}
           selectedService={selectedService}
         />
         <ServiceMeta selectedService={selectedService}></ServiceMeta>
-      </Box>
-      <AddNewServiceDialog open={isOpen} handleClose={handleClose}></AddNewServiceDialog>
+        {console.log(selectedGroupId)}
+      </Box> : null}
+      <AddNewServiceDialog open={isOpen} 
+        handleClose={handleClose} 
+        serviceGroup={serviceGroup}>
+      </AddNewServiceDialog>
     </>
   );
 };
