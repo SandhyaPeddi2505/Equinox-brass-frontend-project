@@ -20,7 +20,7 @@ import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 
-const ServiceMeta = ({selectedService}) => {
+const ServiceMeta = ({selectedService, selectedGroupId, serviceGroupData}) => {
     const formRef = useRef();
     const [activeTab, setActiveTab] = useState(1)
     const [editModeOn, setEditModeOn] = useState(false)
@@ -49,7 +49,7 @@ const ServiceMeta = ({selectedService}) => {
           <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
             <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={{ fontWeight: "bold" }}>
-                {serviceDetails?.serviceGroupName}
+                {serviceDetails?.name}
                 <Chip label={serviceDetails?.serviceType} sx={{ ml: 1 }} />
                 </Typography>
                 <Box display="flex" justifyContent="flex-end" width="69px">
@@ -95,12 +95,16 @@ const ServiceMeta = ({selectedService}) => {
                     </Box>
                     <TabPanel value={1}>
                         <ServiceProfile Profile={serviceDetails?.profile} 
-                        ServiceType={serviceDetails?.serviceType} 
-                        ServiceGroupName={serviceDetails?.serviceGroupName} 
-                        EditMode={editModeOn}
-                        formRef={formRef}/>
+                            ServiceType={serviceDetails?.serviceType} 
+                            ServiceGroupName={serviceDetails?.serviceGroupName} 
+                            EditMode={editModeOn}
+                            selectedGroupId={selectedGroupId} 
+                            serviceGroupData={serviceGroupData}
+                            formRef={formRef}/>
+                        </TabPanel>
+                    <TabPanel value={2}>
+                        <Table locationDetailsData={locationDetailsData}/>
                     </TabPanel>
-                    <TabPanel value={2}><Table locationDetailsData={locationDetailsData} /></TabPanel>
                     <TabPanel value={3}>
                         <GroupwiseCheckBoxes
                             checkBoxData={addOnsData}

@@ -1,7 +1,7 @@
 [{
   "id": 1,
   "name": "Test Eq 01",
-  "serviceGroupName": "Body Work",
+  "serviceGroupName": "Body Work#1",
   "description": "Test Equinox",
   "serviceType": "regular",
   "profile": {

@@ -19,9 +19,9 @@ const Services = (props) => {
   const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState()
-  const [selectedService, setSelectedService] = useState(serviceGroup && serviceGroup.length && serviceGroup[selectedGroupId]?.services[0]);
+  const [selectedService, setSelectedService] = useState();
   const [isOpen, setIsOpen] = useState(false)
-  console.log(serviceDetails);
+  
   useEffect(() => { //Component Load fetch data
     dispatch(getServiceGroups())
     dispatch(fetchLocationTax())
@@ -36,9 +36,13 @@ const Services = (props) => {
   }, [selectedService])
 
   useEffect(() => {
-    console.log(serviceDetails);
   }, [serviceDetails])
-  
+
+  useEffect(() => {
+    const initialSelectedService = getAllServicesByGroupId(selectedGroupId);
+    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0])
+  }, [selectedGroupId])
+    
 
   useEffect(() => {
     setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
@@ -73,8 +77,7 @@ const Services = (props) => {
           setSelectedService={handleSelectedService}
           selectedService={selectedService}
         />
-        <ServiceMeta selectedService={selectedService}></ServiceMeta>
-        {console.log(selectedGroupId)}
+        <ServiceMeta selectedService={selectedService} selectedGroupId={selectedGroupId} serviceGroupData={serviceGroup}></ServiceMeta>
       </Box> : null}
       <AddNewServiceDialog open={isOpen} 
         handleClose={handleClose} 

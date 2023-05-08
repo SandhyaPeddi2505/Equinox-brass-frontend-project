@@ -9,7 +9,7 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub"
+          "name": "BodyScrub#0"
         },
         {
           "id": 2,
@@ -26,7 +26,7 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub"
+          "name": "BodyScrub#1"
         }
       ]
     },
@@ -39,7 +39,7 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub"
+          "name": "BodyScrub#2"
         }
       ]
     }
