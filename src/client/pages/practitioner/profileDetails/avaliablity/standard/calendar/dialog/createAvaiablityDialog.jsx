@@ -72,6 +72,39 @@ const CreateAvaiablityDialog = ({ isOpen, onClose }) => {
   };
   const label = { inputProps: { "aria-label": "Checkbox demo" } };
 
+  const daysCheckBoxes = [
+    { name: "mondayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: true },
+    { name: "tuesdayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false },
+    { name: "wednesdayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false },
+    { name: "thurdayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false },
+    { name: "fridayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false },
+    { name: "saturdayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false },
+    { name: "sundayCheckBox", icon: sicon, iconChecked: siconselected, readOnly: false }
+  ];
+
+  const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheckBoxes);
+
+  useState(() => {
+    console.log("CHnaged", daysCheckBoxesData);
+  }, [daysCheckBoxesData]);
+
+  const handleRepeatClick = (type) => {
+    if (type === "workWeek")
+      setDaysCheckBoxesData((daysCheckBoxesData) =>
+        daysCheckBoxesData.map((dayCheckBox) => {
+          return ["saturdayCheckBox", "sundayCheckBox"].includes(dayCheckBox.name)
+            ? { ...dayCheckBox, readOnly: true }
+            : dayCheckBox;
+        })
+      );
+    else if (type === "daily")
+      setDaysCheckBoxesData((daysCheckBoxesData) =>
+        daysCheckBoxesData.map((dayCheckBox) => {
+          return { ...dayCheckBox, readOnly: true };
+        })
+      );
+  };
+
   return (
     <DialogPopup
       fullWidth
@@ -109,6 +142,7 @@ const CreateAvaiablityDialog = ({ isOpen, onClose }) => {
                   },
                   marginBottom: "12px"
                 }}
+                onClick={() => handleRepeatClick("workWeek")}
               >
                 Repeat Work Week
               </Button>
@@ -123,96 +157,37 @@ const CreateAvaiablityDialog = ({ isOpen, onClose }) => {
                   },
                   marginBottom: "12px"
                 }}
+                onClick={() => handleRepeatClick("daily")}
               >
                 Repeat Daily
               </Button>
             </Grid>
           </Grid>
+
           <Grid container spacing={1} sx={{ textAlign: "center" }}>
-            <Controller
-              name={"checkboxSunday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxMonday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxTuesday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxWednesday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxThrusday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxFriday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
-            <Controller
-              name={"checkboxSaturday"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <FormGroup onChange={onChange} value={value}>
-                  <FormControlLabel
-                    control={<Checkbox icon={<img src={sicon} />} checkedIcon={<img src={siconselected} />} />}
-                    {...label}
-                  />
-                </FormGroup>
-              )}
-            />
+            {daysCheckBoxesData.map((dayCheckBox, idx) => {
+              return (
+                <Controller
+                  key={idx}
+                  name={dayCheckBox.name}
+                  control={control}
+                  render={({ field: { onChange, value }, fieldState: { error } }) => (
+                    // <FormGroup onChange={onChange} value={value}>
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          icon={<img src={dayCheckBox.icon} />}
+                          checkedIcon={<img src={dayCheckBox.iconChecked} />}
+                          disabled={dayCheckBox.readOnly}
+                        />
+                      }
+                      {...label}
+                    />
+                    // </FormGroup>
+                  )}
+                />
+              );
+            })}
           </Grid>
           {/* <Grid container spacing={1}>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
