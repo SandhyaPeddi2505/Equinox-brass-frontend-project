@@ -54,6 +54,7 @@ export const icManageClubAudio = `${inClubAudio}/manage`;
 // calendar
 export const calendar = `/calendar`;
 export const calendarView = `${calendar}/calendarView`;
+
 // SAMPLE CRUD
 export const sampleCrud = "/sample-crud";
 export const sampleCrudList = `${sampleCrud}/main-list`;
@@ -64,9 +65,11 @@ export const sampleCrudListEdit = `${sampleCrud}/edit/:details`;
 // SAMPLE CRUD
 export const selectChipsTmp = "/select-chips-tmp";
 export const selectChipsTmpPage = "/select-chips-tmp/page";
+
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
+
 //  SERVICES
 export const services = "/services";
 // export const servicesMain = `${services}/main`;
@@ -75,11 +78,16 @@ export const services = "/services";
 export const practitioner = "/practitioner";
 export const practitionerMain = `${practitioner}/details/:employeeId`;
 
+// Client’s List
+export const clientList = "/clientList";
+
 // LOCATIONS
 export const locations = "/locations";
+
 // Users
 export const users = `/users`;
 export const usersMain = `${users}/main`;
+
 // eventTypes
 export const events = `/event-types`;
 export const eventsView = `${events}/event-view`;

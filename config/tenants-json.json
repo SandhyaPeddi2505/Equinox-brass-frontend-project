@@ -41,15 +41,18 @@
       },
       "success": {
         "main": "#27a360",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "vividCyan":"#16D5A5"
       },
       "warning": {
         "main": "#f2994a",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "orangeDelight":"#FFC557"
       },
       "error": {
         "main": "#EF4770",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "lightRed":"#DF4970"
       },
       "background": {
         "paper": "#FAFAFA",
@@ -58,7 +61,7 @@
       "dark": {
         "main": "#000",
         "contrastText": "#FFF"
-      }, 
+      },
       "isLocationDefault":false
     }
   },
@@ -99,6 +102,7 @@
       "success": {
         "main": "#16D5A5",
         "contrastText": "#fff"
+
       },
       "warning": {
         "main": "#f2994a",
@@ -115,7 +119,7 @@
       "background": {
         "paper": "#121212",
         "default": "#000"
-      }, 
+      },
       "isLocationDefault":false
     }
   }

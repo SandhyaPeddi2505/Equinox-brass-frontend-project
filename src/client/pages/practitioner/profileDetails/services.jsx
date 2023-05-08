@@ -44,7 +44,6 @@ const PractitionerServices = () => {
             </FormGroup>
           </Grid>
         </Grid>
-
         <Grid container spacing={12.5}>
           <Grid item={6}>
             <FormGroup>
