@@ -80,6 +80,24 @@ export const technicians = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(updateServices.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateServices.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
 });
 
@@ -94,6 +112,12 @@ export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id
 export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails", (data) => {
   const id = data.id;
   return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "PUT", data }).then(
+    (response) => response
+  );
+});
+
+export const updateServices = createAsyncThunk("updateServices", (data) => {
+  return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then(
     (response) => response
   );
 });
