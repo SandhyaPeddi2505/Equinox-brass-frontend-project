@@ -14,9 +14,7 @@
   "REGISTER": "Register",
   "CANCEL": "Cancel",
   "FILTER": "Filter",
-  
   "ADDED": "Added", "UPDATED": "Updated",  "DELETED": "Deleted", "SUCCESSFULLY": "Successfully", "SEARCH": "Search", "YES": "Yes",
-
   "NO_DATA": "No Data",
   "ROLES": "Roles",
   "ROLE": "Role",
@@ -67,6 +65,12 @@
  "GENDER": "Gender",
  "ALTERNATE_EMAIL":"Alternate Email",
  "JOINING_DATE": "Joining Date",
+ "LOCATION_DEFAULT":"LOCATION DEFAULT",
+ "AVAILABILITY":"Availability",
+ "TAX_GROUP":"Tax group",
+ "PRICE":"Price",
+ "ACTIONS":"Actions",
+ "SELECT_TAXES":"select Taxes",
  "LICENCE": "Licence",
  "MANAGER": "Manager",
  "PROFESSIONAL_INFORMATION": "Professional Information",
