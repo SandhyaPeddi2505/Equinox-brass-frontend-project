@@ -32,3 +32,7 @@ export const CountdownTimer = ({ targetDate }) => {
   const [hours, minutes, seconds] = useCountdown(targetDate);
   return <span>{formatTime(hours) + "h:" + formatTime(minutes) + "m:" + formatTime(seconds) + "s"}</span>;
 };
+
+export const timeSlots = Array.from(new Array(24 * 2)).map(
+  (_, index) => `${index < 20 ? "0" : ""}${Math.floor(index / 2)}:${index % 2 === 0 ? "00" : "30"}`
+);

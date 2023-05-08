@@ -51,9 +51,11 @@ const SampleCrudEdit = lazy(() => import("@pages/sampleCrud/edit"));
 // ROLES
 const RolesMain = lazy(() => import("@pages/roles/main"));
 // SERVICES
-const ServicesMain = lazy(() => import("@pages/services/main"));
+const Services = lazy(() => import("@pages/services"));
 // Practitioner
-const PractitionerMain = lazy(() => import("@pages/practitioner/main"));
+const PractitionerMain = lazy(() => import("@pages/practitioner/profileDetails"));
+const Practitioner = lazy(() => import("@pages/practitioner"));
+
 // users
 const Users = lazy(() => import("@pages/users"));
 // EVENTSTYPES
@@ -61,6 +63,10 @@ const EventTypes = lazy(() => import("@pages/eventTypes"));
 
 // SAMPLE CRUD
 const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips"));
+
+// TMP GROUPWISE CHECKBOXES
+const GroupwiseCheckboxes = lazy(() => import("@components/groupwiseCheckboxes"));
+
 // LOCATIONS
 const Locations = lazy(() => import("@pages/locations"));
 
@@ -134,15 +140,15 @@ const AllRoutes = () => {
               <Route path={paths.users} element={<Users />}>
                 <Route path={paths.usersMain} element={<RolesMain />} />
               </Route>
-              <Route path={paths.services} element={<Outlet />}>
-                <Route path={paths.servicesMain} element={<ServicesMain />} />
-              </Route>
+              <Route path={paths.services} element={<Services />} />
               <Route path={paths.practitioner} element={<Outlet />}>
                 <Route path={paths.practitionerMain} element={<PractitionerMain />} />
+                <Route path={paths.practitioner} element={<Practitioner />} />
               </Route>
             </Route>
 
             <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
+            <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
 
             <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />

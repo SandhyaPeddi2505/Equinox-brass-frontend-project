@@ -13,6 +13,12 @@ export function getCalenderPath() {
 export function getResourcePath() {
   return process.env.RESOURCE_URL;
 }
+export function getLocationTax() {
+  return process.env.LOCATION_TAX;
+}
+export function getLocationDetails() {
+  return process.env.LOCATION_DETAILS;
+}
 
 // FOR API END POINT VERSION and BASE PATH OF THE API
 const versionType = "v1";
@@ -20,6 +26,8 @@ const BASE_URI = `${getServicePath()}/api/${versionType}`;
 const BASE_URI_LOCAL_TEST = `${getServiceLocalTestPath()}`;
 const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
 const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
+const LOCATION_TAX_URI = `${getLocationTax()}`;
+const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -102,6 +110,13 @@ export const EVENTAPI = {
 export const RESOURCEAPI = {
   fetch_resource: () => `${BASE_URI_RESOURCE_TEST}`
 };
+export const LOCATION_TAX = {
+  fetch_location_tax: () => `${LOCATION_TAX_URI}`
+};
+export const LOCATION_DETAILS = {
+  fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`
+};
 
 export const SAMPLE_CRUD = {
   getListData: (data) => {
@@ -113,7 +128,7 @@ export const SAMPLE_CRUD = {
 export const USERS = {
   usersList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
     return `${BASE_URI_LOCAL_TEST}`;
@@ -123,6 +138,25 @@ export const USERS = {
   },
   deleteUser: (userId) => {
     return `${BASE_URI_LOCAL_TEST}/${userId}`;
+  }
+};
+
+export const CUSTOMAVAIABLITY = {
+  customAvaiablityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  calanderNotesList: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
   }
 };
 
@@ -149,6 +183,15 @@ export const ROLES = {
   }
 };
 
+
+export const SERVICEDETAILS = {
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
+
+//LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -174,6 +217,7 @@ export const LOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
   }
 };
+
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
@@ -185,4 +229,39 @@ export const EVENTTYPEEAPI = {
   post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
   edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
+};
+
+
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+  createServiceGroup: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+  },
+  updateServiceGroup: (groupId) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${groupId}`;
+  },
+  deleteServiceGroup: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
+  }
+
+};
+
+export const SERVICES = {
+  addServices: (type) => {
+    return `${BASE_URI_LOCAL_TEST}/${type}`;
+  }
+};
+
+export const TECHNICIANS = {
+  getTechniciansData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/technicians`;
+  },
+  getTechniciansDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  },
+  getSelectedServices:()=>{
+    return `${BASE_URI_LOCAL_TEST}/selectedService`
+  }
 };
