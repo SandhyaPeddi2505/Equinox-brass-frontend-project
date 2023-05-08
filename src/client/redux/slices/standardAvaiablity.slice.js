@@ -2,8 +2,6 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
 import { STANDARDAVAIABLITY } from "@config/api-config";
-import { getDateTime } from "@utils/date";
-
 
 const initialState = {
   loading: false,
@@ -121,9 +119,7 @@ export const deleteAvaiablity = createAsyncThunk("deleteAvaiablity", (id) => {
 });
 
 export const standardvaiablityList = createAsyncThunk("standardvaiablityList", (data) => {
-  return apiCall({ url: STANDARDAVAIABLITY.standardAvaiablityList(data.locationId), method: "GET" }).then(
-    (response) => response
-  );
+  return apiCall({ url: STANDARDAVAIABLITY.standardAvaiablityList(data), method: "GET" }).then((response) => response);
 });
 
 export const { registerAvaiablity, clearRegisterAvaiablity } = standardAvailablitySlice.actions;
