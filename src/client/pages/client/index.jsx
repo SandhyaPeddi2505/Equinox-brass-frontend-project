@@ -1,11 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { Chip, Typography, Paper } from "@mui/material";
-import Box from "@mui/material/Box";
-import Tab from "@mui/material/Tab";
+import { Box, Typography, Paper, Tab } from "@mui/material";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-// import ServiceProfile from "./ServiceProfile";
 import ClientStyles from "../client/main/ClientStyleConstants";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 import { REDUX_KEYS } from "@config/app-config";
@@ -14,8 +11,10 @@ import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-// import Table from "@pages/services/table";
+import Profile from "./main/profile";
+import ClientPreferences from "./main/preferences";
 import ClientHistory from "./main/history";
+import ClientTable from "./main/clientTable";
 
 const Client = (props) => {
   const [activeTab, setActiveTab] = useState(1);
@@ -57,15 +56,11 @@ const Client = (props) => {
                   <Tab label="Notes" value="6" />
                 </TabList>
               </Box>
-              <TabPanel value="1"></TabPanel>
+              <TabPanel value="1">
+                <Profile />
+              </TabPanel>
               <TabPanel value="2">
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveAddOnsData}
-                  type="addOn"
-                  currentDataID={3}
-                  selectedDataIDs={[8, 10]}
-                />
+                <ClientPreferences />
               </TabPanel>
               <TabPanel value="3">
                 <ClientHistory />
@@ -79,12 +74,22 @@ const Client = (props) => {
                   selectedDataIDs={[9]}
                 />
               </TabPanel>
-              <TabPanel value="5">Intake Form</TabPanel>
+              <TabPanel value="5">
+                Intake Form
+                <GroupwiseCheckBoxes
+                  checkBoxData={addOnsData}
+                  saveCheckBoxData={saveAddOnsData}
+                  type="addOn"
+                  currentDataID={3}
+                  selectedDataIDs={[8, 10]}
+                />
+              </TabPanel>
               <TabPanel value="6">Notes</TabPanel>
             </TabContext>
           </Box>
         </Paper>
       </Box>
+      <ClientTable></ClientTable>
     </>
   );
 };

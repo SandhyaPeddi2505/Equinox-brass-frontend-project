@@ -82,7 +82,35 @@ const ServiceStyles = () => {
     borderWidth: "1px",
     width: "100%"
   };
+  const memberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px"
+  };
+  const nonMemberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "100px"
+  };
+  const expiredChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px"
+  };
+  const tableHead = {
+    fontWeight: "700"
+  };
 
+  const tableBody = {
+    color: "#737485",
+    fontWeight: "500"
+  };
   return {
     servicePaper,
     listItemParentBox,
@@ -94,7 +122,12 @@ const ServiceStyles = () => {
     listItemButton,
     addServiceButton,
     parentBoxList,
-    parentBoxMeta
+    parentBoxMeta,
+    memberChip,
+    nonMemberChip,
+    expiredChip,
+    tableHead,
+    tableBody
   };
 };
 
