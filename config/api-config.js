@@ -131,13 +131,13 @@ export const USERS = {
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/users`;
   },
   updateUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   },
   deleteUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   }
 };
 
