@@ -18,7 +18,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
-import PractitionerServices from "./services";
+import { styleData } from "../practitionerStyles";
 import PropTypes from "prop-types";
 import React, { useEffect, lazy, useState } from "react";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
@@ -32,6 +32,7 @@ import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 const ProfileDetails = lazy(() => import("./profileDetails"));
+const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
   return (
@@ -76,13 +77,16 @@ const PractitionerEdit = () => {
   const [isCustomCreateView, setCustomCreateView] = useState(() => false);
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
-  useEffect(() => {
+  const getTechniciansData = () => {
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response);
         setSelectedLocation(response?.locations[0]?.id);
       });
+  };
+  useEffect(() => {
+    getTechniciansData();
   }, []);
 
   const handleChange = (event, newValue) => {
@@ -163,41 +167,56 @@ const PractitionerEdit = () => {
               boxSizing: "border-box",
               height: "103px",
               border: "1px solid",
+              borderColor: (theme) => theme.palette.secondary.lightGrey,
               borderRadius: "8px",
               marginBottom: "15px"
+
+              // Background color for active profile tab
+              // backgroundColor: (theme) => theme.palette.primary.lightPurple
             }}
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "10px" }}>
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
                 <ListItem onClick={openEmployeeDetails}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
-                      <Avatar></Avatar>
+                      <Avatar sx={styleData.avatarStyle}></Avatar>
                     ) : (
-                      <Avatar>
+                      <Avatar sx={styleData.avatarStyle}>
                         <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
                       </Avatar>
                     )}
                   </ListItemAvatar>
-                  <ListItemText
-                    primary={`${technicianDetails.technicianName || "--"} ${
-                      technicianDetails.technicianLastName || "--"
-                    }`}
-                    secondary={`Employee ID - ${technicianDetails.employeeId}`}
-                  />
-                  <ArrowForwardIosOutlined sx={{ margin: "30px" }} />
+                  <Box sx={{ marginLeft: "5px" }}>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
+                      technicianDetails.technicianName || "--"
+                    } ${technicianDetails.technicianLastName || "--"}`}</Typography>
+
+                    <Typography
+                      sx={{ fontWeight: "400" }}
+                    >{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+                  </Box>
                 </ListItem>
               </List>
+              <ArrowForwardIosOutlined
+                sx={{
+                  marginLeft: "30px",
+                  marginTop: "30px",
+                  color: (theme) => theme.palette.button.main
+                }}
+              />{" "}
             </Box>
           </Box>
 
           <Paper
-            variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",
               maxHeight: "639px",
-              overflowY: "auto"
+              overflowY: "auto",
+              border: 1,
+              borderColor: (theme) => theme.palette.secondary.lightGrey,
+              borderRadius: "8px"
             }}
           >
             <List>
@@ -225,22 +244,24 @@ const PractitionerEdit = () => {
               </Box>
               <TextField
                 size="small"
-                sx={{ mb: 2, mt: 4, ml: 1, width: "299px" }}
-                label="Search Locations"
+                sx={{ mt: 1, ml: 4, width: "280px" }}
+                label={locales[language].SEARCH_LOCATIONS}
                 onChange={searchValue}
                 InputProps={{
                   endAdornment: (
-                    <InputAdornment position="end">
+                    <InputAdornment position="end" sx={{ size: "2px" }}>
                       <AttachMoneyIcon />
                     </InputAdornment>
                   )
                 }}
               />
             </List>
-            <List sx={{ marginLeft: "20px", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)", width: "300px" }}>
+            <List sx={{ marginLeft: "20px", width: "300px" }}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                  <ListItem
+                    sx={{ paddingLeft: "0", paddingRight: "0", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}
+                  >
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
@@ -249,9 +270,14 @@ const PractitionerEdit = () => {
                       selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                       sx={{
+                        height: "38px",
+
+                        fontWeight: "600",
+                        color: (theme) => theme.palette.secondary.main,
                         "&:hover": {
                           bgcolor: (theme) => theme.palette.background.paper,
-                          cursor: "pointer"
+                          cursor: "pointer",
+                          color: (theme) => theme.palette.dark.main
                         }
                       }}
                     >
@@ -271,7 +297,10 @@ const PractitionerEdit = () => {
                 padding: "24px",
                 height: "100%",
                 overflowY: "scroll",
-                backgroundColor: (theme) => theme.palette.primary.contrastText
+                backgroundColor: (theme) => theme.palette.primary.contrastText,
+                border: "1px solid",
+                borderColor: (theme) => theme.palette.secondary.lightGrey,
+                borderRadius: "8px"
               }}
             >
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -287,7 +316,7 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices />
+                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     Standard Availability
@@ -299,7 +328,7 @@ const PractitionerEdit = () => {
               </Box>
             </Paper>
           ) : (
-            <ProfileDetails technicianDetails={technicianDetails} />
+            <ProfileDetails technicianDetails={technicianDetails} getData={getTechniciansData} />
           )}
         </Grid>
       </Grid>

@@ -13,11 +13,15 @@ export const styleData = {
   },
   profileDataLabel: {
     marginBottom: "6px",
-    fontSize: "12px"
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.secondary.main
   },
   profileData: {
     marginBottom: "12px",
-    fontSize: "12px"
+    fontSize: "12px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.dark.main
   },
   checkBoxLabel: {
     fontWeight: "400",
@@ -32,5 +36,10 @@ export const styleData = {
     alignItems: "center",
     size: "13px",
     lineHeight: "16px"
+  },
+  avatarStyle: {
+    width: "60px",
+    height: "55px",
+    marginRight: "10px"
   }
 };

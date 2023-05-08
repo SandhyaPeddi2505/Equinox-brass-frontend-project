@@ -19,7 +19,8 @@
       "mode": "light",
       "primary": {
         "main": "#3f51b5",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "lightPurple": "#F3F1FC"
       },
       "header": {
         "main": "#FFF",
@@ -33,7 +34,8 @@
       "secondary": {
         "main": "rgba(116, 116, 116, 0.8)",
         "contrastText": "#A9B2BF",
-        "grey": "#84858F"
+        "grey": "#84858F",
+         "lightGrey": "#EEEEEE"
       },
       "info": {
         "main": "#2f80ed",
@@ -58,7 +60,7 @@
       "dark": {
         "main": "#000",
         "contrastText": "#FFF"
-      }, 
+      },
       "isLocationDefault":false
     }
   },
@@ -115,7 +117,7 @@
       "background": {
         "paper": "#121212",
         "default": "#000"
-      }, 
+      },
       "isLocationDefault":false
     }
   }
