@@ -4,7 +4,7 @@ import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import ClientStyles from "../client/main/ClientStyleConstants";
-import { getServiceDetails } from "@redux/slices/serviceDetails";
+import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { REDUX_KEYS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
@@ -23,7 +23,7 @@ const Client = (props) => {
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    dispatch(getServiceDetails());
+    dispatch(getServiceDetailsById());
     dispatch(fetchLocationDetails());
   }, []);
 

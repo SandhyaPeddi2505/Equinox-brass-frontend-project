@@ -35,10 +35,10 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
         <Dialog
           open={open}
           loading={isLoading}
-          sx={dialogStyle().dialogBoxWidth}
           maxWidth={dialogStyle().dialogBoxMaxWidth}
           onClose={handleClose}
           PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
         >
           <Stepper stepDefinations={stepDefinations} handleClose={handleClose}/>
         </Dialog>

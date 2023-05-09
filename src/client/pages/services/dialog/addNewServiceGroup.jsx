@@ -11,13 +11,13 @@ import Select, {
 } from "@mui/material";
 import DialogTitle from "@mui/material/DialogTitle";
 export default function AddNewServiceDialog(props) {
-  const { isOpen } = props;
+  const { open } = props;
 
   const handleClose = () => {};
 
   return (
     <div>
-      <Dialog fullWidth maxWidth="lg" open={isOpen} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+      <Dialog fullWidth maxWidth="lg" open={open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
         <Paper variant="outlined" sx={{ margin: "24px" }}>
           <Grid container spacing={2}>
             <Grid item lg={3}></Grid>
