@@ -131,13 +131,13 @@ export const USERS = {
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/users`;
   },
   updateUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   },
   deleteUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   }
 };
 
@@ -182,7 +182,6 @@ export const ROLES = {
     return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
   }
 };
-
 
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
@@ -231,7 +230,6 @@ export const EVENTTYPEEAPI = {
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
 
-
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
@@ -245,7 +243,6 @@ export const SERVICEGROUP = {
   deleteServiceGroup: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
   }
-
 };
 
 export const SERVICES = {
@@ -261,7 +258,7 @@ export const TECHNICIANS = {
   getTechniciansDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
   },
-  getSelectedServices:()=>{
-    return `${BASE_URI_LOCAL_TEST}/selectedService`
+  getSelectedServices: () => {
+    return `${BASE_URI_LOCAL_TEST}/selectedService`;
   }
 };
