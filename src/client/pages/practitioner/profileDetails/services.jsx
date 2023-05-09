@@ -1,64 +1,81 @@
-import { Box, Checkbox, FormControlLabel, FormGroup, Grid, TextField, Typography } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 
+import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import React from "react";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
+import { successMessage } from "@config/app-config";
+import { updateServices } from "@redux/slices/technicianSlice";
 
-const PractitionerServices = () => {
+const PractitionerServices = (props) => {
+  const dispatch = useDispatch();
+  const { technicianDetails, selectedLocation } = props;
+  const getSelectedIds = () => {
+    const selectedLoc = technicianDetails?.locations?.filter((loc) => {
+      if (String(loc.id) === String(selectedLocation)) {
+        return loc;
+      }
+    });
+    const selected = [];
+    if (selectedLoc?.length !== 0) {
+      selectedLoc &&
+        selectedLoc[0].services.map((ser) => {
+          ser.services.map((s) => {
+            const numericId = Number(s.id);
+            selected.push(numericId);
+          });
+        });
+    }
+    return selected;
+  };
+
+  const selectedIds = getSelectedIds();
+  const saveCompleData = (data, services) => {
+    const payload = [];
+    services?.map((service) => {
+      const serviceGroupID = service.id;
+      const selectedServiceIDs = [];
+      service?.subGroup?.map((subGroup) => {
+        data?.map((id) => {
+          if (id === subGroup.id) {
+            selectedServiceIDs.push(id);
+          }
+        });
+      });
+      if (selectedServiceIDs.length > 0) {
+        payload.push({ serviceGroupID, selectedServiceIDs });
+      }
+    });
+    const finalPayload = {
+      employeeId: technicianDetails?.employeeId,
+      selectedLocation,
+      selectedservices: payload
+    };
+    dispatch(updateServices(finalPayload))
+      .unwrap()
+      .then((response) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.employeeDetailsUpdate,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
   return (
-    <>
-      <TextField
-        id="outlined-basic"
-        variant="outlined"
-        placeholder="Search Locations"
-        sx={{ alignContent: "center", marginRight: "50px", width: "35%", marginBottom: "25px" }}
-      />
-      <Box>
-        <Grid container spacing={3} sx={{ marginBottom: "25px" }}>
-          <Grid item={6}>
-            <FormGroup>
-              <Typography sx={styleData.checkBoxListTitle}>Bodywork</Typography>
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="The ultimate" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Diamond and Gold Royal" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Golden Opulence Ritual" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Chardonnay Grapes Luxury" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Love is..." />
-            </FormGroup>
-          </Grid>
-
-          <Grid item={6}>
-            <FormGroup>
-              <Typography sx={styleData.checkBoxListTitle}>Skincare</Typography>
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="ADD ON Oxygen Therapy" />
-              <FormControlLabel
-                sx={styleData.checkBoxLabel}
-                control={<Checkbox />}
-                label="ADD ON Collagen Biomatrix Mask"
-              />
-              <FormControlLabel
-                sx={styleData.checkBoxLabel}
-                control={<Checkbox />}
-                label="ADD ON Concentrated Ampoule"
-              />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="ADD ON Extraction" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Salt Scrub" />
-            </FormGroup>
-          </Grid>
-        </Grid>
-        <Grid container spacing={12.5}>
-          <Grid item={6}>
-            <FormGroup>
-              <Typography sx={styleData.checkBoxListTitle}>Wellbeing Treatments</Typography>
-
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Immune Boost" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Sleep" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Music healing" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Energise" />
-              <FormControlLabel sx={styleData.checkBoxLabel} control={<Checkbox />} label="Happiness" />
-            </FormGroup>
-          </Grid>
-        </Grid>
-      </Box>
-    </>
+    selectedIds.length > 0 && (
+      <GroupwiseCheckBoxes saveCheckBoxData={saveCompleData} type="all" selectedDataIDs={selectedIds} />
+    )
   );
 };
 

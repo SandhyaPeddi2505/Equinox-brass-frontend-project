@@ -14,9 +14,7 @@
   "REGISTER": "Register",
   "CANCEL": "Cancel",
   "FILTER": "Filter",
-  
   "ADDED": "Added", "UPDATED": "Updated",  "DELETED": "Deleted", "SUCCESSFULLY": "Successfully", "SEARCH": "Search", "YES": "Yes",
-
   "NO_DATA": "No Data",
   "ROLES": "Roles",
   "ROLE": "Role",
@@ -61,5 +59,22 @@
  "SERVICE_GROUP_CREATED":"Service Group Created Successfully",
  "SERVICE_GROUP_DELETED":"Service Group Deleted Successfully",
  "SERVICE_GROUP_UPDATED":"Service Group Updated Successfully",
- "GROUPS_NOT_AVAILABLES":"Groups Are Not Available"
+ "GROUPS_NOT_AVAILABLES":"Groups Are Not Available",
+ "PERSONAL_INFORMATION": "Personal Information",
+ "ALTERNATE_PHONE":"Alternate Phone Number",
+ "GENDER": "Gender",
+ "ALTERNATE_EMAIL":"Alternate Email",
+ "JOINING_DATE": "Joining Date",
+ "LOCATION_DEFAULT":"LOCATION DEFAULT",
+ "AVAILABILITY":"Availability",
+ "TAX_GROUP":"Tax group",
+ "PRICE":"Price",
+ "ACTIONS":"Actions",
+ "SELECT_TAXES":"select Taxes",
+ "LICENCE": "Licence",
+ "MANAGER": "Manager",
+ "PROFESSIONAL_INFORMATION": "Professional Information",
+ "EMPLOYEE_ID": "Employee Id",
+ "SEARCH_LOCATIONS": "Search Locations",
+ "SEARCH_EMPLOYEE_AND_ID":"Search employee ID, Name"
 }

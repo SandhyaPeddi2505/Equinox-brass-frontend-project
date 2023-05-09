@@ -74,12 +74,11 @@ export const rolesMain = `${roles}/main`;
 export const services = "/services";
 // export const servicesMain = `${services}/main`;
 
+//  CLIENT
+export const client = "/client";
 // PRCTITIONER
 export const practitioner = "/practitioner";
 export const practitionerMain = `${practitioner}/details/:employeeId`;
-
-// Client’s List
-export const clientList = "/clientList";
 
 // LOCATIONS
 export const locations = "/locations";
