@@ -35,7 +35,6 @@ function ServiceGroup(props) {
   }, []);
 
   const handleClickOpen = () => {
-    console.log("open grp dialog");
     setOpen(true);
   };
 
