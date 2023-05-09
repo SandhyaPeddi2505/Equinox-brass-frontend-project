@@ -189,7 +189,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               }}
               onClick={handleSubmit(onSubmit)}
             >
-              {locales[language].SAVE}
+              {locales[language].SAVE_CHANGES}
             </Button>
           </Grid>              
         </Grid>
