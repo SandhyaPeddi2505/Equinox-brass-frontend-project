@@ -18,19 +18,27 @@ import {
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
 import ServiceStyles from "../main/ClientStyleConstants";
+import { showSnackBar } from "@redux/slices/global";
+import { useDispatch, useSelector } from "react-redux";
+import { errorMessage, successMessage, REGEX} from "@config/app-config";
+import { useForm, Controller } from "react-hook-form";
+import { locales } from "@translations";
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open } = props;
+  const {clientDialogopen ,dialogHandleClose} = props;
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
 
   const handleClose = () => {
-    onClose(selectedValue);
+    dialogHandleClose();
   };
 
   return (
     <Dialog
       fullWidth
       onClose={handleClose}
-      open={open}
+      open={clientDialogopen}
       maxWidth="lg"
       sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
     >
@@ -127,23 +135,11 @@ SimpleDialog.propTypes = {
   open: PropTypes.bool.isRequired
 };
 
-export default function AddNewClient() {
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
+export default function AddNewClient(props) {
+  const {clientDialogopen, dialogHandleClose} =props;
   return (
     <div>
-      <Button variant="contained" onClick={handleClickOpen}>
-        + ADD new client
-      </Button>
-      <SimpleDialog open={open} onClose={handleClose} />
+      <SimpleDialog clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose}  />
     </div>
   );
 }
