@@ -1,0 +1,242 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "groupName": "BodyWork",
+      "subGroup": [
+        {
+          "id": 1,
+          "name": "Chiro",
+          "type": "addOn",
+          "addOnIDs": [
+            5,
+            6
+          ],
+          "complemIDs": [
+            3
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Facial",
+          "type": "regular",
+          "addOnIDs": [
+            8,
+            10
+          ],
+          "complemIDs": []
+        },
+        {
+          "id": 3,
+          "name": "Waxing",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 4,
+          "name": "Msg",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "groupName": "Skincare",
+      "subGroup": [
+        {
+          "id": 5,
+          "name": "Hand Care",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 6,
+          "name": "Neck care",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 7,
+          "name": "Legs Care",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "groupName": "Specialist",
+      "subGroup": [
+        {
+          "id": 8,
+          "name": "Nail care",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 9,
+          "name": "rocktape",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 10,
+          "name": "cabana",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "groupName": "Special Moments",
+      "subGroup": [
+        {
+          "id": 11,
+          "name": "Ultimate",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 12,
+          "name": "Diamond",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 13,
+          "name": "Gold",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "groupName": "Enhancements",
+      "subGroup": [
+        {
+          "id": 14,
+          "name": "Oxygen Therepy",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 15,
+          "name": "Biomatrix mask",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 16,
+          "name": "Salt Scrub",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "groupName": "Classics",
+      "subGroup": [
+        {
+          "id": 66,
+          "name": "Sweedish Massage",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 17,
+          "name": "Deep Tissue",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 18,
+          "name": "Hot Stone",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "groupName": "Wellbeing",
+      "subGroup": [
+        {
+          "id": 19,
+          "name": "Immune Boost",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 20,
+          "name": "Sleep",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 21,
+          "name": "Music healing",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "groupName": "Special Occasion",
+      "subGroup": [
+        {
+          "id": 22,
+          "name": "Chiro SO",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 23,
+          "name": "Facial SO",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 24,
+          "name": "Waxing SO",
+          "type": "addOn",
+          "addOnIDs": [],
+          "complemIDs": []
+        },
+        {
+          "id": 25,
+          "name": "Msg SO",
+          "type": "regular",
+          "addOnIDs": [],
+          "complemIDs": []
+        }
+      ]
+    }
+  ]
+}
