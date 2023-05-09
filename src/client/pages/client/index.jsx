@@ -1,20 +1,21 @@
-import React, { useState, useEffect } from "react";
-import { Box, Typography, Paper, Tab } from "@mui/material";
+import { Box, Paper, Tab, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import ClientHistory from "./main/history";
+import ClientPreferences from "./main/preferences";
+import ClientStyles from "../client/main/ClientStyleConstants";
+import ClientTable from "./main/clientTable";
+import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import Profile from "./main/profile";
+import { REDUX_KEYS } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import ClientStyles from "../client/main/ClientStyleConstants";
-import { getServiceDetails } from "@redux/slices/serviceDetails";
-import { REDUX_KEYS } from "@config/app-config";
-import { useDispatch, useSelector } from "react-redux";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import Profile from "./main/profile";
-import ClientPreferences from "./main/preferences";
-import ClientHistory from "./main/history";
-import ClientTable from "./main/clientTable";
+import { getServiceDetails } from "@redux/slices/serviceDetails";
 
 const Client = (props) => {
   const [activeTab, setActiveTab] = useState(1);

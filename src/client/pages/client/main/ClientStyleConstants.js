@@ -111,6 +111,10 @@ const ServiceStyles = () => {
     color: "#737485",
     fontWeight: "500"
   };
+  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
+  const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
+  const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const dialogTextField = { width: "100%" };
   return {
     servicePaper,
     listItemParentBox,
@@ -127,7 +131,11 @@ const ServiceStyles = () => {
     nonMemberChip,
     expiredChip,
     tableHead,
-    tableBody
+    tableBody,
+    dialogBox,
+    dialogPaper,
+    dialogTitle,
+    dialogTextField
   };
 };
 
