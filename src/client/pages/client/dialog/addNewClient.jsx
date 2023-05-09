@@ -140,7 +140,7 @@ export default function AddNewClient() {
 
   return (
     <div>
-      <Button variant="Contained" color="primary" onClick={handleClickOpen}>
+      <Button variant="contained" onClick={handleClickOpen}>
         + ADD new client
       </Button>
       <SimpleDialog open={open} onClose={handleClose} />
