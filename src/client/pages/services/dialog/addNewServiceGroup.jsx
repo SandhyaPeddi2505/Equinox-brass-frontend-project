@@ -1,78 +1,206 @@
-import * as React from "react";
-import Select, {
-  Button,
-  Dialog,
-  Grid,
+import React, { useState } from "react";
+import {
+  Box,
+  TextField,
+  MenuItem,
+  Typography,
   DialogActions,
   DialogContent,
-  TextField,
-  Typography,
-  Paper
+  DialogTitle,
+  Dialog,
+  Paper,
+  Button,
+  ListItemIcon,
+  ListItemButton,
+  List
 } from "@mui/material";
-import DialogTitle from "@mui/material/DialogTitle";
-export default function AddNewServiceDialog(props) {
-  const { open } = props;
+import CloseIcon from "@mui/icons-material/Close";
+import { useForm } from "react-hook-form";
+import TextFieldInput from "@components/textField";
+import Icons from "@assets/images/icons";
+import { useSelector, useDispatch } from "react-redux";
+import { createServiceGroup, getServiceGroups } from "@redux/slices/serviceGroup";
+import { showSnackBar } from "@redux/slices/global";
+import ServiceStyles from "../ServicesStyleConstants";
+import { isUndefined } from "lodash";
+import { locales } from "@translations";
 
-  const handleClose = () => {};
+export default function ServiceGroupDialog(props) {
+  const dispatch = useDispatch();
+  const { open, setopen } = props;
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  const { handleSubmit, control, reset } = useForm({
+    defaultValues: {
+      name: "",
+      description: ""
+    }
+  });
+
+  const [imgValue, setImgValue] = useState(undefined);
+  const [iconName, setIconName] = useState("");
+
+  const selectIcon = (name, url) => {
+    setImgValue(url);
+    setIconName(name);
+  };
+
+  const handleClose = () => {
+    setopen(!open);
+    reset();
+    setImgValue(undefined);
+  };
+
+  const onSubmit = (data) => {
+    const serviceGroupData = { ...data, iconUrl: iconName, isActive: true };
+    dispatch(createServiceGroup(serviceGroupData))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].SERVICE_GROUP_CREATED,
+            type: "success"
+          })
+        );
+        dispatch(getServiceGroups());
+        reset();
+        setImgValue(undefined);
+        handleClose();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getServiceGroups());
+      });
+  };
 
   return (
-    <div>
-      <Dialog fullWidth maxWidth="lg" open={open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+    <>
+      <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
         <Paper variant="outlined" sx={{ margin: "24px" }}>
-          <Grid container spacing={2}>
-            <Grid item lg={3}></Grid>
-            <Grid item lg={9}>
-              <DialogTitle
-                id="responsive-dialog-title"
-                sx={{
-                  backgroundColor: (theme) => theme.palette.primary.contrastText
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <DialogTitle
+              id="customized-dialog-title"
+              onClose={() => {
+                handleClose();
+              }}
+            >
+              {locales[language].ADD_NEW_SERVICE_GROUP}
+            </DialogTitle>
+            <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+          </Box>
+          <hr></hr>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <DialogContent>
+              <Box sx={{ marginBottom: "15px" }}>
+                <TextFieldInput
+                  isRequired
+                  type={"text"}
+                  control={control}
+                  id="name"
+                  label={locales[language].SERVICE_GROUP_NAME}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ marginBottom: "12px" }}
+                />
+              </Box>
+              <Box sx={{ marginBottom: "15px" }}>
+                <TextFieldInput
+                  isRequired
+                  type={"text"}
+                  control={control}
+                  id="description"
+                  label={locales[language].DESCRIPTION}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ marginBottom: "12px" }}
+                />
+              </Box>
+              <TextField
+                id="iconUrl"
+                select
+                value={imgValue}
+                control={control}
+                defaultValue=""
+                fullWidth
+                label={locales[language].SELECT_GROUP_ICON}
+                InputProps={{
+                  startAdornment: isUndefined(imgValue) ? (
+                    ""
+                  ) : (
+                    <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
+                  )
                 }}
               >
-                <Typography variant="h6">Create Service</Typography>
-              </DialogTitle>
-              <hr></hr>
-              <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-                <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-                  <Grid item lg={12}>
-                    <TextField id="outlined-basic" label="Name" variant="outlined" fullWidth sx={{ mb: 2 }} />
-                  </Grid>
-                  <Grid item lg={12}>
-                    <TextField id="outlined-basic" label="Description" variant="outlined" fullWidth sx={{ mb: 2 }} />
-                  </Grid>
-                  <Grid item lg={6}>
-                    {/* Color Picker */}
-                  </Grid>
-                  <Grid item lg={6}>
-                    {/* File Uploader */}
-                  </Grid>
-                </Grid>
-              </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "right" }}>
-                <Button
-                  autoFocus
-                  onClick={handleClose}
+                <Typography variant="body2" sx={{ padding: "0 26px" }}>
+                  {locales[language].ICONS_SELECT_MESSAGE}
+                </Typography>
+                <MenuItem
                   sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1
+                    padding: "0 26px",
+                    "&:hover": {
+                      bgcolor: "transparent",
+                      cursor: "pointer"
+                    }
                   }}
                 >
-                  Cancel
-                </Button>
-                <Button
-                  autoFocus
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText
-                  }}
-                >
-                  Save
-                </Button>
-              </DialogActions>
-            </Grid>
-          </Grid>
+                  <List component="div">
+                    <ListItemButton
+                      height="24"
+                      sx={{
+                        padding: "0",
+                        "&:hover": {
+                          bgcolor: "transparent",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
+                      {Icons.map((item, index) => {
+                        return (
+                          <ListItemIcon
+                            disablePadding
+                            height="24"
+                            onClick={() => {
+                              selectIcon(item.name, item.url);
+                            }}
+                            key={index}
+                          >
+                            <img
+                              src={item.url}
+                              alt="icons"
+                              width="32"
+                              height="32"
+                              style={{
+                                border: "1px solid #84858F",
+                                borderRadius: "2px",
+                                padding: "6px",
+                                marginLeft: "8px"
+                              }}
+                            />
+                          </ListItemIcon>
+                        );
+                      })}
+                    </ListItemButton>
+                  </List>
+                </MenuItem>
+              </TextField>
+            </DialogContent>
+            <DialogActions>
+              <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                {locales[language].CREATE_GROUP}
+              </Button>
+            </DialogActions>
+          </form>
         </Paper>
       </Dialog>
-    </div>
+    </>
   );
 }
