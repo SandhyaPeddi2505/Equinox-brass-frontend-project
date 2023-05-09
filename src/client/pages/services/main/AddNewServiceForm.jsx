@@ -11,7 +11,7 @@ import {
     FormControl,
     Button
   } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";  
+import { showSnackBar } from "@redux/slices/global";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
@@ -50,7 +50,6 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
     };
 
     const onSubmit = (data) => {
-      console.log(data);
       setLoading(true);
       dispatch(createServiceDetails(data))
         .unwrap()

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { experimentalStyled as styled } from '@mui/material/styles';
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Box, 
     Typography, 
     Grid, 
@@ -10,12 +10,18 @@ import { Box,
     MenuItem,
     Checkbox
 } from '@mui/material';
+import { experimentalStyled as styled } from '@mui/material/styles';
 import { useForm, Controller } from "react-hook-form";
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { showSnackBar } from "@redux/slices/global";
 
-const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, formRef, selectedGroupId, serviceGroupData }) => {
+const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, formRef, selectedGroupId, serviceGroupData, selectedServiceId }) => {
     const [groupId, setGroupId] = useState(selectedGroupId)
     const [selectedServiceType, setSelectedServiceType] = useState(ServiceType)
+    const [isLoading, setLoading] = useState(false);
+    const dispatch = useDispatch();
+
     const { register, control, handleSubmit } = useForm({
         initialValues: {
             name: "",
@@ -56,7 +62,6 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
 
     const renderItem = (editMode, {id, key, value}) => {
         const renderItemById = (id) => {
-            console.log(id);
             switch (id) {
                 case "serviceGroup":
                     return groupDropdown()
@@ -78,6 +83,34 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
     }
 
     const onSubmit = (obj) => {
+        setLoading(true);
+        dispatch(updateServiceDetails(selectedServiceId))
+          .unwrap()
+          .then((resp) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: locales[language].SERVICE_CREATED,
+                type: "success"
+              })
+            );
+            console.log(resp);
+            dispatch(getServiceDetailsById());
+            reset();
+            setLoading(false);
+            })
+            .catch((err) => {
+            console.log(err);
+            dispatch(
+                showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+                })
+            );
+            dispatch(getServiceDetailsById());
+            setLoading(false);
+        });        
     }
 
     const groupDropdown = () => {
@@ -132,13 +165,13 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
             <FormControl sx={{ width: "100%" }}>
                 <InputLabel id="serviceGroupId-helper-label">Service Group</InputLabel>
                 <Select
-                labelId="serviceGroupId-helper-label"
-                value={selectedServiceType}
-                label="Service Type"
-                onChange={(value) => {
-                    onChange(value);
-                    handleChange(value);
-                }}
+                    labelId="serviceGroupId-helper-label"
+                    value={selectedServiceType}
+                    label="Service Type"
+                    onChange={(value) => {
+                        onChange(value);
+                        handleChange(value);
+                    }}
                 >
                 <MenuItem value={0}>
                     <em>None</em>

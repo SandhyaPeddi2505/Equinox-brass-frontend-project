@@ -183,13 +183,6 @@ export const ROLES = {
   }
 };
 
-export const SERVICEDETAILS = {
-  getServiceDetails: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  }
-};
-
 //LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
@@ -257,6 +250,14 @@ export const SERVICEDETAILS = {
   },
   createServiceDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+  updateServiceDetails: (id) => {
+    console.log("updateServiceDetails", id);
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   }
 };
 

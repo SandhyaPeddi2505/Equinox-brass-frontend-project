@@ -100,7 +100,8 @@ const ServiceMeta = ({selectedService, selectedGroupId, serviceGroupData}) => {
                             EditMode={editModeOn}
                             selectedGroupId={selectedGroupId} 
                             serviceGroupData={serviceGroupData}
-                            formRef={formRef}/>
+                            formRef={formRef}
+                            selectedServiceId={selectedService?.id}/>
                         </TabPanel>
                     <TabPanel value={2}>
                         <Table locationDetailsData={locationDetailsData}/>
