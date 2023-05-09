@@ -2,6 +2,7 @@ import { Box, Paper, Tab, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
+import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
 import ClientStyles from "../client/main/ClientStyleConstants";
@@ -14,6 +15,7 @@ import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
+import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 
@@ -39,6 +41,19 @@ const Client = (props) => {
   const saveCompleData = (data) => {
     dispatch(addServicesData(data));
   };
+
+  useEffect(() => {
+    const onClickMethod = () => {
+      console.log("clicked on Add New Client"); // This console is added by UI. so developer can use this Button for displaying Add New Client Dialog pop up.
+    };
+    const btnAttr = {
+      title: "Add New Client",
+      onClickMethod,
+      isVisible: true
+    };
+
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
 
   return (
     <>
