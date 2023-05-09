@@ -10,11 +10,12 @@ import DoneIcon from "@mui/icons-material/Done";
 import profile_data from "@assets/images/svg/profile_data.svg";
 import CloseIcon from '@mui/icons-material/Close';
 import stepperStyle from "../CommonStyleConstants";
+import { locales } from "@translations";
 
 function Stepper({stepDefinations, handleClose}) {
   const [completedStep, setCompletedStep] = useState(0)
   const [currentStep, setCurrentStep] = useState(0)
-
+  {locales[language].GROUPS_NOT_AVAILABLES}
   useEffect(() => {
     setCompletedStep(0)
     setCurrentStep(0)
@@ -89,8 +90,8 @@ function Stepper({stepDefinations, handleClose}) {
                 </Box>
                 <Grid item lg={12}>
                   <Box sx={stepperStyle().stepperButtonsRight}>
-                    <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>Proceed</Button>
-                    <Button onClick={back} disabled={currentStep <= 0}>Back</Button>
+                    <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
+                    <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>
                   </Box>
                 </Grid>
               </Grid>

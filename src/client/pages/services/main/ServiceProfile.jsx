@@ -15,8 +15,12 @@ import { useForm, Controller } from "react-hook-form";
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { showSnackBar } from "@redux/slices/global";
+import { locales } from "@translations";
 
 const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, formRef, selectedGroupId, serviceGroupData, selectedServiceId }) => {
+    const globalReducer = useSelector((state) => state.globalReducer);
+    const { language } = globalReducer;
+  
     const [groupId, setGroupId] = useState(selectedGroupId)
     const [selectedServiceType, setSelectedServiceType] = useState(ServiceType)
     const [isLoading, setLoading] = useState(false);
@@ -50,14 +54,14 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
       }));
 
     const profileData = [
-        { id: "serviceGroup", key: "Service Group Name", value: ServiceGroupName || "to be fetched from parent" },
-        { id: "basePrice",key: "Best Price", value: Profile?.basePrice },
-        { id: "serviceCode",key: "Service Code", value: Profile?.serviceCode },
-        { id: "duration",key: "Duration", value: Profile?.duration},
-        { id: "preparationTime",key: "Preparation Time", value: Profile?.preparationTime },
-        { id: "cleanUpTime",key: "Clean-Up Time", value: Profile?.cleanUpTime },
-        { id: "pricingByLocation",key: "Pricing By Location", value: Profile?.isPricingByLocation },
-        { id: "serviceType",key: "Service Type", value: ServiceType },
+        { id: "serviceGroup", key: locales[language].SERVICE_GROUP_NAME, value: ServiceGroupName || "to be fetched from parent" },
+        { id: "basePrice",key: locales[language].BEST_PRICE, value: Profile?.basePrice },
+        { id: "serviceCode",key: locales[language].SERVICE_CODE, value: Profile?.serviceCode },
+        { id: "duration",key: locales[language].DURATION, value: Profile?.duration},
+        { id: "preparationTime",key: locales[language].PREPARATION_TIME, value: Profile?.preparationTime },
+        { id: "cleanUpTime",key: locales[language].CLEAN_UP_TIME, value: Profile?.cleanUpTime },
+        { id: "pricingByLocation",key: locales[language].PRICING_BY_LOCATION, value: Profile?.isPricingByLocation },
+        { id: "serviceType",key: locales[language].SERVICE_TYPE, value: ServiceType },
     ]
 
     const renderItem = (editMode, {id, key, value}) => {
@@ -66,9 +70,9 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
                 case "serviceGroup":
                     return groupDropdown()
                 case "serviceType":
-                    return <FormControlLabel control={<Checkbox />} label="Add on services" />
+                    return <FormControlLabel control={<Checkbox />} label={locales[language].ADDON_SERVICES} />
                 case "pricingByLocation":
-                    return <FormControlLabel control={<Checkbox />} label="Pricing By Location" />
+                    return <FormControlLabel control={<Checkbox />} label={locales[language].PRICING_BY_LOCATION} />
                 default:
                     return <TextField {...register(id)} id={id} label={key} variant="outlined" fullWidth defaultValue={value}/>
             }
@@ -124,11 +128,11 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
             rules={{ required: "Group Required" }}
             render={({ field: { onChange, value } }) => (            
             <FormControl sx={{ width: "100%" }}>
-                <InputLabel id="serviceGroupId-helper-label">Service Group</InputLabel>
+                <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>
                 <Select
                 labelId="serviceGroupId-helper-label"
                 value={groupId}
-                label="Service Group"
+                label={locales[language].SERVICE_GROUP}
                 onChange={(value) => {
                     onChange(value);
                     handleChange(value);
@@ -163,11 +167,11 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
             rules={{ required: "Group Required" }}
             render={({ field: { onChange, value } }) => (            
             <FormControl sx={{ width: "100%" }}>
-                <InputLabel id="serviceGroupId-helper-label">Service Group</InputLabel>
+                <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_TYPE}</InputLabel>
                 <Select
                     labelId="serviceGroupId-helper-label"
                     value={selectedServiceType}
-                    label="Service Type"
+                    label={locales[language].SERVICE_TYPE}
                     onChange={(value) => {
                         onChange(value);
                         handleChange(value);

@@ -19,8 +19,12 @@ import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
+import { locales } from "@translations";
 
 const ServiceMeta = ({selectedService, selectedGroupId, serviceGroupData}) => {
+    const globalReducer = useSelector((state) => state.globalReducer);
+    const { language } = globalReducer;
+  
     const formRef = useRef();
     const [activeTab, setActiveTab] = useState(1)
     const [editModeOn, setEditModeOn] = useState(false)
@@ -87,10 +91,10 @@ const ServiceMeta = ({selectedService, selectedGroupId, serviceGroupData}) => {
                 <TabContext value={activeTab}>
                     <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                     <TabList onChange={handleChange}>
-                        <Tab label="Profile" value={1} />
-                        <Tab label="Location Default" value={2} />
-                        <Tab label="Add Ons" value={3} />
-                        <Tab label="Complimentry" value={4} />
+                        <Tab label={locales[language].PROFILE} value={1} />
+                        <Tab label={locales[language].LOCATION_DEFAULT} value={2} />
+                        <Tab label={locales[language].ADDONS} value={3} />
+                        <Tab label={locales[language].COMPLIMENTRY} value={4} />
                     </TabList>
                     </Box>
                     <TabPanel value={1}>

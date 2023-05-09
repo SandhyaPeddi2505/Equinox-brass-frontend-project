@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
+import { useSelector } from "react-redux";
 import {
   Autocomplete,
   Badge,
@@ -14,14 +15,18 @@ import {
 } from "@mui/material";
 import { spacing } from '@mui/system';
 import ServiceStyles from "./ServicesStyleConstants";
+import { locales } from "@translations";
 
 function ServicesList ({servicesListData, openAddNewService, setSelectedService, selectedService}) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
     return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
-            Services
+            {locales[language].SERVICES}
           </Typography>
           <Link variant="body1" href="#">
             <Badge badgeContent={servicesListData?.length || "0"} color="primary" />
@@ -32,7 +37,7 @@ function ServicesList ({servicesListData, openAddNewService, setSelectedService,
           renderInput={(params) => (
             <TextField
               {...params}
-              label="Search Services"
+              label={locales[language].SEARCH_SERVICES}
               options={servicesListData}
               getOptionLabel={(option) => service.name}
               InputProps={{
@@ -58,7 +63,7 @@ function ServicesList ({servicesListData, openAddNewService, setSelectedService,
       <Button type="submit"
         sx={ServiceStyles().addServiceButton}
         onClick={() => openAddNewService(true)}>
-        Add Service
+        {locales[language].ADD_SERVICE}
       </Button>
     </Paper>
   </Box>

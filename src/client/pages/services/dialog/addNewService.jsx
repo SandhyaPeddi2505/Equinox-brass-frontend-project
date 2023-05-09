@@ -10,8 +10,12 @@ import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import { addServicesData } from "@redux/slices/services.slice";
 import Table from "@pages/services/table";
 import addOnsData from "@utils/services.json";
+import { locales } from "@translations";
 
 const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  
   const [isLoading, setLoading] = useState(false);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
@@ -22,12 +26,13 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
   const saveCompleData = (data) => {
       dispatch(addServicesData(data));
   };
+
   const stepDefinations = [
-    {stepCount: 0, caption: "Details", renderComponent: <AddNewServiceForm serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading}/>},
-    {stepCount: 1, caption: "Locations", renderComponent: <Table locationDetailsData={locationDetailsData}/>},
-    {stepCount: 2, caption: "Add Ons", renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveAddOnsData} type="addOn"
+    {stepCount: 0, caption: locales[language].DETAILS, renderComponent: <AddNewServiceForm serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading}/>},
+    {stepCount: 1, caption: locales[language].LOCATIONS, renderComponent: <Table locationDetailsData={locationDetailsData}/>},
+    {stepCount: 2, caption: locales[language].ADDONS, renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveAddOnsData} type="addOn"
     currentDataID={3} selectedDataIDs={[8, 10]}/>},
-    {stepCount: 3, caption: "Complimentry", renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveCompleData} type="regular"
+    {stepCount: 3, caption: locales[language].ADDONS, renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveCompleData} type="regular"
     currentDataID={3} selectedDataIDs={[9]}/>}
   ]
 

@@ -81,12 +81,12 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
     return <>
         <Box sx={{m:4}}>
         <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          Create Service
+          {locales[language].CREATE_SERVICE}
         </Typography>
         <hr></hr>
         
         <FormGroup>
-          <FormControlLabel control={<Checkbox />} label="Add on services" />
+          <FormControlLabel control={<Checkbox />} label={locales[language].ADDON_SERVICES} />
         </FormGroup>        
         <Grid container spacing={2} sx={{ marginBottom: "40px", marginTop: "16px" }}>
           <Grid item lg={6}>
@@ -96,11 +96,11 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
             rules={{ required: "Group Required" }}
             render={({ field: { onChange, value } }) => (            
             <FormControl sx={{ width: "100%" }}>
-              <InputLabel id="serviceGroupId-helper-label">Service Group</InputLabel>
+              <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>
               <Select
                 labelId="serviceGroupId-helper-label"
                 value={groupId}
-                label="Service Group"
+                label={locales[language].SERVICE_GROUP}
                 onChange={(value) => {
                   onChange(value);
                   handleChange(value);
@@ -120,49 +120,49 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
           </Grid>
           <Grid item lg={6}>
             <TextField 
-              label="Name" 
+              label={locales[language].NAME} 
               variant="outlined" 
               fullWidth sx={{ mb: 2 }}
               {...register("name")}/>
           </Grid>
           <Grid item lg={12}>
             <TextField 
-              label="Description" 
+              label={locales[language].DESCRIPTION}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("description")}/>
           </Grid>
           <Grid item lg={6}>
             <TextField 
-              label="Base Price" 
+              label={locales[language].BASE_PRICE}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("basePrice")}/>
           </Grid>
           <Grid item lg={6}>
             <TextField 
-              label="Preparation Time" 
+              label={locales[language].PREPARATION_TIME}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("preparationTime")}/>
           </Grid>
           <Grid item lg={6}>
             <TextField 
-              label="Duration" 
+              label={locales[language].DURATION}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("duration")}/>
           </Grid>
           <Grid item lg={6}>
             <TextField 
-              label="Cleanup Time" 
+              label={locales[language].CLEANUP_TIME}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("cleanUpTime")}/>
           </Grid>
           <Grid item lg={12}>
             <TextField 
-              label="Instructions" 
+              label={locales[language].INSTRUCTIONS}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("instructions")}/>
@@ -176,7 +176,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
                 color: (theme) => theme.palette.button.main, border: 1
               }}
             >
-              Cancel
+              {locales[language].CANCEL}
             </Button>
             <Button
               autoFocus
@@ -189,7 +189,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               }}
               onClick={handleSubmit(onSubmit)}
             >
-              Save
+              {locales[language].SAVE}
             </Button>
           </Grid>              
         </Grid>
