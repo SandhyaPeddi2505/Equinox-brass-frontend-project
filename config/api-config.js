@@ -183,7 +183,6 @@ export const ROLES = {
   }
 };
 
-
 export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
@@ -231,7 +230,6 @@ export const EVENTTYPEEAPI = {
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
 
-
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
@@ -245,7 +243,6 @@ export const SERVICEGROUP = {
   deleteServiceGroup: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
   }
-
 };
 
 export const SERVICES = {
@@ -261,7 +258,12 @@ export const TECHNICIANS = {
   getTechniciansDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
   },
-  getSelectedServices:()=>{
-    return `${BASE_URI_LOCAL_TEST}/selectedService`
+  getSelectedServices: () => {
+    return `${BASE_URI_LOCAL_TEST}/selectedService`;
   }
+};
+
+// CLIENT DETAILS PAGE WITH TABS
+export const CLIENT = {
+  preferences: (prefID) => `${BASE_URI_LOCAL_TEST}/preferences/${prefID}`
 };

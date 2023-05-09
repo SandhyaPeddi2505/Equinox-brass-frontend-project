@@ -76,11 +76,12 @@
   "MANAGER": "Directrice/Directeur",
   "PROFESSIONAL_INFORMATION": "Information professionnelle",
   "SEARCH_LOCATIONS": "Emplacements de recherche",
-  "SEARCH_EMPLOYEE_AND_ID":"Rechercher l'ID de l'employé, le nom",
-  "LOCATION_DEFAULT":"EMPLACEMENT PAR DÉFAUT",
-  "AVAILABILITY":"Disponibilité",
-  "TAX-GROUP":"Groupe fiscal",
-  "PRICE":"Prix",
-  "ACTIONS":"Actions",
-  "SELECT_TAXES":"sélectionnez Impôts"
+  "SEARCH_EMPLOYEE_AND_ID": "Rechercher l'ID de l'employé, le nom",
+  "LOCATION_DEFAULT": "EMPLACEMENT PAR DÉFAUT",
+  "AVAILABILITY": "Disponibilité",
+  "TAX-GROUP": "Groupe fiscal",
+  "PRICE": "Prix",
+  "ACTIONS": "Actions",
+  "SELECT_TAXES": "sélectionnez Impôts",
+  "PREFERENCES": "Preferences"
 }

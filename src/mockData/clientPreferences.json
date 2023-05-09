@@ -1,0 +1,83 @@
+{
+  "preferecesList": [
+    {
+      "id": 1,
+      "locationName": "Dallas Market Place",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Bodycare",
+          "practitionerName": "Kristen Williams"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Ryan Reynolds"
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Specilities",
+          "practitionerName": "" // IF THIS NAME IS BLANK, WILL BE CONSIDERED AS `ANY`
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "locationName": "Princeton",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Accupuncture",
+          "practitionerName": "Jim Parker"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Infrared Technology",
+          "practitionerName": "" // IF THIS NAME IS BLANK, WILL BE CONSIDERED AS `ANY`
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Wendi Blake"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "locationName": "Highland Park Dallas",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Hair Salon",
+          "practitionerName": "Kristen Williams"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Nail Treatments",
+          "practitionerName": "Sophia Ran"
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Cryotherapy",
+          "practitionerName": "Brevin Dice"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "locationName": "Austin",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Bodycare",
+          "practitionerName": "Stephan Lai"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Brevin Dice"
+        }
+      ]
+    }
+  ]
+}

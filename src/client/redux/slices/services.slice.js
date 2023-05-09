@@ -20,12 +20,6 @@ export const services = createSlice({
     }
   },
 
-  reducers: {
-  setServicesData: (state, action) => {    
-  state.setData.data = action.payload;    
-  }    
-  },
-
   extraReducers: (builder) => {
     builder.addCase(addServicesData.pending, (state) => {
       state.addOnsData.loading = true;

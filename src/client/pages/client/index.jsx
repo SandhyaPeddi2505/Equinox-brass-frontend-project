@@ -12,7 +12,7 @@ import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Profile from "./main/profile";
-import ClientPreferences from "./main/preferences";
+import ClientPreferences from "./preferences";
 import ClientHistory from "./main/history";
 import ClientTable from "./main/clientTable";
 

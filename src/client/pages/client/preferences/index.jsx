@@ -4,7 +4,47 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ClientStyles from "../main/ClientStyleConstants";
-export default function preferences() {
+
+import { locales } from "@translations";
+import { useDispatch, useSelector } from "react-redux";
+import { showSnackBar } from "@redux/slices/global";
+import { deletePreference } from "@redux/slices/client/preferences.slice";
+
+export default function Preferences() {
+  const dispatch = useDispatch();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  // DELETE PREFERENCE BY PREF ID
+  const handleDelete = (prefID) => {
+    console.log("🖖 ~ file: index.jsx:16 ~ handleDelete ~ prefID:", prefID);
+
+    dispatch(deletePreference(prefID))
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].PREFERENCES.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
   return (
     <>
       <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
@@ -36,7 +76,7 @@ export default function preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
+                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(1)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
@@ -78,7 +118,7 @@ export default function preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
+                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(2)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
@@ -120,7 +160,7 @@ export default function preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
+                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(3)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
