@@ -1,5 +1,4 @@
-{
-  "technicianDetails": [
+[
     {
       "id": 1001,
       "employeeId": 1001,
@@ -179,4 +178,3 @@
       ]
     }
   ]
-}
