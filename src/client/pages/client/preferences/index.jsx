@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Grid, Box, Paper, Button, Typography, IconButton } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import ConfirmDialog from "@components/dialog/confirmDialog";
 import ClientStyles from "../main/ClientStyleConstants";
 
 import { locales } from "@translations";
@@ -15,8 +16,12 @@ export default function Preferences() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
+  const [confirmDeleteID, setConfirmDeleteID] = useState();
+
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (prefID) => {
+    setConfirmDeleteID(null);
+
     console.log("🖖 ~ file: index.jsx:16 ~ handleDelete ~ prefID:", prefID);
 
     dispatch(deletePreference(prefID))
@@ -24,7 +29,7 @@ export default function Preferences() {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].PREFERENCES.concat(
+            message: locales[language].PREFERENCE.concat(
               " ",
               locales[language].DELETED,
               " ",
@@ -76,7 +81,7 @@ export default function Preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(1)}>
+                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
@@ -118,7 +123,7 @@ export default function Preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(2)}>
+                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(2)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
@@ -160,7 +165,7 @@ export default function Preferences() {
                   <IconButton color="secondary" aria-label="edit">
                     <EditOutlinedIcon />
                   </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => handleDelete(3)}>
+                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(3)}>
                     <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                   </IconButton>
                 </Box>
@@ -192,6 +197,17 @@ export default function Preferences() {
           </Box>
         </Grid>
       </Grid>
+
+      <ConfirmDialog
+        open={confirmDeleteID}
+        onClose={() => setConfirmDeleteID(null)}
+        btnTxt={locales[language].YES}
+        onSave={() => handleDelete(confirmDeleteID)}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
     </>
   );
 }
