@@ -35,7 +35,7 @@
         "main": "rgba(116, 116, 116, 0.8)",
         "contrastText": "#A9B2BF",
         "grey": "#84858F",
-         "lightGrey": "#EEEEEE"
+        "lightGrey": "#EEEEEE"
       },
       "info": {
         "main": "#2f80ed",
@@ -43,15 +43,18 @@
       },
       "success": {
         "main": "#27a360",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "vividCyan": "#16D5A5"
       },
       "warning": {
         "main": "#f2994a",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "orangeDelight": "#FFC557"
       },
       "error": {
         "main": "#EF4770",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "lightRed": "#DF4970"
       },
       "background": {
         "paper": "#FAFAFA",
@@ -61,7 +64,7 @@
         "main": "#000",
         "contrastText": "#FFF"
       },
-      "isLocationDefault":false
+      "isLocationDefault": false
     }
   },
   "EQUINOX": {
@@ -101,6 +104,7 @@
       "success": {
         "main": "#16D5A5",
         "contrastText": "#fff"
+
       },
       "warning": {
         "main": "#f2994a",
@@ -118,7 +122,7 @@
         "paper": "#121212",
         "default": "#000"
       },
-      "isLocationDefault":false
+      "isLocationDefault": false
     }
   }
 }
