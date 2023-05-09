@@ -26,7 +26,6 @@ const Client = (props) => {
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    dispatch(getServiceDetails());
     dispatch(fetchLocationDetails());
   }, []);
 

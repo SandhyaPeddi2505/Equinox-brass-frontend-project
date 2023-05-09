@@ -127,7 +127,7 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
@@ -180,13 +180,6 @@ export const ROLES = {
 
   updateRole: (roleId) => {
     return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
-  }
-};
-
-export const SERVICEDETAILS = {
-  getServiceDetails: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   }
 };
 
@@ -248,6 +241,23 @@ export const SERVICEGROUP = {
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
+  },
+};
+
+export const SERVICEDETAILS = {
+  getServiceDetailsById: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  createServiceDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+  updateServiceDetails: (id) => {
+    console.log("updateServiceDetails", id);
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   }
 };
 

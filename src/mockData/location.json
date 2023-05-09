@@ -1,0 +1,44 @@
+{"locations": [
+    {
+      "locationId": 0,
+      "locationName": "Select All Location"
+    },
+    {
+      "locationId": 1,
+      "locationName": "California",
+      "roles": [
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
+        },
+        {
+          "roleId": 1,
+          "roleName": "Provider",
+          "roleDescription": "Trainer Role",
+          "accessIds": [
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "applicationId": 1
+        }
+      ]
+    }
+  ]}

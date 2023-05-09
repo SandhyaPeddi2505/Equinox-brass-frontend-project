@@ -1,28 +1,11 @@
-import { Box, Checkbox, FormControlLabel, FormGroup, Grid, Typography, Button } from "@mui/material";
+import { Box, FormControl, FormControlLabel, FormLabel, Grid, Radio, RadioGroup } from "@mui/material";
 
 import React from "react";
 
 const ComplimentaryService = () => {
-  const {editState, setEditState}= useState(false);
-
-  const checkBoxLabel = {
-    fontWeight: "400",
-    alignItems: "center",
-    size: "12px",
-    lineHeight: "16px",
-    position: "absolute",
-    marginLeft: "23px",
-    marginTop: "59px",
-    textEdge: "cap"
-  };
-  
-  const handleChange = () =>{
-    setEditState(true)
-  }
-
   return (
     <>
-      <Box>
+      <Box sx={{m:4}}>
         <Grid container spacing={3}>
           <Grid item lg={6}>
             <FormControl>
