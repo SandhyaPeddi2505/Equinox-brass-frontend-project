@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Dialog } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import Stepper from "@components/stepper";
 import dialogStyle from "../ServicesStyleConstants";
-import Table from "@pages/services/table";
+import AddLocationPreference from "../components/addLocationPreference";
+import SelectPractitionerPreference from "../components/selectPractitionerPreference";
 
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
@@ -15,13 +15,13 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
       stepCount: 0,
       caption: "Select Location",
       renderComponent: (
-        <AddNewServiceForm serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading} />
+        <AddLocationPreference serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading} />
       )
     },
     {
       stepCount: 1,
       caption: "Select Practitioner",
-      renderComponent: <Table locationDetailsData={locationDetailsData} />
+      renderComponent: <SelectPractitionerPreference locationDetailsData={locationDetailsData} />
     }
   ];
 
