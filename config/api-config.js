@@ -265,3 +265,14 @@ export const TECHNICIANS = {
     return `${BASE_URI_LOCAL_TEST}/selectedService`
   }
 };
+
+export const CLIENT_HISTORY = {
+  appointmentHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locations`;
+  },
+  purchaseHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/countries`;
+  }
+}

@@ -20,12 +20,6 @@ export const services = createSlice({
     }
   },
 
-  reducers: {
-  setServicesData: (state, action) => {    
-  state.setData.data = action.payload;    
-  }    
-  },
-
   extraReducers: (builder) => {
     builder.addCase(addServicesData.pending, (state) => {
       state.addOnsData.loading = true;
@@ -96,15 +90,11 @@ export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   });
 });
 
-
 export const compleServicesData = createAsyncThunk("compleServicesData", (data) => {
   return apiCall({ url: SERVICES.compleServices("complementary"), method: "POST", data }).then((response) => {
     return response;
   });
 });
 
-
-
 export const { setServicesData } = services.actions;
 export default services.reducer;
-
