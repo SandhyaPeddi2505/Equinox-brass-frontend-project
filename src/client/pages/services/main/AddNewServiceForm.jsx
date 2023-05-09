@@ -65,7 +65,6 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
           dispatch(getServiceGroups());
           reset();
           setLoading(false);
-          //handleClose();
         })
         .catch((err) => {
           dispatch(
@@ -76,9 +75,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
             })
           );
           dispatch(getServiceGroups());
-          //reset();
           setLoading(false);
-          //handleClose();
         });
     };
 

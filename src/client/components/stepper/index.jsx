@@ -67,7 +67,6 @@ function Stepper({stepDefinations, handleClose}) {
   }
 
   const back = () => {
-    ////setCompletedStep(currentStep-1)
     setCurrentStep(currentStep > 0 ? currentStep - 1:0)
   }
 

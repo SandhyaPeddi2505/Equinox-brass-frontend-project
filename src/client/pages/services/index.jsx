@@ -3,8 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
-//import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
-//import ServicesList from "./main/ServicesList";
 import { REDUX_KEYS } from "@config/app-config";
 import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
 import ServiceGroup from "./main/serviceGroup";

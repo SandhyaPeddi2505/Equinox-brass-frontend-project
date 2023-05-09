@@ -78,7 +78,6 @@ const ServiceProfile = ({ Profile, ServiceType, ServiceGroupName, EditMode, form
     }
 
     const onSubmit = (obj) => {
-        console.log(JSON.stringify(obj))
     }
 
     const groupDropdown = () => {
