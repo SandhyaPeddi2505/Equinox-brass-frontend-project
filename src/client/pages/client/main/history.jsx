@@ -17,7 +17,7 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-
+import AppointmentHistoryTable from "../components/appointmentHistoryTable";
 export default function ClientHistory(props) {
   const [open, setOpen] = React.useState(false);
   const [activeTab, setActiveTab] = useState(1);
@@ -34,28 +34,30 @@ export default function ClientHistory(props) {
           </TabList>
         </Box>
 
-        <TabPanel value="1">{/* Add Appointment Table content here */}</TabPanel>
+        <TabPanel value="1">
+          <AppointmentHistoryTable />
+        </TabPanel>
         <TabPanel value="2">{/* Add Purchase Table content here */}</TabPanel>
       </TabContext>
-      <TableContainer component={Paper}>
+      {/* <TableContainer component={Paper}>
         <Table aria-label="collapsible table">
           <TableHead>
-            <TableRow>
+            <TableRow sx={{ borderBottom: 1, borderColor: "divider"}}>
               <TableCell />
-              <TableCell>Dessert (100g serving)</TableCell>
-              <TableCell align="right">Calories</TableCell>
-              <TableCell align="right">Fat&nbsp;(g)</TableCell>
-              <TableCell align="right">Carbs&nbsp;(g)</TableCell>
-              <TableCell align="right">Protein&nbsp;(g)</TableCell>
+              <TableCell>Services</TableCell>
+              <TableCell align="right">Date & Time</TableCell>
+              <TableCell align="right">Location</TableCell>
+              <TableCell align="right">Total Amount</TableCell>
+              <TableCell align="right">Status</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {/* {rows.map((row) => (
+            {rows.map((row) => (
               <ClientHistory key={row.name} row={row} />
-            ))} */}
+            ))}
           </TableBody>
         </Table>
-      </TableContainer>
+      </TableContainer> */}
     </>
   );
 }
