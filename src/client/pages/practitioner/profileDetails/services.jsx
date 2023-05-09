@@ -1,10 +1,12 @@
-import React from "react";
-import { styleData } from "../practitionerStyles";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
-import { updateServices } from "@redux/slices/technicianSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { successMessage } from "@config/app-config";
+
+import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import React from "react";
 import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../practitionerStyles";
+import { successMessage } from "@config/app-config";
+import { updateServices } from "@redux/slices/technicianSlice";
+
 const PractitionerServices = (props) => {
   const dispatch = useDispatch();
   const { technicianDetails, selectedLocation } = props;
@@ -72,11 +74,7 @@ const PractitionerServices = (props) => {
   };
   return (
     selectedIds.length > 0 && (
-      <GroupwiseCheckBoxes
-        saveCheckBoxData={saveCompleData}
-        type="all"
-        selectedDataIDs={selectedIds}
-      />
+      <GroupwiseCheckBoxes saveCheckBoxData={saveCompleData} type="all" selectedDataIDs={selectedIds} />
     )
   );
 };

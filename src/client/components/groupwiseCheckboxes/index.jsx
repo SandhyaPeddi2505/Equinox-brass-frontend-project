@@ -161,118 +161,120 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Grid container direction="row" justifyContent="space-between" alignItems="center">
-        <TextField
-          size="small"
-          placeholder={locales[language].SEARCH}
-          sx={{ justifyContent: "end" }}
-          label={locales[language].SEARCH}
-          onChange={searchValue}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <SearchIcon />
-              </InputAdornment>
-            )
-          }}
-        />
+      <Box sx={{m:4}}>
+        <Grid container direction="row" justifyContent="space-between" alignItems="center">
+          <TextField
+            size="small"
+            placeholder={locales[language].SEARCH}
+            sx={{ justifyContent: "end" }}
+            label={locales[language].SEARCH}
+            onChange={searchValue}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <SearchIcon />
+                </InputAdornment>
+              )
+            }}
+          />
 
-        <Button
-          id="basic-button"
-          variant="outlined"
-          aria-controls={filterVisibleState ? "basic-menu" : undefined}
-          aria-haspopup="true"
-          aria-expanded={filterVisibleState ? "true" : undefined}
-          onClick={showHideFilter}
-        >
-          {locales[language].FILTER} <TuneIcon sx={{ ml: 2 }} />
-        </Button>
-        <Menu
-          id="basic-menu"
-          anchorEl={anchorEl}
-          open={filterVisibleState}
-          onClose={handleClose}
-          MenuListProps={{
-            "aria-labelledby": "basic-button"
-          }}
-        >
-          {!isEmpty(checkBoxDataListInit) &&
-            checkBoxDataListInit.map(({ id, groupName }) => {
-              return (
-                <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
-                  <Checkbox checked={selectedCheckBoxIDs.includes(id)} />
-                  {groupName}
-                </MenuItem>
-              );
-            })}
-        </Menu>
-      </Grid>
-
-      <Box sx={{ position: "relative" }}>
-        <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
-          {!isEmpty(checkBoxDataList) ? (
-            checkBoxDataList?.map(({ id, groupName, subGroup }) => {
-              return (
-                !isEmpty(subGroup) && (
-                  <Grid item md={6} key={id}>
-                    <FormGroup>
-                      <Typography sx={CommonStyleConstants().checkBoxGroupName}>{groupName}</Typography>
-                      {subGroup?.map(({ id, name, type, addOnIDs, complemIDs }) => {
-                        const parentMapped =
-                          props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
-
-                        return (
-                          (props.type === "all" ||
-                            (type === props.type && props.currentDataID !== id && !parentMapped)) && (
-                            <FormControlLabel
-                              key={id}
-                              sx={{ checkBoxLabel }}
-                              control={
-                                <Checkbox
-                                  onChange={() => handleFilterItemChecked(id)}
-                                  checked={checkedItems.includes(id)}
-                                />
-                              }
-                              label={name}
-                            />
-                          )
-                        );
-                      })}
-                    </FormGroup>
-                  </Grid>
-                )
-              );
-            })
-          ) : (
-            <Grid item md={12} alignItems="center">
-              {locales[language].NO_DATA}
-            </Grid>
-          )}
+          <Button
+            id="basic-button"
+            variant="outlined"
+            aria-controls={filterVisibleState ? "basic-menu" : undefined}
+            aria-haspopup="true"
+            aria-expanded={filterVisibleState ? "true" : undefined}
+            onClick={showHideFilter}
+          >
+            {locales[language].FILTER} <TuneIcon sx={{ ml: 2 }} />
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl={anchorEl}
+            open={filterVisibleState}
+            onClose={handleClose}
+            MenuListProps={{
+              "aria-labelledby": "basic-button"
+            }}
+          >
+            {!isEmpty(checkBoxDataListInit) &&
+              checkBoxDataListInit.map(({ id, groupName }) => {
+                return (
+                  <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
+                    <Checkbox checked={selectedCheckBoxIDs.includes(id)} />
+                    {groupName}
+                  </MenuItem>
+                );
+              })}
+          </Menu>
         </Grid>
 
-        {editState && (
-          <Toolbar  sx={CommonStyleConstants().saveChangesButton}>
-            <Button
-              color="info"
-              type="button"
-              onClick={() => {
-                setEditState(false);
-              }}
-            >
-              {locales[language].CANCEL}
-            </Button>
-            <Button
-              color="info"
-              variant="outlined"
-              onClick={() => handleSave()}
-              sx={{
-                ml: 2
-              }}
-            >
-              {locales[language].SAVE_CHANGES}
-            </Button>
-          </Toolbar>
-        )}
+        <Box sx={{ position: "relative" }}>
+          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
+            {!isEmpty(checkBoxDataList) ? (
+              checkBoxDataList?.map(({ id, groupName, subGroup }) => {
+                return (
+                  !isEmpty(subGroup) && (
+                    <Grid item md={6} key={id}>
+                      <FormGroup>
+                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>{groupName}</Typography>
+                        {subGroup?.map(({ id, name, type, addOnIDs, complemIDs }) => {
+                          const parentMapped =
+                            props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
+
+                          return (
+                            (props.type === "all" ||
+                              (type === props.type && props.currentDataID !== id && !parentMapped)) && (
+                              <FormControlLabel
+                                key={id}
+                                sx={{ checkBoxLabel }}
+                                control={
+                                  <Checkbox
+                                    onChange={() => handleFilterItemChecked(id)}
+                                    checked={checkedItems.includes(id)}
+                                  />
+                                }
+                                label={name}
+                              />
+                            )
+                          );
+                        })}
+                      </FormGroup>
+                    </Grid>
+                  )
+                );
+              })
+            ) : (
+              <Grid item md={12} alignItems="center">
+                {locales[language].NO_DATA}
+              </Grid>
+            )}
+          </Grid>
+
+          {editState && (
+            <Toolbar  sx={CommonStyleConstants().saveChangesButton}>
+              <Button
+                color="info"
+                type="button"
+                onClick={() => {
+                  setEditState(false);
+                }}
+              >
+                {locales[language].CANCEL}
+              </Button>
+              <Button
+                color="info"
+                variant="outlined"
+                onClick={() => handleSave()}
+                sx={{
+                  ml: 2
+                }}
+              >
+                {locales[language].SAVE_CHANGES}
+              </Button>
+            </Toolbar>
+          )}
+        </Box>
       </Box>
     </>
   );

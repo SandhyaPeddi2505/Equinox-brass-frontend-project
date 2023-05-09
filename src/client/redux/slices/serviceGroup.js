@@ -28,19 +28,19 @@ export const serviceGroupDetails = createSlice({
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(getServiceGroups .pending, (state) => {
+    builder.addCase(getServiceGroups.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(getServiceGroups .fulfilled, (state, action) => {
+    builder.addCase(getServiceGroups.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(getServiceGroups .rejected, (state, action) => {
+    builder.addCase(getServiceGroups.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = "";
