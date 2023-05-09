@@ -79,7 +79,7 @@ const LocationGridTable = (props) => {
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
-
+  
   const onEditDone = (details) => {
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
@@ -498,7 +498,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+      <Box sx={{m:4}}>
         <DataGrid
           rows={defaultLocations}
           columns={columnsData}

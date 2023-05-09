@@ -1,5 +1,5 @@
 import React from "react";
-import ServiceStyles from "../ServicesStyleConstants";
+import { useSelector } from "react-redux";
 import {
   Autocomplete,
   Badge,
@@ -13,18 +13,23 @@ import {
   TextField,
   Typography
 } from "@mui/material";
+import { spacing } from '@mui/system';
+import ServiceStyles from "./ServicesStyleConstants";
+import { locales } from "@translations";
 
-const ServicesList = ({servicesListData}) => { 
-  
+function ServicesList ({servicesListData, openAddNewService, setSelectedService, selectedService}) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
     return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>
         <Box sx={ServiceStyles().listItemParentBox}>
-          <Typography variant="h6" sx={ServiceStyles().listHeaderTypograph}>
-            Services
+          <Typography sx={{ fontWeight: "bold" }}>
+            {locales[language].SERVICES}
           </Typography>
-          <Link variant="body1" href="#" sx={ServiceStyles().serviceListHeaderCountBadge}>
-            <Badge badgeContent={servicesListData?.services?.length || "0"} color="primary" />
+          <Link variant="body1" href="#">
+            <Badge badgeContent={servicesListData?.length || "0"} color="primary" />
           </Link>
         </Box>
         <Autocomplete freeSolo id="servicesAutoComplete" sx={ServiceStyles().serviceAutoComplete} disableClearable
@@ -32,7 +37,9 @@ const ServicesList = ({servicesListData}) => {
           renderInput={(params) => (
             <TextField
               {...params}
-              label="Search Services"
+              label={locales[language].SEARCH_SERVICES}
+              options={servicesListData}
+              getOptionLabel={(option) => service.name}
               InputProps={{
                 ...params.InputProps,
                 type: "search"
@@ -42,20 +49,21 @@ const ServicesList = ({servicesListData}) => {
         />
       </List>
       <List sx={ServiceStyles().serviceList}>
-      {servicesListData?.services?.map((service) => (
+      {servicesListData?.map((service) => (
         <ListItem 
-          sx={ServiceStyles().serviceListItem}
+          sx={selectedService?.id == service.id ? ServiceStyles().selectedServiceListItemButton : ServiceStyles().serviceListItem}
           key={service.name + '_' + service.id}
           disableGutters>
-          <ListItemButton>
+          <ListItemButton sx={ServiceStyles().serviceListItemButton} onClick={() => setSelectedService(service)}>
           {service.name}
           </ListItemButton>
         </ListItem>
       ))}
       </List>
       <Button type="submit"
-        sx={ServiceStyles().addServiceButton}>
-        Add Service
+        sx={ServiceStyles().addServiceButton}
+        onClick={() => openAddNewService(true)}>
+        {locales[language].ADD_SERVICE}
       </Button>
     </Paper>
   </Box>

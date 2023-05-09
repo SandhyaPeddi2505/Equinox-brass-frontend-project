@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { REDUX_KEYS } from "@config/app-config";
 import ServiceGroupDialog from "../dialog/addNewServiceGroup";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import Icons from "@assets/images/icons";
@@ -14,31 +12,36 @@ import { locales } from "@translations";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { getname } = props;
-  const dispatch = useDispatch();
-  const serviceData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const { serviceData, getSelectedGroupId } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
   const [selectedGroupId, setSelectedGroupId] = useState();
+  const [name ,setGrpName] = useState({});
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  useEffect(() => {
-    dispatch(getServiceGroups());
-  }, []);
+  const getName = (n) => {
+    serviceData.map((data)=>{
+        if(data.name === n){
+          setGrpName(data);
+        }
+    })
+  }
 
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "id"));
-  }, [serviceData]);
+  }, []);
 
   const handleClickOpen = () => {
     setOpen(true);
   };
 
   const getGroupData = (grpName, id) => {
+    getSelectedGroupId(id)
     setSelectedGroupId(id);
-    getname(grpName);
+    getName(grpName);
   };
 
   const openEditDialog = (service) => {
@@ -64,13 +67,13 @@ function ServiceGroup(props) {
             }
           }}
         >
-          {serviceData.length === 0 ? (
+          {serviceData?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
             serviceData.length &&
-            serviceData.map((serviceGrp, index) => {
+            serviceData?.map((serviceGrp) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconUrl) {
                   return (
@@ -109,16 +112,7 @@ function ServiceGroup(props) {
         </Tabs>
         <Button
           type="submit"
-          sx={{
-            borderColor: (theme) => theme.palette.secondary.grey,
-            borderRadius: "4px",
-            border: 1,
-            borderStyle: "dotted",
-            bgcolor: (theme) => theme.palette.button.contrastText,
-            color: (theme) => theme.palette.secondary.grey,
-            fontSize: "12px",
-            width: "220px"
-          }}
+          sx={ServiceStyles().serviceGroupAddButton}
           onClick={handleClickOpen}
         >
           + {locales[language].ADD_NEW_SERVICE_GROUP}

@@ -26,7 +26,6 @@ const Client = (props) => {
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
 
   useEffect(() => {
-    dispatch(getServiceDetails());
     dispatch(fetchLocationDetails());
   }, []);
 
