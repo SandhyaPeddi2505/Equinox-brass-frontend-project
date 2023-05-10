@@ -64,7 +64,7 @@
         "main": "#000",
         "contrastText": "#FFF"
       },
-      "isLocationDefault": false
+      "isLocationDefault": true
     }
   },
   "EQUINOX": {
