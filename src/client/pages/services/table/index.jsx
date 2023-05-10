@@ -83,7 +83,6 @@ const LocationGridTable = (props) => {
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
-  console.log('locationDetailsData', locationDetailsData);
   const onEditDone = (details) => {
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
