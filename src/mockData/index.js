@@ -7,6 +7,7 @@ const technicianDetails = require("./technicianDetails.json");
 const services = require("./services.json");
 const rolesData = require("./rolesData.json");
 const permissions = require("./permissions.json");
+const locations = require("./location.json");
 module.exports = () => ({
   serviceDetails,
   serviceGroup,
@@ -16,5 +17,6 @@ module.exports = () => ({
   technicianDetails,
   services,
   rolesData,
-  permissions
+  permissions,
+  locations
 });

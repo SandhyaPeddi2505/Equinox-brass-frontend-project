@@ -12,7 +12,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) {
+function Stepper({ stepDefinations, handleClose, savePersonalDetails, module, buttonType = "button" }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -74,11 +74,14 @@ function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) 
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") {
-      savePersonalDetails();
+    let isSavingSuccess = false;
+    if (currentStep === 0 && module === "user") {
+      isSavingSuccess = savePersonalDetails();
     }
-    setCompletedStep(currentStep);
-    setCurrentStep(currentStep + 1);
+    if (module === "user" && isSavingSuccess) {
+      setCompletedStep(currentStep);
+      setCurrentStep(currentStep + 1);
+    }
   };
 
   const back = () => {
@@ -107,7 +110,7 @@ function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) 
             </Box>
             <Grid item lg={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
-                <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
+                <Button type={buttonType} onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
                   {locales[language].PROCEED}
                 </Button>
                 <Button onClick={back} disabled={currentStep <= 0}>
