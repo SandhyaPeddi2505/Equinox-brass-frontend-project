@@ -281,8 +281,6 @@ const GroupwiseCheckbox = (props) => {
                 {locales[language].CANCEL}
               </Button>
               <Button
-                color="info"
-                variant="outlined"
                 onClick={() => handleSave()}
                 sx={{
                   bgcolor: (theme) => theme.palette.button.main,
