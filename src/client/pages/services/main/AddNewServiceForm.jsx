@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import {
     Typography,
     TextField,
@@ -9,76 +9,23 @@ import {
     Select,
     MenuItem,
     FormControl,
-    Button
   } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import { createServiceDetails } from "@redux/slices/serviceDetails";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { useForm, Controller } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import InputAdornment from '@mui/material/InputAdornment';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
-const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
+const AddNewServiceForm = ({serviceGroup, control, errors, register}) => {
     const [groupId, setGroupId] = useState(0)
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
-    const dispatch = useDispatch();
-
-    const { register, handleSubmit, control, reset,  formState: { errors }} = useForm({
-      defaultValues: {
-        name: "",
-        serviceGroupId: "",
-        description: "",
-        serviceType: "regular",
-        basePrice: null,
-        serviceCode: "",
-        isPricingByLocation: null,
-        duration: null,
-        preparationTime: null,
-        cleanUpTime: null,
-        instructions: "",
-        locationDefault: null,
-        addOns: null,
-        complementaryServices: null
-      }
-    });    
 
     const handleChange = (event) => {
       setGroupId(event.target.value);
-    };
-
-    const onSubmit = (data) => {
-      setLoading(true);
-      dispatch(createServiceDetails(data))
-        .unwrap()
-        .then((resp) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: locales[language].SERVICE_CREATED,
-              type: "success"
-            })
-          );
-          dispatch(getServiceGroups());
-          reset();
-          setLoading(false);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          dispatch(getServiceGroups());
-          setLoading(false);
-        });
     };
 
     return <>
@@ -207,31 +154,6 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               {...register("instructions", { required: true })}/>
               {errors.instructions && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].INSTRUCTION_REQUIRED}</Typography>}
           </Grid>
-          <Grid item lg={12}>
-            <Button
-              autoFocus
-              onClick={handleClose}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main, border: 1
-              }}
-            >
-              {locales[language].CANCEL}
-            </Button>
-            <Button
-              autoFocus
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                bgcolor: (theme) => theme.palette.button.main
-              }
-              }}
-              onClick={handleSubmit(onSubmit)}
-            >
-              {locales[language].SAVE_CHANGES}
-            </Button>
-          </Grid>              
         </Grid>
         </Box>
       </>

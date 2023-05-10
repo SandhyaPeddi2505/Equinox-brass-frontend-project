@@ -12,7 +12,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-function Stepper({stepDefinations, handleClose}) {
+function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText, submitButtonCallBack}) {
   const [completedStep, setCompletedStep] = useState(0)
   const [currentStep, setCurrentStep] = useState(0)
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -83,7 +83,7 @@ function Stepper({stepDefinations, handleClose}) {
               </Grid>
               <Grid item md={9}>
                 <Box sx={stepperStyle().stepperStepsColumn}>
-                    {isFunction && <Box sx={stepperStyle().stepperButtonsRight}>
+                    {isFunction && <Box sx={stepperStyle().stepperCloseButtonsRight}>
                         <IconButton onClick={handleClose} aria-label="close">
                           <CloseIcon/>
                         </IconButton>
@@ -92,8 +92,11 @@ function Stepper({stepDefinations, handleClose}) {
                 </Box>
                 <Grid item lg={12}>
                   <Box sx={stepperStyle().stepperButtonsRight}>
-                    <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
-                    <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>
+                    {showBackButton && <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>}                    
+                    {currentStep === stepDefinations?.length - 1 ?
+                      <Button onClick={submitButtonCallBack}>{submitButtonText}</Button> :
+                      <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
+                    }
                   </Box>
                 </Grid>
               </Grid>
