@@ -136,7 +136,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
         </Box>
-        <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 4 }}>
+        <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
           <TabContext value={activeTab}>
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
               <TabList onChange={handleChange}>

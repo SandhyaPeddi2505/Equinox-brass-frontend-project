@@ -309,21 +309,31 @@ const Roles = () => {
             {(formInputState || formChipsState) && (
               <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
                 <Button
-                  color="info"
                   type="button"
+                  variant="outlined"
                   onClick={() => {
                     setFormInputState(false);
                     setFormChipsState(false);
+                  }}
+                  sx={{
+                    color: (theme) => theme.palette.button.main,
+                    borderColor: (theme) => theme.palette.button.main,
+                    "&:hover": {
+                      borderColor: (theme) => theme.palette.button.main
+                    }
                   }}
                 >
                   {locales[language].CANCEL}
                 </Button>
                 <Button
-                  color="info"
-                  variant="outlined"
                   onClick={handleSubmit(onSubmit)}
                   sx={{
-                    ml: 2
+                    ml: 2,
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
                   }}
                 >
                   {locales[language].SAVE_CHANGES}
