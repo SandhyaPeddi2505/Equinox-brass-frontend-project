@@ -31,7 +31,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
     dispatch(getServiceDetailsById(selectedService?.id));

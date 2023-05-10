@@ -140,6 +140,9 @@ const PractitionerEdit = () => {
   }
 
   const getLocation = (e) => {
+    if (employeeDetails === true) {
+      setEmployeeDetails(!employeeDetails);
+    }
     setSelectedLocation(e.target.id);
   };
   const openEmployeeDetails = () => {
