@@ -34,6 +34,7 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 
 import { locales } from "@translations";
 import RolesStyles from "./rolesStyleConstants";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -279,6 +280,7 @@ const Roles = () => {
                       id={"roleName"}
                       label={locales[language].ROLE.concat(" ", locales[language].NAME)}
                       control={control}
+                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                     />
                   </Grid>
                   <Grid item xs={6} md={8}>
@@ -288,6 +290,7 @@ const Roles = () => {
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
+                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                     />
                   </Grid>
                 </Grid>
