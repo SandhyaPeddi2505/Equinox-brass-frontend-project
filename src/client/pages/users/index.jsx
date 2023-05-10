@@ -296,7 +296,7 @@ const Users = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "space-between" }}>
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4 }}
@@ -314,16 +314,20 @@ const Users = () => {
           sx={
             !showInactiveUsers
               ? {
-                  bgcolor: (theme) => theme.palette.info.main,
-                  color: (theme) => theme.palette.header.contrastText,
-                  mb: 2,
-                  mt: 4
+                  backgroundColor: (theme) => theme.palette.button.active,
+                  color: (theme) => theme.palette.dark.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
                 }
               : {
                   border: 1,
-                  borderColor: "red",
-                  mb: 2,
-                  mt: 4
+                  borderColor: (theme) => theme.palette.primary.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
                 }
           }
           onClick={setShowInactive}
