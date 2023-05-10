@@ -16,71 +16,76 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  const [selectedGroupId, setSelectedGroupId] = useState()
+  const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedService, setSelectedService] = useState();
-  const [isOpen, setIsOpen] = useState(false)
-  
-  useEffect(() => { //Component Load fetch data
-    dispatch(getServiceGroups())
-    dispatch(fetchLocationTax())
-    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id)
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    //Component Load fetch data
+    dispatch(getServiceGroups());
+    dispatch(fetchLocationTax());
+    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
   }, []);
 
-  useEffect(() => {//Update on isOpen Change
-  }, [isOpen])
+  useEffect(() => {
+    //Update on isOpen Change
+  }, [isOpen]);
 
   useEffect(() => {
-    dispatch(getServiceDetailsById(selectedService?.id))
-  }, [selectedService])
+    dispatch(getServiceDetailsById(selectedService?.id));
+  }, [selectedService]);
 
-  useEffect(() => {
-  }, [serviceDetails])
+  useEffect(() => {}, [serviceDetails]);
 
   useEffect(() => {
     const initialSelectedService = getAllServicesByGroupId(selectedGroupId);
-    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0])
-  }, [selectedGroupId])
-    
+    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
+  }, [selectedGroupId]);
 
   useEffect(() => {
     setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
-  }, [serviceGroup && serviceGroup?.length])
-  
-  
+  }, [serviceGroup && serviceGroup?.length]);
+
   const handleClose = () => {
-    setIsOpen(false)
-  }
+    setIsOpen(false);
+  };
 
   const handleSelectedService = (e) => {
-    dispatch(getServiceDetailsById(e?.id))
+    dispatch(getServiceDetailsById(e?.id));
     setSelectedService(e);
   };
 
   const getSelectedGroupId = (groupId) => {
-    setSelectedGroupId(groupId)
+    setSelectedGroupId(groupId);
   };
 
   const getAllServicesByGroupId = (getAllServicesByGroupId) => {
-    return serviceGroup && serviceGroup?.length && serviceGroup.find((item) => item.id === getAllServicesByGroupId)?.services;
-  }
-
+    return (
+      serviceGroup && serviceGroup?.length && serviceGroup.find((item) => item.id === getAllServicesByGroupId)?.services
+    );
+  };
 
   return (
     <>
-      {serviceGroup && serviceGroup?.length && <ServiceGroup serviceData={serviceGroup} getSelectedGroupId={getSelectedGroupId}/>}
-      {serviceGroup && serviceGroup?.length ? <Box sx={serciceManagerStyle().serviceManagerMidSection}>
-        <ServicesList 
-          servicesListData={getAllServicesByGroupId(selectedGroupId)} 
-          openAddNewService={setIsOpen}
-          setSelectedService={handleSelectedService}
-          selectedService={selectedService}
-        />
-        <ServiceMeta selectedService={selectedService} selectedGroupId={selectedGroupId} serviceGroupData={serviceGroup}></ServiceMeta>
-      </Box> : null}
-      <AddNewServiceDialog open={isOpen} 
-        handleClose={handleClose} 
-        serviceGroup={serviceGroup}>
-      </AddNewServiceDialog>
+      {serviceGroup && serviceGroup?.length && (
+        <ServiceGroup serviceData={serviceGroup} getSelectedGroupId={getSelectedGroupId} />
+      )}
+      {serviceGroup && serviceGroup?.length ? (
+        <Box sx={serciceManagerStyle().serviceManagerMidSection}>
+          <ServicesList
+            servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            openAddNewService={setIsOpen}
+            setSelectedService={handleSelectedService}
+            selectedService={selectedService}
+          />
+          <ServiceMeta
+            selectedService={selectedService}
+            selectedGroupId={selectedGroupId}
+            serviceGroupData={serviceGroup}
+          ></ServiceMeta>
+        </Box>
+      ) : null}
+      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup}></AddNewServiceDialog>
     </>
   );
 };

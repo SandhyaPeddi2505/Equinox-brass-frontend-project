@@ -1,4 +1,4 @@
-import React, { useEffect,  useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Dialog,
@@ -16,7 +16,7 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage, REGEX} from "@config/app-config";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 import TextFieldInput from "@components/textField";
 import DialogTitle from "@mui/material/DialogTitle";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
@@ -87,14 +87,17 @@ const AddLocation = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  const save = (data) => {
-    
-  };
+  const save = (data) => {};
 
   const myTheme = createTheme({});
 
   //ADD NEW LOCATION FORM
-  const { handleSubmit, control, reset,  formState: { errors }} = useForm({
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
     defaultValues: {
       name: "",
       phone: "",
@@ -110,7 +113,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   //TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
-    data.notes= muiInput;
+    data.notes = muiInput;
     setLoading(true);
     dispatch(createLocation(data))
       .unwrap()
@@ -143,10 +146,10 @@ const AddLocation = ({ isOpen, onClose }) => {
   };
 
   //MUI RTE
-  const onEditorChange= event =>{
-    const plainText= event.getCurrentContent().getPlainText();
+  const onEditorChange = (event) => {
+    const plainText = event.getCurrentContent().getPlainText();
     setMUIInput(plainText);
-  }
+  };
 
   return (
     <div>
@@ -158,7 +161,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         loading={isLoading}
         aria-labelledby="responsive-dialog-title"
       >
-         <Paper variant="outlined" sx={{ margin: "24px" }}>
+        <Paper variant="outlined" sx={{ margin: "24px" }}>
           <DialogTitle
             id="responsive-dialog-title"
             sx={{
@@ -247,7 +250,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   />
                 </Grid>
                 <Grid item lg={3}>
-                 <Controller
+                  <Controller
                     name="state"
                     control={control}
                     rules={{ required: "State Required" }}
@@ -274,7 +277,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" 
+                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -305,19 +308,19 @@ const AddLocation = ({ isOpen, onClose }) => {
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" 
+                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
                   <TextFieldInput
                     isRequired
                     id="phone"
-                    label= {locales[language].PHONE_NUMBER}
+                    label={locales[language].PHONE_NUMBER}
                     variant="outlined"
                     fullWidth
                     sx={{ mb: 2 }}
                     control={control}
-                    pattern= {{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                    pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                     error={!!errors.phone}
                     helperText={errors.phone ? errors.phone.message : null}
                   />
@@ -331,7 +334,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                     fullWidth
                     sx={{ mb: 2 }}
                     control={control}
-                    pattern= {{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
+                    pattern={{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
                     error={!!errors.zip}
                     helperText={errors.zip ? errors.zip.message : null}
                   />
@@ -339,11 +342,12 @@ const AddLocation = ({ isOpen, onClose }) => {
                 <Grid item lg={6}>
                   <Button
                     autoFocus
-                    fullWidth 
+                    fullWidth
                     sx={{
                       borderColor: (theme) => theme.palette.button.main,
-                      color: (theme) => theme.palette.button.main,border: 1,
-                    height: "54px"
+                      color: (theme) => theme.palette.button.main,
+                      border: 1,
+                      height: "54px"
                     }}
                     onClick={() => setRte(true)}
                   >
@@ -353,9 +357,12 @@ const AddLocation = ({ isOpen, onClose }) => {
                 {isRte && (
                   <Grid item lg={12} mt={2}>
                     <ThemeProvider theme={myTheme}>
-                      <MUIRichTextEditor label= {locales[language].TYPE_HERE} onSave={save} inlineToolbar={true}
-                      onChange={onEditorChange}
-                       />
+                      <MUIRichTextEditor
+                        label={locales[language].TYPE_HERE}
+                        onSave={save}
+                        inlineToolbar={true}
+                        onChange={onEditorChange}
+                      />
                     </ThemeProvider>
                   </Grid>
                 )}
@@ -367,10 +374,11 @@ const AddLocation = ({ isOpen, onClose }) => {
                 onClick={handleClose}
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main, border: 1
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
                 }}
               >
-               {locales[language].CANCEL}
+                {locales[language].CANCEL}
               </Button>
               <Button
                 autoFocus
@@ -378,8 +386,8 @@ const AddLocation = ({ isOpen, onClose }) => {
                   bgcolor: (theme) => theme.palette.button.main,
                   color: (theme) => theme.palette.button.contrastText,
                   "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
                 }}
                 onClick={handleSubmit(onSubmit)}
               >
