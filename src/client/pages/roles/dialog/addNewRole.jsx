@@ -147,13 +147,14 @@ export default function AddNewRoleDialog(props) {
               setSelectedData={handleSelectPermission}
             />
           </DialogContent>
-          <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
+          <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
             <Button
               autoFocus
               onClick={closeDialog}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main
+                color: (theme) => theme.palette.button.main,
+                border: 1
               }}
             >
               {locales[language].CANCEL}
