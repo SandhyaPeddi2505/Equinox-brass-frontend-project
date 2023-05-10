@@ -129,10 +129,18 @@ export default function AddNewRoleDialog(props) {
               <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
                 {locales[language].ASSIGN_PERMISSIONS}
               </Typography>
-              <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
+              <Typography
+                sx={{
+                  fontWeight: "400",
+                  fontSize: "12px",
+                  color: "rgba(68, 69, 93, 0.4)"
+                }}
+              >
+                {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
+              </Typography>
             </Box>
             {message === true ? (
-              <Typography variant="body2" sx={{ color: "red" }}>
+              <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
                 {locales[language].ATLEAST_ONE_PERMISSION}
               </Typography>
             ) : (
