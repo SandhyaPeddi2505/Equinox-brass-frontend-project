@@ -97,5 +97,12 @@
   "engines": {
     "node": ">=14.17.3",
     "npm": ">=6.14.13"
+  },
+  "importSort": {
+    ".js, .jsx, .es6, .es": {
+      "parser": "babylon",
+      "style": "eslint",
+      "options": {}
+    }
   }
 }
