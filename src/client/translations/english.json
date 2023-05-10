@@ -99,5 +99,16 @@
  "SERVICE_TYPE": "Service Type",
  "SERVICES": "Services",
  "SEARCH_SERVICES": "Search Services",
- "ADD_SERVICE": "Add Service"
+ "ADD_SERVICE": "Add Service",
+ "DAYS":"Days",
+  "START_TIME": "Start Time",
+  "END_TIME": "End Time",
+  "ACTIONS": "Actions",
+  "ADD_NEW": "ADD NEW",
+  "SELECT_DATE": "Select Date",
+  "START_DATE": "Start Date",
+  "END_DATE": "End Date",
+  "DAY_OFF": "Day Off",
+  "ENTER_AVAILABILITY_TIME" : "Enter Availability Time",
+  "SAVE": "Save"
 }

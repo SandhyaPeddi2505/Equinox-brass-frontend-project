@@ -83,5 +83,16 @@
   "TAX-GROUP":"Groupe fiscal",
   "PRICE":"Prix",
   "ACTIONS":"Actions",
-  "SELECT_TAXES":"sélectionnez Impôts"
+  "SELECT_TAXES":"sélectionnez Impôts",
+  "DAYS":"Jours",
+  "START_TIME": "Heure de début",
+  "END_TIME": "Heure de fin",
+  "ACTIONS": "Actions",
+  "ADD_NEW": "Ajouter nouveau",
+  "SELECT_DATE": "Sélectionner une date",
+  "START_DATE": "Date de début",
+  "END_DATE": "Date de fin",
+  "DAY_OFF": "Jour de congé",
+  "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
+  "SAVE": "Sauvegarder"
 }

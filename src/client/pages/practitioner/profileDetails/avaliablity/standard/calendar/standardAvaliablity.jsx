@@ -21,6 +21,7 @@ const StandardAvaliablity = () => {
       dispatch(standardvaiablityList({ locationId: 1, userId: 1 }))
         .unwrap()
         .then((resp) => {
+          console.log("resp ", resp);
           const scheduledData = getScheduleArray(resp[0]);
           setevent(scheduledData);
         })
@@ -37,6 +38,7 @@ const StandardAvaliablity = () => {
   }, []);
 
   const getScheduleArray = (scheduledObject) => {
+    console.log("scheduledObject ", scheduledObject);
     const locationName = scheduledObject.locationName;
     const scheduledData = map(scheduledObject.avaiablity, (avaiablity, key) => {
       const avaiablityDate = avaiablity.date;

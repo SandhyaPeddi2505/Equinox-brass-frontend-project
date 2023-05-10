@@ -11,6 +11,15 @@ module.exports = {
     PHONE_NUMBER:
       /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
   },
+  dayOfWeek: {
+    MONDAY: "Monday",
+    TUESDAY: "Tuesday",
+    WEDNESDAY: "Wednesday",
+    THRUSDAY: "Thursday",
+    FRIDAY: "Friday",
+    SATURDAY: "Saturday",
+    SUNDAY: "Sunday"
+  },
   errorMessage: {
     Required: "This field is required",
     validEmail: "Please enter valid email address.",
@@ -51,6 +60,11 @@ module.exports = {
     edit: "/sample-crud/edit/",
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
+  },
+  recursiveOptions: {
+    REPEAT_ON: "repeat_on",
+    WORK_WEEK: "work_week",
+    REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
     details: "/practitioner/details"
