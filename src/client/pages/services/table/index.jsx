@@ -325,11 +325,11 @@ console.log('locationDetailsData',locationDetailsData);
             <Box>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <IconButton onClick={() => onEditDone(params.row)}>
-                    <DoneIcon sx={{ width:"40px", height:"20px", color: theme.palette.success.main }} index={params.row} />
+                  <IconButton   className="iconButton doneIcon" onClick={() => onEditDone(params.row)}>
+                    <DoneIcon  index={params.row} />
                   </IconButton>
-                  <IconButton onClick={() => onEditClose()}>
-                    <CloseIcon sx={{ width:"30px", height:"20px", color: theme.palette.error.main }} index={params.row} />
+                  <IconButton  className="iconButton cancelIcon" onClick={() => onEditClose()}>
+                    <CloseIcon index={params.row} />
                   </IconButton>
                 </Box>
               ) : (
