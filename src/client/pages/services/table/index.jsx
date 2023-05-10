@@ -17,6 +17,7 @@ import { editLocationDetails } from "@redux/slices/locationDefultSlice";
 import { locationDefault } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+
 const propTypes = {
   columns: PropTypes.array.isRequired,
   rows: PropTypes.array.isRequired,
@@ -82,7 +83,7 @@ const LocationGridTable = (props) => {
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
-console.log('locationDetailsData',locationDetailsData);
+  console.log('locationDetailsData', locationDetailsData);
   const onEditDone = (details) => {
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
@@ -164,8 +165,12 @@ console.log('locationDetailsData',locationDetailsData);
       });
   };
   const handlePriceChange = (event) => {
-    setTextPrice(event.target.value);
-    setPrice(event.target.value);
+    // setPrice(event.target.value);
+    const regex = /^[0-9\b]+$/;
+    if (event.target.value === "" || regex.test(event.target.value)) {
+      setPrice(event.target.value);
+      setTextPrice(event.target.value);
+    }
   };
   const handleAvailabilityChange = (event) => {
     setAvailability(event.target.value);
@@ -297,6 +302,7 @@ console.log('locationDetailsData',locationDetailsData);
                     // id="filled-adornment-amount"
                     startAdornment={<InputAdornment position="start">$</InputAdornment>}
                     onChange={(e) => handlePriceChange(e)}
+                    InputProps={{ inputProps: { min: 0 } }}
                     label={locales[language].PRICE}
                     // size="small"
                     variant="outlined"
@@ -306,9 +312,9 @@ console.log('locationDetailsData',locationDetailsData);
                 </Box>
               ) : (
                 <Typography sx={{
-                  paddingTop: "6px" 
+                  paddingTop: "6px"
                 }}>
-                  <AttachMoneyIcon sx={{ height: "15px"}} />
+                  <AttachMoneyIcon sx={{ height: "15px" }} />
                   {params.row.price}
                 </Typography>
               )}
@@ -325,10 +331,10 @@ console.log('locationDetailsData',locationDetailsData);
             <Box>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <IconButton   className="iconButton doneIcon" onClick={() => onEditDone(params.row)}>
-                    <DoneIcon  index={params.row} />
+                  <IconButton className="iconButton doneIcon" onClick={() => onEditDone(params.row)}>
+                    <DoneIcon index={params.row} />
                   </IconButton>
-                  <IconButton  className="iconButton cancelIcon" onClick={() => onEditClose()}>
+                  <IconButton className="iconButton cancelIcon" onClick={() => onEditClose()}>
                     <CloseIcon index={params.row} />
                   </IconButton>
                 </Box>
