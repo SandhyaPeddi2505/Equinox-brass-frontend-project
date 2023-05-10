@@ -19,6 +19,9 @@ import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { useForm, Controller } from "react-hook-form";
 import { locales } from "@translations";
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import InputAdornment from '@mui/material/InputAdornment';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 
 const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
     const [groupId, setGroupId] = useState(0)
@@ -32,12 +35,12 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
         serviceGroupId: "",
         description: "",
         serviceType: "regular",
-        basePrice: 0,
+        basePrice: null,
         serviceCode: "",
         isPricingByLocation: null,
-        duration: 0,
-        preparationTime: 0,
-        cleanUpTime: 0,
+        duration: null,
+        preparationTime: null,
+        cleanUpTime: null,
         instructions: "",
         locationDefault: null,
         addOns: null,
@@ -79,8 +82,8 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
     };
 
     return <>
-        <Box sx={{m:4}}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+        <Box sx={{m:2}}>
+        <Typography variant="h6" sx={{ marginBottom: "8px" }}>
           {locales[language].CREATE_SERVICE}
         </Typography>
         <hr></hr>
@@ -88,7 +91,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
         <FormGroup>
           <FormControlLabel control={<Checkbox />} label={locales[language].ADDON_SERVICES} />
         </FormGroup>        
-        <Grid container spacing={2} sx={{ marginBottom: "40px", marginTop: "16px" }}>
+        <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
           <Grid item lg={6}>
           <Controller
             name="serviceGroupId"
@@ -114,7 +117,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
                     {item?.name}                  
                   </MenuItem>
                 })}
-              </Select>    
+              </Select>
             </FormControl>
             )} />
           </Grid>
@@ -123,49 +126,85 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               label={locales[language].NAME} 
               variant="outlined" 
               fullWidth sx={{ mb: 2 }}
-              {...register("name")}/>
+              {...register("name", { required: true })}/>
+              {errors.name && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Name is required</Typography>}
           </Grid>
           <Grid item lg={12}>
             <TextField 
               label={locales[language].DESCRIPTION}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("description")}/>
+              {...register("description", { required: true })}/>
+              {errors.description && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Description is required</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
               label={locales[language].BASE_PRICE}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <AttachMoneyIcon />
+                  </InputAdornment>
+                ),
+              }}              
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("basePrice")}/>
+              {...register("basePrice", { required: true, min: 0 })}
+              />
+              {errors.basePrice && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Base Price is required</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
               label={locales[language].PREPARATION_TIME}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <AccessTimeIcon />
+                  </InputAdornment>
+                ),
+              }}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("preparationTime")}/>
+              {...register("preparationTime", { required: true, min: 0 })}/>
+              {errors.preparationTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Preparation Time is required</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
               label={locales[language].DURATION}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <AccessTimeIcon />
+                  </InputAdornment>
+                ),
+              }}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("duration")}/>
+              {...register("duration", { required: true, min: 0 })}/>
+              {errors.duration && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Duration is required</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
               label={locales[language].CLEANUP_TIME}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <AccessTimeIcon />
+                  </InputAdornment>
+                ),
+              }}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("cleanUpTime")}/>
+              {...register("cleanUpTime", { required: true, min: 0 })}/>
+              {errors.cleanUpTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Clean Up Time is required</Typography>}
           </Grid>
           <Grid item lg={12}>
             <TextField 
               label={locales[language].INSTRUCTIONS}
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
-              {...register("instructions")}/>
+              {...register("instructions", { required: true })}/>
+              {errors.instructions && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Instructions is required</Typography>}
           </Grid>
           <Grid item lg={12}>
             <Button

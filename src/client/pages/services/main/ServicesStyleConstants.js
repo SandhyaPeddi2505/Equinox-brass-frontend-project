@@ -58,7 +58,18 @@ const ServiceStyles = () => {
 
     const serviceListItem = {
         borderColor,
-        bgcolor
+        bgcolor,
+        '&::after': {
+            content: '""',
+            position: "absolute",
+            left    : 0,
+            right   : 0,
+            bottom  : 0,
+            height  : "1px",
+            width   : "90%",
+            borderBottom:"1px solid rgba(0, 0, 0, 0.12)",
+            margin: "auto"
+        }
     }
 
     const listItemButton = {
@@ -82,12 +93,9 @@ const ServiceStyles = () => {
         marginBottom: "10px"
     }
 
-    const serviceListItemButton = {
-        py: 2
-    }
-
     const selectedServiceListItemButton = {
-        backgroundColor: "#f7f5fd"
+        backgroundColor: "#f7f5fd",
+        fontWeight: 600
     }
 
     return {
@@ -102,7 +110,6 @@ const ServiceStyles = () => {
         addServiceButton,
         parentBoxList,
         parentBoxMeta,
-        serviceListItemButton,
         selectedServiceListItemButton
     }
 }
