@@ -8,14 +8,11 @@ import { useSelector } from "react-redux";
 import { styleData } from "../locationsStyles";
 
 const DetailLocation = ({ openRow, closeRowDialog, data }) => {
-  console.log(data, 'Amogh');
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [onClose, setClose] = useState(openRow);
 
   const myTheme = createTheme({});
-
-  console.log("data: ", data);
 
   return (
     <div>

@@ -22,7 +22,7 @@ const Locations = () => {
 
   const dispatch = useDispatch();
   const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
-  console.log("listData", listData);
+
   useEffect(() => {
     return () => {
       dispatch(locationsList());
@@ -70,7 +70,6 @@ const Locations = () => {
 
   // TO CLICK ANY CELL TO OPEN DETAILS
   const handleCellClick = (rowData) => {
-    console.log("Rowdata: ", rowData);
     handleDialogDetailOpen();
     setLocationRowRecord(rowData);
   };

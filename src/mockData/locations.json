@@ -1,0 +1,157 @@
+{
+  "locations": [
+    {
+      "id": 1,
+      "name": "Club Greenwich",
+      "phone": "9799865622",
+      "address1": "923 Greenwich Village, Ste 435",
+      "address2": "923 Greenwich Village, Ste 435",
+      "country": 1,
+      "state": 1,
+      "city": 1,
+      "code": "120-663-2",
+      "zip": "10016",
+      "notes": "this are notes"
+    },
+    {
+      "id": 2,
+      "name": "Club Dubai",
+      "phone": "9799865622",
+      "address1": "923 Greenwich Village, Ste 435",
+      "address2": "923 Greenwich Village, Ste 435",
+      "country": 2,
+      "state": 3,
+      "city": 6,
+      "code": "120-663-2",
+      "zip": "10016",
+      "notes": "this are notes"
+    },
+    {
+      "id": 3,
+      "name": "Club Kolhapur",
+      "phone": "9799865622",
+      "address1": "923 Greenwich Village, Ste 435",
+      "address2": "923 Greenwich Village, Ste 435",
+      "country": 3,
+      "state": 4,
+      "city": 9,
+      "code": "120-663-2",
+      "zip": "10016",
+      "notes": "this are notes"
+    }
+  ],
+  "countries": [
+    {
+      "id": 1,
+      "countryId": 1,
+      "name": "India",
+      "code": "IN"
+    },
+    {
+      "id": 2,
+      "countryId": 2,
+      "name": "United Arab",
+      "code": "UAE"
+    },
+    {
+      "id": 3,
+      "countryId": 3,
+      "name": "United States",
+      "code": "US"
+    }
+  ],
+  "states": [
+    {
+      "id": 1,
+      "stateId": 1,
+      "name": "Maharashtra",
+      "countryId": "1"
+    },
+    {
+      "id": 2,
+      "stateId": 2,
+      "name": "Karnataka",
+      "countryId": "1"
+    },
+    {
+      "id": 3,
+      "stateId": 3,
+      "name": "Dubai",
+      "countryId": "2"
+    },
+    {
+      "id": 4,
+      "stateId": 4,
+      "name": "Florida",
+      "countryId": "3"
+    }
+  ],
+  "cities": [
+    {
+      "id": 1,
+      "cityId": 1,
+      "name": "Mumbai",
+      "stateId": "1"
+    },
+    {
+      "id": 2,
+      "cityId": 2,
+      "name": "Pune",
+      "stateId": "1"
+    },
+    {
+      "id": 3,
+      "cityId": 3,
+      "name": "Kolhapur",
+      "stateId": "1"
+    },
+    {
+      "id": 4,
+      "cityId": 4,
+      "name": "Bangalore",
+      "stateId": "2"
+    },
+    {
+      "id": 5,
+      "cityId": 5,
+      "name": "Belgaum",
+      "stateId": "2"
+    },
+    {
+      "id": 6,
+      "cityId": 6,
+      "name": "AAA",
+      "stateId": "3"
+    },
+    {
+      "id": 7,
+      "cityId": 7,
+      "name": "BBB",
+      "stateId": "3"
+    },
+    {
+      "id": 8,
+      "cityId": 8,
+      "name": "CCC",
+      "stateId": "3"
+    },
+    {
+      "id": 9,
+      "cityId": 9,
+      "name": "Miami",
+      "stateId": "4"
+    },
+    {
+      "id": 10,
+      "cityId": 10,
+      "name": "Orlando",
+      "stateId": "4"
+    },
+    {
+      "id": 11,
+      "cityId": 11,
+      "name": "Tampa",
+      "stateId": "4"
+    }
+  ]
+}
