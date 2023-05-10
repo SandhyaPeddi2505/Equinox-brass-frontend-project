@@ -161,7 +161,7 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Box sx={{ m: 0 }}>
+      <Box sx={{ m: 4 }}>
         <Grid container direction="row" justifyContent="space-between" alignItems="center">
           <TextField
             size="small"
@@ -201,7 +201,15 @@ const GroupwiseCheckbox = (props) => {
               checkBoxDataListInit.map(({ id, groupName }) => {
                 return (
                   <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
-                    <Checkbox checked={selectedCheckBoxIDs.includes(id)} />
+                    <Checkbox
+                      sx={{
+                        borderRadius: 0,
+                        color: "#E4E4E4",
+
+                        "&.Mui-checked": { color: "#8C71DF" }
+                      }}
+                      checked={selectedCheckBoxIDs.includes(id)}
+                    />
                     {groupName}
                   </MenuItem>
                 );
@@ -230,6 +238,12 @@ const GroupwiseCheckbox = (props) => {
                                 sx={{ checkBoxLabel }}
                                 control={
                                   <Checkbox
+                                    sx={{
+                                      borderRadius: 0,
+                                      color: "#E4E4E4",
+
+                                      "&.Mui-checked": { color: "#8C71DF" }
+                                    }}
                                     onChange={() => handleFilterItemChecked(id)}
                                     checked={checkedItems.includes(id)}
                                   />
@@ -256,6 +270,11 @@ const GroupwiseCheckbox = (props) => {
               <Button
                 color="info"
                 type="button"
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
+                }}
                 onClick={() => {
                   setEditState(false);
                 }}
@@ -267,7 +286,12 @@ const GroupwiseCheckbox = (props) => {
                 variant="outlined"
                 onClick={() => handleSave()}
                 sx={{
-                  ml: 2
+                  bgcolor: (theme) => theme.palette.button.main,
+                  ml: 2,
+                  color: (theme) => theme.palette.button.contrastText,
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
                 }}
               >
                 {locales[language].SAVE_CHANGES}

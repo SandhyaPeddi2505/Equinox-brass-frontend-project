@@ -21,14 +21,14 @@ const Services = (props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    //Component Load fetch data
+    // Component Load fetch data
     dispatch(getServiceGroups());
     dispatch(fetchLocationTax());
     setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
   }, []);
 
   useEffect(() => {
-    //Update on isOpen Change
+    // Update on isOpen Change
   }, [isOpen]);
 
   useEffect(() => {

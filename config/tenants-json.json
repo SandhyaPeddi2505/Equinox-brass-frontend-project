@@ -14,13 +14,38 @@
         "grey": "#84858F",
         "lightGrey": "#EEEEEE"
       },
-      "info": { "main": "#2f80ed", "contrastText": "#fff" },
-      "success": { "main": "#27a360", "contrastText": "#fff", "vividCyan": "#16D5A5" },
-      "warning": { "main": "#f2994a", "contrastText": "#fff", "orangeDelight": "#FFC557" },
-      "error": { "main": "#EF4770", "contrastText": "#fff", "lightRed": "#DF4970" },
-      "background": { "paper": "#FAFAFA", "default": "#FFF" },
-      "chip": { "main": "#CCC", "contrastText": "#000", "background": "#EFEFEF" },
-      "dark": { "main": "#000", "contrastText": "#FFF" },
+      "info": {
+        "main": "#2f80ed",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#27a360",
+        "contrastText": "#fff",
+        "vividCyan": "#16D5A5"
+      },
+      "warning": {
+        "main": "#f2994a",
+        "contrastText": "#fff",
+        "orangeDelight": "#FFC557"
+      },
+      "error": {
+        "main": "#EF4770",
+        "contrastText": "#fff",
+        "lightRed": "#DF4970"
+      },
+      "background": {
+        "paper": "#FAFAFA",
+        "default": "#FFF"
+      },
+      "chip": {
+        "main": "#CCC",
+        "contrastText": "#000",
+        "background": "#EFEFEF"
+      },
+      "dark": {
+        "main": "#000",
+        "contrastText": "#FFF"
+      },
       "isLocationDefault": false
     }
   },
@@ -30,15 +55,42 @@
     "logo": { "url": "https://assets.cdn-equinox.com/images/equinox-white.svg" },
     "palette": {
       "mode": "dark",
-      "primary": { "main": "#000", "contrastText": "#fff" },
-      "header": { "main": "#232429", "contrastText": "#fff" },
-      "secondary": { "main": "#000", "contrastText": "#fff" },
-      "info": { "main": "#2f80ed", "contrastText": "#fff" },
-      "success": { "main": "#16D5A5", "contrastText": "#fff" },
-      "warning": { "main": "#f2994a", "contrastText": "#fff" },
-      "error": { "main": "#d25555", "contrastText": "#fff" },
-      "button": { "main": "#8C71DF", "contrastText": "#fff" },
-      "background": { "paper": "#121212", "default": "#000" },
+      "primary": {
+        "main": "#000",
+        "contrastText": "#fff"
+      },
+      "header": {
+        "main": "#232429",
+        "contrastText": "#fff"
+      },
+      "secondary": {
+        "main": "#000",
+        "contrastText": "#fff"
+      },
+      "info": {
+        "main": "#2f80ed",
+        "contrastText": "#fff"
+      },
+      "success": {
+        "main": "#16D5A5",
+        "contrastText": "#fff"
+      },
+      "warning": {
+        "main": "#f2994a",
+        "contrastText": "#fff"
+      },
+      "error": {
+        "main": "#d25555",
+        "contrastText": "#fff"
+      },
+      "button": {
+        "main": "#8C71DF",
+        "contrastText": "#fff"
+      },
+      "background": {
+        "paper": "#121212",
+        "default": "#000"
+      },
       "isLocationDefault": false
     }
   }
