@@ -104,5 +104,20 @@
   "SERVICE_TYPE": "Service Type",
   "SERVICES": "Services",
   "SEARCH_SERVICES": "Search Services",
-  "ADD_SERVICE": "Add Service"
+  "ADD_SERVICE": "Add Service",
+  "CREATE_NEW_USER": "Create New User",
+  "ASSIGN_LOCATIONS_ROLES": "Assign Locations & Roles",
+  "EDIT_USER": "Edit User",
+  "EDIT_LOCATION_ROLES": "Edit Locations & Roles",
+  "MIDDLE_NAME": "Middle Name",
+  "USER_ID": "User Id",
+  "STATUS": "Status",
+  "NAME_REQUIRE": "Name is required",
+  "DESCRIPTION_REQUIRE": "Description is required",
+  "BASEPRICE_REQUIRE": "Base Price is required",
+  "PREPARATION_REQUIRE": "Preparation Time is required",
+  "DURATION_REQUIRE": "Preparation Time is required",
+  "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
+  "INSTRUCTION_REQUIRED": "Instructions is required",
+  "GROUP_REQUIRE": "Group is required"
 }
