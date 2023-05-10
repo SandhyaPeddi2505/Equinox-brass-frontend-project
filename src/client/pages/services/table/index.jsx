@@ -185,7 +185,7 @@ const LocationGridTable = (props) => {
       {
         field: "Location",
         headerName: locales[language].LOCATION,
-        width: 150
+        width: 130
       },
       {
         field: "Availability",
