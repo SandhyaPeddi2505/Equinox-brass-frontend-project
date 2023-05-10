@@ -9,6 +9,8 @@ import { getUsers, deleteUser, updateUser } from "@redux/slices/users";
 import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import "./index.scss";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -16,6 +18,8 @@ const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
 const DialogBox = lazy(() => import("./dialog/userDetails"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Users = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [userList, setUserList] = useState([]);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
@@ -115,7 +119,7 @@ const Users = () => {
   const columns = [
     {
       field: "userId",
-      headerName: "User ID",
+      headerName: locales[language].USER_ID,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -123,7 +127,7 @@ const Users = () => {
     },
     {
       field: "firstName",
-      headerName: "First Name",
+      headerName: locales[language].FIRST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -131,7 +135,7 @@ const Users = () => {
     },
     {
       field: "lastName",
-      headerName: "Last Name",
+      headerName: locales[language].LAST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -139,7 +143,7 @@ const Users = () => {
     },
     {
       field: "email",
-      headerName: "Email",
+      headerName: locales[language].EMAIL,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -147,7 +151,7 @@ const Users = () => {
     },
     {
       field: "locations",
-      headerName: "Locations",
+      headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -177,7 +181,7 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: "Status",
+      headerName: locales[language].STATUS,
       width: 100,
       headerAlign: "left",
       align: "left",
@@ -203,7 +207,7 @@ const Users = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: "Actions",
+      headerName: locales[language].ACTIONS,
       width: 120,
       renderCell: (params) => {
         return (
@@ -299,7 +303,7 @@ const Users = () => {
       <Box display="flex" sx={{ justifyContent: "space-between" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={searchValue}
           InputProps={{

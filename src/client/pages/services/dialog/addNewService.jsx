@@ -15,7 +15,7 @@ import { locales } from "@translations";
 const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  
+  const dispatch = new useDispatch();
   const [isLoading, setLoading] = useState(false);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 

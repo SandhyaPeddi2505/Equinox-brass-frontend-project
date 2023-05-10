@@ -79,15 +79,15 @@ const LocationGridTable = (props) => {
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data);
-  
+
   const onEditDone = (details) => {
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
         return {
           ...locationDetails,
           Availability: availability !== "" ? availability : locationDetails.Availability,
-          taxGroupId: taxes ? taxes : locationDetails.taxGroupId,
-          price: price ? price : locationDetails.price,
+          taxGroupId: taxes || locationDetails.taxGroupId,
+          price: price || locationDetails.price,
           eventTypeId: 5
         };
       }
@@ -131,7 +131,7 @@ const LocationGridTable = (props) => {
       return {
         ...locationData,
         eventTypeId: 5,
-        Availability: isChecked ? false : true
+        Availability: !isChecked
       };
     });
     setIsChecked(!isChecked);
@@ -186,7 +186,7 @@ const LocationGridTable = (props) => {
           width: 160,
           sortable: false,
           renderCell: (params) => {
-            const availableData=params.row.Availability;
+            const availableData = params.row.Availability;
             return (
               <Box>
                 {editCheck && params.row.id === rowDetails?.id ? (
@@ -241,13 +241,13 @@ const LocationGridTable = (props) => {
                 {params.row.id === rowDetails?.id && editCheck ? (
                   <Box>
                     <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
-                      <InputLabel id="demo-simple-select-standard-label">{ locales[language].SELECT_TAXES}</InputLabel>
+                      <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
                       <Select
                         labelId="demo-simple-select-standard-label"
                         id="demo-simple-select-standard"
                         value={taxes}
                         onChange={handleTaxChange}
-                        label={ locales[language].SELECT_TAXES}
+                        label={locales[language].SELECT_TAXES}
                       >
                         {locationTaxData &&
                           locationTaxData.map((option) => (
@@ -335,7 +335,7 @@ const LocationGridTable = (props) => {
           width: 160,
 
           renderCell: (params) => {
-            const availableData=params.row.Availability;
+            const availableData = params.row.Availability;
             return (
               <Box>
                 {editCheck && params.row.id === rowDetails?.id ? (
@@ -498,7 +498,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box sx={{m:4}}>
+      <Box sx={{ m: 4 }}>
         <DataGrid
           rows={defaultLocations}
           columns={columnsData}
