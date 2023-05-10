@@ -8,98 +8,118 @@ import IconButton from "@mui/material/IconButton";
 
 import DoneIcon from "@mui/icons-material/Done";
 import profile_data from "@assets/images/svg/profile_data.svg";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-function Stepper({stepDefinations, handleClose}) {
-  const [completedStep, setCompletedStep] = useState(0)
-  const [currentStep, setCurrentStep] = useState(0)
+function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) {
+  const [completedStep, setCompletedStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   useEffect(() => {
-    setCompletedStep(0)
-    setCurrentStep(0)
+    setCompletedStep(0);
+    setCurrentStep(0);
   }, []);
 
-  useEffect(() => {
-  }, [completedStep, open]);
-  
+  useEffect(() => {}, [completedStep, open]);
+
   const stepManager = (completedStep, currentStep) => {
     return stepDefinations.map((item, index) => {
-      return currentStep === item?.stepCount ? stepCurrentVisual(item?.caption, index) : item?.stepCount < currentStep ? stepDoneVisual(item?.caption, index) : stepNotActive(item?.caption, index)
+      return currentStep === item?.stepCount
+        ? stepCurrentVisual(item?.caption, index)
+        : item?.stepCount < currentStep
+        ? stepDoneVisual(item?.caption, index)
+        : stepNotActive(item?.caption, index);
     });
-  }
+  };
 
   const stepDoneVisual = (caption, index) => {
-    return <div className="stepDone" key={index}>
-      <Typography variant="p" className="doneTitle">
-        {caption}
-      </Typography>
-      <div className="circle">
-        <DoneIcon className="doneIcon"/>
+    return (
+      <div className="stepDone" key={index}>
+        <Typography variant="p" className="doneTitle">
+          {caption}
+        </Typography>
+        <div className="circle">
+          <DoneIcon className="doneIcon" />
+        </div>
       </div>
-    </div>
-  }
+    );
+  };
 
   const stepNotActive = (caption, index) => {
-    return <div className="stepUntouched" key={index}>
-      <Typography variant="p" className="doneTitle">
-        {caption}
-      </Typography>
-    </div>
-  }
+    return (
+      <div className="stepUntouched" key={index}>
+        <Typography variant="p" className="doneTitle">
+          {caption}
+        </Typography>
+      </div>
+    );
+  };
 
   const stepCurrentVisual = (caption, index) => {
-    return <div class="speech-bubble" key={index}>
-      <img src={profile_data}></img>
-      {caption}
-    </div>
-  }
+    return (
+      <div class="speech-bubble" key={index}>
+        <img src={profile_data}></img>
+        {caption}
+      </div>
+    );
+  };
 
   const renderSelectedStepComponent = (currentStep) => {
     return stepDefinations.map((item) => {
       return item?.stepCount == currentStep ? item.renderComponent : undefined;
     });
-  }
+  };
 
   const proceed = () => {
-    setCompletedStep(currentStep)
-    setCurrentStep(currentStep+1)
-  }
+    if (currentStep === 0 && module==="user") {
+      savePersonalDetails();
+    }
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
 
   const back = () => {
-    setCurrentStep(currentStep > 0 ? currentStep - 1:0)
-  }
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
 
-  let isFunction = typeof handleClose === 'function'
+  let isFunction = typeof handleClose === "function";
 
-  return <>
-          <Box sx={stepperStyle().stepperBox}>
-            <Grid container>
-              <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}> 
-                {stepManager(completedStep, currentStep)}
-              </Grid>
-              <Grid item md={9}>
-                <Box sx={stepperStyle().stepperStepsColumn}>
-                    {isFunction && <Box sx={stepperStyle().stepperButtonsRight}>
-                        <IconButton onClick={handleClose} aria-label="close">
-                          <CloseIcon/>
-                        </IconButton>
-                    </Box>}
-                  {renderSelectedStepComponent(currentStep)}
+  return (
+    <>
+      <Box sx={stepperStyle().stepperBox}>
+        <Grid container>
+          <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}>
+            {stepManager(completedStep, currentStep)}
+          </Grid>
+          <Grid item md={9}>
+            <Box sx={stepperStyle().stepperStepsColumn}>
+              {isFunction && (
+                <Box sx={stepperStyle().stepperButtonsRight}>
+                  <IconButton onClick={handleClose} aria-label="close">
+                    <CloseIcon />
+                  </IconButton>
                 </Box>
-                <Grid item lg={12}>
-                  <Box sx={stepperStyle().stepperButtonsRight}>
-                    <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
-                    <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>
-                  </Box>
-                </Grid>
-              </Grid>
+              )}
+              {renderSelectedStepComponent(currentStep)}
+            </Box>
+            <Grid item lg={12}>
+              <Box sx={stepperStyle().stepperButtonsRight}>
+                <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
+                  {locales[language].PROCEED}
+                </Button>
+                <Button onClick={back} disabled={currentStep <= 0}>
+                  {locales[language].BACK}
+                </Button>
+              </Box>
             </Grid>
-          </Box>
-        </>
+          </Grid>
+        </Grid>
+      </Box>
+    </>
+  );
 }
 
 export default Stepper;

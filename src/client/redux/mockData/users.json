@@ -1,0 +1,146 @@
+{
+  "users": [
+    {
+      "accessLocked": true,
+      "applicationId": 0,
+      "email": "Sophie@gmail.com",
+      "externalId": "123",
+      "firstName": "Sophie",
+      "lastName": "Thomas",
+      "userId": 1469,
+      "id": 1469,
+      "locations": [
+        {
+          "id": 1,
+          "name": "dallas"
+        },
+        {
+          "id": 2,
+          "name": "Austin"
+        },
+        {
+          "id": 3,
+          "name": "Washington"
+        }
+      ]
+    },
+    {
+      "accessLocked": false,
+      "applicationId": 0,
+      "email": "Thomas@gmail.com",
+      "externalId": "123",
+      "firstName": "Thomas",
+      "lastName": "Peter",
+      "userId": 1467,
+      "id": 1467,
+      "locations": [
+        {
+          "id": 1,
+          "name": "dallas"
+        },
+        {
+          "id": 2,
+          "name": "Austin"
+        },
+        {
+          "id": 3,
+          "name": "Washington"
+        }
+      ]
+    },
+    {
+      "accessLocked": false,
+      "applicationId": 0,
+      "email": "Thomas@gmail.com",
+      "externalId": "123",
+      "firstName": "Thomas",
+      "lastName": "Peter",
+      "userId": 1466,
+      "id": 1466,
+      "locations": [
+        {
+          "id": 1,
+          "name": "dallas"
+        },
+        {
+          "id": 2,
+          "name": "Austin"
+        },
+        {
+          "id": 3,
+          "name": "Washington"
+        },
+        {
+          "id": 4,
+          "name": "NY"
+        }
+      ]
+    },
+    {
+      "accessLocked": true,
+      "applicationId": 0,
+      "email": "abcd@gmail.com",
+      "externalId": "123",
+      "firstName": "abcd",
+      "middleName": "abcd",
+      "lastName": "abcd",
+      "userId": 3968,
+      "id": 3968
+    },
+    {
+      "accessLocked": true,
+      "applicationId": 0,
+      "email": "Joel@gmail.com",
+      "externalId": "123",
+      "firstName": "Joel",
+      "middleName": "Kiren",
+      "lastName": "Jacob",
+      "userId": 2422,
+      "id": 2422
+    },
+    {
+      "accessLocked": true,
+      "applicationId": 0,
+      "email": "John@gmail.com",
+      "externalId": "123",
+      "firstName": "John",
+      "middleName": "Arin",
+      "lastName": "Seigler",
+      "userId": 2406,
+      "id": 2406
+    },
+    {
+      "accessLocked": true,
+      "applicationId": 0,
+      "email": "abcd@gmail.in",
+      "externalId": "123",
+      "firstName": "FirstName",
+      "middleName": "MiddleName",
+      "lastName": "LastNAme",
+      "userId": 9330,
+      "id": 9330
+    },
+    {
+      "applicationId": 1,
+      "email": "abcd@gmail.com",
+      "firstName": "Abcd",
+      "middleName": "hg",
+      "lastName": "ABCS",
+      "mobileNo": "0987654321",
+      "gender": "female",
+      "userId": 7093,
+      "id": 7093
+    },
+    {
+      "applicationId": 1,
+      "email": "abcd@gmail.com",
+      "firstName": "abcd",
+      "middleName": "abcd",
+      "lastName": "ABCS",
+      "mobileNo": "0987654321",
+      "gender": "female",
+      "userId": 9679,
+      "id": 9679
+    }
+  ]
+}
