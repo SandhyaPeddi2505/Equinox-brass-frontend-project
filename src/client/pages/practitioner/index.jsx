@@ -7,8 +7,6 @@ import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { useNavigate } from "react-router-dom";
 import { practitioner } from "@config/app-config";
 import { filterTechnicianList, columnsData } from "./utility";
-import { useSelector } from "react-redux";
-import { locales } from "@translations";
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {

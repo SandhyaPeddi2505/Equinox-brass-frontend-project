@@ -6,9 +6,13 @@ import { errorMessage } from "@config/app-config";
 import { useDispatch } from "react-redux";
 import { updateUser } from "@redux/slices/users";
 import dialogStyle from "../cssConstants"
+import { useSelector } from "react-redux";
 import { useForm, Controller } from "react-hook-form";
+import { locales } from "@translations";
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const dispatch = useDispatch();
   const theme = useTheme();
   const [activeStep, setActiveStep] = React.useState(0);
@@ -66,7 +70,7 @@ const EditUser = (props) => {
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: "Edit User",
+      caption: locales[language].EDIT_USER,
       renderComponent: (
         <EditUserForms
           handleClose={handleClose}
@@ -84,7 +88,7 @@ const EditUser = (props) => {
     },
     {
       stepCount: 1,
-      caption: "Edit Location & Roles",
+      caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
           <Typography variant="h6">

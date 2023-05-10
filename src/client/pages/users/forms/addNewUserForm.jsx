@@ -2,9 +2,12 @@ import React from "react";
 import { Grid, DialogContent, TextField } from "@mui/material";
 import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
-import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 const addNewUserForm = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const { handleSubmit, errors, control } = props;
   const onError = (data) => {};
   return (
@@ -22,7 +25,7 @@ const addNewUserForm = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label="First Name"
+                  label={locales[language].FIRST_NAME}
                   variant="outlined"
                   fullWidth
                   margin="normal"
@@ -43,7 +46,7 @@ const addNewUserForm = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label="Middle Name"
+                  label={locales[language].MIDDLE_NAME}
                   variant="outlined"
                   fullWidth
                   margin="normal"
@@ -64,7 +67,7 @@ const addNewUserForm = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label="Last Name"
+                  label={locales[language].LAST_NAME}
                   variant="outlined"
                   fullWidth
                   margin="normal"
@@ -86,7 +89,7 @@ const addNewUserForm = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label="Email"
+                  label={locales[language].EMAIL}
                   variant="outlined"
                   fullWidth
                   margin="normal"
@@ -108,7 +111,7 @@ const addNewUserForm = (props) => {
               render={({ field }) => (
                 <TextField
                   {...field}
-                  label="Mobile Number"
+                  label={locales[language].PHONE_NUMBER}
                   variant="outlined"
                   fullWidth
                   margin="normal"
@@ -133,7 +136,7 @@ const addNewUserForm = (props) => {
                   sx={{ minWidth: "100%", mt: 2 }}
                   select
                   error={!!errors.gender}
-                  label={"Gender"}
+                  label={locales[language].GENDER}
                   helperText={errors.gender ? errors.gender.message : null}
                 >
                   {genders &&

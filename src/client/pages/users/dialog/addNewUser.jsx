@@ -6,9 +6,13 @@ import { useDispatch } from "react-redux";
 import { createUser, getUsers } from "@redux/slices/users";
 import { errorMessage } from "@config/app-config";
 import dialogStyle from "../cssConstants"
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 import { useForm, Controller } from "react-hook-form";
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const [userData, setUserData] = React.useState({});
@@ -46,7 +50,7 @@ export default function AddNewUserDialog(props) {
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: "Create New User",
+      caption: locales[language].CREATE_NEW_USER,
       renderComponent: (
         <AddNewUserForm
           handleClose={handleClose}
@@ -63,7 +67,7 @@ export default function AddNewUserDialog(props) {
     },
     {
       stepCount: 1,
-      caption: "Assign Location & Roles",
+      caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
           <Typography variant="h6">
