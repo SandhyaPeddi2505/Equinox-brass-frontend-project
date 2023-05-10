@@ -3,7 +3,7 @@
     "employeeId": 1,
     "locationId": 1,
     "locationName": "Dallas Market Place",
-    "avaiablity": [
+    "availability": [
       {
         "date": "05-07-2023",
         "day": "sunday",
@@ -44,7 +44,7 @@
     "employeeId": 1,
     "locationId": 2,
     "locationName": "Princeton",
-    "avaiablity": [
+    "availability": [
       {
         "date": "05-08-2023",
         "day": "monday",

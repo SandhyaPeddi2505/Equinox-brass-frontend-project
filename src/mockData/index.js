@@ -5,7 +5,7 @@ const users = require("./users.json");
 const technicians = require("./technicians.json");
 const technicianDetails = require("./technicianDetails.json");
 const customAvaliablity = require("./customAvaliablity.json");
-const standardAvaliablity = require("./standardAvaliablity.json");
+const standardAvailability = require("./standardAvailability.json");
 const services = require("./services.json");
 module.exports = () => ({
   serviceDetails,
@@ -16,5 +16,5 @@ module.exports = () => ({
   technicianDetails,
   services,
   customAvaliablity,
-  standardAvaliablity
+  standardAvailability
 });

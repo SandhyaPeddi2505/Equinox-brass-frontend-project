@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { STANDARDAVAIABLITY } from "@config/api-config";
+import { STANDARDAVAILABILITY } from "@config/api-config";
 
 const initialState = {
   loading: false,
@@ -11,14 +11,14 @@ const initialState = {
 };
 
 export const standardAvailablitySlice = createSlice({
-  name: REDUX_KEYS.STANDARD_AVAIABLITY,
+  name: REDUX_KEYS.STANDARD_AVAILABILITY,
   initialState,
   reducers: {
-    registerAvaiablity: (state, { payload }) => {
+    registerAvailability: (state, { payload }) => {
       state.data = { ...payload.data };
       payload.callBack();
     },
-    clearRegisterAvaiablity: (state) => {
+    clearRegisterAvailability: (state) => {
       state.loading = false;
       state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
@@ -26,72 +26,72 @@ export const standardAvailablitySlice = createSlice({
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(standardvaiablityList.pending, (state) => {
+    builder.addCase(standardAvailabilityList.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(standardvaiablityList.fulfilled, (state, action) => {
+    builder.addCase(standardAvailabilityList.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(standardvaiablityList.rejected, (state, action) => {
+    builder.addCase(standardAvailabilityList.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
     });
-    builder.addCase(createAvaiablity.pending, (state) => {
+    builder.addCase(createAvailability.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(createAvaiablity.fulfilled, (state, action) => {
+    builder.addCase(createAvailability.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = [action.payload];
       state.error = "";
     });
-    builder.addCase(createAvaiablity.rejected, (state, action) => {
+    builder.addCase(createAvailability.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
     });
-    builder.addCase(updateAvaiablity.pending, (state) => {
+    builder.addCase(updateAvailability.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(updateAvaiablity.fulfilled, (state, action) => {
+    builder.addCase(updateAvailability.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = [action.payload];
       state.error = "";
     });
-    builder.addCase(updateAvaiablity.rejected, (state, action) => {
+    builder.addCase(updateAvailability.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
     });
-    builder.addCase(deleteAvaiablity.pending, (state) => {
+    builder.addCase(deleteAvailability.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(deleteAvaiablity.fulfilled, (state, action) => {
+    builder.addCase(deleteAvailability.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.error = "";
     });
-    builder.addCase(deleteAvaiablity.rejected, (state, action) => {
+    builder.addCase(deleteAvailability.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
@@ -100,28 +100,30 @@ export const standardAvailablitySlice = createSlice({
   }
 });
 
-export const createAvaiablity = createAsyncThunk("createAvaiablity", (data) => {
-  return apiCall({ url: STANDARDAVAIABLITY.create(), method: "POST", data }).then((response) => {
+export const createAvailability = createAsyncThunk("createAvailability", (data) => {
+  return apiCall({ url: STANDARDAVAILABILITY.create(), method: "POST", data }).then((response) => {
     return response;
   });
 });
 
-export const updateAvaiablity = createAsyncThunk("updateAvaiablity", (data) => {
-  return apiCall({ url: STANDARDAVAIABLITY.update(data.avaiablity.id), method: "PUT", data }).then((response) => {
+export const updateAvailability = createAsyncThunk("updateAvailability", (data) => {
+  return apiCall({ url: STANDARDAVAILABILITY.update(data.avaiablity.id), method: "PUT", data }).then((response) => {
     return response;
   });
 });
 
-export const deleteAvaiablity = createAsyncThunk("deleteAvaiablity", (id) => {
-  return apiCall({ url: STANDARDAVAIABLITY.delete(id), method: "DELETE" }).then((response) => {
+export const deleteAvailability = createAsyncThunk("deleteAvailability", (id) => {
+  return apiCall({ url: STANDARDAVAILABILITY.delete(id), method: "DELETE" }).then((response) => {
     return response;
   });
 });
 
-export const standardvaiablityList = createAsyncThunk("standardvaiablityList", (data) => {
-  return apiCall({ url: STANDARDAVAIABLITY.standardAvaiablityList(data), method: "GET" }).then((response) => response);
+export const standardAvailabilityList = createAsyncThunk("standardAvailabilityList", (data) => {
+  return apiCall({ url: STANDARDAVAILABILITY.standardAvailabilityList(data), method: "GET" }).then(
+    (response) => response
+  );
 });
 
-export const { registerAvaiablity, clearRegisterAvaiablity } = standardAvailablitySlice.actions;
+export const { registerAvailability, clearRegisterAvailability } = standardAvailablitySlice.actions;
 
 export default standardAvailablitySlice.reducer;

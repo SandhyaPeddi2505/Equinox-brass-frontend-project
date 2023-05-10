@@ -16,6 +16,10 @@ export const getDayFromDates = (dateArray) => {
   });
 };
 
+export const getDayNameFromDate = (date) => {
+  return moment(date).format("dddd");
+};
+
 export const getMonthFromDate = (date) => {
   return moment(date).month() + 1;
 };

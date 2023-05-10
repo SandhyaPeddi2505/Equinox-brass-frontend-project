@@ -39,7 +39,8 @@ module.exports = {
     userDeleted: "User Deleted Successfully!",
     avaiablityCreated: "Avaiablity Created Successfully",
     genericDelete: "Deleted Successfully!",
-    employeeDetailsUpdate: "Employee Details Updated Successfully!"
+    employeeDetailsUpdate: "Employee Details Updated Successfully!",
+    avaliablityCreated: "Avaliablity Created Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -78,9 +79,9 @@ module.exports = {
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
-    UNAVAILABLE:"UNAVAILABLE",
-    SUCCESS_MESSAGE:"Record edited Successfully !",
-    AVAILABILITY:"Availability"
+    UNAVAILABLE: "UNAVAILABLE",
+    SUCCESS_MESSAGE: "Record edited Successfully !",
+    AVAILABILITY: "Availability"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -101,7 +102,7 @@ module.exports = {
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
-    STANDARD_AVAIABLITY: "standardAvailablity",
+    STANDARD_AVAILABILITY: "standardAvailability",
     SERVICES: "services",
     TECHNICIANS: "technicians"
   },

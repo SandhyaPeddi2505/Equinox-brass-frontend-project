@@ -160,19 +160,19 @@ export const CUSTOMAVAIABLITY = {
   }
 };
 
-export const STANDARDAVAIABLITY = {
-  standardAvaiablityList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvaiablity?locationId=${data.locationId}&userId=${data.userId}`;
-    else return `${BASE_URI_LOCAL_TEST}/standardAvaiablity`;
+export const STANDARDAVAILABILITY = {
+  standardAvailabilityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvailability?locationId=${data.locationId}&userId=${data.userId}`;
+    else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
   },
   create: () => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity`;
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
   },
   update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
   },
   delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvaiablity/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
   }
 };
 
@@ -199,7 +199,7 @@ export const ROLES = {
   }
 };
 
-//LOCATIONS MANAGEMENT
+// LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -257,7 +257,7 @@ export const SERVICEGROUP = {
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
-  },
+  }
 };
 
 export const SERVICEDETAILS = {
