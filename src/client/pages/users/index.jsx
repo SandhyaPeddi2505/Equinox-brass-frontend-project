@@ -1,13 +1,15 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Box, Chip, TextField } from "@mui/material";
+import { Box, Chip, TextField, Button } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getUsers, deleteUser, createUser } from "@redux/slices/users";
-import { Button } from "@mui/material";
+
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import "./index.scss";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -15,6 +17,8 @@ const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
 const DialogBox = lazy(() => import("./dialog/userDetails"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Users = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [userList, setUserList] = useState([]);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
@@ -22,7 +26,7 @@ const Users = () => {
   const [openCreate, setOpenCreate] = useState(false);
   const [filteredList, setFilteredList] = useState(userList);
   const [searchedValue, setsearchedValue] = useState("");
-  const [isEdit, setIsEdit]=useState(false);
+  const [isEdit, setIsEdit] = useState(false);
   const dispatch = useDispatch();
   const getUsersList = () => {
     dispatch(getUsers())
@@ -50,14 +54,14 @@ const Users = () => {
     setDetailsOpen(false);
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
-    } else if (option === ACTION_OPTIONS.EDIT){
+    } else if (option === ACTION_OPTIONS.EDIT) {
       setIsEdit(!isEdit);
     }
   };
   const columns = [
     {
       field: "userId",
-      headerName: "User ID",
+      headerName: locales[language].USER_ID,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -65,7 +69,7 @@ const Users = () => {
     },
     {
       field: "firstName",
-      headerName: "First Name",
+      headerName: locales[language].FIRST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -73,7 +77,7 @@ const Users = () => {
     },
     {
       field: "lastName",
-      headerName: "Last Name",
+      headerName: locales[language].LAST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -81,7 +85,7 @@ const Users = () => {
     },
     {
       field: "email",
-      headerName: "Email",
+      headerName: locales[language].EMAIL,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -89,7 +93,7 @@ const Users = () => {
     },
     {
       field: "locations",
-      headerName: "Locations",
+      headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -117,7 +121,7 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: "Status",
+      headerName: locales[language].STATUS,
       width: 144,
       headerAlign: "left",
       align: "left",
@@ -153,7 +157,7 @@ const Users = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: "Actions",
+      headerName: locales[language].ACTIONS,
       width: 120,
       renderCell: (params) => {
         return (
@@ -210,9 +214,9 @@ const Users = () => {
   const handleCreate = () => {
     setOpenCreate(!openCreate);
   };
-  const closeEdit = () =>{
+  const closeEdit = () => {
     setIsEdit(!isEdit);
-  }
+  };
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
@@ -240,10 +244,10 @@ const Users = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={searchValue}
           InputProps={{
@@ -256,7 +260,13 @@ const Users = () => {
         />
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-      <AddNewUserDialog data={rowRecord} setRowRecord={setRowRecord} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
+      <AddNewUserDialog
+        data={rowRecord}
+        setRowRecord={setRowRecord}
+        open={openCreate}
+        close={handleCreate}
+        getUsersList={getUsersList}
+      />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={closeDialog}

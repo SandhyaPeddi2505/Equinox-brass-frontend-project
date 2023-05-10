@@ -146,39 +146,54 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 <Tab label={locales[language].COMPLIMENTRY} value={4} />
               </TabList>
             </Box>
-            <TabPanel value={1}>
-              <ServiceProfile
-                Profile={serviceDetails?.profile}
-                ServiceType={serviceDetails?.serviceType}
-                ServiceGroupName={serviceDetails?.serviceGroupName}
-                EditMode={editModeOn}
-                selectedGroupId={selectedGroupId}
-                serviceGroupData={serviceGroupData}
-                formRef={formRef}
-                selectedServiceId={selectedService?.id}
-              />
-            </TabPanel>
-            <TabPanel value={2}>
-              <Table locationDetailsData={locationDetailsData} />
-            </TabPanel>
-            <TabPanel value={3}>
-              <GroupwiseCheckBoxes
-                // checkBoxData={addOnsData}
-                saveCheckBoxData={saveAddOnsData}
-                type="addOn"
-                currentDataID={selectedService?.id}
-                selectedDataIDs={[8, 10]}
-              />
-            </TabPanel>
-            <TabPanel value={4}>
-              <GroupwiseCheckBoxes
-                // checkBoxData={addOnsData}
-                saveCheckBoxData={saveCompleData}
-                type="regular"
-                currentDataID={selectedService?.id}
-                selectedDataIDs={[9]}
-              />
-            </TabPanel>
+            <Box sx={ServiceStyles().listItemParentBox}>
+              <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
+            </Box>
+            <Box>
+              <TabContext value={activeTab}>
+                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                  <TabList onChange={handleChange}>
+                    <Tab label={locales[language].PROFILE} value={1} />
+                    <Tab label={locales[language].LOCATION_DEFAULT} value={2} />
+                    <Tab label={locales[language].ADDONS} value={3} />
+                    <Tab label={locales[language].COMPLIMENTRY} value={4} />
+                  </TabList>
+                </Box>
+                <TabPanel value={1}>
+                  <ServiceProfile
+                    Profile={serviceDetails?.profile}
+                    ServiceType={serviceDetails?.serviceType}
+                    ServiceGroupName={serviceDetails?.serviceGroupName}
+                    EditMode={editModeOn}
+                    selectedGroupId={selectedGroupId}
+                    serviceGroupData={serviceGroupData}
+                    formRef={formRef}
+                    selectedServiceId={selectedService?.id}
+                  />
+                </TabPanel>
+                <TabPanel value={2}>
+                  <Table locationDetailsData={locationDetailsData} />
+                </TabPanel>
+                <TabPanel value={3}>
+                  <GroupwiseCheckBoxes
+                    checkBoxData={addOnsData}
+                    saveCheckBoxData={saveAddOnsData}
+                    type="addOn"
+                    currentDataID={3}
+                    selectedDataIDs={[8, 10]}
+                  />
+                </TabPanel>
+                <TabPanel value={4}>
+                  <GroupwiseCheckBoxes
+                    checkBoxData={addOnsData}
+                    saveCheckBoxData={saveCompleData}
+                    type="regular"
+                    currentDataID={1}
+                    selectedDataIDs={[9]}
+                  />
+                </TabPanel>
+              </TabContext>
+            </Box>
           </TabContext>
         </Box>
       </Paper>

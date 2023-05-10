@@ -81,5 +81,21 @@
   "TAX-GROUP": "Groupe fiscal",
   "PRICE": "Prix",
   "ACTIONS": "Actions",
-  "SELECT_TAXES": "sélectionnez Impôts"
+  "SELECT_TAXES": "sélectionnez Impôts",
+  "CREATE_NEW_USER": "Créer un nouvel utilisateur",
+  "ASSIGN_LOCATIONS_ROLES": "Attribuer des emplacements et des rôles",
+  "EDIT_USER": "Modifier l'utilisateur",
+  "EDIT_LOCATION_ROLES": "Modifier les emplacements et les rôles",
+  "MIDDLE_NAME": "Deuxième nom",
+  "USER_ID": "ID de l'utilisateur",
+  "STATUS": "Statut",
+  "SEARCH_SERVICES": "Search Services",
+  "NAME_REQUIRE": "Name is required",
+  "DESCRIPTION_REQUIRE": "Description is required",
+  "BASEPRICE_REQUIRE": "Base Price is required",
+  "PREPARATION_REQUIRE": "Preparation Time is required",
+  "DURATION_REQUIRE": "Preparation Time is required",
+  "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
+  "INSTRUCTION_REQUIRED": "Instructions is required",
+  "GROUP_REQUIRE": "Group is required"
 }
