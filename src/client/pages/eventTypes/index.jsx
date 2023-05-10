@@ -27,7 +27,7 @@ const EventTypes = () => {
 
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
-  const eventTypesActiveData = eventTypesData.filter(eventData => eventData.isActive === 1);
+  const eventTypesActiveData = eventTypesData.filter((eventData) => eventData.isActive === 1);
 
   useEffect(() => {
     dispatch(fetchTypeDeteailsApiCall());
@@ -151,10 +151,7 @@ const EventTypes = () => {
         return (
           <div className="d-flex justify-content-between align-items-center" style={{ cursor: "pointer" }}>
             <MatEdit index={params.row.id} />
-            {params.row.isActive===1?  
-            <MatDelete index={params.row}></MatDelete>
-          :''  
-          }
+            {params.row.isActive === 1 ? <MatDelete index={params.row}></MatDelete> : ""}
           </div>
         );
       }
@@ -163,7 +160,7 @@ const EventTypes = () => {
 
   const deleteRow = (data) => {
     const deleteEventTypeObj = {
-      id:data.id,
+      id: data.id,
       basePrice: parseInt(data.basePrice),
       cleanUpTime: parseInt(data.cleanUpTime),
       description: data.description,
@@ -215,10 +212,10 @@ const EventTypes = () => {
 
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={handleSearchValue}
           value={searchValue}

@@ -84,13 +84,38 @@ const SelectUnselectText = ({
             })}
 
           <Chip
-            label={"Add New"}
+            label={"Assign Role"}
             color="info"
             variant="outlined"
-            deleteIcon={formChipsState ? <RemoveCircleIcon /> : <AddCircleIcon />}
+            deleteIcon={
+              formChipsState ? (
+                <RemoveCircleIcon
+                  sx={{
+                    "& .MuiChip-deleteIcon": {
+                      color: "#EFEFEF !important"
+                    }
+                  }}
+                />
+              ) : (
+                <AddCircleIcon
+                  sx={{
+                    "& .MuiChip-deleteIcon": {
+                      color: "#EFEFEF !important"
+                    }
+                  }}
+                />
+              )
+            }
             onClick={handleClick}
             onDelete={handleClick}
-            sx={{ mr: 1, mb: 1 }}
+            sx={{
+              mr: 1,
+              mb: 1,
+              border: 1,
+              borderColor: (theme) => theme.palette.chip.main,
+              color: (theme) => theme.palette.chip.contrastText,
+              bgcolor: (theme) => theme.palette.chip.background
+            }}
           />
         </Box>
       )}
