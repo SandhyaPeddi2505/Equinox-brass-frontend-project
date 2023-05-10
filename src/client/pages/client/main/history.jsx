@@ -39,25 +39,6 @@ export default function ClientHistory(props) {
         </TabPanel>
         <TabPanel value="2">{/* Add Purchase Table content here */}</TabPanel>
       </TabContext>
-      {/* <TableContainer component={Paper}>
-        <Table aria-label="collapsible table">
-          <TableHead>
-            <TableRow sx={{ borderBottom: 1, borderColor: "divider"}}>
-              <TableCell />
-              <TableCell>Services</TableCell>
-              <TableCell align="right">Date & Time</TableCell>
-              <TableCell align="right">Location</TableCell>
-              <TableCell align="right">Total Amount</TableCell>
-              <TableCell align="right">Status</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map((row) => (
-              <ClientHistory key={row.name} row={row} />
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer> */}
     </>
   );
 }
