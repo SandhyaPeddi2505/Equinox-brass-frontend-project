@@ -15,7 +15,7 @@ export default function AddNewRoleDialog(props) {
 
   const dispatch = useDispatch();
   const { open, setopen } = props;
-  const [message, setMessage] = useState();
+  const [message, setMessage] = useState(false);
 
   const closeDialog = () => {
     setopen(false);
@@ -30,9 +30,12 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
-  var myData = [];
-  const handleSelectPermission1 = (obj) => {
+  let myData = [];
+  const handleSelectPermission = (obj) => {
     myData = obj;
+    if (myData.length > 0) {
+      setMessage(false);
+    }
   };
 
   const onSubmit = (data) => {
@@ -72,6 +75,12 @@ export default function AddNewRoleDialog(props) {
           );
           dispatch(getUserRolesData());
         });
+    }
+  };
+
+  const validationMessage = () => {
+    if (myData.length === 0) {
+      setMessage(true);
     }
   };
 
@@ -121,7 +130,7 @@ export default function AddNewRoleDialog(props) {
               </Typography>
               <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
             </Box>
-            {message === true && myData.length === 0 ? (
+            {message === true ? (
               <Typography variant="body2" sx={{ color: "red" }}>
                 {locales[language].ATLEAST_ONE_PERMISSION}
               </Typography>
@@ -135,7 +144,7 @@ export default function AddNewRoleDialog(props) {
               selectData={props.permissions}
               addForm={false}
               formChipsState={true}
-              setSelectedData={handleSelectPermission1}
+              setSelectedData={handleSelectPermission}
             />
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
@@ -151,6 +160,7 @@ export default function AddNewRoleDialog(props) {
             </Button>
             <Button
               type="submit"
+              onClick={validationMessage}
               autoFocus
               sx={{
                 bgcolor: (theme) => theme.palette.button.main,
