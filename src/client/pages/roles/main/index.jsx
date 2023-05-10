@@ -187,9 +187,20 @@ const Roles = () => {
                 <Typography variant="h6" sx={RolesStyles().rolesTypography}>
                   {locales[language].ROLES}
                 </Typography>
-                <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main, marginRight: "8px" }}>
+                <Typography
+                  variant="body1"
+                  href="#"
+                  underline="none"
+                  sx={{
+                    color: (theme) => theme.palette.button.main,
+                    marginRight: "8px",
+                    fontWeight: "400",
+                    fontSize: "12px",
+                    color: "#84858F"
+                  }}
+                >
                   {count} {locales[language].ROLES}
-                </Link>
+                </Typography>
               </Box>
               <TextField
                 label={locales[language].SEARCH}
