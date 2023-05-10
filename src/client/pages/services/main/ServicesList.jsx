@@ -30,7 +30,6 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
   });
 
   const handleChange = (prop) => (event) => {
-    console.log(event.target.value);
     const filteredServiceList = servicesListData?.filter(({ name }) => {
       return name?.toLowerCase()?.includes(event?.target?.value?.toLowerCase())
     });
@@ -57,7 +56,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
         <Box sx={ServiceStyles().listItemParentBox}>
           <TextField 
             id="searchService" 
-            label={"Search service"} 
+            label={locales[language].SEARCH_SERVICES}
             variant="outlined" 
             fullWidth 
             onChange={handleChange()}

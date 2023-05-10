@@ -120,6 +120,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               </Select>
             </FormControl>
             )} />
+            {errors.serviceGroupId && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].GROUP_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
@@ -127,7 +128,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }}
               {...register("name", { required: true })}/>
-              {errors.name && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Name is required</Typography>}
+              {errors.name && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].NAME_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={12}>
             <TextField 
@@ -135,7 +136,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("description", { required: true })}/>
-              {errors.description && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Description is required</Typography>}
+              {errors.description && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].DESCRIPTION_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
@@ -151,7 +152,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               fullWidth sx={{ mb: 2 }} 
               {...register("basePrice", { required: true, min: 0 })}
               />
-              {errors.basePrice && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Base Price is required</Typography>}
+              {errors.basePrice && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].BASEPRICE_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
@@ -166,7 +167,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("preparationTime", { required: true, min: 0 })}/>
-              {errors.preparationTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Preparation Time is required</Typography>}
+              {errors.preparationTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].PREPARATION_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
@@ -181,7 +182,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("duration", { required: true, min: 0 })}/>
-              {errors.duration && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Duration is required</Typography>}
+              {errors.duration && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].DURATION_REQUIRE}</Typography>}
           </Grid>
           <Grid item lg={6}>
             <TextField 
@@ -196,7 +197,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("cleanUpTime", { required: true, min: 0 })}/>
-              {errors.cleanUpTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Clean Up Time is required</Typography>}
+              {errors.cleanUpTime && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>}
           </Grid>
           <Grid item lg={12}>
             <TextField 
@@ -204,7 +205,7 @@ const AddNewServiceForm = ({serviceGroup, handleClose, setLoading}) => {
               variant="outlined" 
               fullWidth sx={{ mb: 2 }} 
               {...register("instructions", { required: true })}/>
-              {errors.instructions && <Typography sx={{ color: (theme) => theme.palette.error.main}}>Instructions is required</Typography>}
+              {errors.instructions && <Typography sx={{ color: (theme) => theme.palette.error.main}}>{locales[language].INSTRUCTION_REQUIRED}</Typography>}
           </Grid>
           <Grid item lg={12}>
             <Button
