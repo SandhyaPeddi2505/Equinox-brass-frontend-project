@@ -108,5 +108,6 @@
   "DAY_OFF": "Jour de congé",
   "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
   "SAVE": "Sauvegarder",
-  "AVAILABLE_TIME":"Temps disponible"
+  "AVAILABLE_TIME":"Temps disponible",
+  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details"
 }

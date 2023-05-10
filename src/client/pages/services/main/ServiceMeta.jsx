@@ -31,7 +31,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
     dispatch(getServiceDetailsById(selectedService?.id));
@@ -140,10 +140,10 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
           <TabContext value={activeTab}>
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
               <TabList onChange={handleChange}>
-                <Tab label={locales[language].PROFILE} value={1} />
-                <Tab label={locales[language].LOCATION_DEFAULT} value={2} />
-                <Tab label={locales[language].ADDONS} value={3} />
-                <Tab label={locales[language].COMPLIMENTRY} value={4} />
+                <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
+                <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
+                <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />
+                <Tab label={locales[language].COMPLIMENTRY} value={4} sx={ServiceStyles().tabStyle} />
               </TabList>
             </Box>
             <TabPanel value={1}>

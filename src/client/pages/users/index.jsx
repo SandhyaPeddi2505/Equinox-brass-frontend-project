@@ -1,11 +1,12 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Box, Chip, TextField, Button } from "@mui/material";
+import { Box, Chip, TextField, Checkbox } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { getUsers, deleteUser, createUser } from "@redux/slices/users";
-
+import { DisabledByDefaultRounded } from "@mui/icons-material";
+import { getUsers, deleteUser, updateUser } from "@redux/slices/users";
+import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
@@ -27,13 +28,26 @@ const Users = () => {
   const [filteredList, setFilteredList] = useState(userList);
   const [searchedValue, setsearchedValue] = useState("");
   const [isEdit, setIsEdit] = useState(false);
+  const [showInactiveUsers, setShow] = useState(false);
   const dispatch = useDispatch();
   const getUsersList = () => {
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
-        setUserList(response);
+        setUserList(manageUsersData(response));
+        manageUsersData(response);
       });
+  };
+  const manageUsersData = (users) => {
+    const active = [];
+    const inActive = [];
+    users.length > 0 &&
+      users.map((user) => {
+        if (user.accessLocked) {
+          active.push(user);
+        } else inActive.push(user);
+      });
+    return active.concat(inActive);
   };
 
   useEffect(() => {
@@ -57,6 +71,50 @@ const Users = () => {
     } else if (option === ACTION_OPTIONS.EDIT) {
       setIsEdit(!isEdit);
     }
+  };
+  const handleChange = (event) => {
+    console.log(event.target.checked);
+    const targetUser =
+      userList.length > 0 &&
+      userList.filter((user) => {
+        if (String(user.userId) === String(event.target.id)) {
+          return user;
+        }
+      });
+    const payload = {
+      applicationId: 1,
+      email: targetUser[0]?.email || "",
+      firstName: targetUser[0].firstName || "",
+      middleName: targetUser[0].middleName || "",
+      lastName: targetUser[0].lastName || "",
+      mobileNo: targetUser[0].mobileNo || "",
+      gender: targetUser[0].gender || "",
+      userId: targetUser[0].userId,
+      accessLocked: event?.target?.checked
+    };
+    dispatch(updateUser(payload))
+      .unwrap()
+      .then((response) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.userUpdated,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    console.log(payload, targetUser);
   };
   const columns = [
     {
@@ -102,7 +160,7 @@ const Users = () => {
         const locations = params?.row?.locations;
         return (
           <>
-            {locations?.length > 0 && (
+            {locations?.length > 0 ? (
               <Box>
                 {locations?.slice(0, 2).map((location, index) => {
                   return (
@@ -114,6 +172,8 @@ const Users = () => {
                 })}
                 <span>{`+${locations?.length - 2}`}</span>
               </Box>
+            ) : (
+              "--"
             )}
           </>
         );
@@ -122,31 +182,21 @@ const Users = () => {
     {
       field: "accessLocked",
       headerName: locales[language].STATUS,
-      width: 144,
+      width: 100,
       headerAlign: "left",
       align: "left",
       renderCell: (params) => {
         return (
           <Box>
-            {!params.row.accessLocked ? (
-              <Chip
-                label="INACTIVE"
-                sx={{
-                  borderColor: (theme) => theme.palette.error.main,
-                  border: 1,
-                  color: (theme) => theme.palette.error.main,
-                  backgroundColor: (theme) => theme.palette.error.contrastText
-                }}
-              />
-            ) : (
-              <Chip
-                label="ACTIVE"
-                sx={{
-                  borderColor: (theme) => theme.palette.success.main,
-                  border: 1,
-                  color: (theme) => theme.palette.success.main,
-                  backgroundColor: (theme) => theme.palette.error.contrastText
-                }}
+            {params.row.accessLocked && (
+              <Checkbox defaultChecked={params.row.accessLocked} id={params.row.userId} onChange={handleChange} />
+            )}
+            {!params.row.accessLocked && (
+              <Checkbox
+                icon={<DisabledByDefaultRounded color="primary" />}
+                defaultChecked={params.row.accessLocked}
+                id={params.row.userId}
+                onChange={handleChange}
               />
             )}
           </Box>
@@ -177,13 +227,6 @@ const Users = () => {
     dispatch(deleteUser(String(userId)))
       .unwrap()
       .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.userDeleted,
-            type: "success"
-          })
-        );
         getUsersList();
         setDeleteOpen(!isDeleteOpen);
       })
@@ -200,7 +243,7 @@ const Users = () => {
   };
 
   const viewDetails = (event, rowData) => {
-    if (event.field !== "actions") {
+    if (event.field !== "actions" && event.field !== "accessLocked") {
       setRowRecord(event.row);
       setDetailsOpen(!isDetailsDialogOpen);
     }
@@ -236,15 +279,28 @@ const Users = () => {
     setFilteredList(filterBySearch);
   };
   const usersList = () => {
+    let list = [];
     if (filteredList.length > 0) {
-      return filteredList;
+      list = filteredList;
     } else if (searchedValue !== "" && filteredList.length < 1) {
-      return [];
-    } else return userList;
+      list = [];
+    } else list = userList;
+    if (showInactiveUsers) {
+      return list;
+    } else if (!showInactiveUsers && list.length > 0) {
+      return list.filter((item) => {
+        if (item.accessLocked) {
+          return item;
+        }
+      });
+    }
+  };
+  const setShowInactive = () => {
+    setShow(!showInactiveUsers);
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "start" }}>
+      <Box display="flex" sx={{ justifyContent: "space-between" }}>
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}
@@ -258,6 +314,30 @@ const Users = () => {
             )
           }}
         />
+        <Button
+          sx={
+            !showInactiveUsers
+              ? {
+                  backgroundColor: (theme) => theme.palette.button.active,
+                  color: (theme) => theme.palette.dark.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
+                }
+              : {
+                  border: 1,
+                  borderColor: (theme) => theme.palette.primary.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
+                }
+          }
+          onClick={setShowInactive}
+        >
+          Show Inactive Users
+        </Button>
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
       <AddNewUserDialog
