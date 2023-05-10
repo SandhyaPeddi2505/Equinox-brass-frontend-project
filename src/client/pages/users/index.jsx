@@ -1,11 +1,11 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Box, Chip, TextField } from "@mui/material";
+import { Box, Chip, TextField, Button } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import { getUsers, deleteUser, createUser } from "@redux/slices/users";
-import { Button } from "@mui/material";
+
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
 import { useSelector } from "react-redux";
@@ -27,7 +27,7 @@ const Users = () => {
   const [openCreate, setOpenCreate] = useState(false);
   const [filteredList, setFilteredList] = useState(userList);
   const [searchedValue, setsearchedValue] = useState("");
-  const [isEdit, setIsEdit]=useState(false);
+  const [isEdit, setIsEdit] = useState(false);
   const dispatch = useDispatch();
   const getUsersList = () => {
     dispatch(getUsers())
@@ -55,7 +55,7 @@ const Users = () => {
     setDetailsOpen(false);
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
-    } else if (option === ACTION_OPTIONS.EDIT){
+    } else if (option === ACTION_OPTIONS.EDIT) {
       setIsEdit(!isEdit);
     }
   };
@@ -215,9 +215,9 @@ const Users = () => {
   const handleCreate = () => {
     setOpenCreate(!openCreate);
   };
-  const closeEdit = () =>{
+  const closeEdit = () => {
     setIsEdit(!isEdit);
-  }
+  };
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
@@ -245,10 +245,10 @@ const Users = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={searchValue}
           InputProps={{
@@ -261,7 +261,13 @@ const Users = () => {
         />
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-      <AddNewUserDialog data={rowRecord} setRowRecord={setRowRecord} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
+      <AddNewUserDialog
+        data={rowRecord}
+        setRowRecord={setRowRecord}
+        open={openCreate}
+        close={handleCreate}
+        getUsersList={getUsersList}
+      />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={closeDialog}

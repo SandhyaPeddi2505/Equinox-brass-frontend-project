@@ -2,11 +2,13 @@ import React, { useState, useEffect, lazy } from "react";
 import { Box, TextField } from "@mui/material";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { useNavigate } from "react-router-dom";
 import { practitioner } from "@config/app-config";
 import { filterTechnicianList, columnsData } from "./utility";
+
+import { locales } from "@translations";
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
@@ -45,7 +47,7 @@ const index = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}
