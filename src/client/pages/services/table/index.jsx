@@ -90,8 +90,8 @@ const LocationGridTable = (props) => {
         return {
           ...locationDetails,
           Availability: availability !== "" ? availability : locationDetails.Availability,
-          taxGroupId: taxes ? taxes : locationDetails.taxGroupId,
-          price: price ? price : locationDetails.price,
+          taxGroupId: taxes || locationDetails.taxGroupId,
+          price: price || locationDetails.price,
           eventTypeId: 5
         };
       }
@@ -137,7 +137,7 @@ const LocationGridTable = (props) => {
       return {
         ...locationData,
         eventTypeId: 5,
-        Availability: isChecked ? false : true
+        Availability: !isChecked
       };
     });
     setEditCheck(false);

@@ -1,36 +1,13 @@
 {
   "LIGHT": {
-    "breakpoints": {
-      "values": {
-        "xs": 0,
-        "sm": 420,
-        "md": 821,
-        "lg": 1024,
-        "xl": 1440
-      }
-    },
-    "typography": {
-      "fontFamily": "Poppins, sans-serif"
-    },
-    "logo": {
-      "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png"
-    },
+    "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
+    "typography": { "fontFamily": "Poppins, sans-serif" },
+    "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
     "palette": {
       "mode": "light",
-      "primary": {
-        "main": "#3f51b5",
-        "contrastText": "#fff",
-        "lightPurple": "#F3F1FC"
-      },
-      "header": {
-        "main": "#FFF",
-        "contrastText": "#151734"
-      },
-      "button": {
-        "main": "#8C71DF",
-        "contrastText": "#FFF",
-        "active": "#F5F6FA"
-      },
+      "primary": { "main": "#3f51b5", "contrastText": "#fff", "lightPurple": "#F3F1FC" },
+      "header": { "main": "#FFF", "contrastText": "#151734" },
+      "button": { "main": "#8C71DF", "contrastText": "#FFF", "active": "#F5F6FA" },
       "secondary": {
         "main": "rgba(116, 116, 116, 0.8)",
         "contrastText": "#A9B2BF",
@@ -60,6 +37,11 @@
         "paper": "#FAFAFA",
         "default": "#FFF"
       },
+      "chip": {
+        "main": "#CCC",
+        "contrastText": "#000",
+        "background": "#EFEFEF"
+      },
       "dark": {
         "main": "#000",
         "contrastText": "#FFF"
@@ -68,21 +50,9 @@
     }
   },
   "EQUINOX": {
-    "breakpoints": {
-      "values": {
-        "xs": 0,
-        "sm": 420,
-        "md": 821,
-        "lg": 1024,
-        "xl": 1440
-      }
-    },
-    "typography": {
-      "fontFamily": "Poppins, sans-serif"
-    },
-    "logo": {
-      "url": "https://assets.cdn-equinox.com/images/equinox-white.svg"
-    },
+    "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
+    "typography": { "fontFamily": "Poppins, sans-serif" },
+    "logo": { "url": "https://assets.cdn-equinox.com/images/equinox-white.svg" },
     "palette": {
       "mode": "dark",
       "primary": {
@@ -104,7 +74,6 @@
       "success": {
         "main": "#16D5A5",
         "contrastText": "#fff"
-
       },
       "warning": {
         "main": "#f2994a",

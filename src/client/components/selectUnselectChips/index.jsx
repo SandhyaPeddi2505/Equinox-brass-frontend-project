@@ -70,7 +70,6 @@ const SelectUnselectText = ({
                 <Chip
                   key={chip.key}
                   label={chip.value}
-                  color="info"
                   onDelete={() => handleDelete(chip)}
                   sx={{
                     mr: 1,
@@ -84,8 +83,7 @@ const SelectUnselectText = ({
             })}
 
           <Chip
-            label={"Assign Role"}
-            color="info"
+            label={"Add New"}
             variant="outlined"
             deleteIcon={
               formChipsState ? (
@@ -130,9 +128,17 @@ const SelectUnselectText = ({
               <Chip
                 key={chip.key}
                 label={chip.value}
-                variant={chip.selected ? "" : "outlined"}
                 onClick={() => handleAddChip(chip, idx)}
-                sx={{ mr: 1, mb: 1 }}
+                sx={{
+                  mr: 1,
+                  mb: 1,
+                  backgroundColor: chip.selected ? "#E2EBFF" : "",
+                  color: chip.selected ? "#6391FC" : "",
+                  "&:hover": {
+                    backgroundColor: "#E2EBFF",
+                    color: "#6391FC"
+                  }
+                }}
               />
             );
           })}

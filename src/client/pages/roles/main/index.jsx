@@ -33,6 +33,7 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 import SelectUnselectChips from "@components/selectUnselectChips";
 
 import { locales } from "@translations";
+import RolesStyles from "./rolesStyleConstants";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -140,9 +141,6 @@ const Roles = () => {
   const openDialog = () => {
     setOpen(true);
   };
-  const closeDialog = () => {
-    setOpen(false);
-  };
 
   const handleSelectPermission = (obj) => {
     setSelectedPermissions((prevSelectedPermissions) => {
@@ -183,38 +181,26 @@ const Roles = () => {
     <>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "500px",
-              overflowY: "auto"
-            }}
-          >
+          <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-                  paddingBottom: "12px"
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-
-                    fontWeight: "bold",
-                    paddingLeft: "24px"
-                  }}
-                >
+              <Box sx={RolesStyles().rolesBox}>
+                <Typography variant="h6" sx={RolesStyles().rolesTypography}>
                   {locales[language].ROLES}
                 </Typography>
-                <Link variant="body1" href="#" sx={{ color: (theme) => theme.palette.button.main, marginRight: "8px" }}>
+                <Typography
+                  variant="body1"
+                  href="#"
+                  underline="none"
+                  sx={{
+                    color: (theme) => theme.palette.button.main,
+                    marginRight: "8px",
+                    fontWeight: "400",
+                    fontSize: "12px",
+                    color: "#84858F"
+                  }}
+                >
                   {count} {locales[language].ROLES}
-                </Link>
+                </Typography>
               </Box>
               <TextField
                 label={locales[language].SEARCH}
@@ -229,29 +215,18 @@ const Roles = () => {
                 }}
                 fullWidth
                 id="free-solo-2-demo"
-                sx={{
-                  marginLeft: "15px",
-                  maxWidth: { lg: "314px", md: "50px", sm: "50px" },
-                  marginRight: "auto",
-                  marginTop: "12px"
-                }}
+                sx={RolesStyles().rolesTextField}
               />
             </List>
             {rolesData.length === 0 ? (
-              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>{locales[language].NO_DATA}</Typography>
+              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>
+                {locales[language].NO_DATA}
+              </Typography>
             ) : (
               rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
-                  <List
-                    key={index}
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-around",
-                      bgcolor: (theme) => theme.palette.background.paper,
-                      borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
-                    }}
-                  >
+                  <List key={index} sx={RolesStyles().rolesList}>
                     <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
                       <ListItemButton
                         onClick={getRole}
@@ -280,16 +255,7 @@ const Roles = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
-          <Paper
-            variant="outlined"
-            sx={{
-              padding: "24px",
-              height: "100%",
-              maxHeight: "500px",
-              overflowY: "auto",
-              backgroundColor: (theme) => theme.palette.primary.contrastText
-            }}
-          >
+          <Paper variant="outlined" sx={RolesStyles().rolesPaperGrid}>
             {rolesData.length > 0 && (
               <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
                 <Typography sx={{ fontWeight: "bold" }}>
@@ -343,21 +309,31 @@ const Roles = () => {
             {(formInputState || formChipsState) && (
               <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
                 <Button
-                  color="info"
                   type="button"
+                  variant="outlined"
                   onClick={() => {
                     setFormInputState(false);
                     setFormChipsState(false);
+                  }}
+                  sx={{
+                    color: (theme) => theme.palette.button.main,
+                    borderColor: (theme) => theme.palette.button.main,
+                    "&:hover": {
+                      borderColor: (theme) => theme.palette.button.main
+                    }
                   }}
                 >
                   {locales[language].CANCEL}
                 </Button>
                 <Button
-                  color="info"
-                  variant="outlined"
                   onClick={handleSubmit(onSubmit)}
                   sx={{
-                    ml: 2
+                    ml: 2,
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
                   }}
                 >
                   {locales[language].SAVE_CHANGES}
@@ -367,7 +343,7 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} open={open} closedialog={closeDialog} />
+      <AddNewRoleDialog permissions={userPermissions} open={open} setopen={setOpen} />
       <ConfirmDialog
         open={isOpen}
         onClose={handleClickClose}
