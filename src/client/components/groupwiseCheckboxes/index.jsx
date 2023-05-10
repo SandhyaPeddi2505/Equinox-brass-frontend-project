@@ -27,7 +27,7 @@ import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-
+  
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -153,6 +153,10 @@ const GroupwiseCheckbox = (props) => {
     });
   };
 
+  useEffect(() => {
+    handleSave()
+  }, [checkedItems])
+
   // SAVE CHANGES CLICKED
   const handleSave = () => {
     props.saveCheckBoxData(checkedItems, checkBoxDataListInit);
@@ -264,7 +268,7 @@ const GroupwiseCheckbox = (props) => {
             )}
           </Grid>
 
-          {editState && (
+          {props.editable && editState && (
             <Toolbar sx={CommonStyleConstants().saveChangesButton}>
               <Button
                 color="info"
