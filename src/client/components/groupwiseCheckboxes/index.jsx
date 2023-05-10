@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import TuneIcon from "@mui/icons-material/Tune";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-
 import { REDUX_KEYS } from "@config/app-config";
 
 import CommonStyleConstants from "../CommonStyleConstants";
