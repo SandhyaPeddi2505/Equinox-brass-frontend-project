@@ -107,8 +107,6 @@ const SelectUnselectText = ({
               <Chip
                 key={chip.key}
                 label={chip.value}
-                // color={chip.selected ? "info" : "default"}
-                // variant={chip.selected ? "outlined" : ""}
                 onClick={() => handleAddChip(chip, idx)}
                 sx={{
                   mr: 1,
