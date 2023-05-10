@@ -35,7 +35,7 @@ export default function AddNewRoleDialog(props) {
   let permissions = [];
   const handleSelectPermission = (permissionData) => {
     permissions = permissionData;
-    if (permissions?.length > 0) {
+    if (permissionData !== null) {
       setMessage(false);
     }
   };
@@ -118,7 +118,7 @@ export default function AddNewRoleDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
-                  pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <Box sx={{ marginBottom: "15px" }}>

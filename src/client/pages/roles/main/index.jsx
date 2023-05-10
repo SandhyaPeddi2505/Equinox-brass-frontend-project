@@ -116,6 +116,7 @@ const Roles = () => {
             type: "success"
           })
         );
+        setRole();
         dispatch(getUserRolesData());
         handleClickClose();
       })
@@ -127,7 +128,6 @@ const Roles = () => {
             type: "error"
           })
         );
-
         dispatch(getUserRolesData());
         handleClickClose();
       });
@@ -149,8 +149,7 @@ const Roles = () => {
   };
 
   const onSubmit = (data) => {
-    const selRoleID = selectRole ? selectRole.id : rolesData?.[0]?.id;
-
+    const selRoleID = rolesData?.[0]?.id;
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
     const payload = {
