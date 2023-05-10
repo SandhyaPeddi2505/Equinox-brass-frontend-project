@@ -28,7 +28,7 @@ import { locales } from "@translations";
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
 
-  //LOCALIZATION
+  // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -69,7 +69,7 @@ const GroupwiseCheckbox = (props) => {
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
 
-  //SEARCH AND FILTER DATA BY GROUP AND SUBGROUP
+  // SEARCH AND FILTER DATA BY GROUP AND SUBGROUP
   const searchValue = (event) => {
     if (event) {
       const searchVal = event.target.value.toLowerCase();
@@ -161,7 +161,7 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Box sx={{m:4}}>
+      <Box sx={{ m: 4 }}>
         <Grid container direction="row" justifyContent="space-between" alignItems="center">
           <TextField
             size="small"
@@ -252,7 +252,7 @@ const GroupwiseCheckbox = (props) => {
           </Grid>
 
           {editState && (
-            <Toolbar  sx={CommonStyleConstants().saveChangesButton}>
+            <Toolbar sx={CommonStyleConstants().saveChangesButton}>
               <Button
                 color="info"
                 type="button"
