@@ -1,65 +1,14 @@
 import React from "react";
-import {
-  Button,
-  Dialog,
-  Grid,
-  DialogActions,
-  DialogContent,
-  TextField
-} from "@mui/material";
-import { useForm, Controller } from "react-hook-form";
+import { Grid, DialogContent, TextField } from "@mui/material";
+import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { useDispatch } from "react-redux";
-import { createUser, getUsers } from "@redux/slices/users";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
-import { showSnackBar } from "@redux/slices/global";
 const addNewUserForm = (props) => {
-  const dispatch = useDispatch();
-  const {
-    handleSubmit,
-    control,
-    reset,
-    formState: { errors }
-  } = useForm();
+  const { handleSubmit, errors, control } = props;
   const onError = (data) => {};
-  const onSubmit = (data) => {
-    const payload = {
-      applicationId: 1,
-      email: data.email,
-      firstName: data.firstName,
-      middleName: data.middleName,
-      lastName: data.lastName,
-      mobileNo: data.mobileNo,
-      gender: data.gender
-    };
-    payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
-    props.setUserData(payload)
-    dispatch(createUser(payload))
-      .unwrap()
-      .then((response) => {
-        props.getUsersList();
-        reset(
-          {},
-          {
-            keepValues: true
-          }
-        );
-        props.handleNextStep()
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-        reset();
-        props.onClose();
-      });
-  };
   return (
-    <form onSubmit={handleSubmit(onSubmit, onError)}>
+    <form onSubmit={handleSubmit(props.onSubmit, onError)}>
       <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
           <Grid item lg={6}>
@@ -199,28 +148,6 @@ const addNewUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
-      <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
-        <Button
-          autoFocus
-          onClick={props.handleClose}
-          sx={{
-            borderColor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.main
-          }}
-        >
-          Cancel
-        </Button>
-        <Button
-          autoFocus
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText
-          }}
-          type="submit"
-        >
-          Proceed
-        </Button>
-      </DialogActions>
     </form>
   );
 };

@@ -9,6 +9,7 @@ import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
 const Table = lazy(() => import("./table"));
+import "./index.scss";
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
 const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));

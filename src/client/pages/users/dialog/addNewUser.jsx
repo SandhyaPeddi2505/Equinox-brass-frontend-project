@@ -1,95 +1,87 @@
 import * as React from "react";
-import { Dialog, Grid, DialogContent, Typography, Stepper, Step, StepLabel, StepContent } from "@mui/material";
-import DialogTitle from "@mui/material/DialogTitle";
+import { Dialog, Grid, DialogContent, Typography, Step, StepLabel, StepContent } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import addNewUserImg from "@assets/images/add-new-user-sidenav-img.png";
+import Stepper from "@components/stepper";
+import { useDispatch } from "react-redux";
+import { createUser, getUsers } from "@redux/slices/users";
 import { errorMessage } from "@config/app-config";
+import dialogStyle from "../cssConstants"
+import { useForm, Controller } from "react-hook-form";
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
   const theme = useTheme();
-  const [activeStep, setActiveStep] = React.useState(0);
+  const dispatch = useDispatch();
   const [userData, setUserData] = React.useState({});
-  const handleDelete = () => {};
   const handleClose = () => {
     props.close();
   };
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm();
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
-  const handleStep = (selectedStep) => {
-    setActiveStep(selectedStep);
+  const onSubmit = (data) => {
+    console.log(data)
+    const payload = {
+      applicationId: 1,
+      email: data.email,
+      firstName: data.firstName,
+      middleName: data.middleName,
+      lastName: data.lastName,
+      mobileNo: data.mobileNo,
+      gender: data.gender
+    };
+    payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
+    setUserData(payload)
+    dispatch(createUser(payload))
+      .unwrap()
+      .then((response) => {
+        props.getUsersList();
+      })
   };
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-  };
-  const handleReset = () => {
-    setActiveStep(0);
-  };
-  const onError = (data) => {};
-  const steps = [
+  const stepDefinations = [
     {
-      label: "Create New User",
-      description: ``
+      stepCount: 0,
+      caption: "Create New User",
+      renderComponent: (
+        <AddNewUserForm
+          handleClose={handleClose}
+          close={props.close}
+          handleNextStep={handleNextStep}
+          getUsersList={props.getUsersList}
+          setUserData={setUserData}
+          onSubmit={onSubmit}
+          handleSubmit={handleSubmit}
+          control={control}
+          errors={errors}
+        />
+      )
     },
     {
-      label: "Assign Location & Roles",
-      description: ""
+      stepCount: 1,
+      caption: "Assign Location & Roles",
+      renderComponent: (
+        <>
+          <Typography variant="h6">
+            {userData?.firstName} {""}
+            {userData?.lastName}
+          </Typography>
+          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
+        </>
+      )
     }
   ];
 
   return (
     <div>
-      <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Grid container spacing={2}>
-          <Grid item lg={3}>
-            <Stepper activeStep={activeStep} orientation="vertical">
-              {steps.map((step, index) => (
-                <Step key={step.label}>
-                  <StepLabel
-                    onClick={() => handleStep(index)}
-                    optional={<Typography variant="h6">{step.label}</Typography>}
-                  ></StepLabel>
-                  <StepContent>
-                    {index === 0 && <img src={addNewUserImg} alt="dashboard-icon" height="154" />}
-                    {index === 1 && <img src={addNewUserImg} alt="dashboard-icon" height="154" />}
-                  </StepContent>
-                </Step>
-              ))}
-            </Stepper>
-          </Grid>
-          <Grid item lg={9}>
-            <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-              <DialogTitle
-                id="responsive-dialog-title"
-                sx={{
-                  backgroundColor: (theme) => theme.palette.primary.contrastText
-                }}
-              >
-                <Typography variant="h6">{steps[activeStep]?.label}</Typography>
-              </DialogTitle>
-              <hr></hr>
-              {activeStep === 0 && (
-                <>
-                  <AddNewUserForm
-                    handleClose={handleClose}
-                    close={props.close}
-                    handleNextStep={handleNextStep}
-                    getUsersList={props.getUsersList}
-                    setUserData={setUserData}
-                  />
-                </>
-              )}
-              {activeStep === 1 && (
-                <>
-                  <Typography variant="h6">{userData?.firstName} {""}{userData?.lastName}</Typography>
-                  <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
-                  <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
-                  <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
-                </>
-              )}
-            </DialogContent>
-          </Grid>
-        </Grid>
+      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
       </Dialog>
     </div>
   );
