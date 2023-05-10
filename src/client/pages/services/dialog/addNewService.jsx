@@ -1,39 +1,128 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+import { useForm } from "react-hook-form";
 import {
   Dialog,
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm"
+import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary"
+
 import Stepper from "@components/stepper";
 import dialogStyle from "../ServicesStyleConstants"
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import { createServiceDetails } from "@redux/slices/serviceDetails";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import Table from "@pages/services/table";
 import addOnsData from "@utils/services.json";
 import { locales } from "@translations";
 
 const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
+  const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = new useDispatch();
   const [isLoading, setLoading] = useState(false);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
+  const { register, handleSubmit, control, reset,  formState: { errors }, getValues} = useForm({
+    defaultValues: {
+      name: "",
+      serviceGroupId: "",
+      description: "",
+      serviceType: "regular",
+      basePrice: null,
+      serviceCode: "",
+      isPricingByLocation: null,
+      duration: null,
+      preparationTime: null,
+      cleanUpTime: null,
+      instructions: "",
+      locationDefault: null,
+      addOns: null,
+      complementaryServices: null
+    }
+  });
+
+  const onSubmit = (data) => {
+    setLoading(true);
+    dispatch(createServiceDetails(data))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].SERVICE_CREATED,
+            type: "success"
+          })
+        );
+        dispatch(getServiceGroups());
+        reset();
+        setLoading(false);
+        handleClose();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getServiceGroups());
+        setLoading(false);
+      });
+  };
+
   const saveAddOnsData = (data) => {
+    console.log(data);
     dispatch(addServicesData(data));
   };
 
   const saveCompleData = (data) => {
+      console.log(data);
       dispatch(addServicesData(data));
   };
 
+  const onSubmitCallBack = () => {
+    formRef.current.requestSubmit()
+  }
+  
   const stepDefinations = [
-    {stepCount: 0, caption: locales[language].DETAILS, renderComponent: <AddNewServiceForm serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading}/>},
-    {stepCount: 1, caption: locales[language].LOCATIONS, renderComponent: <Table locationDetailsData={locationDetailsData}/>},
-    {stepCount: 2, caption: locales[language].ADDONS, renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveAddOnsData} type="addOn"
-    currentDataID={3} selectedDataIDs={[8, 10]}/>},
-    {stepCount: 3, caption: locales[language].ADDONS, renderComponent: <GroupwiseCheckBoxes checkBoxData={addOnsData} saveCheckBoxData={saveCompleData} type="regular"
-    currentDataID={3} selectedDataIDs={[9]}/>}
+    {
+      stepCount: 0, 
+      caption: locales[language].DETAILS, 
+      renderComponent: <AddNewServiceForm 
+                          serviceGroup={serviceGroup} 
+                          setLoading={setLoading}
+                          control={control}
+                          errors={errors}
+                          register={register}/>},
+    {
+      stepCount: 1, 
+      caption: locales[language].ADDONS, 
+      renderComponent: <GroupwiseCheckBoxes 
+                          checkBoxData={addOnsData} 
+                          saveCheckBoxData={saveAddOnsData} 
+                          type="addOn" 
+                          currentDataID={3} 
+                          selectedDataIDs={[8, 10]}/>
+    },
+    {
+      stepCount: 2, 
+      caption: locales[language].ADDONS, 
+      renderComponent: <GroupwiseCheckBoxes 
+                          checkBoxData={addOnsData} 
+                          saveCheckBoxData={saveCompleData} type="regular"
+                          currentDataID={3} 
+                          selectedDataIDs={[9]}/>
+    },
+    { 
+      stepCount: 3, 
+      caption: locales[language].SERVICE_DETAILS_SUMMARY, 
+      renderComponent: <AddNewServiceSummary getValues={getValues}/>
+    }
   ]
 
   return <>
@@ -45,7 +134,15 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
           PaperProps={dialogStyle().dialogBoxPaperProps}
           fullWidth
         >
-          <Stepper stepDefinations={stepDefinations} handleClose={handleClose}/>
+          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+            <Stepper 
+              stepDefinations={stepDefinations} 
+              handleClose={handleClose}
+              showBackButton={true}
+              submitButtonText="Create Service"
+              submitButtonCallBack={onSubmitCallBack}
+            />
+          </form>
         </Dialog>
   </>
 }

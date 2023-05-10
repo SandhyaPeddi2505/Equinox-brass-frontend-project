@@ -81,7 +81,6 @@ const GroupwiseCheckbox = (props) => {
           return;
         } else {
           const newData = checkBoxDataListInit.filter((data, idx) => selectedCheckBoxIDs.includes(data.id));
-
           setCheckBoxDataList(newData);
           return;
         }
