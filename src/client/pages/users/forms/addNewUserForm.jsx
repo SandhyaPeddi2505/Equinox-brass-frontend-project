@@ -151,28 +151,6 @@ const addNewUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
-      {/* <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
-        <Button
-          autoFocus
-          onClick={props.handleClose}
-          sx={{
-            borderColor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.main
-          }}
-        >
-          Cancel
-        </Button>
-        <Button
-          autoFocus
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText
-          }}
-          type="submit"
-        >
-          Proceed
-        </Button>
-      </DialogActions> */}
     </form>
   );
 };
