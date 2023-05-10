@@ -127,7 +127,7 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
@@ -183,14 +183,6 @@ export const ROLES = {
   }
 };
 
-
-export const SERVICEDETAILS = {
-  getServiceDetails: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  }
-};
-
 //LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
@@ -231,7 +223,6 @@ export const EVENTTYPEEAPI = {
   delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
 };
 
-
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
@@ -245,12 +236,28 @@ export const SERVICEGROUP = {
   deleteServiceGroup: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
   }
-
 };
 
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
+  },
+};
+
+export const SERVICEDETAILS = {
+  getServiceDetailsById: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  createServiceDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+  updateServiceDetails: (id) => {
+    console.log("updateServiceDetails", id);
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   }
 };
 
@@ -261,7 +268,7 @@ export const TECHNICIANS = {
   getTechniciansDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
   },
-  getSelectedServices:()=>{
-    return `${BASE_URI_LOCAL_TEST}/selectedService`
+  getSelectedServices: () => {
+    return `${BASE_URI_LOCAL_TEST}/selectedService`;
   }
 };

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "employeeId": 1001,
+    "technicianName": "Sophie",
+    "gender": "Female",
+    "location": ["Dallas", "Texas", "LA"]
+  },
+  {
+    "id": 2,
+    "employeeId": 1002,
+    "technicianName": "Tom",
+    "gender": "Male",
+    "location": ["Dallas", "Texas"]
+  },
+  {
+    "id": 3,
+    "employeeId": 1003,
+    "technicianName": "Peter",
+    "gender": "Male",
+    "location": ["Dallas", "Texas"]
+  }
+]
