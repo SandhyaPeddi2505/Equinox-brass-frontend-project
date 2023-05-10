@@ -37,11 +37,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
   };
 
   useEffect(() => {
-    console.log(servicesListData);
     setServiceAutoCompleteList(servicesListData)
   },[])
 
-  console.log(servicesListData);
   return <Box sx={ServiceStyles().parentBoxList}>
     <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
       <List>
