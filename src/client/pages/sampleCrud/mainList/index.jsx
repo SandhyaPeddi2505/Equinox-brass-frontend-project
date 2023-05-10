@@ -11,7 +11,6 @@ import AttachMoneyIcon from "@mui/icons-material/Search";
 import { showSnackBar } from "@redux/slices/global";
 import { getDateTime } from "@utils/date";
 
-
 const BodyHeader = lazy(() => import("@components/layout/header/bodyHeader"));
 const Table = lazy(() => import("@components/table"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -154,10 +153,10 @@ const MemberAccess = () => {
           Create
         </Button>
       </BodyHeader>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={searchValue}
           value={value}

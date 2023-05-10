@@ -1,6 +1,6 @@
 import React, { useEffect, lazy, useState } from "react";
 import { Button, Box, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -8,7 +8,6 @@ import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
-import { successMessage } from "@config/app-config";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -27,12 +26,12 @@ const Locations = () => {
     return () => {
       dispatch(locationsList());
     };
-  }, []); 
-  
+  }, []);
+
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     const onClickMethod = handleDialogCreateOpen;
-    const btnAttr = { title: locales[language].ADD_NEW_LOCATION , onClickMethod, isVisible: true };
+    const btnAttr = { title: locales[language].ADD_NEW_LOCATION, onClickMethod, isVisible: true };
     emitter.setHeaderButtonAttr(btnAttr);
   }, [language]);
 
@@ -68,15 +67,15 @@ const Locations = () => {
     }
   };
 
-  //TO CLICK ANY CELL TO OPEN DETAILS
+  // TO CLICK ANY CELL TO OPEN DETAILS
   const handleCellClick = (rowData) => {
     handleDialogDetailOpen();
     setLocationRowRecord(rowData);
   };
 
-  //SEARCH LOCATION
+  // SEARCH LOCATION
   const searchValue = (event) => {
-    const searchVal = event.target.value;   
+    const searchVal = event.target.value;
     setsearchedValue(event.target.value);
     if (searchVal === "") {
       setFilteredList(listData);
@@ -99,7 +98,7 @@ const Locations = () => {
     } else return listData.data;
   };
 
-  //DATA COLUMNS
+  // DATA COLUMNS
   const columns = [
     {
       field: "name",
@@ -170,7 +169,7 @@ const Locations = () => {
     }
   ];
 
-  //TO DELETE ROW DATA
+  // TO DELETE ROW DATA
   const deleteLocationRecord = (id) => {
     dispatch(deleteLocation(id))
       .unwrap()
@@ -199,11 +198,11 @@ const Locations = () => {
 
   return (
     <>
-         <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
           placeholder="Search"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label={locales[language].SEARCH}
           onChange={searchValue}
           InputProps={{
@@ -217,7 +216,12 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table labelRowsPerPage={"Per"} handleCellClick={handleCellClick} rows={locationsTableList()} columns={columns} />
+          <Table
+            labelRowsPerPage={"Per"}
+            handleCellClick={handleCellClick}
+            rows={locationsTableList()}
+            columns={columns}
+          />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpen} onClose={handleDialogCreateOpen} />
@@ -228,11 +232,11 @@ const Locations = () => {
         onClose={handleAlertDeleteOpen}
         btnTxt="Yes"
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
-      > 
+      >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-        {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_RECORD}
         </Box>
-      </ConfirmDialog> 
+      </ConfirmDialog>
     </>
   );
 };
