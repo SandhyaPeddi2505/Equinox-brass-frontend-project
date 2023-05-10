@@ -8,10 +8,9 @@ import { getUsers, deleteUser, createUser } from "@redux/slices/users";
 
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
-import { useSelector } from "react-redux";
 import { locales } from "@translations";
-const Table = lazy(() => import("./table"));
 import "./index.scss";
+const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
 const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
