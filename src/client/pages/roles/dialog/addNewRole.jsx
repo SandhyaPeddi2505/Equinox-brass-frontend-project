@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useSelector, useDispatch } from "react-redux";
@@ -6,14 +6,23 @@ import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleDat
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
 import SelectUnselectChips from "@components/selectUnselectChips";
-
+import { REGEX, errorMessage } from "@config/app-config";
 import { locales } from "@translations";
+
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const { open, closedialog } = props;
+  const { open, setopen } = props;
+  const [message, setMessage] = useState();
+
+  const closeDialog = () => {
+    setopen(false);
+    reset();
+    setMessage();
+  };
+
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
       roleName: "",
@@ -21,15 +30,14 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
+  var myData = [];
+  const handleSelectPermission1 = (obj) => {
+    myData = obj;
+  };
+
   const onSubmit = (data) => {
     if (myData.length === 0) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].ATLEAST_ONE_PERMISSION,
-          type: "error"
-        })
-      );
+      setMessage(true);
     } else {
       const rolesData = {
         ...data,
@@ -41,13 +49,18 @@ export default function AddNewRoleDialog(props) {
           dispatch(
             showSnackBar({
               open: true,
-              message: locales[language].ROLE.concat( " ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY ),
+              message: locales[language].ROLE.concat(
+                " ",
+                locales[language].CREATED,
+                " ",
+                locales[language].SUCCESSFULLY
+              ),
               type: "success"
             })
           );
           dispatch(getUserRolesData());
           reset();
-          closedialog();
+          closeDialog();
         })
         .catch((err) => {
           dispatch(
@@ -60,10 +73,6 @@ export default function AddNewRoleDialog(props) {
           dispatch(getUserRolesData());
         });
     }
-  };
-  var myData = [];
-  const handleSelectPermission1 = (obj) => {
-    myData = obj;
   };
 
   return (
@@ -90,6 +99,7 @@ export default function AddNewRoleDialog(props) {
                 variant="outlined"
                 fullWidth
                 sx={{ marginBottom: "12px" }}
+                pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
               />
             </Box>
             <Box sx={{ marginBottom: "15px" }}>
@@ -102,14 +112,22 @@ export default function AddNewRoleDialog(props) {
                 variant="outlined"
                 fullWidth
                 sx={{ marginTop: "12px" }}
+                pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
               />
             </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
-              {locales[language].ASSIGN_PERMISSIONS}
+                {locales[language].ASSIGN_PERMISSIONS}
               </Typography>
               <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
             </Box>
+            {message === true && myData.length === 0 ? (
+              <Typography variant="body2" sx={{ color: "red" }}>
+                {locales[language].ATLEAST_ONE_PERMISSION}
+              </Typography>
+            ) : (
+              ""
+            )}
             <SelectUnselectChips
               assignedText={locales[language].ASSIGN_PERMISSIONS}
               selectText={null}
@@ -123,7 +141,7 @@ export default function AddNewRoleDialog(props) {
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
             <Button
               autoFocus
-              onClick={closedialog}
+              onClick={closeDialog}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.main

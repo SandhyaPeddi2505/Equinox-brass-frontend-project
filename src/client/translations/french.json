@@ -14,14 +14,12 @@
   "REGISTER": "Enregistrer",
   "CANCEL": "Annuler",
   "FILTER": "Filtre",
-
   "ADDED": "Ajoutée",
   "UPDATED": "Mis à jour",
   "DELETED": "Supprimé",
   "SUCCESSFULLY": "Avec succès",
   "SEARCH": "Trouver",
   "YES": "Bien sûr",
-
   "NO_DATA": "Pas de données",
   "ROLES": "Les rôles",
   "ROLE": "Rôle",
@@ -76,12 +74,12 @@
   "MANAGER": "Directrice/Directeur",
   "PROFESSIONAL_INFORMATION": "Information professionnelle",
   "SEARCH_LOCATIONS": "Emplacements de recherche",
-  "SEARCH_EMPLOYEE_AND_ID":"Rechercher l'ID de l'employé, le nom",
+  "SEARCH_EMPLOYEE_AND_ID": "Rechercher l'ID de l'employé, le nom",
   "SERVICE_CREATED": "Service created Successfully",
-  "LOCATION_DEFAULT":"EMPLACEMENT PAR DÉFAUT",
-  "AVAILABILITY":"Disponibilité",
-  "TAX-GROUP":"Groupe fiscal",
-  "PRICE":"Prix",
-  "ACTIONS":"Actions",
-  "SELECT_TAXES":"sélectionnez Impôts"
+  "LOCATION_DEFAULT": "EMPLACEMENT PAR DÉFAUT",
+  "AVAILABILITY": "Disponibilité",
+  "TAX-GROUP": "Groupe fiscal",
+  "PRICE": "Prix",
+  "ACTIONS": "Actions",
+  "SELECT_TAXES": "sélectionnez Impôts"
 }
