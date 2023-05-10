@@ -85,7 +85,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item lg={7}>
+        <Grid item lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography variant="h6" sx={{ marginBottom: "24px" }}>
               {locales[language].SELECT_DATE}
@@ -168,7 +168,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            sx={{ width: 140, marginRight: "12px" }}
                           />
                         )}
                       />
@@ -193,7 +193,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            sx={{ width: 140, marginRight: "12px" }}
                           />
                         )}
                       />
@@ -236,9 +236,12 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             </Box>
           </form>
         </Grid>
-        <Grid item lg={5}>
-          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px" }}>
-            <DateCalendarNotes sx={{ width: "80%" }} locationId={1} />
+        <Grid item lg={6}>
+          <Paper
+            variant="outlined"
+            sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%", paddingRight: "8px" }}
+          >
+            <DateCalendarNotes sx={{ width: "50px" }} locationId={1} />
           </Paper>
         </Grid>
       </Grid>
