@@ -161,7 +161,7 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Box sx={{ m: 4 }}>
+      <Box sx={{ m: 0 }}>
         <Grid container direction="row" justifyContent="space-between" alignItems="center">
           <TextField
             size="small"

@@ -5,8 +5,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
+
 import SelectUnselectChips from "@components/selectUnselectChips";
-import { REGEX, errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 
 export default function AddNewRoleDialog(props) {
@@ -108,7 +109,7 @@ export default function AddNewRoleDialog(props) {
                 variant="outlined"
                 fullWidth
                 sx={{ marginBottom: "12px" }}
-                pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
               />
             </Box>
             <Box sx={{ marginBottom: "15px" }}>
