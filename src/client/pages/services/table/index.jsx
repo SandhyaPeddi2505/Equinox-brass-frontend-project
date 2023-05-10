@@ -65,7 +65,7 @@ const LocationGridTable = (props) => {
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
   const [defaultLocations, setDefaultLocations] = useState(locationDetailsData);
-
+  
   const myConstant = () => {
     setIsDefault(theme.palette.isLocationDefault);
   };
