@@ -4,7 +4,8 @@ import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { getUsers, deleteUser, createUser } from "@redux/slices/users";
+import { DisabledByDefaultRounded } from "@mui/icons-material";
+import { getUsers, deleteUser, updateUser } from "@redux/slices/users";
 import { Button } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { emitter } from "@utils/emitter";
@@ -29,8 +30,20 @@ const Users = () => {
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
-        setUserList(response);
+        setUserList(manageUsersData(response));
+        manageUsersData(response);
       });
+  };
+  const manageUsersData = (users) => {
+    const active = [];
+    const inActive = [];
+    users.length > 0 &&
+      users.map((user) => {
+        if (user.accessLocked) {
+          active.push(user);
+        } else inActive.push(user);
+      });
+    return active.concat(inActive);
   };
 
   useEffect(() => {
@@ -56,15 +69,48 @@ const Users = () => {
     }
   };
   const handleChange = (event) => {
-    console.log(event.target.id);
+    console.log(event.target.checked);
     const targetUser =
       userList.length > 0 &&
       userList.filter((user) => {
-        if (user.userId === event.target.id) {
+        if (String(user.userId) === String(event.target.id)) {
           return user;
         }
       });
-      console.log(targetUser);
+    const payload = {
+      applicationId: 1,
+      email: targetUser[0]?.email || "",
+      firstName: targetUser[0].firstName || "",
+      middleName: targetUser[0].middleName || "",
+      lastName: targetUser[0].lastName || "",
+      mobileNo: targetUser[0].mobileNo || "",
+      gender: targetUser[0].gender || "",
+      userId: targetUser[0].userId,
+      accessLocked: event?.target?.checked
+    };
+    dispatch(updateUser(payload))
+      .unwrap()
+      .then((response) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.userUpdated,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    console.log(payload, targetUser);
   };
   const columns = [
     {
@@ -138,7 +184,17 @@ const Users = () => {
       renderCell: (params) => {
         return (
           <Box>
-            <Checkbox defaultChecked={params.row.accessLocked} id={params.row.userId} onChange={handleChange} />
+            {params.row.accessLocked && (
+              <Checkbox defaultChecked={params.row.accessLocked} id={params.row.userId} onChange={handleChange} />
+            )}
+            {!params.row.accessLocked && (
+              <Checkbox
+                icon={<DisabledByDefaultRounded color="primary" />}
+                defaultChecked={params.row.accessLocked}
+                id={params.row.userId}
+                onChange={handleChange}
+              />
+            )}
           </Box>
         );
       }
@@ -167,13 +223,6 @@ const Users = () => {
     dispatch(deleteUser(String(userId)))
       .unwrap()
       .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.userDeleted,
-            type: "success"
-          })
-        );
         getUsersList();
         setDeleteOpen(!isDeleteOpen);
       })
@@ -248,18 +297,6 @@ const Users = () => {
   return (
     <>
       <Box display="flex" sx={{ justifyContent: "end" }}>
-        <Button
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText,
-            mb: 2,
-            mt: 4,
-            mr: 2
-          }}
-          onClick={setShowInactive}
-        >
-          Show Inactive Users
-        </Button>
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4 }}
@@ -273,6 +310,26 @@ const Users = () => {
             )
           }}
         />
+        <Button
+          sx={
+            !showInactiveUsers
+              ? {
+                  bgcolor: (theme) => theme.palette.info.main,
+                  color: (theme) => theme.palette.header.contrastText,
+                  mb: 2,
+                  mt: 4
+                }
+              : {
+                  border: 1,
+                  borderColor: "red",
+                  mb: 2,
+                  mt: 4
+                }
+          }
+          onClick={setShowInactive}
+        >
+          Show Inactive Users
+        </Button>
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
       <AddNewUserDialog
