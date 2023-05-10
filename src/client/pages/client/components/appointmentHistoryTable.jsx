@@ -216,80 +216,56 @@ const rows = [
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="EXPIRED" sx={ServiceStyles().expiredChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="EXPIRED" sx={ServiceStyles().expiredChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip
-      label="MEMBER"
-      sx={{ backgroundColor: "white", color: "blue", border: 1, borderColor: "blue", width: "100px" }}
-    ></Chip>
+    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
   )
 ];
 
