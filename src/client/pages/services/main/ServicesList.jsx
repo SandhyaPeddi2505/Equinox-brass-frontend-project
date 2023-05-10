@@ -46,9 +46,15 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
         <List>
           <Box sx={ServiceStyles().listItemParentBox}>
             <Typography sx={{ fontWeight: "bold" }}>{locales[language].SERVICES}</Typography>
-            <Link variant="body1" href="#">
-              <Badge badgeContent={servicesListData?.length || "0"} color="primary" />
-            </Link>
+            <Typography
+              sx={{
+                fontWeight: "400",
+                fontSize: "12px",
+                color: "#84858F"
+              }}
+            >
+              {servicesListData?.length || "0"}
+            </Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
