@@ -83,5 +83,14 @@
   "TAX-GROUP":"Groupe fiscal",
   "PRICE":"Prix",
   "ACTIONS":"Actions",
-  "SELECT_TAXES":"sélectionnez Impôts"
+  "SELECT_TAXES":"sélectionnez Impôts",
+  "SEARCH_SERVICES": "Search Services",
+  "NAME_REQUIRE": "Name is required",
+  "DESCRIPTION_REQUIRE": "Description is required",
+  "BASEPRICE_REQUIRE": "Base Price is required",
+  "PREPARATION_REQUIRE": "Preparation Time is required",
+  "DURATION_REQUIRE": "Preparation Time is required",
+  "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
+  "INSTRUCTION_REQUIRED": "Instructions is required",
+  "GROUP_REQUIRE": "Group is required"
 }
