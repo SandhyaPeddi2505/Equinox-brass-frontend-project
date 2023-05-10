@@ -97,7 +97,6 @@ const LocationGridTable = (props) => {
       return locationDetails;
     });
 
-    // setDropAvailability()
     setDefaultLocations(editLocationArray);
     setPrice("");
     setSelectedTaxes("");
@@ -164,7 +163,6 @@ const LocationGridTable = (props) => {
       });
   };
   const handlePriceChange = (event) => {
-    // setPrice(event.target.value);
     const regex = /^[0-9\b]+$/;
     if (event.target.value === "" || regex.test(event.target.value)) {
       setPrice(event.target.value);
@@ -298,12 +296,10 @@ const LocationGridTable = (props) => {
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
                   <FilledInput
-                    // id="filled-adornment-amount"
                     startAdornment={<InputAdornment position="start">$</InputAdornment>}
                     onChange={(e) => handlePriceChange(e)}
                     InputProps={{ inputProps: { min: 0 } }}
                     label={locales[language].PRICE}
-                    // size="small"
                     variant="outlined"
                     type="number"
                     value={textPrice}
