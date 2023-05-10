@@ -5,9 +5,22 @@
     "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
     "palette": {
       "mode": "light",
-      "primary": { "main": "#3f51b5", "contrastText": "#fff", "lightPurple": "#F3F1FC" },
-      "header": { "main": "#FFF", "contrastText": "#151734" },
-      "button": { "main": "#8C71DF", "contrastText": "#FFF", "active": "#F5F6FA" },
+      "primary": {
+        "main": "#3f51b5",
+        "contrastText": "#fff",
+        "lightPurple": "#F3F1FC"
+      },
+      "header": {
+        "main": "#FFF",
+        "contrastText": "#151734",
+        "titleColor": "#44455D"
+      },
+      "button": {
+        "main": "#8C71DF",
+        "contrastText": "#FFF",
+        "active": "#F5F6FA",
+        "backgroundFilterList": "#FFFFFF"
+      },
       "secondary": {
         "main": "rgba(116, 116, 116, 0.8)",
         "contrastText": "#A9B2BF",
@@ -31,11 +44,14 @@
       "error": {
         "main": "#EF4770",
         "contrastText": "#fff",
-        "lightRed": "#DF4970"
+        "lightRed": "#DF4970",
+        "deleteIcon":"#F14771"
       },
       "background": {
         "paper": "#FAFAFA",
-        "default": "#FFF"
+        "default": "#FFF",
+        "backgroundFilter": "#F5F6FA",
+        "filterColor": "#565656"
       },
       "chip": {
         "main": "#CCC",
