@@ -21,7 +21,7 @@ import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
 import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
 import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
-
+import clientDetails from "@redux/slices/client/details.slice"
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -44,6 +44,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,
   [REDUX_KEYS.SERVICES]: services,
+  clientDetails: clientDetails,
   ...cycleAndBookableReducers
 });
 

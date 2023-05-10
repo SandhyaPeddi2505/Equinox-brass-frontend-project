@@ -83,5 +83,7 @@
   "TAX-GROUP":"Groupe fiscal",
   "PRICE":"Prix",
   "ACTIONS":"Actions",
-  "SELECT_TAXES":"sélectionnez Impôts"
+  "SELECT_TAXES":"sélectionnez Impôts",
+  "DEFAULT_LOCATION":"Emplacement par défaut",
+  "EMPLOYEE_ID": "Identifiant de l'employé"
 }

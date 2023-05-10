@@ -272,3 +272,9 @@ export const TECHNICIANS = {
     return `${BASE_URI_LOCAL_TEST}/selectedService`;
   }
 };
+
+export const CLIENT = {
+  getClientsData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
+  }
+}
