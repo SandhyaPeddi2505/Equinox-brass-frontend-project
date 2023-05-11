@@ -98,7 +98,7 @@ export default function AddNewRoleDialog(props) {
   };
 
   return (
-    <div>
+    <>
       <Dialog fullWidth maxWidth="md" open={open} aria-labelledby="responsive-dialog-title">
         <Paper
           variant="outlined"
@@ -204,6 +204,6 @@ export default function AddNewRoleDialog(props) {
           </form>
         </Paper>
       </Dialog>
-    </div>
+    </>
   );
 }

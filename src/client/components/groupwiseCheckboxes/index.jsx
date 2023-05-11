@@ -28,7 +28,7 @@ import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  
+
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -142,23 +142,38 @@ const GroupwiseCheckbox = (props) => {
 
   const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
 
+  useEffect(() => {
+    console.log("checkedItems", checkedItems);
+  }, [checkedItems]);
+
   const handleFilterItemChecked = (chkID) => {
     console.log("🖖 ~ file: index.jsx:146 ~ handleFilterItemChecked ~ chkID:", chkID);
-    
+
     setEditState(true);
-    setCheckedItems((cts) => {
-      if (!cts.includes(chkID)) return [...cts, chkID];
-      else {
-        const cID = cts.indexOf(chkID);
-        if (cID > -1) cts.splice(cID, 1);
-        return [...cts];
-      }
-    });
+
+    if (!checkedItems.includes(chkID)) {
+      setCheckedItems([...checkedItems, chkID]);
+    } else {
+      const cID = checkedItems.indexOf(chkID);
+      if (cID > -1) checkedItems.splice(cID, 1);
+      setCheckedItems([...checkedItems]);
+    }
+
+    // setCheckedItems((cts) => {
+    //   console.log("cts", cts);
+    //   if (!cts.includes(chkID)) return [...cts, chkID];
+    //   else {
+    //     const cID = cts.indexOf(chkID);
+    //     if (cID > -1) cts.splice(cID, 1);
+    //     console.log("🖖 ~ file: index.jsx:159 ~ setCheckedItems ~ cts:", cID, cts);
+    //     return [...cts];
+    //   }
+    // });
   };
 
-  useEffect(() => {
-    handleSave()
-  }, [checkedItems])
+  // useEffect(() => {
+  //   handleSave()
+  // }, [checkedItems])
 
   // SAVE CHANGES CLICKED
   const handleSave = () => {
@@ -170,7 +185,7 @@ const GroupwiseCheckbox = (props) => {
       <Box>
         <Grid container direction="row" justifyContent="space-between" alignItems="center">
           <TextField
-            size="large"
+            size="small"
             placeholder={locales[language].SEARCH}
             sx={{ justifyContent: "end" }}
             label={locales[language].SEARCH}

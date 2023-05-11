@@ -21,6 +21,7 @@ import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
+import { size } from "lodash";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -31,6 +32,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  console.log("🖖 ~ file: ServiceMeta.jsx:35 ~ ServiceMeta ~ serviceDetails:", serviceDetails, selectedService);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
@@ -43,6 +45,11 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   };
 
   const saveAddOnsData = (data) => {
+    // IF NO ANY SERVICE SELECTED, SHOW ALERT
+    if (!size(data)) {
+      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
+      return;
+    }
     // dispatch(addServicesData(data))
     dispatch(addServicesData(data))
       .unwrap()
@@ -95,7 +102,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
-            {serviceDetails?.name}
+            {/* {`${serviceDetails?.name}-  */}
+            {selectedService?.name}
             <Chip label={serviceDetails?.serviceType} sx={{ ml: 1 }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
@@ -134,7 +142,10 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
           </Box>
         </Box>
         <Box sx={ServiceStyles().listItemParentBox}>
-          <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
+          <Typography sx={{ fontSize: "12px" }}>
+            {/* {serviceDetails?.description} */}
+            {selectedService?.description}
+          </Typography>
         </Box>
         <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
           <TabContext value={activeTab}>
@@ -168,6 +179,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 type="addOn"
                 currentDataID={3}
                 selectedDataIDs={[8, 10]}
+                editable={true}
               />
             </TabPanel>
             <TabPanel value={4}>
@@ -177,6 +189,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 type="regular"
                 currentDataID={1}
                 selectedDataIDs={[9]}
+                editable={true}
               />
             </TabPanel>
           </TabContext>
