@@ -1,13 +1,20 @@
-import React, { useEffect, lazy, useState } from "react";
-import { Box, Chip, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
+import "./index.scss";
+
+import { ACTION_OPTIONS, REDUX_KEYS, successMessage } from "@config/app-config";
+import { Box, Checkbox, Chip, TextField } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { getUsers, deleteUser, createUser } from "@redux/slices/users";
 import { Button } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
+import { DisabledByDefaultRounded } from "@mui/icons-material";
+import InputAdornment from "@mui/material/InputAdornment";
+import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -15,6 +22,8 @@ const EditUserDialog = lazy(() => import("./dialog/editUserDetails"));
 const DialogBox = lazy(() => import("./dialog/userDetails"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 const Users = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [userList, setUserList] = useState([]);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
@@ -22,14 +31,27 @@ const Users = () => {
   const [openCreate, setOpenCreate] = useState(false);
   const [filteredList, setFilteredList] = useState(userList);
   const [searchedValue, setsearchedValue] = useState("");
-  const [isEdit, setIsEdit]=useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  const [showInactiveUsers, setShow] = useState(false);
   const dispatch = useDispatch();
   const getUsersList = () => {
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
-        setUserList(response);
+        setUserList(manageUsersData(response));
+        manageUsersData(response);
       });
+  };
+  const manageUsersData = (users) => {
+    const active = [];
+    const inActive = [];
+    users.length > 0 &&
+      users.map((user) => {
+        if (user.accessLocked) {
+          active.push(user);
+        } else inActive.push(user);
+      });
+    return active.concat(inActive);
   };
 
   useEffect(() => {
@@ -50,14 +72,56 @@ const Users = () => {
     setDetailsOpen(false);
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
-    } else if (option === ACTION_OPTIONS.EDIT){
+    } else if (option === ACTION_OPTIONS.EDIT) {
       setIsEdit(!isEdit);
     }
+  };
+  const handleChange = (event) => {
+    const targetUser =
+      userList.length > 0 &&
+      userList.filter((user) => {
+        if (String(user.userId) === String(event.target.id)) {
+          return user;
+        }
+      });
+    const payload = {
+      applicationId: 1,
+      email: targetUser[0]?.email || "",
+      firstName: targetUser[0].firstName || "",
+      middleName: targetUser[0].middleName || "",
+      lastName: targetUser[0].lastName || "",
+      mobileNo: targetUser[0].mobileNo || "",
+      gender: targetUser[0].gender || "",
+      userId: targetUser[0].userId,
+      accessLocked: event?.target?.checked
+    };
+    dispatch(updateUser(payload))
+      .unwrap()
+      .then((response) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.userUpdated,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
   const columns = [
     {
       field: "userId",
-      headerName: "User ID",
+      headerName: locales[language].USER_ID,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -65,7 +129,7 @@ const Users = () => {
     },
     {
       field: "firstName",
-      headerName: "First Name",
+      headerName: locales[language].FIRST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -73,7 +137,7 @@ const Users = () => {
     },
     {
       field: "lastName",
-      headerName: "Last Name",
+      headerName: locales[language].LAST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -81,7 +145,7 @@ const Users = () => {
     },
     {
       field: "email",
-      headerName: "Email",
+      headerName: locales[language].EMAIL,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -89,7 +153,7 @@ const Users = () => {
     },
     {
       field: "locations",
-      headerName: "Locations",
+      headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -98,7 +162,7 @@ const Users = () => {
         const locations = params?.row?.locations;
         return (
           <>
-            {locations?.length > 0 && (
+            {locations?.length > 0 ? (
               <Box>
                 {locations?.slice(0, 2).map((location, index) => {
                   return (
@@ -110,6 +174,8 @@ const Users = () => {
                 })}
                 <span>{`+${locations?.length - 2}`}</span>
               </Box>
+            ) : (
+              "--"
             )}
           </>
         );
@@ -117,32 +183,28 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: "Status",
-      width: 144,
+      headerName: locales[language].STATUS,
+      width: 100,
       headerAlign: "left",
       align: "left",
       renderCell: (params) => {
         return (
           <Box>
-            {!params.row.accessLocked ? (
-              <Chip
-                label="INACTIVE"
-                sx={{
-                  borderColor: (theme) => theme.palette.error.main,
-                  border: 1,
-                  color: (theme) => theme.palette.error.main,
-                  backgroundColor: (theme) => theme.palette.error.contrastText
-                }}
+            {params.row.accessLocked && (
+              <Checkbox
+                defaultChecked={params.row.accessLocked}
+                id={params.row.userId}
+                onChange={handleChange}
+                sx={UserStyles().activeCheckBox}
               />
-            ) : (
-              <Chip
-                label="ACTIVE"
-                sx={{
-                  borderColor: (theme) => theme.palette.success.main,
-                  border: 1,
-                  color: (theme) => theme.palette.success.main,
-                  backgroundColor: (theme) => theme.palette.error.contrastText
-                }}
+            )}
+            {!params.row.accessLocked && (
+              <Checkbox
+                icon={<DisabledByDefaultRounded />}
+                defaultChecked={params.row.accessLocked}
+                id={params.row.userId}
+                onChange={handleChange}
+                sx={UserStyles().inActiveCheckBox}
               />
             )}
           </Box>
@@ -153,7 +215,7 @@ const Users = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: "Actions",
+      headerName: locales[language].ACTIONS,
       width: 120,
       renderCell: (params) => {
         return (
@@ -173,13 +235,6 @@ const Users = () => {
     dispatch(deleteUser(String(userId)))
       .unwrap()
       .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.userDeleted,
-            type: "success"
-          })
-        );
         getUsersList();
         setDeleteOpen(!isDeleteOpen);
       })
@@ -196,7 +251,7 @@ const Users = () => {
   };
 
   const viewDetails = (event, rowData) => {
-    if (event.field !== "actions") {
+    if (event.field !== "actions" && event.field !== "accessLocked") {
       setRowRecord(event.row);
       setDetailsOpen(!isDetailsDialogOpen);
     }
@@ -210,9 +265,9 @@ const Users = () => {
   const handleCreate = () => {
     setOpenCreate(!openCreate);
   };
-  const closeEdit = () =>{
+  const closeEdit = () => {
     setIsEdit(!isEdit);
-  }
+  };
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
@@ -232,18 +287,31 @@ const Users = () => {
     setFilteredList(filterBySearch);
   };
   const usersList = () => {
+    let list = [];
     if (filteredList.length > 0) {
-      return filteredList;
+      list = filteredList;
     } else if (searchedValue !== "" && filteredList.length < 1) {
-      return [];
-    } else return userList;
+      list = [];
+    } else list = userList;
+    if (showInactiveUsers) {
+      return list;
+    } else if (!showInactiveUsers && list.length > 0) {
+      return list.filter((item) => {
+        if (item.accessLocked) {
+          return item;
+        }
+      });
+    }
+  };
+  const setShowInactive = () => {
+    setShow(!showInactiveUsers);
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "space-between" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4 }}
+          sx={{ mb: 2, mt: 4, width: "299px" }}
           label="Search"
           onChange={searchValue}
           InputProps={{
@@ -254,9 +322,39 @@ const Users = () => {
             )
           }}
         />
+        <Button
+          sx={
+            !showInactiveUsers
+              ? {
+                  backgroundColor: (theme) => theme.palette.button.active,
+                  color: (theme) => theme.palette.dark.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
+                }
+              : {
+                  border: 1,
+                  borderColor: (theme) => theme.palette.primary.main,
+                  height: "80%",
+                  mt: 5,
+                  padding: 1,
+                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
+                }
+          }
+          onClick={setShowInactive}
+        >
+          Show Inactive Users
+        </Button>
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
-      <AddNewUserDialog data={rowRecord} setRowRecord={setRowRecord} open={openCreate} close={handleCreate} getUsersList={getUsersList} />
+      <AddNewUserDialog
+        data={rowRecord}
+        setRowRecord={setRowRecord}
+        open={openCreate}
+        close={handleCreate}
+        getUsersList={getUsersList}
+      />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={closeDialog}

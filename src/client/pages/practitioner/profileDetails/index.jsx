@@ -141,6 +141,9 @@ const PractitionerEdit = () => {
   }
 
   const getLocation = (e) => {
+    if (employeeDetails === true) {
+      setEmployeeDetails(!employeeDetails);
+    }
     setSelectedLocation(e.target.id);
   };
   const openEmployeeDetails = () => {
@@ -210,6 +213,7 @@ const PractitionerEdit = () => {
           </Box>
 
           <Paper
+            variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",
@@ -311,9 +315,17 @@ const PractitionerEdit = () => {
                 <Box sx={{ width: "100%" }}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
-                      <Tab label="Services" {...a11yProps(0)} />
-                      <Tab label="Standard Availability" {...a11yProps(1)} />
-                      <Tab label="Custom Availability" {...a11yProps(2)} />
+                      <Tab label="Services" {...a11yProps(0)} sx={{ paddingLeft: "0", alignItems: "start" }} />
+                      <Tab
+                        label="Standard Availability"
+                        {...a11yProps(1)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
+                      <Tab
+                        label="Custom Availability"
+                        {...a11yProps(2)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>

@@ -1,0 +1,77 @@
+const RolesStyles = () => {
+  const borderColor = (theme) => theme.palette.button.main;
+  const bgcolor = (theme) => theme.palette.button.contrastText;
+  const color = (theme) => theme.palette.button.main;
+  const backgroundColor = (theme) => theme.palette.primary.contrastText;
+
+  const rolesPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "500px",
+    overflowY: "auto"
+  };
+
+  const rolesBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    paddingBottom: "8px",
+    marginTop: "15px"
+  };
+
+  const rolesTypography = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "bold",
+    paddingLeft: "24px"
+  };
+
+  const rolesTextField = {
+    marginLeft: "15px",
+    maxWidth: { lg: "314px", md: "50px", sm: "50px" },
+    marginRight: "auto",
+    marginTop: "12px"
+  };
+
+  const rolesList = {
+    display: "flex",
+    justifyContent: "space-around",
+    marginLeft: "20px",
+    width: "300px",
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    height: "60px",
+    fontWeight: "600",
+    color: (theme) => theme.palette.secondary.main,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.background.paper,
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main
+    }
+  };
+
+  const rolesPaperGrid = {
+    padding: "24px",
+    height: "100%",
+    maxHeight: "500px",
+    overflowY: "auto",
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+
+  const badgeStyle = {
+    color: (theme) => theme.palette.secondary.grey,
+    marginRight: "18px",
+    marginTop: "4px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+
+  return {
+    rolesPaper,
+    rolesBox,
+    rolesTypography,
+    rolesTextField,
+    rolesList,
+    rolesPaperGrid,
+    badgeStyle
+  };
+};
+
+export default RolesStyles;

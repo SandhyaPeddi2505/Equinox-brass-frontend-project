@@ -1,0 +1,39 @@
+[
+  {
+    "id": 4,
+    "roleName": "Admin Role 2.1",
+    "roleDescription": "Admin Role Description",
+    "accessIds": [
+      {
+        "key": 11,
+        "value": "Hotel"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "roleName": "Provider Desc",
+    "roleDescription": "AAA",
+    "accessIds": [
+      {
+        "key": 11,
+        "value": "Hotel"
+      },
+      {
+        "key": 14,
+        "value": "Gymnastics"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "roleName": "Admin Role 2",
+    "roleDescription": "Admin Role Description Changed",
+    "accessIds": [
+      {
+        "key": 12,
+        "value": "Spa"
+      }
+    ]
+  }
+]
