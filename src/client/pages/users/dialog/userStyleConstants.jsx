@@ -28,7 +28,8 @@ const UserStyles = () => {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    marginRight: "16px"
   };
   const locationDetailData = {
     color: "#44455D",
