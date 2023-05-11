@@ -115,7 +115,8 @@ export const LOCATION_TAX = {
 };
 export const LOCATION_DETAILS = {
   fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
+  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
 };
 
 export const SAMPLE_CRUD = {
