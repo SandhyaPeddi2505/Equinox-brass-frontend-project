@@ -5,7 +5,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
-import { Paper, Typography, Divider, Grid } from "@mui/material";
+import { Paper, Typography, Divider, Grid, Box } from "@mui/material";
 import map from "lodash.map";
 import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
@@ -144,21 +144,37 @@ export default function DateCalendarNotes({ locationId }) {
           onChange={(newValue) => handleDateClick(newValue)}
         />
       </LocalizationProvider>
-      <Paper variant="outlined" sx={{ padding: 1, margin: "16px" }}>
-        <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
+      <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
+        <Box sx={{ display: "flex" }}>
+          <Badge
+            color="primary"
+            variant="dot"
+            anchorOrigin={{
+              vertical: "center",
+              horizontal: "center"
+            }}
+            sx={{ marginRight: "12px" }}
+          ></Badge>
+          <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
+        </Box>
+
         <Divider sx={{ mt: 1, mb: 1 }} />
-        <Grid container>
-          <Grid item lg={6}>
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography sx={styleData.calendarnotesTitle}>
             {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
-          </Grid>
-          <Grid item lg={6}>
+          </Typography>
+          <Typography sx={styleData.calendarnotesSubtitle}>
             {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
-          </Grid>
+          </Typography>
+        </Box>
+        <Box sx={{ display: "flex" }}>
+          <Typography sx={styleData.calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
+          <Typography sx={styleData.calendarnotesSubtitle}>{note || ""}</Typography>
+        </Box>
+        <Grid container>
+          <Grid item lg={6}></Grid>
           <Grid item lg={6}>
-            {note ? locales[language].NOTES : ""}
-          </Grid>
-          <Grid item lg={6}>
-            <Typography sx={{ fontWeight: "500" }}>{note || ""}</Typography>
+            <Typography sx={{ fontWeight: "500" }}></Typography>
           </Grid>
         </Grid>
       </Paper>

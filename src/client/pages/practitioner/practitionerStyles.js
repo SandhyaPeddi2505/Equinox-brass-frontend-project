@@ -1,3 +1,5 @@
+import theme from "../../theme";
+
 export const styleData = {
   searchItems: {
     paddingLeft: "0",
@@ -10,6 +12,30 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "700"
+  },
+  dayoffPaper: {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
+    padding: "11px 24px",
+    width: "170px",
+    marginBottom: "28px"
+  },
+  dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
+  calendarnotesTitle: {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingRight: "12px"
+  },
+  calendarnotesSubtitle: {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.darkBlue
+  },
+  customAvaiablityTitles: {
+    color: "#232429",
+    marginBottom: "24px",
+    fontWeight: "700",
+    fontSize: "14px"
   },
   profileDataLabel: {
     marginBottom: "6px",
@@ -50,7 +76,10 @@ export const styleData = {
     width: 140,
     marginRight: "12px",
     "& .MuiFormHelperText-root": {
-      textAlign: "right"
+      textAlign: "right",
+      fontWeight: "400",
+      fontSize: "12px",
+      color: (theme) => theme.palette.header.titleColor
     }
   },
   paperForDateCalender: {

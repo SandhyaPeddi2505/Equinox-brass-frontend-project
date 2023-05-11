@@ -106,9 +106,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
       <Grid container spacing={2}>
         <Grid item lg={7}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <Typography variant="h6" sx={{ marginBottom: "24px" }}>
-              {locales[language].SELECT_DATE}
-            </Typography>
+            <Typography sx={styleData.customAvaiablityTitles}>{locales[language].SELECT_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
               <Controller
                 name={"fromDate"}
@@ -145,27 +143,30 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                 )}
               />
             </Box>
+            <Paper elevation={0} sx={styleData.dayoffPaper}>
+              <Controller
+                sx={styleData.dayoffText}
+                name={"isDayOff"}
+                control={control}
+                render={({ field: { onChange, value }, fieldState: { error } }) => (
+                  <>
+                    Day off
+                    <Switch
+                      label={locales[language].DAY_OFF}
+                      sx={{ width: 50, marginRight: "12px" }}
+                      onChange={(event) => {
+                        onChange(event);
+                        setDayOff(!isDayOff);
+                      }}
+                    />
+                  </>
+                )}
+              />
+            </Paper>
 
-            <Controller
-              name={"isDayOff"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <>
-                  Day off
-                  <Switch
-                    label={locales[language].DAY_OFF}
-                    sx={{ width: 50, marginRight: "12px" }}
-                    onChange={(event) => {
-                      onChange(event);
-                      setDayOff(!isDayOff);
-                    }}
-                  />
-                </>
-              )}
-            />
             {!isDayOff && (
               <>
-                <Typography variant="h6" sx={{ marginBottom: "24px" }}>
+                <Typography sx={styleData.customAvaiablityTitles}>
                   {locales[language].ENTER_AVAILABILITY_TIME}
                 </Typography>
                 <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -225,7 +226,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <TextFieldInput type={"text"} id={"note"} label={"Note"} control={control} />
+                <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
             <Box sx={{ display: "flex", justifyContent: "end", marginBottom: "24px" }}>
