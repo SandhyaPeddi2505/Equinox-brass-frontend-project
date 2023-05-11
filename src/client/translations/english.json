@@ -100,5 +100,8 @@
  "SERVICES": "Services",
  "SEARCH_SERVICES": "Search Services",
  "ADD_SERVICE": "Add Service",
- "DEFAULT_LOCATION": "Default Location"
+ "DEFAULT_LOCATION": "Default Location",
+
+ "PERSONAL_ADDRESS": "Personal Address",
+ "ZIP_CODE": "Zip Code"
 }
