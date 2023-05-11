@@ -3,7 +3,7 @@ module.exports = {
   MOCK_MODE: "success", // success | failure | false
   MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
   REGEX: {
-    ALPHABATES: /^[a-zA-Z]*$/,
+    ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
