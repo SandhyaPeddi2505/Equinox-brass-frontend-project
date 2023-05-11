@@ -2,15 +2,15 @@ import * as React from "react";
 import { Dialog, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Stepper from "@components/stepper";
+import dialogStyle from "../cssConstants";
 import { useDispatch } from "react-redux";
-import UserStyles from "./userStyleConstants";
 import { createUser, getUsers } from "@redux/slices/users";
 import { errorMessage } from "@config/app-config";
-import dialogStyle from "../cssConstants";
+import UserStyles from "./userStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
-import { useForm, Controller } from "react-hook-form";
 import UserLocations from "./userLocations";
+import { useForm, Controller } from "react-hook-form";
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -27,11 +27,10 @@ export default function AddNewUserDialog(props) {
     reset,
     formState: { errors }
   } = useForm();
+  const onError = () => {};
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
-  console.log(errors);
-  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -58,6 +57,7 @@ export default function AddNewUserDialog(props) {
         <AddNewUserForm
           handleClose={handleClose}
           close={props.close}
+          handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
           setUserData={setUserData}
           onSubmit={onSubmit}
@@ -96,23 +96,21 @@ export default function AddNewUserDialog(props) {
   ];
 
   return (
-    <div>
-      <Dialog
-        fullWidth
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
-        open={props.open}
-        onClose={handleClose}
-        aria-labelledby="responsive-dialog-title"
-      >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit, onError)}
-          module="user"
-          buttonType="submit"
-        />
-      </Dialog>
-    </div>
+    <Dialog
+      fullWidth
+      maxWidth={dialogStyle().dialogBoxMaxWidth}
+      PaperProps={dialogStyle().dialogBoxPaperProps}
+      open={props.open}
+      onClose={handleClose}
+      aria-labelledby="responsive-dialog-title"
+    >
+      <Stepper
+        stepDefinations={stepDefinations}
+        handleClose={handleClose}
+        savePersonalDetails={handleSubmit(onSubmit, onError)}
+        module="user"
+        buttonType="submit"
+      />
+    </Dialog>
   );
 }
