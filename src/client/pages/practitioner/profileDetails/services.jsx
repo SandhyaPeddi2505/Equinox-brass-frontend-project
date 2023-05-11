@@ -74,7 +74,7 @@ const PractitionerServices = (props) => {
   };
   return (
     selectedIds.length > 0 && (
-      <GroupwiseCheckBoxes saveCheckBoxData={saveCompleData} type="all" selectedDataIDs={selectedIds} />
+      <GroupwiseCheckBoxes saveCheckBoxData={saveCompleData} type="all"  editable={true} selectedDataIDs={selectedIds} />
     )
   );
 };

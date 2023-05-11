@@ -127,9 +127,9 @@ export default function profile() {
                     <Typography>{locales[language].PERSONAL_INFORMATION}</Typography>
                   </Box>
                 </Grid>
-                <Grid item lg={6}>
+                <Grid item lg={3}>
                   <Controller
-                    name="technicianName"
+                    name="name"
                     control={control}
                     rules={{
                       required: errorMessage.Required
@@ -142,15 +142,15 @@ export default function profile() {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.technicianName}
-                        helperText={errors.technicianName ? errors.technicianName.message : null}
+                        error={!!errors.name}
+                        helperText={errors.name ? errors.name.message : null}
                       />
                     )}
                   />
                 </Grid>
-                <Grid item lg={6}>
+                <Grid item lg={3}>
                   <Controller
-                    name="technicianLastName"
+                    name="lastName"
                     control={control}
                     rules={{
                       required: errorMessage.Required
@@ -163,13 +163,13 @@ export default function profile() {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.technicianLastName}
-                        helperText={errors.technicianLastName ? errors.technicianLastName.message : null}
+                        error={!!errors.lastName}
+                        helperText={errors.lastName ? errors.lastName.message : null}
                       />
                     )}
                   />
                 </Grid>
-                <Grid item lg={6}>
+                <Grid item lg={3}>
                   <Controller
                     name="defaultLocation"
                     control={control}
@@ -190,7 +190,7 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={3}>
                   <Controller
                     name="phone"
                     control={control}
@@ -212,7 +212,7 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={3}>
                   <Controller
                     name="alternatePhone"
                     control={control}
@@ -234,7 +234,7 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                <Grid item lg={6}>
+                <Grid item lg={3}>
                   <Controller
                     name="email"
                     control={control}
@@ -256,7 +256,7 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                <Grid item lg={6}>
+                <Grid item lg={3}>
                   <Controller
                     name="alternateEmail"
                     control={control}
@@ -278,7 +278,29 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={3}>
+                  <Controller
+                    name="dob"
+                    control={control}
+                    rules={{
+                      required: errorMessage.Required,
+                      pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label={locales[language].DOB}
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.dob}
+                        helperText={errors.dob ? errors.dob.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
                   <Controller
                     name="gender"
                     control={control}
@@ -306,18 +328,9 @@ export default function profile() {
                     )}
                   />
                 </Grid>
-                
-                <Grid item lg={12}>
-                  <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                    <BusinessCenterOutlined />
-                    <Typography>
-                      {locales[language].PROFESSIONAL_INFORMATION}
-                    </Typography>
-                  </Box>
-                </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={9}>
                   <Controller
-                    name="joiningDate"
+                    name="personalAddress"
                     control={control}
                     rules={{
                       required: errorMessage.Required
@@ -326,19 +339,19 @@ export default function profile() {
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label={locales[language].JOINING_DATE}
+                        label={locales[language].PERSONAL_ADDRESS}
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.joiningDate}
-                        helperText={errors.joiningDate ? errors.joiningDate.message : null}
+                        error={!!errors.personalAddress}
+                        helperText={errors.personalAddress ? errors.personalAddress.message : null}
                       />
                     )}
                   />
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={3}>
                   <Controller
-                    name="licence"
+                    name="country"
                     control={control}
                     rules={{
                       required: errorMessage.Required
@@ -347,19 +360,19 @@ export default function profile() {
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label={locales[language].LICENCE}
+                        label={locales[language].COUNTRY}
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.licence}
-                        helperText={errors.licence ? errors.licence.message : null}
+                        error={!!errors.country}
+                        helperText={errors.country ? errors.country.message : null}
                       />
                     )}
                   />
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={3}>
                   <Controller
-                    name="manager"
+                    name="state"
                     control={control}
                     rules={{
                       required: errorMessage.Required
@@ -368,12 +381,54 @@ export default function profile() {
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label={locales[language].MANAGER}
+                        label={locales[language].STATE}
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.manager}
-                        helperText={errors.manager ? errors.manager.message : null}
+                        error={!!errors.state}
+                        helperText={errors.state ? errors.state.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="city"
+                    control={control}
+                    rules={{
+                      required: errorMessage.Required
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label={locales[language].CITY}
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.city}
+                        helperText={errors.city ? errors.city.message : null}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="zipCode"
+                    control={control}
+                    rules={{
+                      required: errorMessage.Required
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label={locales[language].ZIP_CODE}
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.zipCode}
+                        helperText={errors.zipCode ? errors.zipCode.message : null}
                       />
                     )}
                   />

@@ -8,7 +8,7 @@ import ClientPreferences from "./main/preferences";
 import ClientStyles from "../client/main/ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
-import Profile from "./main/profile";
+import Profile from "./main/profileComponent/index";
 import { REDUX_KEYS } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
