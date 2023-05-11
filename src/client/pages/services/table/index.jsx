@@ -303,7 +303,7 @@ const LocationGridTable = (props) => {
                 <Box>
                   <FilledInput
                   sx={ServiceStyles().priceStyle}
-                    startAdornment={<AttachMoneyIcon sx={{ color: '#737485', height: "15px", left: "30px" }}></AttachMoneyIcon>}
+                    startAdornment={<AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>}
                     onChange={(e) => handlePriceChange(e)}
                     InputProps={{ inputProps: { min: 0 } }}
                     label={locales[language].PRICE}

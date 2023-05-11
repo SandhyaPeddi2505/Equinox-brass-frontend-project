@@ -164,7 +164,9 @@ const ServiceStyles = () => {
   {paddingTop: "6px"}
   const priceStyleTypographyDoller =
   { color: '#737485', height: "15px" }
-
+  const StyleTypographyDoller =
+  { color: '#737485', height: "15px", left: "30px" }
+ 
 
   return {
     servicePaper,
@@ -197,7 +199,8 @@ const ServiceStyles = () => {
     priceStyle,
     priceStyleTypography,
     priceStyleTypographyDoller,
-    stdAvailablityData
+    stdAvailablityData,
+    StyleTypographyDoller
   };
 };
 
