@@ -55,7 +55,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
     } else {
       setEndTimeLower(false);
       if (!isNaN(hours)) {
-        setCalculatedHours("Total " + hours + "h " + minutes + "mm");
+        setCalculatedHours("Total:  " + hours + "h " + minutes + "mm");
       }
     }
   };
@@ -104,7 +104,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item lg={7}>
+        <Grid item xl={6} lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].SELECT_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -116,7 +116,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].START_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={{
+                        width: 220,
+                        marginRight: "12px",
+                        svg: { color: "#8C71DF" }
+                      }}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -133,7 +137,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -258,7 +262,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             </Box>
           </form>
         </Grid>
-        <Grid item lg={5}>
+        <Grid item xl={6} lg={6}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
             <DateCalendarNotes locationId={1} />
           </Paper>
