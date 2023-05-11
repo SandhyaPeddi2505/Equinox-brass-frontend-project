@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import TuneIcon from "@mui/icons-material/Tune";
 import SearchIcon from "@mui/icons-material/Search";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { REDUX_KEYS } from "@config/app-config";
 
 import CommonStyleConstants from "../CommonStyleConstants";
@@ -161,9 +162,9 @@ const GroupwiseCheckbox = (props) => {
   return (
     <>
       <Box sx={{ m: 4 }}>
-        <Grid container direction="row" justifyContent="space-between" alignItems="center">
+        <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
-            size="small"
+            size="large"
             placeholder={locales[language].SEARCH}
             sx={{ justifyContent: "end" }}
             label={locales[language].SEARCH}
@@ -179,14 +180,25 @@ const GroupwiseCheckbox = (props) => {
 
           <Button
             id="basic-button"
-            variant="outlined"
+            size="medium"
             aria-controls={filterVisibleState ? "basic-menu" : undefined}
             aria-haspopup="true"
             aria-expanded={filterVisibleState ? "true" : undefined}
+            sx={{
+              backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+              color: (theme) => theme.palette.background.filterColor,
+              width: "145px",
+              height: "38px",
+              justifyContent: "space-between",
+              alignItems: "center",
+              textTransform: "capitalize"
+            }}
             onClick={showHideFilter}
           >
-            {locales[language].FILTER} <TuneIcon sx={{ ml: 2 }} />
+            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
           </Button>
+
           <Menu
             id="basic-menu"
             anchorEl={anchorEl}
@@ -199,14 +211,15 @@ const GroupwiseCheckbox = (props) => {
             {!isEmpty(checkBoxDataListInit) &&
               checkBoxDataListInit.map(({ id, groupName }) => {
                 return (
-                  <MenuItem key={id} onClick={() => showHideFilterCheckBoxClick(id)}>
+                  <MenuItem
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+                    }}
+                    key={id}
+                    onClick={() => showHideFilterCheckBoxClick(id)}
+                  >
                     <Checkbox
-                      sx={{
-                        borderRadius: 0,
-                        color: "#E4E4E4",
-
-                        "&.Mui-checked": { color: "#8C71DF" }
-                      }}
+                      sx={{ borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } }}
                       checked={selectedCheckBoxIDs.includes(id)}
                     />
                     {groupName}
@@ -281,8 +294,6 @@ const GroupwiseCheckbox = (props) => {
                 {locales[language].CANCEL}
               </Button>
               <Button
-                color="info"
-                variant="outlined"
                 onClick={() => handleSave()}
                 sx={{
                   bgcolor: (theme) => theme.palette.button.main,

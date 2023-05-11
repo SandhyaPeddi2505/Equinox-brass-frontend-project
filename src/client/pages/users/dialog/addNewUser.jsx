@@ -1,10 +1,12 @@
 import * as React from "react";
 
+import { Box, Dialog, DialogContent, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { Dialog, DialogContent, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { createUser, getUsers } from "@redux/slices/users";
 
 import Stepper from "@components/stepper";
+import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
@@ -31,6 +33,8 @@ export default function AddNewUserDialog(props) {
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
+  console.log(errors);
+  const onError = () => {};
   const onSubmit = (data) => {
     console.log(data);
     const payload = {
@@ -58,7 +62,6 @@ export default function AddNewUserDialog(props) {
         <AddNewUserForm
           handleClose={handleClose}
           close={props.close}
-          handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
           setUserData={setUserData}
           onSubmit={onSubmit}
@@ -73,13 +76,24 @@ export default function AddNewUserDialog(props) {
       caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
-          <Typography variant="h6">
-            {userData?.firstName} {""}
-            {userData?.lastName}
-          </Typography>
-          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations />
         </>
       )
     }
@@ -98,8 +112,9 @@ export default function AddNewUserDialog(props) {
         <Stepper
           stepDefinations={stepDefinations}
           handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit)}
+          savePersonalDetails={handleSubmit(onSubmit, onError)}
           module="user"
+          buttonType="submit"
         />
       </Dialog>
     </div>

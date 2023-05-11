@@ -1,9 +1,11 @@
 import * as React from "react";
 
+import { Box, Dialog, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { Dialog, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
 
 import Stepper from "@components/stepper";
+import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
@@ -70,6 +72,7 @@ const EditUser = (props) => {
       });
   };
 
+  console.log(errors);
   const stepDefinations = [
     {
       stepCount: 0,
@@ -94,13 +97,24 @@ const EditUser = (props) => {
       caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
-          <Typography variant="h6">
-            {userData?.firstName} {""}
-            {userData?.lastName}
-          </Typography>
-          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations locations={props?.data?.locations || []} />
         </>
       )
     }

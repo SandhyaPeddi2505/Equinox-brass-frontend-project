@@ -12,10 +12,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-
-function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText, submitButtonCallBack}) {
-  const [completedStep, setCompletedStep] = useState(0)
-  const [currentStep, setCurrentStep] = useState(0)
+function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) {
+  const [completedStep, setCompletedStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -75,7 +74,7 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") {
+    if (currentStep === 0 && module === "user") {
       savePersonalDetails();
     }
     setCompletedStep(currentStep);
@@ -98,7 +97,7 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
           <Grid item md={9}>
             <Box sx={stepperStyle().stepperStepsColumn}>
               {isFunction && (
-                <Box sx={stepperStyle().stepperButtonsRight}>
+                <Box sx={stepperStyle().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />
                   </IconButton>
@@ -108,12 +107,18 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
             </Box>
             <Grid item lg={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
-                <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
-                  {locales[language].PROCEED}
-                </Button>
-                <Button onClick={back} disabled={currentStep <= 0}>
-                  {locales[language].BACK}
-                </Button>
+                {showBackButton && (
+                  <Button onClick={back} disabled={currentStep <= 0}>
+                    {locales[language].BACK}
+                  </Button>
+                )}
+                {currentStep === stepDefinations?.length - 1 ? (
+                  <Button onClick={submitButtonCallBack}>{submitButtonText}</Button>
+                ) : (
+                  <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
+                    {locales[language].PROCEED}
+                  </Button>
+                )}
               </Box>
             </Grid>
           </Grid>
