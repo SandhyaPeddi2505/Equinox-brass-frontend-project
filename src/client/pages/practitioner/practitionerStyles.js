@@ -24,6 +24,11 @@ export const styleData = {
     borderRadius: "10px",
     width: "100%"
   },
+  availabilityStyles: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "24px"
+  },
   dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
   calendarnotesTitle: {
     fontWeight: "400",

@@ -169,7 +169,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                 <Typography sx={styleData.customAvaiablityTitles}>
                   {locales[language].ENTER_AVAILABILITY_TIME}
                 </Typography>
-                <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+                <Box sx={styleData.avaiablityStyles}>
                   <Controller
                     control={control}
                     name={"startTime"}
@@ -225,11 +225,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
               </>
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+              <Box sx={styleData.avaiablityStyles}>
                 <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
-            <Box sx={{ display: "flex", justifyContent: "end", marginBottom: "24px" }}>
+            <Box sx={styleData.avaiablityStyles}>
               <Button
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
