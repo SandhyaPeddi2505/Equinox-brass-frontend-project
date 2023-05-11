@@ -100,5 +100,8 @@
   "GROUP_REQUIRE": "Group is required",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "DEFAULT_LOCATION":"Emplacement par défaut",
-  "EMPLOYEE_ID": "Identifiant de l'employé"
+  "EMPLOYEE_ID": "Identifiant de l'employé",
+  "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
+  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé."
+
 }

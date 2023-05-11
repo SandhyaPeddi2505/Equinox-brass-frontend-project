@@ -1,25 +1,28 @@
-import React, { useState, useEffect } from "react";
+import "./detailsDialog.scss";
+
+import * as Roles from "./data.json";
+
 import {
+  Box,
   Button,
+  DialogContent,
   Grid,
   List,
   ListItem,
-  DialogContent,
-  Paper,
-  Typography,
   ListItemButton,
-  Box,
-  TextField
+  Paper,
+  TextField,
+  Typography
 } from "@mui/material";
-import { REDUX_KEYS } from "@config/app-config";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+
 import Autocomplete from "@mui/material/Autocomplete";
-import { locationsList } from "@redux/slices/locations.slice";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import { REDUX_KEYS } from "@config/app-config";
 import SelectUnselectText from "../../../components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import "./detailsDialog.scss";
-import * as Roles from "./data.json";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const UserLocations = ({ locations }) => {
   const [currentLocation, setCurrentLocation] = useState({});
@@ -47,9 +50,7 @@ const UserLocations = ({ locations }) => {
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
             <List>
-              <Typography variant="h6" sx={UserStyles().locationHeader}>
-                Locations{" "}
-              </Typography>
+              <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
             <List>
               {locations?.map((location) => {
