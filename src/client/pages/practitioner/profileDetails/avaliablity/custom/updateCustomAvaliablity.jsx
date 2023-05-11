@@ -131,7 +131,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].START_DATE}
-                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -149,7 +149,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -170,7 +170,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                     {locales[language].DAY_OFF}
                     <Switch
                       label={locales[language].DAY_OFF}
-                      sx={{ width: 50, marginRight: "12px" }}
+                      sx={styleData.switchStyle}
                       onChange={(event) => {
                         onChange(event);
                         setDayOff(!isDayOff);
@@ -206,7 +206,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 140, marginRight: "12px" }}
+                            sx={styleData.endTime}
                           />
                         )}
                       />
@@ -277,7 +277,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           </form>
         </Grid>
         <Grid item xl={6} lg={6}>
-          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%" }}>
+          <Paper variant="outlined" sx={styleData.calendarBaseStyle}>
             <DateCalendarNotes locationId={1} />
           </Paper>
         </Grid>

@@ -19,6 +19,11 @@ export const styleData = {
     width: "170px",
     marginBottom: "28px"
   },
+  calendarBaseStyle: {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  },
   dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
   calendarnotesTitle: {
     fontWeight: "400",
@@ -86,6 +91,15 @@ export const styleData = {
     bgcolor: "#FAFAFA",
     borderRadius: "10px",
     width: "100%"
+  },
+  datepickerStyle: {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
+  },
+  switchStyle: {
+    width: 50,
+    marginRight: "12px"
   },
   deleteBox: {
     mt: 2,
