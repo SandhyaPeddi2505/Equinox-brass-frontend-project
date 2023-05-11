@@ -55,6 +55,7 @@ export default function ServiceGroupDialog(props) {
     setopen(!open);
     reset();
     setImgValue(undefined);
+    setIconName(undefined);
     setMessage(false);
   };
 
