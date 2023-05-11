@@ -68,11 +68,8 @@ function SimpleDialog(props) {
             <Grid item lg={3}>
               <TextField label="Birth Date" variant="outlined" sx={ServiceStyles().dialogTextField} />
             </Grid>
-            <Grid item lg={6}>
-              <TextField label="Address Line 1" variant="outlined" sx={ServiceStyles().dialogTextField} />
-            </Grid>
-            <Grid item lg={6}>
-              <TextField label="Address Line 2" variant="outlined" sx={ServiceStyles().dialogTextField} />
+            <Grid item lg={12}>
+              <TextField label="Address" variant="outlined" sx={ServiceStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
               <FormControl sx={ServiceStyles().dialogTextField}>
