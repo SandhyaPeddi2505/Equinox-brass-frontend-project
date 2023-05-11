@@ -1,10 +1,10 @@
 import * as React from "react";
 
-import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
-import { createUser, getUsers } from "@redux/slices/users";
+import { Box, Dialog, Typography } from "@mui/material";
+import {  useForm } from "react-hook-form";
+import { createUser } from "@redux/slices/users";
 
-import Stepper from "@components/stepper";
+import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
@@ -17,12 +17,15 @@ import { useTheme } from "@mui/material/styles";
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [completedStep, setCompletedStep] = React.useState(0);
+  const [currentStep, setCurrentStep] = React.useState(0);
   const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const [userData, setUserData] = React.useState({});
   const handleClose = () => {
     props.close();
+    reset();
   };
   const {
     handleSubmit,
@@ -35,7 +38,6 @@ export default function AddNewUserDialog(props) {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
-    console.log(data);
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -52,6 +54,7 @@ export default function AddNewUserDialog(props) {
       .then((response) => {
         props.getUsersList();
       });
+    proceed();
   };
   const stepDefinations = [
     {
@@ -99,6 +102,15 @@ export default function AddNewUserDialog(props) {
     }
   ];
 
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
+
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
+
   return (
     <Dialog
       fullWidth
@@ -114,6 +126,11 @@ export default function AddNewUserDialog(props) {
         savePersonalDetails={handleSubmit(onSubmit, onError)}
         module="user"
         buttonType="submit"
+        completedStep={completedStep}
+        setCompletedStep={setCompletedStep}
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
+        proceed={proceed}
       />
     </Dialog>
   );

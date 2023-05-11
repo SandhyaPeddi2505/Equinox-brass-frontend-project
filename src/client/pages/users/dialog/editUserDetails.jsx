@@ -1,9 +1,7 @@
 import * as React from "react";
-
 import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-
-import Stepper from "@components/stepper";
+import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
@@ -18,6 +16,8 @@ const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [completedStep, setCompletedStep] = React.useState(0);
+  const [currentStep, setCurrentStep] = React.useState(0);
   const dispatch = useDispatch();
   const theme = useTheme();
   const [userData, setUserData] = React.useState({});
@@ -70,6 +70,16 @@ const EditUser = (props) => {
         props.getUsersList();
         props.handleNextStep();
       });
+    proceed();
+  };
+
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
+
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
 
   const stepDefinations = [
@@ -133,6 +143,11 @@ const EditUser = (props) => {
           handleClose={handleClose}
           savePersonalDetails={handleSubmit(onSubmit)}
           module="user"
+          completedStep={completedStep}
+          setCompletedStep={setCompletedStep}
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+          proceed={proceed}
         />
       </Dialog>
     </div>

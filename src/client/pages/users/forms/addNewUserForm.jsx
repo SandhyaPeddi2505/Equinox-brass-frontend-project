@@ -1,5 +1,5 @@
 import React from "react";
-import { Grid, DialogContent, TextField } from "@mui/material";
+import { Grid, DialogContent, TextField, DialogActions, Button } from "@mui/material";
 import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { useSelector } from "react-redux";
@@ -151,6 +151,30 @@ const addNewUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
+      <DialogActions sx={{ display: "flex", justifyContent: "end", mr: 2 }}>
+        <Button
+          autoFocus
+          onClick={props.handleClose}
+          sx={{
+            borderColor: (theme) => theme.palette.button.main,
+            color: (theme) => theme.palette.button.main,
+            border: 1,
+            bordercolor: (theme) => theme.palette.button.main
+          }}
+        >
+          Cancel
+        </Button>
+        <Button
+          autoFocus
+          sx={{
+            bgcolor: (theme) => theme.palette.button.main,
+            color: (theme) => theme.palette.button.contrastText
+          }}
+          type="submit"
+        >
+          Proceed
+        </Button>
+      </DialogActions>
     </form>
   );
 };
