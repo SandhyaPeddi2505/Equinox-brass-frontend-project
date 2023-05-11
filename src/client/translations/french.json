@@ -98,5 +98,8 @@
   "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
   "INSTRUCTION_REQUIRED": "Instructions is required",
   "GROUP_REQUIRE": "Group is required",
-  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details"
+  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
+  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé."
+
 }
