@@ -25,8 +25,6 @@ function Stepper({
   currentStep,
   setCurrentStep
 }) {
-  // const [completedStep, setCompletedStep] = useState(0);
-  // const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -83,15 +81,6 @@ function Stepper({
     return stepDefinations.map((item) => {
       return item?.stepCount == currentStep ? item.renderComponent : undefined;
     });
-  };
-
-  const proceed = () => {
-    setCompletedStep(currentStep);
-    setCurrentStep(currentStep + 1);
-  };
-
-  const back = () => {
-    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
 
   let isFunction = typeof handleClose === "function";
