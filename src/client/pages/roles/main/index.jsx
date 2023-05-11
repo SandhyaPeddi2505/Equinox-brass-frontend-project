@@ -184,19 +184,7 @@ const Roles = () => {
                 <Typography variant="h6" sx={RolesStyles().rolesTypography}>
                   {locales[language].ROLES}
                 </Typography>
-                <Typography
-                  variant="body1"
-                  href="#"
-                  underline="none"
-                  sx={{
-                    color: (theme) => theme.palette.button.main,
-                    marginRight: "18px",
-                    marginTop: "4px",
-                    fontWeight: "400",
-                    fontSize: "12px",
-                    color: "#84858F"
-                  }}
-                >
+                <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
                   {count} {locales[language].ROLES}
                 </Typography>
               </Box>

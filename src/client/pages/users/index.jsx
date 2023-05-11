@@ -10,6 +10,7 @@ import AttachMoneyIcon from "@mui/icons-material/Search";
 import { Button } from "@mui/material";
 import { DisabledByDefaultRounded } from "@mui/icons-material";
 import InputAdornment from "@mui/material/InputAdornment";
+import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -196,7 +197,7 @@ const Users = () => {
                 defaultChecked={params.row.accessLocked}
                 id={params.row.userId}
                 onChange={handleChange}
-                sx={{ color: (theme) => theme.palette.primary.checkBoxColor }}
+                sx={UserStyles().activeCheckBox}
               />
             )}
             {!params.row.accessLocked && (
@@ -205,7 +206,7 @@ const Users = () => {
                 defaultChecked={params.row.accessLocked}
                 id={params.row.userId}
                 onChange={handleChange}
-                sx={{ color: (theme) => theme.palette.primary.checkBoxInActive }}
+                sx={UserStyles().inActiveCheckBox}
               />
             )}
           </Box>

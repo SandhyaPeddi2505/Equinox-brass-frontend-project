@@ -72,7 +72,6 @@ const EditUser = (props) => {
       });
   };
 
-  console.log(errors);
   const stepDefinations = [
     {
       stepCount: 0,

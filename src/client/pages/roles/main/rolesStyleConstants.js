@@ -55,13 +55,22 @@ const RolesStyles = () => {
     backgroundColor: (theme) => theme.palette.primary.contrastText
   };
 
+  const badgeStyle = {
+    color: (theme) => theme.palette.secondary.grey,
+    marginRight: "18px",
+    marginTop: "4px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+
   return {
     rolesPaper,
     rolesBox,
     rolesTypography,
     rolesTextField,
     rolesList,
-    rolesPaperGrid
+    rolesPaperGrid,
+    badgeStyle
   };
 };
 
