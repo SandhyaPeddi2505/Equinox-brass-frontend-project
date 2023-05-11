@@ -116,11 +116,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].START_DATE}
-                      sx={{
-                        width: 220,
-                        marginRight: "12px",
-                        svg: { color: "#8C71DF" }
-                      }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -137,7 +133,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -157,7 +153,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                     Day off
                     <Switch
                       label={locales[language].DAY_OFF}
-                      sx={{ width: 50, marginRight: "12px" }}
+                      sx={styleData.switchStyle}
                       onChange={(event) => {
                         onChange(event);
                         setDayOff(!isDayOff);
