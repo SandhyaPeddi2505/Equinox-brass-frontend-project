@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { isUndefined } from "lodash";
+import { isUndefined, has } from "lodash";
 import { emitter } from "@utils/emitter";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
@@ -81,6 +81,10 @@ const Roles = () => {
 
   const [selectRole, setRole] = useState();
 
+  useEffect(() => {
+    console.log("USe Effect", selectRole);
+  }, [selectRole]);
+
   const [value, setValueN] = useState("");
   const searchValue = (event) => {
     setValueN(event.target.value);
@@ -146,6 +150,7 @@ const Roles = () => {
   useEffect(() => {
     console.log("selectedPermissions", selectedPermissions);
   }, [selectedPermissions]);
+
   const handleSelectPermission = (obj) => {
     console.log("🖖 ~ file: index.jsx:146 ~ handleSelectPermission ~ obj:", obj);
 
@@ -155,7 +160,7 @@ const Roles = () => {
   };
 
   const onSubmit = (data) => {
-    const selRoleID = rolesData?.[0]?.id;
+    const selRoleID = has(selectRole, "id") ? selectRole.id : rolesData[0].id;
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
     const payload = {

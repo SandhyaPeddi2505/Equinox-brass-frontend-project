@@ -10,6 +10,7 @@ import CloseIcon from "@mui/icons-material/Close";
 
 import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
+import { useEffect } from "react";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -32,57 +33,57 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
-  let permissions = [];
-  const handleSelectPermission = (permissionData) => {
-    permissions = permissionData;
-    if (permissionData !== null) {
-      setMessage(false);
-    }
+  const [selRoles, setSelRoles] = useState();
+
+  // useEffect(() => {
+  //   console.log("selRoles", selRoles, selRoles?.length);
+  // }, [selRoles]);
+
+  const handleSelectPermission = (dt) => {
+    console.log(dt);
+    setSelRoles((pdt) => [...dt]);
+    // permissions = permissionData;
+    // if (permissionData !== null) {
+    //   setMessage(false);
+    // }
   };
 
   const onSubmit = (data) => {
-    if (permissions.length === 0) {
-      setMessage(true);
-    } else {
-      const rolesData = {
-        ...data,
-        accessIds: [...permissions]
-      };
-      dispatch(createUserRolesData(rolesData))
-        .unwrap()
-        .then((resp) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: locales[language].ROLE.concat(
-                " ",
-                locales[language].CREATED,
-                " ",
-                locales[language].SUCCESSFULLY
-              ),
-              type: "success"
-            })
-          );
-          dispatch(getUserRolesData());
-          reset();
-          closeDialog();
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          dispatch(getUserRolesData());
-        });
-    }
+    if (selRoles.length === 0) return;
+
+    const rolesData = {
+      ...data,
+      accessIds: [...selRoles]
+    };
+    dispatch(createUserRolesData(rolesData))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].ROLE.concat(" ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY),
+            type: "success"
+          })
+        );
+        dispatch(getUserRolesData());
+        reset();
+        closeDialog();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getUserRolesData());
+      });
   };
 
   const validationMessage = () => {
-    if (permissions?.length === 0) {
-      setMessage(true);
+    if (selRoles == undefined) {
+      setSelRoles([]);
     }
   };
 
@@ -148,7 +149,7 @@ export default function AddNewRoleDialog(props) {
                   {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
                 </Typography>
               </Box>
-              {message === true ? (
+              {selRoles !== undefined && selRoles?.length === 0 ? (
                 <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
                   {locales[language].ATLEAST_ONE_PERMISSION}
                 </Typography>
@@ -162,6 +163,7 @@ export default function AddNewRoleDialog(props) {
                 selectData={props.permissions}
                 addForm={false}
                 formChipsState={true}
+                // setSelectedData={handleSelectPermission}
                 setSelectedData={handleSelectPermission}
               />
             </DialogContent>

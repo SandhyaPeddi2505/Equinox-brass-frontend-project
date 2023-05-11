@@ -21,10 +21,14 @@ const SelectUnselectText = ({
   const [chips, setChips] = useState([]);
 
   useEffect(() => {
-    setSelChips(assignedData);
     setChips(selectData);
     setChecked(false);
-  }, [assignedData, selectData]);
+  }, [selectData]);
+
+  useEffect(() => {
+    setSelChips(assignedData);
+  }, [assignedData]);
+  // }, []);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
