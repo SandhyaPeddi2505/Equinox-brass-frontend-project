@@ -131,5 +131,7 @@
   "ENTER_AVAILABILITY_TIME": "Enter Availability Time",
   "SAVE": "Save",
   "AVAILABLE_TIME":"Available Time",
-  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details"
+  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time"
+  
 }

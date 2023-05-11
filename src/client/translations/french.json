@@ -109,5 +109,6 @@
   "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
   "SAVE": "Sauvegarder",
   "AVAILABLE_TIME":"Temps disponible",
-  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details"
+  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "END_TIME_GREATER_START_TIME": "L'heure de fin doit être supérieure à l'heure de début"
 }

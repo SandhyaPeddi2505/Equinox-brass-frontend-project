@@ -12,14 +12,17 @@ import { showSnackBar } from "@redux/slices/global";
 import DateCalendarNotes from "./dateCalendarNotes";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
+import { getDurationBetweenTime } from "@utils/date";
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isStartTimeSet, setStartTime] = useState(false);
-  const [isEndTimeSet, setEndTime] = useState(false);
+  const [isStartTimeSet, setStartTime] = useState("");
+  const [isEndTimeSet, setEndTime] = useState("");
+  const [isEndLower, setEndTimeLower] = useState(false);
   const [isDayOff, setDayOff] = useState(false);
+  const [calculatedHours, setCalculatedHours] = useState("");
   const {
     handleSubmit,
     control,
@@ -40,6 +43,21 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
       dispatch(customAvaiablityList(1));
     };
   }, []);
+  useEffect(() => {
+    calculateHours();
+  }, [isStartTimeSet, isEndTimeSet]);
+
+  const calculateHours = () => {
+    const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
+    if (duration < 0) {
+      setEndTimeLower(true);
+    } else {
+      setEndTimeLower(false);
+      if (!isNaN(hours)) {
+        setCalculatedHours("Total " + hours + "h " + minutes + "mm");
+      }
+    }
+  };
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
@@ -85,7 +103,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item lg={6}>
+        <Grid item lg={7}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography variant="h6" sx={{ marginBottom: "24px" }}>
               {locales[language].SELECT_DATE}
@@ -159,7 +177,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setStartTime(true) : setStartTime(false);
+                          values ? setStartTime(values) : setStartTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -184,7 +202,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setEndTime(true) : setEndTime(false);
+                          values ? setEndTime(values) : setEndTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -193,7 +211,15 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 140, marginRight: "12px" }}
+                            error={isEndLower}
+                            helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
+                            sx={{
+                              width: 140,
+                              marginRight: "12px",
+                              "& .MuiFormHelperText-root": {
+                                textAlign: "right"
+                              }
+                            }}
                           />
                         )}
                       />
@@ -236,12 +262,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             </Box>
           </form>
         </Grid>
-        <Grid item lg={6}>
-          <Paper
-            variant="outlined"
-            sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%", paddingRight: "8px" }}
-          >
-            <DateCalendarNotes sx={{ width: "50px" }} locationId={1} />
+        <Grid item lg={5}>
+          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%" }}>
+            <DateCalendarNotes locationId={1} />
           </Paper>
         </Grid>
       </Grid>

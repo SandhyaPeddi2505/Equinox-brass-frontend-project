@@ -30,6 +30,11 @@ function ServerDay(props) {
       }}
       color="primary"
       overlap="circular"
+      sx={{
+        "& .MuiBadge-anchorOriginBottomRightCircular": {
+          right: "19px"
+        }
+      }}
       variant={isSelected ? "dot" : ""}
     >
       <PickersDay {...other} day={day} />
@@ -124,6 +129,11 @@ export default function DateCalendarNotes({ locationId }) {
           defaultValue={initialValue}
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
+          sx={{
+            width: "290px",
+            maxHeight: "290px",
+            "& .MuiDateCalendar-root": {}
+          }}
           slots={{
             day: ServerDay
           }}

@@ -153,7 +153,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}
-        btnTxt="Yes"
+        btnTxt={locales[language].YES}
         onSave={() => deleteAvaiablityRecord(rowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

@@ -6,10 +6,10 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { useForm, Controller } from "react-hook-form";
 import TextFieldInput from "@components/textField";
 import { useDispatch, useSelector } from "react-redux";
-import { updateAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
+import { updateAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
-import { getDateTime } from "@utils/date";
+import { getDateTime, getDurationBetweenTime } from "@utils/date";
 import { timeSlots } from "@utils/countDownTimer";
 import { locales } from "@translations";
 import DateCalendarNotes from "./dateCalendarNotes";
@@ -20,9 +20,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isStartTimeSet, setStartTime] = useState(false);
-  const [isEndTimeSet, setEndTime] = useState(false);
+  const [isStartTimeSet, setStartTime] = useState("");
+  const [isEndTimeSet, setEndTime] = useState("");
+  const [isEndLower, setEndTimeLower] = useState(false);
   const [isDayOff, setDayOff] = useState(false);
+  const [calculatedHours, setCalculatedHours] = useState("");
   const {
     handleSubmit,
     control,
@@ -49,10 +51,24 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
 
   useEffect(() => {
     setDayOff(data?.isDayOff);
-    return () => {
-      dispatch(customAvaiablityList(1));
-    };
+    setStartTime(data?.startTime);
+    setEndTime(data.endTime);
   }, []);
+  useEffect(() => {
+    calculateHours();
+  }, [isStartTimeSet, isEndTimeSet]);
+
+  const calculateHours = () => {
+    const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
+    if (duration < 0) {
+      setEndTimeLower(true);
+    } else {
+      setEndTimeLower(false);
+      if (!isNaN(hours)) {
+        setCalculatedHours("Total " + hours + "h " + minutes + "mm");
+      }
+    }
+  };
   const onSubmit = (data) => {
     setLoading(true);
     const timeSlots = data.isDayOff
@@ -178,7 +194,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setStartTime(true) : setStartTime(false);
+                          values ? setStartTime(values) : setStartTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -187,7 +203,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            sx={{ width: 140, marginRight: "12px" }}
                           />
                         )}
                       />
@@ -203,7 +219,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setEndTime(true) : setEndTime(false);
+                          values ? setEndTime(values) : setEndTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -212,7 +228,15 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            error={isEndLower}
+                            helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
+                            sx={{
+                              width: 140,
+                              marginRight: "12px",
+                              "& .MuiFormHelperText-root": {
+                                textAlign: "right"
+                              }
+                            }}
                           />
                         )}
                       />
@@ -256,8 +280,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           </form>
         </Grid>
         <Grid item lg={5}>
-          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px" }}>
-            <DateCalendarNotes sx={{ width: "80%" }} locationId={1} />
+          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%" }}>
+            <DateCalendarNotes locationId={1} />
           </Paper>
         </Grid>
       </Grid>
