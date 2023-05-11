@@ -187,7 +187,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                 <Typography sx={styleData.customAvaiablityTitles}>
                   {locales[language].ENTER_AVAILABILITY_TIME}
                 </Typography>
-                <Box sx={styleData.avaiablityStyles}>
+                <Box sx={styleData.availabilityStyles}>
                   <Controller
                     control={control}
                     name={"startTime"}
@@ -243,11 +243,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
               </>
             )}
             {(data?.note || (isStartTimeSet && isEndTimeSet) || isDayOff) && (
-              <Box sx={styleData.avaiablityStyles}>
+              <Box sx={styleData.availabilityStyles}>
                 <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
-            <Box sx={styleData.avaiablityStyles}>
+            <Box sx={styleData.availabilityStyles}>
               <Button
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
