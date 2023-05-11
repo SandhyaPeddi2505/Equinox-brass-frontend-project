@@ -5,7 +5,7 @@
     "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
     "palette": {
       "mode": "light",
-      "primary": { "main": "#3f51b5", "contrastText": "#fff", "lightPurple": "#F3F1FC" },
+      "primary": { "main": "#3f51b5", "contrastText": "#fff", "lightPurple": "#F3F1FC","checkBoxColor":"#4F7BD0","checkBoxInActive":"#D0D1D6"},
       "header": { "main": "#FFF", "contrastText": "#151734" },
       "button": { "main": "#8C71DF", "contrastText": "#FFF", "active": "#F5F6FA" },
       "secondary": {
@@ -31,7 +31,8 @@
       "error": {
         "main": "#EF4770",
         "contrastText": "#fff",
-        "lightRed": "#DF4970"
+        "lightRed": "#DF4970",
+        "deleteIcon":"#F14771"
       },
       "background": {
         "paper": "#FAFAFA",

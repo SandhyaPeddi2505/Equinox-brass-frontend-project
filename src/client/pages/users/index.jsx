@@ -1,16 +1,19 @@
-import React, { useEffect, lazy, useState } from "react";
-import { Box, Chip, TextField, Checkbox } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
+import "./index.scss";
+
+import { ACTION_OPTIONS, REDUX_KEYS, successMessage } from "@config/app-config";
+import { Box, Checkbox, Chip, TextField } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { DisabledByDefaultRounded } from "@mui/icons-material";
-import { getUsers, deleteUser, updateUser } from "@redux/slices/users";
 import { Button } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
+import { DisabledByDefaultRounded } from "@mui/icons-material";
+import InputAdornment from "@mui/material/InputAdornment";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
-import "./index.scss";
+import { showSnackBar } from "@redux/slices/global";
+
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -189,14 +192,20 @@ const Users = () => {
         return (
           <Box>
             {params.row.accessLocked && (
-              <Checkbox defaultChecked={params.row.accessLocked} id={params.row.userId} onChange={handleChange} />
-            )}
-            {!params.row.accessLocked && (
               <Checkbox
-                icon={<DisabledByDefaultRounded color="primary" />}
                 defaultChecked={params.row.accessLocked}
                 id={params.row.userId}
                 onChange={handleChange}
+                sx={{ color: (theme) => theme.palette.primary.checkBoxColor }}
+              />
+            )}
+            {!params.row.accessLocked && (
+              <Checkbox
+                icon={<DisabledByDefaultRounded />}
+                defaultChecked={params.row.accessLocked}
+                id={params.row.userId}
+                onChange={handleChange}
+                sx={{ color: (theme) => theme.palette.primary.checkBoxInActive }}
               />
             )}
           </Box>

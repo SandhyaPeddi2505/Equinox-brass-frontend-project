@@ -1,14 +1,17 @@
 import * as React from "react";
-import { Dialog, Grid, Typography, Step, StepLabel, StepContent } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+
+import { Controller, useForm } from "react-hook-form";
+import { Dialog, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
+
 import Stepper from "@components/stepper";
+import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
-import { useDispatch } from "react-redux";
-import { updateUser } from "@redux/slices/users";
-import dialogStyle from "../cssConstants"
-import { useSelector } from "react-redux";
-import { useForm, Controller } from "react-hook-form";
 import { locales } from "@translations";
+import { updateUser } from "@redux/slices/users";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -58,15 +61,15 @@ const EditUser = (props) => {
       gender: data?.gender,
       userId: props?.data?.userId
     };
-    setUserData(payload)
+    setUserData(payload);
     dispatch(updateUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList();
-        props.handleNextStep()
-      })
+        props.handleNextStep();
+      });
   };
-  
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -104,8 +107,20 @@ const EditUser = (props) => {
   ];
   return (
     <div>
-      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
+      <Dialog
+        fullWidth
+        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        open={props.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit)}
+          module="user"
+        />
       </Dialog>
     </div>
   );

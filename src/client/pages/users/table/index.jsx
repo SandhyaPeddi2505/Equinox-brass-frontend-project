@@ -1,9 +1,11 @@
-import React, { useState, lazy } from "react";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, Chip, Typography } from "@mui/material";
 import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
-import { useNavigate } from "react-router-dom";
+import { Box, Chip, Typography } from "@mui/material";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import React, { lazy, useState } from "react";
+
 import PropTypes from "prop-types";
+import { useNavigate } from "react-router-dom";
+
 const UserEditDialog = lazy(() => import("@components/dialog/userDialog"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
 

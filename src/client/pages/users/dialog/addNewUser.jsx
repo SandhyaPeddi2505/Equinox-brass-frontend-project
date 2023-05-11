@@ -1,14 +1,17 @@
 import * as React from "react";
-import { Dialog, Grid, DialogContent, Typography, Step, StepLabel, StepContent } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import Stepper from "@components/stepper";
-import { useDispatch } from "react-redux";
+
+import { Controller, useForm } from "react-hook-form";
+import { Dialog, DialogContent, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { createUser, getUsers } from "@redux/slices/users";
+
+import Stepper from "@components/stepper";
+import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
-import dialogStyle from "../cssConstants"
-import { useSelector } from "react-redux";
 import { locales } from "@translations";
-import { useForm, Controller } from "react-hook-form";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -29,7 +32,7 @@ export default function AddNewUserDialog(props) {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
-    console.log(data)
+    console.log(data);
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -40,12 +43,12 @@ export default function AddNewUserDialog(props) {
       gender: data.gender
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
-    setUserData(payload)
+    setUserData(payload);
     dispatch(createUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList();
-      })
+      });
   };
   const stepDefinations = [
     {
@@ -84,8 +87,20 @@ export default function AddNewUserDialog(props) {
 
   return (
     <div>
-      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
+      <Dialog
+        fullWidth
+        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        open={props.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit)}
+          module="user"
+        />
       </Dialog>
     </div>
   );
