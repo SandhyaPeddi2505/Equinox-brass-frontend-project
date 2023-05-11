@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import {
-  Dialog,
+  Dialog,Container
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm"
@@ -14,7 +14,6 @@ import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
-import Table from "@pages/services/table";
 import addOnsData from "@utils/services.json";
 import { locales } from "@translations";
 
@@ -24,9 +23,10 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
   const { language } = globalReducer;
   const dispatch = new useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const [selectedAddOnsList, setSelectedAddOnsList] = useState([])
+  const [selectedComplList, setSelectedComplList] = useState([])
 
-  const { register, handleSubmit, control, reset,  formState: { errors }, getValues} = useForm({
+  const { register, handleSubmit, control, reset,  formState: { errors }, getValues, setValue} = useForm({
     defaultValues: {
       name: "",
       serviceGroupId: "",
@@ -76,13 +76,15 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
   };
 
   const saveAddOnsData = (data) => {
-    console.log(data);
+    setValue('addOns', data)    
+    setSelectedAddOnsList(data)
     dispatch(addServicesData(data));
   };
 
   const saveCompleData = (data) => {
-      console.log(data);
-      dispatch(addServicesData(data));
+    setValue('complementaryServices', data)    
+    setSelectedComplList(data)
+    dispatch(addServicesData(data));
   };
 
   const onSubmitCallBack = () => {
@@ -107,21 +109,30 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
                           saveCheckBoxData={saveAddOnsData} 
                           type="addOn" 
                           currentDataID={3} 
-                          selectedDataIDs={[8, 10]}/>
+                          selectedDataIDs={selectedAddOnsList}
+                          register={register}
+                          control={control}
+                          setValue={setValue}
+                          editable={false}/>
     },
     {
       stepCount: 2, 
-      caption: locales[language].ADDONS, 
+      caption: locales[language].COMPLIMENTRY, 
       renderComponent: <GroupwiseCheckBoxes 
                           checkBoxData={addOnsData} 
-                          saveCheckBoxData={saveCompleData} type="regular"
-                          currentDataID={3} 
-                          selectedDataIDs={[9]}/>
+                          saveCheckBoxData={saveCompleData} 
+                          type="regular"
+                          currentDataID={3}
+                          selectedDataIDs={selectedComplList}
+                          register={register}
+                          control={control}
+                          setValue={setValue}
+                          editable={false}/>
     },
     { 
       stepCount: 3, 
       caption: locales[language].SERVICE_DETAILS_SUMMARY, 
-      renderComponent: <AddNewServiceSummary getValues={getValues}/>
+      renderComponent: <AddNewServiceSummary getValues={getValues} addOnsData={addOnsData}/>
     }
   ]
 
@@ -134,15 +145,17 @@ const AddNewServiceDialog = ({open, handleClose, serviceGroup}) => {
           PaperProps={dialogStyle().dialogBoxPaperProps}
           fullWidth
         >
-          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
-            <Stepper 
-              stepDefinations={stepDefinations} 
-              handleClose={handleClose}
-              showBackButton={true}
-              submitButtonText="Create Service"
-              submitButtonCallBack={onSubmitCallBack}
-            />
-          </form>
+          <Container fixed>
+            <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+              <Stepper 
+                stepDefinations={stepDefinations} 
+                handleClose={handleClose}
+                showBackButton={true}
+                submitButtonText={locales[language].CREATE_SERVICE}
+                submitButtonCallBack={onSubmitCallBack}
+              />
+            </form>
+          </Container>
         </Dialog>
   </>
 }

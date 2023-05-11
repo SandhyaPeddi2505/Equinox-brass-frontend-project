@@ -32,10 +32,10 @@ const CommonStyleConstants = () => {
   };
 
   const stepperBox = {
-    m: 2, 
-    border: '1px solid rgba(0, 0, 0, 0.04)', 
+    m: 2,
+    border: "1px solid rgba(0, 0, 0, 0.04)",
     minWidth: 660
-  }
+  };
 
   return {
     gridContainer,
