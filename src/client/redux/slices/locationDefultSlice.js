@@ -29,7 +29,6 @@ export const editLocationDetails = createAsyncThunk("locationDefultSlice/editLoc
 });
 // FOR Editing LocationBY ROW Details
 export const editLocationRowDetails = createAsyncThunk("locationDefultSlice/editLocationRowDetails", (payload) => {
-  console.log('payload',payload);
   return apiCall({ url: `${LOCATION_DETAILS.edit_location_row_details(payload)}`, method: "PUT", data: payload }).then((response) => {
     return response;
 
