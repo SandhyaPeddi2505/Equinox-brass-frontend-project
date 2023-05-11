@@ -1,12 +1,14 @@
 import * as React from "react";
-import { Dialog, Grid, Typography, Step, StepLabel, StepContent } from "@mui/material";
+import { Dialog, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Stepper from "@components/stepper";
 import { errorMessage } from "@config/app-config";
 import { useDispatch } from "react-redux";
 import { updateUser } from "@redux/slices/users";
-import dialogStyle from "../cssConstants"
+import dialogStyle from "../cssConstants";
 import { useSelector } from "react-redux";
+import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
 import { useForm, Controller } from "react-hook-form";
 import { locales } from "@translations";
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
@@ -15,7 +17,6 @@ const EditUser = (props) => {
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const theme = useTheme();
-  const [activeStep, setActiveStep] = React.useState(0);
   const [userData, setUserData] = React.useState({});
   const handleDelete = () => {};
   const handleClose = () => {
@@ -47,6 +48,7 @@ const EditUser = (props) => {
       gender: props?.data?.gender
     }
   });
+  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -58,15 +60,15 @@ const EditUser = (props) => {
       gender: data?.gender,
       userId: props?.data?.userId
     };
-    setUserData(payload)
+    setUserData(payload);
     dispatch(updateUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList();
-        props.handleNextStep()
-      })
+        props.handleNextStep();
+      });
   };
-  
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -91,21 +93,44 @@ const EditUser = (props) => {
       caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
-          <Typography variant="h6">
-            {userData?.firstName} {""}
-            {userData?.lastName}
-          </Typography>
-          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations />
         </>
       )
     }
   ];
   return (
     <div>
-      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
+      <Dialog
+        fullWidth
+        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        open={props.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit)}
+          module="user"
+        />
       </Dialog>
     </div>
   );

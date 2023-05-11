@@ -73,7 +73,6 @@ const Users = () => {
     }
   };
   const handleChange = (event) => {
-    console.log(event.target.checked);
     const targetUser =
       userList.length > 0 &&
       userList.filter((user) => {
@@ -114,7 +113,6 @@ const Users = () => {
           })
         );
       });
-    console.log(payload, targetUser);
   };
   const columns = [
     {

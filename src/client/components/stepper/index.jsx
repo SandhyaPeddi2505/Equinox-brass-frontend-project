@@ -12,7 +12,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText, submitButtonCallBack}) {
+function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText, submitButtonCallBack, savePersonalDetails, module}) {
   const [completedStep, setCompletedStep] = useState(0)
   const [currentStep, setCurrentStep] = useState(0)
   const globalReducer = useSelector((state) => state.globalReducer);

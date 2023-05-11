@@ -1,13 +1,15 @@
 import * as React from "react";
-import { Dialog, Grid, DialogContent, Typography, Step, StepLabel, StepContent } from "@mui/material";
+import { Dialog, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Stepper from "@components/stepper";
+import dialogStyle from "../cssConstants";
 import { useDispatch } from "react-redux";
 import { createUser, getUsers } from "@redux/slices/users";
 import { errorMessage } from "@config/app-config";
-import dialogStyle from "../cssConstants"
+import UserStyles from "./userStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import UserLocations from "./userLocations";
 import { useForm, Controller } from "react-hook-form";
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
@@ -25,11 +27,11 @@ export default function AddNewUserDialog(props) {
     reset,
     formState: { errors }
   } = useForm();
+  const onError = () => {};
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
-    console.log(data)
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -40,12 +42,12 @@ export default function AddNewUserDialog(props) {
       gender: data.gender
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
-    setUserData(payload)
+    setUserData(payload);
     dispatch(createUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList();
-      })
+      });
   };
   const stepDefinations = [
     {
@@ -70,23 +72,45 @@ export default function AddNewUserDialog(props) {
       caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
-          <Typography variant="h6">
-            {userData?.firstName} {""}
-            {userData?.lastName}
-          </Typography>
-          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
-          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations />
         </>
       )
     }
   ];
 
   return (
-    <div>
-      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
-      </Dialog>
-    </div>
+    <Dialog
+      fullWidth
+      maxWidth={dialogStyle().dialogBoxMaxWidth}
+      PaperProps={dialogStyle().dialogBoxPaperProps}
+      open={props.open}
+      onClose={handleClose}
+      aria-labelledby="responsive-dialog-title"
+    >
+      <Stepper
+        stepDefinations={stepDefinations}
+        handleClose={handleClose}
+        savePersonalDetails={handleSubmit(onSubmit, onError)}
+        module="user"
+        buttonType="submit"
+      />
+    </Dialog>
   );
 }
