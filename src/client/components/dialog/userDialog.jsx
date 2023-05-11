@@ -150,13 +150,9 @@ export default function UserEditDialog(props) {
                       <Button
                         type="submit"
                         sx={{
-                          borderColor: (theme) => theme.palette.button.main,
-                          borderRadius: "4px",
                           border: 1,
-                          bgcolor: (theme) => theme.palette.button.contrastText,
-                          color: (theme) => theme.palette.button.main,
-                          borderWidth: "1px",
-                          width: "100%"
+                          borderColor: (theme) => theme.palette.button.main,
+                          color: (theme) => theme.palette.button.main
                         }}
                       >
                         Add new location
