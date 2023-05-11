@@ -199,7 +199,7 @@ const Roles = () => {
                     color: "#84858F"
                   }}
                 >
-                  {count} {locales[language].ROLES}
+                  {count}
                 </Typography>
               </Box>
               <TextField
