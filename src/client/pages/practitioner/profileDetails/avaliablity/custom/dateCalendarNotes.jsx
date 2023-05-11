@@ -14,6 +14,7 @@ import { getDayFromDates, getMonthFromDate } from "@utils/date";
 import { locales } from "@translations";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
+import { DATE_CONFIG } from "@config/app-config";
 import { styleData } from "../../../practitionerStyles";
 
 const moment = require("moment");
@@ -95,7 +96,7 @@ export default function DateCalendarNotes({ locationId }) {
       });
   };
   const handleDateClick = (newValue) => {
-    setSelectedDate(moment(newValue.$d).format("MM/DD/yyyy"));
+    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
     const noteRecord = filter(notesRecord, (value, key) => {
       if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
         if (value.note) {

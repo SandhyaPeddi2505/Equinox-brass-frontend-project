@@ -70,6 +70,9 @@ module.exports = {
     SUCCESS_MESSAGE: "Record edited Successfully !",
     AVAILABILITY: "Availability"
   },
+  DATE_CONFIG: {
+    FORMAT: "MM/DD/yyyy"
+  },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
     REGISTER_MEMBER: "registerMember",

@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { successMessage } from "@config/app-config";
+import { useForm, Controller } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import { useForm, Controller } from "react-hook-form";
-import TextFieldInput from "@components/textField";
-import { useDispatch, useSelector } from "react-redux";
-import { updateAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
+import TextFieldInput from "@components/textField";
+import { successMessage } from "@config/app-config";
+import { updateAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getDateTime, getDurationBetweenTime } from "@utils/date";
 import { timeSlots } from "@utils/countDownTimer";

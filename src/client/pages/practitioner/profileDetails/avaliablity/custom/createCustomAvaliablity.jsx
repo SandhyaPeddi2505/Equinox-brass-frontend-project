@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from "react";
-import { successMessage } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+import { useForm, Controller } from "react-hook-form";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import { useForm, Controller } from "react-hook-form";
-import TextFieldInput from "@components/textField";
-import { useDispatch, useSelector } from "react-redux";
-import { createAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
+import TextFieldInput from "@components/textField";
+import { createAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
 import { showSnackBar } from "@redux/slices/global";
-import DateCalendarNotes from "./dateCalendarNotes";
+import { successMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { getDurationBetweenTime } from "@utils/date";
+import DateCalendarNotes from "./dateCalendarNotes";
 import { styleData } from "../../../practitionerStyles";
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
