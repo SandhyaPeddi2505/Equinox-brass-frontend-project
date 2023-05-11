@@ -185,7 +185,7 @@ const Roles = () => {
                   {locales[language].ROLES}
                 </Typography>
                 <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
-                  {count} {locales[language].ROLES}
+                  {count}
                 </Typography>
               </Box>
               <TextField
