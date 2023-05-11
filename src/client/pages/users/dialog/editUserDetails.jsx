@@ -1,8 +1,7 @@
 import * as React from "react";
-import { Dialog, Grid, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
+import { Dialog, Grid, Typography, Step, StepLabel, StepContent } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Stepper from "@components/stepper";
-import UserStyles from "./userStyleConstants";
 import { errorMessage } from "@config/app-config";
 import { useDispatch } from "react-redux";
 import { updateUser } from "@redux/slices/users";
@@ -10,7 +9,6 @@ import dialogStyle from "../cssConstants"
 import { useSelector } from "react-redux";
 import { useForm, Controller } from "react-hook-form";
 import { locales } from "@translations";
-import UserLocations from "./userLocations";
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -68,7 +66,7 @@ const EditUser = (props) => {
         props.handleNextStep()
       })
   };
-  console.log(errors);
+  
   const stepDefinations = [
     {
       stepCount: 0,
@@ -93,24 +91,13 @@ const EditUser = (props) => {
       caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
-          <Box sx={UserStyles().userHeaderBoxContent}>
-            <Typography variant="h6">
-              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
-              <br />
-              <Box sx={{ display: "flex" }}>
-                <Typography sx={UserStyles().userHeaderContent}>
-                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
-                </Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
-                  userData?.mobileNo || errorMessage.notAvailable
-                }`}</Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
-                  userData?.email || errorMessage.notAvailable
-                }`}</Typography>
-              </Box>
-            </Typography>
-          </Box>
-          <UserLocations locations={props?.data?.locations || []}/>
+          <Typography variant="h6">
+            {userData?.firstName} {""}
+            {userData?.lastName}
+          </Typography>
+          <Typography>{`Employee ID: ${userData?.userId || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Email: ${userData?.email || errorMessage.notAvailable}`}</Typography>
+          <Typography>{`Phone: ${userData?.mobileNo || errorMessage.notAvailable}`}</Typography>
         </>
       )
     }

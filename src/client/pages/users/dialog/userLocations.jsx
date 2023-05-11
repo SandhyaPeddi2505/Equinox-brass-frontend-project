@@ -93,7 +93,7 @@ const UserLocations = ({ locations }) => {
               <>
                 <Autocomplete
                   id="search"
-                  options={locationListData?.data?.locations?.map((option) => option.locationName)}
+                  options={locationListData?.data?.map((option) => option.locationName)}
                   renderInput={(params) => (
                     <TextField
                       {...params}
