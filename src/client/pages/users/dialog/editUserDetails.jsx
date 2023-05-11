@@ -110,7 +110,7 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations />
+          <UserLocations locations={userData?.locations || []}/>
         </>
       )
     }
