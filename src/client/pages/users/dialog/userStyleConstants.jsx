@@ -12,10 +12,11 @@ const UserStyles = () => {
 
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
-    borderBottom: borderBottomStyle07Solid,
     fontWeight: "700",
     paddingLeft: "24px",
-    fontSize: "14px"
+    fontSize: "14px",
+    marginTop: "15px",
+    marginLeft: "10px"
   };
   const locationDetailTitle = {
     color: "rgba(0,0,0, 0.3)",
@@ -35,8 +36,14 @@ const UserStyles = () => {
     fontSize: "14px"
   };
   const userLocationListItems = {
-    borderColor,
-    color: "rgba(68, 69, 93, 1)"
+    height: "60px",
+    fontWeight: "600",
+    borderBottom: borderBottomStyle07Solid,
+    color: (theme) => theme.palette.secondary.main,
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main
+    }
   };
 
   const flexEnd = {
@@ -83,6 +90,9 @@ const UserStyles = () => {
     display: "flex",
     justifyContent: "space-between"
   };
+  const activeCheckBox = { color: (theme) => theme.palette.primary.checkBoxColor };
+
+  const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
 
   return {
     locationHeader,
@@ -100,7 +110,8 @@ const UserStyles = () => {
     fontBold,
     userDetailsHeader,
     profileImageStyle,
-    userHeaderBoxContent
+    userHeaderBoxContent,
+    activeCheckBox
   };
 };
 

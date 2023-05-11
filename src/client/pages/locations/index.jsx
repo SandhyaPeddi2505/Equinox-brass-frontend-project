@@ -22,6 +22,7 @@ const Locations = () => {
 
   const dispatch = useDispatch();
   const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
+
   useEffect(() => {
     return () => {
       dispatch(locationsList());
@@ -125,14 +126,6 @@ const Locations = () => {
       align: "left"
     },
     {
-      field: "address2",
-      headerName: locales[language].ADDRESS_LINE2,
-      headerAlign: "left",
-      minWidth: 150,
-      flex: 1,
-      align: "left"
-    },
-    {
       field: "code",
       headerName: "Location Code",
       headerAlign: "left",
@@ -198,11 +191,11 @@ const Locations = () => {
 
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "start" }}>
+      <Box display="flex" sx={{ justifyContent: "end" }}>
         <TextField
           size="small"
           placeholder="Search"
-          sx={{ mb: 2, mt: 4, width: "299px" }}
+          sx={{ mb: 2, mt: 4, width: "300px", height: "38px" }}
           label={locales[language].SEARCH}
           onChange={searchValue}
           InputProps={{
