@@ -60,13 +60,13 @@ export default function ServiceGroupDialog(props) {
   };
 
   const iconSelectMessage = () => {
-    if (iconName === undefined) {
+    if (isUndefined(iconName)) {
       setMessage(true);
     }
   };
 
   const onSubmit = (data) => {
-    if (iconName === undefined) {
+    if (isUndefined(iconName)) {
       setMessage(true);
       return false;
     }
