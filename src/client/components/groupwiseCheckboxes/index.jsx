@@ -143,6 +143,8 @@ const GroupwiseCheckbox = (props) => {
   const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
 
   const handleFilterItemChecked = (chkID) => {
+    console.log("🖖 ~ file: index.jsx:146 ~ handleFilterItemChecked ~ chkID:", chkID);
+    
     setEditState(true);
     setCheckedItems((cts) => {
       if (!cts.includes(chkID)) return [...cts, chkID];
@@ -161,8 +163,8 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Box sx={{ m: 4 }}>
-        <Grid container direction="row" justifyContent="space-between" alignItems="left">
+      <Box>
+        <Grid container direction="row" justifyContent="space-between" alignItems="center">
           <TextField
             size="large"
             placeholder={locales[language].SEARCH}

@@ -143,7 +143,12 @@ const Roles = () => {
     setOpen(true);
   };
 
+  useEffect(() => {
+    console.log("selectedPermissions", selectedPermissions);
+  }, [selectedPermissions]);
   const handleSelectPermission = (obj) => {
+    console.log("🖖 ~ file: index.jsx:146 ~ handleSelectPermission ~ obj:", obj);
+
     setSelectedPermissions((prevSelectedPermissions) => {
       return [...obj];
     });
