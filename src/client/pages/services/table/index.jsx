@@ -17,6 +17,7 @@ import { editLocationDetails, editLocationRowDetails } from "@redux/slices/locat
 import { locationDefault,REGEX } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -199,12 +200,7 @@ const LocationGridTable = (props) => {
         sortable: false,
         renderHeader: () => (
           <Box>
-            {isDefault ? <Checkbox sx={{
-              borderRadius: 0, color: "#E4E4E4",
-              "&.Mui-checked": {
-                color: "#8C71DF"
-              }
-            }} checked={isChecked} onChange={onSelectAllHandler} /> : ""}
+            {isDefault ? <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} /> : ""}
             {locales[language].AVAILABILITY}
           </Box>
         ),
@@ -216,7 +212,7 @@ const LocationGridTable = (props) => {
             <Box>
               {editCheck && params.row.id === rowDetails?.id ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 75, margin: "0" }}>
+                  <FormControl variant="standard" sx={ServiceStyles().serviceAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label"> {locales[language].AVAILABILITY}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -224,11 +220,11 @@ const LocationGridTable = (props) => {
                       onChange={handleAvailabilityChange}
                       label={locales[language].AVAILABILITY}
                       defaultValue={availableData}
-                          sx={{fontSize:"12px" }}
+                          sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {AvailabilityDrop &&
                         AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" ,fontSize:"12px"}}>
+                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().availabilityDrop}>
                             {option.label}
                           </MenuItem>
                         ))}
@@ -269,7 +265,7 @@ const LocationGridTable = (props) => {
             <>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 75, margin: "0" }}>
+                  <FormControl variant="standard" sx={ServiceStyles().taxGroupIdStyle}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -277,11 +273,11 @@ const LocationGridTable = (props) => {
                       onChange={handleTaxChange}
                       label={locales[language].SELECT_TAXES}
                       defaultValue={selectedTaxId}
-                      sx={{fontSize:"12px" }}
+                      sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {locationTaxData &&
                         locationTaxData.map((option) => (
-                          <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" ,fontSize:"12px"}} >
+                          <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle} >
                             {option.name}
                           </MenuItem>
                         ))}
@@ -306,9 +302,7 @@ const LocationGridTable = (props) => {
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
                   <FilledInput
-                  sx={{"& .MuiFilledInput-input": {
-                    paddingTop: "12px"
-                  } , "&.MuiFilledInput-root": {backgroundColor: "transparent"}, paddingLeft: "0"}}
+                  sx={ServiceStyles().priceStyle}
                     startAdornment={<AttachMoneyIcon sx={{ color: '#737485', height: "15px", left: "30px" }}></AttachMoneyIcon>}
                     onChange={(e) => handlePriceChange(e)}
                     InputProps={{ inputProps: { min: 0 } }}
@@ -319,10 +313,8 @@ const LocationGridTable = (props) => {
                   />
                 </Box>
               ) : (
-                <Typography sx={{
-                  paddingTop: "6px"
-                }}>
-                  <AttachMoneyIcon sx={{ color: '#737485', height: "15px" }} />
+                <Typography sx={ServiceStyles().priceStyleTypography}>
+                  <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
                   {params.row.price}
                 </Typography>
               )}
@@ -379,7 +371,7 @@ const LocationGridTable = (props) => {
             <Box>
               {editCheck && params.row.id === rowDetails?.id ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].AVAILABILITY}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -389,7 +381,7 @@ const LocationGridTable = (props) => {
                     >
                       {AvailabilityDrop &&
                         AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" ,fontSize:"12px"}}>
+                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().locationTaxDataStyle}>
                             {option.label}
                           </MenuItem>
                         ))}
@@ -430,7 +422,7 @@ const LocationGridTable = (props) => {
             <>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
