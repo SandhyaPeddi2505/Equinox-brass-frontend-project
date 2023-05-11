@@ -50,7 +50,7 @@ function Row(props) {
 
   return (
     <React.Fragment>
-      <TableRow sx={{ "& > *": { borderBottom: "unset" } }}>
+      <TableRow key={row.Services} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
           {row.Services}
         </TableCell>
@@ -75,9 +75,9 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={5}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Box sx={{ backgroundColor: "#F5F9FF" }}>
-              <Box sx={{ ml: 5 }}>
-                <Typography variant="h6" gutterBottom component="div" sx={{ mb: 2, mt: 2 }}>
+            <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
+              <Box sx={{ ml: 3 }}>
+                <Typography variant="h6" gutterBottom component="div">
                   HydraFacial Deluxe
                 </Typography>
                 <Grid container>
@@ -94,13 +94,13 @@ function Row(props) {
                       </Grid>
 
                       <Grid item lg={4}>
-                        <Typography>10:00 AM - 10:45 AM</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>10:00 AM - 10:45 AM</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography>55 m</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>55 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography>Kristen D'Souza</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>Kristen D'Souza</Typography>
                       </Grid>
                       <Grid item lg={12}>
                         <Typography variant="h6" gutterBottom component="div">
@@ -117,56 +117,58 @@ function Row(props) {
                         <Typography sx={ServiceStyles().tableBody}>practioner</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>11:30 AM - 12:00 PM</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>11:30 AM - 12:00 PM</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>55 m</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>55 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Kristen D'Souza</Typography>
+                        <Typography sx={{ fontWeight: "500" }}>Kristen D'Souza</Typography>
                       </Grid>
                     </Grid>
                   </Grid>
                   <Grid item lg={4}>
                     <Grid container spacing={2}>
                       <Grid item lg={6}>
-                        HydraFacial Deluxe
+                        <Typography sx={ServiceStyles().tableHead}>HydraFacial Deluxe</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        200.00
+                        <Typography sx={ServiceStyles().tableBody}> 200.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        Eyebrow Shaping
+                        <Typography sx={ServiceStyles().tableHead}>Eyebrow Shaping</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        40.00
+                        <Typography sx={ServiceStyles().tableBody}> 40.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        Extra Discount
+                        <Typography sx={{ fontWeight: "500" }}> Extra Discount</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        5.00
+                        <Typography sx={ServiceStyles().tableBody}> 5.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        Gratuity
+                        <Typography sx={{ fontWeight: "500" }}> Gratuity</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        10%
+                        <Typography sx={ServiceStyles().tableBody}> 10%</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        Tax
+                        <Typography sx={{ fontWeight: "500" }}> Tax</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        3.00
+                        <Typography sx={ServiceStyles().tableBody}> 3.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        Grand Total
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                          Grand Total
+                        </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        3.00
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}> 3.00</Typography>
                       </Grid>
-                      <Grid item lg={6}></Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={4}></Grid>
+                      <Grid item lg={8}>
                         <Chip
                           label="MEMBER"
                           sx={{
@@ -176,7 +178,8 @@ function Row(props) {
                             color: "white",
                             borderWidth: "1px",
                             borderColor: "blue",
-                            width: "100px"
+                            width: "100px",
+                            mb: 4
                           }}
                         ></Chip>
                       </Grid>
@@ -269,12 +272,12 @@ const rows = [
   )
 ];
 
-export default function CollapsibleTable() {
+export default function AppointmentHistoryTable() {
   return (
     <Box>
       <TextField
         size="medium"
-        sx={{ mb: 2, mt: 4, ml: 5, width: "299px" }}
+        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
         label="Search Practitioner Name"
         InputProps={{
           endAdornment: (
@@ -285,7 +288,7 @@ export default function CollapsibleTable() {
         }}
       />
       <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
+        <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>
               <TableCell sx={ServiceStyles().tableHead}>Services</TableCell>
