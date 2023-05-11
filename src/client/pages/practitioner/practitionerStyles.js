@@ -41,5 +41,30 @@ export const styleData = {
     width: "60px",
     height: "55px",
     marginRight: "10px"
+  },
+  startTime: {
+    width: 140,
+    marginRight: "12px"
+  },
+  endTime: {
+    width: 140,
+    marginRight: "12px",
+    "& .MuiFormHelperText-root": {
+      textAlign: "right"
+    }
+  },
+  paperForDateCalender: {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  },
+  deleteBox: {
+    mt: 2,
+    p: 2
+  },
+  badgeCircle: {
+    "& .MuiBadge-anchorOriginBottomRightCircular": {
+      right: "19px"
+    }
   }
 };

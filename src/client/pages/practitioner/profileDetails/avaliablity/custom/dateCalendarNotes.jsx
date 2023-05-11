@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from "react";
-import PropTypes from "prop-types";
-import dayjs from "dayjs";
 import Badge from "@mui/material/Badge";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -8,12 +6,16 @@ import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
 import { Paper, Typography, Divider, Grid } from "@mui/material";
+import map from "lodash.map";
+import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
 import { getDayFromDates, getMonthFromDate } from "@utils/date";
-import map from "lodash.map";
 import { locales } from "@translations";
-import filter from "lodash.filter";
+import PropTypes from "prop-types";
+import dayjs from "dayjs";
+import { styleData } from "../../../practitionerStyles";
+
 const moment = require("moment");
 
 const initialValue = dayjs(new Date());
@@ -30,11 +32,7 @@ function ServerDay(props) {
       }}
       color="primary"
       overlap="circular"
-      sx={{
-        "& .MuiBadge-anchorOriginBottomRightCircular": {
-          right: "19px"
-        }
-      }}
+      sx={styleData.badgeCircle}
       variant={isSelected ? "dot" : ""}
     >
       <PickersDay {...other} day={day} />

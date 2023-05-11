@@ -13,6 +13,7 @@ import DateCalendarNotes from "./dateCalendarNotes";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { getDurationBetweenTime } from "@utils/date";
+import { styleData } from "../../../practitionerStyles";
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -186,7 +187,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 140, marginRight: "12px" }}
+                            sx={styleData.startTime}
                           />
                         )}
                       />
@@ -213,13 +214,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             onChange={onChange}
                             error={isEndLower}
                             helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
-                            sx={{
-                              width: 140,
-                              marginRight: "12px",
-                              "& .MuiFormHelperText-root": {
-                                textAlign: "right"
-                              }
-                            }}
+                            sx={styleData.endTime}
                           />
                         )}
                       />
@@ -263,7 +258,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
           </form>
         </Grid>
         <Grid item lg={5}>
-          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%" }}>
+          <Paper variant="outlined" sx={styleData.paperForDateCalender}>
             <DateCalendarNotes locationId={1} />
           </Paper>
         </Grid>
