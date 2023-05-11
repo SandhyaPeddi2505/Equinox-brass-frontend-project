@@ -17,7 +17,6 @@ import { editLocationDetails, editLocationRowDetails } from "@redux/slices/locat
 import { locationDefault } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
-import { Padding } from "@mui/icons-material";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
