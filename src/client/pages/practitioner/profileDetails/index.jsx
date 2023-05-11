@@ -212,6 +212,7 @@ const PractitionerEdit = () => {
           </Box>
 
           <Paper
+            variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",

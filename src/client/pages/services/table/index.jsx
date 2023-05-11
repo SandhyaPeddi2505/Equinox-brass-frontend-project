@@ -13,10 +13,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
 import { showSnackBar } from "@redux/slices/global";
-import { editLocationDetails } from "@redux/slices/locationDefultSlice";
-import { locationDefault } from "@config/app-config";
+import { editLocationDetails, editLocationRowDetails } from "@redux/slices/locationDefultSlice";
+import { locationDefault,REGEX } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -66,8 +67,6 @@ const LocationGridTable = (props) => {
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
   const [defaultLocations, setDefaultLocations] = useState(locationDetailsData);
-  const [dropAvailability, setDropAvailability] = useState();
-  const [dropTax, setDropTax] = useState();
   const [textPrice, setTextPrice] = useState();
   const [selectedTaxId, setSelectedTaxId] = useState();
   const myConstant = () => {
@@ -84,6 +83,7 @@ const LocationGridTable = (props) => {
   ];
   const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
   const onEditDone = (details) => {
+
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
         return {
@@ -97,19 +97,29 @@ const LocationGridTable = (props) => {
       return locationDetails;
     });
 
+    const singleEditRow = {
+      id: details.id,
+      locationId: 1,
+      Location: details.Location,
+      Availability: availability ? availability : details.Availability,
+      taxGroupId: taxes ? taxes : details.taxGroupId,
+      price: price ? price : details.price,
+      eventTypeId: 5
+    };
+
     setDefaultLocations(editLocationArray);
     setPrice("");
     setSelectedTaxes("");
     setAvailability("");
     setEditCheck(false);
-    dispatch(editLocationDetails(editLocationArray))
+    dispatch(editLocationRowDetails(singleEditRow))
       .unwrap()
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locationDefault.SUCCESS_MESSAGE,
-            type: "success"
+            message: locales[language].LOCATION_ERROR_MESSAGE,
+            type: "error"
           })
         );
         setPrice("");
@@ -120,8 +130,8 @@ const LocationGridTable = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
-            type: "error"
+            message: locales[language].LOCATION_SUCCESS_MESSAGE,
+            type: "success"
           })
         );
       });
@@ -138,6 +148,7 @@ const LocationGridTable = (props) => {
         Availability: !isChecked
       };
     });
+
     setEditCheck(false);
     setIsChecked(!isChecked);
     setDefaultLocations(chekAllAvailability);
@@ -147,8 +158,8 @@ const LocationGridTable = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locationDefault.SUCCESS_MESSAGE,
-            type: "success"
+            message: locales[language].LOCATION_ERROR_MESSAGE,
+            type: "error"
           })
         );
       })
@@ -156,14 +167,14 @@ const LocationGridTable = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
-            type: "error"
+            message: locales[language].LOCATION_SUCCESS_MESSAGE,
+            type: "success"
           })
         );
       });
   };
   const handlePriceChange = (event) => {
-    const regex = /^[0-9\b]+$/;
+    const regex = REGEX.NUMERICVALUE;
     if (event.target.value === "" || regex.test(event.target.value)) {
       setPrice(event.target.value);
       setTextPrice(event.target.value);
@@ -175,7 +186,6 @@ const LocationGridTable = (props) => {
   };
   const handleTaxChange = (event) => {
     setSelectedTaxes(event.target.value);
-    setDropTax(event.target.value);
   };
   const columnsData = isDefault
     ? [
@@ -190,17 +200,11 @@ const LocationGridTable = (props) => {
         sortable: false,
         renderHeader: () => (
           <Box>
-            {isDefault ? <Checkbox sx={{
-              borderRadius: 0, color: "#E4E4E4",
-              "&.Mui-checked": {
-                color: "#8C71DF"
-              }
-
-            }} checked={isChecked} onChange={onSelectAllHandler} /> : ""}
+            {isDefault ? <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} /> : ""}
             {locales[language].AVAILABILITY}
           </Box>
         ),
-        width: 140,
+        width: 135,
         sortable: false,
         renderCell: (params) => {
           const availableData = params.row.Availability;
@@ -208,7 +212,7 @@ const LocationGridTable = (props) => {
             <Box>
               {editCheck && params.row.id === rowDetails?.id ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().serviceAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label"> {locales[language].AVAILABILITY}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -216,10 +220,11 @@ const LocationGridTable = (props) => {
                       onChange={handleAvailabilityChange}
                       label={locales[language].AVAILABILITY}
                       defaultValue={availableData}
+                          sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {AvailabilityDrop &&
                         AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().availabilityDrop}>
                             {option.label}
                           </MenuItem>
                         ))}
@@ -260,7 +265,7 @@ const LocationGridTable = (props) => {
             <>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().taxGroupIdStyle}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -268,10 +273,11 @@ const LocationGridTable = (props) => {
                       onChange={handleTaxChange}
                       label={locales[language].SELECT_TAXES}
                       defaultValue={selectedTaxId}
+                      sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {locationTaxData &&
                         locationTaxData.map((option) => (
-                          <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                          <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle} >
                             {option.name}
                           </MenuItem>
                         ))}
@@ -296,20 +302,19 @@ const LocationGridTable = (props) => {
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
                   <FilledInput
-                    startAdornment={<InputAdornment position="start">$</InputAdornment>}
+                  sx={ServiceStyles().priceStyle}
+                    startAdornment={<AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>}
                     onChange={(e) => handlePriceChange(e)}
                     InputProps={{ inputProps: { min: 0 } }}
                     label={locales[language].PRICE}
                     variant="outlined"
-                    type="number"
+                    type="text"
                     value={textPrice}
                   />
                 </Box>
               ) : (
-                <Typography sx={{
-                  paddingTop: "6px"
-                }}>
-                  <AttachMoneyIcon sx={{ height: "15px" }} />
+                <Typography sx={ServiceStyles().priceStyleTypography}>
+                  <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
                   {params.row.price}
                 </Typography>
               )}
@@ -366,7 +371,7 @@ const LocationGridTable = (props) => {
             <Box>
               {editCheck && params.row.id === rowDetails?.id ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].AVAILABILITY}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -376,7 +381,7 @@ const LocationGridTable = (props) => {
                     >
                       {AvailabilityDrop &&
                         AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().locationTaxDataStyle}>
                             {option.label}
                           </MenuItem>
                         ))}
@@ -417,7 +422,7 @@ const LocationGridTable = (props) => {
             <>
               {params.row.id === rowDetails?.id && editCheck ? (
                 <Box>
-                  <FormControl variant="standard" sx={{ m: 1, minWidth: 120 }}>
+                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
                     <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
                     <Select
                       labelId="demo-simple-select-standard-label"
@@ -428,7 +433,7 @@ const LocationGridTable = (props) => {
                     >
                       {locationTaxData &&
                         locationTaxData.map((option) => (
-                          <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                          <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%",fontSize:"12px" }}>
                             {option.name}
                           </MenuItem>
                         ))}
@@ -474,8 +479,6 @@ const LocationGridTable = (props) => {
     const handleEditClick = () => {
       setEditCheck(true);
       setRowDetails(index);
-      setDropAvailability(index.Availability ? "AVAILABLE" : "UNAVAILABLE");
-      setDropTax(locationTaxData?.find((e) => e?.id === index.taxGroupId)?.name);
       setTextPrice(index.price);
       setSelectedTaxId(index.taxGroupId);
     };
