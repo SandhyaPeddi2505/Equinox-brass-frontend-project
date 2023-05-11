@@ -29,6 +29,11 @@ export const styleData = {
     justifyContent: "space-between",
     marginBottom: "24px"
   },
+  availabilityButtonStyles: {
+    display: "flex",
+    justifyContent: "end",
+    marginBottom: "24px"
+  },
   dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
   calendarnotesTitle: {
     fontWeight: "400",

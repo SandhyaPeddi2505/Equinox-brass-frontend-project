@@ -229,7 +229,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                 <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
-            <Box sx={styleData.availabilityStyles}>
+            <Box sx={styleData.availabilityButtonStyles}>
               <Button
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,

@@ -247,7 +247,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                 <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
-            <Box sx={styleData.availabilityStyles}>
+            <Box sx={styleData.availabilityButtonStyles}>
               <Button
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
