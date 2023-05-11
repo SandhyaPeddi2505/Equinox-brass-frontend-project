@@ -10,14 +10,12 @@ import { updateServices } from "@redux/slices/technicianSlice";
 const PractitionerServices = (props) => {
   const dispatch = useDispatch();
   const { technicianDetails, selectedLocation } = props;
-  console.log(selectedLocation)
   const getSelectedIds = () => {
     const selectedLoc = technicianDetails?.locations?.filter((loc) => {
       if (String(loc.id) === String(selectedLocation)) {
         return loc;
       }
     });
-    console.log(selectedLoc)
     const selected = [];
     if (selectedLoc?.length !== 0) {
       selectedLoc &&

@@ -1,9 +1,11 @@
-import React, { useState } from "react";
-import { MenuItem, Menu, Stack, IconButton } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { ACTION_OPTIONS } from "@config/app-config";
 import { DeleteOutlined, EditOutlined, Print } from "@mui/icons-material";
+import { IconButton, Menu, MenuItem, Stack } from "@mui/material";
+import React, { useState } from "react";
+
+import { ACTION_OPTIONS } from "@config/app-config";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import PrintIcon from "@mui/icons-material/Print";
+
 const ITEM_HEIGHT = 48;
 const defaultProps = {
   options: [ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE],
@@ -72,7 +74,7 @@ const ActionMenu = (props) => {
   const actionIons = () => {
     return (
       <>
-        <Stack direction="row" spacing={2}>
+        <Stack direction="row">
           {options?.map((option) => (
             <IconButton
               key={option}

@@ -1,23 +1,25 @@
 import * as React from "react";
-import { Dialog, Grid, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+
+import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+
 import Stepper from "@components/stepper";
-import UserStyles from "./userStyleConstants";
-import { errorMessage } from "@config/app-config";
-import { useDispatch } from "react-redux";
-import { updateUser } from "@redux/slices/users";
-import dialogStyle from "../cssConstants"
-import { useSelector } from "react-redux";
-import { useForm, Controller } from "react-hook-form";
-import { locales } from "@translations";
 import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
+import dialogStyle from "../cssConstants";
+import { errorMessage } from "@config/app-config";
+import { locales } from "@translations";
+import { updateUser } from "@redux/slices/users";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const theme = useTheme();
-  const [activeStep, setActiveStep] = React.useState(0);
   const [userData, setUserData] = React.useState({});
   const handleDelete = () => {};
   const handleClose = () => {
@@ -49,6 +51,7 @@ const EditUser = (props) => {
       gender: props?.data?.gender
     }
   });
+  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -60,15 +63,15 @@ const EditUser = (props) => {
       gender: data?.gender,
       userId: props?.data?.userId
     };
-    setUserData(payload)
+    setUserData(payload);
     dispatch(updateUser(payload))
       .unwrap()
       .then((response) => {
         props.getUsersList();
-        props.handleNextStep()
-      })
+        props.handleNextStep();
+      });
   };
-  console.log(errors);
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -110,15 +113,27 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations locations={props?.data?.locations || []}/>
+          <UserLocations locations={userData?.locations || []} />
         </>
       )
     }
   ];
   return (
     <div>
-      <Dialog fullWidth maxWidth={dialogStyle().dialogBoxMaxWidth} PaperProps={dialogStyle().dialogBoxPaperProps} open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} savePersonalDetails={handleSubmit(onSubmit)} module="user"/>
+      <Dialog
+        fullWidth
+        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        open={props.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit)}
+          module="user"
+        />
       </Dialog>
     </div>
   );
