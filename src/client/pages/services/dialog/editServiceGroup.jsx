@@ -12,7 +12,8 @@ import {
   List,
   Typography,
   ListItemButton,
-  ListItemIcon
+  ListItemIcon,
+  Divider
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
@@ -28,6 +29,7 @@ import { deleteServiceGroup } from "@redux/slices/serviceGroup";
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -150,8 +152,7 @@ export default function EditServiceGroupDialog(props) {
             </DialogTitle>
             <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
           </Box>
-          <hr></hr>
-
+          <Divider sx={{ borderBottomWidth: 1, width: "720.px", margin: "auto" }} />
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent>
               <Box sx={{ marginBottom: "15px" }}>
@@ -164,6 +165,7 @@ export default function EditServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <Box sx={{ marginBottom: "15px" }}>
@@ -176,6 +178,7 @@ export default function EditServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <TextField
