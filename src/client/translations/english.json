@@ -122,6 +122,18 @@
   "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
   "INSTRUCTION_REQUIRED": "Instructions is required",
   "GROUP_REQUIRE": "Group is required",
+  "DAYS": "Days",
+  "START_TIME": "Start Time",
+  "END_TIME": "End Time",
+  "ADD_NEW": "ADD NEW",
+  "SELECT_DATE": "Select Date",
+  "START_DATE": "Start Date",
+  "END_DATE": "End Date",
+  "DAY_OFF": "Day Off",
+  "ENTER_AVAILABILITY_TIME": "Enter Availability Time",
+  "SAVE": "Save",
+  "AVAILABLE_TIME":"Available Time",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
   "REGULAR": "Regular"
 }

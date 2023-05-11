@@ -54,15 +54,37 @@
       "notes":[
         { 
           "date": "2023-05-01T18:30:00.000Z",
-          "note": "this is the note for date 1"
+          "note": "this is the note for date 1",
+          "timeSlots": [
+            {
+              "start":"10:00",
+              "end":"11:00"
+            },
+            {
+              "start":"13:00",
+              "end":"14:00"
+            }
+          ]
         },
         { 
           "date": "2023-05-05T18:30:00.000Z",
-          "note": "this is the note for date 5"
+          "note": "this is the note for date 5",
+          "timeSlots": [
+            {
+              "start":"10:00",
+              "end":"11:00"
+            }
+          ]
         },
         { 
           "date": "2023-05-07T18:30:00.000Z",
-          "note": "this is the note for date 7"
+          "note": "this is the note for date 7",
+          "timeSlots": [
+            {
+              "start":"10:00",
+              "end":"11:00"
+            }
+          ]
         }
       ]
     },
@@ -73,7 +95,13 @@
       "notes":[
         { 
           "date": "2023-05-06T18:30:00.000Z",
-          "note": "this is the note for date 6"
+          "note": "this is the note for date 6",
+          "timeSlots": [
+            {
+              "start":"13:00",
+              "end":"14:00"
+            }
+          ]
         },
         { 
           "date": "2023-05-10T18:30:00.000Z",
