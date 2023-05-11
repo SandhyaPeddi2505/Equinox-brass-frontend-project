@@ -1,5 +1,15 @@
 import React, { useState } from "react";
-import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle, Paper } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  Typography,
+  Box,
+  DialogTitle,
+  Paper,
+  Divider
+} from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useSelector, useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
@@ -107,7 +117,7 @@ export default function AddNewRoleDialog(props) {
                 sx={{ color: (theme) => theme.palette.secondary.main, float: "right" }}
               ></CloseIcon>
             </DialogTitle>
-            <hr></hr>
+            <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
             <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
               <Box sx={{ marginBottom: "15px" }}>
                 <TextFieldInput

@@ -3,11 +3,11 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  const dialogBoxWidth = {minWidth: 660};
+  const dialogBoxWidth = { minWidth: 660 };
   const dialogBoxMaxWidth = "lg";
-  const dialogBoxPaperProps = {sx: { minHeight: "80vh" }}
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const serviceManagerMidSection = { display: "flex", height: "650px" };
-  
+
   const servicePaper = {
     backgroundColor,
     height: "100%",
@@ -100,7 +100,7 @@ const ServiceStyles = () => {
   const serviceGroupDialogButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
-    margin: "auto",
+    margin: "50px auto 25px auto",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -118,7 +118,7 @@ const ServiceStyles = () => {
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
-    borderColor:(theme) => theme.palette.button.active,
+    borderColor: (theme) => theme.palette.button.active,
     borderRadius: "4px",
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
@@ -133,7 +133,7 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px",
     width: "220px"
-  }
+  };
 
   return {
     servicePaper,

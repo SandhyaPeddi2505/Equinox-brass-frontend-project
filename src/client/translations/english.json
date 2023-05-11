@@ -121,5 +121,6 @@
   "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
   "INSTRUCTION_REQUIRED": "Instructions is required",
   "GROUP_REQUIRE": "Group is required",
-  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details"
+  "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "REGULAR": "Regular"
 }
