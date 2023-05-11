@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Box, Dialog, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 
 import Stepper from "@components/stepper";
@@ -20,7 +20,6 @@ const EditUser = (props) => {
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const theme = useTheme();
-  const [activeStep, setActiveStep] = React.useState(0);
   const [userData, setUserData] = React.useState({});
   const handleDelete = () => {};
   const handleClose = () => {
@@ -52,6 +51,7 @@ const EditUser = (props) => {
       gender: props?.data?.gender
     }
   });
+  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -113,7 +113,7 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations locations={props?.data?.locations || []} />
+          <UserLocations locations={userData?.locations || []} />
         </>
       )
     }

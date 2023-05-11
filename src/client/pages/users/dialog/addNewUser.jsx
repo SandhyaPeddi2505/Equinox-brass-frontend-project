@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Box, Dialog, DialogContent, Grid, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { createUser, getUsers } from "@redux/slices/users";
 
@@ -30,11 +30,10 @@ export default function AddNewUserDialog(props) {
     reset,
     formState: { errors }
   } = useForm();
+  const onError = () => {};
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
-  console.log(errors);
-  const onError = () => {};
   const onSubmit = (data) => {
     console.log(data);
     const payload = {
@@ -62,6 +61,7 @@ export default function AddNewUserDialog(props) {
         <AddNewUserForm
           handleClose={handleClose}
           close={props.close}
+          handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
           setUserData={setUserData}
           onSubmit={onSubmit}
@@ -100,23 +100,21 @@ export default function AddNewUserDialog(props) {
   ];
 
   return (
-    <div>
-      <Dialog
-        fullWidth
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
-        open={props.open}
-        onClose={handleClose}
-        aria-labelledby="responsive-dialog-title"
-      >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit, onError)}
-          module="user"
-          buttonType="submit"
-        />
-      </Dialog>
-    </div>
+    <Dialog
+      fullWidth
+      maxWidth={dialogStyle().dialogBoxMaxWidth}
+      PaperProps={dialogStyle().dialogBoxPaperProps}
+      open={props.open}
+      onClose={handleClose}
+      aria-labelledby="responsive-dialog-title"
+    >
+      <Stepper
+        stepDefinations={stepDefinations}
+        handleClose={handleClose}
+        savePersonalDetails={handleSubmit(onSubmit, onError)}
+        module="user"
+        buttonType="submit"
+      />
+    </Dialog>
   );
 }

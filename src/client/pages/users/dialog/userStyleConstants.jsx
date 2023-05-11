@@ -36,8 +36,14 @@ const UserStyles = () => {
     fontSize: "14px"
   };
   const userLocationListItems = {
-    borderColor,
-    color: "rgba(68, 69, 93, 1)"
+    height: "60px",
+    fontWeight: "600",
+    borderBottom: borderBottomStyle07Solid,
+    color: (theme) => theme.palette.secondary.main,
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main
+    }
   };
 
   const flexEnd = {
