@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import { MenuItem, Menu, Stack, IconButton } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { ACTION_OPTIONS } from "@config/app-config";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
+import { DeleteOutlined, EditOutlined, Print } from "@mui/icons-material";
 import PrintIcon from "@mui/icons-material/Print";
 const ITEM_HEIGHT = 48;
 const defaultProps = {
@@ -83,8 +82,10 @@ const ActionMenu = (props) => {
                 handleActionClick(rowData, option);
               }}
             >
-              {option === ACTION_OPTIONS.EDIT ? <EditIcon fontSize="inherit" /> : null}
-              {option === ACTION_OPTIONS.DELETE ? <DeleteIcon fontSize="inherit" /> : null}
+              {option === ACTION_OPTIONS.EDIT ? <EditOutlined sx={{ size: "large" }} /> : null}
+              {option === ACTION_OPTIONS.DELETE ? (
+                <DeleteOutlined sx={{ color: (theme) => theme.palette.error.deleteIcon, size: "large" }} />
+              ) : null}
               {option === ACTION_OPTIONS.PRINT ? <PrintIcon fontSize="inherit" /> : null}
             </IconButton>
           ))}

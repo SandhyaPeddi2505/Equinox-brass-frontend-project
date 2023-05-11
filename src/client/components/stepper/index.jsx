@@ -74,7 +74,7 @@ function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) 
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") {
+    if (currentStep === 0 && module === "user") {
       savePersonalDetails();
     }
     setCompletedStep(currentStep);
@@ -97,7 +97,7 @@ function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) 
           <Grid item md={9}>
             <Box sx={stepperStyle().stepperStepsColumn}>
               {isFunction && (
-                <Box sx={stepperStyle().stepperButtonsRight}>
+                <Box sx={stepperStyle().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />
                   </IconButton>
@@ -107,12 +107,18 @@ function Stepper({ stepDefinations, handleClose, savePersonalDetails, module }) 
             </Box>
             <Grid item lg={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
-                <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
-                  {locales[language].PROCEED}
-                </Button>
-                <Button onClick={back} disabled={currentStep <= 0}>
-                  {locales[language].BACK}
-                </Button>
+                {showBackButton && (
+                  <Button onClick={back} disabled={currentStep <= 0}>
+                    {locales[language].BACK}
+                  </Button>
+                )}
+                {currentStep === stepDefinations?.length - 1 ? (
+                  <Button onClick={submitButtonCallBack}>{submitButtonText}</Button>
+                ) : (
+                  <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
+                    {locales[language].PROCEED}
+                  </Button>
+                )}
               </Box>
             </Grid>
           </Grid>
