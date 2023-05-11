@@ -14,7 +14,7 @@ import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
 import { showSnackBar } from "@redux/slices/global";
 import { editLocationDetails, editLocationRowDetails } from "@redux/slices/locationDefultSlice";
-import { locationDefault } from "@config/app-config";
+import { locationDefault,REGEX } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 
@@ -173,7 +173,7 @@ const LocationGridTable = (props) => {
       });
   };
   const handlePriceChange = (event) => {
-    const regex = /^[1-9\b]+$/;
+    const regex = REGEX.NUMERICVALUE;
     if (event.target.value === "" || regex.test(event.target.value)) {
       setPrice(event.target.value);
       setTextPrice(event.target.value);
