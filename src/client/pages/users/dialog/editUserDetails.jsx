@@ -1,16 +1,19 @@
 import * as React from "react";
-import { Dialog, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+
+import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+
 import Stepper from "@components/stepper";
-import { errorMessage } from "@config/app-config";
-import { useDispatch } from "react-redux";
-import { updateUser } from "@redux/slices/users";
-import dialogStyle from "../cssConstants";
-import { useSelector } from "react-redux";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
-import { useForm, Controller } from "react-hook-form";
+import dialogStyle from "../cssConstants";
+import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
+import { updateUser } from "@redux/slices/users";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -110,7 +113,7 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations locations={userData?.locations || []}/>
+          <UserLocations locations={userData?.locations || []} />
         </>
       )
     }

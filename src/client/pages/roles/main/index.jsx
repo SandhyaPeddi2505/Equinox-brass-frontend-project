@@ -1,39 +1,36 @@
-import React, { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { isUndefined } from "lodash";
-import { emitter } from "@utils/emitter";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import AttachMoneyIcon from "@mui/icons-material/Search";
-
-import TextFieldInput from "@components/textField";
 import {
-  Grid,
-  Typography,
-  TextField,
-  Paper,
   Box,
+  Button,
+  Grid,
+  IconButton,
   Link,
   List,
   ListItem,
   ListItemButton,
-  IconButton,
-  Button,
-  Toolbar
+  Paper,
+  TextField,
+  Toolbar,
+  Typography
 } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
+import { useDispatch, useSelector } from "react-redux";
 
-import { getUserRolesData, deleteUserRole, updateUserRolesData } from "@redux/slices/userRoleData";
-import { getUserPermissions } from "@redux/slices/userPermissions";
-import { useSelector, useDispatch } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
-import { showSnackBar } from "@redux/slices/global";
+import AttachMoneyIcon from "@mui/icons-material/Search";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-
-import SelectUnselectChips from "@components/selectUnselectChips";
-
-import { locales } from "@translations";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import EditIcon from "@mui/icons-material/Edit";
+import InputAdornment from "@mui/material/InputAdornment";
 import RolesStyles from "./rolesStyleConstants";
+import SelectUnselectChips from "@components/selectUnselectChips";
+import TextFieldInput from "@components/textField";
+import { emitter } from "@utils/emitter";
+import { getUserPermissions } from "@redux/slices/userPermissions";
+import { isUndefined } from "lodash";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -187,18 +184,7 @@ const Roles = () => {
                 <Typography variant="h6" sx={RolesStyles().rolesTypography}>
                   {locales[language].ROLES}
                 </Typography>
-                <Typography
-                  variant="body1"
-                  href="#"
-                  underline="none"
-                  sx={{
-                    color: (theme) => theme.palette.button.main,
-                    marginRight: "8px",
-                    fontWeight: "400",
-                    fontSize: "12px",
-                    color: "#84858F"
-                  }}
-                >
+                <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
                   {count} {locales[language].ROLES}
                 </Typography>
               </Box>
