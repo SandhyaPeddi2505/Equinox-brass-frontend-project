@@ -12,6 +12,8 @@ import { showSnackBar } from "@redux/slices/global";
 import { getDateTime, getDurationBetweenTime } from "@utils/date";
 import { timeSlots } from "@utils/countDownTimer";
 import { locales } from "@translations";
+import { styleData } from "../../../practitionerStyles";
+
 import DateCalendarNotes from "./dateCalendarNotes";
 
 const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId, employeeId }) => {
@@ -65,7 +67,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
     } else {
       setEndTimeLower(false);
       if (!isNaN(hours)) {
-        setCalculatedHours("Total " + hours + "h " + minutes + "mm");
+        setCalculatedHours("Total: " + hours + "h " + minutes + "mm");
       }
     }
   };
@@ -117,11 +119,9 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item lg={7}>
+        <Grid item xl={6} lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <Typography variant="h6" sx={{ marginBottom: "24px" }}>
-              {locales[language].START_DATE}
-            </Typography>
+            <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
               <Controller
                 name={"fromDate"}
@@ -131,7 +131,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].START_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -149,7 +149,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={{ width: 220, marginRight: "12px", svg: { color: "#8C71DF" } }}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -160,28 +160,31 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                 )}
               />
             </Box>
+            <Paper elevation={0} sx={styleData.dayoffPaper}>
+              <Controller
+                sx={styleData.dayoffText}
+                name={"isDayOff"}
+                control={control}
+                render={({ field: { onChange, value }, fieldState: { error } }) => (
+                  <>
+                    {locales[language].DAY_OFF}
+                    <Switch
+                      label={locales[language].DAY_OFF}
+                      sx={{ width: 50, marginRight: "12px" }}
+                      onChange={(event) => {
+                        onChange(event);
+                        setDayOff(!isDayOff);
+                      }}
+                      checked={isDayOff}
+                    />
+                  </>
+                )}
+              />
+            </Paper>
 
-            <Controller
-              name={"isDayOff"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <>
-                  {locales[language].DAY_OFF}
-                  <Switch
-                    label={locales[language].DAY_OFF}
-                    sx={{ width: 50, marginRight: "12px" }}
-                    onChange={(event) => {
-                      onChange(event);
-                      setDayOff(!isDayOff);
-                    }}
-                    checked={isDayOff}
-                  />
-                </>
-              )}
-            />
             {!isDayOff && (
               <>
-                <Typography variant="h6" sx={{ marginBottom: "24px" }}>
+                <Typography sx={styleData.customAvaiablityTitles}>
                   {locales[language].ENTER_AVAILABILITY_TIME}
                 </Typography>
                 <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -230,13 +233,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             onChange={onChange}
                             error={isEndLower}
                             helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
-                            sx={{
-                              width: 140,
-                              marginRight: "12px",
-                              "& .MuiFormHelperText-root": {
-                                textAlign: "right"
-                              }
-                            }}
+                            sx={styleData.endTime}
                           />
                         )}
                       />
@@ -247,7 +244,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
             )}
             {(data?.note || (isStartTimeSet && isEndTimeSet) || isDayOff) && (
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <TextFieldInput type={"text"} id={"note"} label={"Note"} control={control} />
+                <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
             <Box sx={{ display: "flex", justifyContent: "end", marginBottom: "24px" }}>
@@ -279,7 +276,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
             </Box>
           </form>
         </Grid>
-        <Grid item lg={5}>
+        <Grid item xl={6} lg={6}>
           <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px", width: "100%" }}>
             <DateCalendarNotes locationId={1} />
           </Paper>
