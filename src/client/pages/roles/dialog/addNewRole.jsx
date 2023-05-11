@@ -1,19 +1,29 @@
-import * as React from "react";
+import React, { useState } from "react";
 import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useSelector, useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
 import TextFieldInput from "@components/textField";
-import SelectUnselectChips from "@components/selectUnselectChips";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 
+import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
+
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const { open, closedialog } = props;
+  const { open, setopen } = props;
+  const [message, setMessage] = useState(false);
+
+  const closeDialog = () => {
+    setopen(false);
+    reset();
+    setMessage();
+  };
+
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
       roleName: "",
@@ -21,15 +31,17 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
+  let myData = [];
+  const handleSelectPermission = (obj) => {
+    myData = obj;
+    if (myData.length > 0) {
+      setMessage(false);
+    }
+  };
+
   const onSubmit = (data) => {
     if (myData.length === 0) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].ATLEAST_ONE_PERMISSION,
-          type: "error"
-        })
-      );
+      setMessage(true);
     } else {
       const rolesData = {
         ...data,
@@ -41,13 +53,18 @@ export default function AddNewRoleDialog(props) {
           dispatch(
             showSnackBar({
               open: true,
-              message: locales[language].ROLE.concat( " ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY ),
+              message: locales[language].ROLE.concat(
+                " ",
+                locales[language].CREATED,
+                " ",
+                locales[language].SUCCESSFULLY
+              ),
               type: "success"
             })
           );
           dispatch(getUserRolesData());
           reset();
-          closedialog();
+          closeDialog();
         })
         .catch((err) => {
           dispatch(
@@ -61,9 +78,11 @@ export default function AddNewRoleDialog(props) {
         });
     }
   };
-  var myData = [];
-  const handleSelectPermission1 = (obj) => {
-    myData = obj;
+
+  const validationMessage = () => {
+    if (myData.length === 0) {
+      setMessage(true);
+    }
   };
 
   return (
@@ -90,6 +109,7 @@ export default function AddNewRoleDialog(props) {
                 variant="outlined"
                 fullWidth
                 sx={{ marginBottom: "12px" }}
+                pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
               />
             </Box>
             <Box sx={{ marginBottom: "15px" }}>
@@ -102,14 +122,30 @@ export default function AddNewRoleDialog(props) {
                 variant="outlined"
                 fullWidth
                 sx={{ marginTop: "12px" }}
+                pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
               />
             </Box>
             <Box>
               <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
-              {locales[language].ASSIGN_PERMISSIONS}
+                {locales[language].ASSIGN_PERMISSIONS}
               </Typography>
-              <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
+              <Typography
+                sx={{
+                  fontWeight: "400",
+                  fontSize: "12px",
+                  color: "rgba(68, 69, 93, 0.4)"
+                }}
+              >
+                {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
+              </Typography>
             </Box>
+            {message === true ? (
+              <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
+                {locales[language].ATLEAST_ONE_PERMISSION}
+              </Typography>
+            ) : (
+              ""
+            )}
             <SelectUnselectChips
               assignedText={locales[language].ASSIGN_PERMISSIONS}
               selectText={null}
@@ -117,22 +153,24 @@ export default function AddNewRoleDialog(props) {
               selectData={props.permissions}
               addForm={false}
               formChipsState={true}
-              setSelectedData={handleSelectPermission1}
+              setSelectedData={handleSelectPermission}
             />
           </DialogContent>
-          <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
+          <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
             <Button
               autoFocus
-              onClick={closedialog}
+              onClick={closeDialog}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main
+                color: (theme) => theme.palette.button.main,
+                border: 1
               }}
             >
               {locales[language].CANCEL}
             </Button>
             <Button
               type="submit"
+              onClick={validationMessage}
               autoFocus
               sx={{
                 bgcolor: (theme) => theme.palette.button.main,

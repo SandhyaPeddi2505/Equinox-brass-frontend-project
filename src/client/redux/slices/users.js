@@ -114,7 +114,6 @@ export const updateUser = createAsyncThunk("updateUser", (data) => {
 });
 
 export const createUser = createAsyncThunk("createUser", async (data) => {
-  data.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
   data.id = data.userId;
   return apiCall({ url: USERS.createUsers(), method: "POST", data }).then((response) => response);
 });
