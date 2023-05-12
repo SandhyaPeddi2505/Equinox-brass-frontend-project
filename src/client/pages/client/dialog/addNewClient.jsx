@@ -16,7 +16,7 @@ import {
 
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
-import ServiceStyles from "../main/ClientStyleConstants";
+import ServiceStyles from "../ClientStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 import { errorMessage, successMessage, REGEX, genders } from "@config/app-config";
@@ -28,6 +28,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import {addNewClient} from "@redux/slices/addNewClient";
+
 function SimpleDialog(props) {
 
   const {

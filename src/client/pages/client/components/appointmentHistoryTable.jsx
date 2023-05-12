@@ -1,24 +1,25 @@
 import * as React from "react";
-import PropTypes from "prop-types";
+
 import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
 import Collapse from "@mui/material/Collapse";
+import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import Paper from "@mui/material/Paper";
+import PropTypes from "prop-types";
+import { Search } from "@mui/icons-material";
+import ServiceStyles from "../ClientStyleConstants";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
-import Grid from "@mui/material/Grid";
-import InputAdornment from "@mui/material/InputAdornment";
 import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
-import Paper from "@mui/material/Paper";
-import ServiceStyles from "../main/ClientStyleConstants";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 function createData(Services, DateTime, Location, TotalAmount, status) {
   return {
@@ -165,7 +166,10 @@ function Row(props) {
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}> 3.00</Typography>
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                          {" "}
+                          3.00
+                        </Typography>
                       </Grid>
                       <Grid item lg={4}></Grid>
                       <Grid item lg={8}>
@@ -278,7 +282,7 @@ export default function AppointmentHistoryTable() {
       <TextField
         size="medium"
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
+        label="Search employee ID, Name, email, etc."
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -287,7 +291,7 @@ export default function AppointmentHistoryTable() {
           )
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer>
         <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>

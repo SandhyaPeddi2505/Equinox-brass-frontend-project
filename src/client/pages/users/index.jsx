@@ -344,7 +344,7 @@ const Users = () => {
           }
           onClick={setShowInactive}
         >
-          Show Inactive Users
+          {locales[language].SHOW_INACTIVE_USERS}
         </Button>
       </Box>
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />

@@ -1,9 +1,10 @@
 import React from "react";
-import { Grid, DialogContent, TextField } from "@mui/material";
+import { Grid, DialogContent, TextField, DialogActions, Button } from "@mui/material";
 import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import UserStyles from "../dialog/userStyleConstants";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 const addNewUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -151,6 +152,14 @@ const addNewUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
+      <DialogActions sx={UserStyles().dialogActions}>
+        <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
+          {locales[language].CANCEL}
+        </Button>
+        <Button autoFocus sx={UserStyles().proceedButton} type="submit">
+          {locales[language].PROCEED}
+        </Button>
+      </DialogActions>
     </form>
   );
 };

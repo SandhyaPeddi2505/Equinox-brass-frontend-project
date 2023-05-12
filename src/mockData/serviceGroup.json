@@ -9,11 +9,13 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub#0"
+          "name": "BodyScrub#0",
+          "description": "BodyScrub Description"
         },
         {
           "id": 2,
-          "name": "Facial"
+          "name": "Facial",
+          "description": "Facial Description"
         }
       ]
     },
@@ -26,7 +28,8 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub#1"
+          "name": "BodyScrub#1",          
+          "description": "BodyScrub Description"
         }
       ]
     },
@@ -39,7 +42,8 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub#2"
+          "name": "BodyScrub#2",          
+          "description": "BodyScrub#2 Description"
         }
       ]
     }

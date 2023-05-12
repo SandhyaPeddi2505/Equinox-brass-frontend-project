@@ -36,15 +36,10 @@ const RolesStyles = () => {
     justifyContent: "space-around",
     marginLeft: "20px",
     width: "300px",
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     height: "60px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.background.paper,
-      cursor: "pointer",
-      color: (theme) => theme.palette.dark.main
-    }
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
 
   const rolesPaperGrid = {
@@ -62,7 +57,23 @@ const RolesStyles = () => {
     fontWeight: "400",
     fontSize: "12px"
   };
+  const listButtonStyle = {
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
 
+  const assignPermissionLbl = { fontWeight: "bold", marginBottom: "5px", marginTop: "24px" };
+
+  const assignPermissionAtleastLbl = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "rgba(68, 69, 93, 0.4)"
+  };
+
+  const divider = { borderBottomWidth: 1, width: "720px", margin: "auto" }
   return {
     rolesPaper,
     rolesBox,
@@ -70,7 +81,10 @@ const RolesStyles = () => {
     rolesTextField,
     rolesList,
     rolesPaperGrid,
-    badgeStyle
+    badgeStyle,
+    listButtonStyle,
+    assignPermissionLbl,
+    assignPermissionAtleastLbl
   };
 };
 
