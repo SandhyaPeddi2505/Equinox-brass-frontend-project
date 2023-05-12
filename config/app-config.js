@@ -5,6 +5,7 @@ module.exports = {
   REGEX: {
     ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
+    NUMERICVALUE: /^[1-9\b]+$/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
@@ -69,6 +70,9 @@ module.exports = {
     UNAVAILABLE: "UNAVAILABLE",
     SUCCESS_MESSAGE: "Record edited Successfully !",
     AVAILABILITY: "Availability"
+  },
+  DATE_CONFIG: {
+    FORMAT: "MM/DD/yyyy"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

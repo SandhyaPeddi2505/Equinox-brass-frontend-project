@@ -218,12 +218,7 @@ const Roles = () => {
                         disablePadding
                         disableRipple
                         disableFocusRipple
-                        sx={{
-                          "&:hover": {
-                            bgcolor: "transparent",
-                            cursor: "pointer"
-                          }
-                        }}
+                        sx={RolesStyles().listButtonStyle}
                       >
                         {role.roleName}
                       </ListItemButton>

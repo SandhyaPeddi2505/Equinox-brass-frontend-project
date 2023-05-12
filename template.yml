@@ -1,0 +1,177 @@
+Transform: 'AWS::Serverless-2016-10-31'
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Creates a static website in AWS, served with Cloudfront
+
+Parameters:
+  EnvironmentParameter:
+    Type: String
+  VersionParameter:
+    Type: String
+
+Mappings:
+  # Define environment specific values here
+  Environments:
+    dev:
+      DomainName: test-brass.equinox.com
+    stag:
+      DomainName: stag-brass.equinox.com
+    prod:
+      DomainName: brass.equinox.com
+
+Resources:
+  # Serves webapp
+  WebBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    Properties:
+      AccessControl: Private
+      BucketName: !Sub 'brass-frontend-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: 'True'
+        BlockPublicPolicy: 'True'
+        IgnorePublicAcls: 'True'
+        RestrictPublicBuckets: 'True'
+
+  # Allow public to read the bucket
+  WebBucketPolicy:
+   Type: AWS::S3::BucketPolicy
+   Properties:
+     Bucket: !Ref WebBucket
+     PolicyDocument:
+       Version: '2012-10-17'
+       Statement:
+         - Effect: Allow
+           Action: s3:GetObject
+           Principal:
+             CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
+           Resource: !Sub '${WebBucket.Arn}/*'
+
+  # Logging bucket for CloudFront access logs
+  LoggingBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    Properties:
+      AccessControl: Private
+      BucketName: !Sub 'brass-frontend-access-logs-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: 'True'
+        BlockPublicPolicy: 'True'
+        IgnorePublicAcls: 'True'
+        RestrictPublicBuckets: 'True'
+
+  # Create a role for the lambda to run as
+  IndexPageRewriteFunctionRole:
+   Type: AWS::IAM::Role
+   Properties:
+     AssumeRolePolicyDocument:
+       Version: '2012-10-17'
+       Statement:
+         - Effect: 'Allow'
+           Principal:
+             Service:
+               - edgelambda.amazonaws.com
+               - lambda.amazonaws.com
+           Action:
+             - 'sts:AssumeRole'
+     ManagedPolicyArns:
+       - arn:aws:iam::aws:policy/AdministratorAccess
+
+ # Create a lambda function to rewrite requests for directories
+  IndexPageRewriteFunction:
+   Type: AWS::Serverless::Function
+   Properties:
+     Runtime: python3.7
+     Handler: directory_rewrite.handler
+     CodeUri: ./lambda
+     Role: !GetAtt IndexPageRewriteFunctionRole.Arn
+     AutoPublishAlias: latest
+
+ # Create an origin access identity for accessing the web bucket
+  CloudFrontOriginAccessIdentity:
+   Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+   Properties:
+     CloudFrontOriginAccessIdentityConfig:
+       Comment: 'Allow CloudFront to access S3 bucket'
+
+ # CloudFront distribution serves content from S3 bucket
+  CloudFrontDistribution:
+   Type: AWS::CloudFront::Distribution
+   DependsOn:
+     - WebBucketPolicy
+     - LoggingBucket
+   Properties:
+     DistributionConfig:
+       Origins:
+         - DomainName: !Sub '${WebBucket}.s3.amazonaws.com'
+           OriginPath: !Sub '/${VersionParameter}'
+           Id: S3Origin
+           S3OriginConfig:
+             OriginAccessIdentity: !Sub 'origin-access-identity/cloudfront/${CloudFrontOriginAccessIdentity}'
+       Enabled: 'true'
+       DefaultRootObject: index.html
+       HttpVersion: http2
+       Logging:
+         IncludeCookies: 'false'
+         Bucket: !Sub '${LoggingBucket}.s3.amazonaws.com'
+         Prefix: cloudfront
+       Aliases:
+         - !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
+       DefaultCacheBehavior:
+         AllowedMethods:
+           - GET
+           - HEAD
+           - OPTIONS
+         Compress: 'True'
+         DefaultTTL: 31536000
+         LambdaFunctionAssociations:
+           - EventType: origin-request
+             LambdaFunctionARN: !Ref IndexPageRewriteFunction.Version
+         TargetOriginId: S3Origin
+         ForwardedValues:
+           QueryString: 'false'
+           Cookies:
+             Forward: none
+         ViewerProtocolPolicy: redirect-to-https
+       PriceClass: PriceClass_All
+       ViewerCertificate:
+         AcmCertificateArn: !ImportValue SecondaryAcmCertificateArn
+         SslSupportMethod: sni-only
+         MinimumProtocolVersion: TLSv1.2_2019
+      # To be used with single-page application routers
+       CustomErrorResponses:
+        - ErrorCode: '404'
+          ResponsePagePath: "/index.html"
+          ResponseCode: '200'
+          ErrorCachingMinTTL: '0'
+        - ErrorCode: '403'
+          ResponsePagePath: "/index.html"
+          ResponseCode: '200'
+          ErrorCachingMinTTL: '0'
+
+ # Root A Record points to CloudFront distribution
+  DnsRootARecord:
+   Type: AWS::Route53::RecordSet
+   Properties:
+     HostedZoneId: !ImportValue SecondaryHostedZoneId
+     Name: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
+     Type: A
+     Failover: SECONDARY
+     SetIdentifier: CLOUDFRONT
+     AliasTarget:
+       DNSName: !GetAtt CloudFrontDistribution.DomainName
+       HostedZoneId: Z2FDTNDATAQYW2
+       EvaluateTargetHealth: 'True'
+
+Outputs:
+
+  DistributionId:
+    Description: 'The ID of the CloudFront distribution'
+    Value: !Ref CloudFrontDistribution
+
+  WebsiteBucketName:
+    Description: 'The name of the bucket for publishing the website'
+    Value: !Ref WebBucket
+
+  WebsiteLink:
+    Description: 'Link to the Cloudfront Distribution'
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'

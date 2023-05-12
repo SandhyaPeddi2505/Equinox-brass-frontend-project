@@ -17,7 +17,7 @@ import {
 
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
-import ServiceStyles from "../main/ClientStyleConstants";
+import ServiceStyles from "../ClientStyleConstants";
 
 function SimpleDialog(props) {
   const { onClose, selectedValue, open } = props;

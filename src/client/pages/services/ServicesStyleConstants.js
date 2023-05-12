@@ -28,6 +28,13 @@ const ServiceStyles = () => {
     width: "70%",
     marginRight: "24px"
   };
+  const checkBoxMeta = {
+    borderRadius: 0,
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
 
   const listItemParentBox = {
     display: "flex",
@@ -134,6 +141,32 @@ const ServiceStyles = () => {
     fontSize: "12px",
     width: "220px"
   };
+  const serviceAvailablityData = {
+    m: 1,
+    minWidth: 75,
+    margin: "0"
+  };
+  const stdAvailablityData = {
+    m: 1,
+    minWidth: 120
+  };
+  const serviceAvailablitySelect = {
+    fontSize: "12px"
+  };
+  const availabilityDrop = { minWidth: "100%", fontSize: "12px" };
+
+  const taxGroupIdStyle = { m: 1, minWidth: 75, margin: "0" };
+  const locationTaxDataStyle = { minWidth: "100%", fontSize: "12px" };
+  const priceStyle = {
+    "& .MuiFilledInput-input": {
+      paddingTop: "12px"
+    },
+    "&.MuiFilledInput-root": { backgroundColor: "transparent" },
+    paddingLeft: "0"
+  };
+  const priceStyleTypography = { paddingTop: "6px" };
+  const priceStyleTypographyDoller = { color: "#737485", height: "15px" };
+  const StyleTypographyDoller = { color: "#737485", height: "15px", left: "30px" };
 
   return {
     servicePaper,
@@ -156,7 +189,18 @@ const ServiceStyles = () => {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
     serviceManagerMidSection,
-    serviceGroupAddButton
+    serviceGroupAddButton,
+    checkBoxMeta,
+    serviceAvailablityData,
+    serviceAvailablitySelect,
+    availabilityDrop,
+    taxGroupIdStyle,
+    locationTaxDataStyle,
+    priceStyle,
+    priceStyleTypography,
+    priceStyleTypographyDoller,
+    stdAvailablityData,
+    StyleTypographyDoller
   };
 };
 

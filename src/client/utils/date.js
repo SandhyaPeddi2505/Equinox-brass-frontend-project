@@ -19,3 +19,10 @@ export const getDayFromDates = (dateArray) => {
 export const getMonthFromDate = (date) => {
   return moment(date).month() + 1;
 };
+
+export const getDurationBetweenTime = (startTime, endTime) => {
+  const duration = moment.duration(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).asHours();
+  const hours = moment.duration(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).hours();
+  const minutes = moment.utc(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).format("mm");
+  return { hours, minutes, duration };
+};
