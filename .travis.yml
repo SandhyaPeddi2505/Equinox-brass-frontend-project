@@ -5,7 +5,7 @@ dist: xenial
 os: linux
 language: node_js
 node_js:
-    - 14
+    - 16
 python:
     - 3.7
 cache:
