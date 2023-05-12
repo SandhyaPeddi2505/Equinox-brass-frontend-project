@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
+import ServicePackage from "./main/servicePackage";
+import ClientStyles from "./ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
@@ -98,13 +100,7 @@ const Client = (props) => {
                 <ClientHistory />
               </TabPanel>
               <TabPanel value="4">
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveCompleData}
-                  type="regular"
-                  currentDataID={1}
-                  selectedDataIDs={[9]}
-                />
+                <ServicePackage />
               </TabPanel>
               <TabPanel value="5">
                 Intake Form

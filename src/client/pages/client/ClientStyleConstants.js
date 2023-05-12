@@ -101,6 +101,20 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.error.lightRed,
     width: "100px"
   };
+  const serviceBalanceChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "130px"
+  };
+  const serviceAvailedChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "130px"
+  };
   const userHeaderBoxContent = {
     display: "flex",
     justifyContent: "start"
@@ -146,6 +160,8 @@ const ServiceStyles = () => {
     userHeaderContent,
     nonMemberChip,
     expiredChip,
+    serviceBalanceChip,
+    serviceAvailedChip,
     tableHead,
     tableBody,
     dialogBox,
