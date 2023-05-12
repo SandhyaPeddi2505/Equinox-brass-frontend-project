@@ -9,6 +9,7 @@ import ClientStyles from "./ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
+import Notes from "./main/notes";
 import { REDUX_KEYS } from "@config/app-config";
 import ServicePackage from "./main/servicePackage";
 import TabContext from "@mui/lab/TabContext";
@@ -111,7 +112,9 @@ const Client = (props) => {
                   selectedDataIDs={[8, 10]}
                 />
               </TabPanel>
-              <TabPanel value="6">Notes</TabPanel>
+              <TabPanel value="6">
+                <Notes />
+              </TabPanel>
             </TabContext>
           </Box>
         </Paper>

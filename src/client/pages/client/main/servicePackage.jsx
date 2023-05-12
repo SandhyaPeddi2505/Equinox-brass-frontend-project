@@ -260,7 +260,7 @@ const rows = [
 
 export default function servicePackage() {
   return (
-    <Box>
+    <Box p={0}>
       <TextField
         size="medium"
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}

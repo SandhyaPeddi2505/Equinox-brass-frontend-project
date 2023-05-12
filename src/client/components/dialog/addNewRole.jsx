@@ -1,68 +1,72 @@
 import * as React from "react";
+
 import {
+  Box,
   Button,
+  Chip,
   Dialog,
-  Grid,
   DialogActions,
   DialogContent,
+  Grid,
+  Paper,
   TextField,
-  Typography,
-  Box,
-  Chip,
-  Paper
+  Typography
 } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+
 import DialogTitle from "@mui/material/DialogTitle";
-import { useTheme } from "@mui/material/styles";
-import { useForm, Controller } from "react-hook-form";
-import { useDispatch,useSelector } from "react-redux";
 import { createUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
-
+import { useTheme } from "@mui/material/styles";
 
 export default function AddNewRoleDialog(props) {
   const dispatch = useDispatch();
   const { permissions } = props;
   const theme = useTheme();
   const { handleSubmit, control, register } = useForm();
-  const allPermissions = permissions?.map(()=>false);
+  const allPermissions = permissions?.map(() => false);
 
-  const getPermission = (data,e) => {
-    let index = data-1;
-     if(allPermissions[index] == false){
-          allPermissions[index] = true
-     }else{
-      allPermissions[index] = false
-     }
-  }
- 
+  const getPermission = (data, e) => {
+    let index = data - 1;
+    if (allPermissions[index] == false) {
+      allPermissions[index] = true;
+    } else {
+      allPermissions[index] = false;
+    }
+  };
 
   const onSubmit = (data) => {
     const permissionPayload = [];
-    allPermissions.map((item,index)=>{
-       if(item === true){
-         permissionPayload.push(permissions[index]);
-       }
-    })
+    allPermissions.map((item, index) => {
+      if (item === true) {
+        permissionPayload.push(permissions[index]);
+      }
+    });
     const rolesData = {
       ...data,
-      accessIds:[...permissionPayload]
-    }
+      accessIds: [...permissionPayload]
+    };
     dispatch(createUserRolesData(rolesData))
-    .unwrap()
-    .then((resp)=>{
-      dispatch(showSnackBar({
-        open: true,
-        message: "Role Registered Successfully!",
-        type: "success"
-      }))
-    }).catch((err) => {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: err.message,
-          type: "error"
-        })
-      )});
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: "Role Registered Successfully!",
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   const handleDelete = () => {};
