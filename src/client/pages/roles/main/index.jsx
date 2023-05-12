@@ -1,9 +1,11 @@
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useForm } from "react-hook-form";
 import {
   Box,
   Button,
   Grid,
   IconButton,
-  Link,
   List,
   ListItem,
   ListItemButton,
@@ -12,25 +14,22 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
-import { useDispatch, useSelector } from "react-redux";
-
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import InputAdornment from "@mui/material/InputAdornment";
-import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { emitter } from "@utils/emitter";
+import { errorMessage, REGEX } from "@config/app-config";
+import { isUndefined, has } from "lodash";
 import { getUserPermissions } from "@redux/slices/userPermissions";
-import { isUndefined } from "lodash";
-import { locales } from "@translations";
+import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
-import { useForm } from "react-hook-form";
+import { locales } from "@translations";
+import RolesStyles from "./rolesStyleConstants";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -118,6 +117,7 @@ const Roles = () => {
             type: "success"
           })
         );
+        setRole();
         dispatch(getUserRolesData());
         handleClickClose();
       })
@@ -129,7 +129,6 @@ const Roles = () => {
             type: "error"
           })
         );
-
         dispatch(getUserRolesData());
         handleClickClose();
       });
@@ -151,8 +150,7 @@ const Roles = () => {
   };
 
   const onSubmit = (data) => {
-    const selRoleID = selectRole ? selectRole.id : rolesData?.[0]?.id;
-
+    const selRoleID = has(selectRole, "id") ? selectRole.id : rolesData[0].id;
     setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
 
     const payload = {
@@ -190,7 +188,7 @@ const Roles = () => {
                   {locales[language].ROLES}
                 </Typography>
                 <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
-                  {count} {locales[language].ROLES}
+                  {count}
                 </Typography>
               </Box>
               <TextField
@@ -266,6 +264,7 @@ const Roles = () => {
                       id={"roleName"}
                       label={locales[language].ROLE.concat(" ", locales[language].NAME)}
                       control={control}
+                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                     />
                   </Grid>
                   <Grid item xs={6} md={8}>
@@ -275,6 +274,7 @@ const Roles = () => {
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
+                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                     />
                   </Grid>
                 </Grid>
@@ -290,6 +290,7 @@ const Roles = () => {
               setSelectedData={handleSelectPermission}
               setFormChipsState={setFormChipsState}
               formChipsState={formChipsState}
+              assignButtonText="Assign Permission"
             />
 
             {(formInputState || formChipsState) && (

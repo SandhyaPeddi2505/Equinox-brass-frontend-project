@@ -12,7 +12,8 @@ import {
   Button,
   ListItemIcon,
   ListItemButton,
-  List
+  List,
+  Divider
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
@@ -24,6 +25,7 @@ import { showSnackBar } from "@redux/slices/global";
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 
 export default function ServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -40,20 +42,34 @@ export default function ServiceGroupDialog(props) {
   });
 
   const [imgValue, setImgValue] = useState(undefined);
-  const [iconName, setIconName] = useState("");
+  const [iconName, setIconName] = useState(undefined);
+  const [message, setMessage] = useState(false);
 
   const selectIcon = (name, url) => {
     setImgValue(url);
     setIconName(name);
+    setMessage(false);
   };
 
   const handleClose = () => {
     setopen(!open);
     reset();
     setImgValue(undefined);
+    setIconName(undefined);
+    setMessage(false);
+  };
+
+  const iconSelectMessage = () => {
+    if (isUndefined(iconName)) {
+      setMessage(true);
+    }
   };
 
   const onSubmit = (data) => {
+    if (isUndefined(iconName)) {
+      setMessage(true);
+      return false;
+    }
     const serviceGroupData = { ...data, iconUrl: iconName, isActive: true };
     dispatch(createServiceGroup(serviceGroupData))
       .unwrap()
@@ -97,7 +113,7 @@ export default function ServiceGroupDialog(props) {
             </DialogTitle>
             <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
           </Box>
-          <hr></hr>
+          <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent>
               <Box sx={{ marginBottom: "15px" }}>
@@ -110,6 +126,7 @@ export default function ServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <Box sx={{ marginBottom: "15px" }}>
@@ -122,6 +139,7 @@ export default function ServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <TextField
@@ -192,9 +210,31 @@ export default function ServiceGroupDialog(props) {
                   </List>
                 </MenuItem>
               </TextField>
+              {message === true ? (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: (theme) => theme.palette.error.main,
+                    fontSize: "11px",
+                    marginLeft: "11px",
+                    marginTop: "5px"
+                  }}
+                >
+                  {" "}
+                  {locales[language].ICON_SELECT}
+                </Typography>
+              ) : (
+                ""
+              )}
             </DialogContent>
             <DialogActions>
-              <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+              <Button
+                type="submit"
+                onClick={iconSelectMessage}
+                autoFocus
+                variant="contained"
+                sx={ServiceStyles().serviceGroupDialogButton}
+              >
                 {locales[language].CREATE_GROUP}
               </Button>
             </DialogActions>
