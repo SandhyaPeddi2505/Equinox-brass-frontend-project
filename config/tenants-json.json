@@ -32,7 +32,9 @@
       },
       "info": {
         "main": "#2f80ed",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "darkBlue": "#2C2E48",
+        "greyText": "#737485"
       },
       "success": {
         "main": "#27a360",
