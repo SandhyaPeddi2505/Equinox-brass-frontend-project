@@ -140,15 +140,13 @@ const GroupwiseCheckbox = (props) => {
     });
   };
 
-  const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
+  const [checkedItems, setCheckedItems] = useState([]);
 
-  // useEffect(() => {
-  //   console.log("checkedItems", checkedItems);
-  // }, [checkedItems]);
+  useEffect(() => {
+    if (props.selectedDataIDs) setCheckedItems([...props.selectedDataIDs]);
+  }, [props.selectedDataIDs]);
 
   const handleFilterItemChecked = (chkID) => {
-    // console.log("🖖 ~ file: index.jsx:146 ~ handleFilterItemChecked ~ chkID:", chkID);
-
     setEditState(true);
 
     if (!checkedItems.includes(chkID)) {

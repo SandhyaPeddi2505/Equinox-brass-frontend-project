@@ -24,7 +24,6 @@ import { locales } from "@translations";
 import { size } from "lodash";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
- 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -33,6 +32,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  console.log("🖖 ~ file: ServiceMeta.jsx:36 ~ serviceDetails:", serviceDetails.addOns);
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
@@ -178,8 +178,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 // checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
                 type="addOn"
-                currentDataID={3}
-                selectedDataIDs={[8, 10]}
+                currentDataID={serviceDetails?.id}
+                selectedDataIDs={serviceDetails?.addOns}
                 editable={true}
               />
             </TabPanel>
@@ -188,8 +188,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 // checkBoxData={addOnsData}
                 saveCheckBoxData={saveCompleData}
                 type="regular"
-                currentDataID={1}
-                selectedDataIDs={[9]}
+                currentDataID={serviceDetails?.id}
+                selectedDataIDs={serviceDetails?.complementaryServices}
                 editable={true}
               />
             </TabPanel>
