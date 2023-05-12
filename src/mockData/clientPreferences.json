@@ -1,5 +1,5 @@
 {
-  "preferecesList": [
+  "mainList": [
     {
       "id": 1,
       "locationName": "Dallas Market Place",
@@ -17,7 +17,7 @@
         {
           "id": 3,
           "serviceGroup": "Specilities",
-          "practitionerName": "" // IF THIS NAME IS BLANK, WILL BE CONSIDERED AS `ANY`
+          "practitionerName": ""
         }
       ]
     },
@@ -33,7 +33,7 @@
         {
           "id": 2,
           "serviceGroup": "Infrared Technology",
-          "practitionerName": "" // IF THIS NAME IS BLANK, WILL BE CONSIDERED AS `ANY`
+          "practitionerName": ""
         },
         {
           "id": 3,

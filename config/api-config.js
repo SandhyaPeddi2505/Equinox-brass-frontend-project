@@ -275,5 +275,6 @@ export const TECHNICIANS = {
 
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
-  preferences: (prefID) => `${BASE_URI_LOCAL_TEST}/preferences/${prefID}`
+  preferences: (prefID) =>
+    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`
 };

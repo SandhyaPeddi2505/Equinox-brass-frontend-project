@@ -16,25 +16,24 @@ export const preferences = createSlice({
   initialState,
 
   extraReducers: (builder) => {
-    builder.addCase(deletePreference.pending, (state) => {
+    builder.addCase(getPreferences.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(deletePreference.fulfilled, (state, action) => {
+    builder.addCase(getPreferences.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(deletePreference.rejected, (state, action) => {
+    builder.addCase(getPreferences.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = "";
       state.data = [];
     });
-
     builder.addCase(editPreference.pending, (state) => {
       state.loading = true;
       state.error = "";
@@ -53,7 +52,29 @@ export const preferences = createSlice({
       state.error = "";
       state.data = [];
     });
+    builder.addCase(deletePreference.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(deletePreference.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(deletePreference.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
   }
+});
+
+export const getPreferences = createAsyncThunk("getPreferences", (data) => {
+  return apiCall({ url: CLIENT.preferences(), method: "GET", data }).then((re) => re);
 });
 
 export const editPreference = createAsyncThunk("editPreference", (data) => {

@@ -1,24 +1,42 @@
-import { Box, Button, Grid, IconButton, Paper, Typography } from "@mui/material";
-
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Grid, Box, Paper, Button, Typography, IconButton } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 
-import { locales } from "@translations";
-import { useDispatch, useSelector } from "react-redux";
-import { showSnackBar } from "@redux/slices/global";
-import { deletePreference } from "@redux/slices/client/preferences.slice";
-import React, { useState } from "react";
 import ServiceStyles from "../ClientStyleConstants";
+import { REDUX_KEYS } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
+import { getPreferences, deletePreference } from "@redux/slices/client/preferences.slice";
+import { locales } from "@translations";
 
 export default function Preferences() {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
+  const preferences = useSelector((store) => store[REDUX_KEYS.CLIENT_PREFERENCE]).data;
+  console.log("🖖 ~ file: index.jsx:20 ~ Preferences :", preferences.mainList);
+
   const [confirmDeleteID, setConfirmDeleteID] = useState();
+  const [preferencesList, setPreferencesList] = useState([]);
+
+  useEffect(() => {
+    dispatch(getPreferences())
+      .unwrap()
+      .then((resp) => {
+        setPreferencesList(resp.mainList);
+        console.log("🖖 ~ file: index.jsx:29 ~ .then ~ resp:", resp);
+      });
+    // setPreferencesList(preferences.mainList);
+  }, []);
+
+  useEffect(() => {
+    console.log("List", preferencesList);
+  }, [preferencesList]);
 
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (prefID) => {
@@ -52,6 +70,17 @@ export default function Preferences() {
       });
   };
 
+  const practitionerPrefBlock = (data) => {
+    return (
+      <Box sx={{ marginTop: "24px" }} key={data.id}>
+        <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+          {data.serviceGroup}
+        </Typography>
+        <Typography variant="subtitle2">{data.practitionerName ? data.practitionerName : "Any"}</Typography>
+      </Box>
+    );
+  };
+
   return (
     <>
       <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
@@ -69,15 +98,15 @@ export default function Preferences() {
         </Button>
       </Box>
       <Grid container spacing={2}>
-        <Grid item lg={4}>
+        {preferencesList?.map((preference) => {
+          return (
+            <Grid item lg={4} key={preference.id}>
           <Box sx={ServiceStyles().parentBoxMeta}>
             <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Dallas Market</Typography>
-                  <IconButton color="secondary" aria-label="edit">
-                    <HomeOutlinedIcon></HomeOutlinedIcon>
-                  </IconButton>
+                <Typography variant="h6">{preference.locationName}</Typography>
+                      {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
                 </Box>
                 <Box>
                   <IconButton color="secondary" aria-label="edit">
@@ -89,115 +118,16 @@ export default function Preferences() {
                 </Box>
               </Box>
 
-              <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  BODYCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
+                  <hr></hr>
+                  <Typography variant="body1" sx={{ marginTop: "24px" }}>
+                    Practitioner Preferences
+                  </Typography>
+                  {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
+                </Paper>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SKINCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
-              </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SPECIALITIES
-                </Typography>
-                <Typography variant="subtitle2">Any</Typography>
-              </Box>
-            </Paper>
-          </Box>
-        </Grid>
-        <Grid item lg={4}>
-          <Box sx={ServiceStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Princeton</Typography>
-                </Box>
-                <Box>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(2)}>
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
-                </Box>
-              </Box>
-
-              <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  BODYCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
-              </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SKINCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
-              </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SPECIALITIES
-                </Typography>
-                <Typography variant="subtitle2">Any</Typography>
-              </Box>
-            </Paper>
-          </Box>
-        </Grid>
-        <Grid item lg={4}>
-          <Box sx={ServiceStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Highland Park</Typography>
-                </Box>
-                <Box>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(3)}>
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
-                </Box>
-              </Box>
-
-              <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  BODYCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
-              </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SKINCARE
-                </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
-              </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-                  SPECIALITIES
-                </Typography>
-                <Typography variant="subtitle2">Any</Typography>
-              </Box>
-            </Paper>
-          </Box>
-        </Grid>
+            </Grid>
+          );
+        })}
       </Grid>
 
       <ConfirmDialog
