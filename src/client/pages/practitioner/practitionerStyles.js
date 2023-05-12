@@ -1,3 +1,5 @@
+import theme from "../../theme";
+
 export const styleData = {
   searchItems: {
     paddingLeft: "0",
@@ -10,6 +12,45 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "700"
+  },
+  dayoffPaper: {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
+    padding: "11px 24px",
+    width: "170px",
+    marginBottom: "28px"
+  },
+  calendarBaseStyle: {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  },
+  availabilityStyles: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "24px"
+  },
+  availabilityButtonStyles: {
+    display: "flex",
+    justifyContent: "end",
+    marginBottom: "24px"
+  },
+  dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
+  calendarnotesTitle: {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingRight: "12px"
+  },
+  calendarnotesSubtitle: {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.darkBlue
+  },
+  customAvaiablityTitles: {
+    color: "#232429",
+    marginBottom: "24px",
+    fontWeight: "700",
+    fontSize: "14px"
   },
   profileDataLabel: {
     marginBottom: "6px",
@@ -41,5 +82,42 @@ export const styleData = {
     width: "60px",
     height: "55px",
     marginRight: "10px"
+  },
+  startTime: {
+    width: 140,
+    marginRight: "12px"
+  },
+  endTime: {
+    width: 140,
+    marginRight: "12px",
+    "& .MuiFormHelperText-root": {
+      textAlign: "right",
+      fontWeight: "400",
+      fontSize: "12px",
+      color: (theme) => theme.palette.header.titleColor
+    }
+  },
+  paperForDateCalender: {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  },
+  datepickerStyle: {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
+  },
+  switchStyle: {
+    width: 50,
+    marginRight: "12px"
+  },
+  deleteBox: {
+    mt: 2,
+    p: 2
+  },
+  badgeCircle: {
+    "& .MuiBadge-anchorOriginBottomRightCircular": {
+      right: "19px"
+    }
   }
 };
