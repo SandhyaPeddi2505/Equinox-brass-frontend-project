@@ -13,14 +13,6 @@ export const employees = "/employees";
 export const employeeList = `${employees}/employeeList`;
 export const employeeCreate = `${employees}/create`;
 
-// CYCLING & BOOKABLE CLASSES MENU
-export const cyclingBookable = "/studio-cycling";
-export const cbcPrintClassSignupSheet = `${cyclingBookable}/print-class-signup-sheet`;
-export const cbcManageBooking = `${cyclingBookable}/manage-booking`;
-export const cbcUpdateEquipmentInfo = `${cyclingBookable}/update-equipment-info`;
-export const cbcStudioLayout = `${cyclingBookable}/studio-layout`;
-export const cbcBookingPenaltyReport = `${cyclingBookable}/booking-penalty-report`;
-
 // BOOK A VISIT MENU
 export const bookAvisit = "/book-a-visit";
 export const bavUpdateSlot = `${bookAvisit}/update-slot`;
