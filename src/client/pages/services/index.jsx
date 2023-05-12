@@ -58,7 +58,6 @@ const Services = (props) => {
   };
 
   const handleSelectedService = (e) => {
-    console.log("🖖 ~ file: index.jsx:64 ~ handleSelectedService ~ e:", e);
     dispatch(getServiceDetailsById(e?.id));
     setSelectedService(e);
   };

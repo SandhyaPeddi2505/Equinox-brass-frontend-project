@@ -48,7 +48,6 @@ const SelectUnselectText = ({
   };
 
   const handleAddChip = (newChip, idx) => {
-    console.log("🖖 ~ file: index.jsx:47 ~ handleAddChip ~ newChip:", newChip);
     const updatedChipsData = chips.map((chip) =>
       newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
     );

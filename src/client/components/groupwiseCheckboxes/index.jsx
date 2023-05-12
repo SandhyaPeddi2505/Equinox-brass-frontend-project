@@ -156,22 +156,7 @@ const GroupwiseCheckbox = (props) => {
       if (cID > -1) checkedItems.splice(cID, 1);
       setCheckedItems([...checkedItems]);
     }
-
-    // setCheckedItems((cts) => {
-    //   console.log("cts", cts);
-    //   if (!cts.includes(chkID)) return [...cts, chkID];
-    //   else {
-    //     const cID = cts.indexOf(chkID);
-    //     if (cID > -1) cts.splice(cID, 1);
-    //     console.log("🖖 ~ file: index.jsx:159 ~ setCheckedItems ~ cts:", cID, cts);
-    //     return [...cts];
-    //   }
-    // });
   };
-
-  // useEffect(() => {
-  //   handleSave()
-  // }, [checkedItems])
 
   // SAVE CHANGES CLICKED
   const handleSave = () => {

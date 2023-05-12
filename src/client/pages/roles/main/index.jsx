@@ -77,10 +77,6 @@ const Roles = () => {
 
   const [selectRole, setRole] = useState();
 
-  useEffect(() => {
-    console.log("USe Effect", selectRole);
-  }, [selectRole]);
-
   const [value, setValueN] = useState("");
   const searchValue = (event) => {
     setValueN(event.target.value);
@@ -143,13 +139,7 @@ const Roles = () => {
     setOpen(true);
   };
 
-  useEffect(() => {
-    console.log("selectedPermissions", selectedPermissions);
-  }, [selectedPermissions]);
-
   const handleSelectPermission = (obj) => {
-    console.log("🖖 ~ file: index.jsx:146 ~ handleSelectPermission ~ obj:", obj);
-
     setSelectedPermissions((prevSelectedPermissions) => {
       return [...obj];
     });

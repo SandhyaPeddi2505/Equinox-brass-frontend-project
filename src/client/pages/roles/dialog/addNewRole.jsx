@@ -45,17 +45,8 @@ export default function AddNewRoleDialog(props) {
 
   const [selRoles, setSelRoles] = useState();
 
-  // useEffect(() => {
-  //   console.log("selRoles", selRoles, selRoles?.length);
-  // }, [selRoles]);
-
   const handleSelectPermission = (dt) => {
-    console.log(dt);
     setSelRoles((pdt) => [...dt]);
-    // permissions = permissionData;
-    // if (permissionData !== null) {
-    //   setMessage(false);
-    // }
   };
 
   const onSubmit = (data) => {

@@ -15,7 +15,6 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
-import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
@@ -32,7 +31,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  console.log("🖖 ~ file: ServiceMeta.jsx:36 ~ serviceDetails:", serviceDetails.addOns);
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
@@ -175,7 +173,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             </TabPanel>
             <TabPanel value={3}>
               <GroupwiseCheckBoxes
-                // checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
                 type="addOn"
                 currentDataID={serviceDetails?.id}
@@ -185,7 +182,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             </TabPanel>
             <TabPanel value={4}>
               <GroupwiseCheckBoxes
-                // checkBoxData={addOnsData}
                 saveCheckBoxData={saveCompleData}
                 type="regular"
                 currentDataID={serviceDetails?.id}
