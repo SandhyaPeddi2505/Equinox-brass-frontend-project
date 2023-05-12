@@ -21,7 +21,8 @@ import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
 import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
 import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
-
+import masterSlice from "@redux/slices/master.slice";
+import addNewClientSlice from "@redux/slices/addNewClient";
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -31,6 +32,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.USERS]: usersSlice,
   [REDUX_KEYS.LOCATIONS]: locationsSlice,
   [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
+  [REDUX_KEYS.MASTER]: masterSlice,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
   calendarReducer: calendarReducers,
@@ -40,6 +42,7 @@ export const reducers = combineReducers({
   userRoleData: userRolesDataReducers,
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
+  addNewClientReducer: addNewClientSlice,
   locationDefultReducer: locationDefultReducers,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,

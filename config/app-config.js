@@ -10,9 +10,10 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
+    NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
-  },
+      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
+    ALTERPHONE_NUMBER:/^([+]\d{2}[ ])?\d{10}$/ },
   errorMessage: {
     Required: "This field is required",
     validText: "Please enter valid text",
@@ -94,7 +95,8 @@ module.exports = {
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
-    TECHNICIANS: "technicians"
+    TECHNICIANS: "technicians",
+    MASTER: "masterSlice",
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -205,6 +207,29 @@ module.exports = {
     description: "Description is required",
     descriptionMinLength: "Description must be at least 10 characters long",
     descriptionMaxLength: "Description cannot exceed 200 characters"
+  },
+  ADD_CLIENT_TYPE_VALIDATION: {
+    firstName: "First Name is required",
+    firstNamePattern: "Invalid First Name",
+    minFirstNamePattern: "First Name must be at least 3 characters",
+    maxFirstNamePattern: "First Name must not exceed 20 characters",
+    lastName: "Last Name is required",
+    lastNamePattern: "Last Name Invalid Name",
+    minLastNamePattern: "Last Name must be at least 3 characters",
+    maxLastNamePattern: "Last Name must not exceed 20 characters",
+    defaultLocation: "Default Location is required",
+    Gender: "Gender is required",
+    birthDate: "Date of Birth is required",
+    address: "Address is required",
+    country: "Country is required",
+    state: "State is required",
+    city: "City is required",
+    zip:"Zip is required",
+    phoneNumber:"Phone Number is required",
+    email:"Email is required",
+    alternateEmail:"Alternate Email is required",
+    alternetPhoneNumber:"Alternet Phone Number is required",
+    maxZipPattern: "Zip code must be in betwen 1 to 15",
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },
