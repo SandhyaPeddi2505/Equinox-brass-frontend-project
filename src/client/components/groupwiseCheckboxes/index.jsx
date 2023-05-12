@@ -23,7 +23,7 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import CommonStyleConstants from "../CommonStyleConstants";
 
-const GroupwiseCheckbox = (props) => {
+const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -140,8 +140,8 @@ const GroupwiseCheckbox = (props) => {
   const [checkedItems, setCheckedItems] = useState([]);
 
   useEffect(() => {
-    if (props.selectedDataIDs) setCheckedItems([...props.selectedDataIDs]);
-  }, [props.selectedDataIDs]);
+    if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
+  }, [selectedDataIDs]);
 
   const handleFilterItemChecked = (chkID) => {
     setEditState(true);
@@ -157,7 +157,7 @@ const GroupwiseCheckbox = (props) => {
 
   // SAVE CHANGES CLICKED
   const handleSave = () => {
-    props.saveCheckBoxData(checkedItems, checkBoxDataListInit);
+    saveCheckBoxData(checkedItems, checkBoxDataListInit);
   };
 
   return (
@@ -231,13 +231,12 @@ const GroupwiseCheckbox = (props) => {
                     <Grid item md={6} key={id}>
                       <FormGroup>
                         <Typography sx={CommonStyleConstants().checkBoxGroupName}>{groupName}</Typography>
-                        {subGroup?.map(({ id, name, type, addOnIDs, complemIDs }) => {
+                        {subGroup?.map(({ id, name, sGtype, addOnIDs, complemIDs }) => {
                           const parentMapped =
-                            props.type === "regular" && complemIDs.length && complemIDs.includes(props.currentDataID);
+                            type === "regular" && complemIDs.length && complemIDs.includes(currentDataID);
 
                           return (
-                            (props.type === "all" ||
-                              (type === props.type && props.currentDataID !== id && !parentMapped)) && (
+                            (type === "all" || (type === sGtype && currentDataID !== id && !parentMapped)) && (
                               <FormControlLabel
                                 key={id}
                                 sx={{ checkBoxLabel }}
@@ -265,7 +264,7 @@ const GroupwiseCheckbox = (props) => {
             )}
           </Grid>
 
-          {props.editable && editState && (
+          {editable && editState && (
             <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
               <Button
                 color="info"

@@ -64,6 +64,16 @@ const RolesStyles = () => {
       backgroundColor: "transparent"
     }
   };
+
+  const assignPermissionLbl = { fontWeight: "bold", marginBottom: "5px", marginTop: "24px" };
+
+  const assignPermissionAtleastLbl = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "rgba(68, 69, 93, 0.4)"
+  };
+
+  const divider = { borderBottomWidth: 1, width: "720px", margin: "auto" }
   return {
     rolesPaper,
     rolesBox,
@@ -72,7 +82,9 @@ const RolesStyles = () => {
     rolesList,
     rolesPaperGrid,
     badgeStyle,
-    listButtonStyle
+    listButtonStyle,
+    assignPermissionLbl,
+    assignPermissionAtleastLbl
   };
 };
 

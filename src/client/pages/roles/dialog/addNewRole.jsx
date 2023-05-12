@@ -20,6 +20,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { errorMessage, REGEX } from "@config/app-config";
 import { locales } from "@translations";
+import RolesStyles from "../rolesStyleConstants.js";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -107,7 +108,7 @@ export default function AddNewRoleDialog(props) {
                 sx={{ color: (theme) => theme.palette.secondary.main, float: "right" }}
               ></CloseIcon>
             </DialogTitle>
-            <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
+            <Divider sx={RolesStyles().divider} />
             <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
               <Box sx={{ marginBottom: "15px" }}>
                 <TextFieldInput
@@ -136,20 +137,12 @@ export default function AddNewRoleDialog(props) {
                 />
               </Box>
               <Box>
-                <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
-                  {locales[language].ASSIGN_PERMISSIONS}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontWeight: "400",
-                    fontSize: "12px",
-                    color: "rgba(68, 69, 93, 0.4)"
-                  }}
-                >
+                <Typography sx={RolesStyles().assignPermissionLbl}>{locales[language].ASSIGN_PERMISSIONS}</Typography>
+                <Typography sx={RolesStyles().assignPermissionAtleastLbl}>
                   {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
                 </Typography>
               </Box>
-              {!isUndefined(selectedRoles) && selectedRoles?.length === 0 ? (
+              {selectedRoles && selectedRoles?.length === 0 ? (
                 <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
                   {locales[language].ATLEAST_ONE_PERMISSION}
                 </Typography>
