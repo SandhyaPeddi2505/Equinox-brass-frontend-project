@@ -45,14 +45,16 @@ const UserLocations = ({ locations }) => {
   }, []);
 
   return (
-    <DialogContent sx={UserStyles().backGroundColorTheme}>
+    <DialogContent sx={UserStyles().dialogTheme}>
       <Grid container spacing={2}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
             <List>
-              <Typography sx={UserStyles().locationHeader}>Locations </Typography>
+              <Typography variant="h6" sx={UserStyles().locationHeader}>
+                Locations{" "}
+              </Typography>
             </List>
-            <List>
+            <List sx={{ width: "312px" }}>
               {locations?.map((location) => {
                 return (
                   <ListItem
@@ -62,7 +64,7 @@ const UserLocations = ({ locations }) => {
                     }}
                     className={location?.id === currentLocation?.id && "selectedLocation"}
                   >
-                    <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
+                    <ListItemButton disablePadding sx={UserStyles().listItemButton}>
                       {location.name}
                       {location?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
                     </ListItemButton>
@@ -73,7 +75,7 @@ const UserLocations = ({ locations }) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
+                  <ListItemButton disablePadding sx={UserStyles().listItemButton}>
                     <Button
                       type="button"
                       onClick={() => setupNewLocation(true)}
@@ -94,7 +96,7 @@ const UserLocations = ({ locations }) => {
               <>
                 <Autocomplete
                   id="search"
-                  options={locationListData?.data?.map((option) => option.locationName)}
+                  options={locationListData?.data?.locations?.map((option) => option.locationName)}
                   renderInput={(params) => (
                     <TextField
                       {...params}

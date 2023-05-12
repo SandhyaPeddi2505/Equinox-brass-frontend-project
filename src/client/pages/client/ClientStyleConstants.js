@@ -3,8 +3,6 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  // const paddingRight8Px = { paddingRight: "8px" };
-  // const fontBold = { fontWeight: "bold" };
 
   const servicePaper = {
     backgroundColor,

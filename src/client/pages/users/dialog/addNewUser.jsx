@@ -1,16 +1,16 @@
 import * as React from "react";
 
 import { Box, Dialog, Typography } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { createUser } from "@redux/slices/users";
 
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
+import { createUser } from "@redux/slices/users";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { useDispatch } from "react-redux";
+import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import { useTheme } from "@mui/material/styles";
 
