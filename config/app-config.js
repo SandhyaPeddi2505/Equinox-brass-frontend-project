@@ -3,7 +3,9 @@ module.exports = {
   MOCK_MODE: "success", // success | failure | false
   MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
   REGEX: {
+    ALPHABATES: /^[a-zA-Z]*$/,
     NUMERIC: /\/([0-9]+)/,
+    NUMERICVALUE: /^[1-9\b]+$/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
@@ -13,6 +15,7 @@ module.exports = {
   },
   errorMessage: {
     Required: "This field is required",
+    validText: "Please enter valid text",
     validEmail: "Please enter valid email address.",
     validPhoneNumber: "Please enter valid phone number.",
     validZipCode: "Please enter valid Zip Code.",
@@ -64,9 +67,12 @@ module.exports = {
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
-    UNAVAILABLE:"UNAVAILABLE",
-    SUCCESS_MESSAGE:"Record edited Successfully !",
-    AVAILABILITY:"Availability"
+    UNAVAILABLE: "UNAVAILABLE",
+    SUCCESS_MESSAGE: "Record edited Successfully !",
+    AVAILABILITY: "Availability"
+  },
+  DATE_CONFIG: {
+    FORMAT: "MM/DD/yyyy"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

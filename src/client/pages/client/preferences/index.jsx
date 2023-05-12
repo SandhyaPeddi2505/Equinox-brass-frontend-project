@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { Grid, Box, Paper, Button, Typography, IconButton } from "@mui/material";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { Box, Button, Grid, IconButton, Paper, Typography } from "@mui/material";
+
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import ClientStyles from "../main/ClientStyleConstants";
@@ -10,6 +10,8 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { showSnackBar } from "@redux/slices/global";
 import { deletePreference } from "@redux/slices/client/preferences.slice";
+import React, { useState } from "react";
+import ServiceStyles from "../ClientStyleConstants";
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -68,8 +70,8 @@ export default function Preferences() {
       </Box>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Box sx={ClientStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+          <Box sx={ServiceStyles().parentBoxMeta}>
+            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">Dallas Market</Typography>
@@ -113,8 +115,8 @@ export default function Preferences() {
           </Box>
         </Grid>
         <Grid item lg={4}>
-          <Box sx={ClientStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+          <Box sx={ServiceStyles().parentBoxMeta}>
+            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">Princeton</Typography>
@@ -155,8 +157,8 @@ export default function Preferences() {
           </Box>
         </Grid>
         <Grid item lg={4}>
-          <Box sx={ClientStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+          <Box sx={ServiceStyles().parentBoxMeta}>
+            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">Highland Park</Typography>

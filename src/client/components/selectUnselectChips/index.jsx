@@ -70,7 +70,6 @@ const SelectUnselectText = ({
                 <Chip
                   key={chip.key}
                   label={chip.value}
-                  color="info"
                   onDelete={() => handleDelete(chip)}
                   sx={{
                     mr: 1,
@@ -85,12 +84,36 @@ const SelectUnselectText = ({
 
           <Chip
             label={"Add New"}
-            color="info"
             variant="outlined"
-            deleteIcon={formChipsState ? <RemoveCircleIcon /> : <AddCircleIcon />}
+            deleteIcon={
+              formChipsState ? (
+                <RemoveCircleIcon
+                  sx={{
+                    "& .MuiChip-deleteIcon": {
+                      color: "#EFEFEF !important"
+                    }
+                  }}
+                />
+              ) : (
+                <AddCircleIcon
+                  sx={{
+                    "& .MuiChip-deleteIcon": {
+                      color: "#EFEFEF !important"
+                    }
+                  }}
+                />
+              )
+            }
             onClick={handleClick}
             onDelete={handleClick}
-            sx={{ mr: 1, mb: 1 }}
+            sx={{
+              mr: 1,
+              mb: 1,
+              border: 1,
+              borderColor: (theme) => theme.palette.chip.main,
+              color: (theme) => theme.palette.chip.contrastText,
+              bgcolor: (theme) => theme.palette.chip.background
+            }}
           />
         </Box>
       )}
@@ -105,9 +128,17 @@ const SelectUnselectText = ({
               <Chip
                 key={chip.key}
                 label={chip.value}
-                variant={chip.selected ? "" : "outlined"}
                 onClick={() => handleAddChip(chip, idx)}
-                sx={{ mr: 1, mb: 1 }}
+                sx={{
+                  mr: 1,
+                  mb: 1,
+                  backgroundColor: chip.selected ? "#E2EBFF" : "",
+                  color: chip.selected ? "#6391FC" : "",
+                  "&:hover": {
+                    backgroundColor: "#E2EBFF",
+                    color: "#6391FC"
+                  }
+                }}
               />
             );
           })}

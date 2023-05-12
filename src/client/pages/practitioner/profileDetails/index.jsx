@@ -1,6 +1,7 @@
 import {
   Avatar,
   Box,
+  Button,
   Grid,
   List,
   ListItem,
@@ -9,28 +10,27 @@ import {
   ListItemText,
   Paper,
   Switch,
-  Button,
   Tab,
   Tabs,
   TextField,
   Typography
 } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { ArrowForwardIosOutlined } from "@mui/icons-material";
-import { styleData } from "../practitionerStyles";
-import PropTypes from "prop-types";
-import React, { useEffect, lazy, useState } from "react";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
-
-import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
+import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
-import { locales } from "@translations";
+import { useDispatch, useSelector } from "react-redux";
 
-import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
+import { ArrowForwardIosOutlined } from "@mui/icons-material";
+import AttachMoneyIcon from "@mui/icons-material/Search";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
+import InputAdornment from "@mui/material/InputAdornment";
+import PropTypes from "prop-types";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { locales } from "@translations";
+import { styleData } from "../practitionerStyles";
+import { useParams } from "react-router-dom";
+
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -140,6 +140,9 @@ const PractitionerEdit = () => {
   }
 
   const getLocation = (e) => {
+    if (employeeDetails === true) {
+      setEmployeeDetails(!employeeDetails);
+    }
     setSelectedLocation(e.target.id);
   };
   const openEmployeeDetails = () => {
@@ -162,18 +165,11 @@ const PractitionerEdit = () => {
       <Grid container spacing={2}>
         <Grid item lg={4}>
           <Box
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              boxSizing: "border-box",
-              height: "103px",
-              border: "1px solid",
-              borderColor: (theme) => theme.palette.secondary.lightGrey,
-              borderRadius: "8px",
-              marginBottom: "15px"
-
+            sx={
+              styleData.profileTabBox
               // Background color for active profile tab
               // backgroundColor: (theme) => theme.palette.primary.lightPurple
-            }}
+            }
           >
             <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
@@ -209,6 +205,7 @@ const PractitionerEdit = () => {
           </Box>
 
           <Paper
+            variant="outlined"
             sx={{
               backgroundColor: (theme) => theme.palette.primary.contrastText,
               height: "100%",
@@ -256,12 +253,10 @@ const PractitionerEdit = () => {
                 }}
               />
             </List>
-            <List sx={{ marginLeft: "20px", width: "300px" }}>
+            <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem
-                    sx={{ paddingLeft: "0", paddingRight: "0", borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)" }}
-                  >
+                  <ListItem sx={styleData.listItem}>
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
@@ -269,17 +264,7 @@ const PractitionerEdit = () => {
                       disableFocusRipple
                       selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
-                      sx={{
-                        height: "38px",
-
-                        fontWeight: "600",
-                        color: (theme) => theme.palette.secondary.main,
-                        "&:hover": {
-                          bgcolor: (theme) => theme.palette.background.paper,
-                          cursor: "pointer",
-                          color: (theme) => theme.palette.dark.main
-                        }
-                      }}
+                      sx={styleData.listItemButton}
                     >
                       {loc.locationName}
                     </ListItemButton>
@@ -310,9 +295,17 @@ const PractitionerEdit = () => {
                 <Box sx={{ width: "100%" }}>
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
-                      <Tab label="Services" {...a11yProps(0)} />
-                      <Tab label="Standard Availability" {...a11yProps(1)} />
-                      <Tab label="Custom Availability" {...a11yProps(2)} />
+                      <Tab label="Services" {...a11yProps(0)} sx={{ paddingLeft: "0", alignItems: "start" }} />
+                      <Tab
+                        label="Standard Availability"
+                        {...a11yProps(1)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
+                      <Tab
+                        label="Custom Availability"
+                        {...a11yProps(2)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>

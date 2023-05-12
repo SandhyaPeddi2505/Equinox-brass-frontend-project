@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
 import { SERVICEDETAILS } from "@config/api-config";
+
 const initialState = {
   loading: false,
   error: "",
@@ -9,57 +10,124 @@ const initialState = {
   data: [],
   createData: []
 };
+
 // REGISTER MEMBER REDUCER
-export const serviceDetails = createSlice({
-  name: REDUX_KEYS.SERVICE_DETAILS,
+export const serviceGroupDetails = createSlice({
+  name: REDUX_KEYS.SERVICE_GROUP,
   initialState,
   reducers: {
     registerUser: (state, { payload }) => {
-      state.data = {
-        ...payload.data
-      };
+      state.data = { ...payload.data };
       payload.callBack();
     },
     clearRegisterUser: (state) => {
       state.loading = false;
-      state.success = {
-        IsSuccess: false
-      };
+      state.success = { IsSuccess: false };
       state.error = "";
       state.data = [];
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(getServiceDetails.pending, (state) => {
+    builder.addCase(getServiceDetailsById.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(getServiceDetails.fulfilled, (state, action) => {
+    builder.addCase(getServiceDetailsById.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(getServiceDetails.rejected, (state, action) => {
+    builder.addCase(getServiceDetailsById.rejected, (state, action) => {
       state.loading = false;
-      state.success = {
-        IsSuccess: true
-      };
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
+    builder.addCase(createServiceDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(createServiceDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(createServiceDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
+    builder.addCase(updateServiceDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateServiceDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateServiceDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
+    builder.addCase(deleteServiceDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(deleteServiceDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(deleteServiceDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
       state.error = "";
       state.data = [];
     });
   }
 });
-export const getServiceDetails = createAsyncThunk("getServiceDetailsData", (data) => {
-  return apiCall({
-    url: SERVICEDETAILS.getServiceDetails(data),
-    method: "GET",
-    data
-  }).then((response) => {
+
+export const getServiceDetailsById = createAsyncThunk("getServiceDetailsById", (data) => {
+  return apiCall({ url: SERVICEDETAILS.getServiceDetailsById(data), method: "GET", data }).then((response) => {
     return response;
   });
 });
-export const { registerUser, clearRegisterUser } = serviceDetails.actions;
-export default serviceDetails.reducer;
+
+export const createServiceDetails = createAsyncThunk("createServiceDetails",(data)=>{
+  console.log(data);
+  return apiCall({ url: SERVICEDETAILS.createServiceDetails(), method: "POST", data }).then((response) => {
+    return response;
+  });
+});
+
+export const updateServiceDetails = createAsyncThunk("updateServiceDetails", (data) => {
+  return apiCall({ url: SERVICEDETAILS.updateServiceDetails(data.id), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
+
+export const deleteServiceDetails = createAsyncThunk("deleteServiceDetails", (id) => {
+  return apiCall({ url: SERVICEDETAILS.deleteServiceGroup(id), method: "DELETE" }).then((response) => {
+    return response;
+  });
+});
+
+export const { registerUser, clearRegisterUser } = serviceGroupDetails.actions;
+
+export default serviceGroupDetails.reducer;

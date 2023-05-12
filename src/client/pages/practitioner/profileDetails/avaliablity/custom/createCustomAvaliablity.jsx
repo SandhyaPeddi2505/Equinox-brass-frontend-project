@@ -1,25 +1,29 @@
 import React, { useState, useEffect } from "react";
-import { successMessage } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+import { useForm, Controller } from "react-hook-form";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import { useForm, Controller } from "react-hook-form";
-import TextFieldInput from "@components/textField";
-import { useDispatch, useSelector } from "react-redux";
-import { createAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
+import TextFieldInput from "@components/textField";
+import { createAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
 import { showSnackBar } from "@redux/slices/global";
-import DateCalendarNotes from "./dateCalendarNotes";
+import { successMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
+import { getDurationBetweenTime } from "@utils/date";
+import DateCalendarNotes from "./dateCalendarNotes";
+import { styleData } from "../../../practitionerStyles";
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isStartTimeSet, setStartTime] = useState(false);
-  const [isEndTimeSet, setEndTime] = useState(false);
+  const [isStartTimeSet, setStartTime] = useState("");
+  const [isEndTimeSet, setEndTime] = useState("");
+  const [isEndLower, setEndTimeLower] = useState(false);
   const [isDayOff, setDayOff] = useState(false);
+  const [calculatedHours, setCalculatedHours] = useState("");
   const {
     handleSubmit,
     control,
@@ -40,6 +44,21 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
       dispatch(customAvaiablityList(1));
     };
   }, []);
+  useEffect(() => {
+    calculateHours();
+  }, [isStartTimeSet, isEndTimeSet]);
+
+  const calculateHours = () => {
+    const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
+    if (duration < 0) {
+      setEndTimeLower(true);
+    } else {
+      setEndTimeLower(false);
+      if (!isNaN(hours)) {
+        setCalculatedHours("Total:  " + hours + "h " + minutes + "mm");
+      }
+    }
+  };
   const onSubmit = (data) => {
     setLoading(true);
     const payload = {
@@ -85,11 +104,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item lg={7}>
+        <Grid item xl={6} lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <Typography variant="h6" sx={{ marginBottom: "24px" }}>
-              {locales[language].SELECT_DATE}
-            </Typography>
+            <Typography sx={styleData.customAvaiablityTitles}>{locales[language].SELECT_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
               <Controller
                 name={"fromDate"}
@@ -99,7 +116,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].START_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -116,7 +133,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={{ width: 220, marginRight: "12px" }}
+                      sx={styleData.datepickerStyle}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -126,30 +143,33 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                 )}
               />
             </Box>
+            <Paper elevation={0} sx={styleData.dayoffPaper}>
+              <Controller
+                sx={styleData.dayoffText}
+                name={"isDayOff"}
+                control={control}
+                render={({ field: { onChange, value }, fieldState: { error } }) => (
+                  <>
+                    Day off
+                    <Switch
+                      label={locales[language].DAY_OFF}
+                      sx={styleData.switchStyle}
+                      onChange={(event) => {
+                        onChange(event);
+                        setDayOff(!isDayOff);
+                      }}
+                    />
+                  </>
+                )}
+              />
+            </Paper>
 
-            <Controller
-              name={"isDayOff"}
-              control={control}
-              render={({ field: { onChange, value }, fieldState: { error } }) => (
-                <>
-                  Day off
-                  <Switch
-                    label={locales[language].DAY_OFF}
-                    sx={{ width: 50, marginRight: "12px" }}
-                    onChange={(event) => {
-                      onChange(event);
-                      setDayOff(!isDayOff);
-                    }}
-                  />
-                </>
-              )}
-            />
             {!isDayOff && (
               <>
-                <Typography variant="h6" sx={{ marginBottom: "24px" }}>
+                <Typography sx={styleData.customAvaiablityTitles}>
                   {locales[language].ENTER_AVAILABILITY_TIME}
                 </Typography>
-                <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+                <Box sx={styleData.availabilityStyles}>
                   <Controller
                     control={control}
                     name={"startTime"}
@@ -159,7 +179,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setStartTime(true) : setStartTime(false);
+                          values ? setStartTime(values) : setStartTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -168,7 +188,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            sx={styleData.startTime}
                           />
                         )}
                       />
@@ -184,7 +204,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                         options={timeSlots}
                         onChange={(event, values) => {
                           onChange(values);
-                          values ? setEndTime(true) : setEndTime(false);
+                          values ? setEndTime(values) : setEndTime("");
                         }}
                         value={value}
                         renderInput={(params) => (
@@ -193,7 +213,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={{ width: 180, marginRight: "12px" }}
+                            error={isEndLower}
+                            helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
+                            sx={styleData.endTime}
                           />
                         )}
                       />
@@ -203,11 +225,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
               </>
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <TextFieldInput type={"text"} id={"note"} label={"Note"} control={control} />
+              <Box sx={styleData.availabilityStyles}>
+                <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
               </Box>
             )}
-            <Box sx={{ display: "flex", justifyContent: "end", marginBottom: "24px" }}>
+            <Box sx={styleData.availabilityButtonStyles}>
               <Button
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
@@ -236,9 +258,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             </Box>
           </form>
         </Grid>
-        <Grid item lg={5}>
-          <Paper variant="outlined" sx={{ bgcolor: "#FAFAFA", borderRadius: "10px" }}>
-            <DateCalendarNotes sx={{ width: "80%" }} locationId={1} />
+        <Grid item xl={6} lg={6}>
+          <Paper variant="outlined" sx={styleData.paperForDateCalender}>
+            <DateCalendarNotes locationId={1} />
           </Paper>
         </Grid>
       </Grid>

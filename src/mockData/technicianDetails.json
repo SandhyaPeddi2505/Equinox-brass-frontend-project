@@ -1,0 +1,182 @@
+[
+    {
+      "id": 1001,
+      "employeeId": 1001,
+      "technicianName": "Sophie",
+      "gender": "Female",
+      "location": "Dallas",
+      "phone": "1234567890",
+      "technicianLastName": "lastName",
+      "alternatePhone": "1234567890",
+      "email": "a@equinox.com",
+      "alternateEmail": "a@equinox.com",
+      "bloodGroup": "O+",
+      "personalAddress": "address",
+      "joiningDate": "01 jan, 2022",
+      "manager": "Lia George",
+      "licence": "ABC-ABC-ABC",
+      "profileImage": "https://picsum.photos/200/300",
+      "locations": [
+        {
+          "id": 1,
+          "locationName": "Dallas Market Place",
+          "services": [
+            {
+              "serviceGroup": "Body Work",
+              "services": [
+                {
+                  "id": "5",
+                  "name": "the ultimate",
+                  "type": "addon"
+                },
+                {
+                  "id":"6",
+                  "name": "Salt scrub",
+                  "type": "regular"
+                }
+              ]
+            }
+          ],
+          "standard": [
+            {
+              "day": "monday",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ],
+          "custom": [
+            {
+              "formDate": "",
+              "toDate": "",
+              "isDayOff": false,
+              "notes": "",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "employeeId": 1002,
+      "technicianName": "Tommy",
+      "technicianLastName": "Cruise",
+      "gender": "Male",
+      "location": "Dallas",
+      "phone": "0234567898",
+      "alternatePhone": "0234567889",
+      "email": "ahmed@equinox.com",
+      "alternateEmail": "a@equinox.com",
+      "bloodGroup": "O+",
+      "personalAddress": "address",
+      "joiningDate": "01 jan, 2022",
+      "manager": "Lia George",
+      "licence": "ABC-ABC-ABC",
+      "profileImage": "https://picsum.photos/200/300",
+      "locations": [
+        {
+          "id": 1,
+          "locationName": "Dallas Market Place",
+          "services": [
+            {
+              "id": 3,
+              "serviceGroup": "specialist",
+              "services": [
+                {
+                  "id": 9,
+                  "name": "rocktape",
+                  "type": ""
+                },
+                {
+                  "id": 2,
+                  "name": "facial",
+                  "type": "regular"
+                }
+              ]
+            }
+          ],
+          "standard": [
+            {
+              "day": "monday",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ],
+          "custom": [
+            {
+              "formDate": "",
+              "toDate": "",
+              "isDayOff": false,
+              "notes": "",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "locationName": "Princeton",
+          "services": [
+            {
+              "serviceGroup": "Body Work",
+              "id": 99,
+              "services": [
+                {
+                  "id": 3,
+                  "name": "waxing",
+                  "type": "addon"
+                },
+                {
+                  "id": 4,
+                  "name": "msg",
+                  "type": "regular"
+                }
+              ]
+            }
+          ],
+          "standard": [
+            {
+              "day": "monday",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ],
+          "custom": [
+            {
+              "formDate": "",
+              "toDate": "",
+              "isDayOff": false,
+              "notes": "",
+              "timeSlots": [
+                {
+                  "start": "",
+                  "end": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]

@@ -115,7 +115,8 @@ export const LOCATION_TAX = {
 };
 export const LOCATION_DETAILS = {
   fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
+  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
 };
 
 export const SAMPLE_CRUD = {
@@ -127,17 +128,17 @@ export const SAMPLE_CRUD = {
 
 export const USERS = {
   usersList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/?firstName_like=${data}`;
+    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/users`;
   },
   createUsers: () => {
-    return `${BASE_URI_LOCAL_TEST}`;
+    return `${BASE_URI_LOCAL_TEST}/users`;
   },
   updateUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   },
   deleteUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/${userId}`;
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
   }
 };
 
@@ -183,14 +184,7 @@ export const ROLES = {
   }
 };
 
-export const SERVICEDETAILS = {
-  getServiceDetails: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
-  }
-};
-
-//LOCATIONS MANAGEMENT
+// LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
@@ -248,6 +242,22 @@ export const SERVICEGROUP = {
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
+  }
+};
+
+export const SERVICEDETAILS = {
+  getServiceDetailsById: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  createServiceDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+  updateServiceDetails: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   }
 };
 

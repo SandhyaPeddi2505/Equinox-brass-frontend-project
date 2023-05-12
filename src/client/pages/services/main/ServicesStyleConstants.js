@@ -3,20 +3,15 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  const paddingRight8Px = { paddingRight: "8px" };
-  const fontBold = { fontWeight: "bold" };
 
   const servicePaper = {
     backgroundColor,
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-    padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between",
-    postition: "absolute"
-
+    justifyContent: "space-between"
   };
 
   const parentBoxList = {
@@ -32,8 +27,8 @@ const ServiceStyles = () => {
   const listItemParentBox = {
     display: "flex",
     justifyContent: "space-between",
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    paddingBottom: "12px"
+    paddingBottom: "12px",
+    padding: (theme) => theme.spacing(1, 4)
   };
 
   const listHeaderTypograph = {
@@ -50,13 +45,13 @@ const ServiceStyles = () => {
   const serviceAutoComplete = {
     maxWidth: "100%",
     width: "100%",
-    marginTop: "12px"
+    marginTop: "12px",
+    padding: (theme) => theme.spacing(1, 2)
   };
 
   const serviceList = {
     justifyContent: "space-around",
-    bgcolor: (theme) => theme.palette.background.paper,
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    bgcolor: (theme) => theme.palette.background.default,
     height: "100%",
     overflow: "auto"
   };
@@ -64,7 +59,17 @@ const ServiceStyles = () => {
   const serviceListItem = {
     borderColor,
     bgcolor,
-    color
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      left: 0,
+      right: 0,
+      bottom: 0,
+      height: "1px",
+      width: "90%",
+      borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+      margin: "auto"
+    }
   };
 
   const listItemButton = {
@@ -81,7 +86,21 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "100%"
+    width: "90%",
+    alignSelf: "center",
+    padding: (theme) => theme.spacing(1, 2),
+    marginTop: "10px",
+    marginBottom: "10px"
+  };
+
+  const selectedServiceListItemButton = {
+    backgroundColor: "#f7f5fd",
+    fontWeight: 600
+  };
+  const tabStyle = {
+    paddingLeft: "0",
+    float: "left",
+    alignItems: "start"
   };
 
   return {
@@ -95,7 +114,9 @@ const ServiceStyles = () => {
     listItemButton,
     addServiceButton,
     parentBoxList,
-    parentBoxMeta
+    parentBoxMeta,
+    selectedServiceListItemButton,
+    tabStyle
   };
 };
 

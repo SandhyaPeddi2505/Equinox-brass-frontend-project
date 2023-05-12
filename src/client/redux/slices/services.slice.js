@@ -84,12 +84,17 @@ export const getServicesData = createAsyncThunk("getServicesData", (data) => {
   });
 });
 
+export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {
+  return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
+
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
   return apiCall({ url: SERVICES.addServices("addOns"), method: "POST", data }).then((response) => {
     return response;
   });
 });
-
 
 export const compleServicesData = createAsyncThunk("compleServicesData", (data) => {
   return apiCall({ url: SERVICES.compleServices("complementary"), method: "POST", data }).then((response) => {
@@ -97,8 +102,5 @@ export const compleServicesData = createAsyncThunk("compleServicesData", (data) 
   });
 });
 
-
-
 export const { setServicesData } = services.actions;
 export default services.reducer;
-

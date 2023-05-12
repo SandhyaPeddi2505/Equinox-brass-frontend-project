@@ -3,8 +3,10 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  const paddingRight8Px = { paddingRight: "8px" };
-  const fontBold = { fontWeight: "bold" };
+  const dialogBoxWidth = { minWidth: 660 };
+  const dialogBoxMaxWidth = "lg";
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } }
+  const serviceManagerMidSection = { display: "flex", height: "650px" };
 
   const servicePaper = {
     backgroundColor,
@@ -14,7 +16,7 @@ const ServiceStyles = () => {
     padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between"
+    justifyContent: "flex-start"
   };
 
   const parentBoxList = {
@@ -26,11 +28,16 @@ const ServiceStyles = () => {
     width: "70%",
     marginRight: "24px"
   };
+  const checkBoxMeta = {
+    borderRadius: 0, color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
 
   const listItemParentBox = {
     display: "flex",
     justifyContent: "space-between",
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     paddingBottom: "12px"
   };
 
@@ -54,7 +61,6 @@ const ServiceStyles = () => {
   const serviceList = {
     justifyContent: "space-around",
     bgcolor: (theme) => theme.palette.background.paper,
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     height: "100%",
     overflow: "auto"
   };
@@ -118,12 +124,49 @@ const ServiceStyles = () => {
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
-    borderColor:(theme) => theme.palette.button.active,
+    borderColor: (theme) => theme.palette.button.active,
     borderRadius: "4px",
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
   };
 
+  const serviceGroupAddButton = {
+    borderColor: (theme) => theme.palette.secondary.grey,
+    borderRadius: "4px",
+    border: 1,
+    borderStyle: "dotted",
+    bgcolor: (theme) => theme.palette.button.contrastText,
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "12px",
+    width: "220px"
+  }
+  const serviceAvailablityData = {
+    m: 1, minWidth: 75, margin: "0"
+  }
+  const stdAvailablityData = {
+    m: 1, minWidth: 120
+  }
+  const serviceAvailablitySelect = {
+    fontSize: "12px"
+  }
+  const availabilityDrop =
+    { minWidth: "100%", fontSize: "12px" }
+
+  const taxGroupIdStyle =
+  { m: 1, minWidth: 75, margin: "0" }
+  const locationTaxDataStyle =
+  { minWidth: "100%" ,fontSize:"12px"}
+  const priceStyle =
+  {"& .MuiFilledInput-input": {
+    paddingTop: "12px"
+  } , "&.MuiFilledInput-root": {backgroundColor: "transparent"}, paddingLeft: "0"}
+  const priceStyleTypography =
+  {paddingTop: "6px"}
+  const priceStyleTypographyDoller =
+  { color: '#737485', height: "15px" }
+  const StyleTypographyDoller =
+  { color: '#737485', height: "15px", left: "30px" }
+ 
 
   return {
     servicePaper,
@@ -141,7 +184,23 @@ const ServiceStyles = () => {
     checkBoxRadioListTitle,
     serviceGroupDialogButton,
     activeServiceGroup,
-    deactiveServiceGroup
+    deactiveServiceGroup,
+    dialogBoxWidth,
+    dialogBoxMaxWidth,
+    dialogBoxPaperProps,
+    serviceManagerMidSection,
+    serviceGroupAddButton,
+    checkBoxMeta,
+    serviceAvailablityData,
+    serviceAvailablitySelect,
+    availabilityDrop,
+    taxGroupIdStyle,
+    locationTaxDataStyle,
+    priceStyle,
+    priceStyleTypography,
+    priceStyleTypographyDoller,
+    stdAvailablityData,
+    StyleTypographyDoller
   };
 };
 
