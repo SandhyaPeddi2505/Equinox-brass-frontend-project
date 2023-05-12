@@ -4,7 +4,7 @@ import Collapse from "@mui/material/Collapse";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
-import ServiceStyles from "../main/ClientStyleConstants";
+import ServiceStyles from "../ClientStyleConstants";
 
 const DataDetailsComponent = () => {
   return (
