@@ -100,7 +100,7 @@ const UserStyles = () => {
 
   const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
 
-  closeButton = { color: (theme) => theme.palette.secondary.main, mt: 2, mr: 1 };
+  const closeButton = { color: (theme) => theme.palette.secondary.main, mt: 2, mr: 1 };
 
   return {
     locationHeader,
