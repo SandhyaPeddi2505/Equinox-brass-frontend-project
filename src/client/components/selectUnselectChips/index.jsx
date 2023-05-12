@@ -87,7 +87,7 @@ const SelectUnselectText = ({
             })}
 
           <Chip
-            label={"Add New"}
+            label={"Assign Permission"}
             variant="outlined"
             deleteIcon={
               formChipsState ? (
