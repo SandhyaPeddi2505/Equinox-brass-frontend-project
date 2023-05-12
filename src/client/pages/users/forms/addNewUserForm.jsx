@@ -162,7 +162,7 @@ const addNewUserForm = (props) => {
             bordercolor: (theme) => theme.palette.button.main
           }}
         >
-          Cancel
+          {locales[language].CANCEL}
         </Button>
         <Button
           autoFocus
@@ -172,7 +172,7 @@ const addNewUserForm = (props) => {
           }}
           type="submit"
         >
-          Proceed
+          {locales[language].PROCEED}
         </Button>
       </DialogActions>
     </form>

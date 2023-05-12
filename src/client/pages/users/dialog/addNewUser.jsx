@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { Box, Dialog, Typography } from "@mui/material";
-import {  useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { createUser } from "@redux/slices/users";
 
 import Stepper from "./../commonComponents/stepper";
@@ -85,12 +85,13 @@ export default function AddNewUserDialog(props) {
               <br />
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
-                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  {locales[language].EMPLOYEE_ID}{" "}
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
                 </Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER}: ${
                   userData?.mobileNo || errorMessage.notAvailable
                 }`}</Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].EMAIL}: ${
                   userData?.email || errorMessage.notAvailable
                 }`}</Typography>
               </Box>

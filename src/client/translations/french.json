@@ -100,6 +100,8 @@
   "GROUP_REQUIRE": "Group is required",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
-  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé."
-
+  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
+  "PROCEED":"Procéder",
+  "EMPLOYEE_ID":"Identifiant de l'employé",
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
 }
