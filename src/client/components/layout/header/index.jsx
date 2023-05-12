@@ -125,7 +125,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 color: (theme) => theme.palette.header.contrastText
               }}
             >
-              Welcome back, Jimmy Doe
+              {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
               <br></br>
               <Typography
                 mr={2}
@@ -189,7 +189,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           </Box>
 
           <Box component="div">
-            {!isUndefined(headerBtnAttr) && (
+            {headerBtnAttr && (
               <Button
                 type="submit"
                 variant="contained"
