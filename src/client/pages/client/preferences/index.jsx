@@ -19,7 +19,6 @@ export default function Preferences() {
   const { language } = globalReducer;
 
   const preferences = useSelector((store) => store[REDUX_KEYS.CLIENT_PREFERENCE]).data;
-  console.log("🖖 ~ file: index.jsx:20 ~ Preferences :", preferences.mainList);
 
   const [confirmDeleteID, setConfirmDeleteID] = useState();
   const [prefDialogState, setPrefDialogState] = useState(false);
@@ -30,20 +29,12 @@ export default function Preferences() {
       .unwrap()
       .then((resp) => {
         setPreferencesList(resp.mainList);
-        console.log("🖖 ~ file: index.jsx:29 ~ .then ~ resp:", resp);
       });
-    // setPreferencesList(preferences.mainList);
   }, []);
-
-  useEffect(() => {
-    console.log("List", preferencesList);
-  }, [preferencesList]);
 
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (prefID) => {
     setConfirmDeleteID(null);
-
-    console.log("🖖 ~ file: index.jsx:16 ~ handleDelete ~ prefID:", prefID);
 
     dispatch(deletePreference(prefID))
       .then((resp) => {

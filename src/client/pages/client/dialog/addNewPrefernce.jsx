@@ -7,7 +7,6 @@ import AddLocationPreference from "../components/addLocationPreference";
 import SelectPractitionerPreference from "../components/selectPractitionerPreference";
 
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
-  console.log("🖖 ~ file: addNewPrefernce.jsx:10 ~ AddNewPreference ~ serviceGroup:", serviceGroup);
   const [isLoading, setLoading] = useState(false);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
