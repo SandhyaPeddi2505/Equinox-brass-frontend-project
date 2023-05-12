@@ -291,7 +291,7 @@ export default function AppointmentHistoryTable() {
           )
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer>
         <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>

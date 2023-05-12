@@ -31,3 +31,12 @@
     }
   }
 }
+.MuiTabPanel-root {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
+  padding-left: 0;
+  float: left;
+  align-items: start;
+}
