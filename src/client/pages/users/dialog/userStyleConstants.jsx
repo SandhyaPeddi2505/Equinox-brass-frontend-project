@@ -102,6 +102,24 @@ const UserStyles = () => {
 
   const closeButton = { color: (theme) => theme.palette.secondary.main, mt: 2, mr: 1 };
 
+  const dialogActions = {
+    display: "flex",
+    justifyContent: "end",
+    mr: 2
+  };
+
+  const cancelButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main
+  };
+
+  const proceedButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText
+  };
+
   return {
     locationHeader,
     locationDetailTitle,
@@ -121,7 +139,10 @@ const UserStyles = () => {
     userHeaderBoxContent,
     activeCheckBox,
     listItemButton,
-    closeButton
+    closeButton,
+    dialogActions,
+    cancelButton,
+    proceedButton
   };
 };
 

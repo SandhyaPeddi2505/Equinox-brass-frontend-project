@@ -6,6 +6,7 @@ import MenuItem from "@mui/material/MenuItem";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import UserStyles from "../dialog/userStyleConstants";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 const editUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -149,27 +150,11 @@ const editUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
-      <DialogActions sx={{ display: "flex", justifyContent: "end", mr: 2 }}>
-        <Button
-          autoFocus
-          onClick={props.handleClose}
-          sx={{
-            borderColor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.main,
-            border: 1,
-            bordercolor: (theme) => theme.palette.button.main
-          }}
-        >
+      <DialogActions sx={UserStyles().dialogActions}>
+        <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
           {locales[language].CANCEL}
         </Button>
-        <Button
-          autoFocus
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText
-          }}
-          type="submit"
-        >
+        <Button autoFocus sx={UserStyles().proceedButton} type="submit">
           {locales[language].PROCEED}
         </Button>
       </DialogActions>
