@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 
 import { Search } from "@mui/icons-material";
-import ServiceStyles from "./ClientStyleConstants";
+import ServiceStyles from "../ClientStyleConstants";
 
 function createData(name, ClientName, DefaultLocation, Email, LastVisit, Status) {
   return { name, ClientName, DefaultLocation, Email, LastVisit, Status };

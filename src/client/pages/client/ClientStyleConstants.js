@@ -3,8 +3,6 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  // const paddingRight8Px = { paddingRight: "8px" };
-  // const fontBold = { fontWeight: "bold" };
 
   const servicePaper = {
     backgroundColor,
@@ -103,6 +101,35 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.error.lightRed,
     width: "100px"
   };
+  const serviceBalanceChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "130px"
+  };
+  const serviceAvailedChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "130px"
+  };
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start"
+  };
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+
   const tableHead = {
     fontWeight: "700"
   };
@@ -128,8 +155,13 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     memberChip,
+    userHeaderBoxContent,
+    profileImageStyle,
+    userHeaderContent,
     nonMemberChip,
     expiredChip,
+    serviceBalanceChip,
+    serviceAvailedChip,
     tableHead,
     tableBody,
     dialogBox,

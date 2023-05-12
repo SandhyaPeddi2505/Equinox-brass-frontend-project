@@ -1,20 +1,23 @@
-import { Box, Paper, Tab, Typography } from "@mui/material";
+import { Box, Chip, Paper, Tab, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
-import ClientStyles from "../client/main/ClientStyleConstants";
+import ServicePackage from "./main/servicePackage";
+import ClientStyles from "./ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profileComponent/index";
 import { REDUX_KEYS } from "@config/app-config";
+import ServiceStyles from "./ClientStyleConstants";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
+import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
@@ -56,10 +59,26 @@ const Client = (props) => {
 
   return (
     <>
-      <Box sx={ClientStyles().parentBoxMeta}>
-        <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+      <Box sx={ServiceStyles().parentBoxMeta}>
+        <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
           <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
+            <Box sx={ServiceStyles().userHeaderBoxContent}>
+              <img src={dialogUserImg} alt="logo-icon" style={ServiceStyles().profileImageStyle} />
+              <Typography variant="h6">
+                Emma Taylor
+                <br />
+                <Box sx={{ display: "flex" }}>
+                  <Typography sx={ServiceStyles().userHeaderContent}>
+                    Client ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
+                  </Typography>
+
+                  <Typography sx={ServiceStyles().userHeaderContent}>
+                    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+                  </Typography>
+                </Box>
+              </Typography>
+            </Box>
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <TabList onChange={handleChange}>
@@ -81,13 +100,7 @@ const Client = (props) => {
                 <ClientHistory />
               </TabPanel>
               <TabPanel value="4">
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveCompleData}
-                  type="regular"
-                  currentDataID={1}
-                  selectedDataIDs={[9]}
-                />
+                <ServicePackage />
               </TabPanel>
               <TabPanel value="5">
                 Intake Form

@@ -1,9 +1,10 @@
+import { Autocomplete, Box, FormControl, Radio, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Autocomplete, Typography, TextField, Box, FormControl, Radio } from "@mui/material";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
+
 import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
 
 const SelectPractitionerPreference = ({ serviceGroup, handleClose, setLoading }) => {
   return (
