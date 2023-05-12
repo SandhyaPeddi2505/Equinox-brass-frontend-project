@@ -165,7 +165,10 @@ function Row(props) {
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}> 3.00</Typography>
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                          {" "}
+                          3.00
+                        </Typography>
                       </Grid>
                       <Grid item lg={4}></Grid>
                       <Grid item lg={8}>
@@ -287,7 +290,7 @@ export default function AppointmentHistoryTable() {
           )
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer>
         <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>

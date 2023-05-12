@@ -4,6 +4,7 @@ import { Box, Paper, Tab, Typography, Chip } from "@mui/material";
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
+import ServicePackage from "./main/servicePackage";
 import ClientStyles from "../client/main/ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import dialogUserImg from "@assets/images/user-img.png";
@@ -97,13 +98,7 @@ const Client = (props) => {
                 <ClientHistory />
               </TabPanel>
               <TabPanel value="4">
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveCompleData}
-                  type="regular"
-                  currentDataID={1}
-                  selectedDataIDs={[9]}
-                />
+                <ServicePackage />
               </TabPanel>
               <TabPanel value="5">
                 Intake Form
