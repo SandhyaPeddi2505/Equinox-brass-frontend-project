@@ -24,6 +24,7 @@ import { locales } from "@translations";
 import { size } from "lodash";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
+ 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -32,7 +33,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  console.log("🖖 ~ file: ServiceMeta.jsx:35 ~ ServiceMeta ~ serviceDetails:", serviceDetails, selectedService);
+
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
@@ -174,7 +175,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             </TabPanel>
             <TabPanel value={3}>
               <GroupwiseCheckBoxes
-                checkBoxData={addOnsData}
+                // checkBoxData={addOnsData}
                 saveCheckBoxData={saveAddOnsData}
                 type="addOn"
                 currentDataID={3}
@@ -184,7 +185,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             </TabPanel>
             <TabPanel value={4}>
               <GroupwiseCheckBoxes
-                checkBoxData={addOnsData}
+                // checkBoxData={addOnsData}
                 saveCheckBoxData={saveCompleData}
                 type="regular"
                 currentDataID={1}

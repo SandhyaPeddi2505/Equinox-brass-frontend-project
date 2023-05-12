@@ -142,12 +142,12 @@ const GroupwiseCheckbox = (props) => {
 
   const [checkedItems, setCheckedItems] = useState([...props.selectedDataIDs]);
 
-  useEffect(() => {
-    console.log("checkedItems", checkedItems);
-  }, [checkedItems]);
+  // useEffect(() => {
+  //   console.log("checkedItems", checkedItems);
+  // }, [checkedItems]);
 
   const handleFilterItemChecked = (chkID) => {
-    console.log("🖖 ~ file: index.jsx:146 ~ handleFilterItemChecked ~ chkID:", chkID);
+    // console.log("🖖 ~ file: index.jsx:146 ~ handleFilterItemChecked ~ chkID:", chkID);
 
     setEditState(true);
 

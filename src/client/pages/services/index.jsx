@@ -10,6 +10,7 @@ import ServicesList from "./main/ServicesList";
 import ServiceMeta from "./main/ServiceMeta";
 import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import "./index.scss";
 
 const Services = (props) => {
@@ -20,12 +21,18 @@ const Services = (props) => {
   const [selectedService, setSelectedService] = useState();
   const [isOpen, setIsOpen] = useState(false);
 
+  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+
   useEffect(() => {
     // Component Load fetch data
     dispatch(getServiceGroups());
     dispatch(fetchLocationTax());
     setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
   }, []);
+
+  useEffect(() => {
+    dispatch(setServicesData(servicesData));
+  }, [servicesData]);
 
   useEffect(() => {
     // Update on isOpen Change
@@ -51,6 +58,7 @@ const Services = (props) => {
   };
 
   const handleSelectedService = (e) => {
+    console.log("🖖 ~ file: index.jsx:64 ~ handleSelectedService ~ e:", e);
     dispatch(getServiceDetailsById(e?.id));
     setSelectedService(e);
   };
