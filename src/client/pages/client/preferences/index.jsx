@@ -127,7 +127,7 @@ export default function Preferences() {
         })}
       </Grid>
 
-      <AddPreferencesDialog open={prefDialogState} serviceGroup={[]} handleClose={() => console.log(111)} />
+      <AddPreferencesDialog open={prefDialogState} serviceGroup={[]} handleClose={{}} />
 
       <ConfirmDialog
         open={confirmDeleteID}
