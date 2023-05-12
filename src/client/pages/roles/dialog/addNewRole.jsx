@@ -20,7 +20,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { errorMessage, REGEX } from "@config/app-config";
 import { locales } from "@translations";
-import RolesStyles from "../rolesStyleConstants.js";
+import RolesStyles from "../main/rolesStyleConstants.js";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
