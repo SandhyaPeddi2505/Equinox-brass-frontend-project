@@ -5,11 +5,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
-import ClientStyles from "../client/main/ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
 import { REDUX_KEYS } from "@config/app-config";
+import ServiceStyles from "./ClientStyleConstants";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
@@ -56,8 +56,8 @@ const Client = (props) => {
 
   return (
     <>
-      <Box sx={ClientStyles().parentBoxMeta}>
-        <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+      <Box sx={ServiceStyles().parentBoxMeta}>
+        <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
           <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
             <TabContext value={activeTab}>

@@ -82,7 +82,7 @@ export default function AddNewUserDialog(props) {
               <br />
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
-                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  Employee ID 11<span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
                 </Typography>
                 <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
                   userData?.mobileNo || errorMessage.notAvailable
