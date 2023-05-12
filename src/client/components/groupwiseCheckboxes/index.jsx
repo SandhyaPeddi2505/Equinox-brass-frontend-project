@@ -166,9 +166,9 @@ const GroupwiseCheckbox = (props) => {
       <Box>
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
-            size="large"
+            size="small"
             placeholder={locales[language].SEARCH}
-            sx={{ justifyContent: "end" }}
+            sx={{ justifyContent: "end", width: "250px" }}
             label={locales[language].SEARCH}
             onChange={searchValue}
             InputProps={{

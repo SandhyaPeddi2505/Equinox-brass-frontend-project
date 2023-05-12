@@ -5,13 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
-import ServicePackage from "./main/servicePackage";
 import ClientStyles from "./ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
 import { REDUX_KEYS } from "@config/app-config";
-import ServiceStyles from "./ClientStyleConstants";
+import ServicePackage from "./main/servicePackage";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
@@ -59,22 +58,22 @@ const Client = (props) => {
 
   return (
     <>
-      <Box sx={ServiceStyles().parentBoxMeta}>
-        <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
+      <Box sx={ClientStyles().tabPanelPaper}>
+        <Paper variant="outlined" sx={ClientStyles().clientPaper}>
           <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-            <Box sx={ServiceStyles().userHeaderBoxContent}>
-              <img src={dialogUserImg} alt="logo-icon" style={ServiceStyles().profileImageStyle} />
-              <Typography variant="h6">
+            <Box sx={ClientStyles().userHeaderBoxContent}>
+              <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+              <Typography sx={ClientStyles().profileTypography}>
                 Emma Taylor
                 <br />
-                <Box sx={{ display: "flex" }}>
-                  <Typography sx={ServiceStyles().userHeaderContent}>
-                    Client ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
+                <Box sx={{ display: "flex", mt: 1 }}>
+                  <Typography sx={ClientStyles().userHeaderContent}>
+                    Client ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
                   </Typography>
 
-                  <Typography sx={ServiceStyles().userHeaderContent}>
-                    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+                  <Typography sx={ClientStyles().userHeaderContent}>
+                    <Chip label="MEMBER" size="small" sx={ClientStyles().profileChip}></Chip>
                   </Typography>
                 </Box>
               </Typography>
