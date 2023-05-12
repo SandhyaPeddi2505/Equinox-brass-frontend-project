@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useSelector, useDispatch } from "react-redux";
 import {
   Button,
   Dialog,
@@ -10,16 +12,13 @@ import {
   Paper,
   Divider
 } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { useSelector, useDispatch } from "react-redux";
-import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
-import { showSnackBar } from "@redux/slices/global";
-import { isUndefined } from "lodash";
 import TextFieldInput from "@components/textField";
-import { errorMessage, successMessage, REGEX } from "@config/app-config";
-import CloseIcon from "@mui/icons-material/Close";
-
 import SelectUnselectChips from "@components/selectUnselectChips";
+import CloseIcon from "@mui/icons-material/Close";
+import { isUndefined } from "lodash";
+import { showSnackBar } from "@redux/slices/global";
+import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
+import { errorMessage, REGEX } from "@config/app-config";
 import { locales } from "@translations";
 
 export default function AddNewRoleDialog(props) {
@@ -165,6 +164,7 @@ export default function AddNewRoleDialog(props) {
                 addForm={false}
                 formChipsState={true}
                 setSelectedData={handleSelectPermission}
+                assignButtonText="Assign Permission"
               />
             </DialogContent>
             <DialogActions sx={{ display: "flex", justifyContent: "center" }}>

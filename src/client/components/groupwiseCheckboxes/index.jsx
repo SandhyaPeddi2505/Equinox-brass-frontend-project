@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Box,
   Button,
@@ -12,17 +14,14 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { getServicesData, setServicesData } from "@redux/slices/services.slice";
-import { useDispatch, useSelector } from "react-redux";
-
-import CommonStyleConstants from "../CommonStyleConstants";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { REDUX_KEYS } from "@config/app-config";
+import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
+import CommonStyleConstants from "../CommonStyleConstants";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
@@ -167,8 +166,8 @@ const GroupwiseCheckbox = (props) => {
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
+            justifyContent="end"
             placeholder={locales[language].SEARCH}
-            sx={{ justifyContent: "end" }}
             label={locales[language].SEARCH}
             onChange={searchValue}
             InputProps={{
@@ -186,15 +185,7 @@ const GroupwiseCheckbox = (props) => {
             aria-controls={filterVisibleState ? "basic-menu" : undefined}
             aria-haspopup="true"
             aria-expanded={filterVisibleState ? "true" : undefined}
-            sx={{
-              backgroundColor: (theme) => theme.palette.background.backgroundFilter,
-              color: (theme) => theme.palette.background.filterColor,
-              width: "145px",
-              height: "38px",
-              justifyContent: "space-between",
-              alignItems: "center",
-              textTransform: "capitalize"
-            }}
+            sx={CommonStyleConstants().filterButton}
             onClick={showHideFilter}
           >
             <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
@@ -221,7 +212,7 @@ const GroupwiseCheckbox = (props) => {
                     onClick={() => showHideFilterCheckBoxClick(id)}
                   >
                     <Checkbox
-                      sx={{ borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } }}
+                      sx={CommonStyleConstants().filterButtonCheckBox}
                       checked={selectedCheckBoxIDs.includes(id)}
                     />
                     {groupName}
@@ -231,7 +222,7 @@ const GroupwiseCheckbox = (props) => {
           </Menu>
         </Grid>
 
-        <Box sx={{ position: "relative" }}>
+        <Box position="relative">
           <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
             {!isEmpty(checkBoxDataList) ? (
               checkBoxDataList?.map(({ id, groupName, subGroup }) => {
@@ -252,12 +243,7 @@ const GroupwiseCheckbox = (props) => {
                                 sx={{ checkBoxLabel }}
                                 control={
                                   <Checkbox
-                                    sx={{
-                                      borderRadius: 0,
-                                      color: "#E4E4E4",
-
-                                      "&.Mui-checked": { color: "#8C71DF" }
-                                    }}
+                                    sx={CommonStyleConstants().groupwiseCheckbox}
                                     onChange={() => handleFilterItemChecked(id)}
                                     checked={checkedItems.includes(id)}
                                   />
@@ -280,32 +266,18 @@ const GroupwiseCheckbox = (props) => {
           </Grid>
 
           {props.editable && editState && (
-            <Toolbar sx={CommonStyleConstants().saveChangesButton}>
+            <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
               <Button
                 color="info"
                 type="button"
-                sx={{
-                  borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main,
-                  border: 1
-                }}
+                sx={CommonStyleConstants().saveChangesButton}
                 onClick={() => {
                   setEditState(false);
                 }}
               >
                 {locales[language].CANCEL}
               </Button>
-              <Button
-                onClick={() => handleSave()}
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  ml: 2,
-                  color: (theme) => theme.palette.button.contrastText,
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  }
-                }}
-              >
+              <Button onClick={() => handleSave()} sx={CommonStyleConstants().cancelButton}>
                 {locales[language].SAVE_CHANGES}
               </Button>
             </Toolbar>
