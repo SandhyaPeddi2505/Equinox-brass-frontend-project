@@ -1,27 +1,29 @@
 const CommonStyleConstants = () => {
   const gridContainer = { height: "350px", overflow: "auto", mt: 2 };
   const checkBoxGroupName = { fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" };
-  const stepperGridBorderRight = { borderRight: '1px solid rgba(0, 0, 0, 0.04)'}
-  const stepperStepsColumn = { minWidth: 'md', maxWidth: 'lg' }
+  const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
+  const stepperStepsColumn = { minWidth: "md", maxWidth: "lg" };
 
   const stepperCloseButtonsRight = {
-    display: 'flex', 
-    justifyContent: 'flex-end',
-  }
+    display: "flex",
+    justifyContent: "flex-end",
+    marginRight: "20px",
+    marginTop: "10px"
+  };
 
   const stepperButtonsRight = {
-    position: 'absolute',
+    position: "absolute",
     bottom: 32,
     right: 32,
-    "Button": {
+    Button: {
       bgcolor: (theme) => theme.palette.button.main,
       color: (theme) => theme.palette.button.contrastText,
       "&:hover": {
         bgcolor: (theme) => theme.palette.button.main
       },
-      m:1
+      m: 1
     }
-  }
+  };
 
   const saveChangesButton = {
     justifyContent: "flex-end",
