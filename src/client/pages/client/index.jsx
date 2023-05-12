@@ -1,11 +1,11 @@
-import { Box, Paper, Tab, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
+import { Box, Paper, Tab, Typography, Chip } from "@mui/material";
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
 import ClientPreferences from "./main/preferences";
 import ClientTable from "./main/clientTable";
+import dialogUserImg from "@assets/images/user-img.png";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
 import { REDUX_KEYS } from "@config/app-config";
@@ -60,6 +60,22 @@ const Client = (props) => {
         <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
           <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
+            <Box sx={ClientStyles().userHeaderBoxContent}>
+              <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+              <Typography variant="h6">
+                Emma Taylor
+                <br />
+                <Box sx={{ display: "flex" }}>
+                  <Typography sx={ClientStyles().userHeaderContent}>
+                    Client ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
+                  </Typography>
+
+                  <Typography sx={ClientStyles().userHeaderContent}>
+                    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
+                  </Typography>
+                </Box>
+              </Typography>
+            </Box>
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <TabList onChange={handleChange}>

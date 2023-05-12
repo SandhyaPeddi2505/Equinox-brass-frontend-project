@@ -101,6 +101,21 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.error.lightRed,
     width: "100px"
   };
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start"
+  };
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+
   const tableHead = {
     fontWeight: "700"
   };
@@ -126,6 +141,9 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     memberChip,
+    userHeaderBoxContent,
+    profileImageStyle,
+    userHeaderContent,
     nonMemberChip,
     expiredChip,
     tableHead,
