@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Grid,
-  DialogContent,
-  Typography,
-  TextField,
-} from "@mui/material";
+import { Grid, DialogContent, Typography, TextField, DialogActions, Button } from "@mui/material";
 import { Controller } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
@@ -154,6 +149,30 @@ const editUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
+      <DialogActions sx={{ display: "flex", justifyContent: "end", mr: 2 }}>
+        <Button
+          autoFocus
+          onClick={props.handleClose}
+          sx={{
+            borderColor: (theme) => theme.palette.button.main,
+            color: (theme) => theme.palette.button.main,
+            border: 1,
+            bordercolor: (theme) => theme.palette.button.main
+          }}
+        >
+          {locales[language].CANCEL}
+        </Button>
+        <Button
+          autoFocus
+          sx={{
+            bgcolor: (theme) => theme.palette.button.main,
+            color: (theme) => theme.palette.button.contrastText
+          }}
+          type="submit"
+        >
+          {locales[language].PROCEED}
+        </Button>
+      </DialogActions>
     </form>
   );
 };

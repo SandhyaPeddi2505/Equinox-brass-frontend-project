@@ -112,5 +112,8 @@
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "END_TIME_GREATER_START_TIME": "L'heure de fin doit être supérieure à l'heure de début",
   "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
-  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé."
+  "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
+  "PROCEED":"Procéder",
+  "EMPLOYEE_ID":"Identifiant de l'employé",
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
 }
