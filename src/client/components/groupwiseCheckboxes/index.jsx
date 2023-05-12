@@ -1,34 +1,32 @@
-import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import TuneIcon from "@mui/icons-material/Tune";
-import SearchIcon from "@mui/icons-material/Search";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
-
-import CommonStyleConstants from "../CommonStyleConstants";
-
-import { isEmpty } from "lodash";
-import { setServicesData, getServicesData } from "@redux/slices/services.slice";
-
 import {
-  Button,
   Box,
+  Button,
   Checkbox,
   FormControlLabel,
   FormGroup,
   Grid,
-  Typography,
-  TextField,
-  Toolbar,
+  InputAdornment,
   Menu,
   MenuItem,
-  InputAdornment
+  TextField,
+  Toolbar,
+  Typography
 } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { getServicesData, setServicesData } from "@redux/slices/services.slice";
+import { useDispatch, useSelector } from "react-redux";
+
+import CommonStyleConstants from "../CommonStyleConstants";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { REDUX_KEYS } from "@config/app-config";
+import SearchIcon from "@mui/icons-material/Search";
+import TuneIcon from "@mui/icons-material/Tune";
+import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  
+
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -155,8 +153,8 @@ const GroupwiseCheckbox = (props) => {
   };
 
   useEffect(() => {
-    handleSave()
-  }, [checkedItems])
+    handleSave();
+  }, [checkedItems]);
 
   // SAVE CHANGES CLICKED
   const handleSave = () => {
@@ -165,7 +163,7 @@ const GroupwiseCheckbox = (props) => {
 
   return (
     <>
-      <Box sx={{ m: 4 }}>
+      <Box>
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="large"

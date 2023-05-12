@@ -1,7 +1,8 @@
-import React from "react";
-import { Grid, Box, TextField, Typography, IconButton } from "@mui/material";
+import { Box, Grid, IconButton, TextField, Typography } from "@mui/material";
+
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import ClientStyles from "../main/ClientStyleConstants";
+import React from "react";
+
 export default function profile() {
   return (
     <>
