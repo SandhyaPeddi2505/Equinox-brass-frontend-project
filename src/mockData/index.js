@@ -22,7 +22,5 @@ module.exports = () => ({
   locationPost,
   locationTax,
   rolesData,
-  locationsManagement,
-  permissions,
-  locations
+  permissions
 });

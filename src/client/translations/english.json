@@ -14,6 +14,7 @@
   "REGISTER": "Register",
   "CANCEL": "Cancel",
   "FILTER": "Filters",
+  "CREATED": "Created",
   "ADDED": "Added",
   "UPDATED": "Updated",
   "DELETED": "Deleted",
@@ -29,6 +30,7 @@
   "ASSIGN_PERMISSIONS": "Assigned Permissions",
   "SELECT_PERMISSIONS": "Select Permissions",
   "SAVE_CHANGES": "Save Changes",
+  "ATLEAST_ONE_SERVICE": "Sélectionnez au moins un service",
   "ATLEAST_ONE_PERMISSION": "Select Atleast One Permission",
   "TO_CREATE_ATLEAST_ONE_PERMISSION": "To create a new role please select at least one permission",
   "DELETE_RECORD": "Do you want to delete this record?",
@@ -135,6 +137,7 @@
   "AVAILABLE_TIME":"Available Time",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "REGULAR": "Regular",
+  "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
   "END_TIME_GREATER_START_TIME": "End time must be greater then strat time"
 }
