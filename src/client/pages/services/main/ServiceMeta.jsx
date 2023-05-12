@@ -49,7 +49,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
       return;
     }
-    // dispatch(addServicesData(data))
+
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
@@ -73,7 +73,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   };
 
   const saveCompleData = (data) => {
-    // dispatch(addServicesData(data));
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
@@ -101,8 +100,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
-            {/* {`${serviceDetails?.name}-  */}
-            {selectedService?.name}
+            {serviceDetails?.name}
             <Chip label={serviceDetails?.serviceType} sx={{ ml: 1 }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
@@ -141,10 +139,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
           </Box>
         </Box>
         <Box sx={ServiceStyles().listItemParentBox}>
-          <Typography sx={{ fontSize: "12px" }}>
-            {/* {serviceDetails?.description} */}
-            {selectedService?.description}
-          </Typography>
+          <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
         </Box>
         <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
           <TabContext value={activeTab}>

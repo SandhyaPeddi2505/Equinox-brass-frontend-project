@@ -14,13 +14,13 @@ import { useForm } from "react-hook-form";
 import { useSelector, useDispatch } from "react-redux";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import { showSnackBar } from "@redux/slices/global";
+import { isUndefined } from "lodash";
 import TextFieldInput from "@components/textField";
 import { errorMessage, successMessage, REGEX } from "@config/app-config";
 import CloseIcon from "@mui/icons-material/Close";
 
 import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
-import { useEffect } from "react";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -43,18 +43,18 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
-  const [selRoles, setSelRoles] = useState();
+  const [selectedRoles, setSelectedRoles] = useState();
 
   const handleSelectPermission = (dt) => {
-    setSelRoles((pdt) => [...dt]);
+    setSelectedRoles((pdt) => [...dt]);
   };
 
   const onSubmit = (data) => {
-    if (selRoles.length === 0) return;
+    if (selectedRoles.length === 0) return;
 
     const rolesData = {
       ...data,
-      accessIds: [...selRoles]
+      accessIds: [...selectedRoles]
     };
     dispatch(createUserRolesData(rolesData))
       .unwrap()
@@ -83,8 +83,8 @@ export default function AddNewRoleDialog(props) {
   };
 
   const validationMessage = () => {
-    if (selRoles == undefined) {
-      setSelRoles([]);
+    if (isUndefined(selectedRoles)) {
+      setSelectedRoles([]);
     }
   };
 
@@ -150,7 +150,7 @@ export default function AddNewRoleDialog(props) {
                   {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
                 </Typography>
               </Box>
-              {selRoles !== undefined && selRoles?.length === 0 ? (
+              {!isUndefined(selectedRoles) && selectedRoles?.length === 0 ? (
                 <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
                   {locales[language].ATLEAST_ONE_PERMISSION}
                 </Typography>
@@ -164,7 +164,6 @@ export default function AddNewRoleDialog(props) {
                 selectData={props.permissions}
                 addForm={false}
                 formChipsState={true}
-                // setSelectedData={handleSelectPermission}
                 setSelectedData={handleSelectPermission}
               />
             </DialogContent>

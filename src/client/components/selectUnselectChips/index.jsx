@@ -28,7 +28,6 @@ const SelectUnselectText = ({
   useEffect(() => {
     setSelChips(assignedData);
   }, [assignedData]);
-  // }, []);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
