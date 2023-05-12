@@ -29,7 +29,7 @@ export default function preferences() {
             <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Dallas Market</Typography>
+                  <Typography sx={ServiceStyles().cardTitle}>Dallas Market Place</Typography>
                   <IconButton color="secondary" aria-label="edit">
                     <HomeOutlinedIcon></HomeOutlinedIcon>
                   </IconButton>
@@ -45,26 +45,30 @@ export default function preferences() {
               </Box>
 
               <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Typography sx={ServiceStyles().cardSubTitle}>Practitioner Preferences</Typography>
+              <Box sx={{ marginTop: "15px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   BODYCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Williams
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SKINCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Joseph Reynolds
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SPECIALITIES
                 </Typography>
-                <Typography variant="subtitle2">Any</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Any
+                </Typography>
               </Box>
             </Paper>
           </Box>
@@ -74,7 +78,7 @@ export default function preferences() {
             <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Princeton</Typography>
+                  <Typography sx={ServiceStyles().cardTitle}>Princeton</Typography>
                 </Box>
                 <Box>
                   <IconButton color="secondary" aria-label="edit">
@@ -87,26 +91,30 @@ export default function preferences() {
               </Box>
 
               <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Typography sx={ServiceStyles().cardSubTitle}>Practitioner Preferences</Typography>
+              <Box sx={{ marginTop: "15px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   BODYCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Williams
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SKINCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Joseph Reynolds
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SPECIALITIES
                 </Typography>
-                <Typography variant="subtitle2">Any</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Any
+                </Typography>
               </Box>
             </Paper>
           </Box>
@@ -116,7 +124,7 @@ export default function preferences() {
             <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">Highland Park</Typography>
+                  <Typography sx={ServiceStyles().cardTitle}>Highland Park</Typography>
                 </Box>
                 <Box>
                   <IconButton color="secondary" aria-label="edit">
@@ -129,26 +137,30 @@ export default function preferences() {
               </Box>
 
               <hr></hr>
-              <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                Practitioner Preferences
-              </Typography>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Typography sx={ServiceStyles().cardSubTitle}>Practitioner Preferences</Typography>
+              <Box sx={{ marginTop: "15px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   BODYCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Williams</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Williams
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SKINCARE
                 </Typography>
-                <Typography variant="subtitle2">Kristen Joseph Reynolds</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Kristen Joseph Reynolds
+                </Typography>
               </Box>
-              <Box sx={{ marginTop: "24px" }}>
-                <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
+              <Box sx={{ marginTop: "12px" }}>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesDataLabel}>
                   SPECIALITIES
                 </Typography>
-                <Typography variant="subtitle2">Any</Typography>
+                <Typography variant="subtitle2" sx={ServiceStyles().preferencesData}>
+                  Any
+                </Typography>
               </Box>
             </Paper>
           </Box>

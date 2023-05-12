@@ -23,7 +23,9 @@ const ServiceStyles = () => {
 
   const parentBoxMeta = {
     width: "100%",
-    marginRight: "24px"
+    marginRight: "24px",
+    marginLeft: "20px",
+    marginTop: "15px"
   };
 
   const listItemParentBox = {
@@ -124,10 +126,31 @@ const ServiceStyles = () => {
     color: "#737485",
     fontWeight: "500"
   };
+  const profileDataTitle = {
+    fontSize: "14px",
+    fontWeight: "600"
+  };
+  const profileDataLabel = {
+    color: (theme) => theme.palette.secondary.grey,
+    mb: 1,
+    fontWeight: "400"
+  };
+  const visaTextField = { width: "90%" };
+  const profileData = { fontWeight: "400" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
   const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
   const dialogTextField = { width: "100%" };
+  const cardTitle = { fontWeight: "600", fontSize: "15px" };
+  const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
+  const preferencesDataLabel = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+    fontSize: "12px",
+    marginTop: "8px"
+  };
+
+  const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
   return {
     servicePaper,
     listItemParentBox,
@@ -151,7 +174,15 @@ const ServiceStyles = () => {
     dialogBox,
     dialogPaper,
     dialogTitle,
-    dialogTextField
+    dialogTextField,
+    profileDataTitle,
+    profileDataLabel,
+    profileData,
+    visaTextField,
+    cardTitle,
+    cardSubTitle,
+    preferencesDataLabel,
+    preferencesData
   };
 };
 
