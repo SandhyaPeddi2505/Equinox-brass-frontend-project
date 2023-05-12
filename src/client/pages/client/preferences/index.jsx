@@ -4,7 +4,7 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import ClientStyles from "../main/ClientStyleConstants";
+import ClientStyles from "@pages/client/ClientStyleConstants";
 
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
