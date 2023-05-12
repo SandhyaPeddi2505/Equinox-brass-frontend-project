@@ -5,7 +5,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import ClientStyles from "@pages/client/ClientStyleConstants";
+import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
 
 import ServiceStyles from "../ClientStyleConstants";
 import { REDUX_KEYS } from "@config/app-config";
@@ -22,6 +22,7 @@ export default function Preferences() {
   console.log("🖖 ~ file: index.jsx:20 ~ Preferences :", preferences.mainList);
 
   const [confirmDeleteID, setConfirmDeleteID] = useState();
+  const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
 
   useEffect(() => {
@@ -70,6 +71,10 @@ export default function Preferences() {
       });
   };
 
+  const handlePrefDialog = () => {
+    setPrefDialogState(!prefDialogState);
+  };
+
   const practitionerPrefBlock = (data) => {
     return (
       <Box sx={{ marginTop: "24px" }} key={data.id}>
@@ -86,6 +91,7 @@ export default function Preferences() {
       <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
         <Button
           autoFocus
+          onClick={handlePrefDialog}
           sx={{
             bgcolor: (theme) => theme.palette.button.main,
             color: (theme) => theme.palette.button.contrastText,
@@ -101,22 +107,22 @@ export default function Preferences() {
         {preferencesList?.map((preference) => {
           return (
             <Grid item lg={4} key={preference.id}>
-          <Box sx={ServiceStyles().parentBoxMeta}>
-            <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                <Box sx={{ display: "flex" }}>
-                <Typography variant="h6">{preference.locationName}</Typography>
+              <Box sx={ServiceStyles().parentBoxMeta}>
+                <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography variant="h6">{preference.locationName}</Typography>
                       {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
-                </Box>
-                <Box>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
-                </Box>
-              </Box>
+                    </Box>
+                    <Box>
+                      <IconButton color="secondary" aria-label="edit">
+                        <EditOutlinedIcon />
+                      </IconButton>
+                      <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
+                        <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
+                      </IconButton>
+                    </Box>
+                  </Box>
 
                   <hr></hr>
                   <Typography variant="body1" sx={{ marginTop: "24px" }}>
@@ -129,6 +135,8 @@ export default function Preferences() {
           );
         })}
       </Grid>
+
+      <AddPreferencesDialog open={prefDialogState} serviceGroup={[]} handleClose={() => console.log(111)} />
 
       <ConfirmDialog
         open={confirmDeleteID}

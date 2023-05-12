@@ -9,9 +9,8 @@ import { createUser } from "@redux/slices/users";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
 import { useTheme } from "@mui/material/styles";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));

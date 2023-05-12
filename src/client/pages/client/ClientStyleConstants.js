@@ -3,6 +3,8 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
+  const dialogBoxMaxWidth = "lg";
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
 
   const servicePaper = {
     backgroundColor,
@@ -167,7 +169,9 @@ const ServiceStyles = () => {
     dialogBox,
     dialogPaper,
     dialogTitle,
-    dialogTextField
+    dialogTextField,
+    dialogBoxMaxWidth,
+    dialogBoxPaperProps
   };
 };
 
