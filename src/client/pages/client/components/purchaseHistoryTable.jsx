@@ -2,17 +2,17 @@ import * as React from "react";
 
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
+import ClientStyles from "../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
+import { Divider } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import Paper from "@mui/material/Paper";
-import { Divider } from "@mui/material";
 import PropTypes from "prop-types";
 import { Search } from "@mui/icons-material";
-import ServiceStyles from "../ClientStyleConstants";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -54,22 +54,22 @@ function Row(props) {
   return (
     <React.Fragment>
       <TableRow key={row.Items} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+        <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
           {row.Items}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Date}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Location}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.TotalAmount}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Quantity}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Type}
         </TableCell>
         <TableCell>
@@ -87,76 +87,76 @@ function Row(props) {
                   <Grid item lg={8}>
                     <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                       <Typography sx={{ fontWeight: "700" }}>Refresh</Typography>
-                      <Chip label="SERVICE BALANCE" sx={ServiceStyles().serviceBalanceChip}></Chip>
+                      <Chip label="SERVICE BALANCE" sx={ClientStyles().serviceBalanceChip}></Chip>
                     </Box>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add - Ons</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add - Ons</Typography>
                         <Typography sx={{ fontWeight: "500" }}>03TF1222023</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add -On Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add -On Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>25 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Total Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Total Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>50 m</Typography>
                       </Grid>
                     </Grid>
                     <Divider sx={{ mt: 4, mb: 4 }}></Divider>
                     <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                       <Typography sx={{ fontWeight: "700" }}>Renew Facial </Typography>
-                      <Chip label="SERVICE BALANCE" sx={ServiceStyles().serviceAvailedChip}></Chip>
+                      <Chip label="SERVICE BALANCE" sx={ClientStyles().serviceAvailedChip}></Chip>
                     </Box>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add - Ons</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add - Ons</Typography>
                         <Typography sx={{ fontWeight: "500" }}>03TF1222023</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add -On Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add -On Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>25 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Total Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Total Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>50 m</Typography>
                       </Grid>
                     </Grid>
                     <Divider sx={{ mt: 4, mb: 4 }}></Divider>
                     <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                       <Typography sx={{ fontWeight: "700" }}>Stone Enhancement</Typography>
-                      <Chip label="SERVICE BALANCE" sx={ServiceStyles().serviceBalanceChip}></Chip>
+                      <Chip label="SERVICE BALANCE" sx={ClientStyles().serviceBalanceChip}></Chip>
                     </Box>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add - Ons</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add - Ons</Typography>
                         <Typography sx={{ fontWeight: "500" }}>03TF1222023</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add -On Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add -On Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>25 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Total Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Total Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>50 m</Typography>
                       </Grid>
                     </Grid>
                     <Divider sx={{ mt: 4, mb: 4 }}></Divider>
                     <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                       <Typography sx={{ fontWeight: "700" }}>Targeted bodywork</Typography>
-                      <Chip label="SERVICE BALANCE" sx={ServiceStyles().serviceBalanceChip}></Chip>
+                      <Chip label="SERVICE BALANCE" sx={ClientStyles().serviceBalanceChip}></Chip>
                     </Box>
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add - Ons</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add - Ons</Typography>
                         <Typography sx={{ fontWeight: "500" }}>03TF1222023</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Add -On Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Add -On Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>25 m</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Total Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Total Duration</Typography>
                         <Typography sx={{ fontWeight: "500" }}>50 m</Typography>
                       </Grid>
                     </Grid>
@@ -167,42 +167,42 @@ function Row(props) {
                     </Grid>
                     <Grid container spacing={2}>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>Master Therapist 110min Package of 4</Typography>
+                        <Typography sx={ClientStyles().tableHead}>Master Therapist 110min Package of 4</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> $200.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> $200.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>Extra Discount</Typography>
+                        <Typography sx={ClientStyles().tableHead}>Extra Discount</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>$5.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}>$5.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}>Gratuity</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>$40 (15%)</Typography>
+                        <Typography sx={ClientStyles().tableBody}>$40 (15%)</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}> Tax</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>$3.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}>$3.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}> Tax</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 3.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 3.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           Grand Total
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           $269.00
                         </Typography>
                       </Grid>
@@ -243,15 +243,15 @@ const rows = [
     "THE GREY Exfolating Face Scrub",
     "03/21/2023",
     "Dallas, Market Place",
-    "198.00",
+    "$ 198.00",
     "04",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "Master Therapist 110min Package of 4",
     "03/21/2023",
     "Princeton",
-    "269.00",
+    "$ 269.00",
     "02",
     <Chip
       label="MEMBER"
@@ -262,39 +262,39 @@ const rows = [
     "prenatal Bodywork 80min",
     "03/21/2023",
     "Princeton",
-    "120",
+    "$ 120",
     "01",
-    <Chip label="PRODUCT" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="PRODUCT" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "SUPERGOOP Daily Dose Bio-Rentinol Fluid Spg 40-1",
     "03/21/2023",
     "Dallas, Market Place",
-    "220.00",
+    "$ 220.00",
     "02",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "NURSE JAME Super- Cryo Massaging Orb - Duo",
     "03/21/2023",
     "Princeton",
-    "240.00",
+    "$ 240.00",
     "02",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "Prenatal Bodywork 180min Package of 6",
     "03/21/2023",
     "Princeton",
-    "210.00",
+    "$ 210.00",
     "01",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "Prenatal Bodywork 80min",
     "03/21/2023",
     "Dallas, Market Place",
-    "130.00",
+    "$ 130.00",
     "02",
     <Chip
       label="MEMBER"
@@ -305,9 +305,9 @@ const rows = [
     "THE GREY Stimualting Shampoo",
     "03/21/2023",
     "Princeton",
-    "50.00",
+    "$ 50.00",
     "02",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   )
 ];
 
@@ -330,20 +330,20 @@ export default function PurchaseHistoryTable() {
         <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell sx={ServiceStyles().tableHead}>Items</TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell sx={ClientStyles().tableHead}>Items</TableCell>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Date
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Location
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Total Amount
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Quantity
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Type
               </TableCell>
               <TableCell />

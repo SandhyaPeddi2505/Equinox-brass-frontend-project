@@ -14,6 +14,7 @@ import {
   Typography
 } from "@mui/material";
 
+import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
 import ServiceStyles from "../ClientStyleConstants";
