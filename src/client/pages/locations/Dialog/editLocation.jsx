@@ -1,27 +1,30 @@
-import React, { useEffect, useState } from "react";
 import {
   Button,
   Dialog,
-  Grid,
-  Paper,
   DialogActions,
   DialogContent,
-  Typography,
+  FormControl,
+  Grid,
+  IconButton,
   InputLabel,
   MenuItem,
-  FormControl,
-  Select
+  Paper,
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, successMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, REGEX } from "@config/app-config";
-import TextFieldInput from "@components/textField";
+
 import DialogTitle from "@mui/material/DialogTitle";
-import { updateLocation, locationsList } from "@redux/slices/locations.slice";
-import { useForm, Controller } from "react-hook-form";
-import MUIRichTextEditor from "mui-rte";
+import JEditor from "@components/RichEditor/JEditor";
+import TextFieldInput from "@components/textField";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
   //LOCALIZATION
@@ -145,10 +148,9 @@ const EditLocation = ({ isOpen, onClose, data }) => {
       });
   };
 
-  //MUI RTE
-  const onEditorChange = (event) => {
-    const plainText = event.getCurrentContent().getPlainText();
-    setMUIInput(plainText);
+  //Rich Editor value
+  const onEditorChange = (val) => {
+    setMUIInput(val);
   };
 
   return (
@@ -332,18 +334,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                 </Grid>
                 <Grid item lg={6}></Grid>
                 <Grid item lg={12}>
-                  <ThemeProvider theme={myTheme}>
-                    <MUIRichTextEditor
-                      onChange={onEditorChange}
-                      defaultValue={JSON.stringify({
-                        blocks: [{ text: data && Object.hasOwn(data, "notes") ? data.notes : null }],
-                        entityMap: {}
-                      })}
-                      label={locales[language].TYPE_HERE}
-                      onSave={save}
-                      inlineToolbar={true}
-                    />
-                  </ThemeProvider>
+                  <JEditor value={data.notes} onChange={onEditorChange} />
                 </Grid>
               </Grid>
             </DialogContent>

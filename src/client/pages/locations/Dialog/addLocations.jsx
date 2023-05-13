@@ -1,29 +1,32 @@
-import React, { useEffect, useState } from "react";
+import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import {
   Button,
   Dialog,
-  Paper,
-  Grid,
   DialogActions,
   DialogContent,
-  Typography,
+  FormControl,
+  Grid,
   InputLabel,
   MenuItem,
-  FormControl,
-  Select
+  Paper,
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, successMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { cityList, countryList, createLocation, locationsList, stateList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, REGEX } from "@config/app-config";
-import TextFieldInput from "@components/textField";
+
 import DialogTitle from "@mui/material/DialogTitle";
-import { createLocation, locationsList } from "@redux/slices/locations.slice";
-import { useForm, Controller } from "react-hook-form";
-import MUIRichTextEditor from "mui-rte";
+import JEditor from "@components/RichEditor/JEditor";
+import TextFieldInput from "@components/textField";
 import _ from "lodash";
 import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
+import { showSnackBar } from "@redux/slices/global";
 
 //TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
@@ -140,10 +143,9 @@ const AddLocation = ({ isOpen, onClose }) => {
       });
   };
 
-  //MUI RTE
-  const onEditorChange = (event) => {
-    const plainText = event.getCurrentContent().getPlainText();
-    setMUIInput(plainText);
+  //Rich Editor value
+  const onEditorChange = (val) => {
+    setMUIInput(event);
   };
 
   return (
@@ -342,14 +344,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                 </Grid>
                 {isRte && (
                   <Grid item lg={12} mt={2}>
-                    <ThemeProvider theme={myTheme}>
-                      <MUIRichTextEditor
-                        label={locales[language].TYPE_HERE}
-                        onSave={save}
-                        inlineToolbar={true}
-                        onChange={onEditorChange}
-                      />
-                    </ThemeProvider>
+                    <JEditor value={""} onChange={onEditorChange} />
                   </Grid>
                 )}
               </Grid>
