@@ -90,6 +90,7 @@ module.exports = {
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
+    MASTER: "masterSlice",
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",

@@ -10,6 +10,7 @@ const locationPost = require("./locationPost.json");
 const locationTax = require("./locationTax.json");
 const rolesData = require("./rolesData.json");
 const permissions = require("./permissions.json");
+const master = require("./master.json");
 module.exports = () => ({
   serviceDetails,
   serviceGroup,
@@ -22,5 +23,6 @@ module.exports = () => ({
   locationPost,
   locationTax,
   rolesData,
-  permissions
+  permissions,
+  master
 });
