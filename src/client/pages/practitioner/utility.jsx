@@ -39,7 +39,7 @@ export const columnsData = (locales, language) => {
     },
     {
       field: "technicianName",
-      headerName: locales[language].NAME,
+      headerName: "Practitioner's Name",
       width: 200
     },
     { field: "gender", headerName: locales[language].GENDER, width: 300 },

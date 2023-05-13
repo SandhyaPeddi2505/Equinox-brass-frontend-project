@@ -27,13 +27,7 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog
-      fullWidth
-      onClose={handleClose}
-      open={open}
-      maxWidth="lg"
-      sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
-    >
+    <Dialog fullWidth onClose={handleClose} open={open} maxWidth="lg">
       <Paper variant="outlined" sx={ServiceStyles().dialogPaper}>
         <Box sx={ServiceStyles().dialogTitle}>
           <DialogTitle id="customized-dialog-title">Add New Client</DialogTitle>

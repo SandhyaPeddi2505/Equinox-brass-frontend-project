@@ -16,7 +16,8 @@
       "header": {
         "main": "#FFF",
         "contrastText": "#151734",
-        "titleColor": "#44455D"
+        "titleColor": "#44455D",
+        "groupText": "#232429"
       },
       "button": {
         "main": "#8C71DF",
