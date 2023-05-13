@@ -14,6 +14,7 @@ import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -33,6 +34,7 @@ const Users = () => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isEdit, setIsEdit] = useState(false);
   const [showInactiveUsers, setShow] = useState(false);
+  const [locationsData, setLocationsList] = useState(false);
   const dispatch = useDispatch();
   const getUsersList = () => {
     dispatch(getUsers())
@@ -42,6 +44,15 @@ const Users = () => {
         manageUsersData(response);
       });
   };
+  
+  const getLocationsList = () => {
+    dispatch(locationsList())
+      .unwrap()
+      .then((response) => {
+        setLocationsList(response);
+      });
+  };  
+  
   const manageUsersData = (users) => {
     const active = [];
     const inActive = [];
@@ -56,6 +67,7 @@ const Users = () => {
 
   useEffect(() => {
     getUsersList();
+    getLocationsList();
     const onClickMethod = () => {
       setOpenCreate(!openCreate);
     };
@@ -354,6 +366,7 @@ const Users = () => {
         open={openCreate}
         close={handleCreate}
         getUsersList={getUsersList}
+        locationsData={locationsData}
       />
       <ConfirmDialog
         open={isDeleteOpen}
@@ -365,7 +378,14 @@ const Users = () => {
           Do you want to Delete this user?
         </Box>
       </ConfirmDialog>
-      <EditUserDialog open={isEdit} onClose={closeEdit} getUsersList={getUsersList} data={rowRecord} />
+      <EditUserDialog 
+        open={isEdit} 
+        onClose={closeEdit} 
+        getUsersList={getUsersList} 
+        data={rowRecord} 
+        locationsData={locationsData}
+        addNewUser={false}
+      />
       <DialogBox open={isDetailsDialogOpen} userList={userList} onClose={closeDetails} data={rowRecord} />
     </>
   );

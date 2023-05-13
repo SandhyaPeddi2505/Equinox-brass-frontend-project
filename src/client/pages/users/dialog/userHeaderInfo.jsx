@@ -6,11 +6,11 @@ import dialogUserImg from "@assets/images/user-img.png";
 import UserStyles from "./userStyleConstants";
 import EditIcon from "@mui/icons-material/Edit";
 
-const UserHeaderInfo = ({ data }) => {
+const UserHeaderInfo = ({ data, newUser = false }) => {
   return (
     <DialogTitle id="responsive-dialog-title" sx={UserStyles().userDetailsHeader}>
       <Box sx={UserStyles().userHeaderBoxContent}>
-        <img src={dialogUserImg} alt="logo-icon" style={UserStyles().profileImageStyle} />
+        {!newUser && <img src={dialogUserImg} alt="logo-icon" style={UserStyles().profileImageStyle} />}
         <Typography variant="h6">
           {`${data?.firstName || ""} ${data?.lastName || ""}`}
           <br />

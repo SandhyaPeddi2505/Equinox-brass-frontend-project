@@ -135,5 +135,8 @@
   "AVAILABLE_TIME":"Available Time",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
-  "REGULAR": "Regular"
+  "REGULAR": "Regular",
+  "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
+  "ASSIGNED_ROLES":"Assigned Roles",
+  "SELECTED_ROLES":"Select Roles"
 }

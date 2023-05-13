@@ -74,7 +74,7 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") {
+    if (currentStep === 0 && module==="user") { // This should be handle at parent level
       savePersonalDetails();
     }
     setCompletedStep(currentStep);
@@ -104,11 +104,18 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
                 </Box>
                 <Grid item lg={12}>
                   <Box sx={stepperStyle().stepperButtonsRight}>
-                    {showBackButton && <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>}                    
-                    {currentStep === stepDefinations?.length - 1 ?
-                      <Button onClick={submitButtonCallBack}>{submitButtonText}</Button> :
-                      <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
-                    }
+                    {showBackButton && (
+                      <Button onClick={back} disabled={currentStep <= 0}>
+                        {locales[language].BACK}
+                      </Button>
+                    )}
+                    {currentStep === stepDefinations?.length - 1 ? (
+                      <Button onClick={submitButtonCallBack}>{submitButtonText}</Button>
+                    ) : (
+                      <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>
+                        {locales[language].PROCEED}
+                      </Button>
+                    )}
                   </Box>
                 </Grid>
               </Grid>

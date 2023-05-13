@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Box, Dialog, Grid } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { createUser, getUsers } from "@redux/slices/users";
 
@@ -13,10 +13,13 @@ import { locales } from "@translations";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
 import { useTheme } from "@mui/material/styles";
+import UserHeaderInfo from "./userHeaderInfo";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
+  const { locationsData } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [isLoading, setLoading] = React.useState(false);
   const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -28,6 +31,8 @@ export default function AddNewUserDialog(props) {
     handleSubmit,
     control,
     reset,
+    setValue,
+    getValues,
     formState: { errors }
   } = useForm();
   const onError = () => {};
@@ -35,7 +40,6 @@ export default function AddNewUserDialog(props) {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
-    console.log(data);
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -43,7 +47,8 @@ export default function AddNewUserDialog(props) {
       middleName: data.middleName,
       lastName: data.lastName,
       mobileNo: data.mobileNo,
-      gender: data.gender
+      gender: data.gender,
+      locations: [] // Need data.location data here 
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
     setUserData(payload);
@@ -53,6 +58,9 @@ export default function AddNewUserDialog(props) {
         props.getUsersList();
       });
   };
+
+  const userDetails = getValues()
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -76,24 +84,21 @@ export default function AddNewUserDialog(props) {
       caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
-          <Box sx={UserStyles().userHeaderBoxContent}>
-            <Typography variant="h6">
-              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
-              <br />
-              <Box sx={{ display: "flex" }}>
-                <Typography sx={UserStyles().userHeaderContent}>
-                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
-                </Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
-                  userData?.mobileNo || errorMessage.notAvailable
-                }`}</Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
-                  userData?.email || errorMessage.notAvailable
-                }`}</Typography>
-              </Box>
-            </Typography>
+          <Grid container spacing={2}>
+            <UserHeaderInfo data={userDetails} newUser={true}></UserHeaderInfo>
+          </Grid>
+          <hr></hr>
+          <Box sx={UserStyles().userHeaderBoxContentPadding}>
+            <UserLocations 
+              setValue={setValue}
+              control={control}
+              locations={locationsData} 
+              userInfo={userData} 
+              setLoading={setLoading} 
+              onClose={handleClose}
+              addNewUser={true}
+            />
           </Box>
-          <UserLocations />
         </>
       )
     }
@@ -107,14 +112,19 @@ export default function AddNewUserDialog(props) {
       open={props.open}
       onClose={handleClose}
       aria-labelledby="responsive-dialog-title"
+      loading={isLoading}
     >
-      <Stepper
-        stepDefinations={stepDefinations}
-        handleClose={handleClose}
-        savePersonalDetails={handleSubmit(onSubmit, onError)}
-        module="user"
-        buttonType="submit"
-      />
+      <form onSubmit={handleSubmit(props.onSubmit, onError)}>
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          submitButtonCallBack={handleSubmit(onSubmit, onError)}
+          showBackButton={true}
+          submitButtonText={locales[language].STEPPER_SUBMIT_TEXT_USER}
+          module="user"
+          buttonType="submit"
+        />
+      </form>
     </Dialog>
   );
 }

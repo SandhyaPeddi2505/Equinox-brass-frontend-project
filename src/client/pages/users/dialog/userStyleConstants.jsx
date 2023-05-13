@@ -91,6 +91,11 @@ const UserStyles = () => {
     display: "flex",
     justifyContent: "space-between"
   };
+
+  const userHeaderBoxContentPadding = {
+    m: 2 
+  };
+
   const activeCheckBox = { color: (theme) => theme.palette.primary.checkBoxColor };
 
   const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
@@ -112,7 +117,8 @@ const UserStyles = () => {
     userDetailsHeader,
     profileImageStyle,
     userHeaderBoxContent,
-    activeCheckBox
+    activeCheckBox,
+    userHeaderBoxContentPadding
   };
 };
 
