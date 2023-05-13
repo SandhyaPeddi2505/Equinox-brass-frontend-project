@@ -88,6 +88,7 @@
   "SERVICE_CREATED": "Service created Successfully",
   "LOCATION_SUCCESS_MESSAGE": "Record edited Successfully !",
   "LOCATION_ERROR_MESSAGE": "Error something went wrong.",
+  "ADD_NEW_ROLE_SUCCESS_MESSAGE":"Role Registered Successfully!",
   "BACK": "Back",
   "PROCEED": "Proceed",
   "DETAILS": "Details",

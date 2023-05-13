@@ -1,5 +1,3 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import {
   Box,
   Button,
@@ -14,14 +12,17 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
+import React, { useEffect, useState } from "react";
+import { getServicesData, setServicesData } from "@redux/slices/services.slice";
+import { useDispatch, useSelector } from "react-redux";
+
+import CommonStyleConstants from "../CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { REDUX_KEYS } from "@config/app-config";
-import { getServicesData, setServicesData } from "@redux/slices/services.slice";
+import SearchIcon from "@mui/icons-material/Search";
+import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import CommonStyleConstants from "../CommonStyleConstants";
 
 const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
   const dispatch = useDispatch();
@@ -166,8 +167,8 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
-            justifyContent="end"
             placeholder={locales[language].SEARCH}
+            sx={{ justifyContent: "end", width: "250px" }}
             label={locales[language].SEARCH}
             onChange={searchValue}
             InputProps={{
