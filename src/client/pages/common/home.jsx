@@ -15,6 +15,8 @@ import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
+import { closeSnackBar } from "@redux/slices/global";
+import { constants } from "@config/app-config";
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
   height: 5,
@@ -65,17 +67,18 @@ const Home = () => {
         .unwrap()
 
         .then((response) => {
-
-          console.log(response, "responese");
-
           localStorage.setItem("app_meta", JSON.stringify(response));
 
         })
 
         .catch((err) => {
-
-          console.log(err);
-
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: constants.error,
+              type: "error"
+            })
+          );
         });
 
     }
@@ -84,17 +87,18 @@ const Home = () => {
       .unwrap()
 
       .then((response) => {
-
-        console.log(response, "responese");
-
         localStorage.setItem("app_meta_location", JSON.stringify(response));
 
       })
 
       .catch((err) => {
-
-        console.log(err);
-
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: constants.error,
+            type: "error"
+          })
+        );
       });
 
   }, []);

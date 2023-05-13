@@ -30,6 +30,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { addNewClient } from "@redux/slices/addNewClient";
 import { useTheme } from "@mui/material/styles";
+import { closeSnackBar } from "@redux/slices/global";
 
 function SimpleDialog(props) {
 

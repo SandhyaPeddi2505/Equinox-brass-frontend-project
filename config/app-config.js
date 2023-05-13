@@ -120,7 +120,8 @@ module.exports = {
     name: "Name",
     securityid: "Security ID",
     available: "Available",
-    unavailable: "Unavailable"
+    unavailable: "Unavailable",
+    error:'Error something went wrong'
   },
   bookingReportConstants: {
     all: "All",
