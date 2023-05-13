@@ -85,5 +85,4 @@ export const deletePreference = createAsyncThunk("deletePreference", (prefID) =>
   return apiCall({ url: CLIENT.preferences(prefID), method: "DELETE" }).then((re) => re);
 });
 
-// export const { setServicesData } = services.actions;
 export default preferences.reducer;
