@@ -34,10 +34,24 @@ const AddNewServiceForm = ({serviceGroup, control, errors, register}) => {
           {locales[language].CREATE_SERVICE}
         </Typography>
         <hr></hr>
-        
         <FormGroup>
-          <FormControlLabel control={<Checkbox />} label={locales[language].ADDON_SERVICES} />
-        </FormGroup>        
+          <FormControlLabel
+            control={
+              <Controller
+                name="serviceType"
+                control={control}
+                render={({ field: props }) => (
+                  <Checkbox
+                    {...props}
+                    checked={props.value}
+                    onChange={(e) => props.onChange(e.target.checked)}
+                  />
+                )}
+              />
+            }
+            label={locales[language].ADDONS}
+          />          
+        </FormGroup>          
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
           <Grid item lg={6}>
           <Controller

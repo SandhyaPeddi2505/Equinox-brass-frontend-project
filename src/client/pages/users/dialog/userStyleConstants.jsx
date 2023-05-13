@@ -10,12 +10,22 @@ const UserStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
 
+  const listItemButton = {
+    borderBottomStyle07Solid,
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
+
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
-    borderBottom: borderBottomStyle07Solid,
     fontWeight: "700",
     paddingLeft: "24px",
-    fontSize: "14px"
+    fontSize: "14px",
+    marginTop: "15px",
+    marginLeft: "10px"
   };
   const locationDetailTitle = {
     color: "rgba(0,0,0, 0.3)",
@@ -27,7 +37,8 @@ const UserStyles = () => {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    marginRight: "16px"
   };
   const locationDetailData = {
     color: "#44455D",
@@ -36,7 +47,8 @@ const UserStyles = () => {
   };
   const userLocationListItems = {
     borderColor,
-    color: "rgba(68, 69, 93, 1)"
+    fontWeight: "600",
+    color: (theme) => theme.palette.secondary.main
   };
 
   const flexEnd = {
@@ -54,7 +66,8 @@ const UserStyles = () => {
     borderRadius: "4px",
     borderWidth: "1px",
     width: "100%",
-    textTransform: "Capitalize"
+    textTransform: "Capitalize",
+    marginTop: "40px"
   };
 
   const userDialogPaper = {
@@ -83,6 +96,29 @@ const UserStyles = () => {
     display: "flex",
     justifyContent: "space-between"
   };
+  const activeCheckBox = { color: (theme) => theme.palette.primary.checkBoxColor };
+
+  const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
+
+  const closeButton = { color: (theme) => theme.palette.secondary.main, mt: 2, mr: 1 };
+
+  const dialogActions = {
+    display: "flex",
+    justifyContent: "end",
+    mr: 2
+  };
+
+  const cancelButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main
+  };
+
+  const proceedButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText
+  };
 
   return {
     locationHeader,
@@ -100,7 +136,13 @@ const UserStyles = () => {
     fontBold,
     userDetailsHeader,
     profileImageStyle,
-    userHeaderBoxContent
+    userHeaderBoxContent,
+    activeCheckBox,
+    listItemButton,
+    closeButton,
+    dialogActions,
+    cancelButton,
+    proceedButton
   };
 };
 

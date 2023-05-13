@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from "react";
-import PropTypes from "prop-types";
-import dayjs from "dayjs";
 import Badge from "@mui/material/Badge";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
-import { Paper, Typography } from "@mui/material";
+import { Paper, Typography, Divider, Grid, Box } from "@mui/material";
+import map from "lodash.map";
+import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
 import { getDayFromDates, getMonthFromDate } from "@utils/date";
-import map from "lodash.map";
 import { locales } from "@translations";
+import PropTypes from "prop-types";
+import dayjs from "dayjs";
+import { DATE_CONFIG } from "@config/app-config";
+import { styleData } from "../../../practitionerStyles";
+
 const moment = require("moment");
 
 const initialValue = dayjs(new Date());
@@ -27,8 +31,10 @@ function ServerDay(props) {
         vertical: "bottom",
         horizontal: "right"
       }}
+      color="primary"
       overlap="circular"
-      badgeContent={isSelected ? "🌚" : undefined}
+      sx={styleData.badgeCircle}
+      variant={isSelected ? "dot" : ""}
     >
       <PickersDay {...other} day={day} />
     </Badge>
@@ -53,6 +59,8 @@ export default function DateCalendarNotes({ locationId }) {
   const [highlightedDays, setHighlightedDays] = useState([]);
   const [notesRecord, setNotesRecord] = useState();
   const [note, setNote] = useState("");
+  const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
+  const [selectedDate, setSelectedDate] = useState("");
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(calanderNotesList({ locationId, month: getMonthFromDate(new Date()) }))
@@ -75,6 +83,7 @@ export default function DateCalendarNotes({ locationId }) {
   };
   const handleMonthChange = (date) => {
     setNote("");
+    setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
     dispatch(calanderNotesList({ locationId: 1, month }))
       .unwrap()
@@ -87,23 +96,43 @@ export default function DateCalendarNotes({ locationId }) {
       });
   };
   const handleDateClick = (newValue) => {
-    const note = map(notesRecord, (value, key) => {
+    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+    const noteRecord = filter(notesRecord, (value, key) => {
       if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
-        return value.note;
+        if (value.note) {
+          return { note: value.note, timeSlots: value.timeSlots };
+        }
       }
     });
-    if (note) {
-      setNote(note);
+    if (noteRecord.length > 0) {
+      setNote(noteRecord[0]?.note);
+      setAvailableTimeSlot(noteRecord[0]?.timeSlots);
+    } else {
+      setNote("");
+      setAvailableTimeSlot([]);
     }
+  };
+  const renderTimeSlot = () => {
+    return map(availableTimeSlot, (value, key) => {
+      return (
+        <p>
+          {value.start} - {value.end}
+        </p>
+      );
+    });
   };
   return (
     <>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateCalendar
-          sx={{ width: "100%" }}
           defaultValue={initialValue}
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
+          sx={{
+            width: "290px",
+            maxHeight: "290px",
+            "& .MuiDateCalendar-root": {}
+          }}
           slots={{
             day: ServerDay
           }}
@@ -115,11 +144,39 @@ export default function DateCalendarNotes({ locationId }) {
           onChange={(newValue) => handleDateClick(newValue)}
         />
       </LocalizationProvider>
-      <Paper variant="outlined" sx={{ margin: "12px", padding: "8px" }}>
-        {locales[language].NOTES}
-        <Typography variant="body2" sx={{ paddingTop: "8px" }}>
-          {note || ""}
-        </Typography>
+      <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
+        <Box sx={{ display: "flex" }}>
+          <Badge
+            color="primary"
+            variant="dot"
+            anchorOrigin={{
+              vertical: "center",
+              horizontal: "center"
+            }}
+            sx={{ marginRight: "12px" }}
+          ></Badge>
+          <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
+        </Box>
+
+        <Divider sx={{ mt: 1, mb: 1 }} />
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography sx={styleData.calendarnotesTitle}>
+            {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
+          </Typography>
+          <Typography sx={styleData.calendarnotesSubtitle}>
+            {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
+          </Typography>
+        </Box>
+        <Box sx={{ display: "flex" }}>
+          <Typography sx={styleData.calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
+          <Typography sx={styleData.calendarnotesSubtitle}>{note || ""}</Typography>
+        </Box>
+        <Grid container>
+          <Grid item lg={6}></Grid>
+          <Grid item lg={6}>
+            <Typography sx={{ fontWeight: "500" }}></Typography>
+          </Grid>
+        </Grid>
       </Paper>
     </>
   );

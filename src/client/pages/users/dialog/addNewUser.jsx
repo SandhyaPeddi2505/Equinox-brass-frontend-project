@@ -1,25 +1,31 @@
 import * as React from "react";
-import { Dialog, Box, Typography, Step, StepLabel, StepContent } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import Stepper from "@components/stepper";
-import { useDispatch } from "react-redux";
-import UserStyles from "./userStyleConstants";
-import { createUser, getUsers } from "@redux/slices/users";
-import { errorMessage } from "@config/app-config";
-import dialogStyle from "../cssConstants";
-import { useSelector } from "react-redux";
-import { locales } from "@translations";
-import { useForm, Controller } from "react-hook-form";
+
+import { Box, Dialog, Typography } from "@mui/material";
+
+import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
+import { createUser } from "@redux/slices/users";
+import dialogStyle from "../cssConstants";
+import { errorMessage } from "@config/app-config";
+import { locales } from "@translations";
+import { useDispatch } from "react-redux";
+import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [completedStep, setCompletedStep] = React.useState(0);
+  const [currentStep, setCurrentStep] = React.useState(0);
   const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const [userData, setUserData] = React.useState({});
   const handleClose = () => {
     props.close();
+    reset();
   };
   const {
     handleSubmit,
@@ -27,11 +33,10 @@ export default function AddNewUserDialog(props) {
     reset,
     formState: { errors }
   } = useForm();
+  const onError = () => {};
   const handleNextStep = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
-  console.log(errors);
-  const onError = () => {};
   const onSubmit = (data) => {
     const payload = {
       applicationId: 1,
@@ -49,6 +54,7 @@ export default function AddNewUserDialog(props) {
       .then((response) => {
         props.getUsersList();
       });
+    proceed();
   };
   const stepDefinations = [
     {
@@ -58,6 +64,7 @@ export default function AddNewUserDialog(props) {
         <AddNewUserForm
           handleClose={handleClose}
           close={props.close}
+          handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
           setUserData={setUserData}
           onSubmit={onSubmit}
@@ -78,12 +85,13 @@ export default function AddNewUserDialog(props) {
               <br />
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
-                  Employee ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  {locales[language].EMPLOYEE_ID}{" "}
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
                 </Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Phone ${
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER}: ${
                   userData?.mobileNo || errorMessage.notAvailable
                 }`}</Typography>
-                <Typography sx={UserStyles().userHeaderContent}>{`Email: ${
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].EMAIL}: ${
                   userData?.email || errorMessage.notAvailable
                 }`}</Typography>
               </Box>
@@ -95,24 +103,36 @@ export default function AddNewUserDialog(props) {
     }
   ];
 
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
+
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
+
   return (
-    <div>
-      <Dialog
-        fullWidth
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
-        open={props.open}
-        onClose={handleClose}
-        aria-labelledby="responsive-dialog-title"
-      >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit, onError)}
-          module="user"
-          buttonType="submit"
-        />
-      </Dialog>
-    </div>
+    <Dialog
+      fullWidth
+      maxWidth={dialogStyle().dialogBoxMaxWidth}
+      PaperProps={dialogStyle().dialogBoxPaperProps}
+      open={props.open}
+      onClose={handleClose}
+      aria-labelledby="responsive-dialog-title"
+    >
+      <Stepper
+        stepDefinations={stepDefinations}
+        handleClose={handleClose}
+        savePersonalDetails={handleSubmit(onSubmit, onError)}
+        module="user"
+        buttonType="submit"
+        completedStep={completedStep}
+        setCompletedStep={setCompletedStep}
+        currentStep={currentStep}
+        setCurrentStep={setCurrentStep}
+        proceed={proceed}
+      />
+    </Dialog>
   );
 }

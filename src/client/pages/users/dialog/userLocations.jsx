@@ -1,25 +1,28 @@
-import React, { useState, useEffect } from "react";
+import "./detailsDialog.scss";
+
+import * as Roles from "./data.json";
+
 import {
+  Box,
   Button,
+  DialogContent,
   Grid,
   List,
   ListItem,
-  DialogContent,
-  Paper,
-  Typography,
   ListItemButton,
-  Box,
-  TextField
+  Paper,
+  TextField,
+  Typography
 } from "@mui/material";
-import { REDUX_KEYS } from "@config/app-config";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+
 import Autocomplete from "@mui/material/Autocomplete";
-import { locationsList } from "@redux/slices/locations.slice";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import { REDUX_KEYS } from "@config/app-config";
 import SelectUnselectText from "../../../components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import "./detailsDialog.scss";
-import * as Roles from "./data.json";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const UserLocations = ({ locations }) => {
   const [currentLocation, setCurrentLocation] = useState({});
@@ -42,7 +45,7 @@ const UserLocations = ({ locations }) => {
   }, []);
 
   return (
-    <DialogContent sx={UserStyles().backGroundColorTheme}>
+    <DialogContent sx={UserStyles().dialogTheme}>
       <Grid container spacing={2}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
@@ -51,7 +54,7 @@ const UserLocations = ({ locations }) => {
                 Locations{" "}
               </Typography>
             </List>
-            <List>
+            <List sx={{ width: "312px" }}>
               {locations?.map((location) => {
                 return (
                   <ListItem
@@ -61,7 +64,7 @@ const UserLocations = ({ locations }) => {
                     }}
                     className={location?.id === currentLocation?.id && "selectedLocation"}
                   >
-                    <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
+                    <ListItemButton disablePadding sx={UserStyles().listItemButton}>
                       {location.name}
                       {location?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
                     </ListItemButton>
@@ -72,7 +75,7 @@ const UserLocations = ({ locations }) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
+                  <ListItemButton disablePadding sx={UserStyles().listItemButton}>
                     <Button
                       type="button"
                       onClick={() => setupNewLocation(true)}

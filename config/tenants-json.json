@@ -3,12 +3,15 @@
     "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
     "typography": { "fontFamily": "Poppins, sans-serif" },
     "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
+
     "palette": {
       "mode": "light",
       "primary": {
         "main": "#3f51b5",
         "contrastText": "#fff",
-        "lightPurple": "#F3F1FC"
+        "lightPurple": "#F3F1FC",
+        "checkBoxColor": "#4F7BD0",
+        "checkBoxInActive": "rgba(208, 209, 214, 1)"
       },
       "header": {
         "main": "#FFF",
@@ -29,7 +32,9 @@
       },
       "info": {
         "main": "#2f80ed",
-        "contrastText": "#fff"
+        "contrastText": "#fff",
+        "darkBlue": "#2C2E48",
+        "greyText": "#737485"
       },
       "success": {
         "main": "#27a360",
@@ -45,7 +50,7 @@
         "main": "#EF4770",
         "contrastText": "#fff",
         "lightRed": "#DF4970",
-        "deleteIcon":"#F14771"
+        "deleteIcon": "#F14771"
       },
       "background": {
         "paper": "#FAFAFA",
