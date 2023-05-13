@@ -141,5 +141,6 @@
   "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
   "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+  "ADD_PREF": "Add Preference",
   "PRACTITIONER_PREFS": "Practitioner Preferences"
 }

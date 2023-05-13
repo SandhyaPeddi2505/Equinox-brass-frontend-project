@@ -120,5 +120,6 @@
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
   "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
-  "PRACTITIONER_PREFS": "Practitioner Preferences"
+  "ADD_PREF": "Ajouter une préférence",
+  "PRACTITIONER_PREFS": "Préférences du praticien"
 }

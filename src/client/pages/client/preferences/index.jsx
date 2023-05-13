@@ -91,7 +91,7 @@ export default function Preferences() {
             }
           }}
         >
-          Add Preference
+          {locales[language].ADD_PREF}
         </Button>
       </Box>
       <Grid container spacing={2}>
