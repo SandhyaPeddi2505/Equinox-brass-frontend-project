@@ -117,7 +117,7 @@ export default function Preferences() {
 
                   <hr></hr>
                   <Typography variant="body1" sx={{ marginTop: "24px" }}>
-                    Practitioner Preferences
+                    {locales[language].PRACTITIONER_PREFS}
                   </Typography>
                   {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
                 </Paper>

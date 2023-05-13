@@ -119,5 +119,6 @@
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
-  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
+  "PRACTITIONER_PREFS": "Practitioner Preferences"
 }
