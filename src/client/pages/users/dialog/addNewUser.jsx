@@ -118,6 +118,7 @@ export default function AddNewUserDialog(props) {
         <Stepper
           stepDefinations={stepDefinations}
           handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit)}
           submitButtonCallBack={handleSubmit(onSubmit, onError)}
           showBackButton={true}
           submitButtonText={locales[language].STEPPER_SUBMIT_TEXT_USER}
