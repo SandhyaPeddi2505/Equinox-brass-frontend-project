@@ -23,10 +23,7 @@ module.exports = {
         include: path.resolve(__dirname, "../../src/client"),
         exclude: /(node_modules|bower_components|dist|build)/,
         use: ["babel-loader"],
-        enforce: "pre",
-        query: {
-          presets: ['es2015']
-        }
+        enforce: "pre"
       },
       {
         test: /\.(scss|css)$/,
