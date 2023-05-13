@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import DialogTitle from "@mui/material/DialogTitle";
 import { createUserRolesData } from "@redux/slices/userRoleData";
+import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useTheme } from "@mui/material/styles";
 
@@ -53,7 +54,7 @@ export default function AddNewRoleDialog(props) {
         dispatch(
           showSnackBar({
             open: true,
-            message: "Role Registered Successfully!",
+            message: locales[language].ADD_NEW_ROLE_SUCCESS_MESSAGE,
             type: "success"
           })
         );
