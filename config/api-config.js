@@ -242,7 +242,7 @@ export const SERVICEGROUP = {
 export const SERVICES = {
   addServices: (type) => {
     return `${BASE_URI_LOCAL_TEST}/${type}`;
-  },
+  }
 };
 
 export const SERVICEDETAILS = {
@@ -271,5 +271,11 @@ export const TECHNICIANS = {
   },
   getSelectedServices: () => {
     return `${BASE_URI_LOCAL_TEST}/selectedService`;
+  }
+};
+
+export const SERVICE_PACKAGE = {
+  getServicePackage: () => {
+    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
   }
 };

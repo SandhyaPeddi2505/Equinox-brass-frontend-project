@@ -17,18 +17,18 @@ function ServiceGroup(props) {
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
   const [selectedGroupId, setSelectedGroupId] = useState();
-  const [name ,setGrpName] = useState({});
+  const [name, setGrpName] = useState({});
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const getName = (n) => {
-    serviceData.map((data)=>{
-        if(data.name === n){
-          setGrpName(data);
-        }
-    })
-  }
+    serviceData.map((data) => {
+      if (data.name === n) {
+        setGrpName(data);
+      }
+    });
+  };
 
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "id"));
@@ -39,7 +39,7 @@ function ServiceGroup(props) {
   };
 
   const getGroupData = (grpName, id) => {
-    getSelectedGroupId(id)
+    getSelectedGroupId(id);
     setSelectedGroupId(id);
     getName(grpName);
   };
@@ -110,11 +110,7 @@ function ServiceGroup(props) {
             })
           )}
         </Tabs>
-        <Button
-          type="submit"
-          sx={ServiceStyles().serviceGroupAddButton}
-          onClick={handleClickOpen}
-        >
+        <Button type="submit" sx={ServiceStyles().serviceGroupAddButton} onClick={handleClickOpen}>
           + {locales[language].ADD_NEW_SERVICE_GROUP}
         </Button>
       </Box>

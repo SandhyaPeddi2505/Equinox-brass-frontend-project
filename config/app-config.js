@@ -94,7 +94,8 @@ module.exports = {
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
-    TECHNICIANS: "technicians"
+    TECHNICIANS: "technicians",
+    SERVICE_PACKAGE:"servicePackage"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

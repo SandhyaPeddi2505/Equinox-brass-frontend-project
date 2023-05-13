@@ -21,6 +21,7 @@ import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
 import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
 import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
+import servicePackgeDetails from "@redux/slices/servicePackage.slice";
 
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
@@ -30,7 +31,8 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SAMPLE_CRUD_Details]: sampleCRUDDetails,
   [REDUX_KEYS.USERS]: usersSlice,
   [REDUX_KEYS.LOCATIONS]: locationsSlice,
-  [REDUX_KEYS.SERVICE_GROUP]:serviceGroupDetails,
+  [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
+  [REDUX_KEYS.SERVICE_PACKAGE]: servicePackgeDetails,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
   calendarReducer: calendarReducers,

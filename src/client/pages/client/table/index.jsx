@@ -9,37 +9,10 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import Chip from "@mui/material/Chip";
 import ServiceStyles from "../ClientStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import DataDetailsComponent from "../components/dataDetailsComponent";
-
-function createData(ServicePackageName, StartDate, ValidTill, TotalAmount, Quantity, Type) {
-  return {
-    ServicePackageName
-    // StartDate,
-    // ValidTill,
-    // Location
-    // TotalAmount,
-    // Quantity,
-    // Type,
-    // history: [
-    //   {
-    //     data: "nikhil",
-    //     time: "10:00 AM - 10:45 AM ",
-    //     duration: "55",
-    //     practioner: "Kristen D'Souza"
-    //   },
-    //   {
-    //     data1: "veny",
-    //     time: "10:00 AM - 10:45 AM ",
-    //     duration: "55",
-    //     practioner: "Kristen D'Souza"
-    //   }
-    // ]
-  };
-}
 
 function Row(props) {
   const { row } = props;
@@ -47,26 +20,25 @@ function Row(props) {
 
   return (
     <React.Fragment>
-      <TableRow key={row.ServicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+      <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
-          {row.ServicePackageName}
-        </TableCell>
-        {/* <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.StartDate}
+          {row.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.ValidTill}
+          {row.startDate}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.Location}
+          {row.endDate}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.TotalAmount}
+          {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.Quantity}
+          {row.totalAmount}
         </TableCell>
-
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.quantity}
+        </TableCell>
         <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
@@ -76,9 +48,9 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <DataDetailsComponent />
+            <DataDetailsComponent servicepackage={row} />
           </Collapse>
-        </TableCell> */}
+        </TableCell>
       </TableRow>
     </React.Fragment>
   );
@@ -102,26 +74,8 @@ Row.propTypes = {
   }).isRequired
 };
 
-const rows = [
-  createData("THE GREY Exfolating Face Scrub", "03/21/2023", "03/21/2023", "Dallas, Market Place", "198.00", "04")
-  //   createData("Master Therapist 110min Package of 4", "03/21/2023", "03/21/2023", "Princeton", "269.00", "02"),
-  //   createData("prenatal Bodywork 80min", "03/21/2023", "03/21/2023", "Princeton", "120", "01"),
-  //   createData(
-  //     "SUPERGOOP Daily Dose Bio-Rentinol Fluid Spg 40-1",
-  //     "03/21/2023",
-  //     "Dallas, Market Place",
-  //     "220.00",
-  //     "02",
-  //     <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
-  //   ),
-  //   createData("NURSE JAME Super- Cryo Massaging Orb - Duo", "03/21/2023", "03/21/2023", "Princeton", "240.00", "02"),
-  //   createData("Prenatal Bodywork 180min Package of 6", "03/21/2023", "03/21/2023", "Princeton", "210.00", "01"),
-  //   createData("Prenatal Bodywork 80min", "03/21/2023", "03/21/2023", "Dallas, Market Place", "130.00", "02"),
-  //   createData("THE GREY Stimualting Shampoo", "03/21/2023", "03/21/2023", "Princeton", "50.00", "02")
-];
-
 export default function ClientDataTable(props) {
-  const { cell } = props;
+  const { cell, servicepackage } = props;
   return (
     <Box>
       <TableContainer>
@@ -138,8 +92,8 @@ export default function ClientDataTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map((row) => (
-              <Row key={row.Services} row={row} />
+            {servicepackage?.map((row, index) => (
+              <Row key={index} row={row} />
             ))}
           </TableBody>
         </Table>
