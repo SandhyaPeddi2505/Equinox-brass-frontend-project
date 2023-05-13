@@ -189,24 +189,6 @@ const details = (props) => {
                   required: errorMessage.Required
                 }}
                 render={({ field }) => (
-                  // <TextField
-                  //   {...field}
-                  //   id="outlined-select-currency"
-                  //   sx={{ minWidth: "100%", mt: 2 }}
-                  //   select
-                  //   error={!!errors.gender}
-                  //   label={locales[language].GENDER}
-                  //   value={String(field?.value.toLowerCase())}
-                  //   helperText={errors.gender ? errors.gender.message : null}
-                  // >
-                  //   {genders &&
-                  //     genders.map((option) => (
-                  //       <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                  //         {option.label}
-                  //       </MenuItem>
-                  //     ))}
-                  // </TextField>
-
                   <TextField
                     label="Gender"
                     variant="outlined"
