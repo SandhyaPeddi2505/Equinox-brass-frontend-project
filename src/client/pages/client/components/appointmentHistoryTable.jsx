@@ -281,7 +281,7 @@ export default function AppointmentHistoryTable() {
       <TextField
         size="medium"
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
+        label="Search employee ID, Name, email, etc."
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">

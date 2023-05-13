@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
-import ServiceGroupDialog from "../dialog/addNewServiceGroup";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import Icons from "@assets/images/icons";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
-import EditServiceGroupDialog from "../dialog/editServiceGroup";
+import Icons from "@assets/images/icons";
 import { get } from "lodash";
 import { locales } from "@translations";
+import EditServiceGroupDialog from "../dialog/editServiceGroup";
+import ServiceGroupDialog from "../dialog/addNewServiceGroup";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
@@ -63,7 +63,13 @@ function ServiceGroup(props) {
             paddingTop: "0",
             paddingBottom: "0",
             [`& .${tabsClasses.scrollButtons}`]: {
-              "&.Mui-disabled": { opacity: 0.3 }
+              color: "#FFF",
+              width: "20px",
+              height: "20px",
+              margin: "13px",
+              borderRadius: "50%",
+              backgroundColor: "#8C71DF",
+              "&.Mui-disabled": { opacity: 0 }
             }
           }}
         >

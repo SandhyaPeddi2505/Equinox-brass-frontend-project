@@ -25,12 +25,24 @@ const CommonStyleConstants = () => {
     }
   };
 
-  const saveChangesButton = {
+  const saveChangesButtonDiv = {
     justifyContent: "flex-end",
     position: "sticky",
     bottom: "0",
     backgroundColor: "white",
     width: "100%"
+  };
+
+  const saveChangesButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1
+  };
+
+  const cancelButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1
   };
 
   const stepperBox = {
@@ -39,15 +51,57 @@ const CommonStyleConstants = () => {
     minWidth: 660
   };
 
+  const filterButton = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "145px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize"
+  };
+
+  const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
+
+  const groupwiseCheckbox = {
+    borderRadius: 0,
+    color: "#E4E4E4",
+    "&.Mui-checked": { color: "#8C71DF" }
+  };
+
+  const chipsAddRemoveCircleIcon = {
+    "& .MuiChip-deleteIcon": {
+      color: "#EFEFEF !important"
+    }
+  };
+
+  const chipAssignButton = {
+    mr: 1,
+    mb: 1,
+    border: 1,
+    borderColor: (theme) => theme.palette.chip.main,
+    color: (theme) => theme.palette.chip.contrastText,
+    bgcolor: (theme) => theme.palette.chip.background
+  };
+
+  
+
   return {
     gridContainer,
     checkBoxGroupName,
+    saveChangesButtonDiv,
     saveChangesButton,
+    cancelButton,
     stepperBox,
     stepperGridBorderRight,
     stepperStepsColumn,
     stepperButtonsRight,
-    stepperCloseButtonsRight
+    stepperCloseButtonsRight,
+    filterButton,
+    filterButtonCheckBox,
+    groupwiseCheckbox,
+    chipsAddRemoveCircleIcon,
+    chipAssignButton
   };
 };
 

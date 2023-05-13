@@ -19,27 +19,8 @@ const Login = lazy(() => import("@pages/login"));
 const Home = lazy(() => import("@pages/common/home"));
 const RouteNotFound = lazy(() => import("@pages/common/pageNotFound"));
 
-// MEMBERS
-const SearchMembers = lazy(() => import("@pages/members/searchMembers"));
-const RegisterMember = lazy(() => import("@pages/members/registerMember"));
-const MemberDetails = lazy(() => import("@pages/members/memberDetails"));
-
 const EmployeeList = lazy(() => import("@pages/employees/employeeList"));
 const EmployeeCreate = lazy(() => import("@pages/employees/employeeCreate"));
-
-// CYCLING BOOKABLE CLASSES
-const CBCprintClassSignup = lazy(() => import("@pages/cyclingBookableClasses/printClassSignUpSheet"));
-const CBCmanageBooking = lazy(() => import("@pages/cyclingBookableClasses/manageBooking"));
-const CBCupdateEquipmentInfo = lazy(() => import("@pages/cyclingBookableClasses/updateEquipmentInfo"));
-const CBCstudioLayout = lazy(() => import("@pages/cyclingBookableClasses/studioLayout"));
-const CBCbookingPenaltyReport = lazy(() => import("@pages/cyclingBookableClasses/bookingAndPenaltyReport"));
-
-// SECURITIES
-const SCadminUser = lazy(() => import("@pages/securities/users"));
-const SCadminUserAccess = lazy(() => import("@pages/securities/adminUserAccess"));
-const SCroles = lazy(() => import("@pages/securities/roles"));
-const SCpermissions = lazy(() => import("@pages/securities/permissions"));
-const SCadminUserBookingReport = lazy(() => import("@pages/securities/adminUserBookingReport"));
 
 // CALENDAR
 const Calendar = lazy(() => import("@pages/calendar"));
@@ -99,31 +80,9 @@ const AllRoutes = () => {
                 <Route path={paths.calendarView} element={<Calendar />} />
               </Route>
 
-              <Route path={paths.members} element={<Outlet />}>
-                <Route path={paths.searchMembers} element={<SearchMembers />} />
-                <Route path={paths.registerMember} element={<RegisterMember />} />
-                <Route path={paths.memberDetails} element={<MemberDetails />} />
-              </Route>
-
               <Route path={paths.employees} element={<Outlet />}>
                 <Route path={paths.employeeList} element={<EmployeeList />} />
                 <Route path={paths.employeeCreate} element={<EmployeeCreate />} />
-              </Route>
-
-              <Route path={paths.cyclingBookable} element={<Outlet />}>
-                <Route path={paths.cbcPrintClassSignupSheet} element={<CBCprintClassSignup />} />
-                <Route path={paths.cbcManageBooking} element={<CBCmanageBooking />} />
-                <Route path={paths.cbcUpdateEquipmentInfo} element={<CBCupdateEquipmentInfo />} />
-                <Route path={paths.cbcStudioLayout} element={<CBCstudioLayout />} />
-                <Route path={paths.cbcBookingPenaltyReport} element={<CBCbookingPenaltyReport />} />
-              </Route>
-
-              <Route path={paths.securities} element={<Outlet />}>
-                <Route path={paths.secUsers} element={<SCadminUser />} />
-                <Route path={paths.secUsersAccess} element={<SCadminUserAccess />} />
-                <Route path={paths.secRoles} element={<SCroles />} />
-                <Route path={paths.secPermissions} element={<SCpermissions />} />
-                <Route path={paths.secAdminUserBookingReport} element={<SCadminUserBookingReport />} />
               </Route>
 
               <Route path={paths.sampleCrud} element={<Outlet />}>

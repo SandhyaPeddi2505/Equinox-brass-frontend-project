@@ -39,7 +39,7 @@ export default function ServicePackage() {
   const demo = (e) => {};
 
   return (
-    <>
+    <Box p={0}>
       <TextField
         size="medium"
         onChange={demo}
@@ -54,6 +54,6 @@ export default function ServicePackage() {
         }}
       />
       <ClientDataTable cell={cell} servicepackage={servicePackage} />
-    </>
+    </Box>
   );
 }
