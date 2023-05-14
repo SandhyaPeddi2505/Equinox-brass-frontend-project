@@ -45,11 +45,34 @@ export const clientDetails = createSlice({
       state.error = ""; // action.error.message;
       state.data = {};
     });
+    builder.addCase(updateClientDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = false;
+      state.data = {};
+    });
+    builder.addCase(updateClientDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = true;
+      state.error = "";
+      state.data = action.payload;
+    });
+    builder.addCase(updateClientDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = false; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = {};
+    });
   }
 });
 
-export const getClientDetails = createAsyncThunk("getClientDetails", (data) => {
-  return apiCall({ url: CLIENT.getClientsData(), method: "GET", data }).then((response) => response);
+export const getClientDetails = createAsyncThunk("getClientDetails", (id) => {
+  return apiCall({ url: `${CLIENT.getClientsData()}/${id}`, method: "GET", id }).then((response) => response);
+});
+
+export const updateClientDetails = createAsyncThunk("updateClientDetails", (data) => {
+  const id = data.id;
+  return apiCall({ url: `${CLIENT.getClientsData()}/${id}`, method: "PUT", data }).then((response) => response);
 });
 
 export const { registerUser, clearRegisterUser } = clientDetails.actions;

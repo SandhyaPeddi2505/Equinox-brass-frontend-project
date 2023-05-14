@@ -56,7 +56,9 @@ function personalDetails(props) {
             <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
               Birthdate
             </Typography>
-            <Typography variant="subtitle2">{personalDetails?.birthdate && moment().format("MM/DD/YYYY")}</Typography>
+            <Typography variant="subtitle2">
+              {personalDetails?.dob ? moment(personalDetails?.dob).format("MM/DD/YYYY") : "--"}
+            </Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>

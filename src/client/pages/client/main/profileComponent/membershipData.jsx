@@ -1,6 +1,8 @@
 import React from "react";
 import { Grid, Box, Typography } from "@mui/material";
-function membershipData() {
+import moment from "moment";
+function membershipData(props) {
+  const { membershipData } = props;
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
@@ -12,7 +14,7 @@ function membershipData() {
             <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
               Membership Agreement
             </Typography>
-            <Typography variant="subtitle2">Agreement 1</Typography>
+            <Typography variant="subtitle2">{membershipData.agreement || "--"}</Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>
@@ -20,7 +22,9 @@ function membershipData() {
             <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
               Start Date
             </Typography>
-            <Typography variant="subtitle2">08/20/2022</Typography>
+            <Typography variant="subtitle2">
+              {membershipData?.startDate ? moment(membershipData?.startDate).format("MM/DD/YYYY") : "--"}
+            </Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>
@@ -28,7 +32,9 @@ function membershipData() {
             <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
               End Date
             </Typography>
-            <Typography variant="subtitle2">08/19/2023</Typography>
+            <Typography variant="subtitle2">
+              {membershipData?.endDate ? moment(membershipData?.endDate).format("MM/DD/YYYY") : "--"}
+            </Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>
@@ -36,7 +42,16 @@ function membershipData() {
             <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
               Access
             </Typography>
-            <Typography variant="subtitle2">Spa, PT, GF</Typography>
+            <Typography variant="subtitle2">
+              {membershipData?.accesses?.map((access, index) => {
+                return (
+                  <>
+                    <span>{access}</span>
+                    {index < membershipData?.accesses?.length - 1 && <span>{", "}</span>}
+                  </>
+                );
+              })}
+            </Typography>
           </Box>
         </Grid>
       </Grid>
