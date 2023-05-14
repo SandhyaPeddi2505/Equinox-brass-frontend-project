@@ -89,7 +89,7 @@ export default function profile() {
       {!enableEdit ? (
         <>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography variant="h6">Personal Details</Typography>
+            <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
             <IconButton color="secondary" onClick={setEditOpen} aria-label="edit">
               <EditOutlinedIcon />
             </IconButton>
@@ -428,7 +428,7 @@ export default function profile() {
               }}
               onClick={setEditOpen}
             >
-              Cancel
+            { locales[language].CANCEL}
             </Button>
             <Button
               sx={{
@@ -437,7 +437,7 @@ export default function profile() {
               }}
               type="submit"
             >
-              Save
+              {locales[language].SAVE}
             </Button>
           </Box>
         </form>

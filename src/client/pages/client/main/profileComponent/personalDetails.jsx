@@ -1,6 +1,7 @@
 import React from "react";
 import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
 import moment from "moment";
+import ClientStyles from "../../ClientStyleConstants";
 import { useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
 import { locales } from "@translations";
@@ -12,69 +13,83 @@ function personalDetails(props) {
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Default Location
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].DEFAULT_LOCATION}
             </Typography>
-            <Typography variant="subtitle2">{personalDetails?.defaultLocation}</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Phone
-            </Typography>
-            <Typography variant="subtitle2">{personalDetails?.phone}</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Alternate Phone No.
-            </Typography>
-            <Typography variant="subtitle2">{personalDetails?.alternatePhone}</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Email
-            </Typography>
-            <Typography variant="subtitle2">{personalDetails?.email}</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Alternate Email
-            </Typography>
-            <Typography variant="subtitle2">{personalDetails?.alternateEmail}</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Birthdate
-            </Typography>
-            <Typography variant="subtitle2">
-              {personalDetails?.dob ? moment(personalDetails?.dob).format("MM/DD/YYYY") : "--"}
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.defaultLocation}
             </Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Gender
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PHONE_NUMBER}
             </Typography>
-            <Typography variant="subtitle2">{personalDetails?.gender}</Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.phone}
+            </Typography>
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Personal Address
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].ALTERNATE_PHONE}
             </Typography>
-            <Typography variant="subtitle2">{personalDetails?.personalAddress}</Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.alternatePhone}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].EMAIL}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.email}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].ALTERNATE_EMAIL}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.alternateEmail}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].DOB}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.phone}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].GENDER}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.gender}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PERSONAL_ADDRESS}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.personalAddress}
+            </Typography>
           </Box>
         </Grid>
       </Grid>

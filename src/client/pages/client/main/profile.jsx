@@ -1,8 +1,16 @@
-import { Box, Grid, IconButton, InputAdornment, TextField, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
+import { Grid, Box, Button, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { useDispatch, useSelector } from "react-redux";
+import MenuItem from "@mui/material/MenuItem";
+import moment from "moment";
+import { locales } from "@translations";
 
 import ClientStyles from "../ClientStyleConstants";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import React from "react";
 import visaIcon from "@assets/images/visa.svg";
 
 export default function profile() {

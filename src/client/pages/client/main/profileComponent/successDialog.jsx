@@ -20,7 +20,7 @@ export default function SampleDialog(props) {
               <Typography>Done!</Typography>
             </Grid>
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              <Typography>Peofile Details has been updated successfully</Typography>
+              <Typography>Profile Details has been updated successfully</Typography>
             </Grid>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
