@@ -3,7 +3,7 @@ module.exports = {
   MOCK_MODE: "success", // success | failure | false
   MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
   REGEX: {
-    ALPHABATES: /^[a-zA-Z]*$/,
+    ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
     NUMERICVALUE: /^[1-9\b]+$/,
     LEADING_SLASH: /^\/+/,
@@ -90,6 +90,7 @@ module.exports = {
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
+    MASTER: "masterSlice",
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
