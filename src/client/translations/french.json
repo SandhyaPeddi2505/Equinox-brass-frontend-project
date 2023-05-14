@@ -120,5 +120,9 @@
   "ADD_NEW_ROLE_SUCCESS_MESSAGE":"Rôle enregistré avec succès!",
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
-  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
+  "MEMBERSHIP_AGREEMENT": "Accord d'adhésion",
+  "ACCESS": "Accès",
+  "MEMBERSHIP_DATA": "Données d'adhésion",
+  "PERSONAL_DETAILS": "Détails personnels"
 }
