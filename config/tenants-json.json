@@ -11,7 +11,7 @@
         "contrastText": "#fff",
         "lightPurple": "#F3F1FC",
         "checkBoxColor": "#4F7BD0",
-        "checkBoxInActive": "#D0D1D6"
+        "checkBoxInActive": "rgba(208, 209, 214, 1)"
       },
       "header": {
         "main": "#FFF",

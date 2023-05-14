@@ -15,9 +15,9 @@ import {
   Typography
 } from "@mui/material";
 
+import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
-import ServiceStyles from "../ClientStyleConstants";
 
 function SimpleDialog(props) {
   const { onClose, selectedValue, open } = props;
@@ -34,8 +34,8 @@ function SimpleDialog(props) {
       maxWidth="lg"
       sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
     >
-      <Paper variant="outlined" sx={ServiceStyles().dialogPaper}>
-        <Box sx={ServiceStyles().dialogTitle}>
+      <Paper variant="outlined" sx={ClientStyles().dialogPaper}>
+        <Box sx={ClientStyles().dialogTitle}>
           <DialogTitle id="customized-dialog-title">Add New Client</DialogTitle>
           <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={handleClose}></Close>
         </Box>
@@ -43,31 +43,31 @@ function SimpleDialog(props) {
           <hr />
         </Box>
 
-        <Box sx={ServiceStyles().dialogBox}>
+        <Box sx={ClientStyles().dialogBox}>
           <Grid container spacing={4}>
             <Grid item lg={6}>
-              <TextField label="Name" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Name" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Last Name" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Last Name" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Default Location" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Default Location" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
-              <TextField label="Gender" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Gender" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
-              <TextField label="Birth Date" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Birth Date" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Address Line 1" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Address Line 1" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Address Line 2" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Address Line 2" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
-              <FormControl sx={ServiceStyles().dialogTextField}>
+              <FormControl sx={ClientStyles().dialogTextField}>
                 <InputLabel>Country</InputLabel>
                 <Select label="Country">
                   <MenuItem value={10}>Ten</MenuItem>
@@ -77,7 +77,7 @@ function SimpleDialog(props) {
               </FormControl>{" "}
             </Grid>
             <Grid item lg={3}>
-              <FormControl sx={ServiceStyles().dialogTextField}>
+              <FormControl sx={ClientStyles().dialogTextField}>
                 <InputLabel>State</InputLabel>
                 <Select label="State">
                   <MenuItem value={10}>Ten</MenuItem>
@@ -87,7 +87,7 @@ function SimpleDialog(props) {
               </FormControl>{" "}
             </Grid>
             <Grid item lg={3}>
-              <FormControl sx={ServiceStyles().dialogTextField}>
+              <FormControl sx={ClientStyles().dialogTextField}>
                 <InputLabel>City</InputLabel>
                 <Select label="City">
                   <MenuItem value={10}>Ten</MenuItem>
@@ -97,19 +97,19 @@ function SimpleDialog(props) {
               </FormControl>
             </Grid>
             <Grid item lg={3}>
-              <TextField label="Zip" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Zip" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
-              <TextField label="Phone Number" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Phone Number" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}>
-              <TextField label="Alternate Phone Number" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Alternate Phone Number" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Email ID" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Email ID" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={6}>
-              <TextField label="Alternate Email ID" variant="outlined" sx={ServiceStyles().dialogTextField} />
+              <TextField label="Alternate Email ID" variant="outlined" sx={ClientStyles().dialogTextField} />
             </Grid>
             <Grid item lg={3}></Grid>
             <Grid item lg={3}>

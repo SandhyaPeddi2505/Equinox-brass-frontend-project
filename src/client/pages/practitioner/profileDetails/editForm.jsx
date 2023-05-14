@@ -3,12 +3,13 @@ import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, 
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import MenuItem from "@mui/material/MenuItem";
+import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { updateTechnicianDetails } from "@redux/slices/technicianSlice";
-import { useDispatch, useSelector } from "react-redux";
-import { locales } from "@translations";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -77,7 +78,7 @@ const details = (props) => {
   const rowData = {};
   return (
     <Container>
-      <Grid sx={{ pl: 2, pt: 5 }} container spacing={4} mb={4}>
+      <Grid container spacing={4}>
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
@@ -101,6 +102,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.technicianName}
                     helperText={errors.technicianName ? errors.technicianName.message : null}
                   />
@@ -122,6 +125,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.technicianLastName}
                     helperText={errors.technicianLastName ? errors.technicianLastName.message : null}
                   />
@@ -144,6 +149,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.phone}
                     helperText={errors.phone ? errors.phone.message : null}
                   />
@@ -166,6 +173,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.alternatePhone}
                     helperText={errors.alternatePhone ? errors.alternatePhone.message : null}
                   />
@@ -181,22 +190,13 @@ const details = (props) => {
                 }}
                 render={({ field }) => (
                   <TextField
-                    {...field}
-                    id="outlined-select-currency"
-                    sx={{ minWidth: "100%", mt: 2 }}
-                    select
-                    error={!!errors.gender}
-                    label={locales[language].GENDER}
-                    value={String(field?.value.toLowerCase())}
-                    helperText={errors.gender ? errors.gender.message : null}
-                  >
-                    {genders &&
-                      genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                          {option.label}
-                        </MenuItem>
-                      ))}
-                  </TextField>
+                    label="Gender"
+                    variant="outlined"
+                    fullWidth
+                    margin="normal"
+                    size="small"
+                    width="100%"
+                  ></TextField>
                 )}
               />
             </Grid>
@@ -216,6 +216,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.email}
                     helperText={errors.email ? errors.email.message : null}
                   />
@@ -238,6 +240,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.alternateEmail}
                     helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
                   />
@@ -265,6 +269,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.joiningDate}
                     helperText={errors.joiningDate ? errors.joiningDate.message : null}
                   />
@@ -286,6 +292,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.licence}
                     helperText={errors.licence ? errors.licence.message : null}
                   />
@@ -307,6 +315,8 @@ const details = (props) => {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    size="small"
+                    width="100%"
                     error={!!errors.manager}
                     helperText={errors.manager ? errors.manager.message : null}
                   />

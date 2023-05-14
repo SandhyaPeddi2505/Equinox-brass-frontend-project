@@ -17,6 +17,7 @@ import EventTypeReducers from "@redux/slices/eventTypeSlice";
 import locationDefultReducers from "@redux/slices/locationDefultSlice";
 import calendarReducers from "@redux/slices/calendarSlice";
 import locationsSlice from "@redux/slices/locations.slice";
+import masterSlice from "@redux/slices/master.slice";
 import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
 import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
@@ -31,6 +32,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SAMPLE_CRUD_Details]: sampleCRUDDetails,
   [REDUX_KEYS.USERS]: usersSlice,
   [REDUX_KEYS.LOCATIONS]: locationsSlice,
+  [REDUX_KEYS.MASTER]: masterSlice,
   [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
