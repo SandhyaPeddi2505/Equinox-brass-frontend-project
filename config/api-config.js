@@ -210,14 +210,6 @@ export const LOCATIONS = {
   }
 };
 
-//MASTER
-export const MASTER = {
-  masterList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/master/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/master`;
-  }
-};
-
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }

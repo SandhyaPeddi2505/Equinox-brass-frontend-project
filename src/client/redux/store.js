@@ -22,7 +22,6 @@ import serviceGroupDetails from "@redux/slices/serviceGroup";
 import serviceDetails from "@redux/slices/serviceDetails";
 import customAvaiablitySlice from "@redux/slices/customAvaiablity.slice";
 import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
-import masterSlice from "@redux/slices/master.slice";
 import addNewClientSlice from "@redux/slices/addNewClient";
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
