@@ -143,5 +143,10 @@
   "ZIP_CODE": "Zip Code",
   "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
-  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time"
+  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+
+  "MEMBERSHIP_AGREEMENT": "Membership Agreement",
+  "ACCESS": "Access",
+  "MEMBERSHIP_DATA": "Membership Data",
+  "PERSONAL_DETAILS": "Personal Details"
 }
