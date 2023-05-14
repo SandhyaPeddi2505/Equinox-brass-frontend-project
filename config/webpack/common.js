@@ -19,7 +19,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(js|jsx|ts|tsx)$/,
+        test: /\.js$|jsx/,
         include: path.resolve(__dirname, "../../src/client"),
         exclude: /(node_modules|bower_components|dist|build)/,
         use: ["babel-loader"],
