@@ -70,13 +70,11 @@ export const masterSlice = createSlice({
 
 export const masterList = createAsyncThunk("masterList", (data) => {
   return apiCall({ url: MASTER.masterList(data), method: "GET", data }).then((response) => {
-    console.log(response);
     return response;
   });
 });
 export const masterLocationList = createAsyncThunk("masterLocationList", (data) => {
   return apiCall({ url: MASTERDEFAULTLOCATIONS.masterLocationList(), method: "GET", data }).then((response) => {
-    console.log('locationList',response);
     return response;
   });
 });
