@@ -25,21 +25,21 @@ Mappings:
   # Define environment specific values here
   Environments:
     develop:
-      DomainName: brass.develop.spa.equinox.com # THIS IS NOT USED ANYWHERE
+      DomainName: brass.develop.spa.equinox.com
       MinCount: 1
       DesiredCount: 1
       MaxCount: 4
       Cpu: 256
       Memory: 512
     staging:
-      DomainName: brass.staging.spa.equinox.com	# THIS IS NOT USED ANYWHERE
+      DomainName: brass.staging.spa.equinox.com
       MinCount: 1
       DesiredCount: 2
       MaxCount: 8
       Cpu: 1024
       Memory: 2048
     prod:
-      DomainName: brass.develop.spa.equinox.com # THIS IS NOT USED ANYWHERE
+      DomainName: brass.develop.spa.equinox.com
       MinCount: 10 # for now, do not scale-in production until further testing is completed
       DesiredCount: 10 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 20 # times. this is set to scale up if necessary, but scale back down slowly
@@ -185,7 +185,7 @@ Resources:
           Values: 
             - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
       ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
-      Priority: 10
+      Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
