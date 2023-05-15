@@ -287,12 +287,17 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/locations`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/client/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/client`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/countries`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/client/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/client`;
+  }
+
+export const SERVICE_PACKAGE = {
+  getServicePackage: () => {
+    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS
