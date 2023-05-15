@@ -21,12 +21,12 @@ import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
-
+import AddNewClient from "@pages/client/dialog/addNewClient"
 const Client = (props) => {
   const [activeTab, setActiveTab] = useState(1);
+  const [clientDialogopen, setClientDialogopen] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
     dispatch(fetchLocationDetails());
@@ -34,6 +34,11 @@ const Client = (props) => {
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
+  };
+
+  const dialogHandleClose = () => {
+    setClientDialogopen(!clientDialogopen);
+    console.log('called');
   };
 
   const saveAddOnsData = (data) => {
@@ -46,7 +51,7 @@ const Client = (props) => {
 
   useEffect(() => {
     const onClickMethod = () => {
-      console.log("clicked on Add New Client"); // This console is added by UI. so developer can use this Button for displaying Add New Client Dialog pop up.
+      setClientDialogopen(true)
     };
     const btnAttr = {
       title: "Add New Client",
@@ -120,6 +125,7 @@ const Client = (props) => {
         </Paper>
       </Box>
       <ClientTable></ClientTable>
+      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose}/>
     </>
   );
 };
