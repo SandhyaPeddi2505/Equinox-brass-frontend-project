@@ -16,6 +16,24 @@ export const preferences = createSlice({
   initialState,
 
   extraReducers: (builder) => {
+    builder.addCase(getPrefLocations.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getPrefLocations.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getPrefLocations.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.data = [];
+    });
     builder.addCase(getPreferences.pending, (state) => {
       state.loading = true;
       state.error = "";
@@ -71,6 +89,11 @@ export const preferences = createSlice({
       state.data = [];
     });
   }
+});
+
+// NOTE: can remove this and use locations api directly later.
+export const getPrefLocations = createAsyncThunk("getPrefLocations", (data) => {
+  return apiCall({ url: CLIENT.prefLocations(), method: "GET", data }).then((re) => re);
 });
 
 export const getPreferences = createAsyncThunk("getPreferences", (data) => {

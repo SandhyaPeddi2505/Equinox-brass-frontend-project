@@ -79,5 +79,27 @@
         }
       ]
     }
+  ],
+  "allLocations": [
+    {
+      "id": 1,
+      "locationName": "Dallas Market Place",
+      "extraInfo": "Default Location"
+    },
+    {
+      "id": 2,
+      "locationName": "Princeton",
+      "extraInfo": "Last visited location"
+    },
+    {
+      "id": 3,
+      "locationName": "Highland Park Dallas",
+      "extraInfo": "Frequently visited location"
+    },
+    {
+      "id": 4,
+      "locationName": "Austin",
+      "extraInfo": "Frequently visited location"
+    }
   ]
 }

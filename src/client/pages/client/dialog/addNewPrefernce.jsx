@@ -9,6 +9,7 @@ import SelectPractitionerPreference from "../components/selectPractitionerPrefer
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  console.log("🖖 ~ file: addNewPrefernce.jsx:12 ~ AddNewPreference ~ locationDetailsData:", locationDetailsData);
 
   const stepDefinations = [
     {
@@ -21,7 +22,7 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
     {
       stepCount: 1,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitionerPreference locationDetailsData={locationDetailsData} />
+      renderComponent: <SelectPractitionerPreference />
     }
   ];
 
@@ -35,7 +36,12 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
       >
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} />
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={() => console.log("asdf")}
+          submitButtonText="CREATE_SERVICE"
+          // showBackButton={true}
+        />
       </Dialog>
     </>
   );

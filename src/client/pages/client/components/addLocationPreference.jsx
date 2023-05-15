@@ -6,9 +6,9 @@ const AddLocationPreference = ({ serviceGroup, handleClose, setLoading }) => {
   return (
     <>
       <Box sx={{ m: 4 }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+        {/* <Typography variant="h6" sx={{ marginBottom: "16px" }}>
           Edit Location Preference
-        </Typography>
+        </Typography> */}
         <Typography variant="body2" sx={{ marginBottom: "16px" }}>
           Please select Location to continue
         </Typography>
