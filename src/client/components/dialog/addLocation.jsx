@@ -1,25 +1,29 @@
 import * as React from "react";
+
 import {
   Button,
   Dialog,
-  Grid,
   DialogActions,
   DialogContent,
-  TextField,
-  Typography,
+  FormControl,
+  Grid,
   InputLabel,
   MenuItem,
-  FormControl,
-  Select
+  Select,
+  TextField,
+  Typography
 } from "@mui/material";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+
 import DialogTitle from "@mui/material/DialogTitle";
-import MUIRichTextEditor from "mui-rte";
+import JEditor from "@components/RichEditor/JEditor";
+
 export default function SampleDialog(props) {
   const handleClose = () => {};
   const save = (data) => {};
 
   const myTheme = createTheme({});
+
   return (
     <div>
       <Dialog fullWidth maxWidth="lg" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
@@ -95,9 +99,7 @@ export default function SampleDialog(props) {
               </Button>
             </Grid>
             <Grid item lg={12}>
-              <ThemeProvider theme={myTheme}>
-                <MUIRichTextEditor label="Type something here..." onSave={save} inlineToolbar={true} />
-              </ThemeProvider>
+              <JEditor value={""} onChange={() => onEditorChange} />
             </Grid>
           </Grid>
         </DialogContent>

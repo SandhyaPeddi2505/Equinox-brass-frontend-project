@@ -1,29 +1,32 @@
-import React, { useEffect,  useState } from "react";
+import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import {
   Button,
   Dialog,
-  Paper,
-  Grid,
   DialogActions,
   DialogContent,
-  Typography,
+  FormControl,
+  Grid,
   InputLabel,
   MenuItem,
-  FormControl,
+  Paper,
   Select,
-  TextField
+  TextField,
+  Typography
 } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, successMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { cityList, countryList, createLocation, locationsList, stateList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage, REGEX} from "@config/app-config";
-import TextFieldInput from "@components/textField";
+
 import DialogTitle from "@mui/material/DialogTitle";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
-import { createLocation, countryList, stateList, cityList, locationsList } from "@redux/slices/locations.slice";
-import { useForm, Controller } from "react-hook-form";
-import MUIRichTextEditor from "mui-rte";
+import JEditor from "@components/RichEditor/JEditor";
+import TextFieldInput from "@components/textField";
+import _ from "lodash";
 import { locales } from "@translations";
+import { masterList } from "@redux/slices/master.slice";
+import { showSnackBar } from "@redux/slices/global";
 
 //TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
@@ -31,37 +34,26 @@ const AddLocation = ({ isOpen, onClose }) => {
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const listCountries = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
-  const listStates = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
-  const listCities = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
+  useEffect(() => {
+    if (localStorage.getItem("app_meta") === null) {
+      dispatch(masterList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta", JSON.stringify(response));
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  }, []);
 
-  if (listCountries) {
-    useEffect(() => {
-      return () => {
-        dispatch(countryList());
-      };
-    }, []);
-  }
-
-  if (listStates) {
-    useEffect(() => {
-      return () => {
-        dispatch(stateList());
-      };
-    }, []);
-  }
-
-  if (listCities) {
-    useEffect(() => {
-      return () => {
-        dispatch(cityList());
-      };
-    }, []);
-  }
+  const items = JSON.parse(localStorage.getItem("app_meta"));
 
   const [isLoading, setLoading] = useState(false);
   const [isRte, setRte] = useState(false);
   const [countryId, setCountryId] = useState("");
+  const [listStates, setListStates] = useState("");
+  const [listCities, setListCities] = useState("");
   const [stateId, setStateId] = useState("");
   const [city, setCity] = useState([]);
   const [muiInput, setMUIInput] = useState("");
@@ -69,13 +61,19 @@ const AddLocation = ({ isOpen, onClose }) => {
   //TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
-    dispatch(stateList(event.target.value));
-    dispatch(cityList(0));
+    const selectedCountry = items.countries[event.target.value];
+    if (selectedCountry) {
+      const listStates = selectedCountry.states;
+      setListStates(listStates);
+    }
   };
-
   const handleStateChange = (event) => {
     setStateId(event.target.value);
-    dispatch(cityList(event.target.value));
+    const selectedState = listStates[event.target.value];
+    if (selectedState) {
+      const listCities = selectedState.cities;
+      setListCities(listCities);
+    }
   };
 
   const handleCityChange = (event) => {
@@ -87,14 +85,17 @@ const AddLocation = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  const save = (data) => {
-    
-  };
+  const save = (data) => {};
 
   const myTheme = createTheme({});
 
   //ADD NEW LOCATION FORM
-  const { handleSubmit, control, reset,  formState: { errors }} = useForm({
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
     defaultValues: {
       name: "",
       phone: "",
@@ -110,7 +111,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   //TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
-    data.notes= muiInput;
+    data.notes = muiInput;
     setLoading(true);
     dispatch(createLocation(data))
       .unwrap()
@@ -142,11 +143,10 @@ const AddLocation = ({ isOpen, onClose }) => {
       });
   };
 
-  //MUI RTE
-  const onEditorChange= event =>{
-    const plainText= event.getCurrentContent().getPlainText();
-    setMUIInput(plainText);
-  }
+  //Rich Editor value
+  const onEditorChange = (val) => {
+    setMUIInput(event);
+  };
 
   return (
     <div>
@@ -158,7 +158,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         loading={isLoading}
         aria-labelledby="responsive-dialog-title"
       >
-         <Paper variant="outlined" sx={{ margin: "24px" }}>
+        <Paper variant="outlined" sx={{ margin: "24px" }}>
           <DialogTitle
             id="responsive-dialog-title"
             sx={{
@@ -232,14 +232,11 @@ const AddLocation = ({ isOpen, onClose }) => {
                           label="Country"
                           labelId="countryLocation"
                         >
-                          {listCountries.countryData
-                            ? listCountries?.countryData.map((getCoun, index) => (
-                                <MenuItem key={index} value={getCoun.id}>
-                                  {" "}
-                                  {getCoun.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(items.countries).map((country) => (
+                            <MenuItem key={country.countryId} value={country.countryId}>
+                              {country.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
@@ -247,7 +244,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   />
                 </Grid>
                 <Grid item lg={3}>
-                 <Controller
+                  <Controller
                     name="state"
                     control={control}
                     rules={{ required: "State Required" }}
@@ -263,18 +260,15 @@ const AddLocation = ({ isOpen, onClose }) => {
                           label="State Location"
                           labelId="stateLocation"
                         >
-                          {listStates.stateData
-                            ? listStates?.stateData.map((getState, index) => (
-                                <MenuItem key={index} value={getState.id}>
-                                  {" "}
-                                  {getState.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(listStates).map((state) => (
+                            <MenuItem key={state.stateId} value={state.stateId}>
+                              {state.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" 
+                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -294,30 +288,27 @@ const AddLocation = ({ isOpen, onClose }) => {
                           label="City Location"
                           labelId="cityLocation"
                         >
-                          {listCities.cityData
-                            ? listCities?.cityData.map((getCity, index) => (
-                                <MenuItem key={index} value={getCity.id}>
-                                  {" "}
-                                  {getCity.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(listCities).map((city) => (
+                            <MenuItem key={city.cityId} value={city.cityId}>
+                              {city.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue="" 
+                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
                   <TextFieldInput
                     isRequired
                     id="phone"
-                    label= {locales[language].PHONE_NUMBER}
+                    label={locales[language].PHONE_NUMBER}
                     variant="outlined"
                     fullWidth
                     sx={{ mb: 2 }}
                     control={control}
-                    pattern= {{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                    pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                     error={!!errors.phone}
                     helperText={errors.phone ? errors.phone.message : null}
                   />
@@ -331,7 +322,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                     fullWidth
                     sx={{ mb: 2 }}
                     control={control}
-                    pattern= {{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
+                    pattern={{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
                     error={!!errors.zip}
                     helperText={errors.zip ? errors.zip.message : null}
                   />
@@ -339,11 +330,12 @@ const AddLocation = ({ isOpen, onClose }) => {
                 <Grid item lg={6}>
                   <Button
                     autoFocus
-                    fullWidth 
+                    fullWidth
                     sx={{
                       borderColor: (theme) => theme.palette.button.main,
-                      color: (theme) => theme.palette.button.main,border: 1,
-                    height: "54px"
+                      color: (theme) => theme.palette.button.main,
+                      border: 1,
+                      height: "54px"
                     }}
                     onClick={() => setRte(true)}
                   >
@@ -352,11 +344,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                 </Grid>
                 {isRte && (
                   <Grid item lg={12} mt={2}>
-                    <ThemeProvider theme={myTheme}>
-                      <MUIRichTextEditor label= {locales[language].TYPE_HERE} onSave={save} inlineToolbar={true}
-                      onChange={onEditorChange}
-                       />
-                    </ThemeProvider>
+                    <JEditor value={""} onChange={onEditorChange} />
                   </Grid>
                 )}
               </Grid>
@@ -367,10 +355,11 @@ const AddLocation = ({ isOpen, onClose }) => {
                 onClick={handleClose}
                 sx={{
                   borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main, border: 1
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
                 }}
               >
-               {locales[language].CANCEL}
+                {locales[language].CANCEL}
               </Button>
               <Button
                 autoFocus
@@ -378,8 +367,8 @@ const AddLocation = ({ isOpen, onClose }) => {
                   bgcolor: (theme) => theme.palette.button.main,
                   color: (theme) => theme.palette.button.contrastText,
                   "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
                 }}
                 onClick={handleSubmit(onSubmit)}
               >

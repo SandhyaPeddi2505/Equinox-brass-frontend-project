@@ -25,10 +25,12 @@
               "serviceGroup": "Body Work",
               "services": [
                 {
+                  "id": "5",
                   "name": "the ultimate",
                   "type": "addon"
                 },
                 {
+                  "id":"6",
                   "name": "Salt scrub",
                   "type": "regular"
                 }

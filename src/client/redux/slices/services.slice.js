@@ -35,7 +35,7 @@ export const services = createSlice({
     });
     builder.addCase(addServicesData.rejected, (state, action) => {
       state.addOnsData.loading = false;
-      state.addOnsData.success = { IsSuccess: true };
+      state.addOnsData.success = "success";
       state.addOnsData.error = "";
       state.addOnsData.data = [];
     });
@@ -79,7 +79,6 @@ export const services = createSlice({
 });
 
 export const getServicesData = createAsyncThunk("getServicesData", (data) => {
-  console.log("Inside getServicesData", data);
   return apiCall({ url: SERVICES.addServices("services"), method: "GET", data }).then((response) => {
     return response;
   });

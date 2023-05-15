@@ -1,14 +1,15 @@
-import React, { useState, useEffect, lazy } from "react";
 import { Box, TextField } from "@mui/material";
-import InputAdornment from "@mui/material/InputAdornment";
+import React, { lazy, useEffect, useState } from "react";
+import { columnsData, filterTechnicianList } from "./utility";
+import { useDispatch, useSelector } from "react-redux";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { useDispatch } from "react-redux";
+import InputAdornment from "@mui/material/InputAdornment";
 import { getAllTechnicians } from "@redux/slices/technicianSlice";
-import { useNavigate } from "react-router-dom";
-import { practitioner } from "@config/app-config";
-import { filterTechnicianList, columnsData } from "./utility";
-import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import { practitioner } from "@config/app-config";
+import { useNavigate } from "react-router-dom";
+
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
@@ -47,7 +48,7 @@ const index = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}

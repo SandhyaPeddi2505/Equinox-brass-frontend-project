@@ -1,19 +1,42 @@
-import * as React from "react";
-import { Button, Dialog, DialogActions, DialogContent, Typography, Box, DialogTitle } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { useSelector, useDispatch } from "react-redux";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  Paper,
+  Typography
+} from "@mui/material";
+import { REGEX, errorMessage } from "@config/app-config";
+import React, { useState } from "react";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
-import { showSnackBar } from "@redux/slices/global";
-import TextFieldInput from "@components/textField";
-import SelectUnselectChips from "@components/selectUnselectChips";
+import { useDispatch, useSelector } from "react-redux";
 
+import CloseIcon from "@mui/icons-material/Close";
+import RolesStyles from "../main/rolesStyleConstants";
+import SelectUnselectChips from "@components/selectUnselectChips";
+import TextFieldInput from "@components/textField";
+import { isUndefined } from "lodash";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
+
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const { open, closedialog } = props;
+  const { open, setopen } = props;
+  const [message, setMessage] = useState(false);
+
+  const closeDialog = () => {
+    setopen(false);
+    reset();
+    setMessage();
+  };
+
   const { handleSubmit, control, reset } = useForm({
     defaultValues: {
       roleName: "",
@@ -21,129 +44,150 @@ export default function AddNewRoleDialog(props) {
     }
   });
 
-  const onSubmit = (data) => {
-    if (myData.length === 0) {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].ATLEAST_ONE_PERMISSION,
-          type: "error"
-        })
-      );
-    } else {
-      const rolesData = {
-        ...data,
-        accessIds: [...myData]
-      };
-      dispatch(createUserRolesData(rolesData))
-        .unwrap()
-        .then((resp) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: locales[language].ROLE.concat( " ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY ),
-              type: "success"
-            })
-          );
-          dispatch(getUserRolesData());
-          reset();
-          closedialog();
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          dispatch(getUserRolesData());
-        });
-    }
+  const [selectedRoles, setSelectedRoles] = useState();
+
+  const handleSelectPermission = (dt) => {
+    setSelectedRoles((pdt) => [...dt]);
   };
-  var myData = [];
-  const handleSelectPermission1 = (obj) => {
-    myData = obj;
+
+  const onSubmit = (data) => {
+    if (selectedRoles.length === 0) return;
+
+    const rolesData = {
+      ...data,
+      accessIds: [...selectedRoles]
+    };
+    dispatch(createUserRolesData(rolesData))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].ROLE.concat(" ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY),
+            type: "success"
+          })
+        );
+        dispatch(getUserRolesData());
+        reset();
+        closeDialog();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getUserRolesData());
+      });
+  };
+
+  const validationMessage = () => {
+    if (isUndefined(selectedRoles)) {
+      setSelectedRoles([]);
+    }
   };
 
   return (
-    <div>
+    <>
       <Dialog fullWidth maxWidth="md" open={open} aria-labelledby="responsive-dialog-title">
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <DialogTitle
-            id="responsive-dialog-title"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText
-            }}
-          >
-            <Typography component="span">{locales[language].ADD_NEW_ROLE}</Typography>
-          </DialogTitle>
-          <hr></hr>
-          <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-            <Box sx={{ marginBottom: "15px" }}>
-              <TextFieldInput
-                isRequired
-                type={"text"}
-                control={control}
-                id="roleName"
-                label={locales[language].ROLE.concat(" ", locales[language].NAME)}
-                variant="outlined"
-                fullWidth
-                sx={{ marginBottom: "12px" }}
-              />
-            </Box>
-            <Box sx={{ marginBottom: "15px" }}>
-              <TextFieldInput
-                isRequired
-                type={"text"}
-                control={control}
-                id="roleDescription"
-                label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
-                variant="outlined"
-                fullWidth
-                sx={{ marginTop: "12px" }}
-              />
-            </Box>
-            <Box>
-              <Typography sx={{ fontWeight: "bold", marginBottom: "5px", marginTop: "24px" }}>
-              {locales[language].ASSIGN_PERMISSIONS}
-              </Typography>
-              <Typography variant="body2">{locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}</Typography>
-            </Box>
-            <SelectUnselectChips
-              assignedText={locales[language].ASSIGN_PERMISSIONS}
-              selectText={null}
-              assignedData={[]}
-              selectData={props.permissions}
-              addForm={false}
-              formChipsState={true}
-              setSelectedData={handleSelectPermission1}
-            />
-          </DialogContent>
-          <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
-            <Button
-              autoFocus
-              onClick={closedialog}
+        <Paper
+          variant="outlined"
+          sx={{ margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText }}
+        >
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <DialogTitle
+              id="responsive-dialog-title"
               sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main
+                backgroundColor: (theme) => theme.palette.primary.contrastText
               }}
             >
-              {locales[language].CANCEL}
-            </Button>
-            <Button
-              type="submit"
-              autoFocus
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText
-              }}
-            >
-              {locales[language].ADD_NEW_ROLE}
-            </Button>
-          </DialogActions>
-        </form>
+              <Typography component="span">{locales[language].ADD_NEW_ROLE}</Typography>
+              <CloseIcon
+                onClick={closeDialog}
+                sx={{ color: (theme) => theme.palette.secondary.main, float: "right" }}
+              ></CloseIcon>
+            </DialogTitle>
+            <Divider sx={RolesStyles().divider} />
+            <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+              <Box sx={{ marginBottom: "15px" }}>
+                <TextFieldInput
+                  isRequired
+                  type={"text"}
+                  control={control}
+                  id="roleName"
+                  label={locales[language].ROLE.concat(" ", locales[language].NAME)}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                />
+              </Box>
+              <Box sx={{ marginBottom: "15px" }}>
+                <TextFieldInput
+                  isRequired
+                  type={"text"}
+                  control={control}
+                  id="roleDescription"
+                  label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ marginTop: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                />
+              </Box>
+              <Box>
+                <Typography sx={RolesStyles().assignPermissionLbl}>{locales[language].ASSIGN_PERMISSIONS}</Typography>
+                <Typography sx={RolesStyles().assignPermissionAtleastLbl}>
+                  {locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION}
+                </Typography>
+              </Box>
+              {selectedRoles && selectedRoles?.length === 0 ? (
+                <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
+                  {locales[language].ATLEAST_ONE_PERMISSION}
+                </Typography>
+              ) : (
+                ""
+              )}
+              <SelectUnselectChips
+                assignedText={locales[language].ASSIGN_PERMISSIONS}
+                selectText={null}
+                assignedData={[]}
+                selectData={props.permissions}
+                addForm={false}
+                formChipsState={true}
+                setSelectedData={handleSelectPermission}
+                assignButtonText="Assign Permission"
+              />
+            </DialogContent>
+            <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
+              <Button
+                autoFocus
+                onClick={closeDialog}
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
+                }}
+              >
+                {locales[language].CANCEL}
+              </Button>
+              <Button
+                type="submit"
+                onClick={validationMessage}
+                autoFocus
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText
+                }}
+              >
+                {locales[language].ADD_NEW_ROLE}
+              </Button>
+            </DialogActions>
+          </form>
+        </Paper>
       </Dialog>
-    </div>
+    </>
   );
 }
