@@ -84,6 +84,7 @@
   "PRICE": "Prix",
   "ACTIONS": "Actions",
   "SELECT_TAXES": "sélectionnez Impôts",
+  "PREFERENCE": "Preference",
   "CREATE_NEW_USER": "Créer un nouvel utilisateur",
   "ASSIGN_LOCATIONS_ROLES": "Attribuer des emplacements et des rôles",
   "EDIT_USER": "Modifier l'utilisateur",
@@ -119,5 +120,7 @@
   "ADD_NEW_ROLE_SUCCESS_MESSAGE":"Rôle enregistré avec succès!",
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
-  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
+  "ADD_PREF": "Ajouter une préférence",
+  "PRACTITIONER_PREFS": "Préférences du praticien"
 }

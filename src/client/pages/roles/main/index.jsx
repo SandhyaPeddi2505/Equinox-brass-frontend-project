@@ -71,7 +71,12 @@ const Roles = () => {
 
   // SETTING UP HEADER BUTTON
   useEffect(() => {
-    emitter.setHeaderButtonAttr({ title: locales[language].ADD_NEW_ROLE, onClickMethod: openDialog, isVisible: true });
+    emitter.setHeaderButtonAttr({
+      title: locales[language].ADD_NEW_ROLE,
+      onClickMethod: openDialog,
+      isVisible: true,
+      pageHeader: "Roles"
+    });
   }, [language]);
 
   const [selectRole, setRole] = useState();

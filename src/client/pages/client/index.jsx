@@ -4,14 +4,13 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { Add } from "@mui/icons-material";
 import ClientHistory from "./main/history";
-import ClientPreferences from "./main/preferences";
+import ServicePackage from "./main/servicePackage";
 import ClientStyles from "./ClientStyleConstants";
 import ClientTable from "./main/clientTable";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./main/profile";
 import Notes from "./main/notes";
 import { REDUX_KEYS } from "@config/app-config";
-import ServicePackage from "./main/servicePackage";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
@@ -20,7 +19,7 @@ import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { getServiceDetails } from "@redux/slices/serviceDetails";
+import ClientPreferences from "./preferences";
 import AddNewClient from "@pages/client/dialog/addNewClient"
 const Client = (props) => {
   const [activeTab, setActiveTab] = useState(1);
