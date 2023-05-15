@@ -183,7 +183,7 @@ export const ROLES = {
   }
 };
 
-//LOCATIONS MANAGEMENT
+// LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/locationsManagement/?name_like=${data}`;
@@ -264,7 +264,6 @@ export const SERVICEDETAILS = {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   },
   updateServiceDetails: (id) => {
-    console.log("updateServiceDetails", id);
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
   },
   getServiceDetails: (data) => {
@@ -285,4 +284,10 @@ export const TECHNICIANS = {
   },
 
 
+};
+
+// CLIENT DETAILS PAGE WITH TABS
+export const CLIENT = {
+  preferences: (prefID) =>
+    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`
 };

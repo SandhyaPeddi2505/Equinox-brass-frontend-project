@@ -14,7 +14,8 @@ module.exports = {
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
       /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
-    ALTERPHONE_NUMBER:/^([+]\d{2}[ ])?\d{10}$/ },
+    ALTERPHONE_NUMBER: /^([+]\d{2}[ ])?\d{10}$/
+  },
   errorMessage: {
     Required: "This field is required",
     validText: "Please enter valid text",
@@ -98,7 +99,7 @@ module.exports = {
     CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
     TECHNICIANS: "technicians",
-    MASTER: "masterSlice",
+    CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -122,7 +123,7 @@ module.exports = {
     securityid: "Security ID",
     available: "Available",
     unavailable: "Unavailable",
-    error:'Error something went wrong'
+    error: "Error something went wrong"
   },
   bookingReportConstants: {
     all: "All",
@@ -227,16 +228,16 @@ module.exports = {
     country: "Country is required",
     state: "State is required",
     city: "City is required",
-    zip:"Zip is required",
+    zip: "Zip is required",
     validPhoneNumber: "Please enter valid phone number.",
-    phoneNumber:"Phone Number is required",
-    emailPattern:"Invalid email address",
-    email:"Email is required",
-    alternateEmail:"Alternate Email is required",
-    alternateSameEmail:"Alternate email cannot be the same as the existing email",
-    alternateSamePhone:"Alternate phone cannot be the same as the existing phone",
-    alternetPhoneNumber:"Alternet Phone Number is required",
-    maxZipPattern: "Zip code must be in betwen 1 to 15",
+    phoneNumber: "Phone Number is required",
+    emailPattern: "Invalid email address",
+    email: "Email is required",
+    alternateEmail: "Alternate Email is required",
+    alternateSameEmail: "Alternate email cannot be the same as the existing email",
+    alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
+    alternetPhoneNumber: "Alternet Phone Number is required",
+    maxZipPattern: "Zip code must be in betwen 1 to 15"
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },
