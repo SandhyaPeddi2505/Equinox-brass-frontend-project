@@ -1,28 +1,43 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button, Dialog, DialogActions } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import Stepper from "@components/stepper";
 import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "../components/addLocationPreference";
 import SelectPractitionerPreference from "../components/selectPractitionerPreference";
+import { REDUX_KEYS } from "@config/app-config";
+import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
+  const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
-  console.log("🖖 ~ file: addNewPrefernce.jsx:12 ~ AddNewPreference ~ locationDetailsData:", locationDetailsData);
+  const [formData, setFormData] = useState([]);
+
+  useEffect(() => {
+    dispatch(getPrefFormData())
+      .unwrap()
+      .then((resp) => {
+        console.log("🖖 ~ file: addNewPrefernce.jsx:20 ~ .then ~ resp:", resp);
+        setFormData(resp);
+      });
+  }, []);
+
+  // useEffect(() => {
+  //   console.log("formadata", formData.allLocations)
+  // }, [formData]);
 
   const stepDefinations = [
     {
       stepCount: 0,
       caption: "Select Location",
       renderComponent: (
-        <AddLocationPreference serviceGroup={serviceGroup} handleClose={handleClose} setLoading={setLoading} />
+        <AddLocationPreference locations={formData?.allLocations} handleClose={handleClose} setLoading={setLoading} />
       )
     },
     {
       stepCount: 1,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitionerPreference />
+      renderComponent: <SelectPractitionerPreference groupwisePractitioners={formData?.groupwisePractitioners} />
     }
   ];
 

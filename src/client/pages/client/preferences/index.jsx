@@ -18,8 +18,6 @@ export default function Preferences() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const preferences = useSelector((store) => store[REDUX_KEYS.CLIENT_PREFERENCE]).data;
-
   const [confirmDeleteID, setConfirmDeleteID] = useState();
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);

@@ -290,5 +290,5 @@ export const CLIENT = {
   preferences: (prefID) =>
     prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
   // NOTE: can remove this and use locations api directly later.
-  prefLocations: () => `${BASE_URI_LOCAL_TEST}/prefLocations`
+  prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`
 };

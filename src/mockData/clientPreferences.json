@@ -101,5 +101,37 @@
       "locationName": "Austin",
       "extraInfo": "Frequently visited location"
     }
+  ],
+  "groupwisePractitioners": [
+    {
+      "id": 1,
+      "serviceGroupName": "Bodywork",
+      "practitioners": [
+        { "id": 1, "name": "Martin", "gender": "Male" },
+        { "id": 2, "name": "Justin", "gender": "Male" },
+        { "id": 3, "name": "Jane", "gender": "Female" },
+        { "id": 4, "name": "Alexandra", "gender": "Female" },
+        { "id": 5, "name": "Olivia", "gender": "Female" }
+      ]
+    },
+    {
+      "id": 2,
+      "serviceGroupName": "Skincare",
+      "practitioners": [
+        { "id": 1, "name": "Martin", "gender": "Male" },
+        { "id": 2, "name": "Justin", "gender": "Male" },
+        { "id": 3, "name": "Jane", "gender": "Female" }
+      ]
+    },
+    {
+      "id": 3,
+      "serviceGroupName": "Specialities",
+      "practitioners": [
+        { "id": 1, "name": "Jane", "gender": "Female" },
+        { "id": 2, "name": "Martin", "gender": "Male" },
+        { "id": 3, "name": "Justin", "gender": "Male" }
+      ]
+    }
   ]
+  
 }

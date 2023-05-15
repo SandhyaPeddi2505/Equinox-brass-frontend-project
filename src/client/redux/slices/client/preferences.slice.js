@@ -4,6 +4,10 @@ import { REDUX_KEYS } from "@config/app-config";
 import { CLIENT } from "@config/api-config";
 
 const initialState = {
+  // addLocations: { loading: false, error: "", success: "", data: [] },
+  // getPrefFormData: { loading: false, error: "", success: "", data: [] },
+  // editPreference: { loading: false, error: "", success: "", data: [] },
+  // deletePreference: { loading: false, error: "", success: "", data: [] }
   loading: false,
   error: "",
   success: "",
@@ -16,19 +20,19 @@ export const preferences = createSlice({
   initialState,
 
   extraReducers: (builder) => {
-    builder.addCase(getPrefLocations.pending, (state) => {
+    builder.addCase(getPrefFormData.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(getPrefLocations.fulfilled, (state, action) => {
+    builder.addCase(getPrefFormData.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(getPrefLocations.rejected, (state, action) => {
+    builder.addCase(getPrefFormData.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = "";
@@ -92,8 +96,10 @@ export const preferences = createSlice({
 });
 
 // NOTE: can remove this and use locations api directly later.
-export const getPrefLocations = createAsyncThunk("getPrefLocations", (data) => {
-  return apiCall({ url: CLIENT.prefLocations(), method: "GET", data }).then((re) => re);
+// GET: locations, groupwise practitioners
+export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
+  console.log("here called");
+  return apiCall({ url: CLIENT.preferences(), method: "GET", data }).then((re) => re);
 });
 
 export const getPreferences = createAsyncThunk("getPreferences", (data) => {

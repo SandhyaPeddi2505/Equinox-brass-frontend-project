@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 
 const AddLocationPreference = ({ serviceGroup, handleClose, setLoading }) => {
+  console.log("🖖 ~ file: addLocationPreference.jsx:6 ~ AddLocationPreference ~ serviceGroup:", serviceGroup);
   return (
     <>
       <Box sx={{ m: 4 }}>
