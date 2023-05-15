@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Dialog } from "@mui/material";
+import { Button, Dialog, DialogActions } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import Stepper from "@components/stepper";
-import dialogStyle from "../ServicesStyleConstants";
+import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "../components/addLocationPreference";
 import SelectPractitionerPreference from "../components/selectPractitionerPreference";
 

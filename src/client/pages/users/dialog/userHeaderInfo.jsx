@@ -1,10 +1,12 @@
-import React from "react";
+import { Box, Typography } from "@mui/material";
+
+import { Close } from "@mui/icons-material";
 import DialogTitle from "@mui/material/DialogTitle";
-import { Typography, Box } from "@mui/material";
-import { errorMessage } from "@config/app-config";
-import dialogUserImg from "@assets/images/user-img.png";
-import UserStyles from "./userStyleConstants";
 import EditIcon from "@mui/icons-material/Edit";
+import React from "react";
+import UserStyles from "./userStyleConstants";
+import dialogUserImg from "@assets/images/user-img.png";
+import { errorMessage } from "@config/app-config";
 
 const UserHeaderInfo = ({ data, newUser = false }) => {
   return (
@@ -41,6 +43,7 @@ const UserHeaderInfo = ({ data, newUser = false }) => {
           </Box>
         </Typography>
       </Box>
+      <Close sx={UserStyles().closeButton}></Close>
     </DialogTitle>
   );
 };

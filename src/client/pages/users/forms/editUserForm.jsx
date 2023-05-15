@@ -1,16 +1,12 @@
 import React from "react";
-import {
-  Grid,
-  DialogContent,
-  Typography,
-  TextField,
-} from "@mui/material";
+import { Grid, DialogContent, Typography, TextField, DialogActions, Button } from "@mui/material";
 import { Controller } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
-import { useDispatch } from "react-redux";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+
 import { locales } from "@translations";
+import UserStyles from "../dialog/userStyleConstants";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 const editUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -20,7 +16,7 @@ const editUserForm = (props) => {
   const onError = (data) => {};
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
-      <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+      <DialogContent>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
           <Grid item lg={6}>
             <Controller
@@ -154,6 +150,14 @@ const editUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
+      <DialogActions sx={UserStyles().dialogActions}>
+        <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
+          {locales[language].CANCEL}
+        </Button>
+        <Button autoFocus sx={UserStyles().proceedButton} type="submit">
+          {locales[language].PROCEED}
+        </Button>
+      </DialogActions>
     </form>
   );
 };

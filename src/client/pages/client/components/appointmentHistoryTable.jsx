@@ -1,24 +1,24 @@
 import * as React from "react";
-import PropTypes from "prop-types";
 import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import ClientStyles from "../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
+import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import Paper from "@mui/material/Paper";
+import PropTypes from "prop-types";
+import { Search } from "@mui/icons-material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
-import Grid from "@mui/material/Grid";
-import InputAdornment from "@mui/material/InputAdornment";
 import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
-import Paper from "@mui/material/Paper";
-import ServiceStyles from "../main/ClientStyleConstants";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 function createData(Services, DateTime, Location, TotalAmount, status) {
   return {
@@ -51,19 +51,19 @@ function Row(props) {
   return (
     <React.Fragment>
       <TableRow key={row.Services} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+        <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
           {row.Services}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.DateTime}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Location}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.TotalAmount}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.status}
         </TableCell>
         <TableCell>
@@ -84,13 +84,13 @@ function Row(props) {
                   <Grid item lg={8}>
                     <Grid container spacing={2}>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Time</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Time</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Duration</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>practioner</Typography>
+                        <Typography sx={ClientStyles().tableBody}>practioner</Typography>
                       </Grid>
 
                       <Grid item lg={4}>
@@ -108,13 +108,13 @@ function Row(props) {
                         </Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Time</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Time</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>Duration</Typography>
+                        <Typography sx={ClientStyles().tableBody}>Duration</Typography>
                       </Grid>
                       <Grid item lg={4}>
-                        <Typography sx={ServiceStyles().tableBody}>practioner</Typography>
+                        <Typography sx={ClientStyles().tableBody}>practioner</Typography>
                       </Grid>
                       <Grid item lg={4}>
                         <Typography sx={{ fontWeight: "500" }}>11:30 AM - 12:00 PM</Typography>
@@ -130,58 +130,49 @@ function Row(props) {
                   <Grid item lg={4}>
                     <Grid container spacing={2}>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>HydraFacial Deluxe</Typography>
+                        <Typography sx={ClientStyles().tableHead}>HydraFacial Deluxe</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 200.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 200.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>Eyebrow Shaping</Typography>
+                        <Typography sx={ClientStyles().tableHead}>Eyebrow Shaping</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 40.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 40.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}> Extra Discount</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 5.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 5.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}> Gratuity</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 10%</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 10%</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}> Tax</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}> 3.00</Typography>
+                        <Typography sx={ClientStyles().tableBody}> 3.00</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           Grand Total
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}> 3.00</Typography>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
+                          {" "}
+                          3.00
+                        </Typography>
                       </Grid>
                       <Grid item lg={4}></Grid>
                       <Grid item lg={8}>
-                        <Chip
-                          label="MEMBER"
-                          sx={{
-                            borderRadius: "4px",
-                            border: 1,
-                            backgroundColor: "blue",
-                            color: "white",
-                            borderWidth: "1px",
-                            borderColor: "blue",
-                            width: "100px",
-                            mb: 4
-                          }}
-                        ></Chip>
+                        <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
                       </Grid>
                     </Grid>
                   </Grid>
@@ -219,56 +210,56 @@ const rows = [
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="EXPIRED" sx={ServiceStyles().expiredChip}></Chip>
+    <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="EXPIRED" sx={ServiceStyles().expiredChip}></Chip>
+    <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "HydralFacial delux 50mins",
     "03/21/2023 | 10:00 AM",
     "hyderabad",
     1000,
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   )
 ];
 
@@ -278,7 +269,7 @@ export default function AppointmentHistoryTable() {
       <TextField
         size="medium"
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
+        label="Search employee ID, Name, email, etc."
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -287,21 +278,21 @@ export default function AppointmentHistoryTable() {
           )
         }}
       />
-      <TableContainer component={Paper}>
+      <TableContainer>
         <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell sx={ServiceStyles().tableHead}>Services</TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell sx={ClientStyles().tableHead}>Services</TableCell>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Date & Time
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Location
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Total Amount
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Status
               </TableCell>
               <TableCell />

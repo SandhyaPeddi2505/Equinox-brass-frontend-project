@@ -35,7 +35,7 @@ export const services = createSlice({
     });
     builder.addCase(addServicesData.rejected, (state, action) => {
       state.addOnsData.loading = false;
-      state.addOnsData.success = { IsSuccess: true };
+      state.addOnsData.success = "success";
       state.addOnsData.error = "";
       state.addOnsData.data = [];
     });

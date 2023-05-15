@@ -1,9 +1,7 @@
 import * as React from "react";
-
-import { Box, Dialog, Step, StepContent, StepLabel, Typography, Grid } from "@mui/material";
+import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-
-import Stepper from "@components/stepper";
+import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
@@ -19,6 +17,8 @@ const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [completedStep, setCompletedStep] = React.useState(0);
+  const [currentStep, setCurrentStep] = React.useState(0);
   const dispatch = useDispatch();
   const theme = useTheme();
   const [userData, setUserData] = React.useState({});
@@ -77,6 +77,16 @@ const EditUser = (props) => {
         props.getUsersList();
         props.handleNextStep();
       });
+    proceed();
+  };
+
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
+
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
   
   const stepDefinations = [
@@ -103,17 +113,24 @@ const EditUser = (props) => {
       caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
-          <Grid container spacing={2}>
-            <UserHeaderInfo data={userData}></UserHeaderInfo>
-          </Grid>
-          <UserLocations 
-            setValue={setValue}
-            control={control}
-            locations={props.locationsData}  //Get location values from users response, right now we are not getting locations in users, so showing default available data 
-            userInfo={userData} 
-            setLoading={setLoading} 
-            onClose={handleClose}
-            addNewUser={true}/>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  {locales[language].EMPLOYEE_ID} <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER} ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].EMAIL}: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations locations={userData?.locations || []} />
         </>
       )
     }
@@ -134,8 +151,11 @@ const EditUser = (props) => {
           handleClose={handleClose}
           savePersonalDetails={handleSubmit(onSubmit)}
           module="user"
-          showBackButton={true}
-          submitButtonText={locales[language].STEPPER_SUBMIT_TEXT_USER}
+          completedStep={completedStep}
+          setCompletedStep={setCompletedStep}
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+          proceed={proceed}
         />
       </Dialog>
     </div>

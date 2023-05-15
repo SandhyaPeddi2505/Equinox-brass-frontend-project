@@ -1,135 +1,51 @@
-import React from "react";
-import { Grid, Box, TextField, Typography, IconButton } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
+import { Grid, Box, Button, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { useDispatch, useSelector } from "react-redux";
+import MenuItem from "@mui/material/MenuItem";
+import moment from "moment";
+import { locales } from "@translations";
+
+import ClientStyles from "../ClientStyleConstants";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import ClientStyles from "../main/ClientStyleConstants";
+import visaIcon from "@assets/images/visa.svg";
+
 export default function profile() {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const detailsData = useSelector((state) => state.clientDetails.data);
+  const [enableEdit, setEnableEdit] = useState(false);
+  useEffect(() => {
+    if (Object.keys(detailsData).length === 0) {
+      dispatch(getClientDetails());
+    }
+  }, []);
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
+  });
+  const onSubmit = (data) => {
+  }
+  const onError = (data) => {};
+  const setEditOpen = () => {
+    setEnableEdit(!enableEdit);
+  };
+  const personalDetails = detailsData.personalDetails;
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-        <Typography variant="h6">Personal Details</Typography>
+        <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
         <IconButton color="secondary" aria-label="edit">
           <EditOutlinedIcon />
         </IconButton>
       </Box>
-      <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Default Location
-            </Typography>
-            <Typography variant="subtitle2">Dallas Market Place</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Phone
-            </Typography>
-            <Typography variant="subtitle2">+1 716 553 1234</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Alternate Phone No.
-            </Typography>
-            <Typography variant="subtitle2">+1 716 553 2453</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Email
-            </Typography>
-            <Typography variant="subtitle2">alien12@xyz.com</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Alternate Email
-            </Typography>
-            <Typography variant="subtitle2">alleyrock25@xyz.com</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Birthdate
-            </Typography>
-            <Typography variant="subtitle2">06 / 28 / 1999</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Gender
-            </Typography>
-            <Typography variant="subtitle2">Male</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Personal Address
-            </Typography>
-            <Typography variant="subtitle2">2032 Richmond Avenue , Texas, 77098, United States</Typography>
-          </Box>
-        </Grid>
-      </Grid>
-      <hr></hr>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
-        <Typography variant="h6">Membership Data</Typography>
-      </Box>
-      <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Membership Agreement
-            </Typography>
-            <Typography variant="subtitle2">Agreement 1</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Start Date
-            </Typography>
-            <Typography variant="subtitle2">08/20/2022</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              End Date
-            </Typography>
-            <Typography variant="subtitle2">08/19/2023</Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-              Access
-            </Typography>
-            <Typography variant="subtitle2">Spa, PT, GF</Typography>
-          </Box>
-        </Grid>
-      </Grid>
-      <hr></hr>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
-        <Typography variant="h6">Card on File</Typography>
-      </Box>
-      <Grid container spacing={2}>
-        <Grid item lg={4}>
-          <TextField id="outlined-password-input" label="Visa" type="password" autoComplete="current-password" />
-        </Grid>
-        <Grid item lg={4}>
-          <TextField id="outlined-password-input" label="Visa" type="password" autoComplete="current-password" />
-        </Grid>
-        <Grid item lg={4}>
-          <TextField id="outlined-password-input" label="Visa" type="password" autoComplete="current-password" />
-        </Grid>
-      </Grid>
     </>
   );
 }

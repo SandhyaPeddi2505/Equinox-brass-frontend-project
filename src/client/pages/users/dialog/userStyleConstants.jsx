@@ -10,6 +10,15 @@ const UserStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
 
+  const listItemButton = {
+    borderBottomStyle07Solid,
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
+
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
@@ -37,14 +46,9 @@ const UserStyles = () => {
     fontSize: "14px"
   };
   const userLocationListItems = {
-    height: "60px",
+    borderColor,
     fontWeight: "600",
-    borderBottom: borderBottomStyle07Solid,
-    color: (theme) => theme.palette.secondary.main,
-    "&:hover": {
-      cursor: "pointer",
-      color: (theme) => theme.palette.dark.main
-    }
+    color: (theme) => theme.palette.secondary.main
   };
 
   const flexEnd = {
@@ -62,7 +66,8 @@ const UserStyles = () => {
     borderRadius: "4px",
     borderWidth: "1px",
     width: "100%",
-    textTransform: "Capitalize"
+    textTransform: "Capitalize",
+    marginTop: "40px"
   };
 
   const userDialogPaper = {
@@ -100,6 +105,26 @@ const UserStyles = () => {
 
   const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
 
+  const closeButton = { color: (theme) => theme.palette.secondary.main, mt: 2, mr: 1 };
+
+  const dialogActions = {
+    display: "flex",
+    justifyContent: "end",
+    mr: 2
+  };
+
+  const cancelButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main
+  };
+
+  const proceedButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText
+  };
+
   return {
     locationHeader,
     locationDetailTitle,
@@ -118,7 +143,12 @@ const UserStyles = () => {
     profileImageStyle,
     userHeaderBoxContent,
     activeCheckBox,
-    userHeaderBoxContentPadding
+    userHeaderBoxContentPadding,
+    listItemButton,
+    closeButton,
+    dialogActions,
+    cancelButton,
+    proceedButton
   };
 };
 

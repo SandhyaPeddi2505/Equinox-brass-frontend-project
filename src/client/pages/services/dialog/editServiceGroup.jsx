@@ -12,22 +12,24 @@ import {
   List,
   Typography,
   ListItemButton,
-  ListItemIcon
+  ListItemIcon,
+  Divider
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
 import TextFieldInput from "@components/textField";
 import Icons from "@assets/images/icons";
 import { useSelector, useDispatch } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getServiceGroups, updateServiceGroup, deleteServiceGroup } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
-import { updateServiceGroup } from "@redux/slices/serviceGroup";
+
 import DeleteIcon from "@mui/icons-material/Delete";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import { deleteServiceGroup } from "@redux/slices/serviceGroup";
+
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
+import { errorMessage, successMessage, REGEX } from "@config/app-config";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -150,8 +152,7 @@ export default function EditServiceGroupDialog(props) {
             </DialogTitle>
             <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
           </Box>
-          <hr></hr>
-
+          <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent>
               <Box sx={{ marginBottom: "15px" }}>
@@ -164,6 +165,7 @@ export default function EditServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <Box sx={{ marginBottom: "15px" }}>
@@ -176,6 +178,7 @@ export default function EditServiceGroupDialog(props) {
                   variant="outlined"
                   fullWidth
                   sx={{ marginBottom: "12px" }}
+                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                 />
               </Box>
               <TextField
@@ -250,12 +253,13 @@ export default function EditServiceGroupDialog(props) {
             </DialogContent>
             <DialogActions>
               <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
-                {locales[language].UPDATE_GROUP}
+                Save
               </Button>
             </DialogActions>
           </form>
         </Paper>
       </Dialog>
+
       <ConfirmDialog open={isOpen} onClose={handleClickClose} onSave={() => handleDelete(delID)}>
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           {locales[language].DELETE_RECORD}
