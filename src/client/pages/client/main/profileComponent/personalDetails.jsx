@@ -68,7 +68,7 @@ function personalDetails(props) {
             {locales[language].DOB}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.phone}
+              {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format("MM/DD/YYYY") : "--"}
             </Typography>
           </Box>
         </Grid>

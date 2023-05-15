@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Button, Dialog, Grid, DialogActions, DialogContent, TextField, Typography, Paper } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 export default function SampleDialog(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const theme = useTheme();
   const { setShowModal, showModal, setEditOpen } = props;
   const handleDelete = () => {};
@@ -17,10 +21,10 @@ export default function SampleDialog(props) {
         <Paper variant="outlined" sx={{ margin: "24px" }}>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              <Typography>Done!</Typography>
+              <Typography>{locales[language].DONE}</Typography>
             </Grid>
             <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-              <Typography>Profile Details has been updated successfully</Typography>
+              <Typography>{locales[language].PROFILE_UPDATION}</Typography>
             </Grid>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
@@ -35,7 +39,7 @@ export default function SampleDialog(props) {
                 }
               }}
             >
-              Done
+              {locales[language].DONE}
             </Button>
           </DialogActions>
         </Paper>

@@ -30,6 +30,7 @@ export default function profile() {
       dispatch(getClientDetails(clientId));
     }
   }, []);
+  console.log(personalDetails)
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -105,7 +106,7 @@ export default function profile() {
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                <Typography variant="h6">Personal Details</Typography>
+                <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
               </Box>
             </Grid>
             <Grid item lg={3}>

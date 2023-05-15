@@ -150,5 +150,9 @@
   "MEMBERSHIP_DATA": "Membership Data",
   "PERSONAL_DETAILS": "Personal Details",
   "ADD_PREF": "Add Preference",
-  "PRACTITIONER_PREFS": "Practitioner Preferences"
+  "PRACTITIONER_PREFS": "Practitioner Preferences",
+  "VISA": "Visa",
+  "CARD_ON_FILE": "Card on File",
+  "DONE": "Done!",
+  "PROFILE_UPDATION": "Profile Details has been updated successfully"
 }
