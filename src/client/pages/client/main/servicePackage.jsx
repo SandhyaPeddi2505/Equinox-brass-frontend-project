@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
 import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -7,28 +8,11 @@ import { useSelector, useDispatch } from "react-redux";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 
 const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity"];
-const rowData = [
-  {
-    ServicePackageName: "THE GREY Exfolating Face Scrub",
-    StartDate: "03/21/2023",
-    ValidTill: "03/21/2023",
-    Location: "Dallas, Market Place",
-    TotalAmount: "198.00",
-    Quantity: "04"
-  },
-  {
-    ServicePackageName: "THE GREY Exfolating Face Scrub",
-    StartDate: "03/21/2023",
-    ValidTill: "03/21/2023",
-    Location: "Dallas, Market Place",
-    TotalAmount: "198.00",
-    Quantity: "04"
-  }
-];
 
 export default function ServicePackage() {
   const dispatch = useDispatch();
   const servicePackage = useSelector((state) => state.servicePackage.data.servicePackages);
+  const [service, setServicePackages] = useState([]);
 
   useEffect(() => {
     return () => {
@@ -36,7 +20,20 @@ export default function ServicePackage() {
     };
   }, []);
 
-  const demo = (e) => {};
+  const demo = (e) => {
+    var packages = [];
+    servicePackage?.map((packageData) => {
+      packageData.services.map((serviceList) => {
+        if (serviceList.serviceName === e.target.value) {
+          packages.push(packageData);
+        }
+      });
+      if (packageData.servicePackageName === e.target.value) {
+        packages.push(packageData);
+      }
+    });
+    setServicePackages(packages);
+  };
 
   return (
     <Box p={0}>
@@ -53,7 +50,7 @@ export default function ServicePackage() {
           )
         }}
       />
-      <ClientDataTable cell={cell} servicepackage={servicePackage} />
+      <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
     </Box>
   );
 }
