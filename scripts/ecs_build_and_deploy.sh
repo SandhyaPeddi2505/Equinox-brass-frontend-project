@@ -155,8 +155,8 @@ if [ $DEPLOY ]; then
   IMAGE_REPO_URL="${IMAGE_REPO_HOST}/${IMAGE_REPO_NAME}"
 
   echo '[ Tagging Container ]'
-#  docker tag "${IMAGE_REPO_NAME}:latest" "${IMAGE_REPO_URL}:${IMAGE_VERSION}"
-#  docker tag "${IMAGE_REPO_NAME}:latest" "${IMAGE_REPO_URL}:latest"
+  docker tag "${IMAGE_REPO_NAME}:latest" "${IMAGE_REPO_URL}:${IMAGE_VERSION}"
+  docker tag "${IMAGE_REPO_NAME}:latest" "${IMAGE_REPO_URL}:latest"
 
   echo '[ Pushing Container to ECR ]'
   aws ecr get-login-password --region "${AWS_DEFAULT_REGION}" | \
