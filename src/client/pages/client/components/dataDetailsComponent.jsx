@@ -8,8 +8,6 @@ import { Divider } from "@mui/material";
 
 const DataDetailsComponent = (props) => {
   const { servicepackage } = props;
-  console.log("✅ servicespackage from detadetails component   ", servicepackage);
-
   return (
     <>
       {servicepackage.services.map((data, index) => {

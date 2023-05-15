@@ -120,7 +120,6 @@ const Client = (props) => {
           </Box>
         </Paper>
       </Box>
-      {/* <ClientTable></ClientTable> */}
     </>
   );
 };

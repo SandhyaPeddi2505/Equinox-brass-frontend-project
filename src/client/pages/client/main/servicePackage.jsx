@@ -20,7 +20,7 @@ export default function ServicePackage() {
     };
   }, []);
 
-  const demo = (e) => {
+  const servicePackageSearch = (e) => {
     var packages = [];
     servicePackage?.map((packageData) => {
       packageData.services.map((serviceList) => {
@@ -39,7 +39,7 @@ export default function ServicePackage() {
     <Box p={0}>
       <TextField
         size="medium"
-        onChange={demo}
+        onChange={servicePackageSearch}
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
         label="Search Practitioner Name"
         InputProps={{
