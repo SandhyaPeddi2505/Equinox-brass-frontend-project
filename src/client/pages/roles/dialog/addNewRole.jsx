@@ -20,7 +20,6 @@ import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
-import RolesStyles from "../main/rolesStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
