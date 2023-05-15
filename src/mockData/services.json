@@ -7,6 +7,7 @@
         "id": 1,
         "name": "Chiro",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [5, 6],
         "complemIDs": [3]
       },
@@ -14,6 +15,7 @@
         "id": 2,
         "name": "Facial",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [8, 10],
         "complemIDs": []
       },
@@ -21,6 +23,7 @@
         "id": 3,
         "name": "Waxing",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -28,6 +31,7 @@
         "id": 4,
         "name": "Msg",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -41,6 +45,7 @@
         "id": 5,
         "name": "Hand Care",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -48,6 +53,7 @@
         "id": 6,
         "name": "Neck care",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -55,6 +61,7 @@
         "id": 7,
         "name": "Legs Care",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -68,6 +75,7 @@
         "id": 8,
         "name": "Nail care",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -75,6 +83,7 @@
         "id": 9,
         "name": "rocktape",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -82,6 +91,7 @@
         "id": 10,
         "name": "cabana",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -95,6 +105,7 @@
         "id": 11,
         "name": "Ultimate",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -102,6 +113,7 @@
         "id": 12,
         "name": "Diamond",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -109,6 +121,7 @@
         "id": 13,
         "name": "Gold",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -122,6 +135,7 @@
         "id": 14,
         "name": "Oxygen Therepy",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -129,6 +143,7 @@
         "id": 15,
         "name": "Biomatrix mask",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -136,6 +151,7 @@
         "id": 16,
         "name": "Salt Scrub",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -149,6 +165,7 @@
         "id": 66,
         "name": "Sweedish Massage",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -156,6 +173,7 @@
         "id": 17,
         "name": "Deep Tissue",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -163,6 +181,7 @@
         "id": 18,
         "name": "Hot Stone",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -176,6 +195,7 @@
         "id": 19,
         "name": "Immune Boost",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -183,6 +203,7 @@
         "id": 20,
         "name": "Sleep",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -190,6 +211,7 @@
         "id": 21,
         "name": "Music healing",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       }
@@ -203,6 +225,7 @@
         "id": 22,
         "name": "Chiro SO",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -210,6 +233,7 @@
         "id": 23,
         "name": "Facial SO",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -217,6 +241,7 @@
         "id": 24,
         "name": "Waxing SO",
         "type": "addOn",
+        "sGtype": "addOn",
         "addOnIDs": [],
         "complemIDs": []
       },
@@ -224,6 +249,7 @@
         "id": 25,
         "name": "Msg SO",
         "type": "regular",
+        "sGtype": "regular",
         "addOnIDs": [],
         "complemIDs": []
       }

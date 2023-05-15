@@ -1,5 +1,6 @@
 const serviceDetails = require("./serviceDetails.json");
 const serviceGroup = require("./serviceGroup.json");
+const clientPreferences = require("./clientPreferences.json");
 const locations = require("./location.json");
 const locationsManagement = require("./locations.json");
 const users = require("./users.json");
@@ -28,6 +29,7 @@ module.exports = () => ({
   locationTax,
   rolesData,
   permissions,
+  clientPreferences,
   master,
-  defaultLocations,
+  defaultLocations
 });

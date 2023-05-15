@@ -84,6 +84,7 @@
   "PRICE": "Prix",
   "ACTIONS": "Actions",
   "SELECT_TAXES": "sélectionnez Impôts",
+  "PREFERENCE": "Preference",
   "CREATE_NEW_USER": "Créer un nouvel utilisateur",
   "ASSIGN_LOCATIONS_ROLES": "Attribuer des emplacements et des rôles",
   "EDIT_USER": "Modifier l'utilisateur",
@@ -124,5 +125,7 @@
   "MEMBERSHIP_AGREEMENT": "Accord d'adhésion",
   "ACCESS": "Accès",
   "MEMBERSHIP_DATA": "Données d'adhésion",
-  "PERSONAL_DETAILS": "Détails personnels"
+  "PERSONAL_DETAILS": "Détails personnels",
+  "ADD_PREF": "Ajouter une préférence",
+  "PRACTITIONER_PREFS": "Préférences du praticien"
 }
