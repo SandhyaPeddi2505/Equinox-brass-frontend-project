@@ -17,37 +17,29 @@ Parameters:
     Description: Service Name (ie. rewards, devices, programs, etc)
     Type: String
     Default: frontend
-  DbMasterUsernameParam:
-    Type: AWS::SSM::Parameter::Value<String>
-    Default: /core/db-master-username
-  DbReadHostParam:
-    Type: AWS::SSM::Parameter::Value<String>
-    Default: /spa/spa-db-read-host # This should be created as a parameter in core-infrastructure.
-  DbWriteHostParam:
-    Type: AWS::SSM::Parameter::Value<String>
-    Default: /spa/spa-db-write-host # This should be created as a parameter in core-infrastructure.
+  PortParameter:
+    Description: The TCP Port the service binds to
+    Type: String
+    Default: 80
 Mappings:
   # Define environment specific values here
   Environments:
-    dev:
-      DomainName: test-brass.equinox.com
-    stag:
-      DomainName: stag-brass.equinox.co
-    prod:
-      DomainName: brass.equinox.com
     develop:
+      DomainName: brass.develop.spa.equinox.com # THIS IS NOT USED ANYWHERE
       MinCount: 1
       DesiredCount: 1
       MaxCount: 4
       Cpu: 256
       Memory: 512
     staging:
+      DomainName: brass.staging.spa.equinox.com	# THIS IS NOT USED ANYWHERE
       MinCount: 1
       DesiredCount: 2
       MaxCount: 8
       Cpu: 1024
       Memory: 2048
     prod:
+      DomainName: brass.develop.spa.equinox.com # THIS IS NOT USED ANYWHERE
       MinCount: 10 # for now, do not scale-in production until further testing is completed
       DesiredCount: 10 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 20 # times. this is set to scale up if necessary, but scale back down slowly
@@ -67,24 +59,6 @@ Resources:
             Principal:
               Service: ecs-tasks.amazonaws.com
             Action: sts:AssumeRole
-# This policy does not make sense for this service, but you may need to have a policy so this is left in and commented out once you determine your requirements.            
-#      Policies:
-#        - PolicyName: root
-#          PolicyDocument:
-#            Version: "2012-10-17"
-#            Statement:
-#              - Effect: Allow
-#                Action:
-#                  - 's3:Get*'
-#                  - 's3:List*'
-#                  - 's3:PutObject'
-#                Resource: # allow access to the Soulbeat bucket
-#                  - Fn::Sub:
-#                      - "arn:aws:s3:::${SoulbeatBucket}"
-#                      - SoulbeatBucket: !FindInMap ['Environments', !Ref EnvironmentParameter, 'SoulbeatBucket']
-#                  - Fn::Sub:
-#                      - "arn:aws:s3:::${SoulbeatBucket}/*"
-#                      - SoulbeatBucket: !FindInMap ['Environments', !Ref EnvironmentParameter, 'SoulbeatBucket']
       ManagedPolicyArns: [!ImportValue SpaTaskManagedPolicyArn] # You should create a policy in core-infrastructure and import accordingly
       RoleName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-ecs-task-role'
   # Create a task definition to run the application
@@ -104,6 +78,7 @@ Resources:
               Value: !Ref EnvironmentParameter
             - Name: EQUINOX_API_URL
               Value: '{{resolve:ssm:/core/equinox-api-url}}'
+            # DOUBLECHECK PARAMETERS REQUIRED TO USE APM.  APP_NAME, ELASTIC_APM_ENDPOINT, APP_ENV where all required instead of the above in user-access
           Secrets:
             - Name: ELASTIC_APM_SECRET_TOKEN
               ValueFrom: '/ops/elastic/apm_token'
@@ -122,9 +97,9 @@ Resources:
               - Name: 'HTTP_Passwd'
                 ValueFrom: '/ops/elastic/log_password'
           PortMappings:
-            - HostPort: 80
+            - HostPort: !Ref PortParameter
               Protocol: tcp
-              ContainerPort: 80
+              ContainerPort: !Ref PortParameter
           Cpu: 0
           Image: !Ref ContainerImageParameter
           Essential: true
@@ -172,10 +147,10 @@ Resources:
       NetworkConfiguration:
         AwsvpcConfiguration:
           AssignPublicIp: DISABLED
-          SecurityGroups: [!ImportValue SpaHypergateAlbSgId]  # We should create a new daytune/sp/brass security group
+          SecurityGroups: [!Ref ServiceSecurityGroup]  # We should create a new daytune/sp/brass security group
           Subnets: !Split [',', !ImportValue PrivateSubnetIds]
       LoadBalancers:
-        - ContainerPort: 80
+        - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
           TargetGroupArn: !Ref ServiceTargetGroup
   ServiceTargetGroup:
@@ -183,16 +158,19 @@ Resources:
     Properties:
       HealthCheckEnabled: true
       HealthCheckIntervalSeconds: 30
-      HealthCheckPort: '80'
-      HealthCheckProtocol: TCP
-      #HealthCheckPath: '/user-access-service/v1/version'
+      HealthCheckPort: !Ref PortParameter
+      HealthCheckProtocol: HTTP
+      HealthCheckPath: '/v1/version'  # THIS SHOULD BE UPDATED
       HealthyThresholdCount: 2
       Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
-      Port: 80
-      Protocol: TCP
+      Port: !Ref PortParameter
+      Protocol: HTTP
+      ProtocolVersion: HTTP1      
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: '120'
+      Matcher:
+        HttpCode: '200'  
       TargetType: ip
       UnhealthyThresholdCount: 2
       VpcId: !ImportValue VpcVpcId
@@ -205,9 +183,61 @@ Resources:
       Conditions:
         - Field: path-pattern
           Values: 
-            - '/useraccess/*'
-      ListenerArn: !ImportValue SpaHypergateListenerHttps
+            - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
+      ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
       Priority: 10
+  ServiceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName:  !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      GroupDescription: !Sub 'Group used by ${ServiceNameParameter} Service'
+      VpcId: !ImportValue VpcVpcId
+      SecurityGroupIngress:
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from alb
+          SourceSecurityGroupId: !ImportValue SpaHypergateAlbSgId
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [2, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from office subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from office subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+      SecurityGroupEgress:
+        - CidrIp: '0.0.0.0/0'
+          IpProtocol: '-1'
+          FromPort: 0
+          ToPort: 0 
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
