@@ -20,7 +20,7 @@ import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 import ClientPreferences from "./preferences";
-import AddNewClient from "@pages/client/dialog/addNewClient"
+import AddNewClient from "@pages/client/dialog/addNewClient";
 const Client = (props) => {
   const [activeTab, setActiveTab] = useState(1);
   const [clientDialogopen, setClientDialogopen] = useState(false);
@@ -37,7 +37,7 @@ const Client = (props) => {
 
   const dialogHandleClose = () => {
     setClientDialogopen(!clientDialogopen);
-    console.log('called');
+    console.log("called");
   };
 
   const saveAddOnsData = (data) => {
@@ -50,7 +50,7 @@ const Client = (props) => {
 
   useEffect(() => {
     const onClickMethod = () => {
-      setClientDialogopen(true)
+      setClientDialogopen(true);
     };
     const btnAttr = {
       title: "Add New Client",
@@ -124,7 +124,7 @@ const Client = (props) => {
         </Paper>
       </Box>
       <ClientTable></ClientTable>
-      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose}/>
+      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );
 };

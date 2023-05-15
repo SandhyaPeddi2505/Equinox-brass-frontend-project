@@ -285,6 +285,11 @@ export const TECHNICIANS = {
   }
 };
 
+export const SERVICE_PACKAGE = {
+  getServicePackage: () => {
+    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  }
+};
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
   preferences: (prefID) =>

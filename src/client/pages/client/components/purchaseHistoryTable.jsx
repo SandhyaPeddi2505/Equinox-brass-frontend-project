@@ -21,6 +21,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import DataDetailsComponent from "./dataDetailsComponent";
 
 function createData(Items, Date, Location, TotalAmount, Quantity, Type) {
   return {
