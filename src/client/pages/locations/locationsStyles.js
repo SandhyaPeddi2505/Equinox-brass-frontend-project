@@ -15,5 +15,9 @@ export const styleData = {
     fontSize: "12px",
     fontWeight: "400",
     color: (theme) => theme.palette.dark.main
+  },
+  actionButtonGroup: {
+    displayt: "flex",
+    justifyContent: "right"
   }
 };

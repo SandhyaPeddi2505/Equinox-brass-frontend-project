@@ -13,8 +13,8 @@ import {
   TextField
 } from "@mui/material";
 
+import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
-import ServiceStyles from "../ClientStyleConstants";
 
 function createData(name, ClientName, DefaultLocation, Email, LastVisit, Status) {
   return { name, ClientName, DefaultLocation, Email, LastVisit, Status };
@@ -27,7 +27,7 @@ const rows = [
     "Dallas Market Place",
     "emmatayor@gmail.com",
     "04/30/2023 | Dallas Market Place",
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "803201",
@@ -35,7 +35,7 @@ const rows = [
     "Dallas Market Place",
     "kw321@microsoft.com",
     "04/21/2023 | Dallas Market Place",
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "803201",
@@ -43,7 +43,7 @@ const rows = [
     "Dallas Market Place",
     "manderson@ymail.com",
     "04/11/2023 | Dallas Market Place",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "803201",
@@ -51,7 +51,7 @@ const rows = [
     "Princeton",
     "john93@protonmail.com",
     "03/28/2023 | Princeton",
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "803201",
@@ -59,7 +59,7 @@ const rows = [
     "Princeton",
     "letyor@gmail.com",
     "02/20/2023 | Highland Park",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "803201",
@@ -67,7 +67,7 @@ const rows = [
     "Princeton",
     "josephr@gmail.com",
     "03/28/2023 | Princeton",
-    <Chip label="MEMBER" sx={ServiceStyles().memberChip}></Chip>
+    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
   ),
   createData(
     "803201",
@@ -75,7 +75,7 @@ const rows = [
     "Highland Park Dallas",
     "clarke@protonmail.com",
     "03/28/2023 | Princeton",
-    <Chip label="NON MEMBER" sx={ServiceStyles().nonMemberChip}></Chip>
+    <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
   ),
   createData(
     "803201",
@@ -83,7 +83,7 @@ const rows = [
     "Highland Park Dallas",
     "lucy3m@gmail.com",
     "02/20/2023 | Highland Park",
-    <Chip label="EXPIRED" sx={ServiceStyles().expiredChip}></Chip>
+    <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip>
   )
 ];
 
@@ -91,9 +91,9 @@ export default function ClientTable() {
   return (
     <Box>
       <TextField
-        size="medium"
+        size="small"
         sx={{ mb: 2, mt: 4, ml: 5, width: "299px" }}
-        label="Search Practitioner Name"
+        label="Search Client"
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -106,22 +106,22 @@ export default function ClientTable() {
         <Table sx={{ minWidth: 500, ml: 3 }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Client ID
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Client Name
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Default Location
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Email
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Last Visit
               </TableCell>
-              <TableCell align="left" sx={ServiceStyles().tableHead}>
+              <TableCell align="left" sx={ClientStyles().tableHead}>
                 Status
               </TableCell>
             </TableRow>
@@ -129,22 +129,22 @@ export default function ClientTable() {
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.name} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-                <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+                <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
                   {row.name}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableBody}>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
                   {row.ClientName}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableBody}>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
                   {row.DefaultLocation}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableBody}>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
                   {row.Email}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableBody}>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
                   {row.LastVisit}
                 </TableCell>
-                <TableCell align="left" sx={ServiceStyles().tableBody}>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
                   {row.Status}
                 </TableCell>
               </TableRow>

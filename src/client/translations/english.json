@@ -56,6 +56,7 @@
   "ADD_LOCATION": "Add Location",
   "EDIT_LOCATION": "Edit Location",
   "LOCATION_DETAILS": "Location Details",
+ "PREFERENCE":"Preference",
   "SERVICE_GROUP_NAME": "Service Group Name",
   "SELECT_GROUP_ICON": "Select Group Icon",
   "ADD_NEW_SERVICE_GROUP": "Add New Service Group",
@@ -88,6 +89,7 @@
   "SERVICE_CREATED": "Service created Successfully",
   "LOCATION_SUCCESS_MESSAGE": "Record edited Successfully !",
   "LOCATION_ERROR_MESSAGE": "Error something went wrong.",
+  "ADD_NEW_ROLE_SUCCESS_MESSAGE":"Role Registered Successfully!",
   "BACK": "Back",
   "PROCEED": "Proceed",
   "DETAILS": "Details",
@@ -139,5 +141,7 @@
   "REGULAR": "Regular",
   "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
-  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time"
+  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+  "ADD_PREF": "Add Preference",
+  "PRACTITIONER_PREFS": "Practitioner Preferences"
 }

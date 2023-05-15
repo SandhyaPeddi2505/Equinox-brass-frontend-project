@@ -1,29 +1,32 @@
 import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Button,
   Dialog,
-  Grid,
-  Paper,
   DialogActions,
   DialogContent,
-  Typography,
+  FormControl,
+  Grid,
+  IconButton,
   InputLabel,
   MenuItem,
-  FormControl,
+  Paper,
   Select,
-  IconButton
+  TextField,
+  Typography
 } from "@mui/material";
-import { showSnackBar } from "@redux/slices/global";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage, REGEX, REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
-import TextFieldInput from "@components/textField";
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, successMessage, REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
+import { styleData } from "../locationsStyles";
 import DialogTitle from "@mui/material/DialogTitle";
+import JEditor from "@components/RichEditor/JEditor";
+import TextFieldInput from "@components/textField";
 
-import { updateLocation, countryList, stateList, cityList, locationsList } from "@redux/slices/locations.slice";
-import { useForm, Controller } from "react-hook-form";
 import MUIRichTextEditor from "mui-rte";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
   // LOCALIZATION
@@ -31,42 +34,51 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const listCountries = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
-  const listStates = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
-  const listCities = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
 
   const [isLoading, setLoading] = useState(false);
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
+  const [listStates, setListStates] = useState("");
+  const [listCities, setListCities] = useState("");
   const [city, setCity] = useState([]);
   const [isRte, setRte] = useState(false);
   const [muiInput, setMUIInput] = useState("");
 
   // TO EDIT COUNTRY,STATE AND CITY
+  const items = JSON.parse(localStorage.getItem("app_meta"));
+
+  useEffect(() => {
+    handleCountryChange({ target: { value: data.country } });
+    handleStateChange({ target: { value: data.state } });
+  }, [data, listStates]);
+
+  // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
-    dispatch(stateList(event.target.value));
-    dispatch(cityList(0));
+    const selectedCountry = items.countries[event.target.value];
+    if (selectedCountry) {
+      const listStates = selectedCountry.states;
+      setListStates(listStates);
+    }
   };
 
   const handleStateChange = (event) => {
     setStateId(event.target.value);
-    dispatch(cityList(event.target.value));
+    const selectedState = listStates[event.target.value];
+    if (selectedState) {
+      const listCities = selectedState.cities;
+      setListCities(listCities);
+    }
   };
 
   const handleCityChange = (event) => {
     setCity(event.target.value);
-    dispatch(cityList(event.target.value));
   };
 
   const handleClose = () => {
     reset();
     onClose();
   };
-
-  const save = (data) => {};
-
-  const myTheme = createTheme({});
 
   // EDIT LOCATION FORM
   const {
@@ -103,14 +115,6 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     }
   });
 
-  useEffect(() => {
-    if (Object.keys(data).length) {
-      dispatch(countryList());
-      dispatch(stateList(data.country));
-      dispatch(cityList(data.state));
-    }
-  }, [data]);
-
   // TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
     data.notes = muiInput;
@@ -145,10 +149,9 @@ const EditLocation = ({ isOpen, onClose, data }) => {
       });
   };
 
-  // MUI RTE
-  const onEditorChange = (event) => {
-    const plainText = event.getCurrentContent().getPlainText();
-    setMUIInput(plainText);
+  // Rich Editor value
+  const onEditorChange = (val) => {
+    setMUIInput(val);
   };
 
   return (
@@ -223,6 +226,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                     name="country"
                     control={control}
                     rules={{ required: "Country Required" }}
+                    defaultValue={data.country}
                     render={({ field: { onChange, value } }) => (
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].COUNTRY}</InputLabel>
@@ -233,21 +237,17 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                             onChange(value);
                             handleCountryChange(value);
                           }}
-                          label="Country Location"
+                          label="Country"
                           labelId="countryLocation"
                         >
-                          {listCountries.countryData
-                            ? listCountries?.countryData.map((getCoun, index) => (
-                                <MenuItem key={index} value={getCoun.id}>
-                                  {" "}
-                                  {getCoun.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(items.countries).map((country) => (
+                            <MenuItem key={country.countryId} value={country.countryId}>
+                              {country.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -255,6 +255,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                     name="state"
                     control={control}
                     rules={{ required: "State Required" }}
+                    defaultValue={data.stateId}
                     render={({ field: { onChange, value } }) => (
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].STATE}</InputLabel>
@@ -268,18 +269,14 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                           label="State Location"
                           labelId="stateLocation"
                         >
-                          {listStates.stateData
-                            ? listStates?.stateData.map((getState, index) => (
-                                <MenuItem key={index} value={getState.id}>
-                                  {" "}
-                                  {getState.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(listStates).map((state) => (
+                            <MenuItem key={state.stateId} value={state.stateId}>
+                              {state.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -287,6 +284,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                     name="city"
                     control={control}
                     rules={{ required: "City Required" }}
+                    defaultValue={data.cityId}
                     render={({ field: { onChange, value } }) => (
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
@@ -300,18 +298,14 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                           label="City Location"
                           labelId="cityLocation"
                         >
-                          {listCities.cityData
-                            ? listCities?.cityData.map((getCity, index) => (
-                                <MenuItem key={index} value={getCity.id}>
-                                  {" "}
-                                  {getCity.name}{" "}
-                                </MenuItem>
-                              ))
-                            : null}
+                          {Object.values(listCities).map((city) => (
+                            <MenuItem key={city.cityId} value={city.cityId}>
+                              {city.name}
+                            </MenuItem>
+                          ))}
                         </Select>
                       </FormControl>
                     )}
-                    defaultValue=""
                   />
                 </Grid>
                 <Grid item lg={3}>
@@ -344,22 +338,11 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                 </Grid>
                 <Grid item lg={6}></Grid>
                 <Grid item lg={12}>
-                  <ThemeProvider theme={myTheme}>
-                    <MUIRichTextEditor
-                      onChange={onEditorChange}
-                      defaultValue={JSON.stringify({
-                        blocks: [{ text: data && Object.hasOwn(data, "notes") ? data.notes : null }],
-                        entityMap: {}
-                      })}
-                      label={locales[language].TYPE_HERE}
-                      onSave={save}
-                      inlineToolbar={true}
-                    />
-                  </ThemeProvider>
+                  <JEditor value={data.notes} onChange={onEditorChange} />
                 </Grid>
               </Grid>
             </DialogContent>
-            <DialogActions sx={{ display: "flex", justifyContent: "right" }}>
+            <DialogActions sx={styleData.actionButtonGroup}>
               <Button
                 autoFocus
                 onClick={handleClose}

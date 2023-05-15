@@ -123,7 +123,8 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     selectedServiceListItemButton,
-    tabStyle
+    tabStyle,
+    serviceGroupTab
   };
 };
 
