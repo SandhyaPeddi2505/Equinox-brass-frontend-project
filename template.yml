@@ -39,7 +39,7 @@ Mappings:
       Cpu: 1024
       Memory: 2048
     prod:
-      DomainName: brass.develop.spa.equinox.com
+      DomainName: brass.spa.equinox.com
       MinCount: 10 # for now, do not scale-in production until further testing is completed
       DesiredCount: 10 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 20 # times. this is set to scale up if necessary, but scale back down slowly
