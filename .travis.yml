@@ -1,6 +1,7 @@
 import:
   - equinox-platformx/cloud-travis-ci:imports/core.yml
   - equinox-platformx/cloud-travis-ci:imports/aws-sts-keys.yml
+  - equinox-platformx/cloud-travis-ci:imports/aws-cli-install.yml
   - equinox-platformx/cloud-travis-ci:imports/ssh-private-key.yml
   - equinox-platformx/cloud-travis-ci:imports/docker-login.yml
 env:
