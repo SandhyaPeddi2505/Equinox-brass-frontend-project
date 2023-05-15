@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Dialog,
@@ -5,32 +6,30 @@ import {
   DialogContent,
   FormControl,
   Grid,
-  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
-  TextField,
   Typography
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, successMessage } from "@config/app-config";
-import React, { useEffect, useState } from "react";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-
+import { Controller, useForm } from "react-hook-form";
+import { REGEX, errorMessage, successMessage, REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
+import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
+import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
-import { showSnackBar } from "@redux/slices/global";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
-  //LOCALIZATION
+  // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  
+
+  const dispatch = useDispatch();
+
   const [isLoading, setLoading] = useState(false);
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
@@ -40,14 +39,15 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const [isRte, setRte] = useState(false);
   const [muiInput, setMUIInput] = useState("");
 
+  // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
-  const dispatch = useDispatch();
+
   useEffect(() => {
     handleCountryChange({ target: { value: data.country } });
     handleStateChange({ target: { value: data.state } });
   }, [data, listStates]);
 
-  //TO EDIT COUNTRY,STATE AND CITY
+  // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
     const selectedCountry = items.countries[event.target.value];
@@ -75,11 +75,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     onClose();
   };
 
-  const save = (data) => {};
-
-  const myTheme = createTheme({});
-
-  //EDIT LOCATION FORM
+  // EDIT LOCATION FORM
   const {
     handleSubmit,
     control,
@@ -114,7 +110,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     }
   });
 
-  //TO SUBMIT EDITED DATA
+  // TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
     data.notes = muiInput;
     setLoading(true);
@@ -148,7 +144,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
       });
   };
 
-  //Rich Editor value
+  // Rich Editor value
   const onEditorChange = (val) => {
     setMUIInput(val);
   };
@@ -230,6 +226,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].COUNTRY}</InputLabel>
                         <Select
+                          fullWidth
                           value={value}
                           onChange={(value) => {
                             onChange(value);
@@ -258,6 +255,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].STATE}</InputLabel>
                         <Select
+                          fullWidth
                           value={value}
                           onChange={(value) => {
                             onChange(value);
@@ -286,6 +284,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                       <FormControl fullWidth>
                         <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
                         <Select
+                          fullWidth
                           value={value}
                           onChange={(value) => {
                             onChange(value);
@@ -338,7 +337,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                 </Grid>
               </Grid>
             </DialogContent>
-            <DialogActions sx={{ display: "flex", justifyContent: "right" }}>
+            <DialogActions sx={styleData.actionButtonGroup}>
               <Button
                 autoFocus
                 onClick={handleClose}
