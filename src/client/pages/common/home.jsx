@@ -14,7 +14,9 @@ import cancelIcon from "@assets/images/svg/cancel-icon.svg";
 import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
-import { masterList } from "@redux/slices/master.slice";
+import { masterList, masterLocationList } from "@redux/slices/master.slice";
+import { closeSnackBar } from "@redux/slices/global";
+import { constants } from "@config/app-config";
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
   height: 5,
@@ -53,20 +55,53 @@ const BorderLinearProgressPink = styled(LinearProgress)(({ theme }) => ({
   }
 }));
 const Home = () => {
+
   const dispatch = useDispatch();
+
   useEffect(() => {
+
     if (localStorage.getItem("app_meta") === null) {
+
       dispatch(masterList())
+
         .unwrap()
+
         .then((response) => {
           localStorage.setItem("app_meta", JSON.stringify(response));
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    }
-  }, []);
 
+        })
+
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: constants.error,
+              type: "error"
+            })
+          );
+        });
+
+    }
+    dispatch(masterLocationList())
+
+      .unwrap()
+
+      .then((response) => {
+        localStorage.setItem("app_meta_location", JSON.stringify(response));
+
+      })
+
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: constants.error,
+            type: "error"
+          })
+        );
+      });
+
+  }, []);
   return (
     <Grid container spacing={4}>
       <Grid item lg={12} md={12} sm={12} disablePadding>
