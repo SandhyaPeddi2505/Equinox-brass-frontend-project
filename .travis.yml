@@ -29,6 +29,7 @@ before_install:
   - echo -e "@equinox-platformx:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${CI_USER_TOKEN}" > .npmrc
 
 before_script:
+  - chmod 755 scripts/ecs_build_and_deploy.sh
   - touch .env
   - npm test
 deploy:
