@@ -34,7 +34,7 @@ before_script:
   - touch .env
   - npm test
   - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip"
-  - no | unzip -q /tmp/awscliv2.zip -d /tmp 
+  - unzip -q /tmp/awscliv2.zip -d /tmp -n
   - sudo /tmp/aws/install
   - aws s3 cp s3://cloud-travis-ci-731957988369/templates/ecr_repo.yml ./
   - chmod 755 scripts/ecs_build_and_deploy.sh
