@@ -1,26 +1,28 @@
-import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useSelector, useDispatch } from "react-redux";
 import {
+  Box,
   Button,
   Dialog,
   DialogActions,
   DialogContent,
-  Typography,
-  Box,
   DialogTitle,
+  Divider,
   Paper,
-  Divider
+  Typography
 } from "@mui/material";
-import TextFieldInput from "@components/textField";
-import SelectUnselectChips from "@components/selectUnselectChips";
-import CloseIcon from "@mui/icons-material/Close";
-import { isUndefined } from "lodash";
-import { showSnackBar } from "@redux/slices/global";
+import { REGEX, errorMessage } from "@config/app-config";
+import React, { useState } from "react";
 import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
-import { errorMessage, REGEX } from "@config/app-config";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import RolesStyles from "../main/rolesStyleConstants";
+import SelectUnselectChips from "@components/selectUnselectChips";
+import TextFieldInput from "@components/textField";
+import { isUndefined } from "lodash";
 import { locales } from "@translations";
 import RolesStyles from "../main/rolesStyleConstants";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);

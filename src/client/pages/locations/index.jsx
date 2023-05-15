@@ -1,6 +1,6 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Button, Box, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
+import { Box, TextField } from "@mui/material";
+import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -41,7 +41,6 @@ const Locations = () => {
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
-  const [value, setValue] = useState("");
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
 
@@ -191,7 +190,7 @@ const Locations = () => {
 
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "end" }}>
+      <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
           placeholder="Search"
