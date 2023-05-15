@@ -29,6 +29,12 @@ Parameters:
 Mappings:
   # Define environment specific values here
   Environments:
+    dev:
+      DomainName: test-brass.equinox.com
+    stag:
+      DomainName: stag-brass.equinox.co
+    prod:
+      DomainName: brass.equinox.com
     develop:
       MinCount: 1
       DesiredCount: 1
@@ -88,16 +94,8 @@ Resources:
       ExecutionRoleArn: !ImportValue SpaEcsTaskExecutionRoleArn 
       ContainerDefinitions:
         - Environment:
-            - Name: DB_NAME
-              Value: !Sub 'px_spa_${ServiceNameParameter}' # This should be updated with your db name
             - Name: ECS_ENV
               Value: !Ref EnvironmentParameter
-            - Name: DB_USERNAME
-              Value: !Ref 'DbMasterUsernameParam'
-            - Name: DB_READ_HOST                   # Uncomment this once the parameters are created in core-infrastructure
-              Value: !Ref 'DbReadHostParam'
-            - Name: DB_WRITE_HOST                  # Uncomment this once the parameters are created in core-infrastructure
-              Value: !Ref 'DbWriteHostParam'
             - Name: ELASTIC_APM_SERVER_URL
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             - Name: ELASTIC_APM_ACTIVE
@@ -106,11 +104,7 @@ Resources:
               Value: !Ref EnvironmentParameter
             - Name: EQUINOX_API_URL
               Value: '{{resolve:ssm:/core/equinox-api-url}}'
-            - Name: HYPERGATE_SERVICES_2_BASE_URL
-              Value: '{{resolve:ssm:/core/hypergate-services-2-base-url}}'
           Secrets:
-            - Name: DB_PASSWORD
-              ValueFrom: '/core/db-password'
             - Name: ELASTIC_APM_SECRET_TOKEN
               ValueFrom: '/ops/elastic/apm_token'
           LogConfiguration:
