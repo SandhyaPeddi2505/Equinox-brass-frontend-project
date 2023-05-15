@@ -1,177 +1,318 @@
-Transform: 'AWS::Serverless-2016-10-31'
-AWSTemplateFormatVersion: "2010-09-09"
-Description: Creates a static website in AWS, served with Cloudfront
-
+AWSTemplateFormatVersion: 2010-09-09
+Transform: AWS::Serverless-2016-10-31
+Description: brass-frontend 
+# Should everything be spa or brass or daytune?  We should probably be consistent with naming conventions.
+# Should we make everything px-brass or px-spa or just brass- or spa- instead of px-core?
 Parameters:
+  ContainerImageParameter:
+    Description: The container image to deploy
+    Type: String
   EnvironmentParameter:
+    Description: Environment type (dev, stage, prod)
     Type: String
-  VersionParameter:
+    MinLength: '1'
+    MaxLength: '10'
+    ConstraintDescription: must be between 1 and 10 characters.
+  ServiceNameParameter:
+    Description: Service Name (ie. rewards, devices, programs, etc)
     Type: String
-
+    Default: frontend
+  DbMasterUsernameParam:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /core/db-master-username
+  DbReadHostParam:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /spa/spa-db-read-host # This should be created as a parameter in core-infrastructure.
+  DbWriteHostParam:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /spa/spa-db-write-host # This should be created as a parameter in core-infrastructure.
 Mappings:
   # Define environment specific values here
   Environments:
     dev:
       DomainName: test-brass.equinox.com
     stag:
-      DomainName: stag-brass.equinox.com
+      DomainName: stag-brass.equinox.co
     prod:
       DomainName: brass.equinox.com
-
+    develop:
+      MinCount: 1
+      DesiredCount: 1
+      MaxCount: 4
+      Cpu: 256
+      Memory: 512
+    staging:
+      MinCount: 1
+      DesiredCount: 2
+      MaxCount: 8
+      Cpu: 1024
+      Memory: 2048
+    prod:
+      MinCount: 10 # for now, do not scale-in production until further testing is completed
+      DesiredCount: 10 # the desired count during peak times, will be set to this when service is updated and during peak
+      MaxCount: 20 # times. this is set to scale up if necessary, but scale back down slowly
+      Cpu: 1024
+      Memory: 2048
 Resources:
-  # Serves webapp
-  WebBucket:
-    Type: AWS::S3::Bucket
-    DeletionPolicy: Retain
+  
+  # Create a role for the ECS Task
+  EcsTaskRole:
+    Type: AWS::IAM::Role
     Properties:
-      AccessControl: Private
-      BucketName: !Sub 'brass-frontend-${AWS::AccountId}-${AWS::Region}'
-      PublicAccessBlockConfiguration:
-        BlockPublicAcls: 'True'
-        BlockPublicPolicy: 'True'
-        IgnorePublicAcls: 'True'
-        RestrictPublicBuckets: 'True'
-
-  # Allow public to read the bucket
-  WebBucketPolicy:
-   Type: AWS::S3::BucketPolicy
-   Properties:
-     Bucket: !Ref WebBucket
-     PolicyDocument:
-       Version: '2012-10-17'
-       Statement:
-         - Effect: Allow
-           Action: s3:GetObject
-           Principal:
-             CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
-           Resource: !Sub '${WebBucket.Arn}/*'
-
-  # Logging bucket for CloudFront access logs
-  LoggingBucket:
-    Type: AWS::S3::Bucket
-    DeletionPolicy: Retain
+      AssumeRolePolicyDocument:
+        Version: '2008-10-17'
+        Statement:
+          - Sid: ''
+            Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+# This policy does not make sense for this service, but you may need to have a policy so this is left in and commented out once you determine your requirements.            
+#      Policies:
+#        - PolicyName: root
+#          PolicyDocument:
+#            Version: "2012-10-17"
+#            Statement:
+#              - Effect: Allow
+#                Action:
+#                  - 's3:Get*'
+#                  - 's3:List*'
+#                  - 's3:PutObject'
+#                Resource: # allow access to the Soulbeat bucket
+#                  - Fn::Sub:
+#                      - "arn:aws:s3:::${SoulbeatBucket}"
+#                      - SoulbeatBucket: !FindInMap ['Environments', !Ref EnvironmentParameter, 'SoulbeatBucket']
+#                  - Fn::Sub:
+#                      - "arn:aws:s3:::${SoulbeatBucket}/*"
+#                      - SoulbeatBucket: !FindInMap ['Environments', !Ref EnvironmentParameter, 'SoulbeatBucket']
+      ManagedPolicyArns: [!ImportValue SpaTaskManagedPolicyArn] # You should create a policy in core-infrastructure and import accordingly
+      RoleName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-ecs-task-role'
+  # Create a task definition to run the application
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
     Properties:
-      AccessControl: Private
-      BucketName: !Sub 'brass-frontend-access-logs-${AWS::AccountId}-${AWS::Region}'
-      PublicAccessBlockConfiguration:
-        BlockPublicAcls: 'True'
-        BlockPublicPolicy: 'True'
-        IgnorePublicAcls: 'True'
-        RestrictPublicBuckets: 'True'
-
-  # Create a role for the lambda to run as
-  IndexPageRewriteFunctionRole:
-   Type: AWS::IAM::Role
-   Properties:
-     AssumeRolePolicyDocument:
-       Version: '2012-10-17'
-       Statement:
-         - Effect: 'Allow'
-           Principal:
-             Service:
-               - edgelambda.amazonaws.com
-               - lambda.amazonaws.com
-           Action:
-             - 'sts:AssumeRole'
-     ManagedPolicyArns:
-       - arn:aws:iam::aws:policy/AdministratorAccess
-
- # Create a lambda function to rewrite requests for directories
-  IndexPageRewriteFunction:
-   Type: AWS::Serverless::Function
-   Properties:
-     Runtime: python3.7
-     Handler: directory_rewrite.handler
-     CodeUri: ./lambda
-     Role: !GetAtt IndexPageRewriteFunctionRole.Arn
-     AutoPublishAlias: latest
-
- # Create an origin access identity for accessing the web bucket
-  CloudFrontOriginAccessIdentity:
-   Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
-   Properties:
-     CloudFrontOriginAccessIdentityConfig:
-       Comment: 'Allow CloudFront to access S3 bucket'
-
- # CloudFront distribution serves content from S3 bucket
-  CloudFrontDistribution:
-   Type: AWS::CloudFront::Distribution
-   DependsOn:
-     - WebBucketPolicy
-     - LoggingBucket
-   Properties:
-     DistributionConfig:
-       Origins:
-         - DomainName: !Sub '${WebBucket}.s3.amazonaws.com'
-           OriginPath: !Sub '/${VersionParameter}'
-           Id: S3Origin
-           S3OriginConfig:
-             OriginAccessIdentity: !Sub 'origin-access-identity/cloudfront/${CloudFrontOriginAccessIdentity}'
-       Enabled: 'true'
-       DefaultRootObject: index.html
-       HttpVersion: http2
-       Logging:
-         IncludeCookies: 'false'
-         Bucket: !Sub '${LoggingBucket}.s3.amazonaws.com'
-         Prefix: cloudfront
-       Aliases:
-         - !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
-       DefaultCacheBehavior:
-         AllowedMethods:
-           - GET
-           - HEAD
-           - OPTIONS
-         Compress: 'True'
-         DefaultTTL: 31536000
-         LambdaFunctionAssociations:
-           - EventType: origin-request
-             LambdaFunctionARN: !Ref IndexPageRewriteFunction.Version
-         TargetOriginId: S3Origin
-         ForwardedValues:
-           QueryString: 'false'
-           Cookies:
-             Forward: none
-         ViewerProtocolPolicy: redirect-to-https
-       PriceClass: PriceClass_All
-       ViewerCertificate:
-         AcmCertificateArn: !ImportValue SecondaryAcmCertificateArn
-         SslSupportMethod: sni-only
-         MinimumProtocolVersion: TLSv1.2_2019
-      # To be used with single-page application routers
-       CustomErrorResponses:
-        - ErrorCode: '404'
-          ResponsePagePath: "/index.html"
-          ResponseCode: '200'
-          ErrorCachingMinTTL: '0'
-        - ErrorCode: '403'
-          ResponsePagePath: "/index.html"
-          ResponseCode: '200'
-          ErrorCachingMinTTL: '0'
-
- # Root A Record points to CloudFront distribution
-  DnsRootARecord:
-   Type: AWS::Route53::RecordSet
-   Properties:
-     HostedZoneId: !ImportValue SecondaryHostedZoneId
-     Name: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
-     Type: A
-     Failover: SECONDARY
-     SetIdentifier: CLOUDFRONT
-     AliasTarget:
-       DNSName: !GetAtt CloudFrontDistribution.DomainName
-       HostedZoneId: Z2FDTNDATAQYW2
-       EvaluateTargetHealth: 'True'
-
-Outputs:
-
-  DistributionId:
-    Description: 'The ID of the CloudFront distribution'
-    Value: !Ref CloudFrontDistribution
-
-  WebsiteBucketName:
-    Description: 'The name of the bucket for publishing the website'
-    Value: !Ref WebBucket
-
-  WebsiteLink:
-    Description: 'Link to the Cloudfront Distribution'
-    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+      ExecutionRoleArn: !ImportValue SpaEcsTaskExecutionRoleArn 
+      ContainerDefinitions:
+        - Environment:
+            - Name: ECS_ENV
+              Value: !Ref EnvironmentParameter
+            - Name: ELASTIC_APM_SERVER_URL
+              Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
+            - Name: ELASTIC_APM_ACTIVE
+              Value: 'true'
+            - Name: ELASTIC_APM_ENVIRONMENT
+              Value: !Ref EnvironmentParameter
+            - Name: EQUINOX_API_URL
+              Value: '{{resolve:ssm:/core/equinox-api-url}}'
+          Secrets:
+            - Name: ELASTIC_APM_SECRET_TOKEN
+              ValueFrom: '/ops/elastic/apm_token'
+          LogConfiguration:
+            LogDriver: awsfirelens
+            Options:
+              Index: '{{resolve:ssm:/ops/elastic/index}}'
+              Name: 'es'
+              Tls: 'On'
+              Tls.Verify: 'Off'
+              Host: '{{resolve:ssm:/ops/elastic/search_host}}'
+              Port: '{{resolve:ssm:/ops/elastic/search_port}}'
+              HTTP_User: '{{resolve:ssm:/ops/elastic/log_user}}'
+              Suppress_Type_Name: 'On'
+            SecretOptions:
+              - Name: 'HTTP_Passwd'
+                ValueFrom: '/ops/elastic/log_password'
+          PortMappings:
+            - HostPort: 80
+              Protocol: tcp
+              ContainerPort: 80
+          Cpu: 0
+          Image: !Ref ContainerImageParameter
+          Essential: true
+          Name: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container'
+        - Name: log_router
+          Image: !ImportValue FluentECRUri
+          Essential: true
+          # Enable the environmental variable to increase the logging level
+          #Environment:
+          #  - Name: FLB_LOG_LEVEL
+          #    Value: debug
+          FirelensConfiguration:
+            Type: fluentbit
+            Options:
+              enable-ecs-log-metadata: 'true'
+              # To customize fluentbit, create a new image with the configuration file and reference it here
+              config-file-type: 'file'
+              config-file-value: '/fluent-bit/configs/parse-json.conf'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-create-group: 'true'
+              awslogs-group: firelens-container
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: firelens
+          Cpu: 0
+      TaskRoleArn: !GetAtt EcsTaskRole.Arn
+      Family: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: !FindInMap ['Environments', !Ref EnvironmentParameter, 'Cpu']
+      Memory: !FindInMap ['Environments', !Ref EnvironmentParameter, 'Memory']
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster: !ImportValue SpaEcsClusterName
+      TaskDefinition: !Ref TaskDefinition
+      DesiredCount: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DesiredCount']
+      LaunchType: FARGATE
+      ServiceName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'
+      HealthCheckGracePeriodSeconds: 60
+      DeploymentConfiguration:
+        MaximumPercent: 250
+        MinimumHealthyPercent: 100
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          SecurityGroups: [!ImportValue SpaHypergateAlbSgId]  # We should create a new daytune/sp/brass security group
+          Subnets: !Split [',', !ImportValue PrivateSubnetIds]
+      LoadBalancers:
+        - ContainerPort: 80
+          ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
+          TargetGroupArn: !Ref ServiceTargetGroup
+  ServiceTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckEnabled: true
+      HealthCheckIntervalSeconds: 30
+      HealthCheckPort: '80'
+      HealthCheckProtocol: TCP
+      #HealthCheckPath: '/user-access-service/v1/version'
+      HealthyThresholdCount: 2
+      Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      Port: 80
+      Protocol: TCP
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: '120'
+      TargetType: ip
+      UnhealthyThresholdCount: 2
+      VpcId: !ImportValue VpcVpcId
+  ListenerRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref ServiceTargetGroup
+      Conditions:
+        - Field: path-pattern
+          Values: 
+            - '/useraccess/*'
+      ListenerArn: !ImportValue SpaHypergateListenerHttps
+      Priority: 10
+# ------------------------------------------------------------------------
+# All API gateway configuration has been removed. Add what is required once you build out your requirements
+#  ------------------------------------------------------------------------
+  # Create role for autoscaling to use to scale the service
+  ServiceScalingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ['application-autoscaling.amazonaws.com']
+            Action: ['sts:AssumeRole']
+      Path: /
+      Policies:
+        - PolicyName: 'service-autoscaling'
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'application-autoscaling:*'
+                  - 'cloudwatch:DescribeAlarms'
+                  - 'cloudwatch:PutMetricAlarm'
+                  - 'ecs:DescribeServices'
+                  - 'ecs:UpdateService'
+                Resource: '*'
+  ServiceScalableTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MinCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MinCount']
+      MaxCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MaxCount']
+      ResourceId: !Sub
+        - 'service/${Cluster}/${Service}'
+        - Cluster: !ImportValue SpaEcsClusterName #This should be a cluster created in core-infrastructure
+          Service: !GetAtt Service.Name
+      RoleARN: !GetAtt 'ServiceScalingRole.Arn'
+      ScalableDimension: ecs:service:DesiredCount
+      # Below is an example of desired count during peak usage times
+      #      ScheduledAction:
+      #        - Schedule: cron(0 11 * * ? *) # scale out at peak UTC
+      #          ScalableTargetAction:
+      #            MinCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DesiredCount']
+      #            MaxCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MaxCount']
+      #        - Schedule: cron(0 15 * * ? *)
+      #          ScalableTargetAction:       # scale in after peak UTC
+      #            MinCapacity: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'MinCount' ]
+      #            MaxCapacity: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'MaxCount' ]
+      ServiceNamespace: ecs
+  ServiceScaleUpPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${ServiceNameParameter}-scale-up'
+      PolicyType: StepScaling
+      ScalingTargetId: !Ref 'ServiceScalableTarget'
+      StepScalingPolicyConfiguration:
+        AdjustmentType: ChangeInCapacity
+        MetricAggregationType: Average
+        Cooldown: 300
+        StepAdjustments:
+          - MetricIntervalLowerBound: 0
+            ScalingAdjustment: 1
+  ServiceScaleUpAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Tracks CPUUtilization and scales up if high
+      AlarmActions: [!Ref 'ServiceScaleUpPolicy']
+      EvaluationPeriods: 2
+      Period: 60
+      Statistic: Average
+      Threshold: 50 # scale out when cpu average is > 50% for 2 mins
+      Namespace: AWS/ECS
+      Dimensions:
+        - Name: ClusterName
+          Value: !ImportValue SpaEcsClusterName # This should be a cluster created in core-infrastructure
+        - Name: ServiceName
+          Value: !GetAtt Service.Name
+      ComparisonOperator: GreaterThanThreshold
+      MetricName: CPUUtilization
+  ServiceScaleDownPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${ServiceNameParameter}-scale-down'
+      PolicyType: StepScaling
+      ScalingTargetId: !Ref 'ServiceScalableTarget'
+      StepScalingPolicyConfiguration:
+        AdjustmentType: ChangeInCapacity
+        MetricAggregationType: Average
+        Cooldown: 600
+        StepAdjustments:
+          - MetricIntervalUpperBound: 0
+            ScalingAdjustment: -1
+  ServiceScaleDownAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Tracks CPUUtilization and scales down if low
+      AlarmActions: [!Ref 'ServiceScaleDownPolicy']
+      EvaluationPeriods: 5
+      Period: 60
+      Statistic: Average
+      Threshold: 15 # scale in when cpu average is < 15% for 5 mins
+      Namespace: AWS/ECS
+      Dimensions:
+        - Name: ClusterName
+          Value: !ImportValue SpaEcsClusterName #This should be a cluster created in core-infrastructure
+        - Name: ServiceName
+          Value: !GetAtt Service.Name
+      ComparisonOperator: LessThanThreshold
+      MetricName: CPUUtilization
