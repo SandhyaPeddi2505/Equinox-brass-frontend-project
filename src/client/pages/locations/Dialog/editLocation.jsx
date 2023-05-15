@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import {
   Button,
   Dialog,
@@ -7,26 +6,22 @@ import {
   DialogContent,
   FormControl,
   Grid,
-  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
-  TextField,
   Typography
 } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, successMessage, REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { showSnackBar } from "@redux/slices/global";
 import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
-import { styleData } from "../locationsStyles";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
-
-import MUIRichTextEditor from "mui-rte";
+import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
-import { showSnackBar } from "@redux/slices/global";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
   // LOCALIZATION
