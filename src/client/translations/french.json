@@ -114,6 +114,7 @@
   "SAVE": "Sauvegarder",
   "AVAILABLE_TIME":"Temps disponible",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
+  "DEFAULT_LOCATION":"Emplacement par défaut",
   "END_TIME_GREATER_START_TIME": "L'heure de fin doit être supérieure à l'heure de début",
   "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
@@ -121,6 +122,14 @@
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
   "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
+  "MEMBERSHIP_AGREEMENT": "Accord d'adhésion",
+  "ACCESS": "Accès",
+  "MEMBERSHIP_DATA": "Données d'adhésion",
+  "PERSONAL_DETAILS": "Détails personnels",
   "ADD_PREF": "Ajouter une préférence",
-  "PRACTITIONER_PREFS": "Préférences du praticien"
+  "PRACTITIONER_PREFS": "Préférences du praticien",
+  "VISA": "Visa",
+  "DONE": "Fait!",
+  "CARD_ON_FILE": "Carte au dossier",
+  "PROFILE_UPDATION": "Les détails du profil ont été mis à jour avec succès"
 }
