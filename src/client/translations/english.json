@@ -126,4 +126,5 @@
   "REGULAR": "Regular",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
   "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+  "REQUIRED_START_END_TIME": "Start time and end Time is required"
 }

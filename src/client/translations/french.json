@@ -108,16 +108,6 @@
   "CLEANUP_TIME_REQUIRED": "Clean Up Time is required",
   "INSTRUCTION_REQUIRED": "Instructions is required",
   "GROUP_REQUIRE": "Group is required",
-  "DAYS":"Jours",
-  "START_TIME": "Heure de début",
-  "END_TIME": "Heure de fin",
-  "ADD_NEW": "Ajouter nouveau",
-  "SELECT_DATE": "Sélectionner une date",
-  "START_DATE": "Date de début",
-  "END_DATE": "Date de fin",
-  "DAY_OFF": "Jour de congé",
-  "ENTER_AVAILABILITY_TIME" : "Entrez le temps de disponibilité",
-  "SAVE": "Sauvegarder",
   "AVAILABLE_TIME":"Temps disponible",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "END_TIME_GREATER_START_TIME": "L'heure de fin doit être supérieure à l'heure de début",
@@ -125,5 +115,6 @@
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
   "PROCEED":"Procéder",
   "EMPLOYEE_ID":"Identifiant de l'employé",
-  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs"
+  "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
+  "REQUIRED_START_END_TIME": "L'heure de début et l'heure de fin sont requises"
 }

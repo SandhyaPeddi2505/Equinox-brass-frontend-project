@@ -1,11 +1,14 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { Button } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
+import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { useDispatch } from "react-redux";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
 import { getDayNameFromDate } from "@utils/date";
+import Typography from "@mui/material/Typography";
 import map from "lodash.map";
 import "./react-big-calendar.css";
 const localizer = momentLocalizer(moment);
@@ -18,6 +21,9 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
   const dispatch = useDispatch();
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const popOverId = open ? "simple-popover" : undefined;
   useEffect(() => {
     return () => {
       dispatch(standardAvailabilityList({ locationId: 1, userId: 1 }))
@@ -40,7 +46,6 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   }, []);
 
   const getScheduleArray = (scheduledObject) => {
-    console.log("scheduledObject ", scheduledObject);
     const locationName = scheduledObject.locationName;
     const scheduledData = map(scheduledObject.availability, (availability, key) => {
       const availabilityDate = availability.date;
@@ -95,10 +100,18 @@ const StandardAvaliablity = ({ locationId, userId }) => {
     },
     [state]
   );
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
   const handleSelectedEvent = (event) => {
     const { id, title, start, end, desc } = event;
+
     console.log("handleSelectedEvent", start);
     console.log("handleSelectedEvent", end);
+
+    setAnchorEl(event.currentTarget);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -109,6 +122,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
     },
     [eventDetails]
   );
+
   return (
     <>
       <DragAndDropCalendar
@@ -130,6 +144,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         selectable
         resizable
       />
+      ;
       <CreateAvailabilityDialog
         isOpen={isOpen}
         onClose={handleDialogCreateOpen}

@@ -7,7 +7,15 @@ import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { createAvailability } from "@redux/slices/standardAvailability.slice.js";
 import sicon from "@assets/images/svg/sicon.svg";
+import micon from "@assets/images/svg/micon.svg";
+import wicon from "@assets/images/svg/wicon.svg";
+import ticon from "@assets/images/svg/ticon.svg";
+import ficon from "@assets/images/svg/ficon.svg";
 import siconselected from "@assets/images/svg/siconselected.svg";
+import miconselected from "@assets/images/svg/miconselected.svg";
+import wiconselected from "@assets/images/svg/wiconselected.svg";
+import ticonselected from "@assets/images/svg/ticonselected.svg";
+import ficonselected from "@assets/images/svg/ficonselected.svg";
 import moment from "moment";
 import find from "lodash.find";
 import map from "lodash.map";
@@ -33,40 +41,40 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     },
     {
       name: dayOfWeek.MONDAY,
-      icon: sicon,
-      iconChecked: siconselected,
+      icon: micon,
+      iconChecked: miconselected,
       readOnly: false,
       isChecked: false,
       date: "05-08-2023"
     },
     {
       name: dayOfWeek.TUESDAY,
-      icon: sicon,
-      iconChecked: siconselected,
+      icon: ticon,
+      iconChecked: ticonselected,
       readOnly: false,
       isChecked: false,
       date: "05-09-2023"
     },
     {
       name: dayOfWeek.WEDNESDAY,
-      icon: sicon,
-      iconChecked: siconselected,
+      icon: wicon,
+      iconChecked: wiconselected,
       readOnly: false,
       isChecked: false,
       date: "05-10-2023"
     },
     {
       name: dayOfWeek.THRUSDAY,
-      icon: sicon,
-      iconChecked: siconselected,
+      icon: ticon,
+      iconChecked: ticonselected,
       readOnly: false,
       isChecked: false,
       date: "05-11-2023"
     },
     {
       name: dayOfWeek.FRIDAY,
-      icon: sicon,
-      iconChecked: siconselected,
+      icon: ficon,
+      iconChecked: ficonselected,
       readOnly: false,
       isChecked: false,
       date: "05-12-2023"
@@ -89,10 +97,10 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
   const validateTimeRange = (inputList) => {
     const validateData = map(inputList, (input, value) => {
       if (input.startTime === "" || input.endTime === "") {
-        return { status: false, message: "Start time and end Time is required" };
+        return { status: false, message: locales[language].REQUIRED_START_END_TIME };
       }
       if (input.endTimeGreater === true) {
-        return { status: false, message: "End time must not be greater then Start Time" };
+        return { status: false, message: locales[language].END_TIME_GREATER_START_TIME };
       }
       return { status: true };
     });
