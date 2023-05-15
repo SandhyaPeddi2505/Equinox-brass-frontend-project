@@ -1,6 +1,3 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useForm } from "react-hook-form";
 import {
   Box,
   Button,
@@ -14,22 +11,26 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
+import { REGEX, errorMessage } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
+import { has, isUndefined } from "lodash";
+import { useDispatch, useSelector } from "react-redux";
+
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import DeleteIcon from "@assets/images/svg/deleteIcon.svg";
 import EditIcon from "@mui/icons-material/Edit";
 import InputAdornment from "@mui/material/InputAdornment";
+import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { emitter } from "@utils/emitter";
-import { errorMessage, REGEX } from "@config/app-config";
-import { isUndefined, has } from "lodash";
 import { getUserPermissions } from "@redux/slices/userPermissions";
-import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
-import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
-import RolesStyles from "./rolesStyleConstants";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -174,7 +175,7 @@ const Roles = () => {
 
   return (
     <>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
@@ -183,11 +184,11 @@ const Roles = () => {
                   {locales[language].ROLES}
                 </Typography>
                 <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
-                  {count}
+                  {count} Roles
                 </Typography>
               </Box>
               <TextField
-                label={locales[language].SEARCH}
+                label="Search Roles"
                 onChange={searchValue}
                 value={value}
                 InputProps={{
@@ -198,14 +199,13 @@ const Roles = () => {
                   )
                 }}
                 fullWidth
+                size="small"
                 id="free-solo-2-demo"
                 sx={RolesStyles().rolesTextField}
               />
             </List>
             {rolesData.length === 0 ? (
-              <Typography sx={{ fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" }}>
-                {locales[language].NO_DATA}
-              </Typography>
+              <Typography sx={RolesStyles().listNoData}>{locales[language].NO_DATA}</Typography>
             ) : (
               rolesData.length &&
               rolesData?.map((role, index) => {
@@ -222,9 +222,12 @@ const Roles = () => {
                         {role.roleName}
                       </ListItemButton>
                     </ListItem>
-                    <ListItem sx={{ justifyContent: "end" }}>
-                      <IconButton onClick={() => openConfirmDialog(role.id)}>
-                        <DeleteOutlinedIcon></DeleteOutlinedIcon>
+                    <ListItem>
+                      <IconButton
+                        onClick={() => openConfirmDialog(role.id)}
+                        sx={{ "&:hover": { backgroundColor: "transparent" } }}
+                      >
+                        <img src={DeleteIcon} />
                       </IconButton>
                     </ListItem>
                   </List>
@@ -248,7 +251,10 @@ const Roles = () => {
                 </Typography>
               </Box>
             )}
-
+            {/* <Typography sx={RolesStyles().subTitle}>Admin</Typography>
+            <Typography sx={RolesStyles().description}>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+            </Typography> */}
             <Box component="div" sx={{ mt: 2, textAlign: "center", display: formInputState ? "block" : "none" }}>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={3}>
@@ -289,7 +295,7 @@ const Roles = () => {
             />
 
             {(formInputState || formChipsState) && (
-              <Toolbar sx={{ justifyContent: "flex-end", mt: 5 }}>
+              <Toolbar sx={{ justifyContent: "flex-end", mt: 45 }}>
                 <Button
                   type="button"
                   variant="outlined"
@@ -297,27 +303,11 @@ const Roles = () => {
                     setFormInputState(false);
                     setFormChipsState(false);
                   }}
-                  sx={{
-                    color: (theme) => theme.palette.button.main,
-                    borderColor: (theme) => theme.palette.button.main,
-                    "&:hover": {
-                      borderColor: (theme) => theme.palette.button.main
-                    }
-                  }}
+                  sx={RolesStyles().cancelButton}
                 >
                   {locales[language].CANCEL}
                 </Button>
-                <Button
-                  onClick={handleSubmit(onSubmit)}
-                  sx={{
-                    ml: 2,
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                >
+                <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
                   {locales[language].SAVE_CHANGES}
                 </Button>
               </Toolbar>

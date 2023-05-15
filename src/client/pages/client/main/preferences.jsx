@@ -3,7 +3,7 @@ import { Box, Button, Grid, IconButton, Paper, Typography } from "@mui/material"
 import ClientStyles from "../ClientStyleConstants";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import HomeIcon from "@assets/images/homeIcon.svg";
+import HomeIcon from "@assets/images/svg/homeIcon.svg";
 import React from "react";
 
 export default function preferences() {

@@ -3,7 +3,7 @@ import { Box, Grid, IconButton, InputAdornment, TextField, Typography } from "@m
 import ClientStyles from "../ClientStyleConstants";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import React from "react";
-import visaIcon from "@assets/images/visa.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
 
 export default function profile() {
   return (
