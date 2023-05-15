@@ -100,6 +100,7 @@ module.exports = {
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",
+    CLIENT_DETAILS: "clientDetails",
     CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {

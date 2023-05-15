@@ -298,5 +298,8 @@ export const CLIENT_HISTORY = {
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
   preferences: (prefID) =>
-    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`
+    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
+  getClientsData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
+  }
 };

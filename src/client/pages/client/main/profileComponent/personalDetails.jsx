@@ -1,0 +1,100 @@
+import React from "react";
+import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
+import moment from "moment";
+import ClientStyles from "../../ClientStyleConstants";
+import { useSelector } from "react-redux";
+import MenuItem from "@mui/material/MenuItem";
+import { locales } from "@translations";
+function personalDetails(props) {
+  const { personalDetails, enableEdit } = props;
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  return (
+    <>
+      <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
+        <Grid item lg={3}>
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].DEFAULT_LOCATION}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.defaultLocation}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PHONE_NUMBER}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.phone}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].ALTERNATE_PHONE}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.alternatePhone}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].EMAIL}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.email}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].ALTERNATE_EMAIL}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.alternateEmail}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].DOB}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format("MM/DD/YYYY") : "--"}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+            {locales[language].GENDER}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.gender}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={3}>
+          <Box sx={{ marginTop: "14px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PERSONAL_ADDRESS}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {personalDetails?.personalAddress}
+            </Typography>
+          </Box>
+        </Grid>
+      </Grid>
+    </>
+  );
+}
+
+export default personalDetails;
