@@ -44,6 +44,12 @@ const ClientStyles = () => {
 
     postition: "absolute"
   };
+
+  const datepickerStyle = {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
+  };
   const parentBoxList = {
     width: "30%",
     marginRight: "24px"
@@ -304,6 +310,7 @@ const ClientStyles = () => {
     dialogTextField,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
+    datepickerStyle,
     addNote,
     profileDataTitle,
     profileDataLabel,

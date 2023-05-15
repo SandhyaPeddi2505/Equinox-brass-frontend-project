@@ -94,8 +94,7 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
-      payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -211,14 +210,6 @@ export const LOCATIONS = {
   }
 };
 
-//MASTER
-export const MASTER = {
-  masterList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/master/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/master`;
-  }
-};
-
 export function getEventTypePath() {
   return process.env.API_EVENT_TYPE;
 }
@@ -253,6 +244,18 @@ export const SERVICES = {
   }
 };
 
+export const MASTER = {
+  masterList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/master/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/master`;
+  }
+};
+export const MASTERDEFAULTLOCATIONS = {
+  masterLocationList: () => {
+    return `${BASE_URI_LOCAL_TEST}/defaultLocations`;
+  }
+};
+
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
@@ -278,7 +281,9 @@ export const TECHNICIANS = {
   },
   getSelectedServices: () => {
     return `${BASE_URI_LOCAL_TEST}/selectedService`;
-  }
+  },
+
+
 };
 
 // CLIENT DETAILS PAGE WITH TABS
