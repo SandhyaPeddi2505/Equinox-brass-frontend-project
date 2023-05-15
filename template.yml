@@ -20,7 +20,7 @@ Parameters:
   PortParameter:
     Description: The TCP Port the service binds to
     Type: String
-    Default: 80
+    Default: 8080
 Mappings:
   # Define environment specific values here
   Environments:
