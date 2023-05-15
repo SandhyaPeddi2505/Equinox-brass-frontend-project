@@ -20,12 +20,12 @@ import { useForm } from "react-hook-form";
 import TextFieldInput from "@components/textField";
 import Icons from "@assets/images/icons";
 import { useSelector, useDispatch } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getServiceGroups, updateServiceGroup, deleteServiceGroup } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
-import { updateServiceGroup } from "@redux/slices/serviceGroup";
+
 import DeleteIcon from "@mui/icons-material/Delete";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import { deleteServiceGroup } from "@redux/slices/serviceGroup";
+
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
@@ -253,12 +253,13 @@ export default function EditServiceGroupDialog(props) {
             </DialogContent>
             <DialogActions>
               <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
-                {locales[language].UPDATE_GROUP}
+                Save
               </Button>
             </DialogActions>
           </form>
         </Paper>
       </Dialog>
+
       <ConfirmDialog open={isOpen} onClose={handleClickClose} onSave={() => handleDelete(delID)}>
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           {locales[language].DELETE_RECORD}

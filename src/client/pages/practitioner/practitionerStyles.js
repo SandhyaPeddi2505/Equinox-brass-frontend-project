@@ -68,9 +68,8 @@ export const styleData = {
     fontWeight: "400",
     alignItems: "center",
     size: "12px",
-    lineHeight: "16px",
     marginTop: "5px",
-    textEdge: "cap"
+    color: (theme) => theme.palette.header.groupText
   },
   checkBoxListTitle: {
     fontWeight: "700",

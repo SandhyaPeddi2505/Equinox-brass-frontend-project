@@ -13,7 +13,7 @@ const addNewUserForm = (props) => {
   const onError = (data) => {};
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
-      <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+      <DialogContent>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
           <Grid item lg={6}>
             <Controller

@@ -1,6 +1,12 @@
 const CommonStyleConstants = () => {
   const gridContainer = { height: "350px", overflow: "auto", mt: 2 };
-  const checkBoxGroupName = { fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" };
+  const checkBoxGroupName = {
+    fontWeight: "700",
+    alignItems: "center",
+    size: "13px",
+    marginBottom: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
   const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
   const stepperStepsColumn = { minWidth: "md", maxWidth: "lg" };
 
@@ -64,7 +70,7 @@ const CommonStyleConstants = () => {
   const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
 
   const groupwiseCheckbox = {
-    borderRadius: 0,
+    borderRadius: "0px",
     color: "#E4E4E4",
     "&.Mui-checked": { color: "#8C71DF" }
   };
@@ -83,8 +89,6 @@ const CommonStyleConstants = () => {
     color: (theme) => theme.palette.chip.contrastText,
     bgcolor: (theme) => theme.palette.chip.background
   };
-
-  
 
   return {
     gridContainer,

@@ -6,6 +6,7 @@ import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 
 import AddNewClient from "@pages/client/dialog/addNewClient"
+import { getServiceDetails } from "@redux/slices/serviceDetails";
 const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const dispatch = useDispatch();
@@ -16,11 +17,20 @@ const Client = (props) => {
 
   const dialogHandleClose = () => {
     setClientDialogopen(!clientDialogopen);
+    console.log("called");
+  };
+
+  const saveAddOnsData = (data) => {
+    dispatch(addServicesData(data));
+  };
+
+  const saveCompleData = (data) => {
+    dispatch(addServicesData(data));
   };
 
   useEffect(() => {
     const onClickMethod = () => {
-      setClientDialogopen(true)
+      setClientDialogopen(true);
     };
     const btnAttr = {
       title: "Add New Client",
@@ -34,7 +44,7 @@ const Client = (props) => {
   return (
     <>
       <ClientTable></ClientTable>
-      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose}/>
+      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );
 };
