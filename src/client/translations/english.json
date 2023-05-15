@@ -139,5 +139,14 @@
   "REGULAR": "Regular",
   "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
-  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time"
+  "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+  "ADD_ONS": "Add - Ons",
+  "ADD_ON_DURATION": "Add - On Duration",
+  "TOTAL_DURATION": "Total Duration",
+  "SERVICE_BALANCE": "SERVICE BALANCE",
+  "PAYMENT_DETAILS": "Payment Details",
+  "EXTRA_DISCOUNT": "Extra Discount",
+  "GRATUITY": "Gratuity",
+  "TAX": "Tax",
+  "GRAND_TOTAL": "Grand Total"
 }
