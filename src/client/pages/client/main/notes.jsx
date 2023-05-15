@@ -8,6 +8,9 @@ import ServiceStyles from "../ClientStyleConstants";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
 const Notes = () => {
+  const onEditorChange = () =>{
+    
+  }
   const save = (data) => {};
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const myTheme = createTheme({});
