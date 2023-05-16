@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
-import Notes from "./main/notes";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
@@ -47,7 +46,6 @@ const Client = (props) => {
     <>
       <ClientTable></ClientTable>
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
-      <Notes />
     </>
   );
 };
