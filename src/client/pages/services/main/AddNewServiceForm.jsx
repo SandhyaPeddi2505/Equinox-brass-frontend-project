@@ -9,6 +9,7 @@ import { locales } from "@translations";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import InputAdornment from "@mui/material/InputAdornment";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import ServiceStyles from "./ServicesStyleConstants";
 
 const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
   const [groupId, setGroupId] = useState(0);
@@ -22,9 +23,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
   return (
     <>
       <Box sx={{ m: 2 }}>
-        <Typography variant="h6" sx={{ marginBottom: "8px" }}>
-          {locales[language].CREATE_SERVICE}
-        </Typography>
+        <Typography sx={ServiceStyles().stepperTitle}>{locales[language].CREATE_SERVICE}</Typography>
         <Divider></Divider>
         <FormGroup>
           <FormControlLabel

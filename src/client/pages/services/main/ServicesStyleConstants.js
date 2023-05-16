@@ -109,9 +109,15 @@ const ServiceStyles = () => {
     paddingTop: "0",
     paddingBottom: "0"
   };
-
+  const stepperTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    marginBottom: "8px"
+  };
   return {
     servicePaper,
+    stepperTitle,
     listItemParentBox,
     listHeaderTypograph,
     serviceListHeaderCountBadge,

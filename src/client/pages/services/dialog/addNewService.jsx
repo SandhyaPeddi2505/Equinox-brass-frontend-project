@@ -1,10 +1,9 @@
 import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
-import { Dialog, Container } from "@mui/material";
+import { Dialog, Container, Typography, Divider, Box } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
-
 import Stepper from "@components/stepper";
 import dialogStyle from "../ServicesStyleConstants";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
@@ -103,6 +102,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].DETAILS,
       renderComponent: (
         <AddNewServiceForm
+          sx={{ margin: "0 32px" }}
           serviceGroup={serviceGroup}
           setLoading={setLoading}
           control={control}
@@ -115,36 +115,49 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       stepCount: 1,
       caption: locales[language].ADDONS,
       renderComponent: (
-        <GroupwiseCheckBoxes
-          sx={{ margin: "0 16px" }}
-          checkBoxData={addOnsData}
-          saveCheckBoxData={saveAddOnsData}
-          type="addOn"
-          currentDataID={3}
-          selectedDataIDs={selectedAddOnsList}
-          register={register}
-          control={control}
-          setValue={setValue}
-          editable={false}
-        />
+        <>
+          <Box sx={{ margin: "0 32px" }}>
+            <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
+              Create Add ons for ‘The ultimate’{" "}
+            </Typography>
+            <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+            <GroupwiseCheckBoxes
+              checkBoxData={addOnsData}
+              saveCheckBoxData={saveAddOnsData}
+              type="addOn"
+              currentDataID={3}
+              selectedDataIDs={selectedAddOnsList}
+              register={register}
+              control={control}
+              setValue={setValue}
+              editable={false}
+            />
+          </Box>
+        </>
       )
     },
     {
       stepCount: 2,
       caption: locales[language].COMPLIMENTRY,
       renderComponent: (
-        <GroupwiseCheckBoxes
-          sx={{ margin: "0 16px" }}
-          checkBoxData={addOnsData}
-          saveCheckBoxData={saveCompleData}
-          type="regular"
-          currentDataID={3}
-          selectedDataIDs={selectedComplList}
-          register={register}
-          control={control}
-          setValue={setValue}
-          editable={false}
-        />
+        <Box sx={{ margin: "0 32px" }}>
+          <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
+            Create Complimentary Service for ‘The ultimate’{" "}
+          </Typography>
+          <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+          <GroupwiseCheckBoxes
+            sx={{ margin: "0 16px" }}
+            checkBoxData={addOnsData}
+            saveCheckBoxData={saveCompleData}
+            type="regular"
+            currentDataID={3}
+            selectedDataIDs={selectedComplList}
+            register={register}
+            control={control}
+            setValue={setValue}
+            editable={false}
+          />
+        </Box>
       )
     },
     {

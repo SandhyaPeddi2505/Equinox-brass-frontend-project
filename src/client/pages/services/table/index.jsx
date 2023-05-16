@@ -466,9 +466,9 @@ const LocationGridTable = (props) => {
 
           renderCell: (params) => {
             return (
-              <Box>
+              <>
                 {params.row.id === rowDetails?.id && editCheck ? (
-                  <Box>
+                  <>
                     <TextField
                       onChange={(e) => handlePriceChange(e)}
                       id="outlined-basic"
@@ -477,14 +477,14 @@ const LocationGridTable = (props) => {
                       variant="outlined"
                       type="tel"
                     />
-                  </Box>
+                  </>
                 ) : (
                   <Box>
-                    <AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>
+                    <AttachMoneyIcon size="inherit" sx={{ fontSize: "inherit" }}></AttachMoneyIcon>
                     {params.row.price}
                   </Box>
                 )}
-              </Box>
+              </>
             );
           }
         }
