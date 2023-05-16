@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import Stepper from "@components/stepper";
-import dialogStyle from "../ServicesStyleConstants";
+import ServiceStyles from "../ServicesStyleConstants";
 import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
@@ -172,12 +172,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       <Dialog
         open={open}
         loading={isLoading}
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        maxWidth={ServiceStyles().dialogBoxMaxWidth}
         onClose={handleClose}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
+        PaperProps={ServiceStyles().dialogBoxPaperProps}
         fullWidth
       >
-        <Container fixed>
+        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
