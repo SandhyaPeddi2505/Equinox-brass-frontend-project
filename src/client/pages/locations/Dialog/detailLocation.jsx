@@ -23,23 +23,20 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
     onClose();
   };
 
+  // Accessing the country name, state name and city name
   useEffect(() => {
     if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
-      // Accessing the country name
+      
       const country = items.countries[desiredCountryId].name;
       setCountry(country);
 
-      // Accessing the state name
       const state = items.countries[desiredCountryId].states[desiredStateId].name;
       setState(state);
 
-      // Accessing the city name
       const city = items.countries[desiredCountryId].states[desiredStateId].cities[desiredCityId].name;
       setCity(city);
     }
   }, [desiredCountryId, desiredStateId, desiredCityId]);
-
-  const myTheme = createTheme({});
 
   return (
     <div>
@@ -140,7 +137,6 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                   {locales[language].NOTES}
                 </Typography>
                 <div dangerouslySetInnerHTML={{ __html: data.notes }} />
-                {/* <Typography  sx={styleData.detailData}>{data?.notes ? data.notes : "--"}</Typography> */}
               </Grid>
             </Grid>
           </DialogContent>

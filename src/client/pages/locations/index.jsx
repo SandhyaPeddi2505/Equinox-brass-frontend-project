@@ -1,5 +1,5 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Box, TextField, CircularProgress } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -73,17 +73,10 @@ const Locations = () => {
   };
   const viewDetails = (event) => {
     if (event.field !== "actions") {
-      console.log("event", event);
       setRowRecord(event.row);
       setDetailOpen(true);
     }
   };
-  // TO CLICK ANY CELL TO OPEN DETAILS
-  const handleCellClick = (rowData) => {
-    handleDialogDetailOpen();
-    setLocationRowRecord(rowData);
-  };
-
   // SEARCH LOCATION
   const searchValue = (event) => {
     const searchVal = event.target.value;
@@ -219,7 +212,7 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table labelRowsPerPage={"Per"} rows={listData.data} rowClickAction={viewDetails} columns={columns} />
+          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} />

@@ -1,4 +1,3 @@
-import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import {
   Button,
   Dialog,
@@ -11,15 +10,13 @@ import {
   MenuItem,
   Paper,
   Select,
-  TextField,
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
-import { REGEX, errorMessage, successMessage } from "@config/app-config";
+import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { cityList, countryList, createLocation, locationsList, stateList } from "@redux/slices/locations.slice";
+import { createLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import DialogTitle from "@mui/material/DialogTitle";
@@ -31,7 +28,7 @@ import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 
 //TO ADD NEW LOCATION
-const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
+const AddLocation = ({ isOpen, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -44,7 +41,13 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
           localStorage.setItem("app_meta", JSON.stringify(response));
         })
         .catch((err) => {
-          console.log(err);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
         });
     }
   }, []);
@@ -87,10 +90,6 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
     onClose();
   };
 
-  const save = (data) => {};
-
-  const myTheme = createTheme({});
-
   //ADD NEW LOCATION FORM
   const {
     handleSubmit,
@@ -107,7 +106,8 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
       state: "",
       city: "",
       code: "",
-      zip: ""
+      zip: "",
+      notes: ""
     }
   });
 
@@ -147,7 +147,7 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
 
   //Rich Editor value
   const onEditorChange = (val) => {
-    setMUIInput(event);
+    setMUIInput(val);
   };
 
   return (
@@ -175,7 +175,7 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
                 top: "35px",
                 color: (theme) => theme.palette.grey[500]
               }}
-              onClick={closeRowDialog}
+              onClick={() => onClose()}
             >
               <CloseIcon />
             </IconButton>
@@ -357,7 +357,7 @@ const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
                 </Grid>
                 {isRte && (
                   <Grid item lg={12} mt={2}>
-                    <JEditor value={""} onChange={onEditorChange} />
+                    <JEditor id="notes" control={control} value={""} onChange={onEditorChange} />
                   </Grid>
                 )}
               </Grid>

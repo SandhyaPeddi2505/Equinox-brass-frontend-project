@@ -25,7 +25,7 @@ import TextFieldInput from "@components/textField";
 import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 
-const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
+const EditLocation = ({ isOpen, onClose, data }) => {
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,8 +36,8 @@ const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
   const [listStates, setListStates] = useState("");
-  const [listCities, setListCities] = useState("");
-  const [city, setCity] = useState([]);
+  const [listCities, setListCities] = useState([]);
+  const [city, setCity] = useState("");
   const [muiInput, setMUIInput] = useState("");
 
   // TO EDIT COUNTRY,STATE AND CITY
@@ -45,8 +45,15 @@ const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
 
   useEffect(() => {
     handleCountryChange({ target: { value: data.country } });
+  }, [data]);
+
+  useEffect(() => {
     handleStateChange({ target: { value: data.state } });
   }, [data, listStates]);
+
+  useEffect(() => {
+    handleCityChange({ target: { value: data.city } });
+  }, [data]);
 
   // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
@@ -54,7 +61,7 @@ const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
-      // setListStates(listStates);
+      setListStates(listStates);
     }
   };
 
@@ -175,7 +182,7 @@ const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
                 top: "35px",
                 color: (theme) => theme.palette.grey[500]
               }}
-              onClick={closeRowDialog}
+              onClick={() => onClose()}
             >
               <CloseIcon />
             </IconButton>

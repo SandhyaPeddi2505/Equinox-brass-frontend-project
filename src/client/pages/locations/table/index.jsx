@@ -82,7 +82,6 @@ const PractitionerGridTable = (props) => {
     );
   };
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
-  const handleSearchValue = (event) => {};
   return (
     <>
       <Box component="div" sx={{ height: 400, width: "100%" }}>
@@ -105,8 +104,8 @@ const PractitionerGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-          hideFooter={true}
-          hideFooterPagination={true}
+          hideFooter={false}
+          hideFooterPagination={false}
           disableRowSelectionOnClick
           onCellClick={rowClickAction}
           columnVisibilityModel={columnVisibilityModel}
