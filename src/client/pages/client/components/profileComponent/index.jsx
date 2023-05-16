@@ -6,15 +6,18 @@ import { REGEX, errorMessage, genders, successMessage } from "@config/app-config
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { locales } from "@translations";
+import moment from "moment";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import ServiceStyles from "../../ClientStyleConstants";
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
+import { getDateTime, getDateUtc } from "@utils/date";
 export default function profile() {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -25,12 +28,13 @@ export default function profile() {
   const [showModal, setShowModal] = useState(false);
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
+  const cardOnFileData = detailsData.cardOnFile || [];
   useEffect(() => {
     if (Object.keys(detailsData).length === 0) {
       dispatch(getClientDetails(clientId));
     }
   }, []);
-  console.log(personalDetails)
+  console.log(personalDetails);
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -42,7 +46,7 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: personalDetails.birthdate,
+    dob: moment(personalDetails.birthdate).format("MM/DD/YYYY") || moment(personalDetails.dob).format("MM/DD/YYYY"),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -99,7 +103,7 @@ export default function profile() {
           <hr></hr>
           <MembershipData membershipData={membershipData} />
           <hr></hr>
-          <CardOnFile />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
@@ -265,17 +269,15 @@ export default function profile() {
                 name="dob"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  required: errorMessage.Required
                 }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].DOB}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
+                render={({ field: { value, ...rest } }) => (
+                  <DatePicker
+                    value={moment(value)}
+                    name={"dob"}
+                    sx={{ width: "100%" }}
+                    label="Date of Birth"
+                    {...rest}
                     error={!!errors.dob}
                     helperText={errors.dob ? errors.dob.message : null}
                   />
@@ -419,7 +421,7 @@ export default function profile() {
           <hr></hr>
           <MembershipData membershipData={membershipData} />
           <hr></hr>
-          <CardOnFile />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               sx={{
@@ -429,7 +431,7 @@ export default function profile() {
               }}
               onClick={setEditOpen}
             >
-            { locales[language].CANCEL}
+              {locales[language].CANCEL}
             </Button>
             <Button
               sx={{
