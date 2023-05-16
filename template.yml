@@ -72,8 +72,6 @@ Resources:
               Value: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'NodeEnv' ]
             - Name: ECS_ENV
               Value: !Ref EnvironmentParameter
-            - Name: NR_ENV
-              Value: !Ref 'EnvironmentParameter'
             - Name: ELASTIC_APM_SERVER_URL
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             - Name: ELASTIC_APM_ACTIVE
