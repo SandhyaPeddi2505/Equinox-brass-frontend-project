@@ -116,6 +116,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].ADDONS,
       renderComponent: (
         <GroupwiseCheckBoxes
+          sx={{ margin: "0 16px" }}
           checkBoxData={addOnsData}
           saveCheckBoxData={saveAddOnsData}
           type="addOn"
@@ -133,6 +134,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].COMPLIMENTRY,
       renderComponent: (
         <GroupwiseCheckBoxes
+          sx={{ margin: "0 16px" }}
           checkBoxData={addOnsData}
           saveCheckBoxData={saveCompleData}
           type="regular"

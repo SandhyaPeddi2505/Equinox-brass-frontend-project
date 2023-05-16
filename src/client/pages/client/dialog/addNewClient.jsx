@@ -9,7 +9,7 @@ import {
   InputLabel,
   MenuItem,
   Paper,
-  Select,
+  Divider,
   TextField,
   Typography
 } from "@mui/material";
@@ -180,7 +180,7 @@ function SimpleDialog(props) {
             <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={handleClose}></Close>
           </Box>
           <Box sx={{ ml: 5, mr: 5 }}>
-            <hr />
+            <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           </Box>
 
           <Box sx={ServiceStyles().dialogBox}>

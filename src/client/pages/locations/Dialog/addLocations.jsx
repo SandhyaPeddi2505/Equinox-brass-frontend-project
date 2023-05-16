@@ -1,4 +1,4 @@
-import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
+import { ACTION_OPTIONS, REDUX_KEYS, REGEX, errorMessage, successMessage } from "@config/app-config";
 import {
   Button,
   Dialog,
@@ -10,11 +10,11 @@ import {
   MenuItem,
   Paper,
   Select,
-  TextField,
+  Divider,
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, successMessage } from "@config/app-config";
+
 import React, { useEffect, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { cityList, countryList, createLocation, locationsList, stateList } from "@redux/slices/locations.slice";
@@ -28,7 +28,7 @@ import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 
-//TO ADD NEW LOCATION
+// TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -58,7 +58,7 @@ const AddLocation = ({ isOpen, onClose }) => {
   const [city, setCity] = useState([]);
   const [muiInput, setMUIInput] = useState("");
 
-  //TO SELECT COUNTRY, STATE AND CITY
+  // TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
     setCountryId(event.target.value);
     const selectedCountry = items.countries[event.target.value];
@@ -89,7 +89,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   const myTheme = createTheme({});
 
-  //ADD NEW LOCATION FORM
+  // ADD NEW LOCATION FORM
   const {
     handleSubmit,
     control,
@@ -109,7 +109,7 @@ const AddLocation = ({ isOpen, onClose }) => {
     }
   });
 
-  //TO SUBMIT NEW LOCATION
+  // TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
     data.notes = muiInput;
     setLoading(true);
@@ -143,7 +143,7 @@ const AddLocation = ({ isOpen, onClose }) => {
       });
   };
 
-  //Rich Editor value
+  // Rich Editor value
   const onEditorChange = (val) => {
     setMUIInput(event);
   };
@@ -167,7 +167,7 @@ const AddLocation = ({ isOpen, onClose }) => {
           >
             <Typography variant="h6"> {locales[language].ADD_LOCATION} </Typography>
           </DialogTitle>
-          <hr></hr>
+          <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
               <Grid container spacing={2} sx={{ marginBottom: "40px" }}>

@@ -11,7 +11,8 @@ import {
   MenuItem,
   Select,
   TextField,
-  Typography
+  Typography,
+  Divider
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
@@ -35,7 +36,7 @@ export default function SampleDialog(props) {
         >
           <Typography variant="h6">Add Location</Typography>
         </DialogTitle>
-        <hr></hr>
+        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={6}>

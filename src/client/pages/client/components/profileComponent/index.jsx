@@ -1,6 +1,6 @@
 import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
+import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
@@ -30,7 +30,7 @@ export default function profile() {
       dispatch(getClientDetails(clientId));
     }
   }, []);
-  console.log(personalDetails)
+  console.log(personalDetails);
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -96,9 +96,9 @@ export default function profile() {
             </IconButton>
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
+          <Divider></Divider>
           <CardOnFile />
         </>
       ) : (
@@ -416,9 +416,9 @@ export default function profile() {
               />
             </Grid>
           </Grid>
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
+          <Divider></Divider>
           <CardOnFile />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
@@ -429,7 +429,7 @@ export default function profile() {
               }}
               onClick={setEditOpen}
             >
-            { locales[language].CANCEL}
+              {locales[language].CANCEL}
             </Button>
             <Button
               sx={{

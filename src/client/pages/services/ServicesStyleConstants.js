@@ -25,8 +25,7 @@ const ServiceStyles = () => {
   };
 
   const parentBoxMeta = {
-    width: "70%",
-    marginRight: "24px"
+    width: "70%"
   };
   const checkBoxMeta = {
     borderRadius: 0,

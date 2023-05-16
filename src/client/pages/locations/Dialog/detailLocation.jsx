@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Dialog, Grid, DialogContent, Typography, IconButton, Paper } from "@mui/material";
+import { Dialog, Grid, DialogContent, Typography, IconButton, Paper, Divider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -9,10 +9,10 @@ import { styleData } from "../locationsStyles";
 
 const DetailLocation = ({ openRow, closeRowDialog, data }) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
-  //LOCALIZATION
+  // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  
+
   const [onClose, setClose] = useState(openRow);
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
@@ -69,7 +69,7 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
               <CloseIcon />
             </IconButton>
           </DialogTitle>
-          <hr></hr>
+          <Divider sx={{ ml: 2, mr: 2 }}></Divider>
 
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             <Grid container spacing={2} sx={{ marginTop: "10px" }}>

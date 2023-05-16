@@ -12,9 +12,17 @@ import CloseIcon from "@mui/icons-material/Close";
 import stepperStyle from "../CommonStyleConstants";
 import { locales } from "@translations";
 
-function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText, submitButtonCallBack, savePersonalDetails, module}) {
-  const [completedStep, setCompletedStep] = useState(0)
-  const [currentStep, setCurrentStep] = useState(0)
+function Stepper({
+  stepDefinations,
+  handleClose,
+  showBackButton,
+  submitButtonText,
+  submitButtonCallBack,
+  savePersonalDetails,
+  module
+}) {
+  const [completedStep, setCompletedStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -60,7 +68,7 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
 
   const stepCurrentVisual = (caption, index) => {
     return (
-      <div class="speech-bubble" key={index}>
+      <div className="speech-bubble" key={index}>
         <img src={profile_data}></img>
         {caption}
       </div>
@@ -74,7 +82,7 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") {
+    if (currentStep === 0 && module === "user") {
       savePersonalDetails();
     }
     setCompletedStep(currentStep);
@@ -85,36 +93,53 @@ function Stepper({stepDefinations, handleClose, showBackButton, submitButtonText
     setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
 
-  let isFunction = typeof handleClose === "function";
+  const isFunction = typeof handleClose === "function";
 
-  return (<>
-          <Box sx={stepperStyle().stepperBox}>
-            <Grid container>
-              <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}> 
-                {stepManager(completedStep, currentStep)}
-              </Grid>
-              <Grid item md={9}>
-                <Box sx={stepperStyle().stepperStepsColumn}>
-                    {isFunction && <Box sx={stepperStyle().stepperCloseButtonsRight}>
-                        <IconButton onClick={handleClose} aria-label="close">
-                          <CloseIcon/>
-                        </IconButton>
-                    </Box>}
-                  {renderSelectedStepComponent(currentStep)}
+  return (
+    <>
+      <Box sx={stepperStyle().stepperBox}>
+        <Grid container>
+          <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}>
+            {stepManager(completedStep, currentStep)}
+          </Grid>
+          <Grid item md={9}>
+            <Box sx={stepperStyle().stepperStepsColumn}>
+              {isFunction && (
+                <Box sx={stepperStyle().stepperCloseButtonsRight}>
+                  <IconButton onClick={handleClose} aria-label="close">
+                    <CloseIcon />
+                  </IconButton>
                 </Box>
-                <Grid item lg={12}>
-                  <Box sx={stepperStyle().stepperButtonsRight}>
-                    {showBackButton && <Button onClick={back} disabled={currentStep <= 0}>{locales[language].BACK}</Button>}                    
-                    {currentStep === stepDefinations?.length - 1 ?
-                      <Button onClick={submitButtonCallBack}>{submitButtonText}</Button> :
-                      <Button onClick={proceed} disabled={currentStep >= stepDefinations.length - 1}>{locales[language].PROCEED}</Button>
-                    }
-                  </Box>
-                </Grid>
-              </Grid>
+              )}
+              {renderSelectedStepComponent(currentStep)}
+            </Box>
+            <Grid item lg={12}>
+              <Box sx={stepperStyle().stepperButtonsRight}>
+                {showBackButton && (
+                  <Button sx={stepperStyle().backButtons} onClick={back} disabled={currentStep <= 0}>
+                    {locales[language].BACK}
+                  </Button>
+                )}
+                {currentStep === stepDefinations?.length - 1 ? (
+                  <Button sx={stepperStyle().proceedButtons} onClick={submitButtonCallBack}>
+                    {submitButtonText}
+                  </Button>
+                ) : (
+                  <Button
+                    sx={stepperStyle().proceedButtons}
+                    onClick={proceed}
+                    disabled={currentStep >= stepDefinations.length - 1}
+                  >
+                    {locales[language].PROCEED}
+                  </Button>
+                )}
+              </Box>
             </Grid>
-          </Box>
-        </>);
+          </Grid>
+        </Grid>
+      </Box>
+    </>
+  );
 }
 
 export default Stepper;
