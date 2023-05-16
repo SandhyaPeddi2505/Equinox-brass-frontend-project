@@ -1,9 +1,11 @@
-import { DeleteOutlined, EditOutlined, Print } from "@mui/icons-material";
 import { IconButton, Menu, MenuItem, Stack } from "@mui/material";
 import React, { useState } from "react";
 
 import { ACTION_OPTIONS } from "@config/app-config";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { Print } from "@mui/icons-material";
 import PrintIcon from "@mui/icons-material/Print";
 
 const ITEM_HEIGHT = 48;
@@ -84,10 +86,8 @@ const ActionMenu = (props) => {
                 handleActionClick(rowData, option);
               }}
             >
-              {option === ACTION_OPTIONS.EDIT ? <EditOutlined sx={{ size: "large" }} /> : null}
-              {option === ACTION_OPTIONS.DELETE ? (
-                <DeleteOutlined sx={{ color: (theme) => theme.palette.error.deleteIcon, size: "large" }} />
-              ) : null}
+              {option === ACTION_OPTIONS.EDIT ? <img src={EditAction} /> : null}
+              {option === ACTION_OPTIONS.DELETE ? <img src={DeleteAction} /> : null}
               {option === ACTION_OPTIONS.PRINT ? <PrintIcon fontSize="inherit" /> : null}
             </IconButton>
           ))}

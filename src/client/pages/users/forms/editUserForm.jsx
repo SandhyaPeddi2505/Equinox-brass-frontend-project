@@ -1,13 +1,15 @@
-import React from "react";
-import { Grid, DialogContent, Typography, TextField, DialogActions, Button } from "@mui/material";
-import { Controller } from "react-hook-form";
-import { useTheme } from "@mui/material/styles";
-import MenuItem from "@mui/material/MenuItem";
-import { useDispatch, useSelector } from "react-redux";
+import { Button, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 
-import { locales } from "@translations";
+import { Controller } from "react-hook-form";
+import MenuItem from "@mui/material/MenuItem";
+import React from "react";
 import UserStyles from "../dialog/userStyleConstants";
-import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
+import { locales } from "@translations";
+import { useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
 const editUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -16,7 +18,7 @@ const editUserForm = (props) => {
   const onError = (data) => {};
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
-      <DialogContent>
+      <DialogContent sx={UserStyles().backGroundColorTheme}>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
           <Grid item lg={6}>
             <Controller
