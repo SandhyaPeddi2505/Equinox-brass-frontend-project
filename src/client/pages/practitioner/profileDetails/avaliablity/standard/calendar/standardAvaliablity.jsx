@@ -15,6 +15,7 @@ const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
+
 const StandardAvaliablity = ({ locationId, userId }) => {
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
@@ -22,8 +23,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const [selectedDay, setSelectedDay] = useState("");
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const open = Boolean(anchorEl);
-  const popOverId = open ? "simple-popover" : undefined;
+
   useEffect(() => {
     return () => {
       dispatch(standardAvailabilityList({ locationId: 1, userId: 1 }))
@@ -104,14 +104,15 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const handleClose = () => {
     setAnchorEl(null);
   };
-
-  const handleSelectedEvent = (event) => {
+  const open = Boolean(anchorEl);
+  const popOverId = open ? "simple-popover" : undefined;
+  const handleSelectedEvent = (event, e) => {
     const { id, title, start, end, desc } = event;
 
-    console.log("handleSelectedEvent", start);
-    console.log("handleSelectedEvent", end);
+    console.log("Event", event);
+    console.log("E", e.target);
 
-    setAnchorEl(event.currentTarget);
+    setAnchorEl(e.target);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -130,7 +131,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         events={eventDetails}
         onEventDrop={onEventDrop}
         onSelectSlot={handleSelectSlot}
-        onSelectEvent={(e) => handleSelectedEvent(e)}
+        onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
         onEventResize={resizeEvent}
         defaultView={Views.WEEK}
         views={views}
@@ -145,6 +146,19 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         resizable
       />
       ;
+      <Popover
+        id={popOverId}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left"
+        }}
+      >
+        <Typography sx={{ p: 2 }}>Edit</Typography>
+        <Typography sx={{ p: 2 }}>Delete</Typography>
+      </Popover>
       <CreateAvailabilityDialog
         isOpen={isOpen}
         onClose={handleDialogCreateOpen}
