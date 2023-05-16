@@ -429,61 +429,27 @@ const LocationGridTable = (props) => {
           headerName: locales[language].TAX_GROUP,
           width: 150,
 
-          renderCell: (params) => {
-            return (
-              <>
-                {params.row.id === rowDetails?.id && editCheck ? (
-                  <Box>
-                    <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
-                      <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        value={taxes}
-                        onChange={handleTaxChange}
-                        label={locales[language].SELECT_TAXES}
-                      >
-                        {locationTaxData &&
-                          locationTaxData.map((option) => (
-                            <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%", fontSize: "12px" }}>
-                              {option.name}
-                            </MenuItem>
-                          ))}
-                      </Select>
-                    </FormControl>
-                  </Box>
-                ) : (
-                  <Box>{locationTaxData?.find((e) => e?.id === params?.row.taxGroupId)?.name}</Box>
-                )}
-              </>
-            );
-          }
-        },
-        {
-          field: "price",
-          headerName: locales[language].PRICE,
-          width: 100,
-
-          renderCell: (params) => {
-            return (
-              <Box>
-                {params.row.id === rowDetails?.id && editCheck ? (
-                  <Box>
-                    <TextField
-                      onChange={(e) => handlePriceChange(e)}
-                      id="outlined-basic"
-                      label="Price"
-                      size="small"
-                      variant="outlined"
-                      type="tel"
-                    />
-                  </Box>
-                ) : (
-                  params.row.price
-                )}
-              </Box>
-            );
-          }
+        renderCell: (params) => {
+          return (
+            <Box>
+              {params.row.id === rowDetails?.id && editCheck ? (
+                <Box>
+                  <TextField
+                    onChange={(e) => handlePriceChange(e)}
+                    id="outlined-basic"
+                    label="Price"
+                    size="small"
+                    variant="outlined"
+                    type="tel"
+                  />
+                </Box>
+              ) : (
+                <Box >
+                  <AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>{ params.row.price}
+                </Box>
+              )}
+            </Box>
+          );
         }
       ];
 
