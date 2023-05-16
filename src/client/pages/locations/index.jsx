@@ -1,5 +1,5 @@
 import React, { useEffect, lazy, useState } from "react";
-import { Box, TextField } from "@mui/material";
+import { Box, TextField, CircularProgress } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -36,16 +36,21 @@ const Locations = () => {
     emitter.setHeaderButtonAttr(btnAttr);
   }, [language]);
 
-  const [isOpen, setOpen] = useState(false);
+  const [isOpenAddLocation, setOpenAddLocation] = useState(false);
   const [isEditOpen, setEditOpen] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
-
+  const [rowRecord, setRowRecord] = useState({});
+  useEffect(() => {
+    return () => {
+      dispatch(locationsList());
+    };
+  }, []);
   const handleDialogCreateOpen = () => {
-    setOpen(!isOpen);
+    setOpenAddLocation(!isOpenAddLocation);
   };
   const handleAlertDeleteOpen = () => {
     setDeleteOpen(!isDeleteOpen);
@@ -66,7 +71,13 @@ const Locations = () => {
         handleAlertDeleteOpen();
     }
   };
-
+  const viewDetails = (event) => {
+    if (event.field !== "actions") {
+      console.log("event", event);
+      setRowRecord(event.row);
+      setDetailOpen(true);
+    }
+  };
   // TO CLICK ANY CELL TO OPEN DETAILS
   const handleCellClick = (rowData) => {
     handleDialogDetailOpen();
@@ -208,17 +219,12 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table
-            labelRowsPerPage={"Per"}
-            handleCellClick={handleCellClick}
-            rows={locationsTableList()}
-            columns={columns}
-          />
+          <Table labelRowsPerPage={"Per"} rows={listData.data} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
-      <AddLocation isOpen={isOpen} onClose={handleDialogCreateOpen} />
+      <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} />
       <EditLocation isOpen={isEditOpen} onClose={handleDialogEditOpen} data={locationRowRecord} />
-      <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={locationRowRecord} />
+      <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={rowRecord} />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}

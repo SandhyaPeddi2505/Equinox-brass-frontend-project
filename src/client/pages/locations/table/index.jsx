@@ -1,14 +1,8 @@
-
-import React, { useState, lazy } from "react";
+import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, Chip, Typography } from "@mui/material";
-import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
-import { useNavigate } from "react-router-dom";
-import DoneIcon from "@mui/icons-material/Done";
+import React, { useState } from "react";
+
 import PropTypes from "prop-types";
-const UserEditDialog = lazy(() => import("@components/dialog/userDialog"));
-const DetailLocation = lazy(() => import("@pages/locations/Dialog/detailLocation"));
-const ActionMenu = lazy(() => import("@components/actionMenu"));
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -24,7 +18,9 @@ const propTypes = {
   title: PropTypes.string,
   toggleTitle: PropTypes.bool,
   hideFooter: PropTypes.bool,
-  emptyData: PropTypes.string
+  emptyData: PropTypes.string,
+  hiddenColumnData: PropTypes.object,
+  rowClickAction: PropTypes.func
 };
 
 const defaultProps = {
@@ -41,26 +37,12 @@ const defaultProps = {
   title: "",
   toggleTitle: true,
   hideFooter: false,
-  emptyData: "No Data Found"
+  emptyData: "No Data Found",
+  hiddenColumnData: {},
+  rowClickAction: () => {}
 };
 
-const DataGridTable = (props) => {
-  const [openEdit, setEditDialogBoxOpen] = useState(false);
-  const [openRow, setRow] = useState(false);
-  const [rowData, setRowData] = useState([]);
-
-  const handleClickOpenEditDialog = () => {
-    setEditDialogBoxOpen(true);
-  };
-
-  const handleCloseEditDialog = () => {
-    setEditDialogBoxOpen(false);
-  };
-
-  const closeRowDialog = () => {
-    setRow(false);
-  };
-
+const PractitionerGridTable = (props) => {
   const {
     id,
     rows,
@@ -73,7 +55,9 @@ const DataGridTable = (props) => {
     filters,
     title,
     toggleTitle,
-    hideFooter
+    hiddenColumnData,
+    hideFooter,
+    rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
 
@@ -97,22 +81,17 @@ const DataGridTable = (props) => {
       </Box>
     );
   };
-  const navigate = useNavigate();
-  const handleRowClick = (e) => {
-    if (e.field !== "actions") {
-      setRowData(e.row)
-      setRow(true);
-    }
-  };
+  const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
+  const handleSearchValue = (event) => {};
   return (
     <>
-      <div style={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
           rows={rows}
           columns={columns}
           pageSize={9}
           rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
           getRowId={(row) => row[id]}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
@@ -126,17 +105,18 @@ const DataGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-          hideFooter={hideFooter}
+          hideFooter={true}
+          hideFooterPagination={true}
           disableRowSelectionOnClick
-          onCellClick={handleRowClick}
+          onCellClick={rowClickAction}
+          columnVisibilityModel={columnVisibilityModel}
+          onColumnVisibilityModelChange={(newModel) => setColumnVisibilityModel(newModel)}
         />
-      </div>
-      <UserEditDialog open={openEdit} handleCloseDialog={handleCloseEditDialog} />
-      <DetailLocation openRow={openRow} closeRowDialog={closeRowDialog} data={rowData} />
+      </Box>
     </>
   );
 };
 
-DataGridTable.propTypes = propTypes;
-DataGridTable.defaultProps = defaultProps;
-export default DataGridTable;
+PractitionerGridTable.propTypes = propTypes;
+PractitionerGridTable.defaultProps = defaultProps;
+export default PractitionerGridTable;

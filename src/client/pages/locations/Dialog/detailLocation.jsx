@@ -7,19 +7,21 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { styleData } from "../locationsStyles";
 
-const DetailLocation = ({ openRow, closeRowDialog, data }) => {
+const DetailLocation = ({ isOpen, onClose, data }) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
-  //LOCALIZATION
+  // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const [onClose, setClose] = useState(openRow);
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const desiredCountryId = data.country;
   const desiredStateId = data.state;
   const desiredCityId = data.city;
+  const handleClose = () => {
+    onClose();
+  };
 
   useEffect(() => {
     if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
@@ -46,7 +48,7 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
         maxWidth="lg"
         aria-labelledby="responsive-dialog-title"
         title={locales[language].VIEW_LOCATION}
-        open={openRow}
+        open={isOpen}
         actions={[{ text: locales[language].CLOSE }]}
       >
         <Paper variant="outlined" sx={{ margin: "24px" }}>
@@ -64,7 +66,7 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
                 top: "35px",
                 color: (theme) => theme.palette.grey[500]
               }}
-              onClick={closeRowDialog}
+              onClick={() => handleClose()}
             >
               <CloseIcon />
             </IconButton>
