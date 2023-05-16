@@ -35,6 +35,11 @@ const ServiceStyles = () => {
       color: "#8C71DF"
     }
   };
+  const tabStyle = {
+    paddingLeft: "0",
+    float: "left",
+    alignItems: "start"
+  };
 
   const listItemParentBox = {
     display: "flex",
@@ -200,7 +205,8 @@ const ServiceStyles = () => {
     priceStyleTypography,
     priceStyleTypographyDoller,
     stdAvailablityData,
-    StyleTypographyDoller
+    StyleTypographyDoller,
+    tabStyle
   };
 };
 

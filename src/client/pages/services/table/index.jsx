@@ -467,7 +467,9 @@ const LocationGridTable = (props) => {
                   />
                 </Box>
               ) : (
-                params.row.price
+                <Box >
+                  <AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>{ params.row.price}
+                </Box>
               )}
             </Box>
           );
