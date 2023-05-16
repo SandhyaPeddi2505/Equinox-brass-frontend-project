@@ -1,6 +1,8 @@
 import * as React from "react";
+
 import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
@@ -112,7 +114,8 @@ const EditUser = (props) => {
               <br />
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
-                  {locales[language].EMPLOYEE_ID} <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  {locales[language].EMPLOYEE_ID}{" "}
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
                 </Typography>
                 <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER} ${
                   userData?.mobileNo || errorMessage.notAvailable

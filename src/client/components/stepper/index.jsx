@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-
-import DoneIcon from "@mui/icons-material/Done";
-import profile_data from "@assets/images/svg/profile_data.svg";
 import CloseIcon from "@mui/icons-material/Close";
-import stepperStyle from "../CommonStyleConstants";
+import DoneIcon from "@mui/icons-material/Done";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
+import profile_data from "@assets/images/svg/profile_data.svg";
+import stepperStyle from "../CommonStyleConstants";
+import { useSelector } from "react-redux";
 
 function Stepper({
   stepDefinations,

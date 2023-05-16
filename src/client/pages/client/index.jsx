@@ -1,12 +1,13 @@
 import { Box, Chip, Paper, Tab, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-
-import AddNewClient from "@pages/client/dialog/addNewClient"
 import { getServiceDetails } from "@redux/slices/serviceDetails";
+
 const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const dispatch = useDispatch();

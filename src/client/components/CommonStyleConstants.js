@@ -63,7 +63,7 @@ const CommonStyleConstants = () => {
     m: 2,
     border: "1px solid rgba(0, 0, 0, 0.04)",
     minWidth: 660,
-    backgroundColor: "#fff"
+    backgroundColor: (theme) => theme.palette.primary.contrastText
   };
 
   const filterButton = {
@@ -96,8 +96,20 @@ const CommonStyleConstants = () => {
     border: 1,
     borderColor: (theme) => theme.palette.chip.main,
     color: (theme) => theme.palette.chip.contrastText,
-    bgcolor: (theme) => theme.palette.chip.background
+    bgcolor: (theme) => theme.palette.primary.contrastText,
+    "&:hover": {
+      backgroundColor: (theme) => theme.palette.primary.contrastText
+    }
   };
+  const assignedText = {
+    fontWeight: "700",
+    fontSize: "14px",
+    mt: 6,
+    mb: 2,
+    color: (theme) => theme.palette.header.titleColor
+  };
+
+  const stepperContentBox = { border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 };
 
   return {
     gridContainer,
@@ -116,7 +128,8 @@ const CommonStyleConstants = () => {
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
-    proceedButtons
+    proceedButtons,
+    assignedText
   };
 };
 

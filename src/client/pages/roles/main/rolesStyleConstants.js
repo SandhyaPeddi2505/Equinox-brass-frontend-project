@@ -7,8 +7,7 @@ const RolesStyles = () => {
   const rolesPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
-    maxHeight: "500px",
-    overflowY: "auto"
+    maxHeight: "500px"
   };
 
   const rolesBox = {
@@ -25,17 +24,18 @@ const RolesStyles = () => {
   };
 
   const rolesTextField = {
-    marginLeft: "15px",
+    marginLeft: "20px",
     maxWidth: { lg: "314px", md: "50px", sm: "50px" },
     marginRight: "auto",
-    marginTop: "12px"
+    marginTop: "12px",
+    width: "88%"
   };
 
   const rolesList = {
     display: "flex",
     justifyContent: "space-around",
-    marginLeft: "20px",
-    width: "300px",
+    marginLeft: "19px",
+    width: "294px",
     height: "60px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
@@ -58,6 +58,8 @@ const RolesStyles = () => {
     fontSize: "12px"
   };
   const listButtonStyle = {
+    marginLeft: "10px",
+    width: "270px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -72,8 +74,25 @@ const RolesStyles = () => {
     fontSize: "12px",
     color: "rgba(68, 69, 93, 0.4)"
   };
-
   const divider = { borderBottomWidth: 1, width: "720px", margin: "0 16px" };
+  const subTitle = { fontWeight: "700", fontSize: "14px", mb: 1.5, color: (theme) => theme.palette.header.titleColor };
+  const description = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.info.greyText };
+  const cancelButton = {
+    color: (theme) => theme.palette.button.main,
+    borderColor: (theme) => theme.palette.button.main,
+    "&:hover": {
+      borderColor: (theme) => theme.palette.button.main
+    }
+  };
+  const saveButton = {
+    ml: 2,
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const listNoData = { fontWeight: "bold", ml: "15px", p: 2, textAlign: "center" };
   return {
     rolesPaper,
     rolesBox,
@@ -84,7 +103,12 @@ const RolesStyles = () => {
     badgeStyle,
     listButtonStyle,
     assignPermissionLbl,
-    assignPermissionAtleastLbl
+    assignPermissionAtleastLbl,
+    subTitle,
+    description,
+    cancelButton,
+    saveButton,
+    listNoData
   };
 };
 

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Button, Dialog, DialogActions, Divider } from "@mui/material";
+import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations";
 import "./detailsDialog.scss";
+import UserStyles from "./userStyleConstants";
 
 export default function UserEditDialog(props) {
   const [userInfo, setUserInfo] = useState(() => {
@@ -29,13 +30,8 @@ export default function UserEditDialog(props) {
         aria-labelledby="responsive-dialog-title"
       >
         <UserHeaderInfo data={props?.data}></UserHeaderInfo>
-        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+        <Divider variant="middle" sx={UserStyles().divider} />
         <UserLocations locations={userInfo?.locations}></UserLocations>
-        <DialogActions>
-          <Button autoFocus onClick={handleClose}>
-            Close
-          </Button>
-        </DialogActions>
       </Dialog>
     </div>
   );
