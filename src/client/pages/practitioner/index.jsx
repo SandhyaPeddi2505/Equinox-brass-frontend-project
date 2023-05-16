@@ -52,7 +52,7 @@ const index = () => {
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}
-          label={locales[language].SEARCH_EMPLOYEE_AND_ID}
+          label="Search Practitioner Name"
           onChange={searchValue}
           InputProps={{
             endAdornment: (

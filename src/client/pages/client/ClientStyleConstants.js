@@ -46,6 +46,8 @@ const ClientStyles = () => {
   };
 
   const datepickerStyle = {
+    paddingTop: "15px",
+    inlineSize: "195px",
     width: "220",
     marginRight: "12px",
     svg: { color: "#8C71DF" }
@@ -58,6 +60,11 @@ const ClientStyles = () => {
   const parentBoxMeta = {
     width: "100%",
     marginTop: "15px"
+  };
+  const errorMessage = {
+    color: (theme) => theme.palette.error.main,
+    fontWight: "400",
+    fontSize: "0.75rem"
   };
 
   const listItemParentBox = {
@@ -323,7 +330,8 @@ const ClientStyles = () => {
     tabPanelPaper,
     profileTypography,
     profileChip,
-    homeIcon
+    homeIcon,
+    errorMessage
   };
 };
 

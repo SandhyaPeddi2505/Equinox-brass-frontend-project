@@ -99,6 +99,9 @@ module.exports = {
     CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
     TECHNICIANS: "technicians",
+    SERVICE_PACKAGE: "servicePackage",
+    CLIENT_DETAILS: "clientDetails",
+    MASTER: "masterSlice",
     CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {

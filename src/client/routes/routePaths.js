@@ -68,6 +68,7 @@ export const services = "/services";
 
 //  CLIENT
 export const client = "/client";
+export const clientDetails = `${client}/details/:clientId`
 // PRCTITIONER
 export const practitioner = "/practitioner";
 export const practitionerMain = `${practitioner}/details/:employeeId`;

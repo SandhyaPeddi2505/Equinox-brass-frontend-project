@@ -6,11 +6,13 @@ const users = require("./users.json");
 const technicians = require("./technicians.json");
 const technicianDetails = require("./technicianDetails.json");
 const services = require("./services.json");
+const clientDetails = require("./clientDetails.json");
 const locationPost = require("./locationPost.json");
 const locationTax = require("./locationTax.json");
 const rolesData = require("./rolesData.json");
 const permissions = require("./permissions.json");
 const clientPreferences = require("./clientPreferences.json");
+const servicePackages = require("./servicesPackages.json");
 const master = require("./master.json");
 const defaultLocations = require("./defaultLocations.json");
 
@@ -22,11 +24,13 @@ module.exports = () => ({
   technicians,
   technicianDetails,
   services,
+  clientDetails,
   locationsManagement,
   locationPost,
   locationTax,
   rolesData,
   permissions,
+  servicePackages,
   clientPreferences,
   master,
   defaultLocations

@@ -103,6 +103,13 @@ const ServiceStyles = () => {
     alignItems: "start"
   };
 
+  const serviceGroupTab = {
+    flexGrow: 1,
+    maxWidth: { xs: 700, sm: 700, lg: "100%" },
+    paddingTop: "0",
+    paddingBottom: "0"
+  };
+
   return {
     servicePaper,
     listItemParentBox,
@@ -116,7 +123,8 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     selectedServiceListItemButton,
-    tabStyle
+    tabStyle,
+    serviceGroupTab
   };
 };
 

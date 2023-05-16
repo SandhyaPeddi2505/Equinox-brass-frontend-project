@@ -1,6 +1,12 @@
 const CommonStyleConstants = () => {
   const gridContainer = { height: "350px", overflow: "auto", mt: 2 };
-  const checkBoxGroupName = { fontWeight: "700", alignItems: "center", size: "13px", lineHeight: "16px" };
+  const checkBoxGroupName = {
+    fontWeight: "700",
+    alignItems: "center",
+    size: "13px",
+    marginBottom: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
   const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
   const stepperStepsColumn = { minWidth: "md", maxWidth: "lg" };
 
@@ -46,9 +52,8 @@ const CommonStyleConstants = () => {
   };
 
   const stepperBox = {
-    m: 2,
-    border: "1px solid rgba(0, 0, 0, 0.04)",
-    minWidth: 660
+    minWidth: 660,
+    backgroundColor: (theme) => theme.palette.primary.contrastText
   };
 
   const filterButton = {
@@ -64,7 +69,7 @@ const CommonStyleConstants = () => {
   const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
 
   const groupwiseCheckbox = {
-    borderRadius: 0,
+    borderRadius: "0px",
     color: "#E4E4E4",
     "&.Mui-checked": { color: "#8C71DF" }
   };
@@ -81,10 +86,20 @@ const CommonStyleConstants = () => {
     border: 1,
     borderColor: (theme) => theme.palette.chip.main,
     color: (theme) => theme.palette.chip.contrastText,
-    bgcolor: (theme) => theme.palette.chip.background
+    bgcolor: (theme) => theme.palette.primary.contrastText,
+    "&:hover": {
+      backgroundColor: (theme) => theme.palette.primary.contrastText
+    }
+  };
+  const assignedText = {
+    fontWeight: "700",
+    fontSize: "14px",
+    mt: 6,
+    mb: 2,
+    color: (theme) => theme.palette.header.titleColor
   };
 
-  
+  const stepperContentBox = { border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 };
 
   return {
     gridContainer,
@@ -101,7 +116,8 @@ const CommonStyleConstants = () => {
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,
-    chipAssignButton
+    chipAssignButton,
+    assignedText
   };
 };
 
