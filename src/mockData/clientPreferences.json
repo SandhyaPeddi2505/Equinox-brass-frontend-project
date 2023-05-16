@@ -118,18 +118,18 @@
       "id": 2,
       "serviceGroupName": "Skincare",
       "practitioners": [
-        { "id": 1, "name": "Martin", "gender": "male" },
-        { "id": 2, "name": "Justin", "gender": "male" },
-        { "id": 3, "name": "Jane", "gender": "female" }
+        { "id": 6, "name": "Lois", "gender": "male" },
+        { "id": 7, "name": "Bryan", "gender": "male" },
+        { "id": 8, "name": "Vendy", "gender": "female" }
       ]
     },
     {
       "id": 3,
       "serviceGroupName": "Specialities",
       "practitioners": [
-        { "id": 1, "name": "Jane", "gender": "female" },
-        { "id": 2, "name": "Martin", "gender": "male" },
-        { "id": 3, "name": "Justin", "gender": "male" }
+        { "id": 9, "name": "Christine", "gender": "female" },
+        { "id": 10, "name": "Xevier", "gender": "male" },
+        { "id": 11, "name": "Andy", "gender": "male" }
       ]
     }
   ]
