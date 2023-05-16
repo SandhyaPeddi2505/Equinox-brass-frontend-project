@@ -1,23 +1,24 @@
-import React, { useState, useEffect } from "react";
+import { CyclingBookableIcon, PayPerEventIcon, SecurityIcon } from "@assets/images";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { ACTION_OPTIONS } from "@config/app-config";
+import { Box } from "@mui/material";
+import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
+import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
-import { Scheduler } from "@aldabil/react-scheduler";
-import { Box } from "@mui/material";
+import DialogTitle from "@mui/material/DialogTitle";
 import InputLabel from "@mui/material/InputLabel";
-import Button from "@mui/material/Button";
+import { STATES } from "@config/app-config";
 import TextField from "@mui/material/TextField";
 import { Typography } from "@mui/material";
-import { format } from "date-fns";
-import { useDispatch, useSelector } from "react-redux";
 import { addEventDeteailsThunk } from "@redux/slices/calendarSlice";
-import { editEventDeteailsThunk } from "@redux/slices/calendarSlice";
 import { deleteEventDeteailsThunk } from "@redux/slices/calendarSlice";
-import { ACTION_OPTIONS } from "@config/app-config";
-import { STATES } from "@config/app-config";
-import { PayPerEventIcon, CyclingBookableIcon, SecurityIcon } from "@assets/images";
+import { editEventDeteailsThunk } from "@redux/slices/calendarSlice";
+import { format } from "date-fns";
+
 const CalenderView = () => {
   const calenderEvent = useSelector((state) => state.calendarReducer.eventListing.data);
   const calenderResource = useSelector((state) => state.calendarReducer.resourceListing.data);
@@ -160,7 +161,7 @@ const CalenderView = () => {
         STATES.LOADING
       ) : (
         <Box sx={{ width: "67.9%", backgroundColor: "#fff" }}>
-          <Scheduler
+          {/* <Scheduler
             getRemoteEvents={fetchRemote}
             resourceFields={{
               idField: "admin_id",
@@ -290,7 +291,7 @@ const CalenderView = () => {
             //     </Dialog>
             //   </Box>
             // )}
-          />
+          /> */}
         </Box>
       )}
     </>

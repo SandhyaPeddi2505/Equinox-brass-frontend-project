@@ -3,6 +3,8 @@ const ClientStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
+  const dialogBoxMaxWidth = "lg";
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
 
   const clientPaper = {
     backgroundColor,
@@ -41,6 +43,12 @@ const ClientStyles = () => {
     overflowY: "auto",
 
     postition: "absolute"
+  };
+
+  const datepickerStyle = {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
   };
   const parentBoxList = {
     width: "30%",
@@ -300,6 +308,10 @@ const ClientStyles = () => {
     dialogPaper,
     dialogTitle,
     dialogTextField,
+    dialogBoxMaxWidth,
+    dialogBoxPaperProps,
+    datepickerStyle,
+    addNote,
     profileDataTitle,
     profileDataLabel,
     profileData,

@@ -212,11 +212,17 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                     key={id}
                     onClick={() => showHideFilterCheckBoxClick(id)}
                   >
-                    <Checkbox
-                      sx={CommonStyleConstants().filterButtonCheckBox}
-                      checked={selectedCheckBoxIDs.includes(id)}
-                    />
-                    {groupName}
+                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                      <Checkbox
+                        sx={{
+                          borderRadius: 0,
+                          color: "#E4E4E4",
+                          "&.Mui-checked": { color: "#8C71DF" }
+                        }}
+                        checked={selectedCheckBoxIDs.includes(id)}
+                      />
+                      {groupName}
+                    </Box>
                   </MenuItem>
                 );
               })}

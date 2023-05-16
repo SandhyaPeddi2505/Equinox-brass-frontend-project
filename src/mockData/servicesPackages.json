@@ -1,0 +1,107 @@
+{
+	"servicePackages": [
+		{
+			"servicePackageName": "xyz",
+			"startDate": "1may",
+			"endDate": "2may",
+			"location": "Dallas",
+			"quantity": 2,
+			"totalAmount": "250$",
+			"services": [
+				{
+					"serviceName": "service1",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				},
+				{
+					"serviceName": "service2",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				}
+			],
+			"paymentDetails": {
+				"servicePackageName": "110min",
+				"numberOfPackages": 4,
+				"discount": "15%",
+				"gratuity": "15%",
+				"tax": "3%",
+				"grandTotal": "500$"
+			}
+		},
+		{
+			"servicePackageName": "abc",
+			"startDate": "1may",
+			"endDate": "2may",
+			"location": "Dallas",
+			"quantity": 3,
+			"totalAmount": "250$",
+			"services": [
+				{
+					"serviceName": "service3",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				},
+				{
+					"serviceName": "service4",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				}
+			],
+			"paymentDetails": {
+				"servicePackageName": "110min",
+				"numberOfPackages": 4,
+				"discount": "15%",
+				"gratuity": "15%",
+				"tax": "3%",
+				"grandTotal": "500$"
+			}
+		},
+		{
+			"servicePackageName": "ppp",
+			"startDate": "1may",
+			"endDate": "2may",
+			"location": "Dallas",
+			"quantity": 3,
+			"totalAmount": "250$",
+			"services": [
+				{
+					"serviceName": "service5",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				},
+				{
+					"serviceName": "service6",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				},
+				{
+					"serviceName": "service7",
+					"addOns": "xyz",
+					"duration": "25m",
+					"totalDuration": "50m",
+					"availdFald": true
+				}
+			],
+			"paymentDetails": {
+				"servicePackageName": "110min",
+				"numberOfPackages": 4,
+				"discount": "15%",
+				"gratuity": "15%",
+				"tax": "3%",
+				"grandTotal": "500$"
+			}
+		}
+	]
+}

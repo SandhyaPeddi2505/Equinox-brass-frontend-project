@@ -1,4 +1,4 @@
-import React, { useState, lazy } from "react";
+import React, { useState, useEffect } from "react";
 import { Dialog, Grid, DialogContent, Typography, IconButton, Paper } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 import CloseIcon from "@mui/icons-material/Close";
@@ -8,9 +8,34 @@ import { useSelector } from "react-redux";
 import { styleData } from "../locationsStyles";
 
 const DetailLocation = ({ openRow, closeRowDialog, data }) => {
+  const items = JSON.parse(localStorage.getItem("app_meta"));
+  //LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  
   const [onClose, setClose] = useState(openRow);
+  const [country, setCountry] = useState("");
+  const [state, setState] = useState("");
+  const [city, setCity] = useState("");
+  const desiredCountryId = data.country;
+  const desiredStateId = data.state;
+  const desiredCityId = data.city;
+
+  useEffect(() => {
+    if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
+      // Accessing the country name
+      const country = items.countries[desiredCountryId].name;
+      setCountry(country);
+
+      // Accessing the state name
+      const state = items.countries[desiredCountryId].states[desiredStateId].name;
+      setState(state);
+
+      // Accessing the city name
+      const city = items.countries[desiredCountryId].states[desiredStateId].cities[desiredCityId].name;
+      setCity(city);
+    }
+  }, [desiredCountryId, desiredStateId, desiredCityId]);
 
   const myTheme = createTheme({});
 
@@ -82,19 +107,19 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
                 <Typography sx={styleData.detailDataLable} name="country">
                   {locales[language].COUNTRY}
                 </Typography>
-                <Typography sx={styleData.detailData}>{data?.country ? data.country : "--"}</Typography>
+                <Typography sx={styleData.detailData}>{country || "--"}</Typography>
               </Grid>
               <Grid item lg={4}>
                 <Typography sx={styleData.detailDataLable} name="state">
                   {locales[language].STATE}
                 </Typography>
-                <Typography sx={styleData.detailData}>{data?.state ? data.state : "--"}</Typography>
+                <Typography sx={styleData.detailData}>{state || "--"}</Typography>
               </Grid>
               <Grid item lg={4}>
                 <Typography sx={styleData.detailDataLable} name="country">
                   {locales[language].CITY}
                 </Typography>
-                <Typography sx={styleData.detailData}>{data?.city ? data.city : "--"}</Typography>
+                <Typography sx={styleData.detailData}>{city || "--"}</Typography>
               </Grid>
               <Grid item lg={4}>
                 <Typography sx={styleData.detailDataLable} name="phone">

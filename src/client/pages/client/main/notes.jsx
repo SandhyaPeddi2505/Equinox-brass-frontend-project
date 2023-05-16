@@ -1,12 +1,16 @@
+import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography } from "@mui/material";
 import React, { lazy, useState } from "react";
-import { Button, Box, List, ListItem, ListItemButton, Paper, Typography, Grid } from "@mui/material";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+
+import JEditor from "@components/RichEditor/JEditor";
 import ServiceStyles from "../ClientStyleConstants";
-import MUIRichTextEditor from "mui-rte";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
 const Notes = () => {
+  const onEditorChange = () =>{
+    
+  }
   const save = (data) => {};
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const myTheme = createTheme({});
@@ -79,14 +83,7 @@ const Notes = () => {
               minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
               irure dolor in reprehenderit in voluptate
             </Box>
-            {/* <ThemeProvider theme={myTheme}>
-              <MUIRichTextEditor
-                label="Type something here..."
-                onSave={save}
-                inlineToolbar={true}
-                // onChange={onEditorChange}
-              />
-            </ThemeProvider> */}
+              <JEditor value={""} onChange={() => onEditorChange} />
           </Paper>
         </Grid>
       </Grid>

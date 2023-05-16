@@ -107,16 +107,7 @@ const ServiceStyles = () => {
     flexGrow: 1,
     maxWidth: { xs: 700, sm: 700, lg: "100%" },
     paddingTop: "0",
-    paddingBottom: "0",
-    [`& .${tabsClasses.scrollButtons}`]: {
-      color: "#FFF",
-      width: "20px",
-      height: "20px",
-      margin: "13px",
-      borderRadius: "50%",
-      backgroundColor: "#8C71DF",
-      "&.Mui-disabled": { opacity: 0 }
-    }
+    paddingBottom: "0"
   };
 
   return {
@@ -132,7 +123,8 @@ const ServiceStyles = () => {
     parentBoxList,
     parentBoxMeta,
     selectedServiceListItemButton,
-    tabStyle
+    tabStyle,
+    serviceGroupTab
   };
 };
 
