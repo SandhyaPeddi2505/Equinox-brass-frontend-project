@@ -7,6 +7,7 @@ import {
   FormControl,
   Grid,
   InputLabel,
+  IconButton,
   MenuItem,
   Paper,
   Select,
@@ -14,6 +15,7 @@ import {
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import CloseIcon from "@mui/icons-material/Close";
 import { REGEX, errorMessage, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
@@ -29,7 +31,7 @@ import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 
 //TO ADD NEW LOCATION
-const AddLocation = ({ isOpen, onClose }) => {
+const AddLocation = ({ isOpen, onClose, closeRowDialog }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -166,6 +168,17 @@ const AddLocation = ({ isOpen, onClose }) => {
             }}
           >
             <Typography variant="h6"> {locales[language].ADD_LOCATION} </Typography>
+            <IconButton
+              sx={{
+                position: "absolute",
+                left: "950px",
+                top: "35px",
+                color: (theme) => theme.palette.grey[500]
+              }}
+              onClick={closeRowDialog}
+            >
+              <CloseIcon />
+            </IconButton>
           </DialogTitle>
           <hr></hr>
           <form onSubmit={handleSubmit(onSubmit)}>

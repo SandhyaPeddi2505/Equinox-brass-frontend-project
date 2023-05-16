@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   Button,
   Dialog,
+  IconButton,
   DialogActions,
   DialogContent,
   FormControl,
@@ -13,17 +14,18 @@ import {
   Typography
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
+import CloseIcon from "@mui/icons-material/Close";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, successMessage, REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import { REGEX, errorMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
-import { cityList, countryList, locationsList, stateList, updateLocation } from "@redux/slices/locations.slice";
+import { locationsList, updateLocation } from "@redux/slices/locations.slice";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
 import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 
-const EditLocation = ({ isOpen, onClose, data }) => {
+const EditLocation = ({ isOpen, onClose, closeRowDialog, data }) => {
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,7 +38,6 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const [listStates, setListStates] = useState("");
   const [listCities, setListCities] = useState("");
   const [city, setCity] = useState([]);
-  const [isRte, setRte] = useState(false);
   const [muiInput, setMUIInput] = useState("");
 
   // TO EDIT COUNTRY,STATE AND CITY
@@ -53,7 +54,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
       const listStates = selectedCountry.states;
-      setListStates(listStates);
+      // setListStates(listStates);
     }
   };
 
@@ -167,6 +168,17 @@ const EditLocation = ({ isOpen, onClose, data }) => {
             }}
           >
             <Typography variant="h6">{locales[language].EDIT_LOCATION}</Typography>
+            <IconButton
+              sx={{
+                position: "absolute",
+                left: "950px",
+                top: "35px",
+                color: (theme) => theme.palette.grey[500]
+              }}
+              onClick={closeRowDialog}
+            >
+              <CloseIcon />
+            </IconButton>
           </DialogTitle>
           <hr></hr>
           <form onSubmit={handleSubmit(onSubmit)}>

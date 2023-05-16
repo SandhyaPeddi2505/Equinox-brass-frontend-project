@@ -12,7 +12,7 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
   //LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  
+
   const [onClose, setClose] = useState(openRow);
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
@@ -137,7 +137,8 @@ const DetailLocation = ({ openRow, closeRowDialog, data }) => {
                 <Typography sx={styleData.detailDataLable} name="notes">
                   {locales[language].NOTES}
                 </Typography>
-                <Typography sx={styleData.detailData}>{data?.notes ? data.notes : "--"}</Typography>
+                <div dangerouslySetInnerHTML={{ __html: data.notes }} />
+                {/* <Typography  sx={styleData.detailData}>{data?.notes ? data.notes : "--"}</Typography> */}
               </Grid>
             </Grid>
           </DialogContent>
