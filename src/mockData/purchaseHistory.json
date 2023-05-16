@@ -1,0 +1,64 @@
+{
+  "servicePackages": [
+    {
+      "items": "xyz",
+      "date": "03/21/2023",
+      "location": "Dallas",
+      "totalAmount": "250$",
+      "quantity": 2,
+      "type": "Service Package",
+      "services": [
+        {
+          "serviceName": "service1",
+          "addOns": "xyz",
+          "duration": "25m",
+          "totalDuration": "50m",
+          "availdFald": true
+        },
+        {
+          "serviceName": "service2",
+          "addOns": "xyz",
+          "duration": "25m",
+          "totalDuration": "50m",
+          "availdFald": true
+        }
+      ],
+      "paymentDetails": {
+        "servicePackageName": "110min",
+        "numberOfPackages": 4,
+        "discount": "15%",
+        "gratuity": "15%",
+        "tax": "3%",
+        "grandTotal": "500$"
+      }
+    }
+  ],
+  "product": [
+    {
+      "items": "Face Scrub",
+      "date": "03/21/2023",
+      "location": "Dallas",
+      "totalAmount": "250$",
+      "quantity": 2,
+      "type": "Product",
+      "products": [
+        {
+          "invoiceId": "03TFEQX",
+          "purchasedOn": "03/21/2023",
+          "sku": "12EXSD234",
+          "address": "Dallas, USA",
+          "payment": "Visa-5644"
+        }
+      ],
+      "paymentDetails": {
+        "products": "Face Wash",
+        "quantity": 4,
+		"unitPrice":"50",
+		"netPrice": "200",
+        "extraDiscount": "5",
+        "tax": "3",
+        "grandTotal": "192"
+      }
+    }
+  ]
+}

@@ -15,6 +15,8 @@ const permissions = require("./permissions.json");
 const servicePackages = require("./servicesPackages.json");
 const master = require("./master.json");
 const defaultLocations = require("./defaultLocations.json");
+const appointmentHistory = require("./appointmentHistory.json");
+const purchaseHistory = require("./purchaseHistory.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -33,5 +35,7 @@ module.exports = () => ({
   servicePackages,
   clientPreferences,
   master,
-  defaultLocations
+  defaultLocations,
+  appointmentHistory,
+  purchaseHistory
 });

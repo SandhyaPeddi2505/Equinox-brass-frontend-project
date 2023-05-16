@@ -123,7 +123,7 @@ const Client = (props) => {
           </Box>
         </Paper>
       </Box>
-      <ClientTable></ClientTable>
+      {/* <ClientTable></ClientTable> */}
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );

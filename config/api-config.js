@@ -287,13 +287,14 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/client/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/client`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/appointmentHistory/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/client/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/client`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList`;
   }
+};
 
 export const SERVICE_PACKAGE = {
   getServicePackage: () => {

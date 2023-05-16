@@ -55,13 +55,17 @@ export const clientHistorySlice = createSlice({
 });
 
 export const appointmentHistoryList = createAsyncThunk("appointmentHistoryList", (data) => {
-  return apiCall({ url: CLIENT_HISTORY.appointmentHistoryList(data), method: "GET", data }).then(
-    (response) => response
-  );
+  return apiCall({ url: CLIENT_HISTORY.appointmentHistoryList(data), method: "GET", data }).then((response) => {
+    console.log("Response", response);
+    return response;
+  });
 });
 
 export const purchaseHistoryList = createAsyncThunk("purchaseHistoryList", (data) => {
-  return apiCall({ url: CLIENT_HISTORY.purchaseHistoryList(data), method: "GET", data }).then((response) => response);
+  return apiCall({ url: CLIENT_HISTORY.purchaseHistoryList(data), method: "GET", data }).then((response) => {
+    console.log("Response", response);
+    return response;
+  });
 });
 
 // export const { registerUser, clearRegisterUser } = locationsSlice.actions;
