@@ -99,7 +99,7 @@ export default function ClientTable() {
 
   const handleRowClick = (row) => {
 
-    navigate(`client/details/:${row.clientId}`);
+    navigate(`/client/details/:${row.clientId}`);
     console.log('handleRowClick', row.clientId);
   }
   return (
