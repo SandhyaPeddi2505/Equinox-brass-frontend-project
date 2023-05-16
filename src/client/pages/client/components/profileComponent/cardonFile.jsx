@@ -6,7 +6,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
 import { withCookies, Cookies } from "react-cookie";
-import visaIcon from "@assets/images/visa.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
 function cardonFile(props) {
   const [isCardSelected, setCardSelected] = useState(null);
   const propTypes = {
