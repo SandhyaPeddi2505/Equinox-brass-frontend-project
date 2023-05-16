@@ -13,7 +13,16 @@ const ServiceStyles = () => {
     flexDirection: "column",
     justifyContent: "space-between"
   };
-
+  const profileTitle = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#84858F"
+  };
+  const profileContent = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
   const parentBoxList = {
     width: "30%",
     marginRight: "24px"
@@ -109,9 +118,15 @@ const ServiceStyles = () => {
     paddingTop: "0",
     paddingBottom: "0"
   };
-
+  const stepperTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    marginBottom: "8px"
+  };
   return {
     servicePaper,
+    stepperTitle,
     listItemParentBox,
     listHeaderTypograph,
     serviceListHeaderCountBadge,
@@ -124,7 +139,9 @@ const ServiceStyles = () => {
     parentBoxMeta,
     selectedServiceListItemButton,
     tabStyle,
-    serviceGroupTab
+    serviceGroupTab,
+    profileTitle,
+    profileContent
   };
 };
 
