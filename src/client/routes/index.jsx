@@ -49,6 +49,7 @@ const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips")
 
 // TMP GROUPWISE CHECKBOXES
 const GroupwiseCheckboxes = lazy(() => import("@components/groupwiseCheckboxes"));
+const TmpClientPref = lazy(() => import("@pages/client/dialog/addNewPrefernce"));
 
 // LOCATIONS
 const Locations = lazy(() => import("@pages/locations"));
@@ -111,6 +112,7 @@ const AllRoutes = () => {
 
             <Route path={paths.selectChipsTmp} element={<SelectUnselectChips />} />
             <Route path={paths.groupwiseCheckboxes} element={<GroupwiseCheckboxes />} />
+            <Route path={paths.tmpClientPref} element={<TmpClientPref />} />
 
             <Route path={paths.locations} element={<Locations />} />
             <Route path={paths.pageNotFound} element={<RouteNotFound />} />

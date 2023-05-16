@@ -11,14 +11,16 @@ import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [formData, setFormData] = useState([]);
+  // FORM DATA FOR DROPDOWNS AND RADIO
+  const [formInputs, setFormInputs] = useState([]);
+  const [formSelected, setFormSelected] = useState({ location: "", practitioner:[] });
 
   useEffect(() => {
     dispatch(getPrefFormData())
       .unwrap()
       .then((resp) => {
         console.log("🖖 ~ file: addNewPrefernce.jsx:20 ~ .then ~ resp:", resp);
-        setFormData(resp);
+        setFormInputs(resp);
       });
   }, []);
 
@@ -26,38 +28,47 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   //   console.log("formadata", formData.allLocations)
   // }, [formData]);
 
+  useEffect(() => {
+    console.log("formadata selected", formSelected);
+  }, [formSelected]);
+
   const stepDefinations = [
     {
-      stepCount: 0,
-      caption: "Select Location",
+      stepCount: 1,
+      caption: `Select Location-${formSelected.location}`,
       renderComponent: (
-        <AddLocationPreference locations={formData?.allLocations} handleClose={handleClose} setLoading={setLoading} />
+        <AddLocationPreference
+          locations={formInputs?.allLocations}
+          setFormSelected={setFormSelected}
+          handleClose={handleClose}
+          setLoading={setLoading}
+        />
       )
     },
     {
-      stepCount: 1,
+      stepCount: 0,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitionerPreference groupwisePractitioners={formData?.groupwisePractitioners} />
+      renderComponent: <SelectPractitionerPreference groupwisePractitioners={formInputs?.groupwisePractitioners} setFormSelected={setFormSelected} />
     }
   ];
 
   return (
     <>
-      <Dialog
+      {/* <Dialog
         open={open}
         loading={isLoading}
         maxWidth={dialogStyle().dialogBoxMaxWidth}
         onClose={handleClose}
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
-      >
+      > */}
         <Stepper
           stepDefinations={stepDefinations}
           handleClose={() => console.log("asdf")}
           submitButtonText="CREATE_SERVICE"
           // showBackButton={true}
         />
-      </Dialog>
+      {/* </Dialog> */}
     </>
   );
 };

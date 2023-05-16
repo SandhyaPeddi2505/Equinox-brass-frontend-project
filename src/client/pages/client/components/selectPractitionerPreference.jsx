@@ -1,12 +1,30 @@
-import { Autocomplete, Box, FormControl, Radio, TextField, Typography } from "@mui/material";
-import React, { useState } from "react";
+import { Autocomplete, Box, FormControl, Radio, TextField, Typography, RadioGroup } from "@mui/material";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 
-const SelectPractitionerPreference = ({ serviceGroup, handleClose, setLoading }) => {
+const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected, handleClose, setLoading }) => {
+  console.log("🖖 ~ file: SelectPractitionerPreference ~ groupwisePractitioners:", groupwisePractitioners);
+
+  const [selectedGroup, setSelectedGroup] = useState([]);
+
+  useEffect(() => {
+    setSelectedGroup(groupwisePractitioners && groupwisePractitioners[0]);
+  }, [groupwisePractitioners]);
+
+  const handleAnyPractCheck = (e) => {
+    if (e.target.checked) {
+      // setFormSelected((prevState) => ({
+      //   ...prevState,
+      //   practitioner: [...prevState.practitioner, {groupID: 1, }]
+      // }));
+    }
+    console.log("🖖 ~ file: selectPractitionerPreference.jsx:19 ~ handleAnyPractCheck ~ e.target:", e);
+  };
+
   return (
     <>
       <Box sx={{ m: 4 }}>
@@ -22,27 +40,53 @@ const SelectPractitionerPreference = ({ serviceGroup, handleClose, setLoading })
           renderInput={(params) => <TextField {...params} label="Search Practitioner" />}
         />
         <FormGroup>
-          <FormControlLabel control={<Checkbox />} label="Add on services" />
+          <FormControlLabel control={<Checkbox onChange={handleAnyPractCheck} />} label="Any Practitioner" />
         </FormGroup>
         <Box sx={{ display: "flex" }}>
-          <Box>
+          <Box sx={{ mr: "26px" }}>
             <Typography variant="h6">Male Practitioner</Typography>
             <FormControl>
-              <FormControlLabel value="end" control={<Radio />} label="Any" />
-              <FormControlLabel value="end" control={<Radio />} label="Martin" />
-              <FormControlLabel value="end" control={<Radio />} label="Justin" />
-              <FormControlLabel value="end" control={<Radio />} label="Kim" />
-              <FormControlLabel value="end" control={<Radio />} label="Shane" />
+              <RadioGroup
+                aria-labelledby="demo-controlled-radio-buttons-group"
+                name="malePract"
+                onChange={(e, v) => {
+                  console.log("raio", e, v);
+                  // get current group id, and set it to prop function
+                }}
+              >
+                <FormControlLabel value="Any M" control={<Radio />} label="Any" />
+                {selectedGroup &&
+                  selectedGroup.practitioners?.map((pract) => {
+                    return (
+                      pract.gender === "male" && (
+                        <FormControlLabel key={pract.id} value={pract.name} control={<Radio />} label={pract.name} />
+                      )
+                    );
+                  })}
+              </RadioGroup>
             </FormControl>
           </Box>
           <Box>
             <Typography variant="h6">Female Practitioner</Typography>
             <FormControl>
-              <FormControlLabel value="end" control={<Radio />} label="Any" />
-              <FormControlLabel value="end" control={<Radio />} label="Martin" />
-              <FormControlLabel value="end" control={<Radio />} label="Justin" />
-              <FormControlLabel value="end" control={<Radio />} label="Kim" />
-              <FormControlLabel value="end" control={<Radio />} label="Shane" />
+              <RadioGroup
+                aria-labelledby="demo-controlled-radio-buttons-group"
+                name="femalePract"
+                onChange={(e, v) => {
+                  console.log("raio", e, v);
+                  // get current group id, and set it to prop function
+                }}
+              >
+                <FormControlLabel value="Any F" control={<Radio />} label="Any" />
+                {selectedGroup &&
+                  selectedGroup.practitioners?.map((pract) => {
+                    return (
+                      pract.gender === "female" && (
+                        <FormControlLabel key={pract.id} value={pract.name} control={<Radio />} label={pract.name} />
+                      )
+                    );
+                  })}
+              </RadioGroup>
             </FormControl>
           </Box>
         </Box>

@@ -86,3 +86,5 @@ export const eventstDetails = `${events}/details/:detailsId`;
 
 // TMP GROUPWISE CHECKBOXES
 export const groupwiseCheckboxes = "/groupwiseCheckboxes";
+// TMP ADD pref
+export const tmpClientPref = "/tmpClientPref";

@@ -5,7 +5,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
+import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce";
 
 import ServiceStyles from "../ClientStyleConstants";
 import { REDUX_KEYS } from "@config/app-config";
@@ -125,7 +125,7 @@ export default function Preferences() {
         })}
       </Grid>
 
-      <AddPreferencesDialog open={prefDialogState} serviceGroup={[]} handleClose={{}} />
+      {/* <AddPreferencesDialog open={prefDialogState} handleClose={{}} /> */}
 
       <ConfirmDialog
         open={confirmDeleteID}

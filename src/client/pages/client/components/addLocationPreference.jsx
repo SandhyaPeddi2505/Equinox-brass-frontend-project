@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 
-const AddLocationPreference = ({ serviceGroup, handleClose, setLoading }) => {
-  console.log("🖖 ~ file: addLocationPreference.jsx:6 ~ AddLocationPreference ~ serviceGroup:", serviceGroup);
+const AddLocationPreference = ({ locations, setFormSelected, handleClose, setLoading }) => {
+  console.log("🖖 ~ file: addLocationPreference.jsx:6 ~ AddLocationPreference ~ locations:", locations);
+
   return (
     <>
       <Box sx={{ m: 4 }}>
@@ -15,8 +16,22 @@ const AddLocationPreference = ({ serviceGroup, handleClose, setLoading }) => {
         </Typography>
         <Autocomplete
           id="disabled-options-demo"
-          sx={{ width: 180, marginRight: "12px" }}
-          renderInput={(params) => <TextField {...params} label="Search Practitioner" />}
+          options={locations}
+          sx={{ width: 540, marginRight: "12px" }}
+          getOptionLabel={(option) => option.locationName}
+          onChange={(e, v) => {
+            setFormSelected((prevData) => ({
+              ...prevData,
+              locationID: v.id,
+              location: v.locationName
+            }));
+          }}
+          renderOption={(props, option) => (
+            <li {...props} key={option.id}>
+              {option.locationName}
+            </li>
+          )}
+          renderInput={(params) => <TextField {...params} label="Search Locations" />}
         />
       </Box>
     </>
