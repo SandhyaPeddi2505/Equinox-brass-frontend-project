@@ -20,7 +20,7 @@ Parameters:
   PortParameter:
     Description: The TCP Port the service binds to
     Type: String
-    Default: 8080
+    Default: 80
 Mappings:
   # Define environment specific values here
   Environments:
@@ -40,9 +40,9 @@ Mappings:
       Memory: 2048
     prod:
       DomainName: brass.spa.equinox.com
-      MinCount: 10 # for now, do not scale-in production until further testing is completed
-      DesiredCount: 10 # the desired count during peak times, will be set to this when service is updated and during peak
-      MaxCount: 20 # times. this is set to scale up if necessary, but scale back down slowly
+      MinCount: 1 # for now, do not scale-in production until further testing is completed
+      DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
+      MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
       Cpu: 1024
       Memory: 2048
 Resources:
@@ -68,8 +68,12 @@ Resources:
       ExecutionRoleArn: !ImportValue SpaEcsTaskExecutionRoleArn 
       ContainerDefinitions:
         - Environment:
+            - Name: NODE_ENV
+              Value: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'NodeEnv' ]
             - Name: ECS_ENV
               Value: !Ref EnvironmentParameter
+            - Name: NR_ENV
+              Value: !Ref 'EnvironmentParameter'
             - Name: ELASTIC_APM_SERVER_URL
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             - Name: ELASTIC_APM_ACTIVE
@@ -160,7 +164,6 @@ Resources:
       HealthCheckIntervalSeconds: 30
       HealthCheckPort: !Ref PortParameter
       HealthCheckProtocol: HTTP
-      HealthCheckPath: '/v1/version'  # THIS SHOULD BE UPDATED
       HealthyThresholdCount: 2
       Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
       Port: !Ref PortParameter
@@ -185,7 +188,7 @@ Resources:
           Values: 
             - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
       ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
-      Priority: 20
+      Priority: 10
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
