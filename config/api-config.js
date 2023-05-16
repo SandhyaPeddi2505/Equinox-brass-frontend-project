@@ -256,6 +256,17 @@ export const MASTERDEFAULTLOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/defaultLocations`;
   }
 };
+export const CLIENTLISTDETAILS = {
+  fetchClientList: () => {
+    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
+export const POSTCLIENTDETAILS = {
+  postClientList: () => {
+    console.log('called');
+    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {

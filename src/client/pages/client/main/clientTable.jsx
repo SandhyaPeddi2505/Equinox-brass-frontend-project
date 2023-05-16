@@ -20,6 +20,9 @@ function createData(name, ClientName, DefaultLocation, Email, LastVisit, Status)
   return { name, ClientName, DefaultLocation, Email, LastVisit, Status };
 }
 
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
+
 const rows = [
   createData(
     "803201",
@@ -87,7 +90,18 @@ const rows = [
   )
 ];
 
+
+
 export default function ClientTable() {
+
+  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
+  const navigate = useNavigate();
+
+  const handleRowClick = (row) => {
+
+    navigate(`client/details/:${row.clientId}`);
+    console.log('handleRowClick', row.clientId);
+  }
   return (
     <Box>
       <TextField
@@ -102,10 +116,11 @@ export default function ClientTable() {
           )
         }}
       />
+
       <TableContainer>
         <Table sx={{ minWidth: 500, ml: 3 }} aria-label="simple table">
           <TableHead>
-            <TableRow>
+            <TableRow >
               <TableCell align="left" sx={ClientStyles().tableHead}>
                 Client ID
               </TableCell>
@@ -127,25 +142,26 @@ export default function ClientTable() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.name} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+            {clientDetailsList?.map((row) => (
+              <TableRow key={row.name} sx={{ "&:last-child td, &:last-child th": { border: 0 } }} onClick={() => handleRowClick(row)}>
                 <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
-                  {row.name}
+                  {row.clientId}
                 </TableCell>
                 <TableCell align="left" sx={ClientStyles().tableBody}>
-                  {row.ClientName}
+                  {row.firstName} {row.lastName}                </TableCell>
+                <TableCell align="left" sx={ClientStyles().tableBody}>
+                  {row.defaultLocation}
                 </TableCell>
                 <TableCell align="left" sx={ClientStyles().tableBody}>
-                  {row.DefaultLocation}
+                  {row.email}
                 </TableCell>
                 <TableCell align="left" sx={ClientStyles().tableBody}>
-                  {row.Email}
+                  {row.lastVisited}
                 </TableCell>
                 <TableCell align="left" sx={ClientStyles().tableBody}>
-                  {row.LastVisit}
-                </TableCell>
-                <TableCell align="left" sx={ClientStyles().tableBody}>
-                  {row.Status}
+                  {row.status == "Membered" ? <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip> :
+                    row.status == "Expired" ? <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip> : <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip>
+                  }
                 </TableCell>
               </TableRow>
             ))}

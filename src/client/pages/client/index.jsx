@@ -6,6 +6,7 @@ import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { addNewClient ,fetchClientList} from "@redux/slices/addNewClient";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 
 const Client = (props) => {
@@ -14,6 +15,7 @@ const Client = (props) => {
 
   useEffect(() => {
     dispatch(fetchLocationDetails());
+    dispatch(fetchClientList());
   }, []);
 
   const dialogHandleClose = () => {
