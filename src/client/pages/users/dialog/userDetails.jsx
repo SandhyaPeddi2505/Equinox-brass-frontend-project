@@ -1,10 +1,8 @@
-import "./detailsDialog.scss";
-
-import { Box, Button, Dialog, Divider } from "@mui/material";
-import React, { useEffect, useState } from "react";
-
+import React, { useState, useEffect } from "react";
+import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations";
+import "./detailsDialog.scss";
 import UserStyles from "./userStyleConstants";
 
 export default function UserEditDialog(props) {
