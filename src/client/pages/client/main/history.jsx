@@ -17,8 +17,8 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import AppointmentHistoryTable from "../components/appointmentHistoryTable";
-import PurchaseHistoryTable from "../components/purchaseHistoryTable";
+import AppointmentHistoryTable from "../components/clientHistory/appointmentHistoryTable";
+import PurchaseHistoryTable from "../components/clientHistory/purchaseHistoryTable";
 export default function ClientHistory(props) {
   const [open, setOpen] = React.useState(false);
   const [activeTab, setActiveTab] = useState(1);
