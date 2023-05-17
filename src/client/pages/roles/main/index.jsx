@@ -21,7 +21,7 @@ import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteIcon from "@assets/images/svg/deleteIcon.svg";
-import EditIcon from "@mui/icons-material/Edit";
+import EditFormIcon from "@assets/images/svg/editAction.svg";
 import InputAdornment from "@mui/material/InputAdornment";
 import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
@@ -69,6 +69,10 @@ const Roles = () => {
       dispatch(getUserRolesData());
     };
   }, []);
+
+  useEffect(() => {
+    setRole(rolesData[0]);
+  }, [rolesData]);
 
   // SETTING UP HEADER BUTTON
   useEffect(() => {
@@ -189,11 +193,11 @@ const Roles = () => {
                   {locales[language].ROLES}
                 </Typography>
                 <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
-                  {count} Roles
+                  {count}
                 </Typography>
               </Box>
               <TextField
-                label="Search Roles"
+                label={locales[language].SEARCH_ROLES}
                 onChange={searchValue}
                 value={value}
                 InputProps={{
@@ -215,8 +219,31 @@ const Roles = () => {
               rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
-                  <List key={index} sx={RolesStyles().rolesList}>
-                    <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                  <List
+                    key={index}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-around",
+                      marginLeft: "19px",
+                      width: "294px",
+                      height: "60px",
+                      fontWeight: "600",
+                      color: (theme) => theme.palette.secondary.main,
+                      padding: "0px",
+                      borderBottom: role?.id === selectRole?.id ? "null" : "0.7px solid rgba(0, 0, 0, 0.2)"
+                    }}
+                  >
+                    <ListItem
+                      sx={{
+                        paddingLeft: "0",
+                        paddingRight: "0",
+                        paddingTop: "0",
+                        paddingBottom: "0",
+                        backgroundColor:
+                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
+                        width: "550px"
+                      }}
+                    >
                       <ListItemButton
                         onClick={getRole}
                         disablePadding
@@ -227,11 +254,14 @@ const Roles = () => {
                         {role.roleName}
                       </ListItemButton>
                     </ListItem>
-                    <ListItem>
-                      <IconButton
-                        onClick={() => openConfirmDialog(role.id)}
-                        sx={{ "&:hover": { backgroundColor: "transparent" } }}
-                      >
+                    <ListItem
+                      sx={{
+                        backgroundColor:
+                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
+                        width: "59px"
+                      }}
+                    >
+                      <IconButton onClick={() => openConfirmDialog(role.id)} sx={RolesStyles().deleteLocationIcon}>
                         <img src={DeleteIcon} />
                       </IconButton>
                     </ListItem>
@@ -244,23 +274,25 @@ const Roles = () => {
         <Grid item lg={8}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaperGrid}>
             {rolesData.length > 0 && (
-              <Box sx={{ marginBottom: "48px", display: formInputState ? "none" : "block" }}>
-                <Typography sx={{ fontWeight: "bold" }}>
-                  {isUndefined(selectRole) ? rolesData?.[0]?.roleName : selectRole.roleName}
-                  <IconButton sx={{ ml: 4 }} onClick={() => setFormInputState(true)}>
-                    <EditIcon />
-                  </IconButton>
-                </Typography>
-                <Typography>
+              <Box
+                sx={{
+                  marginBottom: "48px",
+                  display: formInputState ? "none" : "block"
+                }}
+              >
+                <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
+                  <Typography sx={RolesStyles().subTitle}>
+                    {isUndefined(selectRole) ? rolesData?.[0]?.roleName : selectRole.roleName}
+                  </Typography>
+                  <img src={EditFormIcon} onClick={() => setFormInputState(true)} />
+                </Box>
+                <Typography sx={RolesStyles().subTitleDesc}>
                   {isUndefined(selectRole) ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>
             )}
-            {/* <Typography sx={RolesStyles().subTitle}>Admin</Typography>
-            <Typography sx={RolesStyles().description}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-            </Typography> */}
-            <Box component="div" sx={{ mt: 2, textAlign: "center", display: formInputState ? "block" : "none" }}>
+
+            <Box component="div" sx={{ mt: 1, textAlign: "center", display: formInputState ? "block" : "none" }}>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
@@ -276,6 +308,8 @@ const Roles = () => {
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
                       type={"text"}
+                      size="small"
+                      fullWidth
                       isRequired
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
@@ -300,7 +334,7 @@ const Roles = () => {
             />
 
             {(formInputState || formChipsState) && (
-              <Toolbar sx={{ justifyContent: "flex-end", mt: 45 }}>
+              <Toolbar sx={{ justifyContent: "flex-end", mt: 16 }}>
                 <Button
                   type="button"
                   variant="outlined"

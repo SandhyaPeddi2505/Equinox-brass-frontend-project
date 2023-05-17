@@ -226,7 +226,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
               <Box sx={styleData.availabilityStyles}>
-                <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
+                <TextFieldInput type={"text"} id={"note"} label={locales[language].NOTES} control={control} />
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>

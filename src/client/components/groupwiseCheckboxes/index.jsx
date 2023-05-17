@@ -274,16 +274,16 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           {editable && editState && (
             <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
               <Button
+                sx={CommonStyleConstants().cancelButton}
                 color="info"
                 type="button"
-                sx={CommonStyleConstants().saveChangesButton}
                 onClick={() => {
                   setEditState(false);
                 }}
               >
                 {locales[language].CANCEL}
               </Button>
-              <Button onClick={() => handleSave()} sx={CommonStyleConstants().cancelButton}>
+              <Button onClick={() => handleSave()} sx={CommonStyleConstants().saveChangesButton}>
                 {locales[language].SAVE_CHANGES}
               </Button>
             </Toolbar>
