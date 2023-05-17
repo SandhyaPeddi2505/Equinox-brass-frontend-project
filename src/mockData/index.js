@@ -39,7 +39,7 @@ module.exports = () => ({
   master,
   defaultLocations,
   appointmentHistory,
-  purchaseHistory
+  purchaseHistory,
   customAvaiablity,
   calendarData
 });
