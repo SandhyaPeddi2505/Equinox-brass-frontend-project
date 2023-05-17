@@ -275,7 +275,7 @@ export default function profile() {
                   <DatePicker
                     value={moment(value)}
                     name={"dob"}
-                    sx={{ width: "100%" }}
+                    sx={{ width: "100%", mt: 2}}
                     label={locales[language].DOB}
                     {...rest}
                     error={!!errors.dob}
