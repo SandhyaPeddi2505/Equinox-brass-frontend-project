@@ -1,34 +1,32 @@
-import React, { useEffect, useState } from "react";
+import { ADD_CLIENT_TYPE_VALIDATION, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import {
   Box,
   Button,
   Dialog,
   DialogTitle,
+  Divider,
   FormControl,
   Grid,
   InputLabel,
   MenuItem,
   Paper,
-  Divider,
   TextField,
   Typography
 } from "@mui/material";
-
-import ClientStyles from "../ClientStyleConstants";
-import { Close } from "@mui/icons-material";
-import PropTypes from "prop-types";
-import ServiceStyles from "../ClientStyleConstants";
-import { showSnackBar, closeSnackBar } from "@redux/slices/global";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
+import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { errorMessage, successMessage, REGEX, genders, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
-import { useForm, Controller } from "react-hook-form";
-import { locales } from "@translations";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import ClientStyles from "../ClientStyleConstants";
+import { Close } from "@mui/icons-material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import { masterList, masterLocationList } from "@redux/slices/master.slice";
+import PropTypes from "prop-types";
 import { addNewClient } from "@redux/slices/addNewClient";
+import { locales } from "@translations";
 import { useTheme } from "@mui/material/styles";
 
 function SimpleDialog(props) {
@@ -121,7 +119,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta", JSON.stringify(response));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
     if (localStorage.getItem("app_meta_location") === null) {
       dispatch(masterLocationList())
@@ -129,7 +127,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta_location", JSON.stringify(response));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
   }, []);
 
@@ -166,7 +164,7 @@ function SimpleDialog(props) {
         );
         handleClose();
       })
-      .catch((err) => { });
+      .catch((err) => {});
     reset();
     handleClose();
   };
@@ -174,8 +172,8 @@ function SimpleDialog(props) {
   return (
     <Dialog fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Paper variant="outlined" sx={ServiceStyles().dialogPaper}>
-          <Box sx={ServiceStyles().dialogTitle}>
+        <Paper variant="outlined" sx={ClientStyles().dialogPaper}>
+          <Box sx={ClientStyles().dialogTitle}>
             <DialogTitle id="customized-dialog-title">Add New Client</DialogTitle>
             <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={handleClose}></Close>
           </Box>
@@ -183,7 +181,7 @@ function SimpleDialog(props) {
             <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           </Box>
 
-          <Box sx={ServiceStyles().dialogBox}>
+          <Box sx={ClientStyles().dialogBox}>
             <Grid container spacing={4}>
               <Grid item lg={6}>
                 <Controller
@@ -205,7 +203,7 @@ function SimpleDialog(props) {
                       margin="normal"
                       error={!!errors.first_name}
                       helperText={errors.first_name ? errors.first_name.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -230,7 +228,7 @@ function SimpleDialog(props) {
                       margin="normal"
                       error={!!errors.last_name}
                       helperText={errors.last_name ? errors.last_name.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -258,7 +256,7 @@ function SimpleDialog(props) {
                     </TextField>
                   )}
                 />
-                <Box sx={ServiceStyles().errorMessage}>
+                <Box sx={ClientStyles().errorMessage}>
                   {!location && addClicked ? ADD_CLIENT_TYPE_VALIDATION.defaultLocation : ""}
                 </Box>
               </Grid>
@@ -295,18 +293,18 @@ function SimpleDialog(props) {
                   control={control}
                   rules={{ required: true }}
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <LocalizationProvider dateAdapter={AdapterDateFns} >
+                    <LocalizationProvider dateAdapter={AdapterDateFns}>
                       <DatePicker
                         label="Birth Date"
-                        sx={ServiceStyles().datepickerStyle}
+                        sx={ClientStyles().datepickerStyle}
                         maxDate={new Date()}
                         onChange={(event) => {
                           onChange(event);
                         }}
-                        inputProps={{ min: 0, style: { textAlign: 'center' } }}
-                        renderInput={(params) => <TextField {...params} sx={ServiceStyles().dialogTextField} />}
+                        inputProps={{ min: 0, style: { textAlign: "center" } }}
+                        renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
                       />
-                      <Box sx={ServiceStyles().errorMessage}>
+                      <Box sx={ClientStyles().errorMessage}>
                         {errors.birthDate && ADD_CLIENT_TYPE_VALIDATION.birthDate}
                       </Box>
                     </LocalizationProvider>
@@ -330,7 +328,7 @@ function SimpleDialog(props) {
                       margin="normal"
                       error={!!errors.Address}
                       helperText={errors.Address ? errors.Address.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -339,7 +337,7 @@ function SimpleDialog(props) {
                 <Controller
                   name="country"
                   control={control}
-                  sx={ServiceStyles().dialogTextField}
+                  sx={ClientStyles().dialogTextField}
                   render={({ field }) => (
                     <TextField
                       {...field}
@@ -359,7 +357,7 @@ function SimpleDialog(props) {
                     </TextField>
                   )}
                 />
-                <Box sx={ServiceStyles().errorMessage}>
+                <Box sx={ClientStyles().errorMessage}>
                   {!countryId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.country : ""}
                 </Box>
               </Grid>
@@ -367,7 +365,7 @@ function SimpleDialog(props) {
                 <Controller
                   name="state"
                   control={control}
-                  sx={ServiceStyles().dialogTextField}
+                  sx={ClientStyles().dialogTextField}
                   render={({ field }) => (
                     <TextField
                       {...field}
@@ -387,7 +385,7 @@ function SimpleDialog(props) {
                     </TextField>
                   )}
                 />
-                <Box sx={ServiceStyles().errorMessage}>
+                <Box sx={ClientStyles().errorMessage}>
                   {!stateId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.state : ""}
                 </Box>
               </Grid>
@@ -395,7 +393,7 @@ function SimpleDialog(props) {
                 <Controller
                   name="city"
                   control={control}
-                  sx={ServiceStyles().dialogTextField}
+                  sx={ClientStyles().dialogTextField}
                   render={({ field }) => (
                     <TextField
                       {...field}
@@ -415,7 +413,7 @@ function SimpleDialog(props) {
                     </TextField>
                   )}
                 />
-                <Box sx={ServiceStyles().errorMessage}>
+                <Box sx={ClientStyles().errorMessage}>
                   {!citiesId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.city : ""}
                 </Box>
               </Grid>
@@ -437,7 +435,7 @@ function SimpleDialog(props) {
                       margin="normal"
                       error={!!errors.Zip}
                       helperText={errors.Zip ? errors.Zip.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -463,7 +461,7 @@ function SimpleDialog(props) {
                       }}
                       error={!!errors.phone}
                       helperText={errors.phone ? errors.phone.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -489,18 +487,13 @@ function SimpleDialog(props) {
                       }}
                       error={!!errors.alternatePhone}
                       helperText={
-                        errors.alternatePhone
-                          ? errors.alternatePhone.message
-                          : toggltPhone
-                            ? <Box sx={ServiceStyles().errorMessage}>
-                              {ADD_CLIENT_TYPE_VALIDATION.alternateSamePhone}
-                            </Box>
-
-
-
-                            : null
+                        errors.alternatePhone ? (
+                          errors.alternatePhone.message
+                        ) : toggltPhone ? (
+                          <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSamePhone}</Box>
+                        ) : null
                       }
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -529,7 +522,7 @@ function SimpleDialog(props) {
                       value={value}
                       error={!!errors.email}
                       helperText={errors.email ? errors.email.message : null}
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
@@ -558,29 +551,31 @@ function SimpleDialog(props) {
                       value={value}
                       error={!!errors.alternateEmail}
                       helperText={
-                        errors.alternateEmail
-                          ? errors.alternateEmail.message
-                          : toggltEmail
-                            ? <Box sx={ServiceStyles().errorMessage}>
-                              {ADD_CLIENT_TYPE_VALIDATION.alternateSameEmail}
-                            </Box>
-
-                            : null
+                        errors.alternateEmail ? (
+                          errors.alternateEmail.message
+                        ) : toggltEmail ? (
+                          <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSameEmail}</Box>
+                        ) : null
                       }
-                      sx={ServiceStyles().dialogTextField}
+                      sx={ClientStyles().dialogTextField}
                     />
                   )}
                 />
               </Grid>
               <Grid item lg={3}></Grid>
               <Grid item lg={3}>
-                <Button type="submit" variant="contained" onClick={() => setaddClicked(true)} sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  }
-                }}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  onClick={() => setaddClicked(true)}
+                  sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
                   Add New Client
                 </Button>
               </Grid>

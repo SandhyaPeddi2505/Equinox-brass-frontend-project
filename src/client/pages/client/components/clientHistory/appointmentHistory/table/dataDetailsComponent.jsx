@@ -1,10 +1,10 @@
-import React from "react";
 import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
-import ServiceStyles from "../../../../ClientStyleConstants";
+import ClientStyles from "../../../../ClientStyleConstants";
 import { Divider } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import React from "react";
+import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
@@ -25,15 +25,15 @@ const AppointmentHistDetailsComponent = (props) => {
                   </Box>
                   <Grid container spacing={2} sx={{ mt: 1 }}>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>Time</Typography>
+                      <Typography sx={ClientStyles().tableBody}>Time</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.time}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>Duration</Typography>
+                      <Typography sx={ClientStyles().tableBody}>Duration</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.duration}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>Practitioner</Typography>
+                      <Typography sx={ClientStyles().tableBody}>Practitioner</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.practitioner}</Typography>
                     </Grid>
                   </Grid>
@@ -46,36 +46,36 @@ const AppointmentHistDetailsComponent = (props) => {
                     </Grid>
                     <Grid container spacing={2}>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>{data.serviceName}</Typography>
+                        <Typography sx={ClientStyles().tableHead}>{data.serviceName}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{listData.serviceDetails.price}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{listData.serviceDetails.price}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
+                        <Typography sx={ClientStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.extraDiscount}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.extraDiscount}</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}>{locales[language].GRATUITY}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.gratuity}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.gratuity}</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}>{locales[language].TAX}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.tax}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.tax}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           {locales[language].GRAND_TOTAL}
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           $7777
                         </Typography>
                       </Grid>
