@@ -75,7 +75,8 @@ module.exports = {
     AVAILABILITY: "Availability"
   },
   DATE_CONFIG: {
-    FORMAT: "MM/DD/yyyy"
+    FORMAT: "MM/DD/yyyy",
+    DATE_FORMAT: "MM/DD/YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -99,9 +100,9 @@ module.exports = {
     CUSTOM_AVAIABLITY: "customAvaiablity",
     SERVICES: "services",
     TECHNICIANS: "technicians",
+    CLIENT_HISTORY: "clientHistorySlice",
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
-    MASTER: "masterSlice",
     CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {
