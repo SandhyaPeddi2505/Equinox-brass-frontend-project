@@ -219,6 +219,9 @@ const ClientStyles = () => {
     display: "flex",
     justifyContent: "start"
   };
+  const userHeaderBoxContentEdit = {
+    justifyContent: "start"
+  }
   const profileImageStyle = {
     width: "65px",
     marginRight: "12px"
@@ -331,7 +334,8 @@ const ClientStyles = () => {
     profileTypography,
     profileChip,
     homeIcon,
-    errorMessage
+    errorMessage,
+    userHeaderBoxContentEdit
   };
 };
 
