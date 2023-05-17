@@ -144,40 +144,42 @@ export default function DateCalendarNotes({ locationId }) {
           onChange={(newValue) => handleDateClick(newValue)}
         />
       </LocalizationProvider>
-      <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
-        <Box sx={{ display: "flex" }}>
-          <Badge
-            color="primary"
-            variant="dot"
-            anchorOrigin={{
-              vertical: "center",
-              horizontal: "center"
-            }}
-            sx={{ marginRight: "12px" }}
-          ></Badge>
-          <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
-        </Box>
+      {(availableTimeSlot?.length || note) && (
+        <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
+          <Box sx={{ display: "flex" }}>
+            <Badge
+              color="primary"
+              variant="dot"
+              anchorOrigin={{
+                vertical: "center",
+                horizontal: "center"
+              }}
+              sx={{ marginRight: "12px" }}
+            ></Badge>
+            <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
+          </Box>
 
-        <Divider sx={{ mt: 1, mb: 1 }} />
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography sx={styleData.calendarnotesTitle}>
-            {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
-          </Typography>
-          <Typography sx={styleData.calendarnotesSubtitle}>
-            {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
-          </Typography>
-        </Box>
-        <Box sx={{ display: "flex" }}>
-          <Typography sx={styleData.calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
-          <Typography sx={styleData.calendarnotesSubtitle}>{note || ""}</Typography>
-        </Box>
-        <Grid container>
-          <Grid item lg={6}></Grid>
-          <Grid item lg={6}>
-            <Typography sx={{ fontWeight: "500" }}></Typography>
+          <Divider sx={{ mt: 1, mb: 1 }} />
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography sx={styleData.calendarnotesTitle}>
+              {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
+            </Typography>
+            <Typography sx={styleData.calendarnotesSubtitle}>
+              {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex" }}>
+            <Typography sx={styleData.calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
+            <Typography sx={styleData.calendarnotesSubtitle}>{note || ""}</Typography>
+          </Box>
+          <Grid container>
+            <Grid item lg={6}></Grid>
+            <Grid item lg={6}>
+              <Typography sx={{ fontWeight: "500" }}></Typography>
+            </Grid>
           </Grid>
-        </Grid>
-      </Paper>
+        </Paper>
+      )}
     </>
   );
 }

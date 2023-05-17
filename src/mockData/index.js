@@ -15,6 +15,8 @@ const permissions = require("./permissions.json");
 const servicePackages = require("./servicesPackages.json");
 const master = require("./master.json");
 const defaultLocations = require("./defaultLocations.json");
+const customAvaiablity = require("./customAvaliablity.json");
+const calendarData = require("./customAvaliablityCalendar.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -33,5 +35,7 @@ module.exports = () => ({
   servicePackages,
   clientPreferences,
   master,
-  defaultLocations
+  defaultLocations,
+  customAvaiablity,
+  calendarData
 });
