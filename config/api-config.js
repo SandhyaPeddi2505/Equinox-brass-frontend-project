@@ -94,8 +94,7 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
-      payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -257,10 +256,13 @@ export const MASTERDEFAULTLOCATIONS = {
   }
 };
 export const CLIENTLISTDETAILS = {
-  fetchClientList: () => {
-    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+
+  fetchClientList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
   }
 };
+
 export const POSTCLIENTDETAILS = {
   postClientList: () => {
     console.log('called');
