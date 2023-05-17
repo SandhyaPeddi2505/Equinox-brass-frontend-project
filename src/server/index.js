@@ -3,7 +3,7 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const { HOST } = require("@config/apiConfig");
+const { HOST } = require("@config/api-config");
 
 app.use(express.static("dist"));
 
