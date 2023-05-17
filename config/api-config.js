@@ -291,8 +291,8 @@ export const CLIENT_HISTORY = {
     else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistory/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/purchaseHistory`;
   }
 };
 

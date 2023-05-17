@@ -25,7 +25,7 @@ import ClientStyles from "../../../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { locales } from "@translations";
-import AppointmentHistoryTable from "./table/appointmentHistIndex";
+import AppointmentHistoryTable from "./table/appointmentHistoryTable";
 
 const cell = ["Services", "Date & Time", "Location", "Total Amount", "Status"];
 

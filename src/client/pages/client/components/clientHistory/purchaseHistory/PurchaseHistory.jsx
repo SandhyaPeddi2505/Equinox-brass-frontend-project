@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import { Search } from "@mui/icons-material";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import PurchaseHistoryTable from "./table/purchaseHistIndex";
+import PurchaseHistoryTable from "./table/purchaseHistoryTable";
 import { REDUX_KEYS } from "@config/app-config";
 import { useSelector, useDispatch } from "react-redux";
 import { purchaseHistoryList } from "@redux/slices/client/clientHistory.slice";
@@ -52,7 +52,7 @@ export default function ServicePackage() {
           )
         }}
       />
-      <PurchaseHistoryTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
+      <PurchaseHistoryTable cell={cell} servicePackage={servicePackage} />
     </Box>
   );
 }

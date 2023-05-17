@@ -15,6 +15,7 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseHistDetailsComponent from "./dataDetailsComponent";
 
 function Row(props) {
+  console.log(props, "props");
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
@@ -89,7 +90,7 @@ export default function PurchaseHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {/* {servicepackage?.map((row, index) => (
+            {/* {props.servicepackage?.map((row, index) => (
               <Row key={index} row={row} />
             ))} */}
             {/* {servicepackage.map((data, index) => (
