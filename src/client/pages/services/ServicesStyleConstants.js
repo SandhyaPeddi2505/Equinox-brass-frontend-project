@@ -25,8 +25,7 @@ const ServiceStyles = () => {
   };
 
   const parentBoxMeta = {
-    width: "70%",
-    marginRight: "24px"
+    width: "70%"
   };
   const checkBoxMeta = {
     borderRadius: 0,
@@ -34,6 +33,11 @@ const ServiceStyles = () => {
     "&.Mui-checked": {
       color: "#8C71DF"
     }
+  };
+  const tabStyle = {
+    paddingLeft: "0",
+    float: "left",
+    alignItems: "start"
   };
 
   const listItemParentBox = {
@@ -165,8 +169,8 @@ const ServiceStyles = () => {
     paddingLeft: "0"
   };
   const priceStyleTypography = { paddingTop: "6px" };
-  const priceStyleTypographyDoller = { color: "#737485", height: "15px" };
-  const StyleTypographyDoller = { color: "#737485", height: "15px", left: "30px" };
+  const priceStyleTypographyDoller = { color: "#737485", height: "15px", paddingLeft: "0" };
+  const StyleTypographyDoller = { color: "#737485", height: "15px" };
 
   return {
     servicePaper,
@@ -200,7 +204,8 @@ const ServiceStyles = () => {
     priceStyleTypography,
     priceStyleTypographyDoller,
     stdAvailablityData,
-    StyleTypographyDoller
+    StyleTypographyDoller,
+    tabStyle
   };
 };
 

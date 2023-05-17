@@ -3,7 +3,7 @@ import {
   Autocomplete,
   Button,
   Dialog,
-  Grid,
+  Divider,
   Box,
   Tab,
   Tabs,
@@ -138,7 +138,7 @@ export default function AddNewUserDialog(props) {
         >
           <Typography variant="h6">Add Availability</Typography>
         </DialogTitle>
-        <hr></hr>
+        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             {/* <TabContext value={value}>

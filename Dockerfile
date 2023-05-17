@@ -1,4 +1,4 @@
-FROM node:14.17.3
+FROM node:16.18-alpine
 
 RUN npm install --prefix /usr/lib/ elastic-apm-node
 
