@@ -1,6 +1,6 @@
 import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
+import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG } from "@config/app-config";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
@@ -100,9 +100,9 @@ export default function profile() {
             </IconButton>
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
+          <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
       ) : (
@@ -418,9 +418,9 @@ export default function profile() {
               />
             </Grid>
           </Grid>
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
+          <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button

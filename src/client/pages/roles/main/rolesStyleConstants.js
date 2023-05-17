@@ -74,7 +74,7 @@ const RolesStyles = () => {
     fontSize: "12px",
     color: "rgba(68, 69, 93, 0.4)"
   };
-  const divider = { borderBottomWidth: 1, width: "720px", margin: "auto" };
+  const divider = { borderBottomWidth: 1, width: "720px", margin: "0 16px" };
   const subTitle = { fontWeight: "700", fontSize: "14px", mb: 1.5, color: (theme) => theme.palette.header.titleColor };
   const description = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.info.greyText };
   const cancelButton = {
