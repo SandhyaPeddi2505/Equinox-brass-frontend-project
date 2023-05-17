@@ -1,0 +1,91 @@
+{
+  "appointmentHistory": [
+    {
+      "services": "HydraFacial Deluxe",
+      "DateAndTime": "08/05/2023",
+      "Location": "Dallas",
+      "TotalAmount": "800",
+      "Status": "completed",
+      "serviceDetails": [
+        {
+          "serviceName": "HydraFacial Deluxe",
+          "time": "08/05/2023",
+          "duration": "55M",
+          "practitioner": "Kristen D'Souza",
+          "price": "200"
+        },
+        {
+          "serviceName": "Eyebrow Shaping",
+          "time": "08/05/2023",
+          "duration": "40M",
+          "practitioner": "Kristen D'Souza",
+          "price": "40"
+        }
+      ],
+      "paymentDetails": {
+        "extraDiscount": "5.00",
+        "gratuity": "10%",
+        "tax": "3",
+        "grandTotal": "325"
+      }
+    },
+    {
+      "services": "HydraFacial Deluxe",
+      "DateAndTime": "08/05/2023",
+      "Location": "Dallas",
+      "TotalAmount": "800",
+      "Status": "completed",
+      "serviceDetails": [
+        {
+          "serviceName": "HydraFacial Deluxe",
+          "time": "08/05/2023",
+          "duration": "55M",
+          "practitioner": "Kristen D'Souza",
+          "price": "200"
+        },
+        {
+          "serviceName": "Eyebrow Shaping",
+          "time": "08/05/2023",
+          "duration": "40M",
+          "practitioner": "Kristen D'Souza",
+          "price": "40"
+        }
+      ],
+      "paymentDetails": {
+        "extraDiscount": "5.00",
+        "gratuity": "10%",
+        "tax": "3",
+        "grandTotal": "325"
+      }
+    },
+    {
+      "services": "HydraFacial Deluxe",
+      "DateAndTime": "08/05/2023",
+      "Location": "Dallas",
+      "TotalAmount": "800",
+      "Status": "completed",
+      "serviceDetails": [
+        {
+          "serviceName": "HydraFacial Deluxe",
+          "time": "08/05/2023",
+          "duration": "55M",
+          "practitioner": "Kristen D'Souza",
+          "price": "200"
+        },
+        {
+          "serviceName": "Eyebrow Shaping",
+          "time": "08/05/2023",
+          "duration": "40M",
+          "practitioner": "Kristen D'Souza",
+          "price": "40"
+        }
+      ],
+      "paymentDetails": {
+        "extraDiscount": "5.00",
+        "gratuity": "10%",
+        "tax": "3",
+        "grandTotal": "325"
+      }
+    }   
+  ]
+}

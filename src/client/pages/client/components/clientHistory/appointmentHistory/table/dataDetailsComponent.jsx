@@ -1,0 +1,96 @@
+import React from "react";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import Chip from "@mui/material/Chip";
+import ServiceStyles from "../../../../ClientStyleConstants";
+import { Divider } from "@mui/material";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+
+const AppointmentHistDetailsComponent = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const { listData } = props;
+  return (
+    <>
+      {listData.serviceDetails.map((data, index) => {
+        return (
+          <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
+            <Box sx={{ ml: 3 }}>
+              <Grid container>
+                <Grid item lg={8}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                    <Typography sx={{ fontWeight: "700" }}>{data.serviceName}</Typography>
+                  </Box>
+                  <Grid container spacing={2} sx={{ mt: 1 }}>
+                    <Grid item lg={4}>
+                      <Typography sx={ServiceStyles().tableBody}>Time</Typography>
+                      <Typography sx={{ fontWeight: "500" }}>{data.time}</Typography>
+                    </Grid>
+                    <Grid item lg={4}>
+                      <Typography sx={ServiceStyles().tableBody}>Duration</Typography>
+                      <Typography sx={{ fontWeight: "500" }}>{data.duration}</Typography>
+                    </Grid>
+                    <Grid item lg={4}>
+                      <Typography sx={ServiceStyles().tableBody}>Practitioner</Typography>
+                      <Typography sx={{ fontWeight: "500" }}>{data.practitioner}</Typography>
+                    </Grid>
+                  </Grid>
+                  <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+                </Grid>
+                {index == 0 ? (
+                  <Grid item lg={4}>
+                    <Grid item lg={12} sx={{ color: "#737485", fontWeight: "500", mt: 2, mb: 2 }}>
+                      <Typography>Payment Details</Typography>
+                    </Grid>
+                    <Grid container spacing={2}>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableHead}>{data.serviceName}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableBody}>{listData.serviceDetails.price}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.extraDiscount}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={{ fontWeight: "500" }}>{locales[language].GRATUITY}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.gratuity}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={{ fontWeight: "500" }}>{locales[language].TAX}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography sx={ServiceStyles().tableBody}>{listData.paymentDetails.tax}</Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                          {locales[language].GRAND_TOTAL}
+                        </Typography>
+                      </Grid>
+                      <Grid item lg={6}>
+                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                          $7777
+                        </Typography>
+                      </Grid>
+                    </Grid>
+                  </Grid>
+                ) : (
+                  ""
+                )}
+              </Grid>
+            </Box>
+          </Box>
+        );
+      })}
+    </>
+  );
+};
+
+export default AppointmentHistDetailsComponent;

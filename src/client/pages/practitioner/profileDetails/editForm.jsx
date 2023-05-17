@@ -324,15 +324,18 @@ const details = (props) => {
               />
             </Grid>
           </Grid>
-          <Button
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText
-            }}
-            type="submit"
-          >
-            Save
-          </Button>
+
+          <Box sx={{ textAlign: "end" }}>
+            <Button
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText
+              }}
+              type="submit"
+            >
+              Save
+            </Button>
+          </Box>
         </form>
       </Grid>
     </Container>

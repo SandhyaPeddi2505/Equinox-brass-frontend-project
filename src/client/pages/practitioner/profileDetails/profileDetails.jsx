@@ -88,7 +88,9 @@ const ProfileDetails = (props) => {
             </Grid>
           </Grid>
         )}
-        {isEditOpen && <EditForm technicianDetails={technicianDetails} payload={payload} handleEdit={handleEdit} getData={getData}/>}
+        {isEditOpen && (
+          <EditForm technicianDetails={technicianDetails} payload={payload} handleEdit={handleEdit} getData={getData} />
+        )}
       </Paper>
     </>
   );

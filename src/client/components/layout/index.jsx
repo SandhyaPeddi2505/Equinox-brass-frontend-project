@@ -65,6 +65,7 @@ export default function BaseLayout({ children }) {
             backgroundColor: (theme) => theme.palette.background.default,
             paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
             paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" },
+            paddingBottom: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" },
             overflowY: "auto"
           }}
         >
@@ -79,6 +80,7 @@ export default function BaseLayout({ children }) {
             <>
               <Box
                 sx={{
+                  marginTop: "26px",
                   p: 2,
                   height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
                   backgroundColor: (theme) => theme.palette.background.default
