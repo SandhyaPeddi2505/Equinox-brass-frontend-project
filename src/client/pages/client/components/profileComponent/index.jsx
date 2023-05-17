@@ -14,10 +14,10 @@ import moment from "moment";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import ServiceStyles from "../../ClientStyleConstants";
+import { getDateTime, getDateUtc } from "@utils/date";
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
-import { getDateTime, getDateUtc } from "@utils/date";
 export default function profile() {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -46,7 +46,9 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) || moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
+    dob:
+      moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
+      moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -275,7 +277,7 @@ export default function profile() {
                   <DatePicker
                     value={moment(value)}
                     name={"dob"}
-                    sx={{ width: "100%", mt: 2}}
+                    sx={{ width: "100%", mt: 2 }}
                     label={locales[language].DOB}
                     {...rest}
                     error={!!errors.dob}
@@ -425,8 +427,10 @@ export default function profile() {
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.button.contrastText,
                 color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                borderColor: (theme) => theme.palette.button.main,
                 mr: 2
               }}
               onClick={setEditOpen}
@@ -435,8 +439,11 @@ export default function profile() {
             </Button>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.primary.main,
-                color: (theme) => theme.palette.button.contrastText
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
               }}
               type="submit"
             >
