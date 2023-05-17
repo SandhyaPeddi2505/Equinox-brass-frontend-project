@@ -192,7 +192,7 @@ Resources:
           Values: 
             - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
       ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
-      Priority: 10
+      Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
