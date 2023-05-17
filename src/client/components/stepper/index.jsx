@@ -68,7 +68,7 @@ function Stepper({
 
   const stepCurrentVisual = (caption, index) => {
     return (
-      <div class="speech-bubble" key={index}>
+      <div className="speech-bubble" key={index}>
         <img src={profile_data}></img>
         {caption}
       </div>
@@ -93,7 +93,7 @@ function Stepper({
     setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
 
-  let isFunction = typeof handleClose === "function";
+  const isFunction = typeof handleClose === "function";
 
   return (
     <>
@@ -116,15 +116,17 @@ function Stepper({
             <Grid item lg={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
                 {showBackButton && (
-                  <Button onClick={back} disabled={currentStep <= 0}>
+                  <Button sx={stepperStyle().backButtons} onClick={back} disabled={currentStep <= 0}>
                     {locales[language].BACK}
                   </Button>
                 )}
                 {currentStep === stepDefinations?.length - 1 ? (
-                  <Button onClick={submitButtonCallBack}>{submitButtonText}</Button>
+                  <Button sx={stepperStyle().proceedButtons} onClick={submitButtonCallBack}>
+                    {submitButtonText}
+                  </Button>
                 ) : (
                   <Button
-                    sx={{ textTransform: "Capitalise" }}
+                    sx={stepperStyle().proceedButtons}
                     onClick={proceed}
                     disabled={currentStep >= stepDefinations.length - 1}
                   >

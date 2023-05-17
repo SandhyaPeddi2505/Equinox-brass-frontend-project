@@ -7,6 +7,7 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
+import ServiceStyles from "./ServicesStyleConstants";
 
 const ServiceProfile = ({
   Profile,
@@ -86,10 +87,8 @@ const ServiceProfile = ({
       <Item>{renderItemById(id)}</Item>
     ) : (
       <Item>
-        <div>{key}</div>
-        <div>
-          <b>{value}</b>
-        </div>
+        <Typography sx={ServiceStyles().profileTitle}>{key}</Typography>
+        <Typography sx={ServiceStyles().profileContent}>{value}</Typography>
       </Item>
     );
   };

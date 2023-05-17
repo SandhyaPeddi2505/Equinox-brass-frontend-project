@@ -38,12 +38,12 @@
 
 .stepDone {
   border-right: 2px solid #8c71df;
-  min-height: 100px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   .doneIcon {
-    color: white;
+    color: #fff;
     width: 35px;
     margin-right: -20px;
   }
@@ -56,7 +56,7 @@
 
 .stepUntouched {
   margin: 15px;
-  min-height: 100px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
