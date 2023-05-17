@@ -104,7 +104,7 @@ export const styleData = {
     border: "1px solid",
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px",
-    marginBottom: "15px"
+    marginBottom: "26px"
   },
   startTime: {
     width: 140,

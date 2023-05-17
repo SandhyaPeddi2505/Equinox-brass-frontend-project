@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Box, Dialog, Typography } from "@mui/material";
+import { Box, Dialog, Typography, Container } from "@mui/material";
 
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
@@ -78,7 +78,7 @@ export default function AddNewUserDialog(props) {
       caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
-          <Box sx={UserStyles().userHeaderBoxContent}>
+          <Box ml={2} mr={2} sx={UserStyles().userHeaderBoxContent}>
             <Typography variant="h6">
               {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
               <br />
@@ -120,18 +120,20 @@ export default function AddNewUserDialog(props) {
       onClose={handleClose}
       aria-labelledby="responsive-dialog-title"
     >
-      <Stepper
-        stepDefinations={stepDefinations}
-        handleClose={handleClose}
-        savePersonalDetails={handleSubmit(onSubmit, onError)}
-        module="user"
-        buttonType="submit"
-        completedStep={completedStep}
-        setCompletedStep={setCompletedStep}
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-        proceed={proceed}
-      />
+      <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+        <Stepper
+          stepDefinations={stepDefinations}
+          handleClose={handleClose}
+          savePersonalDetails={handleSubmit(onSubmit, onError)}
+          module="user"
+          buttonType="submit"
+          completedStep={completedStep}
+          setCompletedStep={setCompletedStep}
+          currentStep={currentStep}
+          setCurrentStep={setCurrentStep}
+          proceed={proceed}
+        />
+      </Container>
     </Dialog>
   );
 }
