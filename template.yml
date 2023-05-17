@@ -30,18 +30,21 @@ Mappings:
       MaxCount: 4
       Cpu: 256
       Memory: 512
+      NodeEnv: development
     staging:
       MinCount: 1
       DesiredCount: 2
       MaxCount: 8
       Cpu: 1024
       Memory: 2048
+      NodeEnv: staging
     prod:
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
       Cpu: 1024
       Memory: 2048
+      NodeEnv: production
 Resources:
   
   # Create a role for the ECS Task
@@ -69,8 +72,6 @@ Resources:
               Value: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'NodeEnv' ]
             - Name: ECS_ENV
               Value: !Ref EnvironmentParameter
-            - Name: NR_ENV
-              Value: !Ref 'EnvironmentParameter'
             - Name: ELASTIC_APM_SERVER_URL
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             - Name: ELASTIC_APM_ACTIVE
