@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-
-import DoneIcon from "@mui/icons-material/Done";
-import profile_data from "@assets/images/svg/profile_data.svg";
 import CloseIcon from "@mui/icons-material/Close";
-import stepperStyle from "../CommonStyleConstants";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import DoneIcon from "@mui/icons-material/Done";
+import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
+import profile_data from "@assets/images/svg/profile_data.svg";
+import { useSelector } from "react-redux";
 
 function Stepper({
   stepDefinations,
@@ -87,24 +87,26 @@ function Stepper({
 
   return (
     <>
-      <Box sx={stepperStyle().stepperBox}>
-        <Grid container>
-          <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}>
-            {stepManager(completedStep, currentStep)}
+      <Box sx={CommonStyleConstants().stepperBox}>
+        <Box sx={CommonStyleConstants().stepperContentBox}>
+          <Grid container>
+            <Grid item md={3} sx={CommonStyleConstants().stepperGridBorderRight}>
+              {stepManager(completedStep, currentStep)}
+            </Grid>
+            <Grid item md={9}>
+              <Box sx={CommonStyleConstants().stepperStepsColumn}>
+                {isFunction && (
+                  <Box sx={CommonStyleConstants().stepperCloseButtonsRight}>
+                    <IconButton onClick={handleClose} aria-label="close">
+                      <CloseIcon />
+                    </IconButton>
+                  </Box>
+                )}
+                {renderSelectedStepComponent(currentStep)}
+              </Box>
+            </Grid>
           </Grid>
-          <Grid item md={9}>
-            <Box sx={stepperStyle().stepperStepsColumn}>
-              {isFunction && (
-                <Box sx={stepperStyle().stepperCloseButtonsRight}>
-                  <IconButton onClick={handleClose} aria-label="close">
-                    <CloseIcon />
-                  </IconButton>
-                </Box>
-              )}
-              {renderSelectedStepComponent(currentStep)}
-            </Box>
-          </Grid>
-        </Grid>
+        </Box>
       </Box>
     </>
   );

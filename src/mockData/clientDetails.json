@@ -31,12 +31,12 @@
     },
     "cardOnFile": [
       {
-        "cardType": "string",
-        "cardNumber": "string"
+        "cardType": "VISA",
+        "cardNumber": "**** **** **** 1234"
       },
       {
-        "cardType": "string",
-        "cardNumber": "string"
+        "cardType": "MASTER",
+        "cardNumber": "**** **** **** 5678"
       }
     ]
   }

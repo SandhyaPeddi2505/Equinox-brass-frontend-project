@@ -1,20 +1,23 @@
 import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
+import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG } from "@config/app-config";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { locales } from "@translations";
+import moment from "moment";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import ServiceStyles from "../../ClientStyleConstants";
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
+import { getDateTime, getDateUtc } from "@utils/date";
 export default function profile() {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -25,12 +28,13 @@ export default function profile() {
   const [showModal, setShowModal] = useState(false);
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
+  const cardOnFileData = detailsData.cardOnFile || [];
   useEffect(() => {
     if (Object.keys(detailsData).length === 0) {
       dispatch(getClientDetails(clientId));
     }
   }, []);
-  console.log(personalDetails)
+  console.log(personalDetails);
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -42,7 +46,7 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: personalDetails.birthdate,
+    dob: moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) || moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -96,10 +100,10 @@ export default function profile() {
             </IconButton>
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
-          <CardOnFile />
+          <Divider></Divider>
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
@@ -265,17 +269,15 @@ export default function profile() {
                 name="dob"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  required: errorMessage.Required
                 }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
+                render={({ field: { value, ...rest } }) => (
+                  <DatePicker
+                    value={moment(value)}
+                    name={"dob"}
+                    sx={{ width: "100%", mt: 2}}
                     label={locales[language].DOB}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
+                    {...rest}
                     error={!!errors.dob}
                     helperText={errors.dob ? errors.dob.message : null}
                   />
@@ -416,10 +418,10 @@ export default function profile() {
               />
             </Grid>
           </Grid>
-          <hr></hr>
+          <Divider></Divider>
           <MembershipData membershipData={membershipData} />
-          <hr></hr>
-          <CardOnFile />
+          <Divider></Divider>
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               sx={{
@@ -429,7 +431,7 @@ export default function profile() {
               }}
               onClick={setEditOpen}
             >
-            { locales[language].CANCEL}
+              {locales[language].CANCEL}
             </Button>
             <Button
               sx={{
