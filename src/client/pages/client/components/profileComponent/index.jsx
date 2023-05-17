@@ -1,11 +1,14 @@
-import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
+import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG, CONSTANTS } from "@config/app-config";
+import { DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
+import { getDateTime, getDateUtc } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-import MenuItem from "@mui/material/MenuItem";
+
+import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import ClientStyles from "../../ClientStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
@@ -14,14 +17,19 @@ import { locales } from "@translations";
 import moment from "moment";
 import { Edit, Delete } from "@mui/icons-material";
 import FileUpload from "react-mui-fileuploader";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import ImageUploadDialog from "./fileUploadDialog";
 import dialogUserImg from "@assets/images/user-img.png";
-import ServiceStyles from "../../ClientStyleConstants";
+import { locales } from "@translations";
+import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
-import { getDateTime, getDateUtc } from "@utils/date";
+
 export default function profile() {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);

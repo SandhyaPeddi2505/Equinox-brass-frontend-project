@@ -20,7 +20,7 @@ Parameters:
   PortParameter:
     Description: The TCP Port the service binds to
     Type: String
-    Default: 80
+    Default: 8080
 Mappings:
   # Define environment specific values here
   Environments:
@@ -45,6 +45,15 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: production
+Mappings:
+  # Define environment specific values here
+  Environments:
+    dev:
+      DomainName: brass.develop.equinox.com
+    stag:
+      DomainName: brass.staging.equinox.com
+    prod:
+      DomainName: brass.equinox.com
 Resources:
   
   # Create a role for the ECS Task
@@ -190,8 +199,8 @@ Resources:
       Conditions:
         - Field: path-pattern
           Values: 
-            - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
-      ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
+            - '/*'                          
+      ListenerArn: !ImportValue SpaHypergateListenerHttps   
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup

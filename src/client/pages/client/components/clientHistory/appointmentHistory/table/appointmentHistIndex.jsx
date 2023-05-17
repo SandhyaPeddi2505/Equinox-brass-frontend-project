@@ -1,19 +1,21 @@
 /* eslint-disable react/jsx-key */
+
 import * as React from "react";
-import PropTypes from "prop-types";
+
+import AppointmentHistDetailsComponent from "./dataDetailsComponent";
 import Box from "@mui/material/Box";
+import ClientStyles from "../../../../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
 import IconButton from "@mui/material/IconButton";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import PropTypes from "prop-types";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import ServiceStyles from "../../../../ClientStyleConstants";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import AppointmentHistDetailsComponent from "./dataDetailsComponent";
 
 function Row(props) {
   const { row } = props;
@@ -26,19 +28,19 @@ function Row(props) {
   return (
     <>
       <TableRow key={row.services} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+        <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
           {row.services}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.DateAndTime}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Location}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.TotalAmount}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.Status}
         </TableCell>
         <TableCell>
@@ -83,7 +85,6 @@ Row.propTypes = {
 };
 
 export default function AppointmentHistoryTable({ appointmentHistory }) {
-
   const tableCellStyles = {
     fontWeight: "bold",
     fontSize: "1rem"
@@ -96,7 +97,7 @@ export default function AppointmentHistoryTable({ appointmentHistory }) {
             <TableRow>
               {cell.map((cellName) => {
                 return (
-                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  <TableCell align="left" sx={ClientStyles().tableHead}>
                     {cellName}
                   </TableCell>
                 );

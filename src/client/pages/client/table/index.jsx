@@ -1,18 +1,19 @@
 import * as React from "react";
-import PropTypes from "prop-types";
+
 import Box from "@mui/material/Box";
+import ClientStyles from "../ClientStyleConstants";
 import Collapse from "@mui/material/Collapse";
+import DataDetailsComponent from "../components/dataDetailsComponent";
 import IconButton from "@mui/material/IconButton";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import PropTypes from "prop-types";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import ServiceStyles from "../ClientStyleConstants";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import DataDetailsComponent from "../components/dataDetailsComponent";
 
 function Row(props) {
   const { row } = props;
@@ -21,22 +22,22 @@ function Row(props) {
   return (
     <React.Fragment>
       <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+        <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
           {row.servicePackageName}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.endDate}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.totalAmount}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
+        <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.quantity}
         </TableCell>
         <TableCell>
@@ -84,7 +85,7 @@ export default function ClientDataTable(props) {
             <TableRow>
               {cell.map((cellName) => {
                 return (
-                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  <TableCell align="left" sx={ClientStyles().tableHead}>
                     {cellName}
                   </TableCell>
                 );
