@@ -158,19 +158,25 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
       HealthCheckEnabled: true
-      HealthCheckIntervalSeconds: 30
+      HealthCheckIntervalSeconds: 60
       HealthCheckPort: !Ref PortParameter
-      HealthCheckProtocol: TCP
+      HealthCheckProtocol: HTTP
+      HealthCheckPath: '/'
       HealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 30
       Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
       Port: !Ref PortParameter
-      Protocol: TCP    
+      Protocol: HTTP
+      ProtocolVersion: HTTP1      
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: '120'
-      TargetType: ip
-      UnhealthyThresholdCount: 2
+      Matcher:
+        HttpCode: '200'          
+      TargetType: ip #
+      UnhealthyThresholdCount: 3
       VpcId: !ImportValue VpcVpcId
+      IpAddressType: ipv4
   ServiceLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -234,6 +240,11 @@ Resources:
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
+      SecurityGroupEgress:
+        - CidrIp: '0.0.0.0/0'
+          IpProtocol: '-1'
+          FromPort: 0
+          ToPort: 0    
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
