@@ -31,6 +31,7 @@ Mappings:
       Cpu: 256
       Memory: 512
       NodeEnv: development
+      DomainName: brass.develop.equinox.com
     staging:
       MinCount: 1
       DesiredCount: 2
@@ -38,6 +39,7 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: staging
+      DomainName: brass.staging.equinox.com
     prod:
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
@@ -45,15 +47,7 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: production
-Mappings:
-  # Define environment specific values here
-  Environments:
-    dev:
-      DomainName: brass.develop.equinox.com
-    stag:
-      DomainName: brass.staging.equinox.com
-    prod:
-      DomainName: brass.equinox.com
+      DomainName: brass.equinoxplus.com
 Resources:
   
   # Create a role for the ECS Task
