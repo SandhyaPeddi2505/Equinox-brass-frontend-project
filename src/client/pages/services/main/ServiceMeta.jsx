@@ -21,6 +21,7 @@ import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { size } from "lodash";
+import EditAction from "@assets/images/svg/editAction.svg";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -133,7 +134,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 className="iconButton"
                 aria-label="edit"
               >
-                <EditIcon />
+                <img src={EditAction} />
               </IconButton>
             )}
           </Box>

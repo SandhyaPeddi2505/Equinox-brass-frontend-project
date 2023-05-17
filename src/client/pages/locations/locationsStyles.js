@@ -1,9 +1,4 @@
 export const styleData = {
-  detailTitle: {
-    fontSize: "20px",
-    fontWeight: "700",
-    color: (theme) => theme.palette.header.titleColor
-  },
   detailDataLable: {
     marginBottom: "6px",
     fontSize: "12px",
@@ -19,5 +14,39 @@ export const styleData = {
   actionButtonGroup: {
     displayt: "flex",
     justifyContent: "right"
+  },
+  tableHead: {
+    fontWeight: "700"
+  },
+  backgroundColor: {
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  },
+  boxDialog: {
+    border: "1px solid #EEE",
+    borderRadius: "10px",
+    m: 2
+  },
+  dialogTitle: {
+    fontSize: "16px",
+
+    fontWeight: "bold",
+    color: (theme) => theme.palette.header.titleColor
+  },
+  closeButton: {
+    position: "absolute",
+    left: "965px",
+    top: "35px",
+    color: (theme) => theme.palette.grey[500]
+  },
+  buttonClose: {
+    position: "absolute",
+    left: "955px",
+    top: "35px",
+    color: (theme) => theme.palette.grey[500]
+  },
+  dividerStyle: {
+    ml: 2,
+    mr: 2,
+    mb: 2
   }
 };
