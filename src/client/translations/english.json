@@ -168,6 +168,10 @@
   "PROFILE_UPDATION": "Profile Details has been updated successfully",
 
   "UPDATE_CARD": "Update Card",
-  "ADD_CARD": "Add New Card"
+  "ADD_CARD": "Add New Card",
+  "SELECT_PROFILE_IMAGE":"Select Profile Image",
+  "PROFILE_DELETE_CONFIRMATION": "Are you sure, You want to delete the profile picture?",
+  "PROFILE_EDIT_NOTE":"Changes will be reflected on saving the details!",
+  "CLIENT_ID": "Client Id"
 
 }
