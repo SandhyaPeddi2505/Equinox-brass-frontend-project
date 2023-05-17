@@ -1,9 +1,11 @@
-import React from "react";
-import { Grid, Box, Button, TextField, Typography, InputAdornment, IconButton } from "@mui/material";
+import { Box, Button, Grid, IconButton, InputAdornment, TextField, Typography } from "@mui/material";
+
 import ClientStyles from "../../ClientStyleConstants";
+import React from "react";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import visaIcon from "@assets/images/visa.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
+
 function cardonFile() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;

@@ -11,7 +11,8 @@ import {
   MenuItem,
   Paper,
   Select,
-  Typography
+  Typography,
+  Divider
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
@@ -187,7 +188,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
               <CloseIcon />
             </IconButton>
           </DialogTitle>
-          <hr></hr>
+          <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
               <Grid container spacing={2} sx={{ marginBottom: "40px" }}>

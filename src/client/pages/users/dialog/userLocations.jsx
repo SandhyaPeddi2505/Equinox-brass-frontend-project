@@ -7,6 +7,7 @@ import {
   Button,
   DialogContent,
   Grid,
+  InputAdornment,
   List,
   ListItem,
   ListItemButton,
@@ -20,6 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Autocomplete from "@mui/material/Autocomplete";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { REDUX_KEYS } from "@config/app-config";
+import { Search } from "@mui/icons-material";
 import SelectUnselectText from "../../../components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
 import { locationsList } from "@redux/slices/locations.slice";
@@ -45,8 +47,8 @@ const UserLocations = ({ locations }) => {
   }, []);
 
   return (
-    <DialogContent sx={UserStyles().dialogTheme}>
-      <Grid container spacing={2}>
+    <DialogContent sx={UserStyles().backGroundColorTheme}>
+      <Grid container spacing={4} sx={{ p: 0.7 }}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
             <List>
@@ -54,7 +56,7 @@ const UserLocations = ({ locations }) => {
                 Locations{" "}
               </Typography>
             </List>
-            <List sx={{ width: "312px" }}>
+            <List sx={{ width: "295px" }}>
               {locations?.map((location) => {
                 return (
                   <ListItem
@@ -75,7 +77,7 @@ const UserLocations = ({ locations }) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().listItemButton}>
+                  <ListItemButton disablePadding sx={UserStyles().addLocationButton}>
                     <Button
                       type="button"
                       onClick={() => setupNewLocation(true)}
@@ -94,7 +96,8 @@ const UserLocations = ({ locations }) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation ? (
               <>
-                <Autocomplete
+                <Typography sx={UserStyles().addLocationTitle}>Add New Location</Typography>
+                {/* <Autocomplete
                   id="search"
                   options={locationListData?.data?.locations?.map((option) => option.locationName)}
                   renderInput={(params) => (
@@ -107,6 +110,18 @@ const UserLocations = ({ locations }) => {
                       }}
                     />
                   )}
+                /> */}
+                <TextField
+                  size="small"
+                  label="Search Location"
+                  sx={UserStyles().addLocationTextfield}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Search />
+                      </InputAdornment>
+                    )
+                  }}
                 />
                 <Box>
                   <Button onClick={() => setupNewLocation(false)}>Cancel</Button>

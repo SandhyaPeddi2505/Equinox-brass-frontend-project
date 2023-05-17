@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Dialog, Grid, DialogContent, Typography, IconButton, Paper } from "@mui/material";
+import { Dialog, Grid, DialogContent, Typography, IconButton, Paper, Divider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 import CloseIcon from "@mui/icons-material/Close";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -68,7 +68,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
               <CloseIcon />
             </IconButton>
           </DialogTitle>
-          <hr></hr>
+          <Divider sx={{ ml: 2, mr: 2 }}></Divider>
 
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             <Grid container spacing={2} sx={{ marginTop: "10px" }}>

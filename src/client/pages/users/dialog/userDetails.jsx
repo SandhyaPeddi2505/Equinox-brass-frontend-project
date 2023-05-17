@@ -1,23 +1,19 @@
-import React, {useState, useEffect} from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-} from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations";
-import "./detailsDialog.scss"
+import "./detailsDialog.scss";
+import UserStyles from "./userStyleConstants";
 
 export default function UserEditDialog(props) {
-
-  const [userInfo, setUserInfo]=useState(()=>{
-    const initialState=props?.data
+  const [userInfo, setUserInfo] = useState(() => {
+    const initialState = props?.data;
     return initialState;
   });
 
-  useEffect(()=>{
-    setUserInfo(props?.data)
-  })
+  useEffect(() => {
+    setUserInfo(props?.data);
+  });
 
   const handleClose = () => {
     const { onClose } = props;
@@ -26,17 +22,17 @@ export default function UserEditDialog(props) {
 
   return (
     <div>
-      <Dialog fullWidth maxWidth="lg" open={props?.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+      <Dialog
+        fullWidth
+        maxWidth="lg"
+        open={props?.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
         <UserHeaderInfo data={props?.data}></UserHeaderInfo>
-        <hr></hr>
-        <UserLocations locations={userInfo?.locations}>
-        </UserLocations>
-        <DialogActions>
-          <Button autoFocus onClick={handleClose}>
-            Close
-          </Button>
-        </DialogActions>
+        <Divider variant="middle" sx={UserStyles().divider} />
+        <UserLocations locations={userInfo?.locations}></UserLocations>
       </Dialog>
     </div>
-  )
+  );
 }
