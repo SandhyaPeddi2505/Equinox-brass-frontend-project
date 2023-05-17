@@ -1,13 +1,15 @@
 // import packages
-import React, { lazy, useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+
 import { Box, useTheme } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { pageNotFound, rootPath } from "@routes/routePaths";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
+
 import { InteractionStatus } from "@azure/msal-browser";
 import { getCachedUser } from "@config/msal-auth";
+import { useLocation } from "react-router-dom";
 
 // import route paths
-import { pageNotFound, rootPath } from "@routes/routePaths";
 
 // import components
 const Header = lazy(() => import("@components/layout/header"));
