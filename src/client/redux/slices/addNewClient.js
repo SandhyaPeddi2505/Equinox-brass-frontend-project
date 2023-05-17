@@ -10,14 +10,18 @@ const initialState = {
 // FOR FETCHING client 
 export const fetchClientList = createAsyncThunk("addNewClientSlice/fetchClientList", () => {
   return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(), method: "GET" }).then((response) => {
-    console.log('res',response);
     return response;
   });
 });
 // FOR FETCHING client 
 export const fetchSearchClientList = createAsyncThunk("addNewClientSlice/fetchSearchClientList", (data) => {
   return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(data), method: "GET" }).then((response) => {
-    console.log('res',response);
+    return response;
+  });
+});
+// FOR FETCHING client 
+export const fetchPaginationClientList = createAsyncThunk("addNewClientSlice/fetchPaginationClientList", (data) => {
+  return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(data), method: "GET" }).then((response) => {
     return response;
   });
 });
@@ -61,6 +65,20 @@ export const addNewClientSlice = createSlice({
       state.clientListing.error = "";
     });
     builder.addCase(fetchClientList.rejected, (state, action) => {
+      state.clientListing.loading = false;
+      state.clientListing.error = action.error.message;
+    });
+    builder.addCase(fetchSearchClientList.pending, (state) => {
+      state.clientListing.loading = true;
+      state.clientListing.data = [];
+      state.clientListing.error = "";
+    });
+    builder.addCase(fetchSearchClientList.fulfilled, (state, action) => {
+      state.clientListing.loading = false;
+      state.clientListing.data = action.payload;
+      state.clientListing.error = "";
+    });
+    builder.addCase(fetchSearchClientList.rejected, (state, action) => {
       state.clientListing.loading = false;
       state.clientListing.error = action.error.message;
     });

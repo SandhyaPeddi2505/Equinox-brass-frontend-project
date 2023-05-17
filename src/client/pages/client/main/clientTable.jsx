@@ -8,30 +8,13 @@ import DoneIcon from "@mui/icons-material/Done";
 import PropTypes from "prop-types";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
-
-const propTypes = {
-  columns: PropTypes.array.isRequired,
-  rows: PropTypes.array.isRequired,
-  id: PropTypes.string.isRequired,
-  paginationModel: PropTypes.objectOf(PropTypes.number.isRequired),
-  rowsPerPageOptions: PropTypes.array,
-  height: PropTypes.number,
-  autoHeight: PropTypes.bool,
-  sortColumn: PropTypes.string,
-  sortBy: PropTypes.string,
-  filters: PropTypes.bool,
-  title: PropTypes.string,
-  toggleTitle: PropTypes.bool,
-  hideFooter: PropTypes.bool,
-  emptyData: PropTypes.string,
-  hiddenColumnData: PropTypes.object
-};
+import { fetchSearchClientList, fetchClientList } from "@redux/slices/addNewClient";
 
 const defaultProps = {
   columns: [],
   rows: [],
   id: "id",
-  paginationModel: { page: 0, pageSize: 5 },
+  paginationModel: { page: 0, pageSize:5 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
@@ -41,16 +24,24 @@ const defaultProps = {
   title: "",
   toggleTitle: true,
   hideFooter: false,
-  emptyData: "No Data Found",
-  hiddenColumnData: {}
+  emptyData: "No Data Found"
 };
 
 const ClientTable = (props) => {
   const columnsData = [
-    { field: "clientId", headerName: "Client ID" },
+    {
+      field: "clientId", headerName: "Client ID", headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
     {
       field: "firstName",
       headerName: "Client Name",
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left",
       renderCell: (params) => {
         return (
           <Box>
@@ -59,63 +50,31 @@ const ClientTable = (props) => {
         );
       }
     },
-    { field: "defaultLocation", headerName: "Default Location" },
-    { field: "email", headerName: "Email" },
+    {
+      field: "defaultLocation", headerName: "Default Location", minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "email", headerName: "Email", headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
     {
       field: "lastVisited",
-      headerName: "Last Visit"
+      headerName: "Last Visit",
+      headerAlign: "left",
+      minWidth: 250,
+      flex: 1,
+      align: "left"
     },
     {
       field: "status",
-      headerName: "Status"
-    }
-  ];
-
-  const rowsData = [
-    {
-      id: 1,
-      externalId: "10015",
-      lastName: "Snow",
-      firstName: "Jon",
-      email: "trainer1@gmail.com",
-      phoneNumber: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 2,
-      externalId: "10015",
-      lastName: "Lannister",
-      firstName: "Cersei",
-      email: "trainer1@gmail.com",
-      phoneNumber: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 3,
-      externalId: "10015",
-      lastName: "Lannister",
-      firstName: "Jaime",
-      email: "trainer1@gmail.com",
-      phoneNumber: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 4,
-      externalId: "10015",
-      lastName: "Stark",
-      firstName: "Arya",
-      email: "trainer1@gmail.com",
-      phoneNumber: "+1 335 245 6345",
-      city: "Dallas"
-    },
-    {
-      id: 5,
-      externalId: "10015",
-      lastName: "Targaryen",
-      firstName: "Daenerys",
-      email: "trainer1@gmail.com",
-      phoneNumber: "+1 335 245 6345",
-      city: "Dallas"
+      headerName: "Status", headerAlign: "left",
+      minWidth: 100,
+      flex: 1,
+      align: "left"
     }
   ];
 
@@ -134,7 +93,7 @@ const ClientTable = (props) => {
     hideFooter,
     hiddenColumnData
   } = props;
-  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
+  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
 
   const [filteredList, setFilteredList] = useState(clientDetailsList);
   const [pageSize, setPageSize] = useState(paginationModel);
@@ -171,32 +130,39 @@ const ClientTable = (props) => {
   };
   const handleRowClick = (row) => {
     navigate(`/client/details/:${row.row.clientId}`);
-    console.log("handleRowClick", row.row);
   };
 
   const navigate = useNavigate();
 
+  const onPageChange = (model) => {
+    console.log('model', model);
+    setPageSize(model)
+  }
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
 
-    if (event.target.value.length > 3) {
-      dispatch();
+    if (searchVal.length > 3) {
+      dispatch(fetchSearchClientList(searchVal)).unwrap()
+        .then((resp) => {
+          setFilteredList(resp)
+        })
+        .catch((err) => {
+        });
+    } else {
+      dispatch(fetchClientList()).unwrap()
+        .then((resp) => {
+          setFilteredList(resp)
+        })
+        .catch((err) => {
+        });;
     }
-
     if (searchVal === "") {
       setFilteredList(clientDetailsList);
       return;
     }
-    const filterBySearch = clientDetailsList?.filter((item) => {
-      if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
-        return item;
-      } else if (item.lastName.includes(searchVal)) {
-        return item;
-      }
-    });
-    setFilteredList(filterBySearch);
   };
+
   return (
     <>
       <TextField
@@ -213,17 +179,15 @@ const ClientTable = (props) => {
         }}
       />
       <Box component="div" sx={{ height: 400, width: "100%" }}>
-        {console.log("clientDetailsList", clientDetailsList)}
         {clientDetailsList && (
           <DataGrid
-            //  rows={clientTableList()}
-            rows={clientDetailsList}
+            rows={clientTableList()}
             columns={columnsData}
             pageSize={9}
             rowsPerPageOptions={[10]}
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
             getRowId={(row) => row[id]}
-            onPaginationModelChange={(model) => setPageSize(model)}
+            onPaginationModelChange={(model) => onPageChange(model)}
             pageSizeOptions={rowsPerPageOptions}
             paginationModel={pageSize}
             autoHeight={autoHeight}
@@ -244,7 +208,5 @@ const ClientTable = (props) => {
     </>
   );
 };
-
-ClientTable.propTypes = propTypes;
 ClientTable.defaultProps = defaultProps;
 export default ClientTable;
