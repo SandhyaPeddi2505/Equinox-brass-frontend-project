@@ -1,9 +1,10 @@
+import { Box, Button, Dialog, DialogTitle, Divider, Paper, Radio, Typography } from "@mui/material";
 import React, { useState } from "react";
-import { Box, Button, Dialog, DialogTitle, Paper, Typography, Radio, Divider } from "@mui/material";
 
+import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
-import ServiceStyles from "../ClientStyleConstants";
+
 const AddNotes = ({ isOpen, onClose }) => {
   const handleChange = (event) => {
     // handle radio button change
@@ -11,8 +12,8 @@ const AddNotes = ({ isOpen, onClose }) => {
   return (
     <>
       <Dialog fullWidth open={isOpen} onClose={onClose} maxWidth="sm">
-        <Paper variant="outlined" sx={ServiceStyles().dialogPaper}>
-          <Box sx={ServiceStyles().dialogTitle}>
+        <Paper variant="outlined" sx={ClientStyles().dialogPaper}>
+          <Box sx={ClientStyles().dialogTitle}>
             <DialogTitle id="customized-dialog-title">Add Notes</DialogTitle>
             <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={onClose}></Close>
           </Box>
@@ -43,7 +44,7 @@ const AddNotes = ({ isOpen, onClose }) => {
             name="radio-buttons"
             inputProps={{ "aria-label": "A" }}
           />
-          <Button autoFocus sx={ServiceStyles().noteButton}>
+          <Button autoFocus sx={ClientStyles().noteButton}>
             Save
           </Button>
         </Paper>
