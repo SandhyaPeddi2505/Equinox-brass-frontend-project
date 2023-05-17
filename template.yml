@@ -1,0 +1,355 @@
+AWSTemplateFormatVersion: 2010-09-09
+Transform: AWS::Serverless-2016-10-31
+Description: brass-frontend 
+# Should everything be spa or brass or daytune?  We should probably be consistent with naming conventions.
+# Should we make everything px-brass or px-spa or just brass- or spa- instead of px-core?
+Parameters:
+  ContainerImageParameter:
+    Description: The container image to deploy
+    Type: String
+  EnvironmentParameter:
+    Description: Environment type (dev, stage, prod)
+    Type: String
+    MinLength: '1'
+    MaxLength: '10'
+    ConstraintDescription: must be between 1 and 10 characters.
+  ServiceNameParameter:
+    Description: Service Name (ie. rewards, devices, programs, etc)
+    Type: String
+    Default: frontend
+  PortParameter:
+    Description: The TCP Port the service binds to
+    Type: String
+    Default: 80
+Mappings:
+  # Define environment specific values here
+  Environments:
+    develop:
+      MinCount: 1
+      DesiredCount: 1
+      MaxCount: 4
+      Cpu: 256
+      Memory: 512
+      NodeEnv: development
+    staging:
+      MinCount: 1
+      DesiredCount: 2
+      MaxCount: 8
+      Cpu: 1024
+      Memory: 2048
+      NodeEnv: staging
+    prod:
+      MinCount: 1 # for now, do not scale-in production until further testing is completed
+      DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
+      MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
+      Cpu: 1024
+      Memory: 2048
+      NodeEnv: production
+Resources:
+  
+  # Create a role for the ECS Task
+  EcsTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2008-10-17'
+        Statement:
+          - Sid: ''
+            Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns: [!ImportValue SpaTaskManagedPolicyArn] # You should create a policy in core-infrastructure and import accordingly
+      RoleName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-ecs-task-role'
+  # Create a task definition to run the application
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      ExecutionRoleArn: !ImportValue SpaEcsTaskExecutionRoleArn 
+      ContainerDefinitions:
+        - Environment:
+            - Name: NODE_ENV
+              Value: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'NodeEnv' ]
+            - Name: ECS_ENV
+              Value: !Ref EnvironmentParameter
+            - Name: ELASTIC_APM_SERVER_URL
+              Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
+            - Name: ELASTIC_APM_ACTIVE
+              Value: 'true'
+            - Name: ELASTIC_APM_ENVIRONMENT
+              Value: !Ref EnvironmentParameter
+            - Name: EQUINOX_API_URL
+              Value: '{{resolve:ssm:/core/equinox-api-url}}'
+            # DOUBLECHECK PARAMETERS REQUIRED TO USE APM.  APP_NAME, ELASTIC_APM_ENDPOINT, APP_ENV where all required instead of the above in user-access
+          Secrets:
+            - Name: ELASTIC_APM_SECRET_TOKEN
+              ValueFrom: '/ops/elastic/apm_token'
+          LogConfiguration:
+            LogDriver: awsfirelens
+            Options:
+              Index: '{{resolve:ssm:/ops/elastic/index}}'
+              Name: 'es'
+              Tls: 'On'
+              Tls.Verify: 'Off'
+              Host: '{{resolve:ssm:/ops/elastic/search_host}}'
+              Port: '{{resolve:ssm:/ops/elastic/search_port}}'
+              HTTP_User: '{{resolve:ssm:/ops/elastic/log_user}}'
+              Suppress_Type_Name: 'On'
+            SecretOptions:
+              - Name: 'HTTP_Passwd'
+                ValueFrom: '/ops/elastic/log_password'
+          PortMappings:
+            - HostPort: !Ref PortParameter
+              Protocol: tcp
+              ContainerPort: !Ref PortParameter
+          Cpu: 0
+          Image: !Ref ContainerImageParameter
+          Essential: true
+          Name: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container'
+        - Name: log_router
+          Image: !ImportValue FluentECRUri
+          Essential: true
+          # Enable the environmental variable to increase the logging level
+          #Environment:
+          #  - Name: FLB_LOG_LEVEL
+          #    Value: debug
+          FirelensConfiguration:
+            Type: fluentbit
+            Options:
+              enable-ecs-log-metadata: 'true'
+              # To customize fluentbit, create a new image with the configuration file and reference it here
+              config-file-type: 'file'
+              config-file-value: '/fluent-bit/configs/parse-json.conf'
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-create-group: 'true'
+              awslogs-group: firelens-container
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: firelens
+          Cpu: 0
+      TaskRoleArn: !GetAtt EcsTaskRole.Arn
+      Family: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      RequiresCompatibilities: [FARGATE]
+      NetworkMode: awsvpc
+      Cpu: !FindInMap ['Environments', !Ref EnvironmentParameter, 'Cpu']
+      Memory: !FindInMap ['Environments', !Ref EnvironmentParameter, 'Memory']
+  Service:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster: !ImportValue SpaEcsClusterName
+      TaskDefinition: !Ref TaskDefinition
+      DesiredCount: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DesiredCount']
+      LaunchType: FARGATE
+      ServiceName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'
+      DeploymentConfiguration:
+        MaximumPercent: 250
+        MinimumHealthyPercent: 100
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          SecurityGroups: [!Ref ServiceSecurityGroup]  # We should create a new daytune/sp/brass security group
+          Subnets: !Split [',', !ImportValue PrivateSubnetIds]
+      LoadBalancers:
+        - ContainerPort: !Ref PortParameter
+          ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
+          TargetGroupArn: !Ref ServiceTargetGroup
+  ServiceTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckEnabled: true
+      HealthCheckIntervalSeconds: 60
+      HealthCheckPort: !Ref PortParameter
+      HealthCheckProtocol: HTTP
+      HealthCheckPath: '/'
+      HealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 30
+      Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      Port: !Ref PortParameter
+      Protocol: HTTP
+      ProtocolVersion: HTTP1      
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: '120'
+      Matcher:
+        HttpCode: '200'          
+      TargetType: ip #
+      UnhealthyThresholdCount: 3
+      VpcId: !ImportValue VpcVpcId
+      IpAddressType: ipv4
+  ServiceLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'    
+  ListenerRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref ServiceTargetGroup
+      Conditions:
+        - Field: path-pattern
+          Values: 
+            - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
+      ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
+      Priority: 20
+  ServiceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName:  !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      GroupDescription: !Sub 'Group used by ${ServiceNameParameter} Service'
+      VpcId: !ImportValue VpcVpcId
+      SecurityGroupIngress:
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from private subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue VpcPrivateSubnetCidrs]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from alb
+          SourceSecurityGroupId: !ImportValue SpaHypergateAlbSgId
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from vpn subnets
+          CidrIp: !Select [2, !Split [',', !ImportValue CorporateVpnCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from office subnets
+          CidrIp: !Select [0, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+        - Description: Allow all TCP from office subnets
+          CidrIp: !Select [1, !Split [',', !ImportValue CorporateOfficeCIDRS]]
+          IpProtocol: tcp
+          FromPort: !Ref PortParameter
+          ToPort: !Ref PortParameter
+      SecurityGroupEgress:
+        - CidrIp: '0.0.0.0/0'
+          IpProtocol: '-1'
+          FromPort: 0
+          ToPort: 0    
+# ------------------------------------------------------------------------
+# All API gateway configuration has been removed. Add what is required once you build out your requirements
+#  ------------------------------------------------------------------------
+  # Create role for autoscaling to use to scale the service
+  ServiceScalingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ['application-autoscaling.amazonaws.com']
+            Action: ['sts:AssumeRole']
+      Path: /
+      Policies:
+        - PolicyName: 'service-autoscaling'
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'application-autoscaling:*'
+                  - 'cloudwatch:DescribeAlarms'
+                  - 'cloudwatch:PutMetricAlarm'
+                  - 'ecs:DescribeServices'
+                  - 'ecs:UpdateService'
+                Resource: '*'
+  ServiceScalableTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MinCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MinCount']
+      MaxCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MaxCount']
+      ResourceId: !Sub
+        - 'service/${Cluster}/${Service}'
+        - Cluster: !ImportValue SpaEcsClusterName #This should be a cluster created in core-infrastructure
+          Service: !GetAtt Service.Name
+      RoleARN: !GetAtt 'ServiceScalingRole.Arn'
+      ScalableDimension: ecs:service:DesiredCount
+      # Below is an example of desired count during peak usage times
+      #      ScheduledAction:
+      #        - Schedule: cron(0 11 * * ? *) # scale out at peak UTC
+      #          ScalableTargetAction:
+      #            MinCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DesiredCount']
+      #            MaxCapacity: !FindInMap ['Environments', !Ref EnvironmentParameter, 'MaxCount']
+      #        - Schedule: cron(0 15 * * ? *)
+      #          ScalableTargetAction:       # scale in after peak UTC
+      #            MinCapacity: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'MinCount' ]
+      #            MaxCapacity: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'MaxCount' ]
+      ServiceNamespace: ecs
+  ServiceScaleUpPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${ServiceNameParameter}-scale-up'
+      PolicyType: StepScaling
+      ScalingTargetId: !Ref 'ServiceScalableTarget'
+      StepScalingPolicyConfiguration:
+        AdjustmentType: ChangeInCapacity
+        MetricAggregationType: Average
+        Cooldown: 300
+        StepAdjustments:
+          - MetricIntervalLowerBound: 0
+            ScalingAdjustment: 1
+  ServiceScaleUpAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Tracks CPUUtilization and scales up if high
+      AlarmActions: [!Ref 'ServiceScaleUpPolicy']
+      EvaluationPeriods: 2
+      Period: 60
+      Statistic: Average
+      Threshold: 50 # scale out when cpu average is > 50% for 2 mins
+      Namespace: AWS/ECS
+      Dimensions:
+        - Name: ClusterName
+          Value: !ImportValue SpaEcsClusterName # This should be a cluster created in core-infrastructure
+        - Name: ServiceName
+          Value: !GetAtt Service.Name
+      ComparisonOperator: GreaterThanThreshold
+      MetricName: CPUUtilization
+  ServiceScaleDownPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: !Sub '${ServiceNameParameter}-scale-down'
+      PolicyType: StepScaling
+      ScalingTargetId: !Ref 'ServiceScalableTarget'
+      StepScalingPolicyConfiguration:
+        AdjustmentType: ChangeInCapacity
+        MetricAggregationType: Average
+        Cooldown: 600
+        StepAdjustments:
+          - MetricIntervalUpperBound: 0
+            ScalingAdjustment: -1
+  ServiceScaleDownAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Tracks CPUUtilization and scales down if low
+      AlarmActions: [!Ref 'ServiceScaleDownPolicy']
+      EvaluationPeriods: 5
+      Period: 60
+      Statistic: Average
+      Threshold: 15 # scale in when cpu average is < 15% for 5 mins
+      Namespace: AWS/ECS
+      Dimensions:
+        - Name: ClusterName
+          Value: !ImportValue SpaEcsClusterName #This should be a cluster created in core-infrastructure
+        - Name: ServiceName
+          Value: !GetAtt Service.Name
+      ComparisonOperator: LessThanThreshold
+      MetricName: CPUUtilization

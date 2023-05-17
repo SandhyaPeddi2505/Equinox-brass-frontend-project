@@ -1,12 +1,15 @@
-import React from "react";
-import { Grid, DialogContent, Typography, TextField, DialogActions, Button } from "@mui/material";
+import { Button, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+
 import { Controller } from "react-hook-form";
-import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
+import React from "react";
+import UserStyles from "../dialog/userStyleConstants";
+import { locales } from "@translations";
 import { useDispatch } from "react-redux";
 import { useSelector } from "react-redux";
-import { locales } from "@translations";
-import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
+import { useTheme } from "@mui/material/styles";
+
 const editUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -15,7 +18,7 @@ const editUserForm = (props) => {
   const onError = (data) => {};
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
-      <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+      <DialogContent sx={UserStyles().backGroundColorTheme}>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
           <Grid item lg={6}>
             <Controller
@@ -149,27 +152,11 @@ const editUserForm = (props) => {
           </Grid>
         </Grid>
       </DialogContent>
-      <DialogActions sx={{ display: "flex", justifyContent: "end", mr: 2 }}>
-        <Button
-          autoFocus
-          onClick={props.handleClose}
-          sx={{
-            borderColor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.main,
-            border: 1,
-            bordercolor: (theme) => theme.palette.button.main
-          }}
-        >
+      <DialogActions sx={UserStyles().dialogActions}>
+        <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
           {locales[language].CANCEL}
         </Button>
-        <Button
-          autoFocus
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText
-          }}
-          type="submit"
-        >
+        <Button autoFocus sx={UserStyles().proceedButton} type="submit">
           {locales[language].PROCEED}
         </Button>
       </DialogActions>

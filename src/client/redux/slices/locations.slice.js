@@ -181,23 +181,23 @@ export const deleteLocation = createAsyncThunk("deleteLocation", (id) => {
 });
 
 export const locationsList = createAsyncThunk("locationsList", (data) => {
-  return apiCall({ url: LOCATIONS.locationsList(data), method: "GET", data}).then((response) => response);
+  return apiCall({ url: LOCATIONS.locationsList(data), method: "GET", data }).then((response) => response);
 });
 
 export const countryList = createAsyncThunk("countryList", (data) => {
-  return apiCall({ url: LOCATIONS.countryList(data), method: "GET", data}).then((response) => {
-  return response;
+  return apiCall({ url: LOCATIONS.countryList(data), method: "GET", data }).then((response) => {
+    return response;
   });
 });
 
 export const stateList = createAsyncThunk("stateList", (data) => {
-  return apiCall({ url: LOCATIONS.stateList(data), method: "GET", data}).then((response) => {
-  return response;
+  return apiCall({ url: LOCATIONS.stateList(data), method: "GET", data }).then((response) => {
+    return response;
   });
 });
 export const cityList = createAsyncThunk("cityList", (data) => {
-  return apiCall({ url: LOCATIONS.cityList(data), method: "GET", data}).then((response) => {
-  return response;
+  return apiCall({ url: LOCATIONS.cityList(data), method: "GET", data }).then((response) => {
+    return response;
   });
 });
 

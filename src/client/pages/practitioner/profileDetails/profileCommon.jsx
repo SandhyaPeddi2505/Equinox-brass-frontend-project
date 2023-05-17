@@ -4,6 +4,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
+import EditAction from "@assets/images/svg/editAction.svg";
 
 const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
@@ -47,7 +48,10 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
           technicianDetails.technicianLastName || "--"
         }`}</Typography>
 
-        <Typography sx={{ fontWeight: "400" }}>{`${locales[language].EMPLOYEE_ID} - ${technicianDetails.employeeId}`}</Typography>
+        <Box sx={{ display: "flex" }}>
+          <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
+          <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+        </Box>
       </Box>
     </ListItem>
   );
@@ -60,7 +64,7 @@ const profileCommon = (props) => {
   return (
     <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
       <List sx={{ width: "100%", minWidth: 360, display: "flex" }}>
-      {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen, language)}
+        {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen, language)}
         <ListItem sx={{ justifyContent: "end" }}>
           <Button
             onClick={props.handleEdit}
@@ -69,7 +73,7 @@ const profileCommon = (props) => {
               color: (theme) => theme.palette.button.main
             }}
           >
-            <Edit />
+            <img src={EditAction} />
           </Button>
         </ListItem>
       </List>

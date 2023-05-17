@@ -1,14 +1,15 @@
-import React, { useState, useEffect, lazy } from "react";
 import { Box, TextField } from "@mui/material";
-import InputAdornment from "@mui/material/InputAdornment";
-import AttachMoneyIcon from "@mui/icons-material/Search";
+import React, { lazy, useEffect, useState } from "react";
+import { columnsData, filterTechnicianList } from "./utility";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllTechnicians } from "@redux/slices/technicianSlice";
-import { useNavigate } from "react-router-dom";
-import { practitioner } from "@config/app-config";
-import { filterTechnicianList, columnsData } from "./utility";
 
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
+import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
+import { practitioner } from "@config/app-config";
+import { useNavigate } from "react-router-dom";
+
 const Table = lazy(() => import("@pages/practitioner/table"));
 
 const index = () => {
@@ -51,7 +52,7 @@ const index = () => {
         <TextField
           size="small"
           sx={{ mb: 2, mt: 4, width: "299px" }}
-          label={locales[language].SEARCH_EMPLOYEE_AND_ID}
+          label="Search Practitioner Name"
           onChange={searchValue}
           InputProps={{
             endAdornment: (

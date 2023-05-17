@@ -1,45 +1,48 @@
-import React from "react";
+import { Box, Button, Divider, Typography } from "@mui/material";
+
+import { Close } from "@mui/icons-material";
 import DialogTitle from "@mui/material/DialogTitle";
-import { Typography, Box } from "@mui/material";
-import { errorMessage } from "@config/app-config";
-import dialogUserImg from "@assets/images/user-img.png";
+import React from "react";
 import UserStyles from "./userStyleConstants";
-import EditIcon from "@mui/icons-material/Edit";
+import UsersEditIcon from "@assets/images/svg/usersEditIcon.svg";
+import dialogUserImg from "@assets/images/user-img.png";
+import { errorMessage } from "@config/app-config";
 
 const UserHeaderInfo = ({ data }) => {
   return (
     <DialogTitle id="responsive-dialog-title" sx={UserStyles().userDetailsHeader}>
       <Box sx={UserStyles().userHeaderBoxContent}>
         <img src={dialogUserImg} alt="logo-icon" style={UserStyles().profileImageStyle} />
-        <Typography variant="h6">
+        <Typography sx={UserStyles().userHeaderBoxInfo}>
           {`${data?.firstName || ""} ${data?.lastName || ""}`}
-          <br />
-          <Box sx={{ display: "flex" }}>
+
+          <Box sx={UserStyles().userHeaderBoxSubInfo}>
             <Typography sx={UserStyles().userHeaderContent}>
-              Employee ID <span style={{ color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" }}>{`${data?.userId}`}</span>
+              Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.userId}`}</span>
             </Typography>
             <Typography sx={UserStyles().userHeaderContent}>
               Phone
-              <span style={{ color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" }}>{` ${
+              <span style={UserStyles().userHeaderDataLabel}>{` ${
                 data?.mobileNumber || errorMessage.notAvailable
               }`}</span>
-              <EditIcon fontSize="inherit" sx={{ marginLeft: "4px" }} />
+              <img src={UsersEditIcon} fontSize="inherit" style={{ marginLeft: "7px" }} />
             </Typography>
             <Typography sx={UserStyles().userHeaderContent}>
               Email
-              <span style={{ color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" }}>{` ${
-                data?.email || errorMessage.notAvailable
-              }`}</span>
-              <EditIcon fontSize="inherit" sx={{ marginLeft: "4px" }} />
+              <span style={UserStyles().userHeaderDataLabel}>{` ${data?.email || errorMessage.notAvailable}`}</span>
+              <img src={UsersEditIcon} fontSize="inherit" style={{ marginLeft: "7px" }} />
             </Typography>
-            <Typography sx={UserStyles().userHeaderContent}>
+            {/* <Typography sx={UserStyles().userHeaderContent}>
               Address{" "}
-              <span style={{ color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" }}>{` ${
+              <span style={UserStyles().userHeaderDataLabel}>{` ${
                 data?.address || errorMessage.notAvailable
               }`}</span>
-            </Typography>
+            </Typography> */}
           </Box>
         </Typography>
+        <Button sx={UserStyles().closeButton}>
+          <Close></Close>
+        </Button>
       </Box>
     </DialogTitle>
   );

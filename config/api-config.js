@@ -203,27 +203,27 @@ export const ROLES = {
 // LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/locations/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/locations`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/locationsManagement/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/locationsManagement`;
   },
   countryList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
     else return `${BASE_URI_LOCAL_TEST}/countries`;
   },
   stateList: (countryId) => {
-    return `${BASE_URI_LOCAL_TEST}/states/?countryId=${countryId}`;
+    return `${BASE_URI_LOCAL_TEST}/states`;
   },
   cityList: (stateId) => {
-    return `${BASE_URI_LOCAL_TEST}/cities/?stateId=${stateId}`;
+    return `${BASE_URI_LOCAL_TEST}/cities`;
   },
   createLocation: () => {
-    return `${BASE_URI_LOCAL_TEST}/locations`;
+    return `${BASE_URI_LOCAL_TEST}/locationsManagement`;
   },
   updateLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/locationsManagement/${id}`;
   },
   deleteLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/locations/${id}`;
+    return `${BASE_URI_LOCAL_TEST}/locationsManagement/${id}`;
   }
 };
 
@@ -261,6 +261,18 @@ export const SERVICES = {
   }
 };
 
+export const MASTER = {
+  masterList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/master/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/master`;
+  }
+};
+export const MASTERDEFAULTLOCATIONS = {
+  masterLocationList: () => {
+    return `${BASE_URI_LOCAL_TEST}/defaultLocations`;
+  }
+};
+
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
@@ -269,7 +281,6 @@ export const SERVICEDETAILS = {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   },
   updateServiceDetails: (id) => {
-    console.log("updateServiceDetails", id);
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
   },
   getServiceDetails: (data) => {
@@ -287,5 +298,30 @@ export const TECHNICIANS = {
   },
   getSelectedServices: () => {
     return `${BASE_URI_LOCAL_TEST}/selectedService`;
+  }
+};
+
+export const CLIENT_HISTORY = {
+  appointmentHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/appointmentHistory/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
+  },
+  purchaseHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList`;
+  }
+};
+
+export const SERVICE_PACKAGE = {
+  getServicePackage: () => {
+    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  }
+};
+// CLIENT DETAILS PAGE WITH TABS
+export const CLIENT = {
+  preferences: (prefID) =>
+    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
+  getClientsData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
   }
 };

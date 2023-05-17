@@ -6,6 +6,8 @@
   align-items: left;
   padding: 20px;
   flex-direction: column;
+  font-weight: 500;
+  font-size: 14px;
   img {
     width: 70px;
   }
@@ -38,12 +40,12 @@
 
 .stepDone {
   border-right: 2px solid #8c71df;
-  min-height: 100px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   .doneIcon {
-    color: white;
+    color: #fff;
     width: 35px;
     margin-right: -20px;
   }
@@ -51,16 +53,20 @@
   .doneTitle {
     color: #949494;
     padding-left: 20px;
+    font-weight: 500;
+    font-size: 14px;
   }
 }
 
 .stepUntouched {
   margin: 15px;
-  min-height: 100px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: #000;
+  font-weight: 500;
+  font-size: 14px;
 }
 
 .iconButton {
@@ -78,4 +84,8 @@
   padding-left: 0;
   float: left;
   align-items: start;
+}
+.MuiTabPanel-root {
+  padding-left: 0;
+  padding-right: 0;
 }

@@ -9,6 +9,16 @@ const UserStyles = () => {
   const borderBottomStyle07Solid = {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
+  const addLocationButton = { mt: 3, "&:hover": { backgroundColor: "transparent" } };
+
+  const listItemButton = {
+    borderBottomStyle07Solid,
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
 
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
@@ -31,20 +41,18 @@ const UserStyles = () => {
     fontSize: "12px",
     marginRight: "16px"
   };
+  const userHeaderBoxInfo = { fontWeight: "600", fontSize: "16px" };
+  const userHeaderBoxSubInfo = { display: "flex", width: "600px", mt: 1 };
+  const userHeaderDataLabel = { color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" };
   const locationDetailData = {
     color: "#44455D",
     fontWeight: "700",
     fontSize: "14px"
   };
   const userLocationListItems = {
-    height: "60px",
+    borderColor,
     fontWeight: "600",
-    borderBottom: borderBottomStyle07Solid,
-    color: (theme) => theme.palette.secondary.main,
-    "&:hover": {
-      cursor: "pointer",
-      color: (theme) => theme.palette.dark.main
-    }
+    color: (theme) => theme.palette.secondary.main
   };
 
   const flexEnd = {
@@ -62,7 +70,8 @@ const UserStyles = () => {
     borderRadius: "4px",
     borderWidth: "1px",
     width: "100%",
-    textTransform: "Capitalize"
+    textTransform: "Capitalize",
+    marginTop: "40px"
   };
 
   const userDialogPaper = {
@@ -95,6 +104,82 @@ const UserStyles = () => {
 
   const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
 
+  const closeButton = {
+    color: (theme) => theme.palette.secondary.main,
+    ml: 30,
+
+    "&:hover": { backgroundColor }
+  };
+
+  const dialogActions = {
+    display: "flex",
+    justifyContent: "end",
+    mr: 2
+  };
+
+  const cancelButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main
+  };
+
+  const proceedButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText
+  };
+
+  const subHeaderBox = { display: "flex", justifyContent: "center", gap: "27rem", alignItems: "center", mb: 4, mt: 2 };
+
+  const subHeaderTextField = {
+    width: "32%",
+    height: "100%",
+    fontWeight: "300",
+    fontSize: "12px",
+    color: "grey",
+    lineHeight: "18px "
+  };
+  const subHeaderButtonBox = {
+    display: "flex",
+    width: "12rem",
+    float: "right",
+    gap: "10px",
+    justifyContent: "center",
+    flexDirection: "revert"
+  };
+
+  const inActiveUsersButton = {
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    height: "80%",
+    padding: 1,
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" }
+  };
+  const activeUsersButton = {
+    border: 1,
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    borderColor: (theme) => theme.palette.primary.main,
+    height: "80%",
+    padding: 1,
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" }
+  };
+  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
+  const divider = { width: "955px" };
+  const addLocationTitle = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    paddingLeft: "2px",
+    fontSize: "14px",
+    mb: 2
+  };
+  const addLocationTextfield = {
+    maxWidth: { lg: "314px", md: "50px", sm: "50px" },
+    marginRight: "auto",
+    width: "88%",
+    mb: 2
+  };
   return {
     locationHeader,
     locationDetailTitle,
@@ -112,7 +197,27 @@ const UserStyles = () => {
     userDetailsHeader,
     profileImageStyle,
     userHeaderBoxContent,
-    activeCheckBox
+    activeCheckBox,
+    listItemButton,
+    closeButton,
+    dialogActions,
+    cancelButton,
+    proceedButton,
+    inActiveCheckBox,
+    subHeaderBox,
+    subHeaderTextField,
+    subHeaderButtonBox,
+    inActiveUsersButton,
+    activeUsersButton,
+    tuneIcon,
+    keyBoardArrowDown,
+    divider,
+    userHeaderBoxInfo,
+    userHeaderBoxSubInfo,
+    userHeaderDataLabel,
+    addLocationButton,
+    addLocationTitle,
+    addLocationTextfield
   };
 };
 

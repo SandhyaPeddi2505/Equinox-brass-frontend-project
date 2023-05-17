@@ -1,4 +1,4 @@
-FROM node:14.17.3
+FROM node:16.19-alpine
 
 RUN npm install --prefix /usr/lib/ elastic-apm-node
 
@@ -33,7 +33,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 # Install app dependencies
 # ------------------
 COPY package.json package-lock.json /usr/src/app/
-RUN npm install
+RUN npm install --no-optional
 COPY . ./ 
 RUN npm run build
 

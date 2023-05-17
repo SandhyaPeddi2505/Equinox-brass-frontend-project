@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, Container, Dialog, Grid, DialogActions, DialogContent, TextField, Typography } from "@mui/material";
+import { Button, Container, Dialog, Grid, DialogActions, DialogContent, Divider, Typography } from "@mui/material";
 import DialogTitle from "@mui/material/DialogTitle";
 
 export default function RowDetailsDialog(props) {
@@ -22,7 +22,7 @@ export default function RowDetailsDialog(props) {
           >
             <Typography variant="h6">Row Details</Typography>
           </DialogTitle>
-          <hr></hr>
+          <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
             <Container>
               <Grid sx={{ pl: 2, pt: 5 }} container spacing={4} mb={4}>
@@ -40,11 +40,11 @@ export default function RowDetailsDialog(props) {
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="gender">Duration</Typography>
-                  <Typography variant="h6">{rowData?.row.duration  ? rowData?.row.duration  : "--"}</Typography>
+                  <Typography variant="h6">{rowData?.row.duration ? rowData?.row.duration : "--"}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="dob">Base Price</Typography>
-                  <Typography variant="h6">{rowData?.row.basePrice  ? rowData?.row.basePrice  : "--"}</Typography>
+                  <Typography variant="h6">{rowData?.row.basePrice ? rowData?.row.basePrice : "--"}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="country_code">Min Client</Typography>
@@ -52,15 +52,17 @@ export default function RowDetailsDialog(props) {
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="services">status</Typography>
-                  <Typography variant="h6">{rowData?.row.status? rowData?.row.status: "--"}</Typography>
+                  <Typography variant="h6">{rowData?.row.status ? rowData?.row.status : "--"}</Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="services">event Service Type</Typography>
-                  <Typography variant="h6">{rowData?.row.eventServiceType? rowData?.row.eventServiceType: "--"}</Typography>
+                  <Typography variant="h6">
+                    {rowData?.row.eventServiceType ? rowData?.row.eventServiceType : "--"}
+                  </Typography>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4} lg={3}>
                   <Typography name="address">prep Time</Typography>
-                  <Typography variant="h6">{rowData?.row.prepTime? rowData?.row.prepTime: "--"}</Typography>
+                  <Typography variant="h6">{rowData?.row.prepTime ? rowData?.row.prepTime : "--"}</Typography>
                 </Grid>
               </Grid>
             </Container>

@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from "react";
 import { Box, Chip, Fade, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+
 import AddCircleIcon from "@mui/icons-material/AddCircle";
+import CommonStyleConstants from "../CommonStyleConstants";
 import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
 
 const SelectUnselectText = ({
@@ -11,7 +13,8 @@ const SelectUnselectText = ({
   setSelectedData,
   addForm,
   setFormChipsState,
-  formChipsState
+  formChipsState,
+  assignButtonText
 }) => {
   const [checked, setChecked] = useState(formChipsState);
 
@@ -21,10 +24,13 @@ const SelectUnselectText = ({
   const [chips, setChips] = useState([]);
 
   useEffect(() => {
-    setSelChips(assignedData);
     setChips(selectData);
     setChecked(false);
-  }, [assignedData, selectData]);
+  }, [selectData]);
+
+  useEffect(() => {
+    setSelChips(assignedData);
+  }, [assignedData]);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
@@ -61,9 +67,7 @@ const SelectUnselectText = ({
     <>
       {addForm && (
         <Box sx={{ mt: 2 }}>
-          <Typography variant="h6" sx={{ mb: 3 }}>
-            {assignedText}
-          </Typography>
+          <Typography sx={CommonStyleConstants().assignedText}>{assignedText}</Typography>
           {selChips?.length > 0 &&
             selChips?.map((chip) => {
               return (
@@ -74,6 +78,8 @@ const SelectUnselectText = ({
                   sx={{
                     mr: 1,
                     mb: 1,
+                    height: "26px",
+
                     "& .MuiChip-deleteIcon": {
                       display: checked ? "block" : "none"
                     }
@@ -83,44 +89,33 @@ const SelectUnselectText = ({
             })}
 
           <Chip
-            label={"Add New"}
+            label={assignButtonText}
             variant="outlined"
             deleteIcon={
               formChipsState ? (
-                <RemoveCircleIcon
-                  sx={{
-                    "& .MuiChip-deleteIcon": {
-                      color: "#EFEFEF !important"
-                    }
-                  }}
-                />
+                <RemoveCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
               ) : (
-                <AddCircleIcon
-                  sx={{
-                    "& .MuiChip-deleteIcon": {
-                      color: "#EFEFEF !important"
-                    }
-                  }}
-                />
+                <AddCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
               )
             }
             onClick={handleClick}
             onDelete={handleClick}
-            sx={{
-              mr: 1,
-              mb: 1,
-              border: 1,
-              borderColor: (theme) => theme.palette.chip.main,
-              color: (theme) => theme.palette.chip.contrastText,
-              bgcolor: (theme) => theme.palette.chip.background
-            }}
+            sx={CommonStyleConstants().chipAssignButton}
           />
         </Box>
       )}
 
       <Fade in={formChipsState}>
-        <Box sx={{ mt: 1, py: 2 }}>
-          <Typography variant="h6" sx={{ mb: selectText ? 3 : 0 }}>
+        <Box mt="1" py="2">
+          <Typography
+            sx={{
+              mb: selectText ? 2 : 0,
+              fontWeight: "700",
+              fontSize: "14px",
+              mt: 3,
+              color: (theme) => theme.palette.header.titleColor
+            }}
+          >
             {selectText}
           </Typography>
           {chips?.map((chip, idx) => {
@@ -132,6 +127,7 @@ const SelectUnselectText = ({
                 sx={{
                   mr: 1,
                   mb: 1,
+                  height: "26px",
                   backgroundColor: chip.selected ? "#E2EBFF" : "",
                   color: chip.selected ? "#6391FC" : "",
                   "&:hover": {

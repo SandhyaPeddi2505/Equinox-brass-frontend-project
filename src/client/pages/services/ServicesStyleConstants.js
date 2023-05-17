@@ -5,7 +5,7 @@ const ServiceStyles = () => {
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
   const dialogBoxWidth = { minWidth: 660 };
   const dialogBoxMaxWidth = "lg";
-  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } }
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const serviceManagerMidSection = { display: "flex", height: "650px" };
 
   const servicePaper = {
@@ -25,14 +25,19 @@ const ServiceStyles = () => {
   };
 
   const parentBoxMeta = {
-    width: "70%",
-    marginRight: "24px"
+    width: "70%"
   };
   const checkBoxMeta = {
-    borderRadius: 0, color: "#E4E4E4",
+    borderRadius: 0,
+    color: "#E4E4E4",
     "&.Mui-checked": {
       color: "#8C71DF"
     }
+  };
+  const tabStyle = {
+    paddingLeft: "0",
+    float: "left",
+    alignItems: "start"
   };
 
   const listItemParentBox = {
@@ -106,7 +111,7 @@ const ServiceStyles = () => {
   const serviceGroupDialogButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
-    margin: "auto",
+    margin: "50px auto 25px auto",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -139,34 +144,33 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px",
     width: "220px"
-  }
+  };
   const serviceAvailablityData = {
-    m: 1, minWidth: 75, margin: "0"
-  }
+    m: 1,
+    minWidth: 75,
+    margin: "0"
+  };
   const stdAvailablityData = {
-    m: 1, minWidth: 120
-  }
+    m: 1,
+    minWidth: 120
+  };
   const serviceAvailablitySelect = {
     fontSize: "12px"
-  }
-  const availabilityDrop =
-    { minWidth: "100%", fontSize: "12px" }
+  };
+  const availabilityDrop = { minWidth: "100%", fontSize: "12px" };
 
-  const taxGroupIdStyle =
-  { m: 1, minWidth: 75, margin: "0" }
-  const locationTaxDataStyle =
-  { minWidth: "100%" ,fontSize:"12px"}
-  const priceStyle =
-  {"& .MuiFilledInput-input": {
-    paddingTop: "12px"
-  } , "&.MuiFilledInput-root": {backgroundColor: "transparent"}, paddingLeft: "0"}
-  const priceStyleTypography =
-  {paddingTop: "6px"}
-  const priceStyleTypographyDoller =
-  { color: '#737485', height: "15px" }
-  const StyleTypographyDoller =
-  { color: '#737485', height: "15px", left: "30px" }
- 
+  const taxGroupIdStyle = { m: 1, minWidth: 75, margin: "0" };
+  const locationTaxDataStyle = { minWidth: "100%", fontSize: "12px" };
+  const priceStyle = {
+    "& .MuiFilledInput-input": {
+      paddingTop: "12px"
+    },
+    "&.MuiFilledInput-root": { backgroundColor: "transparent" },
+    paddingLeft: "0"
+  };
+  const priceStyleTypography = { paddingTop: "6px" };
+  const priceStyleTypographyDoller = { color: "#737485", height: "15px", paddingLeft: "0" };
+  const StyleTypographyDoller = { color: "#737485", height: "15px" };
 
   return {
     servicePaper,
@@ -200,7 +204,8 @@ const ServiceStyles = () => {
     priceStyleTypography,
     priceStyleTypographyDoller,
     stdAvailablityData,
-    StyleTypographyDoller
+    StyleTypographyDoller,
+    tabStyle
   };
 };
 

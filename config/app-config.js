@@ -3,15 +3,18 @@ module.exports = {
   MOCK_MODE: "success", // success | failure | false
   MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
   REGEX: {
-    ALPHABATES: /^[a-zA-Z]*$/,
+    ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
     NUMERICVALUE: /^[1-9\b]+$/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+    EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
+    NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/
+      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
+    ALTERPHONE_NUMBER: /^([+]\d{2}[ ])?\d{10}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -87,7 +90,8 @@ module.exports = {
     AVAILABILITY: "Availability"
   },
   DATE_CONFIG: {
-    FORMAT: "MM/DD/yyyy"
+    FORMAT: "MM/DD/yyyy",
+    DATE_FORMAT: "MM/DD/YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -105,12 +109,17 @@ module.exports = {
     USER_ROLE_DATA: "userRolesData",
     USERS: "usersSlice",
     LOCATIONS: "locationsSlice",
+    MASTER: "masterSlice",
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     STANDARD_AVAILABILITY: "standardAvailability",
     SERVICES: "services",
-    TECHNICIANS: "technicians"
+    TECHNICIANS: "technicians",
+    CLIENT_HISTORY: "clientHistorySlice",
+    SERVICE_PACKAGE: "servicePackage",
+    CLIENT_DETAILS: "clientDetails",
+    CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -133,7 +142,8 @@ module.exports = {
     name: "Name",
     securityid: "Security ID",
     available: "Available",
-    unavailable: "Unavailable"
+    unavailable: "Unavailable",
+    error: "Error something went wrong"
   },
   bookingReportConstants: {
     all: "All",
@@ -221,6 +231,33 @@ module.exports = {
     description: "Description is required",
     descriptionMinLength: "Description must be at least 10 characters long",
     descriptionMaxLength: "Description cannot exceed 200 characters"
+  },
+  ADD_CLIENT_TYPE_VALIDATION: {
+    firstName: "First Name is required",
+    firstNamePattern: "Invalid First Name",
+    minFirstNamePattern: "First Name must be at least 3 characters",
+    maxFirstNamePattern: "First Name must not exceed 20 characters",
+    lastName: "Last Name is required",
+    lastNamePattern: "Last Name Invalid Name",
+    minLastNamePattern: "Last Name must be at least 3 characters",
+    maxLastNamePattern: "Last Name must not exceed 20 characters",
+    defaultLocation: "Default Location is required",
+    Gender: "Gender is required",
+    birthDate: "Date of Birth is required",
+    address: "Address is required",
+    country: "Country is required",
+    state: "State is required",
+    city: "City is required",
+    zip: "Zip is required",
+    validPhoneNumber: "Please enter valid phone number.",
+    phoneNumber: "Phone Number is required",
+    emailPattern: "Invalid email address",
+    email: "Email is required",
+    alternateEmail: "Alternate Email is required",
+    alternateSameEmail: "Alternate email cannot be the same as the existing email",
+    alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
+    alternetPhoneNumber: "Alternet Phone Number is required",
+    maxZipPattern: "Zip code must be in betwen 1 to 15"
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },

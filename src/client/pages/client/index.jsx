@@ -1,36 +1,24 @@
+import { Box, Chip, Paper, Tab, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Paper, Tab, Typography, Chip } from "@mui/material";
-import { Add } from "@mui/icons-material";
-import ClientHistory from "./main/history";
-import ClientPreferences from "./main/preferences";
-import ClientStyles from "../client/main/ClientStyleConstants";
+
+import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
-import dialogUserImg from "@assets/images/user-img.png";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
-import Profile from "./main/profile";
-import { REDUX_KEYS } from "@config/app-config";
-import TabContext from "@mui/lab/TabContext";
-import TabList from "@mui/lab/TabList";
-import TabPanel from "@mui/lab/TabPanel";
-import addOnsData from "@utils/services.json";
-import { addServicesData } from "@redux/slices/services.slice";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getServiceDetails } from "@redux/slices/serviceDetails";
 
 const Client = (props) => {
-  const [activeTab, setActiveTab] = useState(1);
+  const [clientDialogopen, setClientDialogopen] = useState(false);
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
     dispatch(fetchLocationDetails());
   }, []);
 
-  const handleChange = (event, newValue) => {
-    setActiveTab(newValue);
+  const dialogHandleClose = () => {
+    setClientDialogopen(!clientDialogopen);
+    console.log("called");
   };
 
   const saveAddOnsData = (data) => {
@@ -43,7 +31,7 @@ const Client = (props) => {
 
   useEffect(() => {
     const onClickMethod = () => {
-      console.log("clicked on Add New Client"); // This console is added by UI. so developer can use this Button for displaying Add New Client Dialog pop up.
+      setClientDialogopen(true);
     };
     const btnAttr = {
       title: "Add New Client",
@@ -56,22 +44,22 @@ const Client = (props) => {
 
   return (
     <>
-      <Box sx={ClientStyles().parentBoxMeta}>
-        <Paper variant="outlined" sx={ClientStyles().servicePaper}>
+      <Box sx={ClientStyles().tabPanelPaper}>
+        <Paper variant="outlined" sx={ClientStyles().clientPaper}>
           <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
             <Box sx={ClientStyles().userHeaderBoxContent}>
               <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-              <Typography variant="h6">
+              <Typography sx={ClientStyles().profileTypography}>
                 Emma Taylor
                 <br />
-                <Box sx={{ display: "flex" }}>
+                <Box sx={{ display: "flex", mt: 1 }}>
                   <Typography sx={ClientStyles().userHeaderContent}>
-                    Client ID <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
+                    Client ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>xxx</span>
                   </Typography>
 
                   <Typography sx={ClientStyles().userHeaderContent}>
-                    <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
+                    <Chip label="MEMBER" size="small" sx={ClientStyles().profileChip}></Chip>
                   </Typography>
                 </Box>
               </Typography>
@@ -97,13 +85,7 @@ const Client = (props) => {
                 <ClientHistory />
               </TabPanel>
               <TabPanel value="4">
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveCompleData}
-                  type="regular"
-                  currentDataID={1}
-                  selectedDataIDs={[9]}
-                />
+                <ServicePackage />
               </TabPanel>
               <TabPanel value="5">
                 Intake Form
@@ -115,12 +97,16 @@ const Client = (props) => {
                   selectedDataIDs={[8, 10]}
                 />
               </TabPanel>
-              <TabPanel value="6">Notes</TabPanel>
+              <TabPanel value="6">
+                <Notes />
+              </TabPanel>
             </TabContext>
           </Box>
         </Paper>
       </Box>
+      {/* <ClientTable></ClientTable> */}
       <ClientTable></ClientTable>
+      <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );
 };
