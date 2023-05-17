@@ -7,11 +7,15 @@ import { getClientDetails, updateClientDetails } from "@redux/slices/client/deta
 import { useDispatch, useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import ClientStyles from "../../ClientStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { locales } from "@translations";
 import moment from "moment";
+import { Edit, Delete } from "@mui/icons-material";
+import FileUpload from "react-mui-fileuploader";
 import SuccessDialog from "./successDialog";
+import ImageUploadDialog from "./fileUploadDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import ServiceStyles from "../../ClientStyleConstants";
 const PersonalDetails = lazy(() => import("./personalDetails"));
@@ -26,6 +30,9 @@ export default function profile() {
   const detailsData = useSelector((state) => state.clientDetails.data);
   const [enableEdit, setEnableEdit] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [editProfileImage, setEditProfile] = useState(false);
+  const [deleteProfileImage, setDeleteProfile] = useState(false);
+  const [updatedProfileImage, setProfileImage] = useState(null);
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
@@ -34,7 +41,6 @@ export default function profile() {
       dispatch(getClientDetails(clientId));
     }
   }, []);
-  console.log(personalDetails);
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -46,7 +52,9 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) || moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
+    dob:
+      moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
+      moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -65,6 +73,8 @@ export default function profile() {
   });
   const onSubmit = (data) => {
     const payload = {};
+    // commented this code as it needs to be tested with real API
+    // data.profileImage = updatedProfileImage;
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
@@ -88,7 +98,12 @@ export default function profile() {
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };
-
+  const setEditProfileImage = () => {
+    setEditProfile(!editProfileImage);
+  };
+  const setDeleteProfileImage = () => {
+    setDeleteProfile(!deleteProfileImage);
+  };
   return (
     <>
       {!enableEdit ? (
@@ -111,6 +126,44 @@ export default function profile() {
             <Grid item lg={12}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
                 <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
+              </Box>
+            </Grid>
+            <Grid item lg={12}>
+              <Box sx={ClientStyles().userHeaderBoxContent}>
+                <Box>
+                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <Box sx={ClientStyles().userHeaderBoxContent}>
+                    <Button
+                      onClick={setEditProfileImage}
+                      sx={{
+                        borderColor: (theme) => theme.palette.header.contrastText,
+                        color: (theme) => theme.palette.header.contrastText
+                      }}
+                    >
+                      <Edit />
+                    </Button>
+                    <Button
+                      onClick={setDeleteProfileImage}
+                      sx={{
+                        borderColor: (theme) => theme.palette.header.contrastText,
+                        color: (theme) => theme.palette.header.contrastText
+                      }}
+                    >
+                      <Delete />
+                    </Button>
+                  </Box>
+                </Box>
+                <Box>
+                  <Typography sx={ClientStyles().profileTypography}>
+                    {`${personalDetails.firstName} ${personalDetails.lastName}`}
+                    <br />
+                    <Box sx={{ display: "flex", mt: 1 }}>
+                      <Typography sx={ClientStyles().userHeaderContent}>
+                        Client ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
+                      </Typography>
+                    </Box>
+                  </Typography>
+                </Box>
               </Box>
             </Grid>
             <Grid item lg={3}>
@@ -275,7 +328,7 @@ export default function profile() {
                   <DatePicker
                     value={moment(value)}
                     name={"dob"}
-                    sx={{ width: "100%", mt: 2}}
+                    sx={{ width: "100%", mt: 2 }}
                     label={locales[language].DOB}
                     {...rest}
                     error={!!errors.dob}
@@ -447,6 +500,22 @@ export default function profile() {
       )}
       {showModal && (
         <SuccessDialog open={showModal} setShowModal={setShowModal} showModal={showModal} setEditOpen={setEditOpen} />
+      )}
+      {editProfileImage && (
+        <ImageUploadDialog
+          open={editProfileImage}
+          setProfileImage={setProfileImage}
+          setEditProfileImage={setEditProfileImage}
+          type="edit"
+        />
+      )}
+      {deleteProfileImage && (
+        <ImageUploadDialog
+          open={deleteProfileImage}
+          setProfileImage={setProfileImage}
+          setDeleteProfileImage={setDeleteProfileImage}
+          type="delete"
+        />
       )}
     </>
   );
