@@ -163,5 +163,9 @@
   "VISA": "Visa",
   "CARD_ON_FILE": "Card on File",
   "DONE": "Done!",
-  "PROFILE_UPDATION": "Profile Details has been updated successfully"
+  "PROFILE_UPDATION": "Profile Details has been updated successfully",
+
+  "UPDATE_CARD": "Update Card",
+  "ADD_CARD": "Add New Card"
+
 }
