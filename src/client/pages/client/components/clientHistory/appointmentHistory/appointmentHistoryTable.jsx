@@ -19,22 +19,20 @@ import {
   Typography
 } from "@mui/material";
 import ClientStyles from "../../../ClientStyleConstants";
-// import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-// import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-// import PropTypes from "prop-types";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import PropTypes from "prop-types";
 import { Search } from "@mui/icons-material";
 import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { locales } from "@translations";
 import AppointmentHistoryTable from "./table/appointmentHistIndex";
 
-const cell = ["Services", "Date & Time", "Location", "Total Amount", "Status"];
 
 const AppointmentHistory = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const listData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
-  console.log(listData, "listDatalistData");
   const [appointmentHistory, setAppointmentHistory] = useState([]);
 
   useEffect(() => {
@@ -79,7 +77,6 @@ const AppointmentHistory = () => {
       <TableContainer>
         <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableBody>
-            {console.log("LISTDATA:", listData)}
             <AppointmentHistoryTable
               cell={cell}
               listData={appointmentHistory.length === 0 ? listData : listData.appointmentHistory}

@@ -89,10 +89,10 @@ export default function PurchaseHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {/* {servicepackage?.map((row, index) => (
+            {servicepackage?.map((row, index) => (
               <Row key={index} row={row} />
-            ))} */}
-            {/* {servicepackage.map((data, index) => (
+            ))}
+            {servicepackage.map((data, index) => (
               <TableRow key={index}>
                 <TableCell>{data.items}</TableCell>
                 <TableCell>{data.date}</TableCell>
@@ -101,7 +101,7 @@ export default function PurchaseHistoryTable(props) {
                 <TableCell>{data.quantity}</TableCell>
                 <TableCell>{data.type}</TableCell>
               </TableRow>
-            ))} */}
+            ))}
           </TableBody>
         </Table>
       </TableContainer>

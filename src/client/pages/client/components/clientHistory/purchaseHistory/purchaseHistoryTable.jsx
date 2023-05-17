@@ -8,7 +8,6 @@ import { REDUX_KEYS } from "@config/app-config";
 import { useSelector, useDispatch } from "react-redux";
 import { purchaseHistoryList } from "@redux/slices/client/clientHistory.slice";
 
-const cell = ["Items", "Date", "Location", "Total Amount", "Quantity", "Type"];
 
 export default function ServicePackage() {
   const dispatch = useDispatch();

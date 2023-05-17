@@ -83,7 +83,6 @@ Row.propTypes = {
 };
 
 export default function AppointmentHistoryTable({ appointmentHistory }) {
-  // const { cell, listData } = props;
 
   const tableCellStyles = {
     fontWeight: "bold",
@@ -94,7 +93,7 @@ export default function AppointmentHistoryTable({ appointmentHistory }) {
       <TableContainer>
         <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
           <TableHead>
-            {/* <TableRow>
+            <TableRow>
               {cell.map((cellName) => {
                 return (
                   <TableCell align="left" sx={ServiceStyles().tableHead}>
@@ -102,7 +101,7 @@ export default function AppointmentHistoryTable({ appointmentHistory }) {
                   </TableCell>
                 );
               })}
-            </TableRow> */}
+            </TableRow>
             <TableRow>
               <TableCell style={tableCellStyles}>Services</TableCell>
               <TableCell style={tableCellStyles} align="left">
