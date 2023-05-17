@@ -98,14 +98,14 @@ export default function Preferences() {
           return (
             <Grid item lg={4} key={preference.id}>
               <Box sx={ServiceStyles().parentBoxMeta}>
-                <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
+                <Paper variant="outlined" sx={ServiceStyles().clientPaper}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                     <Box sx={{ display: "flex" }}>
                       <Typography variant="h6">{preference.locationName}</Typography>
                       {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
                     </Box>
                     <Box>
-                      <IconButton color="secondary" aria-label="edit">
+                      <IconButton color="secondary" aria-label="edit" onClick={{}}>
                         <EditOutlinedIcon />
                       </IconButton>
                       <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>

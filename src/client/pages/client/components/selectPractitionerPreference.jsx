@@ -30,7 +30,7 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
       groupwisePractitioners.map((group) => (
         <Button
           key={group.id}
-          variant={currentGroupID === group.id ? "contined" : "outlined"}
+          variant={currentGroupID === group.id ? "contained" : "outlined"}
           sx={{ marginRight: "8px" }}
           onClick={() => handleSetCurrentGroupData(group.id)}
         >

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { Button, Dialog, DialogActions } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import Stepper from "@components/stepper";
+import { Dialog } from "@mui/material";
 import dialogStyle from "../ClientStyleConstants";
-import AddLocationPreference from "../components/addLocationPreference";
-import SelectPractitionerPreference from "../components/selectPractitionerPreference";
-import { REDUX_KEYS } from "@config/app-config";
-import { getPrefFormData } from "@redux/slices/client/preferences.slice";
+import AddLocationPreference from "@pages/client/components/addLocationPreference";
+import SelectPractitionerPreference from "@pages/client/components/selectPractitionerPreference";
+import Stepper from "@components/stepper";
+// import { REDUX_KEYS } from "@config/app-config";
+import { showSnackBar } from "@redux/slices/global";
+import { addPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 
 const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   const dispatch = useDispatch();
@@ -31,6 +32,40 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   useEffect(() => {
     console.log("formadata selected", formSelected);
   }, [formSelected]);
+
+  const handleSubmitPreference = () => {
+    if (!formSelected.practitioners.length) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: "Please select Practitioner",
+          type: "error"
+        })
+      );
+    } else {
+      dispatch(addPreference(formSelected))
+        .unwrap()
+        .then((resp) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: "Location wise preferences saved Successfully",
+              type: "success"
+            })
+          );
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+      handleClose();
+    }
+  };
 
   const stepDefinations = [
     {
@@ -58,22 +93,23 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
 
   return (
     <>
-      <Dialog
+      {/* <Dialog
         open={open}
         loading={isLoading}
         maxWidth={dialogStyle().dialogBoxMaxWidth}
         // onClose={handleClose}
         PaperProps={dialogStyle().dialogBoxPaperProps}
-        fullWidth
+        fullWidth */}
       >
         <Stepper
           stepDefinations={stepDefinations}
           handleClose={handleClose}
           savePersonalDetails={() => console.log("save details")}
-          submitButtonText="CREATE_SERVICE"
+          submitButtonText="CREATE SERVICE"
+          submitButtonCallBack={handleSubmitPreference}
           showBackButton={true}
         />
-      </Dialog>
+      {/* </Dialog> */}
     </>
   );
 };
