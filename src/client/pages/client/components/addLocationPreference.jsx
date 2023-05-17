@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 
-const AddLocationPreference = ({ locations, setFormSelected, handleClose, setLoading }) => {
+const AddLocationPreference = ({ locations, setFormSelected, setLoading }) => {
   console.log("🖖 ~ file: addLocationPreference.jsx:6 ~ AddLocationPreference ~ locations:", locations);
 
   return (

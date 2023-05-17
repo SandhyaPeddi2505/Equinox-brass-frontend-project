@@ -61,6 +61,7 @@ export default function Preferences() {
   };
 
   const handlePrefDialog = () => {
+    console.log("this open close called")
     setPrefDialogState(!prefDialogState);
   };
 
@@ -125,7 +126,7 @@ export default function Preferences() {
         })}
       </Grid>
 
-      {/* <AddPreferencesDialog open={prefDialogState} handleClose={{}} /> */}
+      <AddPreferencesDialog open={prefDialogState} handleClose={handlePrefDialog} />
 
       <ConfirmDialog
         open={confirmDeleteID}

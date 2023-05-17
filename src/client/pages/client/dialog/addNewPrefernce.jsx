@@ -13,7 +13,7 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
   const [formInputs, setFormInputs] = useState([]);
-  const [formSelected, setFormSelected] = useState({ location: "", practitioner:[] });
+  const [formSelected, setFormSelected] = useState({ location: "", practitioners: [] });
 
   useEffect(() => {
     dispatch(getPrefFormData())
@@ -34,41 +34,46 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
 
   const stepDefinations = [
     {
-      stepCount: 1,
+      stepCount: 0,
       caption: `Select Location-${formSelected.location}`,
       renderComponent: (
         <AddLocationPreference
           locations={formInputs?.allLocations}
           setFormSelected={setFormSelected}
-          handleClose={handleClose}
           setLoading={setLoading}
         />
       )
     },
     {
-      stepCount: 0,
+      stepCount: 1,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitionerPreference groupwisePractitioners={formInputs?.groupwisePractitioners} setFormSelected={setFormSelected} />
+      renderComponent: (
+        <SelectPractitionerPreference
+          groupwisePractitioners={formInputs?.groupwisePractitioners}
+          setFormSelected={setFormSelected}
+        />
+      )
     }
   ];
 
   return (
     <>
-      {/* <Dialog
+      <Dialog
         open={open}
         loading={isLoading}
         maxWidth={dialogStyle().dialogBoxMaxWidth}
-        onClose={handleClose}
+        // onClose={handleClose}
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
-      > */}
+      >
         <Stepper
           stepDefinations={stepDefinations}
-          handleClose={() => console.log("asdf")}
+          handleClose={handleClose}
+          savePersonalDetails={() => console.log("save details")}
           submitButtonText="CREATE_SERVICE"
-          // showBackButton={true}
+          showBackButton={true}
         />
-      {/* </Dialog> */}
+      </Dialog>
     </>
   );
 };
