@@ -32,7 +32,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 # ------------------
 # Install app dependencies
 # ------------------
-RUN npm install --no-optional
+RUN npm install
 COPY package.json package-lock.json /usr/src/app/
 COPY . ./ 
 RUN npm run build
