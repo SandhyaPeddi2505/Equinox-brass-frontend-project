@@ -45,6 +45,15 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: production
+Mappings:
+  # Define environment specific values here
+  Environments:
+    dev:
+      DomainName: brass.develop.equinox.com
+    stag:
+      DomainName: brass.staging.equinox.com
+    prod:
+      DomainName: brass.equinox.com
 Resources:
   
   # Create a role for the ECS Task
