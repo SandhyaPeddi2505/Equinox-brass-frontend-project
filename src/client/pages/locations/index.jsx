@@ -8,6 +8,7 @@ import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
+import { styleData } from "./locationsStyles";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -106,7 +107,7 @@ const Locations = () => {
   const columns = [
     {
       field: "name",
-      headerName: locales[language].LOCATION,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -114,7 +115,7 @@ const Locations = () => {
     },
     {
       field: "phone",
-      headerName: locales[language].PHONE_NUMBER,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].PHONE_NUMBER}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -122,7 +123,7 @@ const Locations = () => {
     },
     {
       field: "address1",
-      headerName: locales[language].ADDRESS_LINE1,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ADDRESS_LINE1}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -130,7 +131,7 @@ const Locations = () => {
     },
     {
       field: "code",
-      headerName: "Location Code",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION_CODE}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -138,7 +139,7 @@ const Locations = () => {
     },
     {
       field: "zip",
-      headerName: locales[language].ZIP,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ZIP}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -148,7 +149,7 @@ const Locations = () => {
       field: "actions",
       headerAlign: "center",
       align: "center",
-      headerName: "Actions",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ACTIONS}</Box>,
       width: 120,
       renderCell: (params) => {
         return (
