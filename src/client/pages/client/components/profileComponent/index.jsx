@@ -1,7 +1,8 @@
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
+import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG, CONSTANTS } from "@config/app-config";
+import { Delete, Edit } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { getDateTime, getDateUtc } from "@utils/date";
@@ -9,18 +10,16 @@ import { useDispatch, useSelector } from "react-redux";
 
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import FileUpload from "react-mui-fileuploader";
+import ImageUploadDialog from "./fileUploadDialog";
+import MenuItem from "@mui/material/MenuItem";
+import ServiceStyles from "../../ClientStyleConstants";
+import SuccessDialog from "./successDialog";
+import dialogUserImg from "@assets/images/user-img.png";
 import { locales } from "@translations";
 import moment from "moment";
-import { Edit, Delete } from "@mui/icons-material";
-import FileUpload from "react-mui-fileuploader";
-import MenuItem from "@mui/material/MenuItem";
-import SuccessDialog from "./successDialog";
-import ImageUploadDialog from "./fileUploadDialog";
-import dialogUserImg from "@assets/images/user-img.png";
-import ServiceStyles from "../../ClientStyleConstants";
-import { getDateTime, getDateUtc } from "@utils/date";
+import { showSnackBar } from "@redux/slices/global";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
