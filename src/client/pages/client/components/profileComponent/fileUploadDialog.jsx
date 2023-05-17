@@ -3,6 +3,7 @@ import { Button, Dialog, Grid, DialogActions, DialogContent, TextField, Typograp
 import { useTheme } from "@mui/material/styles";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { CONSTANTS } from "@config/app-config";
 export default function SampleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [imageUrl, setImageUrl] = React.useState(null);
@@ -35,7 +36,7 @@ export default function SampleDialog(props) {
       <Dialog fullWidth maxWidth="md" open={props.open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
         <Paper variant="outlined" sx={{ margin: "24px" }}>
           <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-            {type === "edit" && (
+            {type === CONSTANTS.EDIT && (
               <>
                 <Button variant="contained" component="label">
                   {locales[language].SELECT_PROFILE_IMAGE}
@@ -43,8 +44,8 @@ export default function SampleDialog(props) {
                 </Button>
               </>
             )}
-            {imageUrl && type === "edit" && <img src={imageUrl} alt="Uploaded Image" height="300" />}
-            {type === "delete" && (
+            {imageUrl && type === CONSTANTS.EDIT && <img src={imageUrl} alt="Uploaded Image" height="300" />}
+            {type === CONSTANTS.DELETE && (
               <>
                 <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
                   <Typography>{locales[language].PROFILE_DELETE_CONFIRMATION}</Typography>
@@ -67,7 +68,7 @@ export default function SampleDialog(props) {
             <Typography>{locales[language].PROFILE_EDIT_NOTE}</Typography>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
-            {type === "edit" && (
+            {type === CONSTANTS.EDIT && (
               <Button
                 autoFocus
                 onClick={handleClose}

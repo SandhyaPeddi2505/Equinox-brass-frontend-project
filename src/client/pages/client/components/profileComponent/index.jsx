@@ -2,7 +2,7 @@ import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG } from "@config/app-config";
+import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG, CONSTANTS } from "@config/app-config";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
@@ -159,7 +159,7 @@ export default function profile() {
                     <br />
                     <Box sx={{ display: "flex", mt: 1 }}>
                       <Typography sx={ClientStyles().userHeaderContent}>
-                        Client ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
+                        {locales[language].CLIENT_ID} - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
                       </Typography>
                     </Box>
                   </Typography>
@@ -506,7 +506,7 @@ export default function profile() {
           open={editProfileImage}
           setProfileImage={setProfileImage}
           setEditProfileImage={setEditProfileImage}
-          type="edit"
+          type={CONSTANTS.EDIT}
         />
       )}
       {deleteProfileImage && (
@@ -514,7 +514,7 @@ export default function profile() {
           open={deleteProfileImage}
           setProfileImage={setProfileImage}
           setDeleteProfileImage={setDeleteProfileImage}
-          type="delete"
+          type={CONSTANTS.DELETE}
         />
       )}
     </>
