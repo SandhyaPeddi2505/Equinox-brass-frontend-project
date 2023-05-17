@@ -27,6 +27,7 @@
   "NAME": "Name",
   "DESCRIPTION": "Description",
   "ADD_NEW_ROLE": "Add New Role",
+  "ADD_ROLE":"Add Role",
   "ASSIGN_PERMISSIONS": "Assigned Permissions",
   "SELECT_PERMISSIONS": "Select Permissions",
   "SAVE_CHANGES": "Save Changes",

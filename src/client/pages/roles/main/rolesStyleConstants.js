@@ -44,7 +44,6 @@ const RolesStyles = () => {
 
   const rolesPaperGrid = {
     padding: "24px",
-    height: "100%",
     maxHeight: "500px",
     overflowY: "auto",
     backgroundColor: (theme) => theme.palette.primary.contrastText
@@ -59,7 +58,7 @@ const RolesStyles = () => {
   };
   const listButtonStyle = {
     marginLeft: "10px",
-    width: "270px",
+    width: "257px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -67,7 +66,13 @@ const RolesStyles = () => {
     }
   };
 
-  const assignPermissionLbl = { fontWeight: "bold", marginBottom: "5px", marginTop: "24px" };
+  const assignPermissionLbl = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.titleColor,
+    mt: 4,
+    mb: 1
+  };
 
   const assignPermissionAtleastLbl = {
     fontWeight: "400",
@@ -86,6 +91,7 @@ const RolesStyles = () => {
   };
   const saveButton = {
     ml: 2,
+
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     "&:hover": {
