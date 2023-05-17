@@ -62,6 +62,7 @@ export default function BaseLayout({ children }) {
             height: "100vh",
             backgroundColor: (theme) => theme.palette.background.default,
             paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
+            paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "36px" },
             overflowY: "auto"
           }}
         >

@@ -1,14 +1,12 @@
 import React, { useState } from "react";
-import { Box, Button, Dialog, DialogTitle, Paper, Typography, Radio } from "@mui/material";
+import { Box, Button, Dialog, DialogTitle, Paper, Typography, Radio, Divider } from "@mui/material";
 
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
 import ServiceStyles from "../ClientStyleConstants";
 const AddNotes = ({ isOpen, onClose }) => {
-  //   const [selectedValue, setSelectedValue] = React.useState("a");
-
   const handleChange = (event) => {
-    setSelectedValue(event.target.value);
+    // handle radio button change
   };
   return (
     <>
@@ -19,7 +17,7 @@ const AddNotes = ({ isOpen, onClose }) => {
             <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={onClose}></Close>
           </Box>
           <Box sx={{ ml: 5, mr: 5 }}>
-            <hr />
+            <Divider sx={{ ml: 2, mr: 2 }}></Divider>
           </Box>
 
           <Typography>To add Notes please select one of the following Sharing options</Typography>

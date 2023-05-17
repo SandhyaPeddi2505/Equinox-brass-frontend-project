@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Grid, Box, Paper, Button, Typography, IconButton } from "@mui/material";
+import { Grid, Box, Paper, Button, Typography, IconButton, Divider } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
@@ -114,7 +114,7 @@ export default function Preferences() {
                     </Box>
                   </Box>
 
-                  <hr></hr>
+                  <Divider></Divider>
                   <Typography variant="body1" sx={{ marginTop: "24px" }}>
                     {locales[language].PRACTITIONER_PREFS}
                   </Typography>
