@@ -70,6 +70,10 @@ const Roles = () => {
     };
   }, []);
 
+  useEffect(() => {
+    setRole(rolesData[0]);
+  }, [rolesData]);
+
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     emitter.setHeaderButtonAttr({
@@ -215,8 +219,31 @@ const Roles = () => {
               rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
-                  <List key={index} sx={RolesStyles().rolesList}>
-                    <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }}>
+                  <List
+                    key={index}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-around",
+                      marginLeft: "19px",
+                      width: "294px",
+                      height: "60px",
+                      fontWeight: "600",
+                      color: (theme) => theme.palette.secondary.main,
+                      padding: "0px",
+                      borderBottom: role?.id === selectRole?.id ? "null" : "0.7px solid rgba(0, 0, 0, 0.2)"
+                    }}
+                  >
+                    <ListItem
+                      sx={{
+                        paddingLeft: "0",
+                        paddingRight: "0",
+                        paddingTop: "0",
+                        paddingBottom: "0",
+                        backgroundColor:
+                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
+                        width: "550px"
+                      }}
+                    >
                       <ListItemButton
                         onClick={getRole}
                         disablePadding
@@ -227,11 +254,14 @@ const Roles = () => {
                         {role.roleName}
                       </ListItemButton>
                     </ListItem>
-                    <ListItem>
-                      <IconButton
-                        onClick={() => openConfirmDialog(role.id)}
-                        sx={{ "&:hover": { backgroundColor: "transparent" } }}
-                      >
+                    <ListItem
+                      sx={{
+                        backgroundColor:
+                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
+                        width: "59px"
+                      }}
+                    >
+                      <IconButton onClick={() => openConfirmDialog(role.id)} sx={RolesStyles().deleteLocationIcon}>
                         <img src={DeleteIcon} />
                       </IconButton>
                     </ListItem>
@@ -251,19 +281,12 @@ const Roles = () => {
                 }}
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
-                  <Typography
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "14px",
-
-                      color: (theme) => theme.palette.header.titleColor
-                    }}
-                  >
+                  <Typography sx={RolesStyles().subTitle}>
                     {isUndefined(selectRole) ? rolesData?.[0]?.roleName : selectRole.roleName}
                   </Typography>
                   <img src={EditFormIcon} onClick={() => setFormInputState(true)} />
                 </Box>
-                <Typography sx={{ fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.info.greyText }}>
+                <Typography sx={RolesStyles().subTitleDesc}>
                   {isUndefined(selectRole) ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>

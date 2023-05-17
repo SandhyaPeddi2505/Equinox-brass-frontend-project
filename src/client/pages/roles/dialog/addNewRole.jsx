@@ -96,30 +96,19 @@ export default function AddNewRoleDialog(props) {
         maxWidth="md"
         open={open}
         aria-labelledby="responsive-dialog-title"
-        sx={{ width: "700px", margin: "auto" }}
+        sx={RolesStyles().dialogSize}
       >
-        <Paper variant="outlined" sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+        <Paper variant="outlined" sx={RolesStyles().backgroundColor}>
           <form onSubmit={handleSubmit(onSubmit)}>
-            <Box sx={{ border: "1px solid #EEE", m: 3 }}>
-              <DialogTitle
-                id="responsive-dialog-title"
-                sx={{
-                  backgroundColor: (theme) => theme.palette.primary.contrastText
-                }}
-              >
-                <Typography
-                  component="span"
-                  sx={{ fontSize: "14px", fontWeight: "bold", color: (theme) => theme.palette.header.titleColor }}
-                >
+            <Box sx={RolesStyles().dialogBorder}>
+              <DialogTitle id="responsive-dialog-title" sx={RolesStyles().backgroundColor}>
+                <Typography component="span" sx={RolesStyles().dialogTitle}>
                   {locales[language].ADD_NEW_ROLE}
                 </Typography>
-                <CloseIcon
-                  onClick={closeDialog}
-                  sx={{ color: (theme) => theme.palette.secondary.main, float: "right", mt: 0.5 }}
-                ></CloseIcon>
+                <CloseIcon onClick={closeDialog} sx={RolesStyles().dialogClose}></CloseIcon>
               </DialogTitle>
-              <Divider sx={{ ml: 2, mr: 2, mb: 1 }}></Divider>
-              <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+              <Divider sx={RolesStyles().dialogDivider}></Divider>
+              <DialogContent sx={RolesStyles().backgroundColor}>
                 <Box sx={{ mb: 3 }}>
                   <TextFieldInput
                     isRequired
@@ -154,7 +143,7 @@ export default function AddNewRoleDialog(props) {
                 </Box>
 
                 {selectedRoles && selectedRoles?.length === 0 ? (
-                  <Typography variant="body2" sx={{ color: (theme) => theme.palette.error.main, fontSize: "11px" }}>
+                  <Typography variant="body2" sx={RolesStyles().assignPermissionAtleastOne}>
                     {locales[language].ATLEAST_ONE_PERMISSION}
                   </Typography>
                 ) : (
@@ -172,35 +161,10 @@ export default function AddNewRoleDialog(props) {
                 />
               </DialogContent>
               <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
-                <Button
-                  autoFocus
-                  onClick={closeDialog}
-                  sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1,
-                    mt: 4,
-                    mb: 3,
-
-                    pl: 3,
-                    pr: 3
-                  }}
-                >
+                <Button autoFocus onClick={closeDialog} sx={RolesStyles().cancelRoleButton}>
                   {locales[language].CANCEL}
                 </Button>
-                <Button
-                  type="submit"
-                  onClick={validationMessage}
-                  autoFocus
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    mt: 4,
-                    mb: 3,
-                    pl: 3,
-                    pr: 3
-                  }}
-                >
+                <Button type="submit" onClick={validationMessage} autoFocus sx={RolesStyles().addRoleButton}>
                   {locales[language].ADD_ROLE}
                 </Button>
               </DialogActions>
