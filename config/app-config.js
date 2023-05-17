@@ -75,7 +75,8 @@ module.exports = {
     AVAILABILITY: "Availability"
   },
   DATE_CONFIG: {
-    FORMAT: "MM/DD/yyyy"
+    FORMAT: "MM/DD/yyyy",
+    DATE_FORMAT: "MM/DD/YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

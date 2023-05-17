@@ -17,6 +17,8 @@ const master = require("./master.json");
 const defaultLocations = require("./defaultLocations.json");
 const appointmentHistory = require("./appointmentHistory.json");
 const purchaseHistory = require("./purchaseHistory.json");
+const customAvaiablity = require("./customAvaliablity.json");
+const calendarData = require("./customAvaliablityCalendar.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -38,4 +40,6 @@ module.exports = () => ({
   defaultLocations,
   appointmentHistory,
   purchaseHistory
+  customAvaiablity,
+  calendarData
 });

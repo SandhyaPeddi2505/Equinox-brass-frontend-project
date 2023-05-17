@@ -162,7 +162,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Box
             sx={
@@ -188,9 +188,10 @@ const PractitionerEdit = () => {
                       technicianDetails.technicianName || "--"
                     } ${technicianDetails.technicianLastName || "--"}`}</Typography>
 
-                    <Typography
-                      sx={{ fontWeight: "400" }}
-                    >{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+                    </Box>
                   </Box>
                 </ListItem>
               </List>
