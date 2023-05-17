@@ -92,7 +92,7 @@ function cardonFile(props) {
             }}
             onClick={navigateToPaymentApp}
           >
-            {isCardSelected ? "update card" : "add card"}
+            {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
           </Button>
         </Grid>
       )}

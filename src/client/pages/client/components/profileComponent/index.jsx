@@ -2,7 +2,7 @@ import React, { useEffect, useState, lazy } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, genders, successMessage, DATE_CONFIG } from "@config/app-config";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
 import MenuItem from "@mui/material/MenuItem";
@@ -46,7 +46,7 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: moment(personalDetails.birthdate).format("MM/DD/YYYY") || moment(personalDetails.dob).format("MM/DD/YYYY"),
+    dob: moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) || moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -276,7 +276,7 @@ export default function profile() {
                     value={moment(value)}
                     name={"dob"}
                     sx={{ width: "100%" }}
-                    label="Date of Birth"
+                    label={locales[language].DOB}
                     {...rest}
                     error={!!errors.dob}
                     helperText={errors.dob ? errors.dob.message : null}
