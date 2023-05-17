@@ -1,9 +1,9 @@
-/* eslint-disable no-console */
+// eslint-disable-next-line import/no-extraneous-dependencies
 const express = require("express");
 const path = require("path");
 
 const app = express();
-const { HOST } = require("@config/api-config");
+const { HOST } = require("@config/apiConfig");
 
 app.use(express.static("dist"));
 
@@ -17,7 +17,6 @@ app.get("/*", (req, res) => {
 app.use((err, req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
   res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
-  console.log(err.stack);
   res.status(500).send(`${err.stack} : ${__dirname} : ${path.dirname(__filename)}`);
 });
 
