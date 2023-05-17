@@ -46,30 +46,28 @@ const defaultProps = {
 };
 
 const ClientTable = (props) => {
- 
   const columnsData = [
-    { field: "clientId", headerName: "Client ID", width: 62 },
+    { field: "clientId", headerName: "Client ID" },
     {
-      field: "firstName", headerName: "Client Name", width: 200,
+      field: "firstName",
+      headerName: "Client Name",
       renderCell: (params) => {
         return (
           <Box>
-         {params.row.firstName}  {params.row.lastName}
+            {params.row.firstName} {params.row.lastName}
           </Box>
         );
       }
     },
-    { field: "defaultLocation", headerName: "Default Location", width: 118 },
-    { field: "email", headerName: "Email", width: 118 },
+    { field: "defaultLocation", headerName: "Default Location" },
+    { field: "email", headerName: "Email" },
     {
       field: "lastVisited",
-      headerName: "Last Visit",
-      width: 175
+      headerName: "Last Visit"
     },
     {
       field: "status",
-      headerName: "Status",
-      width: 160
+      headerName: "Status"
     }
   ];
 
@@ -166,14 +164,14 @@ const ClientTable = (props) => {
 
   const clientTableList = () => {
     if (filteredList?.length > 0) {
-      return filteredList?filteredList:'';
+      return filteredList || "";
     } else if (searchedValue !== "" && filteredList?.length < 1) {
       return [];
-    } else return clientDetailsList?clientDetailsList:'';
+    } else return clientDetailsList || "";
   };
   const handleRowClick = (row) => {
     navigate(`/client/details/:${row.row.clientId}`);
-    console.log('handleRowClick', row.row);
+    console.log("handleRowClick", row.row);
   };
 
   const navigate = useNavigate();
@@ -182,10 +180,9 @@ const ClientTable = (props) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
 
-    if(event.target.value.length>3){
-dispatch()
+    if (event.target.value.length > 3) {
+      dispatch();
     }
-
 
     if (searchVal === "") {
       setFilteredList(clientDetailsList);
@@ -216,29 +213,33 @@ dispatch()
         }}
       />
       <Box component="div" sx={{ height: 400, width: "100%" }}>
-        <DataGrid
-          rows={clientTableList()}
-          columns={columnsData}
-          pageSize={9}
-          rowsPerPageOptions={[10]}
-          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
-          getRowId={(row) => row[id]}
-          onPaginationModelChange={(model) => setPageSize(model)}
-          pageSizeOptions={rowsPerPageOptions}
-          paginationModel={pageSize}
-          autoHeight={autoHeight}
-          initialState={{
-            sorting: {
-              sortModel: [{ field: sortColumn, sort: sortBy }]
-            }
-          }}
-          slots={{
-            toolbar: Toolbar
-          }}
-          hideFooter={hideFooter}
-          disableRowSelectionOnClick
-          onCellClick={(row) => handleRowClick(row)}
-        />
+        {console.log("clientDetailsList", clientDetailsList)}
+        {clientDetailsList && (
+          <DataGrid
+            //  rows={clientTableList()}
+            rows={clientDetailsList}
+            columns={columnsData}
+            pageSize={9}
+            rowsPerPageOptions={[10]}
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+            getRowId={(row) => row[id]}
+            onPaginationModelChange={(model) => setPageSize(model)}
+            pageSizeOptions={rowsPerPageOptions}
+            paginationModel={pageSize}
+            autoHeight={autoHeight}
+            initialState={{
+              sorting: {
+                sortModel: [{ field: sortColumn, sort: sortBy }]
+              }
+            }}
+            slots={{
+              toolbar: Toolbar
+            }}
+            hideFooter={hideFooter}
+            disableRowSelectionOnClick
+            onCellClick={(row) => handleRowClick(row)}
+          />
+        )}
       </Box>
     </>
   );
