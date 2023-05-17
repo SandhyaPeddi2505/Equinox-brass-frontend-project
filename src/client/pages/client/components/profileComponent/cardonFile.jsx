@@ -4,7 +4,7 @@ import ClientStyles from "../../ClientStyleConstants";
 import { instanceOf } from "prop-types";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-
+import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import { withCookies, Cookies } from "react-cookie";
 import visaIcon from "@assets/images/svg/visa.svg";
 function cardonFile(props) {
@@ -47,13 +47,73 @@ function cardonFile(props) {
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
-              <Grid item lg={4} sx={{ ml: 2 }}>
-                <Box sx={{ display: "flex", pr: 1, pl: 1, justifyContent: "space-between", border: 1 }}>
+              <Grid item lg={4}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    pr: 1,
+                    pl: 1,
+                    justifyContent: "space-between",
+                    border: 1,
+                    borderColor: "#EBEBED",
+                    borderRadius: "4px",
+                    mr: 2
+                  }}
+                >
                   <Box>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
+                    <Typography sx={{ fontSize: "12px", fontWeight: "400", color: "#232429" }} gutterBottom>
                       {card.cardType}
                     </Typography>
-                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
+                    <Typography sx={{ fontSize: "12px", fontWeight: "500", color: "#84858F" }} gutterBottom>
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <></>{" "}
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="4px"
+                        sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
+                      />
                       {card.cardNumber}
                     </Typography>
                   </Box>
@@ -64,43 +124,55 @@ function cardonFile(props) {
         </Grid>
       )}
       {enableEdit && (
-        <Grid container sx={{ marginTop: "35px" }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <RadioGroup
             row
             onChange={handleChange}
             aria-labelledby="demo-radio-buttons-group-label"
             defaultValue="female"
             name="radio-buttons-group"
+            sx={{ display: "flex" }}
           >
             {cardOnFileData &&
               cardOnFileData.length > 0 &&
               cardOnFileData.map((card, index) => (
-                <Grid item lg={4} sx={{ ml: 2 }}>
-                  <Box sx={{ display: "flex", pr: 1, pl: 1, justifyContent: "space-between", border: 1 }}>
-                    <FormControlLabel value={card.cardNumber} control={<Radio />} />
-                    <Box>
-                      <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                        {card.cardType}
-                      </Typography>
-                      <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                        {card.cardNumber}
-                      </Typography>
-                    </Box>
-                    <img src={visaIcon} />
+                <Box
+                  sx={{
+                    display: "flex",
+                    pr: 1,
+                    pl: 1,
+                    justifyContent: "space-between",
+                    border: 1,
+                    borderColor: "#EBEBED",
+                    borderRadius: "4px",
+                    marginRight: "16px",
+                    minWidth: "300px"
+                  }}
+                >
+                  <FormControlLabel value={card.cardNumber} control={<Radio />} />
+                  <Box>
+                    <Typography sx={{ fontSize: "12px", fontWeight: "400", color: "#232429" }} gutterBottom>
+                      {card.cardType}
+                    </Typography>
+                    <Typography sx={{ fontSize: "12px", fontWeight: "500", color: "#84858F" }} gutterBottom>
+                      {card.cardNumber}
+                    </Typography>
                   </Box>
-                </Grid>
+                  <img src={visaIcon} />
+                </Box>
               ))}
           </RadioGroup>
           <Button
             sx={{
-              bgcolor: (theme) => theme.palette.primary.main,
-              color: (theme) => theme.palette.button.contrastText
+              color: "#EBEBED",
+              border: 1,
+              borderColor: "#EBEBED"
             }}
             onClick={navigateToPaymentApp}
           >
             {isCardSelected ? locales[language].UPDATE_CARD : locales[language].ADD_CARD}
           </Button>
-        </Grid>
+        </Box>
       )}
     </>
   );

@@ -22,6 +22,11 @@ import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import ImageUploadDialog from "./fileUploadDialog";
 import dialogUserImg from "@assets/images/user-img.png";
+import ServiceStyles from "../../ClientStyleConstants";
+import { getDateTime, getDateUtc } from "@utils/date";
+const PersonalDetails = lazy(() => import("./personalDetails"));
+const MembershipData = lazy(() => import("./membershipData"));
+const CardOnFile = lazy(() => import("./cardonFile"));
 import { locales } from "@translations";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
@@ -486,8 +491,10 @@ export default function profile() {
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.button.contrastText,
                 color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                borderColor: (theme) => theme.palette.button.main,
                 mr: 2
               }}
               onClick={setEditOpen}
@@ -496,8 +503,11 @@ export default function profile() {
             </Button>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.primary.main,
-                color: (theme) => theme.palette.button.contrastText
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
               }}
               type="submit"
             >
