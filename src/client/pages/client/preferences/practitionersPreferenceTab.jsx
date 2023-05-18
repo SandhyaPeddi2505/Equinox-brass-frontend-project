@@ -233,7 +233,7 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData.practitioners?.map((pract) => {
                 return (
-                  pract.gender === locales[language].MALE.toLowerCase() && (
+                  pract.gender === "male" && (
                     <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
                   )
                 );
@@ -252,7 +252,7 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender === locales[language].FEMALE.toLowerCase() && (
+                  pract.gender === "female" && (
                     <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
                   )
                 );

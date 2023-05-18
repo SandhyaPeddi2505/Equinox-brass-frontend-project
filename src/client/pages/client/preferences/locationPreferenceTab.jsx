@@ -16,24 +16,14 @@ const AddLocationPreference = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  console.log(
-    "🖖 ~ file: locationPreferenceTab.jsx:6 ~ AddLocationPreference ~ setFormSelected:",
-    preferredLocationID,
-    formSelected,
-    setFormSelected
-  );
   const [preferredLocationName, setPreferredLocationName] = useState("");
 
   useEffect(() => {
     if (formEditMode) {
-      // const locationObj = _find(locations, { id: preferredLocationID });
       setPreferredLocationName(formSelected.location);
     }
   }, [formEditMode]);
 
-  // useEffect(() => {
-  //   console.log("changed preferredLocationName", preferredLocationName);
-  // }, [preferredLocationName]);
 
   return (
     <>
@@ -53,7 +43,6 @@ const AddLocationPreference = ({
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.locationName}
           onChange={(e, v) => {
-            console.log("here", e, v);
             if (v) {
               setFormSelected((prevData) => ({
                 ...prevData,

@@ -14,7 +14,6 @@ import { locales } from "@translations";
 import "../index.scss";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -43,7 +42,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   }, [formInputs, formEditMode]);
 
   const handleSubmitPreference = () => {
-    console.log("formSelected", formSelected);
     var msgStr = "";
 
     if (!formSelected.location) {
@@ -108,7 +106,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     },
     {
       stepCount: 1,
-      caption: locales[language].SELECT.concat(" ", locales[language].PRACTITONER),
+      caption: locales[language].SELECT.concat(" ", locales[language].PRACTITIONER),
       renderComponent: (
         <SelectPractitionerPreference
           groupwisePractitioners={formInputs?.groupwisePractitioners}
