@@ -166,17 +166,6 @@ export default function Preferences() {
         clientPrefData={clientPrefData}
       />
 
-      {/* <ConfirmDialog
-        open={confirmDeleteData}
-        onClose={() => setConfirmDeleteData(null)}
-        btnTxt={locales[language].YES}
-        onSave={() => handleDelete(confirmDeleteData)}
-      >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
-        </Box>
-      </ConfirmDialog> */}
-
       <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
@@ -188,7 +177,7 @@ export default function Preferences() {
               Are you sure?
             </Typography>
             <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
-              You want to delete your preferred loction
+              {locales[language].DELETE_PREF_LOC}
               <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
                 {confirmDeleteData?.locationName}
               </Typography>

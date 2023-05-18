@@ -62,6 +62,7 @@
   "EDIT_LOCATION": "Edit Location",
   "LOCATION_DETAILS": "Location Details",
   "PREFERENCE": "Preference",
+  "DELETE_PREF_LOC": "You want to delete your preferred loction",
   "SELECT_LOC_TO_CONTINUE": "Please select location to continue",
   "SERVICE_GROUP_NAME": "Service Group Name",
   "SELECT_GROUP_ICON": "Select Group Icon",
