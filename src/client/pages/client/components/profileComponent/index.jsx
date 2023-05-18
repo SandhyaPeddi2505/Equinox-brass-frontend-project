@@ -1,4 +1,3 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined, Delete, Edit } from "@mui/icons-material";
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
@@ -20,6 +19,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { locales } from "@translations";
 import moment from "moment";
+import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
@@ -27,7 +27,8 @@ const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 
 export default function profile() {
-  const clientId = "1342"; // keeping constant as of now
+  const { clientId } = useParams();
+  const clientID = clientId || "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -40,11 +41,7 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
-  useEffect(() => {
-    if (Object.keys(detailsData).length === 0) {
-      dispatch(getClientDetails(clientId));
-    }
-  }, []);
+
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -87,6 +84,7 @@ export default function profile() {
       .unwrap()
       .then((response) => {
         setShowModal(!showModal);
+        dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
         dispatch(
