@@ -54,18 +54,18 @@ const Client = (props) => {
                 <br />
                 <Box sx={{ display: "flex", mt: 1 }}>
                   <Typography sx={ClientStyles().userHeaderContent}>
-                    Client ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails?.clientId}</span>
+                   {locales[language].CLIENT_ID} - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails?.clientId}</span>
                   </Typography>
 
                   <Typography sx={ClientStyles().userHeaderContent}>
                     {personalDetails?.status?.toLowerCase() === "member" && (
-                      <Chip label="MEMBER" size="small" sx={ClientStyles().profileChip}></Chip>
+                      <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                     )}
                     {personalDetails?.status?.toLowerCase() === "non-member" && (
-                    <Chip label="NON-MEMBER" size="small" sx={ClientStyles().profileChipNonMember}></Chip>
+                    <Chip label={locales[language].NON_MEMBER} size="small" sx={ClientStyles().profileChipNonMember}></Chip>
                     )}
                     {personalDetails?.status?.toLowerCase() === "expired" && (
-                    <Chip label="EXPIRED" size="small" sx={ClientStyles().profileChipExpired}></Chip>
+                    <Chip label={locales[language].EXPIRED} size="small" sx={ClientStyles().profileChipExpired}></Chip>
                     )}
                   </Typography>
                 </Box>
