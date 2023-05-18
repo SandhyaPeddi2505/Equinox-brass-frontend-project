@@ -264,6 +264,26 @@ const ClientStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const profileChipNonMember = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const profileChipExpired = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
@@ -338,7 +358,9 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
-    userHeaderBoxContentEdit
+    userHeaderBoxContentEdit,
+    profileChipNonMember,
+    profileChipExpired
   };
 };
 
