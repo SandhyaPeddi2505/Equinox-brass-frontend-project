@@ -6,9 +6,9 @@ import { useDispatch, useSelector } from "react-redux";
 import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
 import ClientStyles from "../ClientStyleConstants";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
+import HomeAction from "@assets/images/svg/homeIcon.svg";
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -102,16 +102,14 @@ export default function Preferences() {
                 <Paper variant="outlined" sx={ClientStyles().clientPaper}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                     <Box sx={{ display: "flex" }}>
-                      <Typography variant="h6">{preference.locationName}</Typography>
-                      {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
+                      <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
+                      {preference.id === 1 && (
+                        <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
+                      )}
                     </Box>
-                    <Box>
-                      <IconButton color="secondary" aria-label="edit">
-                        <EditOutlinedIcon />
-                      </IconButton>
-                      <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
-                        <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                      </IconButton>
+                    <Box sx={{ mt: 1 }}>
+                      <img src={EditAction} style={{ marginRight: "16px" }} />
+                      <img src={DeleteAction} onClick={() => setConfirmDeleteID(1)} />
                     </Box>
                   </Box>
 

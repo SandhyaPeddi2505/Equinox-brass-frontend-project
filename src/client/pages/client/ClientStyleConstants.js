@@ -5,7 +5,36 @@ const ClientStyles = () => {
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
   const dialogBoxMaxWidth = "lg";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
-
+  const collapseTableTitle = {
+    color: (theme) => theme.palette.dark.titleColor,
+    fontWeight: "600",
+    fontSize: "15px"
+  };
+  const collapseTableBody = {
+    color: (theme) => theme.palette.info.greyText,
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const collapseTableBodyData = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseBold = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "700",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseTotal = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "600",
+    fontSize: "16px"
+  };
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -206,7 +235,11 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.warning.orangeDelight,
     border: 1,
     borderColor: (theme) => theme.palette.warning.orangeDelight,
-    width: "130px"
+    width: "130px",
+    height: "100%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -270,7 +303,7 @@ const ClientStyles = () => {
   const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
   const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
   const dialogTextField = { width: "100%" };
-  const cardTitle = { fontWeight: "600", fontSize: "15px" };
+  const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
   const preferencesDataLabel = {
     color: (theme) => theme.palette.secondary.grey,
@@ -292,6 +325,12 @@ const ClientStyles = () => {
     serviceListHeaderCountBadge,
     serviceList,
     serviceAutoComplete,
+    collapseTableTitle,
+    collapseTableBody,
+    collapseTableBodyData,
+    collapseTablePurchaseBold,
+    collapseTablePurchaseText,
+    collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
     noteButton,
