@@ -2,6 +2,7 @@
 import React from "react";
 import { ChevronLeft } from "@mui/icons-material";
 import { Paper, Box, Typography, IconButton } from "@mui/material";
+import EditAction from "@assets/images/svg/editAction.svg";
 
 // import css
 import { flexCenter } from "@appStyles";
