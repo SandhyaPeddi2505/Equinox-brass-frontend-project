@@ -4,16 +4,12 @@ import { REDUX_KEYS } from "@config/app-config";
 import { CLIENT } from "@config/api-config";
 
 const initialState = {
-  // addLocations: { loading: false, error: "", success: "", data: [] },
   getPreferences: { loading: false, error: "", success: "", data: [] },
   getPrefFormData: { loading: false, error: "", success: "", data: [] },
   addPreference: { loading: false, error: "", success: "", data: [] },
   editPreference: { loading: false, error: "", success: "", data: [] },
   deletePreference: { loading: false, error: "", success: "", data: [] }
-  // loading: false,
-  // error: "",
-  // success: "",
-  // data: []
+
 };
 
 // Client Preferences: CRUD
