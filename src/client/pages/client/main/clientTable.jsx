@@ -1,5 +1,6 @@
-import React, { useState, lazy } from "react";
+import React, { useState, lazy, useEffect } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import Pagination from '@mui/material/Pagination';
 import { Box, Chip, Typography, TextField, InputAdornment } from "@mui/material";
 import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,7 +15,7 @@ const defaultProps = {
   columns: [],
   rows: [],
   id: "id",
-  paginationModel: { page: 0, pageSize:5 },
+  paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
@@ -96,9 +97,27 @@ const ClientTable = (props) => {
   const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
 
   const [filteredList, setFilteredList] = useState(clientDetailsList);
-  const [pageSize, setPageSize] = useState(paginationModel);
+  const [paginationModelData, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 12,
+  });
+  const [pageSize, setPageSize] = useState(paginationModelData);
   const [searchedValue, setsearchedValue] = useState("");
+  const [isLoading, setIsLoading] = useState(true);// loading of data
+  const [currentPage, setCurrentPage] = useState(1);//Always one
+  const [totalPages, setTotalPages] = useState(8); // coming from API
+ 
 
+  useEffect(() => {
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setsearchedValue('')
+      })
+      .catch((err) => {
+      });
+  }, []);
   const Toolbar = () => {
     return (
       <Box
@@ -121,12 +140,15 @@ const ClientTable = (props) => {
   };
   const dispatch = useDispatch();
 
+  console.log('paginationModelData', paginationModelData);
   const clientTableList = () => {
     if (filteredList?.length > 0) {
       return filteredList || "";
     } else if (searchedValue !== "" && filteredList?.length < 1) {
       return [];
-    } else return clientDetailsList || "";
+    } else {
+      return clientDetailsList || ""
+    }
   };
   const handleRowClick = (row) => {
     navigate(`/client/details/:${row.row.clientId}`);
@@ -135,8 +157,27 @@ const ClientTable = (props) => {
   const navigate = useNavigate();
 
   const onPageChange = (model) => {
+    // setIsLoading(true)
+    setPaginationModel((prev) => (
+      {
+        ...prev,
+        pageSize: model.pageSize,
+        page: model.page
+      }
+    ));
+
+    // dispatch(fetchPaginationClientList(model, searchedValue))
+    //   .unwrap()
+    //   .then((resp) => {
+    //     setIsLoading(false)
+    //   })
+    //   .catch((err) => {
+    //   });
     console.log('model', model);
     setPageSize(model)
+  }
+  const handleChange=(event, value)=>{
+    console.log('handleChange',event, value);
   }
   const searchValue = (event) => {
     const searchVal = event.target.value;
@@ -183,12 +224,15 @@ const ClientTable = (props) => {
           <DataGrid
             rows={clientTableList()}
             columns={columnsData}
-            pageSize={9}
-            rowsPerPageOptions={[10]}
+            // pageSize={9}
+            // rowsPerPageOptions={[10]}
+            // rowCount={4*5}
+            loading={isLoading}
+            pageSizeOptions={rowsPerPageOptions}
+            // paginationMode="server"
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
             getRowId={(row) => row[id]}
-            onPaginationModelChange={(model) => onPageChange(model)}
-            pageSizeOptions={rowsPerPageOptions}
+            // onPaginationModelChange={(model) => onPageChange(model)}
             paginationModel={pageSize}
             autoHeight={autoHeight}
             initialState={{
@@ -199,12 +243,13 @@ const ClientTable = (props) => {
             slots={{
               toolbar: Toolbar
             }}
-            hideFooter={hideFooter}
+            hideFooter={true}
             disableRowSelectionOnClick
             onCellClick={(row) => handleRowClick(row)}
           />
         )}
       </Box>
+      <Pagination count={10} page={1} onChange={handleChange} />
     </>
   );
 };

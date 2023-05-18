@@ -257,7 +257,11 @@ export const MASTERDEFAULTLOCATIONS = {
 };
 export const CLIENTLISTDETAILS = {
 
-  fetchClientList: (data) => {
+  fetchClientList: (data,searchedValue) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  },
+  fetchPageClientList: (data,searchedValue) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/clientListing`;
   }

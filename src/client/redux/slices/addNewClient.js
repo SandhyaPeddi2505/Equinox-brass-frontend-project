@@ -14,8 +14,8 @@ export const fetchClientList = createAsyncThunk("addNewClientSlice/fetchClientLi
   });
 });
 // FOR FETCHING client 
-export const fetchSearchClientList = createAsyncThunk("addNewClientSlice/fetchSearchClientList", (data) => {
-  return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(data), method: "GET" }).then((response) => {
+export const fetchSearchClientList = createAsyncThunk("addNewClientSlice/fetchSearchClientList", (data,searchedValue) => {
+  return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(data,searchedValue), method: "GET" }).then((response) => {
     return response;
   });
 });
