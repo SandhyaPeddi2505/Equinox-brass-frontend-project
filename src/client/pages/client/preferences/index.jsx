@@ -16,8 +16,6 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
-
-// import ConfirmDialog from "@components/dialog/confirmDialog";
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
 import { showSnackBar } from "@redux/slices/global";
 import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
@@ -174,7 +172,7 @@ export default function Preferences() {
               variant="h6"
               sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
             >
-              Are you sure?
+              {locales[language].ARE_YOU_SURE}
             </Typography>
             <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
               {locales[language].DELETE_PREF_LOC}
@@ -196,7 +194,7 @@ export default function Preferences() {
                 }
               }}
             >
-              No
+              {locales[language].NO}
             </Button>
             <Button
               autoFocus
@@ -210,7 +208,7 @@ export default function Preferences() {
                 }
               }}
             >
-              Yes
+              {locales[language].YES}
             </Button>
           </DialogContentText>
         </DialogContent>

@@ -156,7 +156,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
                 }
               }}
             >
-              DONE
+              {locales[language].DONE}
             </Button>
           </DialogContentText>
         </DialogContent>

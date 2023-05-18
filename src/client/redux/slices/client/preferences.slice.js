@@ -9,7 +9,6 @@ const initialState = {
   addPreference: { loading: false, error: "", success: "", data: [] },
   editPreference: { loading: false, error: "", success: "", data: [] },
   deletePreference: { loading: false, error: "", success: "", data: [] }
-
 };
 
 // Client Preferences: CRUD
@@ -114,7 +113,6 @@ export const preferences = createSlice({
 // NOTE: can remove this and use locations api directly later.
 // GET: locations, groupwise practitioners
 export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
-  console.log("here called");
   return apiCall({ url: CLIENT.preferences(), method: "GET", data }).then((re) => re);
 });
 

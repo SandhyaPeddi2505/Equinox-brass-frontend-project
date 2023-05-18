@@ -25,6 +25,7 @@
   "PLEASE": "Please",
   "SEARCH_ROLES":"Search Roles",
   "YES": "Yes",
+  "NO": "No",
   "NO_DATA": "No Data",
   "ROLES": "Roles",
   "ROLE": "Role",
@@ -62,6 +63,7 @@
   "EDIT_LOCATION": "Edit Location",
   "LOCATION_DETAILS": "Location Details",
   "PREFERENCE": "Preference",
+  "ARE_YOU_SURE": "Are you sure?",
   "DELETE_PREF_LOC": "You want to delete your preferred loction",
   "SELECT_LOC_TO_CONTINUE": "Please select location to continue",
   "SERVICE_GROUP_NAME": "Service Group Name",
@@ -143,6 +145,7 @@
   "DAY_OFF": "Day Off",
   "ENTER_AVAILABILITY_TIME": "Enter Availability Time",
   "SAVE": "Save",
+  "SAVED": "Saved",
   "AVAILABLE_TIME": "Available Time",
   "SERVICE_DETAILS_SUMMARY": "Confirm Service Details",
   "REGULAR": "Regular",
@@ -174,7 +177,7 @@
 
   "VISA": "Visa",
   "CARD_ON_FILE": "Card on File",
-  "DONE": "Done!",
+  "DONE": "Done",
   "PROFILE_UPDATION": "Profile Details has been updated successfully",
 
   "UPDATE_CARD": "Update Card",
