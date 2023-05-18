@@ -7,6 +7,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Search } from "@mui/icons-material";
 import { fetchSearchClientList, fetchClientList } from "@redux/slices/addNewClient";
 import ClientStyles from "../ClientStyleConstants";
+import { locales } from "@translations";
+
 const defaultProps = {
   columns: [],
   rows: [],
@@ -27,14 +29,14 @@ const defaultProps = {
 const ClientTable = (props) => {
   const columnsData = [
     {
-      field: "clientId", headerName: "Client ID", headerAlign: "left",
+      field: "clientId", headerName: locales[language].CLIENT_ID, headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
       field: "firstName",
-      headerName: "Client Name",
+      headerName: locales[language].CLIENT_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -48,19 +50,19 @@ const ClientTable = (props) => {
       }
     },
     {
-      field: "defaultLocation", headerName: "Default Location", minWidth: 150,
+      field: "defaultLocation", headerName: locales[language].DEFAULT_LOCATION, minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
-      field: "email", headerName: "Email", headerAlign: "left",
+      field: "email", headerName: locales[language].EMAIL, headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
       field: "lastVisited",
-      headerName: "Last Visit",
+      headerName: locales[language].LAST_VISITED,
       headerAlign: "left",
       minWidth: 250,
       flex: 1,
@@ -68,7 +70,7 @@ const ClientTable = (props) => {
     },
     {
       field: "status",
-      headerName: "Status", headerAlign: "left",
+      headerName: locales[language].STATUS, headerAlign: "left",
       minWidth: 100,
       flex: 1,
       align: "left",

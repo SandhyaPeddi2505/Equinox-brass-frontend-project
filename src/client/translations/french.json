@@ -152,5 +152,8 @@
   "SELECT_PROFILE_IMAGE":"Téléverser un fichier",
   "PROFILE_DELETE_CONFIRMATION": "Êtes-vous sûr de vouloir supprimer la photo de profil ?",
   "PROFILE_EDIT_NOTE":"Les modifications seront reflétées lors de l'enregistrement des détails !",
-  "CLIENT_ID": "Client Id"  
+  "CLIENT_ID": "Client Id" ,
+  "CLIENT_NAME": "Nom du client",
+  "LAST_VISITED":"DERNIÈRE_VISITE"
+
 }
