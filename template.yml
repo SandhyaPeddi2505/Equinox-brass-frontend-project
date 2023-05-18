@@ -191,7 +191,7 @@ Resources:
         - Field: path-pattern
           Values: 
             - '/*'                          
-      ListenerArn: !ImportValue SpaHypergateListenerHttps   
+      ListenerArn: ! Ref LoadBalancerListener   
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
