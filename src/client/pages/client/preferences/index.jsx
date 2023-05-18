@@ -71,7 +71,7 @@ export default function Preferences() {
 
   const handlePrefDialog = () => {
     setPrefDialogState(!prefDialogState);
-    setFormEditMode(!formEditMode);
+    setFormEditMode(false);
   };
 
   const practitionerPrefBlock = (data) => {

@@ -22,6 +22,8 @@ import Icons from "@assets/images/icons";
 import { find as _find, findIndex as _findIndex } from "lodash";
 import ClientStyles from "../ClientStyleConstants";
 
+import { locales } from "@translations";
+
 const SelectPractitionerPreference = ({
   groupwisePractitioners,
   setFormSelected,
@@ -30,6 +32,8 @@ const SelectPractitionerPreference = ({
   formEditMode,
   preferredData
 }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
 
   useEffect(() => {
@@ -194,7 +198,7 @@ const SelectPractitionerPreference = ({
       </Typography>
       <TextField
         size="small"
-        placeholder="Search practitioner"
+        placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         sx={{ justifyContent: "end", width: "350px" }}
         label="Search"
         onChange={searchPractitoner}
@@ -212,12 +216,12 @@ const SelectPractitionerPreference = ({
           control={<Checkbox onChange={handleAnyPractCheck} />}
           value={`any_pract_${currentGroupID}`}
           checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
-          label="Any Practitioner"
+          label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
         />
       </FormGroup>
       <Box sx={{ display: "flex" }}>
         <Box sx={{ mr: "26px" }}>
-          <Typography variant="h6">Male Practitioner</Typography>
+          <Typography variant="h6">{locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}</Typography>
           <RadioGroup
             aria-labelledby="demo-controlled-radio-buttons-group"
             name="malePract"
@@ -225,11 +229,11 @@ const SelectPractitionerPreference = ({
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
           >
-            <FormControlLabel value="any_pract_male" control={<Radio />} label="Any" />
+            <FormControlLabel value="any_pract_male" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&
               currentGroupData.practitioners?.map((pract) => {
                 return (
-                  pract.gender === "male" && (
+                  pract.gender === locales[language].MALE.toLowerCase() && (
                     <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
                   )
                 );
@@ -237,18 +241,18 @@ const SelectPractitionerPreference = ({
           </RadioGroup>
         </Box>
         <Box sx={{ display: "flex", flexDirection: "column" }}>
-          <Typography variant="h6">Female Practitioner</Typography>
+          <Typography variant="h6">{locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}</Typography>
           <RadioGroup
             aria-labelledby="demo-controlled-radio-buttons-group"
             name="femalePract"
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
           >
-            <FormControlLabel value="any_pract_female" control={<Radio />} label="Any" />
+            <FormControlLabel value="any_pract_female" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender === "female" && (
+                  pract.gender === locales[language].FEMALE.toLowerCase() && (
                     <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
                   )
                 );

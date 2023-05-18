@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Container, Dialog } from "@mui/material";
 import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
@@ -10,16 +10,14 @@ import { find as _find } from "lodash";
 // import { REDUX_KEYS } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
-
+import { locales } from "@translations";
 import "../index.scss";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
-  console.log(
-    "🖖 ~ file: addEditPreferencesDialog.jsx:17 ~ AddNewPreference ~ formEditMode:",
-    clientPrefData,
-    formEditMode,
-    open
-  );
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
@@ -43,10 +41,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       });
     }
   }, [formInputs, formEditMode]);
-
-  useEffect(() => {
-    console.log("changed formSelected", formSelected);
-  }, [formSelected]);
 
   const handleSubmitPreference = () => {
     console.log("formSelected", formSelected);
@@ -95,10 +89,12 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     handleClose();
   };
 
+  const getCaptionName = () => "Select Location" + (formEditMode ? `-${formSelected.location}` : "");
+
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: `Select Location-${formSelected.location}`,
+      caption: locales[language].SELECT.concat(" ", locales[language].LOCATION),
       renderComponent: (
         <AddLocationPreference
           locations={formInputs?.allLocations}
@@ -112,7 +108,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     },
     {
       stepCount: 1,
-      caption: "Select Practitioner",
+      caption: locales[language].SELECT.concat(" ", locales[language].PRACTITONER),
       renderComponent: (
         <SelectPractitionerPreference
           groupwisePractitioners={formInputs?.groupwisePractitioners}
@@ -131,7 +127,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
         open={open}
         loading={isLoading}
         maxWidth={dialogStyle().dialogBoxMaxWidth}
-        // onClose={handleClose}
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
       >
@@ -139,8 +134,8 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           <Stepper
             stepDefinations={stepDefinations}
             handleClose={handleClose}
-            savePersonalDetails={() => console.log("save details")}
-            submitButtonText="SAVE"
+            savePersonalDetails={{}}
+            submitButtonText={locales[language].SAVE}
             submitButtonCallBack={handleSubmitPreference}
             showBackButton={true}
           />
