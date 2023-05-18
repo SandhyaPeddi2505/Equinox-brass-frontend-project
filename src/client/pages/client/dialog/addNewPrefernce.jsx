@@ -25,10 +25,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       });
   }, []);
 
-  useEffect(() => {
-    console.log("formadata selected", formSelected);
-  }, [formSelected]);
-
   const handleSubmitPreference = () => {
     if (!formSelected.practitioners.length) {
       dispatch(

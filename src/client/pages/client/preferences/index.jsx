@@ -31,10 +31,6 @@ export default function Preferences() {
   };
 
   useEffect(() => {
-    console.log("formEditMode", formEditMode);
-  }, [formEditMode]);
-
-  useEffect(() => {
     dispatch(getPreferences())
       .unwrap()
       .then((resp) => {
@@ -73,7 +69,6 @@ export default function Preferences() {
   };
 
   const handlePrefDialog = () => {
-    console.log("this open close called");
     setPrefDialogState(!prefDialogState);
     setFormEditMode(formEditMode);
   };
@@ -123,7 +118,7 @@ export default function Preferences() {
                         aria-label="edit"
                         onClick={() => {
                           setFormEditMode(true);
-                          setPrefDialogState(true)
+                          setPrefDialogState(true);
                         }}
                       >
                         <EditOutlinedIcon />

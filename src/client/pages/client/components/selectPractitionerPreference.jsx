@@ -107,8 +107,7 @@ const SelectPractitionerPreference = ({
     setCurrentGroupID(groupID);
   };
 
-  useEffect(() => {
-  }, [currentGroupData]);
+  useEffect(() => {}, [currentGroupData]);
 
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
@@ -117,23 +116,16 @@ const SelectPractitionerPreference = ({
   // AT PAGE LOAD SET FIRST GROUP ID AS CURRENT SELECTED GROUP ID
   useEffect(() => {
     setCurrentGroupID(groupwisePractitioners && groupwisePractitioners[0].id);
-    console.log("grppract dependency", groupwisePractitioners, groupwisePractitioners[0].id);
   }, [groupwisePractitioners]);
 
   // SET CURRENT GROUP DATA TO LOOP THROUGH
   useEffect(() => {
     if (currentGroupID) handleSetCurrentGroupData(currentGroupID);
-    console.log("called this", currentGroupID);
   }, [currentGroupID]);
-
-  // useEffect(() => {
-  //   console.log("Selected Group", selectedGroup);
-  // }, [selectedGroup]);
 
   // ANY PRACTITIONER CHECKED FOR CURRENT GROUP
   const handleAnyPractCheck = (e) => {
     if (e.target.checked) {
-      console.log("e.target.value", e.target.value);
       const anyCheckVal = e.target.value;
 
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
@@ -148,11 +140,6 @@ const SelectPractitionerPreference = ({
         newSelectedPractitioner[currIndex].practitionerID = anyCheckVal;
         setSelectedPractitioner(newSelectedPractitioner);
       }
-
-      // setFormSelected((prevState) => ({
-      //   ...prevState,
-      //   practitioner: [...prevState.practitioner, {groupID: 1, }]
-      // }));
     } else {
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
       selectedPractitioner[currIndex].practitionerID = null;
@@ -161,11 +148,8 @@ const SelectPractitionerPreference = ({
   };
 
   useEffect(() => {
-    console.log("pract selected", selectedPractitioner);
-
     setFormSelected((prevState) => ({
       ...prevState,
-      // practitioners: [...prevState.practitioners, ]
       practitioners: selectedPractitioner
     }));
   }, [selectedPractitioner]);
@@ -175,12 +159,10 @@ const SelectPractitionerPreference = ({
     const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
     if (fdt === -1) {
       setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practitionerID }]);
-      // console.log("not found");
     } else {
       const newSelectedPractitioner = [...selectedPractitioner];
       newSelectedPractitioner[fdt].practitionerID = practitionerID;
       setSelectedPractitioner(newSelectedPractitioner);
-      // console.log("found here index", fdt, selectedPractitioner[fdt]);
     }
   };
 
@@ -195,12 +177,9 @@ const SelectPractitionerPreference = ({
       const currGrpPracts = currentGroupData.practitioners;
 
       //  IF SEARCBOX IS BLANK
-      if (!searchVal.length) {
-        console.log("search cleared", currGrpPracts, groupwisePractitioners);
+      if (!searchVal.length) 
         handleSetCurrentGroupData(currentGroupID);
-        // return;
-        // newFilteredList.push(currGrpPracts);
-        // Note: get oroginal practitoner data of current practitioners and set
+        
       } else {
         const newFilteredList = [];
 
