@@ -273,7 +273,7 @@ Resources:
           IpProtocol: tcp
           FromPort: 443
           ToPort: 443
-          IpProtocol: '-1'
+          
       SecurityGroupEgress:
         - CidrIp: 0.0.0.0/0
           IpProtocol: "-1"    
@@ -338,8 +338,8 @@ Resources:
         Fn::ImportValue: "VpcVpcId"
       Port: !Ref PortParameter
       Protocol: HTTP
-      Matches:
-        HttpCode: 200-499
+      Matcher:
+        HttpCode: 200-299
       TargetType: ip
       HealthCheckIntervalSeconds: 30
       HealthCheckTimeoutSeconds: 5
