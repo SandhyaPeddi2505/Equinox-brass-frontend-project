@@ -1,24 +1,35 @@
-import { Box, Button, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Divider,
+  Grid,
+  IconButton,
+  Paper,
+  Typography,
+  Dialog,
+  DialogContent,
+  DialogContentText
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 
-import ConfirmDialog from "@components/dialog/confirmDialog";
+// import ConfirmDialog from "@components/dialog/confirmDialog";
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
 import { showSnackBar } from "@redux/slices/global";
 import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { locales } from "@translations";
 import ClientStyles from "../ClientStyleConstants";
 
-
 export default function Preferences() {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const [confirmDeleteID, setConfirmDeleteID] = useState();
+  const [confirmDeleteData, setConfirmDeleteData] = useState();
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
   const [formEditMode, setFormEditMode] = useState(false);
@@ -41,7 +52,7 @@ export default function Preferences() {
 
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (prefID) => {
-    setConfirmDeleteID(null);
+    setConfirmDeleteData(null);
 
     dispatch(deletePreference(prefID))
       .then((resp) => {
@@ -124,7 +135,13 @@ export default function Preferences() {
                       >
                         <EditOutlinedIcon />
                       </IconButton>
-                      <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
+                      <IconButton
+                        color="secondary"
+                        aria-label="delete"
+                        onClick={() =>
+                          setConfirmDeleteData({ id: preference.id, locationName: preference.locationName })
+                        }
+                      >
                         <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                       </IconButton>
                     </Box>
@@ -149,16 +166,66 @@ export default function Preferences() {
         clientPrefData={clientPrefData}
       />
 
-      <ConfirmDialog
-        open={confirmDeleteID}
-        onClose={() => setConfirmDeleteID(null)}
+      {/* <ConfirmDialog
+        open={confirmDeleteData}
+        onClose={() => setConfirmDeleteData(null)}
         btnTxt={locales[language].YES}
-        onSave={() => handleDelete(confirmDeleteID)}
+        onSave={() => handleDelete(confirmDeleteData)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           {locales[language].DELETE_RECORD}
         </Box>
-      </ConfirmDialog>
+      </ConfirmDialog> */}
+
+      <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+            <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
+            <Typography
+              variant="h6"
+              sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
+            >
+              Are you sure?
+            </Typography>
+            <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
+              You want to delete your preferred loction
+              <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                {confirmDeleteData?.locationName}
+              </Typography>
+            </Typography>
+
+            <Button
+              onClick={() => setConfirmDeleteData(null)}
+              sx={{
+                border: "1px solid",
+                marginRight: "20px",
+                width: "150px",
+                borderColor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.main,
+                "&:hover": {
+                  borderColor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              No
+            </Button>
+            <Button
+              autoFocus
+              onClick={() => handleDelete(confirmDeleteData)}
+              sx={{
+                width: "150px",
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              Yes
+            </Button>
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

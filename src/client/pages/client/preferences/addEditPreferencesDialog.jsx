@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Container, Dialog } from "@mui/material";
+import { Button, Container, Dialog, DialogContent, DialogContentText, DialogActions, Typography } from "@mui/material";
 import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-
-// import { REDUX_KEYS } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
+import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { locales } from "@translations";
 import "../index.scss";
 
@@ -22,6 +21,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   // FORM DATA FOR DROPDOWNS AND RADIO
   const [formInputs, setFormInputs] = useState([]);
   const [formSelected, setFormSelected] = useState({ location: "", practitioners: [] });
+  const [operationDialog, setOperationDialog] = useState(false);
 
   useEffect(() => {
     dispatch(getPrefFormData())
@@ -41,20 +41,37 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     }
   }, [formInputs, formEditMode]);
 
+  const handleSetOperationDialog = (m, msgStr) => {
+    const msg = formEditMode ? locales[language].UPDATED : locales[language].SAVED;
+
+    setOperationDialog({
+      open: true,
+      message: locales[language].CLIENT.concat(
+        " ",
+        locales[language].PREFERENCE,
+        " ",
+        msg,
+        " ",
+        locales[language].SUCCESSFULLY
+      )
+    });
+  };
+
   const handleSubmitPreference = () => {
-    var msgStr = "";
+
+    let msgStr = "";
 
     if (!formSelected.location) {
-      msgStr = "Location";
+      msgStr = locales[language].LOCATION;
     }
     if (!formSelected.practitioners.length) {
-      msgStr = msgStr ? msgStr + " & Practitioner " : " Practitioner";
+      msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER;
     }
     if (!formSelected.practitioners.length) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Please select " + msgStr,
+          message: locales[language].PLEASE.concat(" ", locales[language].SELECT) + msgStr,
           type: "error"
         })
       );
@@ -64,30 +81,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
 
     dispatch(formEditMode ? editPreference(formSelected) : addPreference(formSelected))
       .unwrap()
-      .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: formEditMode
-              ? "Location wise preferences updated Successfully"
-              : "Location wise preferences saved Successfully",
-            type: "success"
-          })
-        );
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
+      .then((resp) => handleSetOperationDialog())
+      .catch((err) => handleSetOperationDialog(err));
+
     handleClose();
   };
-
-  const getCaptionName = () => "Select Location" + (formEditMode ? `-${formSelected.location}` : "");
 
   const stepDefinations = [
     {
@@ -139,6 +137,31 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           />
         </Container>
       </Dialog>
+      <Dialog open={operationDialog.open} loading={isLoading} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+            <img src={successDialogIcon} height="150" />
+            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+              {operationDialog.message}
+            </Typography>
+
+            <Button
+              autoFocus
+              onClick={() => setOperationDialog(!operationDialog)}
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              DONE
+            </Button>
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
+      ;
     </>
   );
 };

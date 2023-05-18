@@ -66,17 +66,6 @@ const SelectPractitionerPreference = ({
         {groupwisePractitioners &&
           groupwisePractitioners.map((group) => {
             const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
-            // {
-            /* <Button
-                key={group.id}
-                variant={currentGroupID === group.id ? "contained" : "outlined"}
-                sx={{ marginRight: "8px" }}
-                
-              >
-                <img src={icon.url} alt="scheduler-icon" width="24" height="24" />
-                {group.serviceGroupName}
-              </Button> */
-            // }
             return (
               <Tab
                 key={group.id}
@@ -158,19 +147,19 @@ const SelectPractitionerPreference = ({
 
   // ON PACTITIONER RADIO SELECTED
   const handlePractSelect = (practitionerID) => {
-    const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-    if (fdt === -1) {
+    const dataIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
+    if (dataIndex === -1) {
       setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practitionerID }]);
     } else {
       const newSelectedPractitioner = [...selectedPractitioner];
-      newSelectedPractitioner[fdt].practitionerID = practitionerID;
+      newSelectedPractitioner[dataIndex].practitionerID = practitionerID;
       setSelectedPractitioner(newSelectedPractitioner);
     }
   };
 
   const getCurrentSelectedPract = () => {
-    const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-    return fdt > -1 ? selectedPractitioner[fdt].practitionerID : null;
+    const dataIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
+    return dataIndex > -1 ? selectedPractitioner[dataIndex].practitionerID : null;
   };
 
   const searchPractitoner = (e) => {
@@ -191,16 +180,23 @@ const SelectPractitionerPreference = ({
   return (
     <Box sx={{ m: 4 }}>
       <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-        Select Practitioner Preference
+        {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
       </Typography>
       <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-        Please select Practitioner Preferences to continue
+        {locales[language].PLEASE.concat(
+          " ",
+          locales[language].SELECT,
+          " ",
+          locales[language].PRACTITIONER,
+          " ",
+          locales[language].TO_CONTINUE
+        )}
       </Typography>
       <TextField
         size="small"
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         sx={{ justifyContent: "end", width: "350px" }}
-        label="Search"
+        label={locales[language].SEARCH}
         onChange={searchPractitoner}
         InputProps={{
           endAdornment: (

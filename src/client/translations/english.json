@@ -22,6 +22,7 @@
   "SEARCH": "Search",
   "ANY": "Any",
   "SELECT": "Select",
+  "PLEASE": "Please",
   "SEARCH_ROLES":"Search Roles",
   "YES": "Yes",
   "NO_DATA": "No Data",
@@ -166,6 +167,7 @@
   "ADD_PREF": "Add Preference",
   "PRACTITIONER_PREFS": "Practitioner Preferences",
   "PRACTITIONER": "Practitioner",
+  "TO_CONTINUE": "to continue",
   "MALE": "Male",
   "FEMALE": "Female",
 
@@ -179,6 +181,7 @@
   "SELECT_PROFILE_IMAGE":"Select Profile Image",
   "PROFILE_DELETE_CONFIRMATION": "Are you sure, You want to delete the profile picture?",
   "PROFILE_EDIT_NOTE":"Changes will be reflected on saving the details!",
+  "CLIENT": "Client",
   "CLIENT_ID": "Client Id"
 
 }

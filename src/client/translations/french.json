@@ -22,6 +22,7 @@
   "SEARCH": "Trouver",
   "ANY": "Any",
   "SELECT": "Sélectionner",
+  "PLEASE": "Please",
   "YES": "Bien sûr",
   "NO_DATA": "Pas de données",
   "ROLES": "Les rôles",
@@ -144,6 +145,7 @@
   "ADD_PREF": "Ajouter une préférence",
   "PRACTITIONER_PREFS": "Préférences du praticien",
   "PRACTITIONER": "Praticien",
+  "TO_CONTINUE": "continuer",
   "MALE": "Mâle",
   "FEMALE": "Femelle",
   "VISA": "Visa",
@@ -156,5 +158,6 @@
   "SELECT_PROFILE_IMAGE":"Téléverser un fichier",
   "PROFILE_DELETE_CONFIRMATION": "Êtes-vous sûr de vouloir supprimer la photo de profil ?",
   "PROFILE_EDIT_NOTE":"Les modifications seront reflétées lors de l'enregistrement des détails !",
+  "CLIENT": "Client",  
   "CLIENT_ID": "Client Id"  
 }

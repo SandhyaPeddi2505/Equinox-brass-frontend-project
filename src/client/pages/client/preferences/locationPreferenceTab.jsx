@@ -37,7 +37,6 @@ const AddLocationPreference = ({
         <Autocomplete
           id="disabled-options-demo"
           freeSolo
-          // value="1"
           value={{ locationName: preferredLocationName }}
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
