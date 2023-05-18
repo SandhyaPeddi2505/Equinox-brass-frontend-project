@@ -241,7 +241,10 @@ module.exports = {
     alternateSameEmail: "Alternate email cannot be the same as the existing email",
     alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
     alternetPhoneNumber: "Alternet Phone Number is required",
-    maxZipPattern: "Zip code must be in betwen 1 to 15"
+    maxZipPattern: "Zip code must be in betwen 1 to 15",
+    membered: "MEMBER",
+    non_membered: "NON MEMBER",
+    expeired: "EXPIRED",
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },

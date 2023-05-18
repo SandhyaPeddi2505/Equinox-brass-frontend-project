@@ -8,6 +8,7 @@ import { Search } from "@mui/icons-material";
 import { fetchSearchClientList, fetchClientList } from "@redux/slices/addNewClient";
 import ClientStyles from "../ClientStyleConstants";
 import { locales } from "@translations";
+import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 
 const defaultProps = {
   columns: [],
@@ -77,7 +78,7 @@ const ClientTable = (props) => {
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.status === 'Membered' ? <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip> : params.row.status === 'Non Membered' ? <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip> : <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip>}
+            {params.row.status === 'Membered' ? <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip> : params.row.status === 'Non Membered' ? <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip> : <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>}
           </Box>
         );
       }
