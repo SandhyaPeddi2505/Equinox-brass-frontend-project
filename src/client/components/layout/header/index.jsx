@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { isUndefined } from "lodash";
+import { pageNotFound, rootPath } from "@routes/routePaths";
 import {
   Avatar,
   MenuItem,
@@ -102,7 +103,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         boxShadow: "none",
         paddingTop: "24px",
         paddingBottom: "12px",
-        borderBottom: "1px solid #eee"
+        borderBottom: "1px solid #eee",
+        paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
+        paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" }
       }}
     >
       <Container maxWidth="false">
