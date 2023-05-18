@@ -191,7 +191,7 @@ Resources:
         - Field: path-pattern
           Values: 
             - '/*'                          
-      ListenerArn: ! Ref LoadBalancerListener   
+      ListenerArn: !Ref LoadBalancerListener   
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -250,7 +250,7 @@ Resources:
           - ","
           - Fn::ImportValue: "VpcPrivateSubnetIds"
       SecurityGroups:
-        - ! Ref  LoadBalancerSecurityGroup
+        - !Ref  LoadBalancerSecurityGroup
       LoadBalancerAttributes:
         - Key: access_logs.s3.enabled
           Value: true
@@ -285,8 +285,8 @@ Resources:
         - CertificateArn: ! ImportValue AcmCertificateArn
       DefaultActions:
         - Type: forward
-          TargetGroupArn: ! Ref DefaultTargetGroup
-      LoadBalancerArn: ! Ref LoadBalancer
+          TargetGroupArn: !Ref DefaultTargetGroup
+      LoadBalancerArn: !Ref LoadBalancer
       Protocol: HTTPS
       Port: 443
       SslPolicy: ELBSecurityPolicy-TLS-1-2-Ext-2018-06
@@ -302,7 +302,7 @@ Resources:
             Path: "/#{path}"
             Query: "#{query}"
             StatusCode: HTTP_301
-      LoadBalancerArn: ! Ref LoadBalancer
+      LoadBalancerArn: !Ref LoadBalancer
       Protocol: HTTP
       Port: 80 
   DefaultTargetGroup:
@@ -316,7 +316,7 @@ Resources:
   ListenerRule1:
     Type: AWS::ElasticLoadBalancingV2::ListenerRule
     Properties:
-      ListenerArn: ! Ref LoadBalancerListener
+      ListenerArn: !Ref LoadBalancerListener
       Priority: 1
       Conditions:
         - Field: host-header
