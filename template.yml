@@ -308,7 +308,7 @@ Resources:
   DefaultTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
-      Name: ! Sub "${AWS::StackName}-default"
+      Name: !Sub "${AWS::StackName}-default"
       VpcId:
         Fn::ImportValue: "VpcVpcId"
       Protocol: HTTP
