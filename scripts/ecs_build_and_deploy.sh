@@ -163,8 +163,8 @@ if [ $DEPLOY ]; then
     docker login \
       --username AWS \
       --password-stdin "${IMAGE_REPO_HOST}"
-#  docker push "${IMAGE_REPO_URL}:${IMAGE_VERSION}"
-#  docker push "${IMAGE_REPO_URL}:latest"
+  docker push "${IMAGE_REPO_URL}:${IMAGE_VERSION}"
+  docker push "${IMAGE_REPO_URL}:latest"
 
 
   printf "[ Deploying stack %s using SAM ]\n" "${STACK_NAME}"
