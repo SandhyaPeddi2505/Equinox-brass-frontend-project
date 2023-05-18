@@ -1,28 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 import { find as _find } from "lodash";
 
 const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEditMode, preferredLocationID }) => {
-  console.log(
-    "🖖 ~ file: addLocationPreference.jsx:6 ~ AddLocationPreference ~ locations:",
-    locations,
-    preferredLocationID,
-    formEditMode
-  );
-
-  // const [locationData, setLocationData] = useState();
   const [preferredLocationName, setPreferredLocationName] = useState("");
-
-  // useEffect(() => {
-  //   console.log("Locations got", locations);
-  //   setLocationData(locations);
-  // }, [locations]);
 
   useEffect(() => {
     if (formEditMode) {
       const locationObj = _find(locations, { id: preferredLocationID });
-      console.log("Locations got", locationObj, locations, preferredLocationID);
       setPreferredLocationName(locationObj ? locationObj.locationName : "");
     }
   }, [locations, preferredLocationID]);
@@ -45,7 +30,6 @@ const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEdi
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.locationName}
           onChange={(e, v) => {
-            console.log(e, v);
             if (v) {
               setFormSelected((prevData) => ({
                 ...prevData,

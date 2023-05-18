@@ -7,8 +7,6 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 
 const SelectPractitionerPreference = ({ groupwisePractitioners, handleClose, setLoading }) => {
-  console.log("🖖 ~ file: SelectPractitionerPreference ~ groupwisePractitioners:", groupwisePractitioners);
-
   const [selectedGroup, setSelectedGroup] = useState([]);
 
   useEffect(() => {

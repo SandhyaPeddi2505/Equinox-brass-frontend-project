@@ -30,8 +30,6 @@ const SelectPractitionerPreference = ({
   formEditMode,
   preferredData
 }) => {
-  console.log("🖖 ~ file: SelectPractitionerPreference ~ groupwisePractitioners:", preferredData);
-
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
 
   useEffect(() => {
@@ -65,11 +63,6 @@ const SelectPractitionerPreference = ({
         {groupwisePractitioners &&
           groupwisePractitioners.map((group) => {
             const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
-            // console.log(
-            //   "🖖 ~ file: selectPractitionerPreference.jsx:45 ~ groupwisePractitioners.map ~ icon:",
-            //   icon,
-            //   group.serviceGroupName
-            // );
             // {
             /* <Button
                 key={group.id}
@@ -109,22 +102,12 @@ const SelectPractitionerPreference = ({
   const [currentGroupData, setCurrentGroupData] = useState();
 
   const handleSetCurrentGroupData = (groupID) => {
-    console.log(
-      "🖖 ~ file: selectPractitionerPreference.jsx:26 ~ handleSetCurrentGroupData ~ groupID:",
-      groupID,
-      selectedPractitioner
-    );
     const cgd = _find(groupwisePractitioners, { id: groupID });
     setCurrentGroupData(cgd);
-    console.log("🖖 ~ file: selectPractitionerPreference.jsx:43 ~ handleSetCurrentGroupData ~ cgd:", cgd);
     setCurrentGroupID(groupID);
   };
 
   useEffect(() => {
-    console.log(
-      "🖖 ~ file: selectPractitionerPreference.jsx:32 ~ SelectPractitionerPreference ~ currentGroupData:",
-      currentGroupData
-    );
   }, [currentGroupData]);
 
   const [currentGroupID, setCurrentGroupID] = useState();
@@ -174,7 +157,6 @@ const SelectPractitionerPreference = ({
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
       selectedPractitioner[currIndex].practitionerID = null;
       setSelectedPractitioner((selPract) => selPract.map((sp, i) => {}));
-      console.log("🖖 ~ file: selectPractitionerPreference.jsx:92 ~ handleAnyPractCheck ~ currIndex:", currIndex);
     }
   };
 
@@ -190,11 +172,7 @@ const SelectPractitionerPreference = ({
 
   // ON PACTITIONER RADIO SELECTED
   const handlePractSelect = (practitionerID) => {
-    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:75 ~ handlePractSelect ~ practitionerID:", selectedPractitioner);
-    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:752:", currentGroupID, practitionerID);
-
     const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:87 ~ handlePractSelect ~ fdt:", fdt);
     if (fdt === -1) {
       setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practitionerID }]);
       // console.log("not found");
@@ -234,12 +212,6 @@ const SelectPractitionerPreference = ({
 
         setCurrentGroupData((prevData) => ({ ...prevData, practitioners: newFilteredList }));
       }
-
-      // console.log(
-      //   "🖖 ~ file: selectPractitionerPreference.jsx:143 ~ searchPractitoner ~ newFilteredList:",
-      //   newFilteredList,
-      //   currentGroupData
-      // );
     }
   };
 

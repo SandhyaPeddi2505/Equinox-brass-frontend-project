@@ -11,7 +11,6 @@ import { showSnackBar } from "@redux/slices/global";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
-  console.log("🖖 ~ file: addNewPrefernce.jsx:13 ~ AddNewPreference ~ clientPrefData:", clientPrefData);
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
@@ -22,14 +21,9 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     dispatch(getPrefFormData())
       .unwrap()
       .then((resp) => {
-        console.log("🖖 ~ file: addNewPrefernce.jsx:20 ~ .then ~ resp:", resp);
         setFormInputs(resp);
       });
   }, []);
-
-  // useEffect(() => {
-  //   console.log("formadata", formData.allLocations)
-  // }, [formData]);
 
   useEffect(() => {
     console.log("formadata selected", formSelected);
