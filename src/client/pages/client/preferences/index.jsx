@@ -21,6 +21,19 @@ export default function Preferences() {
   const [confirmDeleteID, setConfirmDeleteID] = useState();
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
+  const [formEditMode, setFormEditMode] = useState(false);
+
+  const clientPrefData = {
+    locationID: 3,
+    practitioners: [
+      { groupID: 1, practitionerID: 2 },
+      { groupID: 2, practitionerID: 4 }
+    ]
+  };
+
+  useEffect(() => {
+    console.log("formEditMode", formEditMode);
+  }, [formEditMode]);
 
   useEffect(() => {
     dispatch(getPreferences())
@@ -61,8 +74,9 @@ export default function Preferences() {
   };
 
   const handlePrefDialog = () => {
-    console.log("this open close called")
+    console.log("this open close called");
     setPrefDialogState(!prefDialogState);
+    setFormEditMode(formEditMode);
   };
 
   const practitionerPrefBlock = (data) => {
@@ -105,7 +119,14 @@ export default function Preferences() {
                       {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
                     </Box>
                     <Box>
-                      <IconButton color="secondary" aria-label="edit" onClick={{}}>
+                      <IconButton
+                        color="secondary"
+                        aria-label="edit"
+                        onClick={() => {
+                          setFormEditMode(true);
+                          setPrefDialogState(true)
+                        }}
+                      >
                         <EditOutlinedIcon />
                       </IconButton>
                       <IconButton color="secondary" aria-label="delete" onClick={() => setConfirmDeleteID(1)}>
@@ -126,7 +147,12 @@ export default function Preferences() {
         })}
       </Grid>
 
-      <AddPreferencesDialog open={prefDialogState} handleClose={handlePrefDialog} />
+      <AddPreferencesDialog
+        open={prefDialogState}
+        handleClose={handlePrefDialog}
+        formEditMode={formEditMode}
+        clientPrefData={clientPrefData}
+      />
 
       <ConfirmDialog
         open={confirmDeleteID}

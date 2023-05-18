@@ -1,3 +1,5 @@
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
   Button,
@@ -7,36 +9,100 @@ import {
   TextField,
   Typography,
   RadioGroup,
-  InputAdornment
+  InputAdornment,
+  Tabs,
+  Tab
 } from "@mui/material";
-import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
+import { tabsClasses } from "@mui/material/Tabs";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 import SearchIcon from "@mui/icons-material/Search";
+import Icons from "@assets/images/icons";
 import { find as _find, findIndex as _findIndex } from "lodash";
+import ClientStyles from "../ClientStyleConstants";
 
-const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected, handleClose, setLoading }) => {
-  console.log("🖖 ~ file: SelectPractitionerPreference ~ groupwisePractitioners:", groupwisePractitioners);
+const SelectPractitionerPreference = ({
+  groupwisePractitioners,
+  setFormSelected,
+  handleClose,
+  setLoading,
+  formEditMode,
+  preferredData
+}) => {
+  console.log("🖖 ~ file: SelectPractitionerPreference ~ groupwisePractitioners:", preferredData);
 
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
+
+  useEffect(() => {
+    if (formEditMode && preferredData) setSelectedPractitioner(preferredData);
+  }, []);
 
   // RETURNS GROUPWISE BUTTONS
   const getCurrentGroupButtons = () => {
     return (
-      groupwisePractitioners &&
-      groupwisePractitioners.map((group) => (
-        <Button
-          key={group.id}
-          variant={currentGroupID === group.id ? "contained" : "outlined"}
-          sx={{ marginRight: "8px" }}
-          onClick={() => handleSetCurrentGroupData(group.id)}
-        >
-          {group.serviceGroupName}
-        </Button>
-      ))
+      <Tabs
+        value={false}
+        variant="scrollable"
+        scrollButtons
+        aria-label="visible arrows tabs example"
+        sx={{
+          flexGrow: 1,
+          maxWidth: { xs: 700, sm: 700, lg: "100%" },
+          paddingTop: "0",
+          paddingBottom: "0",
+          [`& .${tabsClasses.scrollButtons}`]: {
+            color: "#FFF",
+            width: "20px",
+            height: "20px",
+            margin: "13px",
+            borderRadius: "50%",
+            backgroundColor: "#8C71DF",
+            "&.Mui-disabled": { opacity: 0 }
+          }
+        }}
+      >
+        {groupwisePractitioners &&
+          groupwisePractitioners.map((group) => {
+            const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
+            // console.log(
+            //   "🖖 ~ file: selectPractitionerPreference.jsx:45 ~ groupwisePractitioners.map ~ icon:",
+            //   icon,
+            //   group.serviceGroupName
+            // );
+            // {
+            /* <Button
+                key={group.id}
+                variant={currentGroupID === group.id ? "contained" : "outlined"}
+                sx={{ marginRight: "8px" }}
+                
+              >
+                <img src={icon.url} alt="scheduler-icon" width="24" height="24" />
+                {group.serviceGroupName}
+              </Button> */
+            // }
+            return (
+              <Tab
+                key={group.id}
+                onClick={() => handleSetCurrentGroupData(group.id)}
+                sx={
+                  currentGroupID === group.id ? ClientStyles().activeServiceGroup : ClientStyles().deactiveServiceGroup
+                }
+                icon={
+                  <Box sx={{ display: "flex" }}>
+                    <img src={icon.url} alt="no-icon" style={{ marginLeft: "15px" }} />
+                    <Typography
+                      variant="body2"
+                      sx={{ paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" }}
+                    >
+                      {group.serviceGroupName}
+                    </Typography>
+                  </Box>
+                }
+              ></Tab>
+            );
+          })}
+      </Tabs>
     );
   };
 
@@ -63,7 +129,7 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
 
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
-  // const [selectedPractitioner, setSelectedPractitioner] = useState([{ groupID: 1, practID: "Justin" }]);
+  // const [selectedPractitioner, setSelectedPractitioner] = useState([{ groupID: 1, practitionerID: "Justin" }]);
 
   // AT PAGE LOAD SET FIRST GROUP ID AS CURRENT SELECTED GROUP ID
   useEffect(() => {
@@ -90,10 +156,13 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
       if (currIndex == -1) {
         // DOSE NOT EXISTS
-        setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practID: anyCheckVal }]);
+        setSelectedPractitioner((prevState) => [
+          ...prevState,
+          { groupID: currentGroupID, practitionerID: anyCheckVal }
+        ]);
       } else {
         const newSelectedPractitioner = [...selectedPractitioner];
-        newSelectedPractitioner[currIndex].practID = anyCheckVal;
+        newSelectedPractitioner[currIndex].practitionerID = anyCheckVal;
         setSelectedPractitioner(newSelectedPractitioner);
       }
 
@@ -103,7 +172,7 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
       // }));
     } else {
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-      selectedPractitioner[currIndex].practID = null;
+      selectedPractitioner[currIndex].practitionerID = null;
       setSelectedPractitioner((selPract) => selPract.map((sp, i) => {}));
       console.log("🖖 ~ file: selectPractitionerPreference.jsx:92 ~ handleAnyPractCheck ~ currIndex:", currIndex);
     }
@@ -120,18 +189,18 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
   }, [selectedPractitioner]);
 
   // ON PACTITIONER RADIO SELECTED
-  const handlePractSelect = (practID) => {
-    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:75 ~ handlePractSelect ~ practID:", selectedPractitioner);
-    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:752:", currentGroupID, practID);
+  const handlePractSelect = (practitionerID) => {
+    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:75 ~ handlePractSelect ~ practitionerID:", selectedPractitioner);
+    // console.log("🖖 ~ file: selectPractitionerPreference.jsx:752:", currentGroupID, practitionerID);
 
     const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
     // console.log("🖖 ~ file: selectPractitionerPreference.jsx:87 ~ handlePractSelect ~ fdt:", fdt);
     if (fdt === -1) {
-      setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practID }]);
+      setSelectedPractitioner((prevState) => [...prevState, { groupID: currentGroupID, practitionerID }]);
       // console.log("not found");
     } else {
       const newSelectedPractitioner = [...selectedPractitioner];
-      newSelectedPractitioner[fdt].practID = practID;
+      newSelectedPractitioner[fdt].practitionerID = practitionerID;
       setSelectedPractitioner(newSelectedPractitioner);
       // console.log("found here index", fdt, selectedPractitioner[fdt]);
     }
@@ -139,7 +208,7 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
 
   const getCurrentSelectedPract = () => {
     const fdt = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-    return fdt > -1 ? selectedPractitioner[fdt].practID : null;
+    return fdt > -1 ? selectedPractitioner[fdt].practitionerID : null;
   };
 
   const searchPractitoner = (e) => {
@@ -212,6 +281,7 @@ const SelectPractitionerPreference = ({ groupwisePractitioners, setFormSelected,
             <RadioGroup
               aria-labelledby="demo-controlled-radio-buttons-group"
               name="malePract"
+              disabled={true}
               value={getCurrentSelectedPract()}
               onChange={(e, v) => handlePractSelect(v)}
             >

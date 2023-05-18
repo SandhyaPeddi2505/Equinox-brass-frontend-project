@@ -5,11 +5,13 @@ import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "@pages/client/components/addLocationPreference";
 import SelectPractitionerPreference from "@pages/client/components/selectPractitionerPreference";
 import Stepper from "@components/stepper";
+
 // import { REDUX_KEYS } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
-import { addPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 
-const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
+const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
+  console.log("🖖 ~ file: addNewPrefernce.jsx:13 ~ AddNewPreference ~ clientPrefData:", clientPrefData);
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
@@ -42,29 +44,33 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
           type: "error"
         })
       );
-    } else {
-      dispatch(addPreference(formSelected))
-        .unwrap()
-        .then((resp) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: "Location wise preferences saved Successfully",
-              type: "success"
-            })
-          );
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-      handleClose();
+
+      return;
     }
+
+    dispatch(formEditMode ? editPreference(formSelected) : addPreference(formSelected))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: formEditMode
+              ? "Location wise preferences updated Successfully"
+              : "Location wise preferences saved Successfully",
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    handleClose();
   };
 
   const stepDefinations = [
@@ -76,6 +82,8 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
           locations={formInputs?.allLocations}
           setFormSelected={setFormSelected}
           setLoading={setLoading}
+          formEditMode={formEditMode}
+          preferredLocationID={clientPrefData?.locationID}
         />
       )
     },
@@ -86,6 +94,8 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
         <SelectPractitionerPreference
           groupwisePractitioners={formInputs?.groupwisePractitioners}
           setFormSelected={setFormSelected}
+          formEditMode={formEditMode}
+          preferredData={clientPrefData?.practitioners}
         />
       )
     }
@@ -93,13 +103,13 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
 
   return (
     <>
-      {/* <Dialog
+      <Dialog
         open={open}
         loading={isLoading}
         maxWidth={dialogStyle().dialogBoxMaxWidth}
         // onClose={handleClose}
         PaperProps={dialogStyle().dialogBoxPaperProps}
-        fullWidth */}
+        fullWidth
       >
         <Stepper
           stepDefinations={stepDefinations}
@@ -109,7 +119,7 @@ const AddNewPreference = ({ open, handleClose, serviceGroup }) => {
           submitButtonCallBack={handleSubmitPreference}
           showBackButton={true}
         />
-      {/* </Dialog> */}
+      </Dialog>
     </>
   );
 };

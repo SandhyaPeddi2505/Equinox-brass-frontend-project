@@ -127,12 +127,11 @@ export const getPreferences = createAsyncThunk("getPreferences", (data) => {
 });
 
 export const addPreference = createAsyncThunk("addPreference", (data) => {
-  console.log(CLIENT.addPreferences());
-  return apiCall({ url: CLIENT.addPreferences(), method: "POST", data }).then((re) => re);
+  return apiCall({ url: CLIENT.addEditPreferences("add"), method: "POST", data }).then((re) => re);
 });
 
 export const editPreference = createAsyncThunk("editPreference", (data) => {
-  return apiCall({ url: CLIENT.preferences(), method: "POST", data }).then((re) => re);
+  return apiCall({ url: CLIENT.addEditPreferences("edit"), method: "POST", data }).then((re) => re);
 });
 
 export const deletePreference = createAsyncThunk("deletePreference", (prefID) => {
