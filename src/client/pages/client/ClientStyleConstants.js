@@ -337,6 +337,25 @@ const ClientStyles = () => {
   };
   const homeIcon = { height: "25px", width: "25px", marginLeft: "2px", paddingBottom: 7 };
 
+  const activeServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px",
+    marginRight: "8px",
+    color: "#545454",
+    bgcolor: (theme) => theme.palette.button.active
+  };
+
+  const deactiveServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.button.active,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+
   const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
   return {
     clientPaper,
@@ -397,6 +416,8 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
+    activeServiceGroup,
+    deactiveServiceGroup,
     userHeaderBoxContentEdit,
     profileChipNonMember,
     profileChipExpired

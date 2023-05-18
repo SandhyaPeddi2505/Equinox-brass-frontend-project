@@ -1,28 +1,45 @@
-import { Box, Button, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Divider,
+  Grid,
+  IconButton,
+  Paper,
+  Typography,
+  Dialog,
+  DialogContent,
+  DialogContentText
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
+import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
 
-import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
 import ClientStyles from "../ClientStyleConstants";
-import ConfirmDialog from "@components/dialog/confirmDialog";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
-import EditAction from "@assets/images/svg/editAction.svg";
 import HomeAction from "@assets/images/svg/homeIcon.svg";
-import { REDUX_KEYS } from "@config/app-config";
-import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
+import { locales } from "@translations";
 
 export default function Preferences() {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const preferences = useSelector((store) => store[REDUX_KEYS.CLIENT_PREFERENCE]).data;
-
-  const [confirmDeleteID, setConfirmDeleteID] = useState();
+  const [confirmDeleteData, setConfirmDeleteData] = useState();
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
+  const [formEditMode, setFormEditMode] = useState(false);
+
+  const clientPrefData = {
+    locationID: 3,
+    practitioners: [
+      { groupID: 1, practitionerID: 2 },
+      { groupID: 2, practitionerID: 4 }
+    ]
+  };
 
   useEffect(() => {
     dispatch(getPreferences())
@@ -34,7 +51,7 @@ export default function Preferences() {
 
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (prefID) => {
-    setConfirmDeleteID(null);
+    setConfirmDeleteData(null);
 
     dispatch(deletePreference(prefID))
       .then((resp) => {
@@ -64,6 +81,7 @@ export default function Preferences() {
 
   const handlePrefDialog = () => {
     setPrefDialogState(!prefDialogState);
+    setFormEditMode(false);
   };
 
   const practitionerPrefBlock = (data) => {
@@ -107,9 +125,26 @@ export default function Preferences() {
                         <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
                       )}
                     </Box>
-                    <Box sx={{ mt: 1 }}>
-                      <img src={EditAction} style={{ marginRight: "16px" }} />
-                      <img src={DeleteAction} onClick={() => setConfirmDeleteID(1)} />
+                    <Box>
+                      <IconButton
+                        color="secondary"
+                        aria-label="edit"
+                        onClick={() => {
+                          setFormEditMode(true);
+                          setPrefDialogState(true);
+                        }}
+                      >
+                        <EditOutlinedIcon />
+                      </IconButton>
+                      <IconButton
+                        color="secondary"
+                        aria-label="delete"
+                        onClick={() =>
+                          setConfirmDeleteData({ id: preference.id, locationName: preference.locationName })
+                        }
+                      >
+                        <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
+                      </IconButton>
                     </Box>
                   </Box>
 
@@ -125,18 +160,62 @@ export default function Preferences() {
         })}
       </Grid>
 
-      <AddPreferencesDialog open={prefDialogState} serviceGroup={[]} handleClose={{}} />
+      <AddEditPreferencesDialog
+        open={prefDialogState}
+        handleClose={handlePrefDialog}
+        formEditMode={formEditMode}
+        clientPrefData={clientPrefData}
+      />
 
-      <ConfirmDialog
-        open={confirmDeleteID}
-        onClose={() => setConfirmDeleteID(null)}
-        btnTxt={locales[language].YES}
-        onSave={() => handleDelete(confirmDeleteID)}
-      >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
-        </Box>
-      </ConfirmDialog>
+      <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+            <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
+            <Typography
+              variant="h6"
+              sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
+            >
+              {locales[language].ARE_YOU_SURE}
+            </Typography>
+            <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
+              {locales[language].DELETE_PREF_LOC}
+              <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                {confirmDeleteData?.locationName}
+              </Typography>
+            </Typography>
+
+            <Button
+              onClick={() => setConfirmDeleteData(null)}
+              sx={{
+                border: "1px solid",
+                marginRight: "20px",
+                width: "150px",
+                borderColor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.main,
+                "&:hover": {
+                  borderColor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              {locales[language].NO}
+            </Button>
+            <Button
+              autoFocus
+              onClick={() => handleDelete(confirmDeleteData)}
+              sx={{
+                width: "150px",
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
+              }}
+            >
+              {locales[language].YES}
+            </Button>
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
