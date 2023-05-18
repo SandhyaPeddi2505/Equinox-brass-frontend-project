@@ -2,15 +2,11 @@ import React, { useState, lazy, useEffect } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import Pagination from '@mui/material/Pagination';
 import { Box, Chip, Typography, TextField, InputAdornment } from "@mui/material";
-import { ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
-import DoneIcon from "@mui/icons-material/Done";
-import PropTypes from "prop-types";
-import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { fetchSearchClientList, fetchClientList } from "@redux/slices/addNewClient";
-
+import ClientStyles from "../ClientStyleConstants";
 const defaultProps = {
   columns: [],
   rows: [],
@@ -75,45 +71,57 @@ const ClientTable = (props) => {
       headerName: "Status", headerAlign: "left",
       minWidth: 100,
       flex: 1,
-      align: "left"
+      align: "left",
+      renderCell: (params) => {
+        return (
+          <Box>
+            {params.row.status === 'Membered' ? <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip> : params.row.status === 'Non Membered' ? <Chip label="NON MEMBER" sx={ClientStyles().nonMemberChip}></Chip> : <Chip label="EXPIRED" sx={ClientStyles().expiredChip}></Chip>}
+          </Box>
+        );
+      }
     }
   ];
 
   const {
     id,
-    rows,
-    columns,
-    paginationModel,
-    rowsPerPageOptions,
     autoHeight,
     sortColumn,
     sortBy,
     filters,
     title,
     toggleTitle,
-    hideFooter,
-    hiddenColumnData
   } = props;
   const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
 
   const [filteredList, setFilteredList] = useState(clientDetailsList);
   const [paginationModelData, setPaginationModel] = useState({
     page: 0,
-    pageSize: 12,
-  });
-  const [pageSize, setPageSize] = useState(paginationModelData);
+    pageSize: 10,
+  });  //coming from API
+  const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(true);// loading of data
-  const [currentPage, setCurrentPage] = useState(1);//Always one
-  const [totalPages, setTotalPages] = useState(8); // coming from API
- 
+  const [currentPage, setCurrentPage] = useState(1);//Always one coming from api
+  const [totalPages, setTotalPages] = useState(8); // coming from API  
 
   useEffect(() => {
+    const search = searchedValue ? searchedValue : "*";
+    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
     dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
         setsearchedValue('')
+        // setTotalPages(resp.totalNumberOfPages)
+        // setCurrentPage(resp.currentPage)
+        // setPaginationModel((prev) => (
+        //   {
+        //     ...prev,
+        //     page:resp.currentPage,
+        //     pageSize: resp.pageSize
+        //   }
+        // ));
+
       })
       .catch((err) => {
       });
@@ -140,7 +148,6 @@ const ClientTable = (props) => {
   };
   const dispatch = useDispatch();
 
-  console.log('paginationModelData', paginationModelData);
   const clientTableList = () => {
     if (filteredList?.length > 0) {
       return filteredList || "";
@@ -156,34 +163,28 @@ const ClientTable = (props) => {
 
   const navigate = useNavigate();
 
-  const onPageChange = (model) => {
-    // setIsLoading(true)
-    setPaginationModel((prev) => (
-      {
-        ...prev,
-        pageSize: model.pageSize,
-        page: model.page
-      }
-    ));
+  const handlePaginationChange = (event, value) => {
+    const search = searchValue ? searchValue : '*';
+    const currentPage = value;
+    setCurrentPage(value);
+    setIsLoading(true);
+    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false)
+      })
+      .catch((err) => {
+        setIsLoading(false)
+      });
 
-    // dispatch(fetchPaginationClientList(model, searchedValue))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     setIsLoading(false)
-    //   })
-    //   .catch((err) => {
-    //   });
-    console.log('model', model);
-    setPageSize(model)
-  }
-  const handleChange=(event, value)=>{
-    console.log('handleChange',event, value);
   }
   const searchValue = (event) => {
+    const search = event.target.value;
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
-
     if (searchVal.length > 3) {
+      //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
       dispatch(fetchSearchClientList(searchVal)).unwrap()
         .then((resp) => {
           setFilteredList(resp)
@@ -208,7 +209,7 @@ const ClientTable = (props) => {
     <>
       <TextField
         size="small"
-        sx={{ mb: 2, mt: 4, ml: 5, width: "299px" }}
+        sx={{ mb: 2, ml: 5, width: "299px" }}
         label="Search Client"
         onChange={searchValue}
         InputProps={{
@@ -224,16 +225,10 @@ const ClientTable = (props) => {
           <DataGrid
             rows={clientTableList()}
             columns={columnsData}
-            // pageSize={9}
-            // rowsPerPageOptions={[10]}
-            // rowCount={4*5}
             loading={isLoading}
-            pageSizeOptions={rowsPerPageOptions}
-            // paginationMode="server"
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
             getRowId={(row) => row[id]}
-            // onPaginationModelChange={(model) => onPageChange(model)}
-            paginationModel={pageSize}
+            paginationModel={paginationModelData}
             autoHeight={autoHeight}
             initialState={{
               sorting: {
@@ -249,9 +244,9 @@ const ClientTable = (props) => {
           />
         )}
       </Box>
-      <Pagination count={10} page={1} onChange={handleChange} />
+      <Pagination sx={{ marginLeft: "680px", marginTop: "32px" }} count={totalPages} showFirstButton showLastButton page={currentPage} onChange={handlePaginationChange} />
     </>
-  );
+  )
 };
 ClientTable.defaultProps = defaultProps;
 export default ClientTable;

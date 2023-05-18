@@ -257,19 +257,18 @@ export const MASTERDEFAULTLOCATIONS = {
 };
 export const CLIENTLISTDETAILS = {
 
-  fetchClientList: (data,searchedValue) => {
+  fetchClientList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/clientListing`;
   },
-  fetchPageClientList: (data,searchedValue) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
+  fetchPageClientList: (currentPage, search, pageSize) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
     else return `${BASE_URI_LOCAL_TEST}/clientListing`;
   }
 };
 
 export const POSTCLIENTDETAILS = {
   postClientList: () => {
-    console.log('called');
     return `${BASE_URI_LOCAL_TEST}/clientListing`;
   }
 };
