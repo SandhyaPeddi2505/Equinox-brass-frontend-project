@@ -220,8 +220,10 @@ const ClientStyles = () => {
     justifyContent: "start"
   };
   const userHeaderBoxContentEdit = {
-    justifyContent: "start"
+    display: "flex",
+    justifyContent: "space-between"
   };
+
   const profileImageStyle = {
     width: "65px",
     marginRight: "12px"
@@ -243,7 +245,8 @@ const ClientStyles = () => {
   };
   const profileDataTitle = {
     fontSize: "14px",
-    fontWeight: "600"
+    fontWeight: "600",
+    color: (theme) => theme.palette.header.groupText
   };
   const profileDataLabel = {
     color: (theme) => theme.palette.secondary.grey,
