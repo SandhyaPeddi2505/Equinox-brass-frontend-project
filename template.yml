@@ -244,7 +244,7 @@ Resources:
   LoadBalancer:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
     Properties:
-      Name: ! Sub "${AWS::StackName}-aws-lb"
+      Name: !Sub "${AWS::StackName}-aws-lb"
       Subnets:
         Fn::Split:
           - ","
@@ -264,11 +264,19 @@ Resources:
       GroupDescription: Security group for loadbalancer
       VpcId:
         Fn::ImportValue: "VpcVpcId"    
-      SecurityGroupEgress:
+      SecurityGroupIngress:
         - CidrIp: '0.0.0.0/0'
+          IpProtocol: tcp   # Protocol (tcp, udp, icmp, etc.)
+          FromPort: 80     # Starting port
+          ToPort: 80       # Ending port
+        - CidrIpv6: ::/0    # IPv6 source IP range
+          IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
           IpProtocol: '-1'
-          FromPort: 0
-          ToPort: 0 
+      SecurityGroupIngress:
+        - CidrIp: 0.0.0.0/0
+          IpProtocol: "-1"    
 
   LoadBalancerListener:
     Type: AWS::ElasticLoadBalancingV2::Listener
@@ -328,7 +336,7 @@ Resources:
     Properties:
       VpcId:
         Fn::ImportValue: "VpcVpcId"
-      Port: 80
+      Port: !Ref PortParameter
       Protocol: HTTP
       Matches:
         HttpCode: 200-299
@@ -340,7 +348,17 @@ Resources:
       HealthCheckProtocol: HTTP
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
-          Value: "60"                  
+          Value: "60"    
+  # Point record to Alb
+  DnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !ImportValue HostedZoneId
+      Name: 'develop.spa.equinox.com'
+      Type: 'A'
+      AliasTarget:
+        DNSName: !GetAtt ApplicationLoadBalancer.DNSName
+        HostedZoneId: !GetAtt ApplicationLoadBalancer.CanonicalHostedZoneID                      
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
