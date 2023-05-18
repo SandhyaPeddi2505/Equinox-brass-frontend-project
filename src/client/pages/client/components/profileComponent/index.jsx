@@ -11,7 +11,6 @@ import { useDispatch, useSelector } from "react-redux";
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import FileUpload from "react-mui-fileuploader";
 import ImageUploadDialog from "./fileUploadDialog";
 import MenuItem from "@mui/material/MenuItem";
 import ServiceStyles from "../../ClientStyleConstants";
