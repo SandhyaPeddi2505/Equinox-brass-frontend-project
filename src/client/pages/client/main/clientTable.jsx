@@ -28,6 +28,8 @@ const defaultProps = {
 };
 
 const ClientTable = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const columnsData = [
     {
       field: "clientId", headerName: locales[language].CLIENT_ID, headerAlign: "left",
