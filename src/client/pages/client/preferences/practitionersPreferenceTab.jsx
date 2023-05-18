@@ -66,6 +66,7 @@ const SelectPractitionerPreference = ({
         {groupwisePractitioners &&
           groupwisePractitioners.map((group) => {
             const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
+          
             return (
               <Tab
                 key={group.id}
