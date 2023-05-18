@@ -20,6 +20,7 @@
   "DELETED": "Deleted",
   "SUCCESSFULLY": "Successfully",
   "SEARCH": "Search",
+  "SEARCH_ROLES":"Search Roles",
   "YES": "Yes",
   "NO_DATA": "No Data",
   "ROLES": "Roles",
@@ -27,6 +28,7 @@
   "NAME": "Name",
   "DESCRIPTION": "Description",
   "ADD_NEW_ROLE": "Add New Role",
+  "ADD_ROLE":"Add Role",
   "ASSIGN_PERMISSIONS": "Assigned Permissions",
   "SELECT_PERMISSIONS": "Select Permissions",
   "SAVE_CHANGES": "Save Changes",
@@ -163,5 +165,13 @@
   "VISA": "Visa",
   "CARD_ON_FILE": "Card on File",
   "DONE": "Done!",
-  "PROFILE_UPDATION": "Profile Details has been updated successfully"
+  "PROFILE_UPDATION": "Profile Details has been updated successfully",
+
+  "UPDATE_CARD": "Update Card",
+  "ADD_CARD": "Add New Card",
+  "SELECT_PROFILE_IMAGE":"Select Profile Image",
+  "PROFILE_DELETE_CONFIRMATION": "Are you sure, You want to delete the profile picture?",
+  "PROFILE_EDIT_NOTE":"Changes will be reflected on saving the details!",
+  "CLIENT_ID": "Client Id"
+
 }

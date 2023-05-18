@@ -20,31 +20,34 @@ Parameters:
   PortParameter:
     Description: The TCP Port the service binds to
     Type: String
-    Default: 80
+    Default: 8080
 Mappings:
   # Define environment specific values here
   Environments:
     develop:
-      DomainName: brass.develop.spa.equinox.com
       MinCount: 1
       DesiredCount: 1
       MaxCount: 4
       Cpu: 256
       Memory: 512
+      NodeEnv: development
+      DomainName: develop.spa.equinox.com
     staging:
-      DomainName: brass.staging.spa.equinox.com
       MinCount: 1
       DesiredCount: 2
       MaxCount: 8
       Cpu: 1024
       Memory: 2048
+      NodeEnv: staging
+      DomainName: brass.staging.equinox.com
     prod:
-      DomainName: brass.spa.equinox.com
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
       MaxCount: 10 # times. this is set to scale up if necessary, but scale back down slowly
       Cpu: 1024
       Memory: 2048
+      NodeEnv: production
+      DomainName: brass.equinoxplus.com
 Resources:
   
   # Create a role for the ECS Task
@@ -72,8 +75,6 @@ Resources:
               Value: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'NodeEnv' ]
             - Name: ECS_ENV
               Value: !Ref EnvironmentParameter
-            - Name: NR_ENV
-              Value: !Ref 'EnvironmentParameter'
             - Name: ELASTIC_APM_SERVER_URL
               Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
             - Name: ELASTIC_APM_ACTIVE
@@ -144,7 +145,6 @@ Resources:
       DesiredCount: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DesiredCount']
       LaunchType: FARGATE
       ServiceName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'
-      HealthCheckGracePeriodSeconds: 60
       DeploymentConfiguration:
         MaximumPercent: 250
         MinimumHealthyPercent: 100
@@ -161,10 +161,12 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
       HealthCheckEnabled: true
-      HealthCheckIntervalSeconds: 30
+      HealthCheckIntervalSeconds: 60
       HealthCheckPort: !Ref PortParameter
       HealthCheckProtocol: HTTP
+      HealthCheckPath: '/'
       HealthyThresholdCount: 2
+      HealthCheckTimeoutSeconds: 30
       Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
       Port: !Ref PortParameter
       Protocol: HTTP
@@ -173,10 +175,15 @@ Resources:
         - Key: deregistration_delay.timeout_seconds
           Value: '120'
       Matcher:
-        HttpCode: '200'  
-      TargetType: ip
-      UnhealthyThresholdCount: 2
+        HttpCode: '200'          
+      TargetType: ip #
+      UnhealthyThresholdCount: 3
       VpcId: !ImportValue VpcVpcId
+      IpAddressType: ipv4
+  ServiceLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/ecs/px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'    
   ListenerRule:
     Type: AWS::ElasticLoadBalancingV2::ListenerRule
     Properties:
@@ -186,9 +193,9 @@ Resources:
       Conditions:
         - Field: path-pattern
           Values: 
-            - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
-      ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
-      Priority: 10
+            - '/*'                          
+      ListenerArn: !ImportValue SpaHypergateListenerHttps   
+      Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -240,7 +247,7 @@ Resources:
         - CidrIp: '0.0.0.0/0'
           IpProtocol: '-1'
           FromPort: 0
-          ToPort: 0 
+          ToPort: 0    
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
@@ -349,3 +356,16 @@ Resources:
           Value: !GetAtt Service.Name
       ComparisonOperator: LessThanThreshold
       MetricName: CPUUtilization
+# Root A Record points to CloudFront distribution
+  DnsRootARecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !ImportValue SecondaryHostedZoneId
+      Name: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
+      Type: A
+      Failover: SECONDARY
+      SetIdentifier: CLOUDFRONT
+      AliasTarget:
+        DNSName: !GetAtt CloudFrontDistribution.DomainName
+        HostedZoneId: Z09954041A2YDM2YSQQIE
+        EvaluateTargetHealth: 'True'

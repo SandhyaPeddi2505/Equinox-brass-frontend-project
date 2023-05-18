@@ -78,6 +78,8 @@ const SelectUnselectText = ({
                   sx={{
                     mr: 1,
                     mb: 1,
+                    height: "26px",
+
                     "& .MuiChip-deleteIcon": {
                       display: checked ? "block" : "none"
                     }
@@ -125,6 +127,7 @@ const SelectUnselectText = ({
                 sx={{
                   mr: 1,
                   mb: 1,
+                  height: "26px",
                   backgroundColor: chip.selected ? "#E2EBFF" : "",
                   color: chip.selected ? "#6391FC" : "",
                   "&:hover": {

@@ -1,6 +1,7 @@
 import React from "react";
 import { Grid, Box, Typography } from "@mui/material";
 import ClientStyles from "../../ClientStyleConstants";
+import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
@@ -30,7 +31,7 @@ function membershipData(props) {
               {locales[language].START_DATE}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData?.startDate ? moment(membershipData?.startDate).format("MM/DD/YYYY") : "--"}
+              {membershipData?.startDate ? moment(membershipData?.startDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
             </Typography>
           </Box>
         </Grid>
@@ -40,7 +41,7 @@ function membershipData(props) {
               {locales[language].END_DATE}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData?.endDate ? moment(membershipData?.endDate).format("MM/DD/YYYY") : "--"}
+              {membershipData?.endDate ? moment(membershipData?.endDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
             </Typography>
           </Box>
         </Grid>
