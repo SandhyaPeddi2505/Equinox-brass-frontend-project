@@ -248,7 +248,7 @@ Resources:
       Subnets:
         Fn::Split:
           - ","
-          - Fn::ImportValue: "VpcPublicSubnetIds"
+          - Fn::ImportValue: "VpcPrivateSubnetIds"
       SecurityGroups:
         - ! Ref  LoadBalancerSecurityGroup
       LoadBalancerAttributes:
