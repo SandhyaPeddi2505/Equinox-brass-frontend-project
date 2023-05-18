@@ -7,7 +7,7 @@ import ClientDataTable from "../table";
 import { useSelector, useDispatch } from "react-redux";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 
-const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity"];
+const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
 
 export default function ServicePackage() {
   const dispatch = useDispatch();
@@ -21,7 +21,7 @@ export default function ServicePackage() {
   }, []);
 
   const servicePackageSearch = (e) => {
-    var packages = [];
+    const packages = [];
     servicePackage?.map((packageData) => {
       packageData.services.map((serviceList) => {
         if (serviceList.serviceName === e.target.value) {
@@ -37,19 +37,6 @@ export default function ServicePackage() {
 
   return (
     <Box p={0}>
-      <TextField
-        size="medium"
-        onChange={servicePackageSearch}
-        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <Search />
-            </InputAdornment>
-          )
-        }}
-      />
       <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
     </Box>
   );

@@ -186,6 +186,9 @@
   "PROFILE_DELETE_CONFIRMATION": "Are you sure, You want to delete the profile picture?",
   "PROFILE_EDIT_NOTE":"Changes will be reflected on saving the details!",
   "CLIENT": "Client",
-  "CLIENT_ID": "Client Id"
+  "CLIENT_ID": "Client Id",
+  "MEMBER":"MAMBER",
+  "NON_MEMBER": "NON MEMBER",
+  "EXPIRED": "EXPIRED"
 
 }

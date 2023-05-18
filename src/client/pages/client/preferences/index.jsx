@@ -14,13 +14,14 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
+
+import ClientStyles from "../ClientStyleConstants";
+import HomeAction from "@assets/images/svg/homeIcon.svg";
 import { showSnackBar } from "@redux/slices/global";
 import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { locales } from "@translations";
-import ClientStyles from "../ClientStyleConstants";
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -119,8 +120,10 @@ export default function Preferences() {
                 <Paper variant="outlined" sx={ClientStyles().clientPaper}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                     <Box sx={{ display: "flex" }}>
-                      <Typography variant="h6">{preference.locationName}</Typography>
-                      {preference.id === 1 && <HomeOutlinedIcon></HomeOutlinedIcon>}
+                      <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
+                      {preference.id === 1 && (
+                        <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
+                      )}
                     </Box>
                     <Box>
                       <IconButton
