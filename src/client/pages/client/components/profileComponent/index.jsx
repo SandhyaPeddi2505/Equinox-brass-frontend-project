@@ -1,4 +1,3 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined, Delete, Edit } from "@mui/icons-material";
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
@@ -42,11 +41,7 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
-  useEffect(() => {
-    // if (Object.keys(detailsData).length === 0) {
-    //   dispatch(getClientDetails(clientId));
-    // }
-  }, []);
+
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
