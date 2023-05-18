@@ -1,28 +1,38 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { Button } from "@mui/material";
+import { Divider, Button, Box } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
 import moment from "moment";
-import { useDispatch } from "react-redux";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate } from "@utils/date";
-import Typography from "@mui/material/Typography";
+import { getDayNameFromDate, getTime } from "@utils/date";
+import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import "./react-big-calendar.css";
+import { locales } from "@translations";
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
+const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
 const StandardAvaliablity = ({ locationId, userId }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
   const [isOpen, setOpen] = useState(false);
+  const [isUpdateOpen, setUpdateOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
   const dispatch = useDispatch();
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [isPopOver, setIsPopOver] = React.useState(null);
+  const [confirmDeleteID, setConfirmDeleteID] = useState(false);
+
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [locationName, setLocationName] = useState("");
 
   useEffect(() => {
     return () => {
@@ -85,6 +95,9 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const handleDialogCreateOpen = () => {
     setOpen(!isOpen);
   };
+  const handleDialogUpdateOpen = () => {
+    setUpdateOpen(!isUpdateOpen);
+  };
   const onEventDrop = ({ event, start, end }) => {
     console.log("onEventDrop", event);
   };
@@ -102,17 +115,16 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   );
 
   const handleClose = () => {
-    setAnchorEl(null);
+    setIsPopOver(null);
   };
-  const open = Boolean(anchorEl);
+  const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
   const handleSelectedEvent = (event, e) => {
     const { id, title, start, end, desc } = event;
-
-    console.log("Event", event);
-    console.log("E", e.target);
-
-    setAnchorEl(e.target);
+    setStartTime(getTime(start));
+    setEndTime(getTime(end));
+    setLocationName(title);
+    setIsPopOver(e.target);
   };
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
@@ -124,6 +136,34 @@ const StandardAvaliablity = ({ locationId, userId }) => {
     [eventDetails]
   );
 
+  const handleDelete = (prefID) => {
+    setConfirmDeleteID(false);
+
+    // dispatch(deletePreference(prefID))
+    //   .then((resp) => {
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: locales[language].PREFERENCE.concat(
+    //           " ",
+    //           locales[language].DELETED,
+    //           " ",
+    //           locales[language].SUCCESSFULLY
+    //         ),
+    //         type: "success"
+    //       })
+    //     );
+    //   })
+    //   .catch((err) => {
+    //     dispatch(
+    //       showSnackBar({
+    //         open: true,
+    //         message: err.message,
+    //         type: "error"
+    //       })
+    //     );
+    //   });
+  };
   return (
     <>
       <DragAndDropCalendar
@@ -149,15 +189,25 @@ const StandardAvaliablity = ({ locationId, userId }) => {
       <Popover
         id={popOverId}
         open={open}
-        anchorEl={anchorEl}
+        anchorEl={isPopOver}
         onClose={handleClose}
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "left"
         }}
       >
-        <Typography sx={{ p: 2 }}>Edit</Typography>
-        <Typography sx={{ p: 2 }}>Delete</Typography>
+        <Button
+          sx={{ p: 2 }}
+          onClick={() => {
+            handleDialogUpdateOpen();
+          }}
+        >
+          Edit
+        </Button>
+        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+        <Button sx={{ p: 2 }} onClick={() => setConfirmDeleteID(1)}>
+          Delete
+        </Button>
       </Popover>
       <CreateAvailabilityDialog
         isOpen={isOpen}
@@ -166,6 +216,26 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         employeeId={1}
         selectedDay={selectedDay}
       />
+      <UpdateAvailabilityDialog
+        isOpen={isUpdateOpen}
+        onClose={handleDialogUpdateOpen}
+        locationId={1}
+        locationName={locationName}
+        employeeId={1}
+        selectedDay={selectedDay}
+        slotStartTime={startTime}
+        slotEndTime={endTime}
+      />
+      <ConfirmDialog
+        open={confirmDeleteID}
+        onClose={() => setConfirmDeleteID(false)}
+        btnTxt={locales[language].YES}
+        onSave={() => handleDelete(confirmDeleteID)}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };
