@@ -102,7 +102,8 @@ module.exports = {
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
     MASTER: "masterSlice",
-    CLIENT_PREFERENCE: "clientPreference"
+    CLIENT_PREFERENCE: "clientPreference",
+    USERS_ROLES: "usersRolesSlice"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

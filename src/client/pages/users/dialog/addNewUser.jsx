@@ -13,11 +13,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
 import UserHeaderInfo from "./userHeaderInfo";
+import isLoading from "lodash";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
+  const dispatch = useDispatch();
   const { locationsData } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [completedStep, setCompletedStep] = React.useState(0);
   const [currentStep, setCurrentStep] = React.useState(0);
   const [userData, setUserData] = React.useState({});
@@ -37,6 +40,8 @@ export default function AddNewUserDialog(props) {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
+    console.log("✅ data    ", data);
+
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -45,7 +50,7 @@ export default function AddNewUserDialog(props) {
       lastName: data.lastName,
       mobileNo: data.mobileNo,
       gender: data.gender,
-      locations: [] // Need data.location data here 
+      locations: [] // Need data.location data here
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
     setUserData(payload);
@@ -57,7 +62,7 @@ export default function AddNewUserDialog(props) {
     proceed();
   };
 
-  const userDetails = getValues()
+  const userDetails = getValues();
 
   const stepDefinations = [
     {
@@ -100,6 +105,7 @@ export default function AddNewUserDialog(props) {
               </Box>
             </Typography>
           </Box>
+          <UserLocations />
         </>
       )
     }

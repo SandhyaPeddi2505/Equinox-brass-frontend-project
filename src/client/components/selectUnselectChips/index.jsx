@@ -13,8 +13,6 @@ const SelectUnselectText = ({
   addForm,
   setFormChipsState,
   formChipsState,
-  setValue,
-  selectedLocation,
   assignButtonText
 }) => {
   const [checked, setChecked] = useState(formChipsState);
@@ -40,7 +38,8 @@ const SelectUnselectText = ({
   useEffect(() => {
     if (selChips?.length && chips?.length) {
       const filteredChips = chips.filter((chip) => chip.selected);
-      selChips && selChips?.length && setSelectedData([...selChips, ...filteredChips]);
+
+      setSelectedData([...selChips, ...filteredChips]);
     }
   }, [selChips]);
 
@@ -55,14 +54,12 @@ const SelectUnselectText = ({
     );
 
     setChips(updatedChipsData);
-    const selectedRole = updatedChipsData && updatedChipsData.filter((role) => role.selected).map((item) => item.key)
-    const currentSelectedLocationDD = selectedLocation && selectedLocation.length && selectedLocation[0]
-    setValue("locations", [{ id: currentSelectedLocationDD.id, name: currentSelectedLocationDD.name, roles: [selectedRole]}])
+
     const selectedChips = updatedChipsData
       .filter((chip) => chip.selected)
       .map((obj) => ({ key: obj.key, value: obj.value }));
 
-    selChips && selChips?.length && setSelectedData([...selChips, ...selectedChips]);
+    setSelectedData([...selChips, ...selectedChips]);
   };
 
   return (

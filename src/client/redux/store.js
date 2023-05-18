@@ -25,6 +25,7 @@ import services from "@redux/slices/services.slice"; // ADD ONS/COMPLIMENTORY
 import servicePackgeDetails from "@redux/slices/servicePackage.slice";
 import clientDetails from "@redux/slices/client/details.slice";
 import clientPreferences from "@redux/slices/client/preferences.slice";
+import usersRolesSlice from "@redux/slices/usersRoles.slice";
 
 import addNewClientSlice from "@redux/slices/addNewClient";
 /* ------------- Assemble The Reducers ------------- */
@@ -38,6 +39,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SERVICE_GROUP]: serviceGroupDetails,
   [REDUX_KEYS.SERVICE_PACKAGE]: servicePackgeDetails,
   [REDUX_KEYS.MASTER]: masterSlice,
+  [REDUX_KEYS.USERS_ROLES]: usersRolesSlice,
   updateEquipInfo: updateEquipInfoReducer,
   studioLayoutTypes: studioLayoutReducers,
   calendarReducer: calendarReducers,

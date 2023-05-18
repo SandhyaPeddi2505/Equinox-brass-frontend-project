@@ -15,6 +15,9 @@ const permissions = require("./permissions.json");
 const servicePackages = require("./servicesPackages.json");
 const master = require("./master.json");
 const defaultLocations = require("./defaultLocations.json");
+const locationRoles = require("./locationRoles.json");
+const userLocation = require("./userLocation.json");
+const userLocationRoles = require("./userLocationRoles.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -33,5 +36,8 @@ module.exports = () => ({
   servicePackages,
   clientPreferences,
   master,
-  defaultLocations
+  defaultLocations,
+  locationRoles,
+  userLocation,
+  userLocationRoles
 });

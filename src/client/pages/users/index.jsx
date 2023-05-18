@@ -15,6 +15,10 @@ import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { locationsList } from "@redux/slices/locations.slice";
+import { getRolesLocation } from "@redux/slices/users.slice";
+import { setLocation } from "@redux/slices/users.slice";
+import { getRoles } from "@redux/slices/usersRoles.slice";
+import { setRoles } from "@redux/slices/usersRoles.slice";
 
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -36,6 +40,9 @@ const Users = () => {
   const [showInactiveUsers, setShow] = useState(false);
   const [locationsData, setLocationsList] = useState(false);
   const dispatch = useDispatch();
+  const location = useSelector((state) => state.usersSlice.locations.userLocation);
+  const roles = useSelector((state) => state.usersRolesSlice.data.userLocationRoles);
+
   const getUsersList = () => {
     dispatch(getUsers())
       .unwrap()
@@ -44,15 +51,17 @@ const Users = () => {
         manageUsersData(response);
       });
   };
-  
+
   const getLocationsList = () => {
     dispatch(locationsList())
       .unwrap()
       .then((response) => {
         setLocationsList(response);
       });
-  };  
-  
+  };
+
+  console.log("✅ location    ", location);
+
   const manageUsersData = (users) => {
     const active = [];
     const inActive = [];
@@ -64,6 +73,22 @@ const Users = () => {
       });
     return active.concat(inActive);
   };
+
+  useEffect(() => {
+    dispatch(getRolesLocation());
+  }, []);
+
+  useEffect(() => {
+    dispatch(setLocation(location));
+  }, [location]);
+
+  useEffect(() => {
+    dispatch(getRoles());
+  }, []);
+
+  useEffect(() => {
+    dispatch(setRoles(roles));
+  }, [roles]);
 
   useEffect(() => {
     getUsersList();
@@ -378,11 +403,11 @@ const Users = () => {
           Do you want to Delete this user?
         </Box>
       </ConfirmDialog>
-      <EditUserDialog 
-        open={isEdit} 
-        onClose={closeEdit} 
-        getUsersList={getUsersList} 
-        data={rowRecord} 
+      <EditUserDialog
+        open={isEdit}
+        onClose={closeEdit}
+        getUsersList={getUsersList}
+        data={rowRecord}
         locationsData={locationsData}
         addNewUser={false}
       />
