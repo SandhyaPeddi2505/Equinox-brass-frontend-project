@@ -112,8 +112,8 @@ export const updateAvailability = createAsyncThunk("updateAvailability", (data) 
   });
 });
 
-export const deleteAvailability = createAsyncThunk("deleteAvailability", (id) => {
-  return apiCall({ url: STANDARDAVAILABILITY.delete(id), method: "DELETE" }).then((response) => {
+export const deleteAvailability = createAsyncThunk("deleteAvailability", (data) => {
+  return apiCall({ url: STANDARDAVAILABILITY.delete(data), method: "DELETE" }).then((response) => {
     return response;
   });
 });

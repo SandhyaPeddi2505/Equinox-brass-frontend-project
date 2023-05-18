@@ -22,7 +22,8 @@ const UpdateAvailabilityDialog = ({
   employeeId,
   selectedDay,
   slotStartTime,
-  slotEndTime
+  slotEndTime,
+  slotDate
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -32,6 +33,7 @@ const UpdateAvailabilityDialog = ({
   const [isStartTimeSet, setStartTime] = useState("");
   const [isEndTimeSet, setEndTime] = useState("");
   const [isEndLower, setEndTimeLower] = useState(false);
+
   const handleClose = () => {
     onClose();
   };
@@ -54,51 +56,57 @@ const UpdateAvailabilityDialog = ({
     return { status: true };
   };
   const onSubmit = () => {
-    setLoading(true);
-    const validateTime = validateTimeRange(inputList);
-    if (!validateTime.status) {
+    if (isStartTimeSet === "" && isEndTimeSet === "") {
       dispatch(
         showSnackBar({
           open: true,
-          message: validateTime.message,
-          type: "info"
+          message: "Please mention startTime and endTime ",
+          type: "error"
         })
       );
-      setLoading(false);
       return;
     }
 
     const payload = {
-      id: 1,
-      locationId,
-      employeeId,
-      locationName: "Dallas Market Place"
+      userId: 1,
+      locationId: 1,
+      date: slotDate,
+      avalibaility: {
+        currentSlot: {
+          start: slotStartTime,
+          end: slotEndTime
+        },
+        updatedSlot: {
+          start: isStartTimeSet,
+          end: isEndTimeSet
+        }
+      }
     };
-    console.log("payload", payload);
-    // dispatch(createAvailability(payload))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: successMessage.avaliablityCreated,
-    //         type: "success"
-    //       })
-    //     );
-    //     setLoading(false);
-    //     onClose();
-    //   })
-    //   .catch((err) => {
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: err.message,
-    //         type: "error"
-    //       })
-    //     );
-    //     setLoading(false);
-    //     onClose();
-    //   });
+
+    dispatch(createAvailability(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.avaliablityCreated,
+            type: "success"
+          })
+        );
+        setLoading(false);
+        onClose();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
+        onClose();
+      });
   };
   useEffect(() => {
     setStartTime(slotStartTime);
@@ -109,9 +117,13 @@ const UpdateAvailabilityDialog = ({
   }, [isStartTimeSet, isEndTimeSet]);
 
   const calculateHours = () => {
-    const { duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
+    const { duration } = getDurationBetweenTime(
+      isStartTimeSet === "" ? slotStartTime : isStartTimeSet,
+      isEndTimeSet === "" ? slotEndTime : isEndTimeSet
+    );
     duration < 0 ? setEndTimeLower(true) : setEndTimeLower(false);
   };
+
   return (
     <DialogPopup
       fullWidth
@@ -155,7 +167,7 @@ const UpdateAvailabilityDialog = ({
                   <TextField
                     {...params}
                     error={isEndLower}
-                    helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : ""}
+                    helperText={isEndLower === true ? locales[language].END_TIME_GREATER_START_TIME : ""}
                     label={locales[language].END_TIME}
                     variant="outlined"
                     sx={{ width: 180, marginRight: "12px" }}

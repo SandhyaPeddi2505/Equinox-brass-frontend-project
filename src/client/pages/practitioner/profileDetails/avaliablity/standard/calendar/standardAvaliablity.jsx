@@ -7,11 +7,13 @@ import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate, getTime } from "@utils/date";
+import { getDayNameFromDate, getTime, getMilitaryTime, getDateTime } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import "./react-big-calendar.css";
 import { locales } from "@translations";
+import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
+
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -33,6 +35,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [locationName, setLocationName] = useState("");
+  const [slotDate, setSlotDate] = useState("");
 
   useEffect(() => {
     return () => {
@@ -121,8 +124,9 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleSelectedEvent = (event, e) => {
     const { id, title, start, end, desc } = event;
-    setStartTime(getTime(start));
-    setEndTime(getTime(end));
+    setStartTime(getMilitaryTime(start));
+    setEndTime(getMilitaryTime(end));
+    setSlotDate(getDateTime(start, false));
     setLocationName(title);
     setIsPopOver(e.target);
   };
@@ -138,31 +142,38 @@ const StandardAvaliablity = ({ locationId, userId }) => {
 
   const handleDelete = (prefID) => {
     setConfirmDeleteID(false);
+    const payload = {
+      userId: 1,
+      locationId: 1,
+      startTime: startTime,
+      endTime: endTime,
+      slotDate: slotDate
+    };
 
-    // dispatch(deletePreference(prefID))
-    //   .then((resp) => {
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: locales[language].PREFERENCE.concat(
-    //           " ",
-    //           locales[language].DELETED,
-    //           " ",
-    //           locales[language].SUCCESSFULLY
-    //         ),
-    //         type: "success"
-    //       })
-    //     );
-    //   })
-    //   .catch((err) => {
-    //     dispatch(
-    //       showSnackBar({
-    //         open: true,
-    //         message: err.message,
-    //         type: "error"
-    //       })
-    //     );
-    //   });
+    dispatch(deleteAvailability(payload))
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].PREFERENCE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
   return (
     <>
@@ -225,6 +236,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         selectedDay={selectedDay}
         slotStartTime={startTime}
         slotEndTime={endTime}
+        slotDate={slotDate}
       />
       <ConfirmDialog
         open={confirmDeleteID}
