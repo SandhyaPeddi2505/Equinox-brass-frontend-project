@@ -20,7 +20,7 @@ Parameters:
   PortParameter:
     Description: The TCP Port the service binds to
     Type: String
-    Default: 80
+    Default: 8080
 Mappings:
   # Define environment specific values here
   Environments:
@@ -31,6 +31,7 @@ Mappings:
       Cpu: 256
       Memory: 512
       NodeEnv: development
+      DomainName: develop.spa.equinox.com
     staging:
       MinCount: 1
       DesiredCount: 2
@@ -38,6 +39,7 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: staging
+      DomainName: brass.staging.equinox.com
     prod:
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
@@ -45,6 +47,7 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: production
+      DomainName: brass.equinoxplus.com
 Resources:
   
   # Create a role for the ECS Task
@@ -190,8 +193,8 @@ Resources:
       Conditions:
         - Field: path-pattern
           Values: 
-            - '/brass-frontend/*'                           # THIS SHOULD BE UPDATED
-      ListenerArn: !ImportValue SpaHypergateListenerHttps   # This is not a hypergate service and likely needs to be made public, this should be updated
+            - '/*'                          
+      ListenerArn: !ImportValue SpaHypergateListenerHttps   
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -353,3 +356,16 @@ Resources:
           Value: !GetAtt Service.Name
       ComparisonOperator: LessThanThreshold
       MetricName: CPUUtilization
+# Root A Record points to CloudFront distribution
+  DnsRootARecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !ImportValue SecondaryHostedZoneId
+      Name: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
+      Type: A
+      Failover: SECONDARY
+      SetIdentifier: CLOUDFRONT
+      AliasTarget:
+        DNSName: !GetAtt CloudFrontDistribution.DomainName
+        HostedZoneId: Z09954041A2YDM2YSQQIE
+        EvaluateTargetHealth: 'True'

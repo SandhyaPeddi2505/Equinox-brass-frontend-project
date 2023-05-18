@@ -16,11 +16,8 @@
       "gender": "female",
       "personalAddress": "2030 Richmond Avenue, Texas, 77098, USA",
       "city": "Palasa",
-
       "state": "Andhra Pradesh",
-
       "country": "India",
-
       "zip": "532218"
     },
     "membershipData": {
@@ -32,11 +29,11 @@
     "cardOnFile": [
       {
         "cardType": "VISA",
-        "cardNumber": "**** **** **** 1234"
+        "cardNumber": "1234"
       },
       {
         "cardType": "MASTER",
-        "cardNumber": "**** **** **** 5678"
+        "cardNumber": "5678"
       }
     ]
   }

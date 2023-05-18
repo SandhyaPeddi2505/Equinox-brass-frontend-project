@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from "react";
+import { Box, Button, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { Grid, Box, Paper, Button, Typography, IconButton, Divider } from "@mui/material";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
-import ConfirmDialog from "@components/dialog/confirmDialog";
-import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
 
-import ServiceStyles from "../ClientStyleConstants";
+import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
+import ClientStyles from "../ClientStyleConstants";
+import ConfirmDialog from "@components/dialog/confirmDialog";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { REDUX_KEYS } from "@config/app-config";
-import { showSnackBar } from "@redux/slices/global";
-import { getPreferences, deletePreference } from "@redux/slices/client/preferences.slice";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -98,8 +98,8 @@ export default function Preferences() {
         {preferencesList?.map((preference) => {
           return (
             <Grid item lg={4} key={preference.id}>
-              <Box sx={ServiceStyles().parentBoxMeta}>
-                <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
+              <Box sx={ClientStyles().parentBoxMeta}>
+                <Paper variant="outlined" sx={ClientStyles().clientPaper}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
                     <Box sx={{ display: "flex" }}>
                       <Typography variant="h6">{preference.locationName}</Typography>

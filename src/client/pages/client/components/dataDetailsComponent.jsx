@@ -1,10 +1,10 @@
-import React from "react";
 import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
-import ServiceStyles from "../ClientStyleConstants";
+import ClientStyles from "../ClientStyleConstants";
 import { Divider } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import React from "react";
+import Typography from "@mui/material/Typography";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
@@ -22,19 +22,19 @@ const DataDetailsComponent = (props) => {
                 <Grid item lg={8}>
                   <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                     <Typography sx={{ fontWeight: "700" }}>{data.serviceName}</Typography>
-                    <Chip label={locales[language].SERVICE_BALANCE} sx={ServiceStyles().serviceBalanceChip}></Chip>
+                    <Chip label={locales[language].SERVICE_BALANCE} sx={ClientStyles().serviceBalanceChip}></Chip>
                   </Box>
                   <Grid container spacing={2} sx={{ mt: 1 }}>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>{locales[language].ADD_ONS}</Typography>
+                      <Typography sx={ClientStyles().tableBody}>{locales[language].ADD_ONS}</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.addOns}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>{locales[language].ADD_ON_DURATION}</Typography>
+                      <Typography sx={ClientStyles().tableBody}>{locales[language].ADD_ON_DURATION}</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.duration}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ServiceStyles().tableBody}>{locales[language].TOTAL_DURATION}</Typography>
+                      <Typography sx={ClientStyles().tableBody}>{locales[language].TOTAL_DURATION}</Typography>
                       <Typography sx={{ fontWeight: "500" }}>{data.totalDuration}</Typography>
                     </Grid>
                   </Grid>
@@ -47,40 +47,40 @@ const DataDetailsComponent = (props) => {
                     </Grid>
                     <Grid container spacing={2}>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>
+                        <Typography sx={ClientStyles().tableHead}>
                           Master Therapist 110min Package of {servicepackage.paymentDetails.numberOfPackages}
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>
+                        <Typography sx={ClientStyles().tableBody}>
                           {servicepackage.paymentDetails.servicePackageName}
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
+                        <Typography sx={ClientStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{servicepackage.paymentDetails.discount}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.discount}</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}>{locales[language].GRATUITY}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{servicepackage.paymentDetails.gratuity}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.gratuity}</Typography>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={{ fontWeight: "500" }}>{locales[language].TAX}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography sx={ServiceStyles().tableBody}>{servicepackage.paymentDetails.tax}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.tax}</Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           {locales[language].GRAND_TOTAL}
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ServiceStyles().tableHead}>
+                        <Typography variant="h6" sx={ClientStyles().tableHead}>
                           $269.00
                         </Typography>
                       </Grid>

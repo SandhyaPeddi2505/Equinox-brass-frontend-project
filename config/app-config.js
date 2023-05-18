@@ -280,5 +280,9 @@ module.exports = {
     const lastIndex = hasDynamicRoute && menuPathName?.lastIndexOf("/"); // CHECKS LAST SLASH INDEX
     const activeMenu = lastIndex ? menuPathName?.substring(0, lastIndex) : location?.pathname;
     return activeMenu;
+  },
+  CONSTANTS:{
+    EDIT: "edit",
+    DELETE: "delete"
   }
 };
