@@ -5,14 +5,13 @@ import { Controller, useForm } from "react-hook-form";
 import { Delete, Edit } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
-import { getDateTime, getDateUtc } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ImageUploadDialog from "./fileUploadDialog";
+import { masterList } from "@redux/slices/master.slice";
 import MenuItem from "@mui/material/MenuItem";
-import ServiceStyles from "../../ClientStyleConstants";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import { locales } from "@translations";
@@ -38,6 +37,25 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+  useEffect(() => {
+    if (localStorage.getItem("app_meta") === null) {
+      dispatch(masterList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta", JSON.stringify(response));
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  }, []);
+
   useEffect(() => {
     if (Object.keys(detailsData).length === 0) {
       dispatch(getClientDetails(clientId));
@@ -389,7 +407,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            {/* <Grid item lg={3}>
               <Controller
                 name="country"
                 control={control}
@@ -451,8 +469,8 @@ export default function profile() {
                   />
                 )}
               />
-            </Grid>
-            <CountryAndState control={control} errors={errors} />
+            </Grid> */}
+            <CountryAndState control={control} errors={errors} personalDetails={personalDetails} />
             <Grid item lg={3}>
               <Controller
                 name="zipCode"
