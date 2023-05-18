@@ -356,16 +356,3 @@ Resources:
           Value: !GetAtt Service.Name
       ComparisonOperator: LessThanThreshold
       MetricName: CPUUtilization
-# Root A Record points to CloudFront distribution
-  DnsRootARecord:
-    Type: AWS::Route53::RecordSet
-    Properties:
-      HostedZoneId: !ImportValue SecondaryHostedZoneId
-      Name: !FindInMap ['Environments', !Ref EnvironmentParameter, 'DomainName']
-      Type: A
-      Failover: SECONDARY
-      SetIdentifier: CLOUDFRONT
-      AliasTarget:
-        DNSName: !GetAtt CloudFrontDistribution.DomainName
-        HostedZoneId: Z09954041A2YDM2YSQQIE
-        EvaluateTargetHealth: 'True'
