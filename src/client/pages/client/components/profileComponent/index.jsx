@@ -7,11 +7,9 @@ import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { getDateTime, getDateUtc } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import FileUpload from "react-mui-fileuploader";
 import ImageUploadDialog from "./fileUploadDialog";
 import MenuItem from "@mui/material/MenuItem";
 import ServiceStyles from "../../ClientStyleConstants";
@@ -24,6 +22,7 @@ import { showSnackBar } from "@redux/slices/global";
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
+const CountryAndState = lazy(() => import("./countryAndState"));
 
 export default function profile() {
   const clientId = "1342"; // keeping constant as of now
@@ -162,7 +161,8 @@ export default function profile() {
                     <br />
                     <Box sx={{ display: "flex", mt: 1 }}>
                       <Typography sx={ClientStyles().userHeaderContent}>
-                        {locales[language].CLIENT_ID} - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
+                        {locales[language].CLIENT_ID} -{" "}
+                        <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
                       </Typography>
                     </Box>
                   </Typography>
@@ -355,7 +355,7 @@ export default function profile() {
                     select
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value.toLowerCase())}
+                    value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
                   >
                     {genders &&
@@ -452,6 +452,7 @@ export default function profile() {
                 )}
               />
             </Grid>
+            <CountryAndState control={control} errors={errors} />
             <Grid item lg={3}>
               <Controller
                 name="zipCode"
