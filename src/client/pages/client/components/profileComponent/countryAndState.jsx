@@ -38,7 +38,6 @@ function countryAndState(props) {
   };
   const countryData = selectedCountry || getStateAndCities().country;
   const stateData = selectedState || getStateAndCities().state || {};
-  console.log(countryData, stateData);
   return (
     <>
       <Grid item lg={3}>
