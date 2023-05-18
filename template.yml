@@ -354,11 +354,11 @@ Resources:
     Type: AWS::Route53::RecordSet
     Properties:
       HostedZoneId: 'Z09954041A2YDM2YSQQIE'
-      Name: 'develop.spa.equinox.com'
+      Name: 'brass.develop.spa.equinox.com'
       Type: 'A'
       AliasTarget:
-        DNSName: 'brass.develop.spa.equinox.com'
-        HostedZoneId: 'Z09954041A2YDM2YSQQIE'                      
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID                      
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
