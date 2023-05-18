@@ -66,52 +66,52 @@ function cardonFile(props) {
                     </Typography>
                     <Typography sx={{ fontSize: "12px", fontWeight: "500", color: "#84858F" }} gutterBottom>
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
                       <></>{" "}
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ color: (theme) => theme.palette.secondary.main }}
                       />
                       <FiberManualRecordRoundedIcon
-                        fontSize="4px"
+                        fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
                       {card.cardNumber}
@@ -155,6 +155,54 @@ function cardonFile(props) {
                       {card.cardType}
                     </Typography>
                     <Typography sx={{ fontSize: "12px", fontWeight: "500", color: "#84858F" }} gutterBottom>
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="43px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <FiberManualRecordRoundedIcon
+                        fontSize="3px"
+                        sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
+                      />
                       {card.cardNumber}
                     </Typography>
                   </Box>
