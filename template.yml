@@ -353,12 +353,12 @@ Resources:
   DnsRecord:
     Type: AWS::Route53::RecordSet
     Properties:
-      HostedZoneId: !ImportValue HostedZoneId
+      HostedZoneId: 'Z09954041A2YDM2YSQQIE'
       Name: 'develop.spa.equinox.com'
       Type: 'A'
       AliasTarget:
-        DNSName: !GetAtt ApplicationLoadBalancer.DNSName
-        HostedZoneId: !GetAtt ApplicationLoadBalancer.CanonicalHostedZoneID                      
+        DNSName: 'brass.develop.spa.equinox.com'
+        HostedZoneId: 'Z09954041A2YDM2YSQQIE'                      
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------
