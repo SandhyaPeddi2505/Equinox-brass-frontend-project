@@ -1,16 +1,17 @@
 import { Box, Button, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
-
-import AddPreferencesDialog from "@pages/client/dialog/addNewPrefernce.jsx";
-import ClientStyles from "../ClientStyleConstants";
-import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
-import { locales } from "@translations";
+
+import ConfirmDialog from "@components/dialog/confirmDialog";
+import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
 import { showSnackBar } from "@redux/slices/global";
+import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
+import { locales } from "@translations";
+import ClientStyles from "../ClientStyleConstants";
+
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -70,7 +71,7 @@ export default function Preferences() {
 
   const handlePrefDialog = () => {
     setPrefDialogState(!prefDialogState);
-    setFormEditMode(formEditMode);
+    setFormEditMode(!formEditMode);
   };
 
   const practitionerPrefBlock = (data) => {
@@ -141,7 +142,7 @@ export default function Preferences() {
         })}
       </Grid>
 
-      <AddPreferencesDialog
+      <AddEditPreferencesDialog
         open={prefDialogState}
         handleClose={handlePrefDialog}
         formEditMode={formEditMode}

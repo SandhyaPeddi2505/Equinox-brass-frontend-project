@@ -1,16 +1,25 @@
 import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Dialog } from "@mui/material";
+import { useDispatch } from "react-redux";
+import { Container, Dialog } from "@mui/material";
 import dialogStyle from "../ClientStyleConstants";
-import AddLocationPreference from "@pages/client/components/addLocationPreference";
-import SelectPractitionerPreference from "@pages/client/components/selectPractitionerPreference";
+import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
+import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
+import { find as _find } from "lodash";
 
 // import { REDUX_KEYS } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 
+import "../index.scss";
+
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
+  console.log(
+    "🖖 ~ file: addEditPreferencesDialog.jsx:17 ~ AddNewPreference ~ formEditMode:",
+    clientPrefData,
+    formEditMode,
+    open
+  );
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
@@ -25,12 +34,35 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       });
   }, []);
 
+  useEffect(() => {
+    if (formEditMode) {
+      const locationObj = _find(formInputs?.allLocations, { id: clientPrefData?.locationID });
+      setFormSelected({
+        location: locationObj ? locationObj.locationName : "",
+        practitioners: clientPrefData.practitioners
+      });
+    }
+  }, [formInputs, formEditMode]);
+
+  useEffect(() => {
+    console.log("changed formSelected", formSelected);
+  }, [formSelected]);
+
   const handleSubmitPreference = () => {
+    console.log("formSelected", formSelected);
+    var msgStr = "";
+
+    if (!formSelected.location) {
+      msgStr = "Location";
+    }
+    if (!formSelected.practitioners.length) {
+      msgStr = msgStr ? msgStr + " & Practitioner " : " Practitioner";
+    }
     if (!formSelected.practitioners.length) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Please select Practitioner",
+          message: "Please select " + msgStr,
           type: "error"
         })
       );
@@ -71,6 +103,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
         <AddLocationPreference
           locations={formInputs?.allLocations}
           setFormSelected={setFormSelected}
+          formSelected={formSelected}
           setLoading={setLoading}
           formEditMode={formEditMode}
           preferredLocationID={clientPrefData?.locationID}
@@ -84,6 +117,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
         <SelectPractitionerPreference
           groupwisePractitioners={formInputs?.groupwisePractitioners}
           setFormSelected={setFormSelected}
+          formSelected={formSelected}
           formEditMode={formEditMode}
           preferredData={clientPrefData?.practitioners}
         />
@@ -101,14 +135,16 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
         PaperProps={dialogStyle().dialogBoxPaperProps}
         fullWidth
       >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={() => console.log("save details")}
-          submitButtonText="CREATE SERVICE"
-          submitButtonCallBack={handleSubmitPreference}
-          showBackButton={true}
-        />
+        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            savePersonalDetails={() => console.log("save details")}
+            submitButtonText="SAVE"
+            submitButtonCallBack={handleSubmitPreference}
+            showBackButton={true}
+          />
+        </Container>
       </Dialog>
     </>
   );

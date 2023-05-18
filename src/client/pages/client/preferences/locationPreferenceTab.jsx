@@ -2,21 +2,33 @@ import React, { useState, useEffect } from "react";
 import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 import { find as _find } from "lodash";
 
-const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEditMode, preferredLocationID }) => {
-  const [preferredLocationName, setPreferredLocationName] = useState("");
+const AddLocationPreference = ({
+  locations,
+  setFormSelected,
+  formSelected,
+  setLoading,
+  formEditMode,
+  preferredLocationID
+}) => {
+  // console.log("🖖 ~ file: locationPreferenceTab.jsx:6 ~ AddLocationPreference ~ setFormSelected:", setFormSelected);
+  // const [preferredLocationName, setPreferredLocationName] = useState("");
 
-  useEffect(() => {
-    if (formEditMode) {
-      const locationObj = _find(locations, { id: preferredLocationID });
-      setPreferredLocationName(locationObj ? locationObj.locationName : "");
-    }
-  }, [locations, preferredLocationID]);
+  // useEffect(() => {
+  //   if (formEditMode) {
+  //     const locationObj = _find(locations, { id: preferredLocationID });
+  //     setPreferredLocationName(locationObj ? locationObj.locationName : "");
+  //   }
+  // }, [locations, preferredLocationID]);
+
+  // useEffect(() => {
+  //   console.log("changed preferredLocationName", preferredLocationName);
+  // }, [preferredLocationName]);
 
   return (
     <>
       <Box sx={{ m: 4 }}>
         <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          select Location Preference
+          Select Location Preference
         </Typography>
         <Typography variant="body2" sx={{ marginBottom: "16px" }}>
           Please select Location to continue
@@ -25,7 +37,7 @@ const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEdi
           id="disabled-options-demo"
           freeSolo
           // value="1"
-          value={{ locationName: preferredLocationName }}
+          value={{ locationName: formSelected.location }}
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.locationName}
@@ -36,7 +48,6 @@ const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEdi
                 locationID: v.id,
                 location: v.locationName
               }));
-              setPreferredLocationName(v.locationName);
             }
           }}
           renderOption={(props, option) => (
@@ -44,7 +55,7 @@ const AddLocationPreference = ({ locations, setFormSelected, setLoading, formEdi
               {option.locationName}
             </li>
           )}
-          renderInput={(params) => <TextField {...params} label="Search Locations" />}
+          renderInput={(params) => <TextField {...params} size="small" label="Search Locations" />}
         />
       </Box>
     </>

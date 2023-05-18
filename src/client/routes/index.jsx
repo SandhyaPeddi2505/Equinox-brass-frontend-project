@@ -50,7 +50,7 @@ const SelectUnselectChips = lazy(() => import("@components/selectUnselectChips")
 
 // TMP GROUPWISE CHECKBOXES
 const GroupwiseCheckboxes = lazy(() => import("@components/groupwiseCheckboxes"));
-const TmpClientPref = lazy(() => import("@pages/client/dialog/addNewPrefernce"));
+const TmpClientPref = lazy(() => import("@pages/client/preferences/addEditPreferencesDialog"));
 
 // LOCATIONS
 const Locations = lazy(() => import("@pages/locations"));

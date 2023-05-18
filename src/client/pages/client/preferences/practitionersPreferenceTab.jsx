@@ -42,7 +42,6 @@ const SelectPractitionerPreference = ({
       <Tabs
         value={false}
         variant="scrollable"
-        scrollButtons
         aria-label="visible arrows tabs example"
         sx={{
           flexGrow: 1,
@@ -111,7 +110,6 @@ const SelectPractitionerPreference = ({
 
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
-  // const [selectedPractitioner, setSelectedPractitioner] = useState([{ groupID: 1, practitionerID: "Justin" }]);
 
   // AT PAGE LOAD SET FIRST GROUP ID AS CURRENT SELECTED GROUP ID
   useEffect(() => {
@@ -177,17 +175,9 @@ const SelectPractitionerPreference = ({
       const currGrpPracts = currentGroupData.practitioners;
 
       //  IF SEARCBOX IS BLANK
-      if (!searchVal.length) 
-        handleSetCurrentGroupData(currentGroupID);
-        
-      } else {
-        const newFilteredList = [];
-
-        currGrpPracts.map((pract) => {
-          if (pract.name.toLowerCase().includes(searchVal)) {
-            newFilteredList.push(pract);
-          }
-        });
+      if (!searchVal.length) handleSetCurrentGroupData(currentGroupID);
+      else {
+        const newFilteredList = currGrpPracts.filter((pract) => pract.name.toLowerCase().includes(searchVal));
 
         setCurrentGroupData((prevData) => ({ ...prevData, practitioners: newFilteredList }));
       }
@@ -195,80 +185,78 @@ const SelectPractitionerPreference = ({
   };
 
   return (
-    <>
-      <Box sx={{ m: 4 }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          Select Practitioner Preference
-        </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-          Please select Practitioner Preferences to continue
-        </Typography>
-        <TextField
-          size="small"
-          placeholder="Search practitioner"
-          sx={{ justifyContent: "end", width: "350px" }}
-          label="Search"
-          onChange={searchPractitoner}
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <SearchIcon />
-              </InputAdornment>
-            )
-          }}
+    <Box sx={{ m: 4 }}>
+      <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+        Select Practitioner Preference
+      </Typography>
+      <Typography variant="body2" sx={{ marginBottom: "16px" }}>
+        Please select Practitioner Preferences to continue
+      </Typography>
+      <TextField
+        size="small"
+        placeholder="Search practitioner"
+        sx={{ justifyContent: "end", width: "350px" }}
+        label="Search"
+        onChange={searchPractitoner}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              <SearchIcon />
+            </InputAdornment>
+          )
+        }}
+      />
+      <Box my="34px">{getCurrentGroupButtons()}</Box>
+      <FormGroup my="20px">
+        <FormControlLabel
+          control={<Checkbox onChange={handleAnyPractCheck} />}
+          value={`any_pract_${currentGroupID}`}
+          checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
+          label="Any Practitioner"
         />
-        <Box my="34px">{getCurrentGroupButtons()}</Box>
-        <FormGroup my="20px">
-          <FormControlLabel
-            control={<Checkbox onChange={handleAnyPractCheck} />}
-            value={`any_pract_${currentGroupID}`}
-            checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
-            label="Any Practitioner"
-          />
-        </FormGroup>
-        <Box sx={{ display: "flex" }}>
-          <Box sx={{ mr: "26px" }}>
-            <Typography variant="h6">Male Practitioner</Typography>
-            <RadioGroup
-              aria-labelledby="demo-controlled-radio-buttons-group"
-              name="malePract"
-              disabled={true}
-              value={getCurrentSelectedPract()}
-              onChange={(e, v) => handlePractSelect(v)}
-            >
-              <FormControlLabel value="any_pract_male" control={<Radio />} label="Any" />
-              {currentGroupData &&
-                currentGroupData.practitioners?.map((pract) => {
-                  return (
-                    pract.gender === "male" && (
-                      <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
-                    )
-                  );
-                })}
-            </RadioGroup>
-          </Box>
-          <Box sx={{ display: "flex", flexDirection: "column" }}>
-            <Typography variant="h6">Female Practitioner</Typography>
-            <RadioGroup
-              aria-labelledby="demo-controlled-radio-buttons-group"
-              name="femalePract"
-              value={getCurrentSelectedPract()}
-              onChange={(e, v) => handlePractSelect(v)}
-            >
-              <FormControlLabel value="any_pract_female" control={<Radio />} label="Any" />
-              {currentGroupData &&
-                currentGroupData?.practitioners?.map((pract) => {
-                  return (
-                    pract.gender === "female" && (
-                      <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
-                    )
-                  );
-                })}
-            </RadioGroup>
-          </Box>
+      </FormGroup>
+      <Box sx={{ display: "flex" }}>
+        <Box sx={{ mr: "26px" }}>
+          <Typography variant="h6">Male Practitioner</Typography>
+          <RadioGroup
+            aria-labelledby="demo-controlled-radio-buttons-group"
+            name="malePract"
+            disabled={true}
+            value={getCurrentSelectedPract()}
+            onChange={(e, v) => handlePractSelect(v)}
+          >
+            <FormControlLabel value="any_pract_male" control={<Radio />} label="Any" />
+            {currentGroupData &&
+              currentGroupData.practitioners?.map((pract) => {
+                return (
+                  pract.gender === "male" && (
+                    <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
+                  )
+                );
+              })}
+          </RadioGroup>
+        </Box>
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <Typography variant="h6">Female Practitioner</Typography>
+          <RadioGroup
+            aria-labelledby="demo-controlled-radio-buttons-group"
+            name="femalePract"
+            value={getCurrentSelectedPract()}
+            onChange={(e, v) => handlePractSelect(v)}
+          >
+            <FormControlLabel value="any_pract_female" control={<Radio />} label="Any" />
+            {currentGroupData &&
+              currentGroupData?.practitioners?.map((pract) => {
+                return (
+                  pract.gender === "female" && (
+                    <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
+                  )
+                );
+              })}
+          </RadioGroup>
         </Box>
       </Box>
-    </>
+    </Box>
   );
 };
 
