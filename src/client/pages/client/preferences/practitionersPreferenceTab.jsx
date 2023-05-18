@@ -66,17 +66,7 @@ const SelectPractitionerPreference = ({
         {groupwisePractitioners &&
           groupwisePractitioners.map((group) => {
             const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
-            // {
-            /* <Button
-                key={group.id}
-                variant={currentGroupID === group.id ? "contained" : "outlined"}
-                sx={{ marginRight: "8px" }}
-                
-              >
-                <img src={icon.url} alt="scheduler-icon" width="24" height="24" />
-                {group.serviceGroupName}
-              </Button> */
-            // }
+          
             return (
               <Tab
                 key={group.id}
