@@ -1,7 +1,7 @@
 import map from "lodash.map";
 const moment = require("moment");
 export const getTime = (time) => moment(time).format("hh:mm A");
-export const getMilitaryTime = (time) => moment(time).format("hh:mm");
+export const getMilitaryTime = (time) => moment(time).format("HH:mm");
 
 export const getDateTime = (dateTime, showTime = true) => {
   const dateFormat = showTime ? "MM/DD/YYYY hh:mm A" : "MM/DD/YYYY";

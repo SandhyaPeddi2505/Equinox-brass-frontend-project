@@ -189,6 +189,11 @@
   "CLIENT_ID": "Client Id",
   "MEMBER":"MAMBER",
   "NON_MEMBER": "NON MEMBER",
-  "EXPIRED": "EXPIRED"
+  "EXPIRED": "EXPIRED",
+  "NO_CHANGE_IN_TIME": "No Change In Start and End Time",
+  "EDIT_AVAILABILITY": "Edit Availability",
+  "ALL_LOCATIONS": "All Locations",
+  "EDIT": "Edit",
+  "DELETE": "Delete"
 
 }

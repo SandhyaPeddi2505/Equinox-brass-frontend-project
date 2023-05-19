@@ -166,5 +166,10 @@
   "CLIENT": "Client",
   "MEMBER": "MEMBRE",
   "NON_MEMBER": "NON MEMBRE",
-  "EXPIRED": "EXPIRÉ"
+  "EXPIRED": "EXPIRÉ",
+  "NO_CHANGE_IN_TIME": "Aucun changement dans l'heure de début et de fin",
+  "EDIT_AVAILABILITY": "Modifier la disponibilité",
+  "ALL_LOCATIONS": "Tous les emplacements",
+  "EDIT": "Modifier",
+  "DELETE": "Supprimer"
 }

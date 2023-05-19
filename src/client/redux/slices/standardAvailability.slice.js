@@ -107,7 +107,7 @@ export const createAvailability = createAsyncThunk("createAvailability", (data) 
 });
 
 export const updateAvailability = createAsyncThunk("updateAvailability", (data) => {
-  return apiCall({ url: STANDARDAVAILABILITY.update(data.avaiablity.id), method: "PUT", data }).then((response) => {
+  return apiCall({ url: STANDARDAVAILABILITY.update(), method: "PUT", data }).then((response) => {
     return response;
   });
 });

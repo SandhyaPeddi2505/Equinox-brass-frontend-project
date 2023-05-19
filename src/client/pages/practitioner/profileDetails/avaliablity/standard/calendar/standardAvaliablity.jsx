@@ -7,9 +7,11 @@ import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate, getTime, getMilitaryTime, getDateTime } from "@utils/date";
+import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
+import find from "lodash.find";
+import flatten from "lodash.flatten";
 import "./react-big-calendar.css";
 import { locales } from "@translations";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
@@ -20,17 +22,19 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId, userId }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [isUpdateOpen, setUpdateOpen] = useState(false);
+  const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
   const dispatch = useDispatch();
   const [isPopOver, setIsPopOver] = React.useState(null);
-  const [confirmDeleteID, setConfirmDeleteID] = useState(false);
+  const [showAllLocations, setShowAllLocations] = useState(true);
+  const [allLocationRecords, setAllLocationsRecords] = useState([]);
 
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
@@ -39,11 +43,11 @@ const StandardAvaliablity = ({ locationId, userId }) => {
 
   useEffect(() => {
     return () => {
-      dispatch(standardAvailabilityList({ locationId: 1, userId: 1 }))
+      dispatch(standardAvailabilityList({ employeeId }))
         .unwrap()
         .then((resp) => {
-          console.log("resp ", resp);
-          const scheduledData = getScheduleArray(resp[0]);
+          setAllLocationsRecords(resp);
+          const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
           setevent(scheduledData);
         })
         .catch((err) => {
@@ -58,9 +62,10 @@ const StandardAvaliablity = ({ locationId, userId }) => {
     };
   }, []);
 
-  const getScheduleArray = (scheduledObject) => {
-    const locationName = scheduledObject.locationName;
-    const scheduledData = map(scheduledObject.availability, (availability, key) => {
+  const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
+    const currentLocationDetails = find(standardAvaliabilityRecords, { locationId });
+    const locationName = currentLocationDetails.locationName;
+    const scheduledData = map(currentLocationDetails.availability, (availability, key) => {
       const availabilityDate = availability.date;
       return map(availability.timeSlots, (timeSlots, key) => {
         const dateWitStartTime = availabilityDate + " " + timeSlots.start;
@@ -69,11 +74,34 @@ const StandardAvaliablity = ({ locationId, userId }) => {
           id: 0,
           title: locationName,
           start: new Date(dateWitStartTime),
-          end: new Date(dateWitEndTime)
+          end: new Date(dateWitEndTime),
+          locationId
         };
       })[0];
     });
     return scheduledData;
+  };
+
+  const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
+    const scheduledData = map(standardAvaliabilityRecords, (record, key) => {
+      const locationName = record.locationName;
+      const locationId = record.locationId;
+      return map(record.availability, (availability, key) => {
+        const availabilityDate = availability.date;
+        return map(availability.timeSlots, (timeSlots, key) => {
+          const dateWitStartTime = availabilityDate + " " + timeSlots.start;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+          return {
+            id: 0,
+            title: locationName,
+            start: new Date(dateWitStartTime),
+            end: new Date(dateWitEndTime),
+            locationId
+          };
+        })[0];
+      });
+    });
+    setevent(flatten(scheduledData));
   };
   const { views, formats } = useMemo(
     () => ({
@@ -101,18 +129,14 @@ const StandardAvaliablity = ({ locationId, userId }) => {
   const handleDialogUpdateOpen = () => {
     setUpdateOpen(!isUpdateOpen);
   };
-  const onEventDrop = ({ event, start, end }) => {
-    console.log("onEventDrop", event);
+  const handleDialogDeleteOpen = () => {
+    setDeleteOpen(!isDeleteOpen);
   };
+  const onEventDrop = ({ event, start, end }) => {};
   const handleSelectSlot = useCallback(
     ({ start, end }) => {
       setSelectedDay(getDayNameFromDate(new Date(start)));
-      console.log("handleSelectSlo", selectedDay);
       handleDialogCreateOpen();
-      console.log("handleSelectSlot ", start);
-      console.log("handleSelectSlot ", end);
-      // localStorage.setItem("start", start);
-      // localStorage.setItem("end", end);
     },
     [state]
   );
@@ -134,22 +158,27 @@ const StandardAvaliablity = ({ locationId, userId }) => {
     ({ event, start, end }) => {
       const existing = eventDetails.find((ev) => ev.id === event.id) ?? {};
       const filtered = eventDetails.filter((ev) => ev.id !== event.id);
-      console.log("resizeEvent", existing);
-      console.log("resizeEvent", filtered);
     },
     [eventDetails]
   );
 
+  const handleSlotVisibility = () => {
+    setShowAllLocations(!showAllLocations);
+    if (showAllLocations) {
+      getScheduleSlotsAllLocations(allLocationRecords);
+    } else {
+      const scheduledData = getScheduleSlotsByLocations(allLocationRecords, selectedLocationId);
+      setevent(scheduledData);
+    }
+  };
   const handleDelete = (prefID) => {
-    setConfirmDeleteID(false);
     const payload = {
       userId: 1,
-      locationId: 1,
-      startTime: startTime,
-      endTime: endTime,
-      slotDate: slotDate
+      locationId: selectedLocationId,
+      startTime,
+      endTime,
+      slotDate
     };
-
     dispatch(deleteAvailability(payload))
       .then((resp) => {
         dispatch(
@@ -164,6 +193,7 @@ const StandardAvaliablity = ({ locationId, userId }) => {
             type: "success"
           })
         );
+        handleDialogDeleteOpen(false);
       })
       .catch((err) => {
         dispatch(
@@ -173,10 +203,41 @@ const StandardAvaliablity = ({ locationId, userId }) => {
             type: "error"
           })
         );
+        handleDialogDeleteOpen(false);
       });
   };
+  const eventStyleGetter = (event, start, end, isSelected) => {
+    let backgroundColor = "#8C71DF";
+    if (event.locationId !== selectedLocationId) {
+      backgroundColor = "#CCC";
+    }
+    const style = {
+      backgroundColor,
+      borderRadius: "0px",
+      color: "black",
+      border: "0px",
+      display: "block"
+    };
+    return {
+      style
+    };
+  };
+
   return (
     <>
+      <Box sx={{ display: "flex", flexDirection: "row-reverse", marginBottom: "12px" }}>
+        <Button
+          type="submit"
+          sx={{
+            border: 1,
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            color: (theme) => theme.palette.button.main
+          }}
+          onClick={() => handleSlotVisibility(allLocationRecords)}
+        >
+          {locales[language].ALL_LOCATIONS}
+        </Button>
+      </Box>
       <DragAndDropCalendar
         defaultDate={defaultDate}
         events={eventDetails}
@@ -195,8 +256,8 @@ const StandardAvaliablity = ({ locationId, userId }) => {
         formats={formats}
         selectable
         resizable
+        eventPropGetter={eventStyleGetter}
       />
-      ;
       <Popover
         id={popOverId}
         open={open}
@@ -213,36 +274,35 @@ const StandardAvaliablity = ({ locationId, userId }) => {
             handleDialogUpdateOpen();
           }}
         >
-          Edit
+          {locales[language].EDIT}
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-        <Button sx={{ p: 2 }} onClick={() => setConfirmDeleteID(1)}>
-          Delete
+        <Button sx={{ p: 2 }} onClick={() => handleDialogDeleteOpen()}>
+          {locales[language].DELETE}
         </Button>
       </Popover>
       <CreateAvailabilityDialog
         isOpen={isOpen}
         onClose={handleDialogCreateOpen}
-        locationId={1}
+        locationId={selectedLocationId}
         employeeId={1}
         selectedDay={selectedDay}
       />
       <UpdateAvailabilityDialog
         isOpen={isUpdateOpen}
         onClose={handleDialogUpdateOpen}
-        locationId={1}
+        locationId={selectedLocationId}
         locationName={locationName}
         employeeId={1}
-        selectedDay={selectedDay}
         slotStartTime={startTime}
         slotEndTime={endTime}
         slotDate={slotDate}
       />
       <ConfirmDialog
-        open={confirmDeleteID}
-        onClose={() => setConfirmDeleteID(false)}
+        open={isDeleteOpen}
+        onClose={handleDialogDeleteOpen}
         btnTxt={locales[language].YES}
-        onSave={() => handleDelete(confirmDeleteID)}
+        onSave={() => handleDelete()}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           {locales[language].DELETE_RECORD}

@@ -23,7 +23,6 @@ import filter from "lodash.filter";
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
 
-//  Global variables
 const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, selectedDay }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -165,7 +164,6 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
       locationName: "Dallas Market Place",
       availability
     };
-    console.log("payload", payload);
     dispatch(createAvailability(payload))
       .unwrap()
       .then((resp) => {

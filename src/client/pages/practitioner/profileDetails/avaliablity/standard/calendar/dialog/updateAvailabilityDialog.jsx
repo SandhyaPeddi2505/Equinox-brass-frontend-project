@@ -1,14 +1,11 @@
-import React, { lazy, useState, useEffect } from "react";
+import React, { lazy, useState, useEffect, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Grid, Button, Checkbox, Autocomplete, TextField, InputLabel, CircularProgress } from "@mui/material";
-import { recursiveOptions, dayOfWeek, successMessage } from "@config/app-config";
+import { Box, Grid, Button, Autocomplete, TextField, CircularProgress } from "@mui/material";
+import { successMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
-import { createAvailability } from "@redux/slices/standardAvailability.slice.js";
-import moment from "moment";
-import find from "lodash.find";
-import map from "lodash.map";
+import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
 import { getDurationBetweenTime } from "@utils/date";
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
@@ -20,7 +17,6 @@ const UpdateAvailabilityDialog = ({
   locationId,
   locationName,
   employeeId,
-  selectedDay,
   slotStartTime,
   slotEndTime,
   slotDate
@@ -29,44 +25,42 @@ const UpdateAvailabilityDialog = ({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [inputList, setInputList] = useState([{ startTime: "", endTime: "", endTimeGreater: false, helperText: "" }]);
-  const [isStartTimeSet, setStartTime] = useState("");
-  const [isEndTimeSet, setEndTime] = useState("");
+  const [startTime, setStartTime] = useState(slotStartTime);
+  const [endTime, setEndTime] = useState(slotEndTime);
   const [isEndLower, setEndTimeLower] = useState(false);
-
+  useLayoutEffect(() => {
+    setStartTime(slotStartTime);
+    setEndTime(slotEndTime);
+  }, [slotStartTime, slotEndTime]);
   const handleClose = () => {
     onClose();
   };
-  const validateTimeRange = (inputList) => {
-    const validateData = map(inputList, (input, value) => {
-      if (input.startTime === "" || input.endTime === "") {
-        return { status: false, message: locales[language].REQUIRED_START_END_TIME };
-      }
-      if (input.endTimeGreater === true) {
-        return { status: false, message: locales[language].END_TIME_GREATER_START_TIME };
-      }
-      return { status: true };
-    });
-    const resultCheck = find(validateData, (data, value) => {
-      return data.status === false;
-    });
-    if (resultCheck) {
-      return resultCheck;
+  const validatePayload = () => {
+    if (!startTime || !endTime) {
+      return { status: false, message: locales[language].REQUIRED_START_END_TIME };
+    }
+    if (isEndLower) {
+      return { status: false, message: locales[language].END_TIME_GREATER_START_TIME };
+    }
+    if (startTime === slotStartTime && endTime === slotEndTime) {
+      return { status: false, message: locales[language].NO_CHANGE_IN_TIME };
     }
     return { status: true };
   };
   const onSubmit = () => {
-    if (isStartTimeSet === "" && isEndTimeSet === "") {
+    setLoading(true);
+    const validation = validatePayload();
+    if (!validation.status) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "Please mention startTime and endTime ",
+          message: validation.message,
           type: "error"
         })
       );
+      setLoading(false);
       return;
     }
-
     const payload = {
       userId: 1,
       locationId: 1,
@@ -77,13 +71,12 @@ const UpdateAvailabilityDialog = ({
           end: slotEndTime
         },
         updatedSlot: {
-          start: isStartTimeSet,
-          end: isEndTimeSet
+          start: startTime,
+          end: endTime
         }
       }
     };
-
-    dispatch(createAvailability(payload))
+    dispatch(updateAvailability(payload))
       .unwrap()
       .then((resp) => {
         dispatch(
@@ -111,15 +104,17 @@ const UpdateAvailabilityDialog = ({
   useEffect(() => {
     setStartTime(slotStartTime);
     setEndTime(slotEndTime);
+    setStartTime(slotStartTime);
+    setEndTime(slotEndTime);
   }, []);
   useEffect(() => {
     calculateHours();
-  }, [isStartTimeSet, isEndTimeSet]);
+  }, [startTime, endTime]);
 
   const calculateHours = () => {
     const { duration } = getDurationBetweenTime(
-      isStartTimeSet === "" ? slotStartTime : isStartTimeSet,
-      isEndTimeSet === "" ? slotEndTime : isEndTimeSet
+      startTime === "" ? slotStartTime : startTime,
+      endTime === "" ? slotEndTime : endTime
     );
     duration < 0 ? setEndTimeLower(true) : setEndTimeLower(false);
   };
@@ -145,7 +140,7 @@ const UpdateAvailabilityDialog = ({
                 onChange={(event, value) => {
                   value ? setStartTime(value) : setStartTime("");
                 }}
-                value={slotStartTime}
+                value={startTime}
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -162,7 +157,7 @@ const UpdateAvailabilityDialog = ({
                 onChange={(event, value) => {
                   value ? setEndTime(value) : setEndTime("");
                 }}
-                value={slotEndTime}
+                value={endTime}
                 renderInput={(params) => (
                   <TextField
                     {...params}

@@ -314,7 +314,7 @@ const PractitionerEdit = () => {
                     <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity />
+                    <StandardAvaliablity locationId={1} employeeId={1} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}
