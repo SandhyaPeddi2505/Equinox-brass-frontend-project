@@ -27,7 +27,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
   };
 
   return (
-    <Box sx={{ m: 4 }}>
+    <Box>
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }} gutterBottom>

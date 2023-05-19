@@ -139,6 +139,7 @@ export default function EditServiceGroupDialog(props) {
           <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <DialogTitle
+                sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D" }}
                 id="customized-dialog-title"
                 onClose={() => {
                   handleClose();
@@ -146,11 +147,13 @@ export default function EditServiceGroupDialog(props) {
               >
                 {locales[language].EDIT_SERVICE_GROUP}
                 <img src={DeleteAction} onClick={oepnDeleteDialog} style={{ marginLeft: "12px" }} />
-                {/* <DeleteIcon sx={{ height: "16px", width: "16px", marginTop: "4px", marginLeft: "4px" }}></DeleteIcon> */}
               </DialogTitle>
-              <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+              <CloseIcon
+                onClick={handleClose}
+                sx={{ color: (theme) => theme.palette.secondary.main, margin: 2 }}
+              ></CloseIcon>
             </Box>
-            <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
+            <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
             <form onSubmit={handleSubmit(onSubmit)}>
               <DialogContent>
                 <Box sx={{ marginBottom: "15px" }}>
@@ -180,6 +183,7 @@ export default function EditServiceGroupDialog(props) {
                   />
                 </Box>
                 <TextField
+                  sx={{ backgroundColor: "#fff" }}
                   id="iconUrl"
                   select
                   value={imgValue}
@@ -199,19 +203,44 @@ export default function EditServiceGroupDialog(props) {
                     )
                   }}
                 >
-                  <Typography variant="body2" sx={{ padding: "0 26px" }}>
+                  <Typography
+                    sx={{
+                      pl: 4,
+                      pr: 4,
+                      pt: 2,
+                      backgroundColor: "#fff",
+                      fontWeight: "400",
+                      fontSize: "12px",
+                      color: "#232429",
+                      paddingBottom: "10px"
+                    }}
+                  >
                     {locales[language].ICONS_SELECT_MESSAGE}
                   </Typography>
+                  <Divider sx={{ ml: 4, mr: 4 }} />
                   <MenuItem
                     sx={{
-                      padding: "0 26px",
+                      padding: "8px 26px",
+                      backgroundColor: "#fff",
                       "&:hover": {
-                        bgcolor: "transparent",
+                        backgroundColor: "#fff",
                         cursor: "pointer"
                       }
                     }}
                   >
-                    <List component="div" disablePadding>
+                    <List
+                      component="div"
+                      disablePadding
+                      sx={{
+                        paddingTop: "0px",
+                        paddingBottom: "0px",
+                        bgcolor: "#fff",
+                        "&:hover": {
+                          bgcolor: "#fff",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       <ListItemButton
                         sx={{
                           padding: "0",
@@ -224,6 +253,7 @@ export default function EditServiceGroupDialog(props) {
                         {Icons.map((item, index) => {
                           return (
                             <ListItemIcon
+                              sx={{ paddingTop: "0px", paddingBottom: "0px" }}
                               onClick={() => {
                                 selectIcon(item.name, item.url);
                               }}

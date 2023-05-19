@@ -284,5 +284,11 @@ module.exports = {
   CONSTANTS:{
     EDIT: "edit",
     DELETE: "delete"
+  },
+  CARD_TYPES:{
+    VISA: "VISA",
+    MASTER: "MASTER",
+    DISCOVER: "DISCOVER",
+    AMEX: "AMEX"
   }
 };
