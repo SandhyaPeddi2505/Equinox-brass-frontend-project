@@ -157,7 +157,7 @@ Resources:
       LoadBalancers:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
-          TargetGroupArn: !Ref ServiceTargetGroup
+          TargetGroupArn: !Ref DefaultTargetGroup
   ServiceTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
@@ -195,7 +195,7 @@ Resources:
         - Field: path-pattern
           Values: 
             - '/*'                          
-      ListenerArn: !Ref LoadBalancerListener   
+      ListenerArn: !Ref LoadBalancer 
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
