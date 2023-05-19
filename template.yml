@@ -242,15 +242,15 @@ Resources:
         - CidrIp: '0.0.0.0/0'
           IpProtocol: tcp   # Protocol (tcp, udp, icmp, etc.)
           FromPort: 443     # Starting port
-          ToPort: 80       # Ending port
-        - CidrIpv6: ::/0    # IPv6 source IP range
-          IpProtocol: tcp
-          FromPort: 443
-          ToPort: 443
+          ToPort: 443       # Ending port
         - CidrIpv6: ::/0    # IPv6 source IP range
           IpProtocol: tcp
           FromPort: 80
           ToPort: 80
+        - CidrIpv6: ::/0    # IPv6 source IP range
+          IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
       SecurityGroupEgress:
         - CidrIp: 0.0.0.0/0
           IpProtocol: "-1"    
