@@ -15,6 +15,7 @@ import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
+import { locales } from "@translations";
 const Client = (props) => {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -45,7 +46,6 @@ const Client = (props) => {
     <>
       <Box sx={ClientStyles().tabPanelPaper}>
         <Paper variant="outlined" sx={ClientStyles().clientPaper}>
-          <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
             <Box sx={ClientStyles().userHeaderBoxContent}>
               <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
@@ -54,7 +54,8 @@ const Client = (props) => {
                 <br />
                 <Box sx={{ display: "flex", mt: 1 }}>
                   <Typography sx={ClientStyles().userHeaderContent}>
-                   {locales[language].CLIENT_ID} - <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails?.clientId}</span>
+                    {locales[language].CLIENT_ID} -{" "}
+                    <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails?.clientId}</span>
                   </Typography>
 
                   <Typography sx={ClientStyles().userHeaderContent}>
@@ -62,10 +63,18 @@ const Client = (props) => {
                       <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                     )}
                     {personalDetails?.status?.toLowerCase() === "non-member" && (
-                    <Chip label={locales[language].NON_MEMBER} size="small" sx={ClientStyles().profileChipNonMember}></Chip>
+                      <Chip
+                        label={locales[language].NON_MEMBER}
+                        size="small"
+                        sx={ClientStyles().profileChipNonMember}
+                      ></Chip>
                     )}
                     {personalDetails?.status?.toLowerCase() === "expired" && (
-                    <Chip label={locales[language].EXPIRED} size="small" sx={ClientStyles().profileChipExpired}></Chip>
+                      <Chip
+                        label={locales[language].EXPIRED}
+                        size="small"
+                        sx={ClientStyles().profileChipExpired}
+                      ></Chip>
                     )}
                   </Typography>
                 </Box>
