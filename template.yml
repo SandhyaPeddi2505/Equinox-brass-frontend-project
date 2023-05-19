@@ -21,10 +21,6 @@ Parameters:
     Description: The TCP Port the service binds to
     Type: String
     Default: 8080
-  AcmCertificateArn:
-    Description: The certificate mapping to LB
-    Type: String
-    Default: arn:aws:acm:us-east-1:730936496995:certificate/51e3f434-23b1-4cf6-93de-9dbcb7a65e09
 Mappings:
   # Define environment specific values here
   Environments:
@@ -35,6 +31,8 @@ Mappings:
       Cpu: 256
       Memory: 512
       NodeEnv: development
+      DomainName: 'brass.develop.spa.equinox.com'
+      Scheme: internal
     staging:
       MinCount: 1
       DesiredCount: 2
@@ -42,6 +40,8 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: staging
+      DomainName: 'brass.staging.spa.equinox.com'
+      Scheme: internal
     prod:
       MinCount: 1 # for now, do not scale-in production until further testing is completed
       DesiredCount: 1 # the desired count during peak times, will be set to this when service is updated and during peak
@@ -49,8 +49,9 @@ Mappings:
       Cpu: 1024
       Memory: 2048
       NodeEnv: production
+      DomainName: 'brass.spa.equinox.com'
+      Scheme: public
 Resources:
-  
   # Create a role for the ECS Task
   EcsTaskRole:
     Type: AWS::IAM::Role
@@ -158,22 +159,6 @@ Resources:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
           TargetGroupArn: !Ref WebTargetGroup
-  ServiceLogGroup:
-    Type: AWS::Logs::LogGroup
-    Properties:
-      LogGroupName: !Sub '/ecs/px-spa-${EnvironmentParameter}-${ServiceNameParameter}-service'    
-  ListenerRule:
-    Type: AWS::ElasticLoadBalancingV2::ListenerRule
-    Properties:
-      Actions:
-        - Type: forward
-          TargetGroupArn: !Ref DefaultTargetGroup
-      Conditions:
-        - Field: path-pattern
-          Values: 
-            - '/*'                          
-      ListenerArn: !Ref LoadBalancer 
-      Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -226,12 +211,22 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
     Properties:
       Name: !Sub "${AWS::StackName}-aws-lb"
+      # We still need to add location so that the imports from VpcPrivateSubnetIds for nonprod and VpcPublicSubnetIds for prod
+      # This should be able to be done via a map
       Subnets:
         Fn::Split:
           - ","
           - Fn::ImportValue: "VpcPrivateSubnetIds"
       SecurityGroups:
         - !Ref  LoadBalancerSecurityGroup
+      LoadBalancerAttributes:
+        - Key: access_logs.s3.enabled
+          Value: true
+        - Key: access_logs.s3.bucket
+          Value: !ImportValue AccessLoggingBucket
+        - Key: access_logs.s3.prefix
+          Value: lb
+      Scheme: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'Scheme' ] 
       Type: application
   LoadBalancerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -244,28 +239,38 @@ Resources:
           IpProtocol: tcp   # Protocol (tcp, udp, icmp, etc.)
           FromPort: 80     # Starting port
           ToPort: 80       # Ending port
+        - CidrIp: '0.0.0.0/0'
+          IpProtocol: tcp   # Protocol (tcp, udp, icmp, etc.)
+          FromPort: 443     # Starting port
+          ToPort: 443       # Ending port
+        - CidrIpv6: ::/0    # IPv6 source IP range
+          IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
         - CidrIpv6: ::/0    # IPv6 source IP range
           IpProtocol: tcp
           FromPort: 443
           ToPort: 443
-          
       SecurityGroupEgress:
         - CidrIp: 0.0.0.0/0
           IpProtocol: "-1"    
-
-  LoadBalancerListener:
+  LoadBalancerListenerHTTPS:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Properties:
       Certificates:
-        - CertificateArn: !Ref AcmCertificateArn
+        - CertificateArn: !ImportValue spaAcmCertificateArn
       DefaultActions:
-        - Type: forward
-          TargetGroupArn: !Ref DefaultTargetGroup
+        - Type: fixed-response
+          FixedResponseConfig:
+            ContentType: text/plain
+            MessageBody: ''
+            StatusCode: '404'
+          Order: 1
       LoadBalancerArn: !Ref LoadBalancer
       Protocol: HTTPS
       Port: 443
       SslPolicy: ELBSecurityPolicy-TLS-1-2-Ext-2018-06
-  LoadBalancerListenerHttpRedirect:
+  LoadBalancerListenerHTTP:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Properties:
       DefaultActions:
@@ -280,56 +285,50 @@ Resources:
       LoadBalancerArn: !Ref LoadBalancer
       Protocol: HTTP
       Port: 80 
-  DefaultTargetGroup:
-    Type: AWS::ElasticLoadBalancingV2::TargetGroup
-    Properties:
-      Name: !Sub "${AWS::StackName}-default"
-      VpcId:
-        Fn::ImportValue: "VpcVpcId"
-      Protocol: HTTP
-      Port: 80
-  ListenerRule1:
+  ListenerRuleHTTPS:
     Type: AWS::ElasticLoadBalancingV2::ListenerRule
     Properties:
-      ListenerArn: !Ref LoadBalancerListener
-      Priority: 1
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref WebTargetGroup
       Conditions:
+        - Field: path-pattern
+          Values: 
+            - '/*'                          
         - Field: host-header
           Values:
-            - brass.develop.spa.equinox.com
-      Actions:
-        - Type: redirect
-          RedirectConfig:
-            Protocol: HTTPS
-            Port: "443"
-            Host: "www.brass.develop.spa.equinox.com"
-            Path: "/#{path}"
-            Query: "#{query}"
-            StatusCode: HTTP_301    
+            - !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'DomainName' ]
+      ListenerArn: !Ref LoadBalancerListenerHTTPS 
+      Priority: 20
   WebTargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Properties:
-      VpcId:
-        Fn::ImportValue: "VpcVpcId"
+      VpcId: !ImportValue VpcVpcId
       Port: !Ref PortParameter
       Protocol: HTTP
+      ProtocolVersion: HTTP1      
       Matcher:
         HttpCode: 200-299
       TargetType: ip
       HealthCheckIntervalSeconds: 30
       HealthCheckTimeoutSeconds: 5
       HealthyThresholdCount: 2
-      HealthCheckPath: /
+      HealthCheckPath: '/'
+      HealthCheckEnabled: true
+      HealthCheckPort: !Ref PortParameter
       HealthCheckProtocol: HTTP
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "60"    
+      Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
+      UnhealthyThresholdCount: 3
+      IpAddressType: ipv4
   # Point record to Alb
   DnsRecord:
     Type: AWS::Route53::RecordSet
     Properties:
-      HostedZoneId: 'Z09954041A2YDM2YSQQIE'
-      Name: 'brass.develop.spa.equinox.com'
+      HostedZoneId: !ImportValue spaHostedZoneId
+      Name: !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'DomainName' ]
       Type: 'A'
       AliasTarget:
         DNSName: !GetAtt LoadBalancer.DNSName
