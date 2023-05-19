@@ -190,7 +190,7 @@ Resources:
     Properties:
       Actions:
         - Type: forward
-          TargetGroupArn: !Ref ServiceTargetGroup
+          TargetGroupArn: !Ref DefaultTargetGroup
       Conditions:
         - Field: path-pattern
           Values: 
