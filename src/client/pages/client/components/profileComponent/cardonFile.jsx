@@ -217,7 +217,7 @@ function cardonFile(props) {
                       {card.cardNumber}
                     </Typography>
                   </Box>
-                  <img src={visaIcon} />
+                  {cardIcon(card.cardType)}
                 </Box>
               ))}
           </RadioGroup>
