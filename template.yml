@@ -21,6 +21,10 @@ Parameters:
     Description: The TCP Port the service binds to
     Type: String
     Default: 8080
+  AcmCertificateArn:
+    Description: The certificate mapping to LB
+    Type: String
+    Default: arn:aws:acm:us-east-1:730936496995:certificate/51e3f434-23b1-4cf6-93de-9dbcb7a65e09
 Mappings:
   # Define environment specific values here
   Environments:
@@ -186,12 +190,12 @@ Resources:
     Properties:
       Actions:
         - Type: forward
-          TargetGroupArn: !Ref ServiceTargetGroup
+          TargetGroupArn: !Ref DefaultTargetGroup
       Conditions:
         - Field: path-pattern
           Values: 
-            - '/'                          
-      ListenerArn: !ImportValue SpaHypergateListenerHttps   
+            - '/*'                          
+      ListenerArn: !Ref LoadBalancerListener   
       Priority: 20
   ServiceSecurityGroup:
     Type: AWS::EC2::SecurityGroup
@@ -240,11 +244,119 @@ Resources:
           IpProtocol: tcp
           FromPort: !Ref PortParameter
           ToPort: !Ref PortParameter
-      SecurityGroupEgress:
+  # Load Balancers
+  LoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: !Sub "${AWS::StackName}-aws-lb"
+      Subnets:
+        Fn::Split:
+          - ","
+          - Fn::ImportValue: "VpcPrivateSubnetIds"
+      SecurityGroups:
+        - !Ref  LoadBalancerSecurityGroup
+      
+  LoadBalancerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for loadbalancer
+      VpcId:
+        Fn::ImportValue: "VpcVpcId"    
+      SecurityGroupIngress:
         - CidrIp: '0.0.0.0/0'
-          IpProtocol: '-1'
-          FromPort: 0
-          ToPort: 0    
+          IpProtocol: tcp   # Protocol (tcp, udp, icmp, etc.)
+          FromPort: 80     # Starting port
+          ToPort: 80       # Ending port
+        - CidrIpv6: ::/0    # IPv6 source IP range
+          IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          
+      SecurityGroupEgress:
+        - CidrIp: 0.0.0.0/0
+          IpProtocol: "-1"    
+
+  LoadBalancerListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      Certificates:
+        - CertificateArn: !Ref AcmCertificateArn
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref DefaultTargetGroup
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTPS
+      Port: 443
+      SslPolicy: ELBSecurityPolicy-TLS-1-2-Ext-2018-06
+  LoadBalancerListenerHttpRedirect:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      DefaultActions:
+        - Type: redirect
+          RedirectConfig:
+            Protocol: HTTPS
+            Port: "443"
+            Host: "#{host}"
+            Path: "/#{path}"
+            Query: "#{query}"
+            StatusCode: HTTP_301
+      LoadBalancerArn: !Ref LoadBalancer
+      Protocol: HTTP
+      Port: 80 
+  DefaultTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Sub "${AWS::StackName}-default"
+      VpcId:
+        Fn::ImportValue: "VpcVpcId"
+      Protocol: HTTP
+      Port: 80
+  ListenerRule1:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref LoadBalancerListener
+      Priority: 1
+      Conditions:
+        - Field: host-header
+          Values:
+            - brass.develop.spa.equinox.com
+      Actions:
+        - Type: redirect
+          RedirectConfig:
+            Protocol: HTTPS
+            Port: "443"
+            Host: "www.brass.develop.spa.equinox.com"
+            Path: "/#{path}"
+            Query: "#{query}"
+            StatusCode: HTTP_301    
+  WebTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId:
+        Fn::ImportValue: "VpcVpcId"
+      Port: !Ref PortParameter
+      Protocol: HTTP
+      Matcher:
+        HttpCode: 200-299
+      TargetType: ip
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: 5
+      HealthyThresholdCount: 2
+      HealthCheckPath: /
+      HealthCheckProtocol: HTTP
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "60"    
+  # Point record to Alb
+  DnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: 'Z09954041A2YDM2YSQQIE'
+      Name: 'brass.develop.spa.equinox.com'
+      Type: 'A'
+      AliasTarget:
+        DNSName: !GetAtt LoadBalancer.DNSName
+        HostedZoneId: !GetAtt LoadBalancer.CanonicalHostedZoneID                      
 # ------------------------------------------------------------------------
 # All API gateway configuration has been removed. Add what is required once you build out your requirements
 #  ------------------------------------------------------------------------

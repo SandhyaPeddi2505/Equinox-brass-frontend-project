@@ -321,6 +321,9 @@ export const SERVICE_PACKAGE = {
 export const CLIENT = {
   preferences: (prefID) =>
     prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
+  addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
+  // NOTE: can remove this and use locations api directly later.
+  prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (data) => {
     return `${BASE_URI_LOCAL_TEST}/clientDetails`;
   }

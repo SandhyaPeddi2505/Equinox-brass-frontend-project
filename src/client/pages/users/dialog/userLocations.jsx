@@ -97,20 +97,7 @@ const UserLocations = ({ locations }) => {
             {isSetupNewLocation ? (
               <>
                 <Typography sx={UserStyles().addLocationTitle}>Add New Location</Typography>
-                {/* <Autocomplete
-                  id="search"
-                  options={locationListData?.data?.locations?.map((option) => option.locationName)}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="Search input"
-                      InputProps={{
-                        ...params.InputProps,
-                        type: "search"
-                      }}
-                    />
-                  )}
-                /> */}
+
                 <TextField
                   size="small"
                   label="Search Location"
@@ -150,6 +137,31 @@ const UserLocations = ({ locations }) => {
               setSelectedData={setSelectedData}
               setFormChipsState={setFormChipsState}
             />
+            <Box sx={{ display: "flex", justifyContent: "end" }}>
+              <Button
+                autoFocus
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1,
+                  mr: 1
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                autoFocus
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
+                }}
+              >
+                Save Changes
+              </Button>
+            </Box>
           </Paper>
         </Grid>
       </Grid>

@@ -22,7 +22,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
 
   return (
     <>
-      <Box sx={{ m: 2 }}>
+      <Box>
         <Typography sx={ServiceStyles().stepperTitle}>{locales[language].CREATE_SERVICE}</Typography>
         <Divider></Divider>
         <FormGroup>

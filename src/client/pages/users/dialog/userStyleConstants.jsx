@@ -88,7 +88,9 @@ const UserStyles = () => {
   const userDetailsHeader = {
     display: "flex",
     justifyContent: "space-between",
-    backgroundColor
+    backgroundColor,
+    paddingLeft: "36px",
+    paddingTop: "26px"
   };
 
   const profileImageStyle = {
@@ -144,7 +146,7 @@ const UserStyles = () => {
     width: "12rem",
     float: "right",
     gap: "10px",
-    justifyContent: "center",
+    justifyContent: "end",
     flexDirection: "revert"
   };
 

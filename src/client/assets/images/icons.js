@@ -5,7 +5,7 @@ import bodyworkIcon from "@assets/images/svg/bodywork-icon.svg";
 
 const Icons = [
   {
-    name: "specialitiesIcon",
+    name: "specialities",
     url: specialitiesIcon
   },
   {
