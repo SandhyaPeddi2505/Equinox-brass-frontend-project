@@ -158,29 +158,6 @@ Resources:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
           TargetGroupArn: !Ref DefaultTargetGroup
-  ServiceTargetGroup:
-    Type: AWS::ElasticLoadBalancingV2::TargetGroup
-    Properties:
-      HealthCheckEnabled: true
-      HealthCheckIntervalSeconds: 60
-      HealthCheckPort: !Ref PortParameter
-      HealthCheckProtocol: HTTP
-      HealthCheckPath: '/'
-      HealthyThresholdCount: 2
-      HealthCheckTimeoutSeconds: 30
-      Name: !Sub 'spa-${EnvironmentParameter}-${ServiceNameParameter}'
-      Port: !Ref PortParameter
-      Protocol: HTTP
-      ProtocolVersion: HTTP1      
-      TargetGroupAttributes:
-        - Key: deregistration_delay.timeout_seconds
-          Value: '120'
-      Matcher:
-        HttpCode: '200'          
-      TargetType: ip #
-      UnhealthyThresholdCount: 3
-      VpcId: !ImportValue VpcVpcId
-      IpAddressType: ipv4
   ServiceLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -255,7 +232,7 @@ Resources:
           - Fn::ImportValue: "VpcPrivateSubnetIds"
       SecurityGroups:
         - !Ref  LoadBalancerSecurityGroup
-      
+      Type: application
   LoadBalancerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
