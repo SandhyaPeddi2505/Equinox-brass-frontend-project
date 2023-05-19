@@ -194,11 +194,14 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         <Box component="div">
           {headerBtnAttr && (
             <Button
+              disableElevation
               type="submit"
               variant="contained"
               size="large"
               onClick={headerBtnAttr?.onClickMethod}
               sx={{
+                padding: "8px 28px",
+                textTransform: "capitalize",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 display: headerBtnAttr?.isVisible ? "block" : "none",

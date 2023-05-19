@@ -30,7 +30,7 @@ export default function UserEditDialog(props) {
         aria-labelledby="responsive-dialog-title"
       >
         <UserHeaderInfo data={props?.data}></UserHeaderInfo>
-        <Divider variant="middle" sx={UserStyles().divider} />
+        <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
         <UserLocations locations={userInfo?.locations}></UserLocations>
       </Dialog>
     </div>

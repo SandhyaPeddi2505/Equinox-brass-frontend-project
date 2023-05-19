@@ -5,6 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -416,28 +417,10 @@ export default function profile() {
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
-            <Button
-              sx={{
-                color: (theme) => theme.palette.button.main,
-                bgackgroundColor: (theme) => theme.palette.button.contrastText,
-                border: 1,
-                borderColor: (theme) => theme.palette.button.main,
-                mr: 2
-              }}
-              onClick={setEditOpen}
-            >
+            <Button mr={2} sx={CommonStyleConstants().backButtons} onClick={setEditOpen}>
               {locales[language].CANCEL}
             </Button>
-            <Button
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-              type="submit"
-            >
+            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
               {locales[language].SAVE}
             </Button>
           </Box>

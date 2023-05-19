@@ -8,8 +8,7 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import InputAdornment from "@mui/material/InputAdornment";
-
-// import RolesStyles from "./rolesStyleConstants";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 const Appointment = () => {
@@ -19,17 +18,7 @@ const Appointment = () => {
   };
   return (
     <>
-      <Button
-        autoFocus
-        sx={{
-          bgcolor: (theme) => theme.palette.button.main,
-          color: (theme) => theme.palette.button.contrastText,
-          "&:hover": {
-            bgcolor: (theme) => theme.palette.button.main
-          }
-        }}
-        onClick={() => handleDialogOpen()}
-      >
+      <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
         Add Appointment
       </Button>
       <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} />

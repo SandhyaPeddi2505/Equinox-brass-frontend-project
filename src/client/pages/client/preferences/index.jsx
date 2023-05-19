@@ -14,7 +14,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import HomeAction from "@assets/images/svg/homeIcon.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -98,17 +98,7 @@ export default function Preferences() {
   return (
     <>
       <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
-        <Button
-          autoFocus
-          onClick={handlePrefDialog}
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText,
-            "&:hover": {
-              bgcolor: (theme) => theme.palette.button.main
-            }
-          }}
-        >
+        <Button autoFocus onClick={handlePrefDialog} sx={CommonStyleConstants().saveChangesButton}>
           {locales[language].ADD_PREF}
         </Button>
       </Box>
@@ -187,6 +177,7 @@ export default function Preferences() {
                 width: "150px",
                 borderColor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.main,
+                textTransform: "capitalize",
                 "&:hover": {
                   borderColor: (theme) => theme.palette.button.main
                 }
@@ -201,6 +192,7 @@ export default function Preferences() {
                 width: "150px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
+                textTransform: "capitalize",
                 "&:hover": {
                   bgcolor: (theme) => theme.palette.button.main
                 }

@@ -126,7 +126,8 @@ const SampleCrudEdit = () => {
               sx={{
                 mt: 2,
                 bgcolor: (theme) => theme.palette.primary.main,
-                color: (theme) => theme.palette.primary.contrastText
+                color: (theme) => theme.palette.primary.contrastText,
+                textTransform: "capitalize"
               }}
             >
               Update
@@ -136,6 +137,7 @@ const SampleCrudEdit = () => {
               variant="contained"
               size="large"
               sx={{
+                textTransform: "capitalize",
                 mt: 2,
                 ml: 2,
                 bgcolor: "grey",
