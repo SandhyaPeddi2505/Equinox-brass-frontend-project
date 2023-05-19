@@ -9,7 +9,6 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import InputAdornment from "@mui/material/InputAdornment";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-// import RolesStyles from "./rolesStyleConstants";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 const Appointment = () => {
