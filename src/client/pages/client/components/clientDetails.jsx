@@ -9,6 +9,7 @@ import Profile from "./profileComponent/index";
 import Notes from "./../main/notes";
 import { REDUX_KEYS } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
+import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
