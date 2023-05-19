@@ -141,27 +141,6 @@ export default function Preferences() {
                         }
                       />
                     </Box>
-                    {/* <Box>
-                      <IconButton
-                        color="secondary"
-                        aria-label="edit"
-                        onClick={() => {
-                          setFormEditMode(true);
-                          setPrefDialogState(true);
-                        }}
-                      >
-                        <EditOutlinedIcon />
-                      </IconButton>
-                      <IconButton
-                        color="secondary"
-                        aria-label="delete"
-                        onClick={() =>
-                          setConfirmDeleteData({ id: preference.id, locationName: preference.locationName })
-                        }
-                      >
-                        <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                      </IconButton>
-                    </Box> */}
                   </Box>
 
                   <Divider></Divider>
