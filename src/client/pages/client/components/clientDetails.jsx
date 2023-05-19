@@ -16,7 +16,6 @@ import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
-import { locales } from "@translations";
 
 const Client = (props) => {
   const clientId = "1342"; // keeping constant as of now
