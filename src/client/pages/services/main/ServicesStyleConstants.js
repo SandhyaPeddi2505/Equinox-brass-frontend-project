@@ -36,8 +36,8 @@ const ServiceStyles = () => {
   const listItemParentBox = {
     display: "flex",
     justifyContent: "space-between",
-    paddingBottom: "12px",
-    padding: (theme) => theme.spacing(1, 4)
+    marginLeft: "24px",
+    marginRight: "24px"
   };
 
   const listHeaderTypograph = {
@@ -59,10 +59,9 @@ const ServiceStyles = () => {
   };
 
   const serviceList = {
-    justifyContent: "space-around",
     bgcolor: (theme) => theme.palette.background.default,
-    height: "100%",
-    overflow: "auto"
+    paddingTop: "0px",
+    paddingBottom: "0px"
   };
 
   const serviceListItem = {
@@ -98,8 +97,7 @@ const ServiceStyles = () => {
     width: "90%",
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
-    marginTop: "10px",
-    marginBottom: "10px"
+    marginBottom: "24px"
   };
 
   const selectedServiceListItemButton = {

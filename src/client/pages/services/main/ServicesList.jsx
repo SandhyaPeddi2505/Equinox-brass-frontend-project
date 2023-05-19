@@ -1,24 +1,25 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
 import {
   Autocomplete,
   Badge,
   Box,
   Button,
+  IconButton,
+  InputAdornment,
   Link,
   List,
   ListItem,
   ListItemButton,
   Paper,
   TextField,
-  Typography,
-  IconButton,
-  InputAdornment
+  Typography
 } from "@mui/material";
-import { spacing } from "@mui/system";
+import React, { useEffect, useState } from "react";
+
+import SearchIcon from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import SearchIcon from "@mui/icons-material";
+import { spacing } from "@mui/system";
+import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -44,13 +45,15 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <List>
-          <Box sx={ServiceStyles().listItemParentBox}>
-            <Typography sx={{ fontWeight: "bold" }}>{locales[language].SERVICES}</Typography>
+          <Box sx={{ display: "flex", justifyContent: "space-between", margin: "24px" }}>
+            <Typography sx={{ color: (theme) => theme.palette.header.contrastText, fontWeight: "700" }}>
+              {locales[language].SERVICES}
+            </Typography>
             <Typography
               sx={{
+                color: (theme) => theme.palette.secondary.grey,
                 fontWeight: "400",
-                fontSize: "12px",
-                color: "#84858F"
+                fontSize: "12px"
               }}
             >
               {servicesListData?.length || "0"}
@@ -71,7 +74,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
           {(serviceAutoCompleteList || servicesListData)?.map((service) => (
             <ListItem
               sx={
-                selectedService?.id == service.id
+                selectedService?.id === service.id
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }

@@ -172,414 +172,421 @@ function SimpleDialog(props) {
   return (
     <Dialog fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Paper variant="outlined" sx={ClientStyles().dialogPaper}>
-          <Box sx={ClientStyles().dialogTitle}>
-            <DialogTitle id="customized-dialog-title">Add New Client</DialogTitle>
-            <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={handleClose}></Close>
-          </Box>
-          <Box sx={{ ml: 5, mr: 5 }}>
-            <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-          </Box>
+        <Paper variant="outlined" sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
+            <Box sx={ClientStyles().dialogTitle}>
+              <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
+                Add New Client
+              </DialogTitle>
+              <Close
+                sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }}
+                onClick={handleClose}
+              ></Close>
+            </Box>
+            <Box>
+              <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+            </Box>
 
-          <Box sx={ClientStyles().dialogBox}>
-            <Grid container spacing={4}>
-              <Grid item lg={6}>
-                <Controller
-                  name="first_name"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.firstName,
-                    pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.firstNamePattern },
-                    minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minFirstNamePattern },
-                    maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxFirstNamePattern }
-                  }}
-                  defaultValue=""
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      label="First Name"
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      error={!!errors.first_name}
-                      helperText={errors.first_name ? errors.first_name.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={6}>
-                <Controller
-                  name="last_name"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.lastName,
-                    pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.lastNamePattern },
-                    minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minLastNamePattern },
-                    maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxLastNamePattern }
-                  }}
-                  defaultValue=""
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      label="Last Name"
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      error={!!errors.last_name}
-                      helperText={errors.last_name ? errors.last_name.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={6}>
-                <Controller
-                  name="default_location"
-                  control={control}
-                  render={({ field: { onChange, value }, fieldState: { errors } }) => (
-                    <TextField
-                      id="outlined-select-currency"
-                      sx={{ minWidth: "100%", mt: 2 }}
-                      onChange={(value) => {
-                        handleLocationChange(value);
-                      }}
-                      select
-                      label={"default_location"}
-                    >
-                      {locationItems &&
-                        locationItems.locations.map((option) => (
-                          <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
-                            {option.name}
-                          </MenuItem>
-                        ))}
-                    </TextField>
-                  )}
-                />
-                <Box sx={ClientStyles().errorMessage}>
-                  {!location && addClicked ? ADD_CLIENT_TYPE_VALIDATION.defaultLocation : ""}
-                </Box>
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="Gender"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.Gender
-                  }}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      id="outlined-select-currency"
-                      sx={{ minWidth: "100%", mt: 2 }}
-                      select
-                      error={!!errors.Gender}
-                      label={locales[language].GENDER}
-                      helperText={errors.Gender ? errors.Gender.message : null}
-                    >
-                      {genders &&
-                        genders.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                            {option.label}
-                          </MenuItem>
-                        ))}
-                    </TextField>
-                  )}
-                />
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name={"birthDate"}
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <LocalizationProvider dateAdapter={AdapterDateFns}>
-                      <DatePicker
-                        label="Birth Date"
-                        sx={ClientStyles().datepickerStyle}
-                        maxDate={new Date()}
-                        onChange={(event) => {
-                          onChange(event);
-                        }}
-                        inputProps={{ min: 0, style: { textAlign: "center" } }}
-                        renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
+            <Box sx={ClientStyles().dialogBox}>
+              <Grid container spacing={2}>
+                <Grid item lg={6}>
+                  <Controller
+                    name="first_name"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.firstName,
+                      pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.firstNamePattern },
+                      minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minFirstNamePattern },
+                      maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxFirstNamePattern }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="First Name"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.first_name}
+                        helperText={errors.first_name ? errors.first_name.message : null}
+                        sx={ClientStyles().dialogTextField}
                       />
-                      <Box sx={ClientStyles().errorMessage}>
-                        {errors.birthDate && ADD_CLIENT_TYPE_VALIDATION.birthDate}
-                      </Box>
-                    </LocalizationProvider>
-                  )}
-                />
-              </Grid>
-              <Grid item lg={12}>
-                <Controller
-                  name="Address"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.address
-                  }}
-                  defaultValue=""
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      label="Address"
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      error={!!errors.Address}
-                      helperText={errors.Address ? errors.Address.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="country"
-                  control={control}
-                  sx={ClientStyles().dialogTextField}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      id="outlined-select-currency"
-                      sx={{ minWidth: "100%", mt: 2 }}
-                      select
-                      onChange={(value) => {
-                        handleCountryChange(value);
-                      }}
-                      label={"Country"}
-                    >
-                      {Object.values(items.countries).map((country) => (
-                        <MenuItem key={country.countryId} value={country.countryId}>
-                          {country.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
-                <Box sx={ClientStyles().errorMessage}>
-                  {!countryId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.country : ""}
-                </Box>
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="state"
-                  control={control}
-                  sx={ClientStyles().dialogTextField}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      id="outlined-select-currency"
-                      sx={{ minWidth: "100%", mt: 2 }}
-                      select
-                      label={"State"}
-                      onChange={(value) => {
-                        handleStateChange(value);
-                      }}
-                    >
-                      {Object.values(listStates).map((state) => (
-                        <MenuItem key={state.stateId} value={state.stateId}>
-                          {state.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
-                <Box sx={ClientStyles().errorMessage}>
-                  {!stateId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.state : ""}
-                </Box>
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="city"
-                  control={control}
-                  sx={ClientStyles().dialogTextField}
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      id="outlined-select-currency"
-                      sx={{ minWidth: "100%", mt: 2 }}
-                      select
-                      label={"City"}
-                      onChange={(value) => {
-                        handleCityChange(value);
-                      }}
-                    >
-                      {Object.values(listCities).map((city) => (
-                        <MenuItem key={city.cityId} value={city.cityId}>
-                          {city.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  )}
-                />
-                <Box sx={ClientStyles().errorMessage}>
-                  {!citiesId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.city : ""}
-                </Box>
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="Zip"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.zip,
-                    maxLength: { value: 15, message: ADD_CLIENT_TYPE_VALIDATION.maxZipPattern }
-                  }}
-                  defaultValue=""
-                  render={({ field }) => (
-                    <TextField
-                      {...field}
-                      label="Zip"
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      error={!!errors.Zip}
-                      helperText={errors.Zip ? errors.Zip.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="phone"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.phoneNumber,
-                    pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
-                  }}
-                  defaultValue=""
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <TextField
-                      label={locales[language].PHONE_NUMBER}
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      onChange={(e) => {
-                        onChange(e);
-                        handlePhoneChange(e);
-                      }}
-                      error={!!errors.phone}
-                      helperText={errors.phone ? errors.phone.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={3}>
-                <Controller
-                  name="alternatePhone"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.alternetPhoneNumber,
-                    pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
-                  }}
-                  defaultValue=""
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <TextField
-                      label={locales[language].ALTERNATE_PHONE}
-                      variant="outlined"
-                      fullWidth
-                      margin="normal"
-                      onChange={(e) => {
-                        onChange(e);
-                        handleAlterPhoneChange(e);
-                      }}
-                      error={!!errors.alternatePhone}
-                      helperText={
-                        errors.alternatePhone ? (
-                          errors.alternatePhone.message
-                        ) : toggltPhone ? (
-                          <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSamePhone}</Box>
-                        ) : null
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={6}>
+                  <Controller
+                    name="last_name"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.lastName,
+                      pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.lastNamePattern },
+                      minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minLastNamePattern },
+                      maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxLastNamePattern }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Last Name"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.last_name}
+                        helperText={errors.last_name ? errors.last_name.message : null}
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={6}>
+                  <Controller
+                    name="default_location"
+                    control={control}
+                    render={({ field: { onChange, value }, fieldState: { errors } }) => (
+                      <TextField
+                        id="outlined-select-currency"
+                        sx={{ minWidth: "100%", mt: 2 }}
+                        onChange={(value) => {
+                          handleLocationChange(value);
+                        }}
+                        select
+                        label={"default_location"}
+                      >
+                        {locationItems &&
+                          locationItems.locations.map((option) => (
+                            <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
+                              {option.name}
+                            </MenuItem>
+                          ))}
+                      </TextField>
+                    )}
+                  />
+                  <Box sx={ClientStyles().errorMessage}>
+                    {!location && addClicked ? ADD_CLIENT_TYPE_VALIDATION.defaultLocation : ""}
+                  </Box>
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="Gender"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.Gender
+                    }}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        id="outlined-select-currency"
+                        sx={{ minWidth: "100%", mt: 2 }}
+                        select
+                        error={!!errors.Gender}
+                        label={locales[language].GENDER}
+                        helperText={errors.Gender ? errors.Gender.message : null}
+                      >
+                        {genders &&
+                          genders.map((option) => (
+                            <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                              {option.label}
+                            </MenuItem>
+                          ))}
+                      </TextField>
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name={"birthDate"}
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <DatePicker
+                          label="Birth Date"
+                          sx={ClientStyles().datepickerStyle}
+                          maxDate={new Date()}
+                          onChange={(event) => {
+                            onChange(event);
+                          }}
+                          inputProps={{ min: 0, style: { textAlign: "center" } }}
+                          renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
+                        />
+                        <Box sx={ClientStyles().errorMessage}>
+                          {errors.birthDate && ADD_CLIENT_TYPE_VALIDATION.birthDate}
+                        </Box>
+                      </LocalizationProvider>
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={12}>
+                  <Controller
+                    name="Address"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.address
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Address"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.Address}
+                        helperText={errors.Address ? errors.Address.message : null}
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="country"
+                    control={control}
+                    sx={ClientStyles().dialogTextField}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        id="outlined-select-currency"
+                        sx={{ minWidth: "100%", mt: 2 }}
+                        select
+                        onChange={(value) => {
+                          handleCountryChange(value);
+                        }}
+                        label={"Country"}
+                      >
+                        {Object.values(items.countries).map((country) => (
+                          <MenuItem key={country.countryId} value={country.countryId}>
+                            {country.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                  <Box sx={ClientStyles().errorMessage}>
+                    {!countryId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.country : ""}
+                  </Box>
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="state"
+                    control={control}
+                    sx={ClientStyles().dialogTextField}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        id="outlined-select-currency"
+                        sx={{ minWidth: "100%", mt: 2 }}
+                        select
+                        label={"State"}
+                        onChange={(value) => {
+                          handleStateChange(value);
+                        }}
+                      >
+                        {Object.values(listStates).map((state) => (
+                          <MenuItem key={state.stateId} value={state.stateId}>
+                            {state.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                  <Box sx={ClientStyles().errorMessage}>
+                    {!stateId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.state : ""}
+                  </Box>
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="city"
+                    control={control}
+                    sx={ClientStyles().dialogTextField}
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        id="outlined-select-currency"
+                        sx={{ minWidth: "100%", mt: 2 }}
+                        select
+                        label={"City"}
+                        onChange={(value) => {
+                          handleCityChange(value);
+                        }}
+                      >
+                        {Object.values(listCities).map((city) => (
+                          <MenuItem key={city.cityId} value={city.cityId}>
+                            {city.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    )}
+                  />
+                  <Box sx={ClientStyles().errorMessage}>
+                    {!citiesId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.city : ""}
+                  </Box>
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="Zip"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.zip,
+                      maxLength: { value: 15, message: ADD_CLIENT_TYPE_VALIDATION.maxZipPattern }
+                    }}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <TextField
+                        {...field}
+                        label="Zip"
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        error={!!errors.Zip}
+                        helperText={errors.Zip ? errors.Zip.message : null}
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="phone"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.phoneNumber,
+                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
+                    }}
+                    defaultValue=""
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <TextField
+                        label={locales[language].PHONE_NUMBER}
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        onChange={(e) => {
+                          onChange(e);
+                          handlePhoneChange(e);
+                        }}
+                        error={!!errors.phone}
+                        helperText={errors.phone ? errors.phone.message : null}
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={3}>
+                  <Controller
+                    name="alternatePhone"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.alternetPhoneNumber,
+                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
+                    }}
+                    defaultValue=""
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <TextField
+                        label={locales[language].ALTERNATE_PHONE}
+                        variant="outlined"
+                        fullWidth
+                        margin="normal"
+                        onChange={(e) => {
+                          onChange(e);
+                          handleAlterPhoneChange(e);
+                        }}
+                        error={!!errors.alternatePhone}
+                        helperText={
+                          errors.alternatePhone ? (
+                            errors.alternatePhone.message
+                          ) : toggltPhone ? (
+                            <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSamePhone}</Box>
+                          ) : null
+                        }
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={6}>
+                  <Controller
+                    name="email"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.email,
+                      pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
+                    }}
+                    defaultValue=""
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <TextField
+                        variant="outlined"
+                        margin="normal"
+                        fullWidth
+                        label="Email Address"
+                        autoComplete="email"
+                        autoFocus
+                        onChange={(e) => {
+                          onChange(e);
+                          handleEmailChange(e);
+                        }}
+                        value={value}
+                        error={!!errors.email}
+                        helperText={errors.email ? errors.email.message : null}
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+                <Grid item lg={6}>
+                  <Controller
+                    name="alternateEmail"
+                    control={control}
+                    rules={{
+                      required: ADD_CLIENT_TYPE_VALIDATION.alternateEmail,
+                      pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
+                    }}
+                    defaultValue=""
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <TextField
+                        variant="outlined"
+                        margin="normal"
+                        fullWidth
+                        label="Alternet Email Address"
+                        autoComplete="email"
+                        autoFocus
+                        onChange={(e) => {
+                          onChange(e);
+                          handleAlterEmailChange(e);
+                        }}
+                        value={value}
+                        error={!!errors.alternateEmail}
+                        helperText={
+                          errors.alternateEmail ? (
+                            errors.alternateEmail.message
+                          ) : toggltEmail ? (
+                            <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSameEmail}</Box>
+                          ) : null
+                        }
+                        sx={ClientStyles().dialogTextField}
+                      />
+                    )}
+                  />
+                </Grid>
+
+                <Grid item lg={6} sx={{ textAlign: "end" }}>
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    onClick={() => setaddClicked(true)}
+                    sx={{
+                      bgcolor: (theme) => theme.palette.button.main,
+                      color: (theme) => theme.palette.button.contrastText,
+                      "&:hover": {
+                        bgcolor: (theme) => theme.palette.button.main
                       }
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
+                    }}
+                  >
+                    Add New Client
+                  </Button>
+                </Grid>
               </Grid>
-              <Grid item lg={6}>
-                <Controller
-                  name="email"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.email,
-                    pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
-                  }}
-                  defaultValue=""
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <TextField
-                      variant="outlined"
-                      margin="normal"
-                      fullWidth
-                      label="Email Address"
-                      autoComplete="email"
-                      autoFocus
-                      onChange={(e) => {
-                        onChange(e);
-                        handleEmailChange(e);
-                      }}
-                      value={value}
-                      error={!!errors.email}
-                      helperText={errors.email ? errors.email.message : null}
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={6}>
-                <Controller
-                  name="alternateEmail"
-                  control={control}
-                  rules={{
-                    required: ADD_CLIENT_TYPE_VALIDATION.alternateEmail,
-                    pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
-                  }}
-                  defaultValue=""
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <TextField
-                      variant="outlined"
-                      margin="normal"
-                      fullWidth
-                      label="Alternet Email Address"
-                      autoComplete="email"
-                      autoFocus
-                      onChange={(e) => {
-                        onChange(e);
-                        handleAlterEmailChange(e);
-                      }}
-                      value={value}
-                      error={!!errors.alternateEmail}
-                      helperText={
-                        errors.alternateEmail ? (
-                          errors.alternateEmail.message
-                        ) : toggltEmail ? (
-                          <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSameEmail}</Box>
-                        ) : null
-                      }
-                      sx={ClientStyles().dialogTextField}
-                    />
-                  )}
-                />
-              </Grid>
-              <Grid item lg={3}></Grid>
-              <Grid item lg={3}>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  onClick={() => setaddClicked(true)}
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                >
-                  Add New Client
-                </Button>
-              </Grid>
-            </Grid>
+            </Box>
           </Box>
         </Paper>
       </form>

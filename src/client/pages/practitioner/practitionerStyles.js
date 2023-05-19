@@ -83,20 +83,17 @@ export const styleData = {
     height: "55px",
     marginRight: "10px"
   },
-  listStyle: { marginLeft: "8px", width: "320px" },
+  listStyle: {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
+  },
   listItem: {
     borderColor: (theme) => theme.palette.button.main,
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main
   },
-  listItemButton: {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    "&:hover": {
-      cursor: "pointer",
-      color: (theme) => theme.palette.dark.main,
-      backgroundColor: "transparent"
-    }
-  },
+
   profileTabBox: {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     boxSizing: "border-box",

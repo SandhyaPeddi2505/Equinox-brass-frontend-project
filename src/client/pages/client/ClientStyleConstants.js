@@ -20,7 +20,9 @@ const ClientStyles = () => {
   const noteButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
-    marginBottom: "12px",
+    marginLeft: "190px",
+    marginTop: "40px",
+    marginBottom: "30px",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -221,7 +223,7 @@ const ClientStyles = () => {
   };
   const userHeaderBoxContentEdit = {
     justifyContent: "start"
-  }
+  };
   const profileImageStyle = {
     width: "65px",
     marginRight: "12px"
@@ -263,9 +265,8 @@ const ClientStyles = () => {
   };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
-  const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
-  const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = { width: "100%" };
   const cardTitle = { fontWeight: "600", fontSize: "15px" };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
@@ -282,6 +283,23 @@ const ClientStyles = () => {
   const homeIcon = { height: "25px", width: "25px", marginLeft: "2px", paddingBottom: 7 };
 
   const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
+  const addNotesTitle = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const addNotesDesc = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "18px",
+    marginLeft: "24px",
+    marginBottom: "18px"
+  };
+  const notesDialogBox = { width: "520px", margin: "auto" };
+  const radioLabel = {
+    fontWeight: "700",
+    fontSize: "13px",
+    marginBottom: "5px",
+    color: (theme) => theme.palette.header.groupText
+  };
+
   return {
     clientPaper,
     listItemParentBox,
@@ -315,7 +333,7 @@ const ClientStyles = () => {
     tableHead,
     tableBody,
     dialogBox,
-    dialogPaper,
+
     dialogTitle,
     dialogTextField,
     dialogBoxMaxWidth,
@@ -335,7 +353,11 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
-    userHeaderBoxContentEdit
+    userHeaderBoxContentEdit,
+    addNotesTitle,
+    addNotesDesc,
+    notesDialogBox,
+    radioLabel
   };
 };
 

@@ -222,42 +222,50 @@ const PractitionerEdit = () => {
                 sx={{
                   display: "flex",
                   justifyContent: "space-between",
-                  paddingBottom: "12px",
-                  marginTop: "15px",
-                  marginRight: "20px",
-                  marginLeft: "20px"
+                  margin: "24px"
                 }}
               >
                 <Typography
-                  variant="h6"
                   sx={{
                     color: (theme) => theme.palette.header.contrastText,
-                    fontWeight: "bold",
-                    paddingLeft: "12px"
+                    fontWeight: "700"
                   }}
                 >
                   {locales[language].LOCATIONS}
                 </Typography>
-                <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
+                <Typography
+                  sx={{ color: (theme) => theme.palette.secondary.grey, fontWeight: "400", fontSize: "12px" }}
+                >
+                  {technicianDetails?.locations?.length || 0}
+                </Typography>
               </Box>
-              <TextField
-                size="small"
-                sx={{ mt: 1, ml: 4, width: "280px" }}
-                label={locales[language].SEARCH_LOCATIONS}
-                onChange={searchValue}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end" sx={{ size: "2px" }}>
-                      <AttachMoneyIcon />
-                    </InputAdornment>
-                  )
+
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginLeft: "24px",
+                  marginRight: "24px"
                 }}
-              />
+              >
+                <TextField
+                  label={locales[language].SEARCH_LOCATIONS}
+                  onChange={searchValue}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end" sx={{ size: "2px" }}>
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                />
+              </Box>
             </List>
             <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem sx={styleData.listItem}>
+                  <ListItem>
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
@@ -265,7 +273,6 @@ const PractitionerEdit = () => {
                       disableFocusRipple
                       selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
-                      sx={styleData.listItemButton}
                     >
                       {loc.locationName}
                     </ListItemButton>
