@@ -188,7 +188,7 @@ const ClientTable = (props) => {
       });
 
   }
-  
+
   const onPageChange = (model) => {
     const search = searchValue ? searchValue : '*';
     const pageSize = model.pageSize;
