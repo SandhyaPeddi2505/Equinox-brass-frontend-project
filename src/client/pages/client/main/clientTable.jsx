@@ -1,6 +1,5 @@
 import React, { useState, lazy, useEffect } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-// import Pagination from '@mui/material/Pagination';
 import { Box, Chip, Typography, TextField, InputAdornment } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -283,7 +282,6 @@ const ClientTable = (props) => {
           />
         )}
       </Box>
-      {/* <Pagination sx={{ marginLeft: "680px", marginTop: "32px" }} count={totalPages} showFirstButton showLastButton page={currentPage} onChange={handlePaginationChange} /> */}
     </>
   )
 };
