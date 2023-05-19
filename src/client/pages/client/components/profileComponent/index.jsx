@@ -4,15 +4,13 @@ import { Controller, useForm } from "react-hook-form";
 
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
-import { getDateTime, getDateUtc } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ImageUploadDialog from "./fileUploadDialog";
+import { masterList } from "@redux/slices/master.slice";
 import MenuItem from "@mui/material/MenuItem";
-import ServiceStyles from "../../ClientStyleConstants";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import EditAction from "@assets/images/svg/editAction.svg";
@@ -25,6 +23,7 @@ import { showSnackBar } from "@redux/slices/global";
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
+const CountryAndState = lazy(() => import("./countryAndState"));
 
 export default function profile() {
   const { clientId } = useParams();
@@ -41,6 +40,24 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+  useEffect(() => {
+    if (localStorage.getItem("app_meta") === null) {
+      dispatch(masterList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta", JSON.stringify(response));
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  }, []);
 
   const formValues = {
     profileImage: personalDetails.profileImage,
@@ -264,7 +281,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -286,7 +303,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -337,7 +354,7 @@ export default function profile() {
                     select
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value.toLowerCase())}
+                    value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
                   >
                     {genders &&
@@ -371,69 +388,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="country"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].COUNTRY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.country}
-                    helperText={errors.country ? errors.country.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="state"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].STATE}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.state}
-                    helperText={errors.state ? errors.state.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="city"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].CITY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.city}
-                    helperText={errors.city ? errors.city.message : null}
-                  />
-                )}
-              />
-            </Grid>
+            <CountryAndState control={control} errors={errors} personalDetails={personalDetails} />
             <Grid item lg={3}>
               <Controller
                 name="zipCode"

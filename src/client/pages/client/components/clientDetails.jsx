@@ -9,13 +9,14 @@ import Profile from "./profileComponent/index";
 import Notes from "./../main/notes";
 import { REDUX_KEYS } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
+import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
-import { locales } from "@translations";
+
 const Client = (props) => {
   const clientId = "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);

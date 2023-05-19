@@ -87,21 +87,24 @@ const SelectUnselectText = ({
                 />
               );
             })}
-
-          <Chip
-            label={assignButtonText}
-            variant="outlined"
-            deleteIcon={
-              formChipsState ? (
-                <RemoveCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
-              ) : (
-                <AddCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
-              )
-            }
-            onClick={handleClick}
-            onDelete={handleClick}
-            sx={CommonStyleConstants().chipAssignButton}
-          />
+          {!formChipsState ? (
+            <Chip
+              label={assignButtonText}
+              variant="outlined"
+              deleteIcon={
+                formChipsState ? (
+                  <RemoveCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
+                ) : (
+                  <AddCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
+                )
+              }
+              onClick={handleClick}
+              onDelete={handleClick}
+              sx={CommonStyleConstants().chipAssignButton}
+            />
+          ) : (
+            ""
+          )}
         </Box>
       )}
 
