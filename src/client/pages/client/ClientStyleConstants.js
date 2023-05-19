@@ -246,7 +246,11 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.success.vividCyan,
     border: 1,
     borderColor: (theme) => theme.palette.success.vividCyan,
-    width: "130px"
+    width: "130px",
+    height: "100%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
   };
   const userHeaderBoxContent = {
     display: "flex",
