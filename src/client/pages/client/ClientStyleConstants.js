@@ -5,7 +5,36 @@ const ClientStyles = () => {
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
   const dialogBoxMaxWidth = "lg";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
-
+  const collapseTableTitle = {
+    color: (theme) => theme.palette.dark.titleColor,
+    fontWeight: "600",
+    fontSize: "15px"
+  };
+  const collapseTableBody = {
+    color: (theme) => theme.palette.info.greyText,
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const collapseTableBodyData = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseBold = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "700",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseTotal = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "600",
+    fontSize: "16px"
+  };
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -206,7 +235,11 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.warning.orangeDelight,
     border: 1,
     borderColor: (theme) => theme.palette.warning.orangeDelight,
-    width: "130px"
+    width: "130px",
+    height: "100%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -264,13 +297,33 @@ const ClientStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const profileChipNonMember = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const profileChipExpired = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
   const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
   const dialogTextField = { width: "100%" };
-  const cardTitle = { fontWeight: "600", fontSize: "15px" };
+  const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
   const preferencesDataLabel = {
     color: (theme) => theme.palette.secondary.grey,
@@ -284,6 +337,25 @@ const ClientStyles = () => {
   };
   const homeIcon = { height: "25px", width: "25px", marginLeft: "2px", paddingBottom: 7 };
 
+  const activeServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px",
+    marginRight: "8px",
+    color: "#545454",
+    bgcolor: (theme) => theme.palette.button.active
+  };
+
+  const deactiveServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.button.active,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+
   const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
   return {
     clientPaper,
@@ -292,6 +364,12 @@ const ClientStyles = () => {
     serviceListHeaderCountBadge,
     serviceList,
     serviceAutoComplete,
+    collapseTableTitle,
+    collapseTableBody,
+    collapseTableBodyData,
+    collapseTablePurchaseBold,
+    collapseTablePurchaseText,
+    collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
     noteButton,
@@ -338,7 +416,11 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
-    userHeaderBoxContentEdit
+    activeServiceGroup,
+    deactiveServiceGroup,
+    userHeaderBoxContentEdit,
+    profileChipNonMember,
+    profileChipExpired
   };
 };
 

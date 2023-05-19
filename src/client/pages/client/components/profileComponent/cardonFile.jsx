@@ -4,9 +4,20 @@ import ClientStyles from "../../ClientStyleConstants";
 import { instanceOf } from "prop-types";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { CARD_TYPES } from "@config/app-config";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import { withCookies, Cookies } from "react-cookie";
 import visaIcon from "@assets/images/svg/visa.svg";
+import amexIcon from "@assets/images/svg/AmericanExpress.svg";
+import masterIcon from "@assets/images/svg/Mastercard.svg";
+import discoverIcon from "@assets/images/svg/Discover.svg";
+const cardIcon = (type) => {
+  if (type === CARD_TYPES.VISA) return <img src={visaIcon} />;
+  else if (type === CARD_TYPES.MASTER) return <img src={masterIcon} />;
+  else if (type === CARD_TYPES.DISCOVER) return <img src={discoverIcon} />;
+  else if (type === CARD_TYPES.AMEX) return <img src={amexIcon} />;
+};
+
 function cardonFile(props) {
   const [isCardSelected, setCardSelected] = useState(null);
   const propTypes = {
@@ -117,7 +128,7 @@ function cardonFile(props) {
                       {card.cardNumber}
                     </Typography>
                   </Box>
-                  <img src={visaIcon} />
+                  {cardIcon(card.cardType)}
                 </Box>
               </Grid>
             ))}

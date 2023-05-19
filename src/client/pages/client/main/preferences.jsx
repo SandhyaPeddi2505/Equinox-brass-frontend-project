@@ -1,8 +1,8 @@
 import { Box, Button, Grid, IconButton, Paper, Typography } from "@mui/material";
 
 import ClientStyles from "../ClientStyleConstants";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
 import HomeIcon from "@assets/images/svg/homeIcon.svg";
 import React from "react";
 
@@ -33,12 +33,8 @@ export default function preferences() {
                   <img src={HomeIcon} style={ClientStyles().homeIcon} />
                 </Box>
                 <Box sx={{ mt: 1 }}>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
+                  <img src={EditAction} />
+                  <img src={DeleteAction} />
                 </Box>
               </Box>
 
@@ -79,12 +75,8 @@ export default function preferences() {
                   <Typography sx={ClientStyles().cardTitle}>Princeton</Typography>
                 </Box>
                 <Box sx={{ mt: 1 }}>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
+                  <img src={EditAction} />
+                  <img src={DeleteAction} />
                 </Box>
               </Box>
 
@@ -125,12 +117,8 @@ export default function preferences() {
                   <Typography sx={ClientStyles().cardTitle}>Highland Park</Typography>
                 </Box>
                 <Box sx={{ mt: 1 }}>
-                  <IconButton color="secondary" aria-label="edit">
-                    <EditOutlinedIcon />
-                  </IconButton>
-                  <IconButton color="secondary" aria-label="edit">
-                    <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
-                  </IconButton>
+                  <img src={EditAction} />
+                  <img src={DeleteAction} />
                 </Box>
               </Box>
 
