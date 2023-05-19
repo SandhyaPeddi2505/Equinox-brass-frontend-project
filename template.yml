@@ -141,6 +141,9 @@ Resources:
       Memory: !FindInMap ['Environments', !Ref EnvironmentParameter, 'Memory']
   Service:
     Type: AWS::ECS::Service
+    DependsOn:
+      - LoadBalancer
+      - LoadBalancerListener    
     Properties:
       Cluster: !ImportValue SpaEcsClusterName
       TaskDefinition: !Ref TaskDefinition
