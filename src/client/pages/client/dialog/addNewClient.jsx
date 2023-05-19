@@ -12,14 +12,13 @@ import {
   Paper,
   TextField,
   Typography,
-  DialogContent, DialogContentText, DialogActions 
+  DialogContent, DialogContentText, DialogActions
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
-
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
@@ -135,7 +134,6 @@ function SimpleDialog(props) {
   }, []);
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
-  const locationItems = JSON.parse(localStorage.getItem("app_meta_location"));
   const onSubmit = (data) => {
     setaddClicked(true);
     const AddNewClientObj = {
@@ -173,7 +171,7 @@ function SimpleDialog(props) {
     handleClose();
   };
 
-  const okayClickHandler=()=>{
+  const okayClickHandler = () => {
     setOpenSuccessDialog(false)
   }
 
@@ -197,16 +195,16 @@ function SimpleDialog(props) {
                     name="first_name"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.firstName,
-                      pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.firstNamePattern },
-                      minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minFirstNamePattern },
-                      maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxFirstNamePattern }
+                      required: locales[language].FIRSTNAME,
+                      pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
+                      minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
+                      maxLength: { value: 20, message: locales[language].MAXFIRSTNAMEPATTERN }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="First Name"
+                        label={locales[language].FIRSTNAME}
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -222,16 +220,16 @@ function SimpleDialog(props) {
                     name="last_name"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.lastName,
-                      pattern: { value: REGEX.ALPHABATES, message: ADD_CLIENT_TYPE_VALIDATION.lastNamePattern },
-                      minLength: { value: 3, message: ADD_CLIENT_TYPE_VALIDATION.minLastNamePattern },
-                      maxLength: { value: 20, message: ADD_CLIENT_TYPE_VALIDATION.maxLastNamePattern }
+                      required: locales[language].LASTNAME,
+                      pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
+                      minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
+                      maxLength: { value: 20, message: locales[language].MAXLASTNAMEPATTERN }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Last Name"
+                        label={locales[language].LAST_NAME}
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -254,10 +252,10 @@ function SimpleDialog(props) {
                           handleLocationChange(value);
                         }}
                         select
-                        label={"default_location"}
+                        label={locales[language].DEFAULT_LOCATION}
                       >
-                        {locationItems &&
-                          locationItems.locations.map((option) => (
+                        {items.locations &&
+                          items.locations.map((option) => (
                             <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
                               {option.name}
                             </MenuItem>
@@ -266,7 +264,7 @@ function SimpleDialog(props) {
                     )}
                   />
                   <Box sx={ClientStyles().errorMessage}>
-                    {!location && addClicked ? ADD_CLIENT_TYPE_VALIDATION.defaultLocation : ""}
+                    {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
                   </Box>
                 </Grid>
                 <Grid item lg={3}>
@@ -274,7 +272,7 @@ function SimpleDialog(props) {
                     name="Gender"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.Gender
+                      required: locales[language].GENDERREQUIRED
                     }}
                     render={({ field }) => (
                       <TextField
@@ -304,7 +302,7 @@ function SimpleDialog(props) {
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker
-                          label="Birth Date"
+                          label={locales[language].DOB}
                           sx={ClientStyles().datepickerStyle}
                           maxDate={new Date()}
                           onChange={(event) => {
@@ -314,7 +312,7 @@ function SimpleDialog(props) {
                           renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
                         />
                         <Box sx={ClientStyles().errorMessage}>
-                          {errors.birthDate && ADD_CLIENT_TYPE_VALIDATION.birthDate}
+                          {errors.birthDate && locales[language].BIRTHDATE}
                         </Box>
                       </LocalizationProvider>
                     )}
@@ -325,13 +323,13 @@ function SimpleDialog(props) {
                     name="Address"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.address
+                      required: locales[language].ADDRESSREQUIRED
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Address"
+                        label={locales[language].ADDRESS}
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -356,8 +354,7 @@ function SimpleDialog(props) {
                         onChange={(value) => {
                           handleCountryChange(value);
                         }}
-                        label={"Country"}
-                      >
+                        label={locales[language].COUNTRY}                      >
                         {Object.values(items.countries).map((country) => (
                           <MenuItem key={country.countryId} value={country.countryId}>
                             {country.name}
@@ -367,12 +364,12 @@ function SimpleDialog(props) {
                     )}
                   />
                   <Box sx={ClientStyles().errorMessage}>
-                    {!countryId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.country : ""}
+                    {!countryId && addClicked ? locales[language].COUNTRYREQUIRED : ""}
                   </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
-                    name="state"
+                     name="state"
                     control={control}
                     sx={ClientStyles().dialogTextField}
                     render={({ field }) => (
@@ -381,7 +378,7 @@ function SimpleDialog(props) {
                         id="outlined-select-currency"
                         sx={{ minWidth: "100%", mt: 2 }}
                         select
-                        label={"State"}
+                        label={locales[language].STATE}
                         onChange={(value) => {
                           handleStateChange(value);
                         }}
@@ -395,7 +392,7 @@ function SimpleDialog(props) {
                     )}
                   />
                   <Box sx={ClientStyles().errorMessage}>
-                    {!stateId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.state : ""}
+                    {!stateId && addClicked ? locales[language].STATEREQUIRED : ""}
                   </Box>
                 </Grid>
                 <Grid item lg={3}>
@@ -409,7 +406,7 @@ function SimpleDialog(props) {
                         id="outlined-select-currency"
                         sx={{ minWidth: "100%", mt: 2 }}
                         select
-                        label={"City"}
+                        label={locales[language].CITY}
                         onChange={(value) => {
                           handleCityChange(value);
                         }}
@@ -423,7 +420,7 @@ function SimpleDialog(props) {
                     )}
                   />
                   <Box sx={ClientStyles().errorMessage}>
-                    {!citiesId && addClicked ? ADD_CLIENT_TYPE_VALIDATION.city : ""}
+                    {!citiesId && addClicked ? locales[language].CITYREQUIRED : ""}
                   </Box>
                 </Grid>
                 <Grid item lg={3}>
@@ -431,14 +428,14 @@ function SimpleDialog(props) {
                     name="Zip"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.zip,
-                      maxLength: { value: 15, message: ADD_CLIENT_TYPE_VALIDATION.maxZipPattern }
+                      required: locales[language].ZIPREQUIRED,
+                      maxLength: { value: 15, message: locales[language].MAXZIPPATTERN }
                     }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
                         {...field}
-                        label="Zip"
+                        label={locales[language].ZIP}
                         variant="outlined"
                         fullWidth
                         margin="normal"
@@ -454,8 +451,8 @@ function SimpleDialog(props) {
                     name="phone"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.phoneNumber,
-                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
+                      required: locales[language].PHONENUMBER,
+                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                     }}
                     defaultValue=""
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -480,8 +477,8 @@ function SimpleDialog(props) {
                     name="alternatePhone"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.alternetPhoneNumber,
-                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: ADD_CLIENT_TYPE_VALIDATION.validPhoneNumber }
+                      required: locales[language].ALTERNATEPHONENUMBER,
+                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                     }}
                     defaultValue=""
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -499,7 +496,7 @@ function SimpleDialog(props) {
                           errors.alternatePhone ? (
                             errors.alternatePhone.message
                           ) : toggltPhone ? (
-                            <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSamePhone}</Box>
+                            <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEPHONE}</Box>
                           ) : null
                         }
                         sx={ClientStyles().dialogTextField}
@@ -512,8 +509,8 @@ function SimpleDialog(props) {
                     name="email"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.email,
-                      pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
+                      required: locales[language].EMAILREQUIRED,
+                      pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
                     }}
                     defaultValue=""
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -521,7 +518,7 @@ function SimpleDialog(props) {
                         variant="outlined"
                         margin="normal"
                         fullWidth
-                        label="Email Address"
+                        label={locales[language].EMAIL}
                         autoComplete="email"
                         autoFocus
                         onChange={(e) => {
@@ -541,8 +538,8 @@ function SimpleDialog(props) {
                     name="alternateEmail"
                     control={control}
                     rules={{
-                      required: ADD_CLIENT_TYPE_VALIDATION.alternateEmail,
-                      pattern: { value: REGEX.EMAILVALID, message: ADD_CLIENT_TYPE_VALIDATION.emailPattern }
+                      required: locales[language].ALTERNETEMAIL,
+                      pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
                     }}
                     defaultValue=""
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -550,7 +547,7 @@ function SimpleDialog(props) {
                         variant="outlined"
                         margin="normal"
                         fullWidth
-                        label="Alternet Email Address"
+                        label={locales[language].ALTERNATE_EMAIL}
                         autoComplete="email"
                         autoFocus
                         onChange={(e) => {
@@ -563,7 +560,7 @@ function SimpleDialog(props) {
                           errors.alternateEmail ? (
                             errors.alternateEmail.message
                           ) : toggltEmail ? (
-                            <Box sx={ClientStyles().errorMessage}>{ADD_CLIENT_TYPE_VALIDATION.alternateSameEmail}</Box>
+                            <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEEMAIL}</Box>
                           ) : null
                         }
                         sx={ClientStyles().dialogTextField}
