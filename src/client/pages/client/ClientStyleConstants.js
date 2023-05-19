@@ -40,7 +40,7 @@ const ClientStyles = () => {
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-    padding: (theme) => theme.spacing(2, 2),
+    padding: (theme) => theme.spacing(3, 3),
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
