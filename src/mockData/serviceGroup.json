@@ -28,22 +28,8 @@
       "services": [
         {
           "id": 1,
-          "name": "BodyScrub#1",          
+          "name": "BodyScrub#1",
           "description": "BodyScrub Description"
-        }
-      ]
-    },
-    {
-      "name": "meditation",
-      "description": "meditation",
-      "iconUrl": "specialitiesIcon",
-      "isActive": true,
-      "id": 5,
-      "services": [
-        {
-          "id": 1,
-          "name": "BodyScrub#2",          
-          "description": "BodyScrub#2 Description"
         }
       ]
     }
