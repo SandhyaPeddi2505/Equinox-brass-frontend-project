@@ -45,8 +45,8 @@ export const styleData = {
     color: (theme) => theme.palette.grey[500]
   },
   dividerStyle: {
-    ml: 2,
-    mr: 2,
+    ml: 3,
+    mr: 3,
     mb: 2
   }
 };
