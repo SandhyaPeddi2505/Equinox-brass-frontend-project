@@ -173,7 +173,7 @@ const PractitionerEdit = () => {
           >
             <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
-                <ListItem onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -263,7 +263,7 @@ const PractitionerEdit = () => {
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id)}
+                      // selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                       sx={styleData.listItemButton}
                     >

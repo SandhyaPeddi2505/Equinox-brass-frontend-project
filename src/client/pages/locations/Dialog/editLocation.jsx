@@ -179,7 +179,9 @@ const EditLocation = ({ isOpen, onClose, data }) => {
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)}>
-              <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+              <DialogContent
+                sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, marginBottom: "8px" }}
+              >
                 <Grid container spacing={4} sx={{ marginBottom: "40px" }}>
                   <Grid item lg={6}>
                     <TextFieldInput
