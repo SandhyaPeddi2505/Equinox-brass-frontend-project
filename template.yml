@@ -21,6 +21,10 @@ Parameters:
     Description: The TCP Port the service binds to
     Type: String
     Default: 8080
+  AcmCertificateArn:
+    Description: The certificate mapping to LB
+    Type: String
+    Default: arn:aws:acm:us-east-1:730936496995:certificate/51e3f434-23b1-4cf6-93de-9dbcb7a65e09
 Mappings:
   # Define environment specific values here
   Environments:
@@ -276,7 +280,7 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::Listener
     Properties:
       Certificates:
-        - CertificateArn: ! ImportValue AcmCertificateArn
+        - CertificateArn: !Ref AcmCertificateArn
       DefaultActions:
         - Type: forward
           TargetGroupArn: !Ref DefaultTargetGroup
