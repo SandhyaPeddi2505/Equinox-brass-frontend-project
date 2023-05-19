@@ -40,7 +40,7 @@ const ClientStyles = () => {
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-    padding: (theme) => theme.spacing(2, 2),
+    padding: (theme) => theme.spacing(3, 3),
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
@@ -75,11 +75,7 @@ const ClientStyles = () => {
   };
 
   const datepickerStyle = {
-    paddingTop: "15px",
-    inlineSize: "195px",
-    width: "220",
-    marginRight: "12px",
-    svg: { color: "#8C71DF" }
+ width: "100%", mt: 2 
   };
   const parentBoxList = {
     width: "30%",
@@ -239,7 +235,8 @@ const ClientStyles = () => {
     height: "100%",
     fontWeight: "600",
     fontSize: "10px",
-    p: 0.3
+    p: 0.3,
+    mr: 2
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -250,7 +247,8 @@ const ClientStyles = () => {
     height: "100%",
     fontWeight: "600",
     fontSize: "10px",
-    p: 0.3
+    p: 0.3,
+    mr: 2
   };
   const userHeaderBoxContent = {
     display: "flex",

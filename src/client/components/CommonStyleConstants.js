@@ -23,17 +23,20 @@ const CommonStyleConstants = () => {
   const proceedButtons = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     },
-    m: 1
+    textTransform: "capitalize",
+    ml: 1
   };
   const backButtons = {
     color: (theme) => theme.palette.button.main,
     bgackgroundColor: (theme) => theme.palette.button.contrastText,
     border: 1,
+    padding: "8px 28px",
     borderColor: (theme) => theme.palette.button.main,
-    m: 1
+    textTransform: "capitalize"
   };
   const saveChangesButtonDiv = {
     justifyContent: "flex-end",
@@ -46,10 +49,11 @@ const CommonStyleConstants = () => {
   const saveChangesButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
-    },
-    m: 1
+    }
   };
 
   const cancelButton = {

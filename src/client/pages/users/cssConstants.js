@@ -3,11 +3,11 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  const dialogBoxWidth = {minWidth: 660};
+  const dialogBoxWidth = { minWidth: 660 };
   const dialogBoxMaxWidth = "lg";
-  const dialogBoxPaperProps = {sx: { minHeight: "80vh" }}
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const serviceManagerMidSection = { display: "flex", height: "650px" };
-  
+
   const servicePaper = {
     backgroundColor,
     height: "100%",
@@ -79,7 +79,9 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "100%"
+    width: "100%",
+    padding: "8px 28px",
+    textTransform: "capitalize"
   };
 
   const checkBoxRadioLabel = {
@@ -101,6 +103,8 @@ const ServiceStyles = () => {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     margin: "auto",
+    padding: "8px 28px",
+    textTransform: "capitalize",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -118,7 +122,7 @@ const ServiceStyles = () => {
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
-    borderColor:(theme) => theme.palette.button.active,
+    borderColor: (theme) => theme.palette.button.active,
     borderRadius: "4px",
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
@@ -132,8 +136,10 @@ const ServiceStyles = () => {
     bgcolor: (theme) => theme.palette.button.contrastText,
     color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px",
-    width: "220px"
-  }
+    width: "220px",
+    padding: "8px 28px",
+    textTransform: "capitalize"
+  };
 
   return {
     servicePaper,

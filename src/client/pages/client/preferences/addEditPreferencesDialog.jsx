@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Button, Container, Dialog, DialogContent, DialogContentText, DialogActions, Typography } from "@mui/material";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import dialogStyle from "../ClientStyleConstants";
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
@@ -58,7 +59,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   };
 
   const handleSubmitPreference = () => {
-
     let msgStr = "";
 
     if (!formSelected.location) {
@@ -148,13 +148,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
             <Button
               autoFocus
               onClick={() => setOperationDialog(!operationDialog)}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
+              sx={CommonStyleConstants().saveChangesButton}
             >
               {locales[language].DONE}
             </Button>

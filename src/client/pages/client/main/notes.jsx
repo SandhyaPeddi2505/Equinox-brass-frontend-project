@@ -1,7 +1,7 @@
 import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography } from "@mui/material";
 import React, { lazy, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import JEditor from "@components/RichEditor/JEditor";
 
@@ -18,7 +18,7 @@ const Notes = () => {
   return (
     <>
       <Box sx={ClientStyles().noteButtonSection}>
-        <Button autoFocus sx={ClientStyles().noteButton} onClick={() => handleDialogOpen()}>
+        <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
           + Add Notes
         </Button>
       </Box>

@@ -25,7 +25,9 @@ const CommonStyleConstants = () => {
       "&:hover": {
         bgcolor: (theme) => theme.palette.button.main
       },
-      m: 1
+      m: 1,
+      textTransform: "capitalize",
+      padding: "8px 28px"
     }
   };
 

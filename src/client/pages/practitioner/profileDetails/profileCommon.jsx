@@ -11,7 +11,7 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
     setProfileImage(null);
   };
   return (
-    <ListItem>
+    <ListItem sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
       <ListItemAvatar>
         {!technicianDetails.profileImage ? (
           <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -63,14 +63,16 @@ const profileCommon = (props) => {
   const { technicianDetails, setProfileImage, profileImage, isEditOpen } = props;
   return (
     <Box sx={{ display: "flex", gap: "25rem", marginBottom: "25px" }}>
-      <List sx={{ width: "100%", minWidth: 360, display: "flex" }}>
+      <List sx={{ width: "100%", minWidth: 360, display: "flex", paddingBottom: "0", paddingTop: "0" }}>
         {nameAndImageComponent(technicianDetails, setProfileImage, profileImage, isEditOpen, language)}
-        <ListItem sx={{ justifyContent: "end" }}>
+        <ListItem sx={{ justifyContent: "end", padding: "0" }}>
           <Button
             onClick={props.handleEdit}
             sx={{
               borderColor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.main
+              color: (theme) => theme.palette.button.main,
+              p: 0,
+              justifyContent: "end"
             }}
           >
             <img src={EditAction} />

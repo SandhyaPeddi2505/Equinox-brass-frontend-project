@@ -76,22 +76,6 @@ const Home = () => {
           );
         });
     }
-    dispatch(masterLocationList())
-      .unwrap()
-
-      .then((response) => {
-        localStorage.setItem("app_meta_location", JSON.stringify(response));
-      })
-
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: constants.error,
-            type: "error"
-          })
-        );
-      });
   }, []);
   return (
     <Grid container spacing={4}>
