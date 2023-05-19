@@ -12,13 +12,13 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
 
 import ClientStyles from "../ClientStyleConstants";
 import HomeAction from "@assets/images/svg/homeIcon.svg";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
 import { showSnackBar } from "@redux/slices/global";
 import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { locales } from "@translations";
@@ -125,7 +125,23 @@ export default function Preferences() {
                         <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
                       )}
                     </Box>
-                    <Box>
+                    <Box sx={{ mt: 1 }}>
+                      <img
+                        src={EditAction}
+                        onClick={() => {
+                          setFormEditMode(true);
+                          setPrefDialogState(true);
+                        }}
+                        style={{ marginRight: "16px" }}
+                      />
+                      <img
+                        src={DeleteAction}
+                        onClick={() =>
+                          setConfirmDeleteData({ id: preference.id, locationName: preference.locationName })
+                        }
+                      />
+                    </Box>
+                    {/* <Box>
                       <IconButton
                         color="secondary"
                         aria-label="edit"
@@ -145,11 +161,11 @@ export default function Preferences() {
                       >
                         <DeleteOutlinedIcon sx={{ color: (theme) => theme.palette.error.main }} />
                       </IconButton>
-                    </Box>
+                    </Box> */}
                   </Box>
 
                   <Divider></Divider>
-                  <Typography variant="body1" sx={{ marginTop: "24px" }}>
+                  <Typography variant="body1" mt={3} sx={ClientStyles().profileDataTitle}>
                     {locales[language].PRACTITIONER_PREFS}
                   </Typography>
                   {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
