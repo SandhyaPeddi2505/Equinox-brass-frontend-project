@@ -35,15 +35,35 @@ export const columnsData = (locales, language) => {
     {
       field: "employeeId",
       headerName: locales[language].EMPLOYEE_ID,
-      width: 200
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
     },
     {
       field: "technicianName",
       headerName: locales[language].NAME,
-      width: 200
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
     },
-    { field: "gender", headerName: locales[language].GENDER, width: 300 },
-    { field: "location", headerName: locales[language].LOCATION, width: 300 }
+    {
+      field: "gender",
+      headerName: locales[language].GENDER,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "location",
+      headerName: locales[language].LOCATION,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    }
   ];
 };
 

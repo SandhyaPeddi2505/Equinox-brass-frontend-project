@@ -17,7 +17,7 @@ const DataDetailsComponent = (props) => {
       <Box sx={{ backgroundColor: "#F5F9FF", minWidth: "1000" }}>
         <Box sx={{ ml: 3 }}>
           <Grid container spacing={2}>
-            <Grid item lg={8}>
+            <Grid item lg={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
               {servicepackage.services.map((data, index) => {
                 return (
                   <Box>
@@ -50,7 +50,14 @@ const DataDetailsComponent = (props) => {
                         <Typography sx={ClientStyles().collapseTableBodyData}>{data.totalDuration}</Typography>
                       </Grid>
                     </Grid>
-                    <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+                    <Divider
+                      sx={{
+                        visibility: servicepackage.services.length - 1 === index ? "hidden" : "visible",
+                        mt: 2,
+                        mb: 2,
+                        mr: 2
+                      }}
+                    ></Divider>
                   </Box>
                 );
               })}
@@ -94,6 +101,9 @@ const DataDetailsComponent = (props) => {
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.tax}</Typography>
+                      </Grid>
+                      <Grid item lg={12}>
+                        <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e", mr: 2 }}></Divider>
                       </Grid>
                       <Grid item lg={6}>
                         <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
