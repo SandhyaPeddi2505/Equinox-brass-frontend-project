@@ -59,12 +59,6 @@ export default function profile() {
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (Object.keys(detailsData).length === 0) {
-  //     dispatch(getClientDetails(clientId));
-  //   }
-  // }, []);
-
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -287,7 +281,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -309,7 +303,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
