@@ -7,50 +7,38 @@ import AppointmentHistoryTable from "@pages/client/components/clientHistory/appo
 import { useSelector, useDispatch } from "react-redux";
 import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { REDUX_KEYS } from "@config/app-config";
-// import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import { locales } from "@translations";
 
-// const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity"];
-const cell = ["Services", "Date & Time", "Location", "Total Amount", "Status"];
 
 export default function AppointmentHistory() {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const cell = [
+    locales[language].SERVICES,
+    locales[language].DATE_TIME,
+    locales[language].LOCATION,
+    locales[language].TOTAL_AMOUNT,
+    locales[language].STATUS
+  ];
+
   const dispatch = useDispatch();
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
-  console.log("appointmentHistoryData", appointmentHistoryData);
 
-  // const servicePackage = useSelector((state) => state.servicePackage.data.servicePackages);
-
-  // const [service, setServicePackages] = useState([]);
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    console.log("Amogh");
     dispatch(appointmentHistoryList());
   }, []);
-
-  // const appointmentHistorySearch = (e) => {
-  //   var packages = [];
-  //   appointmentHistoryData?.map((packageData) => {
-  //     packageData.services.map((serviceList) => {
-  //       if (serviceList.serviceName === e.target.value) {
-  //         packages.push(packageData);
-  //       }
-  //     });
-  //     if (packageData.servicePackageName === e.target.value) {
-  //       packages.push(packageData);
-  //     }
-  //   });
-  //   setServicePackages(packages);
-  // };
 
   const appointmentHistorySearch = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
-    if (searchVal === "") {
+    if (!searchVal) {
       setFilteredList(appointmentHistoryData.data);
       return;
     }
-    const filterBySearch = appointmentHistoryData.data?.filter((item) => {
+    const filterBySearch = appointmentHistoryData?.data?.filter((item) => {
       if (item.servicePackage.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
       } else if (item.location.toLowerCase().includes(searchVal.toLowerCase())) {
@@ -64,7 +52,8 @@ export default function AppointmentHistory() {
       return filteredList;
     } else if (searchedValue !== "" && filteredList.length < 1) {
       return [];
-    } else return appointmentHistoryData.data;
+    }
+    return appointmentHistoryData.data;
   };
 
   return (
@@ -73,7 +62,7 @@ export default function AppointmentHistory() {
         size="medium"
         onChange={appointmentHistorySearch}
         sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Service name, Location etc."
+        label={locales[language].SEARCH_APPOINTMENT_HISTORY}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -82,12 +71,7 @@ export default function AppointmentHistory() {
           )
         }}
       />
-      <AppointmentHistoryTable
-        cell={cell}
-        appointmentHistoryData={
-          appointmentTableList().length === 0 ? [...appointmentHistoryData.data] : [...appointmentTableList()]
-        }
-      />
+      <AppointmentHistoryTable cell={cell} appointmentHistoryData={appointmentTableList()} />
     </Box>
   );
 }

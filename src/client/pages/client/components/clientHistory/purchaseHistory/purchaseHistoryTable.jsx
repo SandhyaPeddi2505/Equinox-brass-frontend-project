@@ -1,7 +1,9 @@
 import * as React from "react";
 import PropTypes from "prop-types";
 import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
 import Collapse from "@mui/material/Collapse";
+import ClientStyles from "../../../ClientStyleConstants";
 import IconButton from "@mui/material/IconButton";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -31,13 +33,19 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.totalAmount}
+          ${row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.type}
+          {row.type === "servicePackage" ? (
+            <Chip label="SERVICE PACKAGE" sx={ClientStyles().servicePackage}></Chip>
+          ) : row.type === "product" ? (
+            <Chip label="PRODUCT" sx={ClientStyles().product}></Chip>
+          ) : (
+            <Chip label="SERVICE" sx={ClientStyles().service}></Chip>
+          )}
         </TableCell>
         <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
@@ -75,7 +83,8 @@ Row.propTypes = {
 };
 
 export default function PurchaseHistoryTable(props) {
-  const { cell, servicepackage } = props;
+  const { cell, purchaseHistoryData } = props;
+
   return (
     <Box>
       <TableContainer>
@@ -92,7 +101,7 @@ export default function PurchaseHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {servicepackage?.data?.map((row, index) => (
+            {purchaseHistoryData?.map((row, index) => (
               <Row key={index} row={row} />
             ))}
           </TableBody>

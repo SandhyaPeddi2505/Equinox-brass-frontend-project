@@ -17,9 +17,13 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 import AppointmentHistory from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistory.jsx";
 import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistory.jsx";
 export default function ClientHistory(props) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [open, setOpen] = React.useState(false);
   const [activeTab, setActiveTab] = useState(1);
   const handleChange = (event, newValue) => {
@@ -30,8 +34,8 @@ export default function ClientHistory(props) {
       <TabContext value={activeTab}>
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <TabList onChange={handleChange}>
-            <Tab label="Appointment History" value="1" />
-            <Tab label="Purchase History" value="2" />
+            <Tab label={locales[language].APPOINTMENT_HISTORY} value="1" />
+            <Tab label={locales[language].PURCHASE_HISTORY} value="2" />
           </TabList>
         </Box>
         <TabPanel value="1">

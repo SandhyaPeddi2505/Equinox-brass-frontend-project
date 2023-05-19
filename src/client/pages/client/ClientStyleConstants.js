@@ -201,6 +201,40 @@ const ClientStyles = () => {
     fontWeight: "500",
     fontSize: "12px"
   };
+  const product = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const service = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const servicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
   const serviceBalanceChip = {
     backgroundColor: "transparent",
     color: (theme) => theme.palette.warning.orangeDelight,
@@ -331,7 +365,10 @@ const ClientStyles = () => {
     profileTypography,
     profileChip,
     homeIcon,
-    errorMessage
+    errorMessage,
+    product,
+    service,
+    servicePackage
   };
 };
 

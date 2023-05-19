@@ -2,12 +2,12 @@
     {
       "servicePackage": "HydraFacial Deluxe",
       "dateAndTime": "08/05/2023",
-      "location": "Dallas",
+      "location": "Kolhapur",
       "totalAmount": "800",
-      "status": "COMPLETED",
+      "status": "Completed",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "HydraFacial ",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
@@ -23,7 +23,7 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }
@@ -33,7 +33,7 @@
       "dateAndTime": "08/05/2023",
       "location": "Dallas",
       "totalAmount": "800",
-      "status": "NO SHOW",
+      "status": "No Show",
       "serviceDetails": [
         {
           "serviceName": "Chiro Deluxe",
@@ -52,7 +52,7 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }
@@ -60,9 +60,9 @@
     {
       "servicePackage": "MSG",
       "dateAndTime": "08/05/2023",
-      "location": "Dallas",
+      "location": "Pune",
       "totalAmount": "800",
-      "status": "CANCLED",
+      "status": "Canceled",
       "serviceDetails": [
         {
           "serviceName": "MSG Deluxe",
@@ -81,7 +81,7 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }

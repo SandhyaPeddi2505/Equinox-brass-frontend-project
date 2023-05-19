@@ -14,7 +14,11 @@ import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
+import { locales } from "@translations";
 const Client = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
   const [activeTab, setActiveTab] = useState("1");
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -56,12 +60,12 @@ const Client = (props) => {
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={activeTab} onChange={handleChange}>
-                  <Tab label="Profile" value="1" />
-                  <Tab label="Preferences" value="2" />
-                  <Tab label="History" value="3" />
-                  <Tab label="Service Packages" value="4" />
-                  <Tab label="Intake Form" value="5" />
-                  <Tab label="Notes" value="6" />
+                  <Tab label={locales[language].PROFILE} value="1" />
+                  <Tab label={locales[language].PREFERENCES} value="2" />
+                  <Tab label={locales[language].HISTORY} value="3" />
+                  <Tab label={locales[language].SERVICE_PACKAGES} value="4" />
+                  <Tab label={locales[language].INTAKE_FORM} value="5" />
+                  <Tab label={locales[language].NOTES} value="6" />
                 </Tabs>
               </Box>
               <TabPanel value="1">

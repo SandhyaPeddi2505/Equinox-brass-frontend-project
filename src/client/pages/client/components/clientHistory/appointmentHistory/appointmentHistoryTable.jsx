@@ -11,6 +11,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
+import ClientStyles from "../../../ClientStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
@@ -32,30 +33,17 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.totalAmount}
+          ${row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          <Chip label={row.status} sx={ServiceStyles().serviceBalanceChip}></Chip>
+          {row.status === "Completed" ? (
+            <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
+          ) : row.status === "No Show" ? (
+            <Chip label="NO SHOW" sx={ClientStyles().nonMemberChip}></Chip>
+          ) : (
+            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+          )}
         </TableCell>
-        {/* <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
-          {row.servicePackageName}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.startDate}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.endDate}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.location}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.totalAmount}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.quantity}
-        </TableCell> */}
         <TableCell>
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
@@ -93,9 +81,7 @@ Row.propTypes = {
 
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
-  console.log("appointmentHistoryData", appointmentHistoryData);
-  console.log("appointmentHistoryData.data", appointmentHistoryData.data);
-
+  
   return (
     <Box>
       <TableContainer>
@@ -112,7 +98,7 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.data?.map((row, index) => (
+            {appointmentHistoryData?.map((row, index) => (
               <Row key={index} row={row} />
             ))}
           </TableBody>
