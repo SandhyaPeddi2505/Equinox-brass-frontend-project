@@ -57,7 +57,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
 
-            <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+            <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, marginBottom: "8px" }}>
               <Grid container spacing={2}>
                 <Grid item lg={4}>
                   <Typography sx={styleData.detailDataLable} name="name">
