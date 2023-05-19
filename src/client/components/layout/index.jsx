@@ -82,7 +82,7 @@ export default function BaseLayout({ children }) {
                   height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
                   backgroundColor: (theme) => theme.palette.background.default,
                   paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
-                  paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" }
+                  paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
                 }}
               >
                 {children}
