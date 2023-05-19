@@ -9,19 +9,18 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import ServiceStyles from "../../../../ClientStyleConstants";
+import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import PurchaseHistDetailsComponent from "./dataDetailsComponent";
+import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 
 function Row(props) {
-  console.log(props, "props");
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
   return (
     <React.Fragment>
-      <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+      <TableRow key={row.items} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
           {row.items}
         </TableCell>
@@ -30,6 +29,9 @@ function Row(props) {
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
@@ -46,7 +48,7 @@ function Row(props) {
       <TableRow>
         <TableCell style={{ padding: 0 }} colSpan={7}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <PurchaseHistDetailsComponent servicepackage={row} />
+            <PurchaseDetailsComponent mainData={row} />
           </Collapse>
         </TableCell>
       </TableRow>
@@ -90,19 +92,9 @@ export default function PurchaseHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {/* {props.servicepackage?.map((row, index) => (
+            {servicepackage?.data?.map((row, index) => (
               <Row key={index} row={row} />
-            ))} */}
-            {/* {servicepackage.map((data, index) => (
-              <TableRow key={index}>
-                <TableCell>{data.items}</TableCell>
-                <TableCell>{data.date}</TableCell>
-                <TableCell>{data.location}</TableCell>
-                <TableCell>{data.totalAmount}</TableCell>
-                <TableCell>{data.quantity}</TableCell>
-                <TableCell>{data.type}</TableCell>
-              </TableRow>
-            ))} */}
+            ))}
           </TableBody>
         </Table>
       </TableContainer>

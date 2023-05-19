@@ -1,11 +1,10 @@
-{
-  "appointmentHistory": [
+ [
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "HydraFacial Deluxe",
+      "dateAndTime": "08/05/2023",
+      "location": "Dallas",
+      "totalAmount": "800",
+      "status": "COMPLETED",
       "serviceDetails": [
         {
           "serviceName": "HydraFacial Deluxe",
@@ -30,21 +29,21 @@
       }
     },
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "Chiro",
+      "dateAndTime": "08/05/2023",
+      "location": "Dallas",
+      "totalAmount": "800",
+      "status": "NO SHOW",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "Chiro Deluxe",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
           "price": "200"
         },
         {
-          "serviceName": "Eyebrow Shaping",
+          "serviceName": "Chiro Shaping",
           "time": "08/05/2023",
           "duration": "40M",
           "practitioner": "Kristen D'Souza",
@@ -59,21 +58,21 @@
       }
     },
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "MSG",
+      "dateAndTime": "08/05/2023",
+      "location": "Dallas",
+      "totalAmount": "800",
+      "status": "CANCLED",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "MSG Deluxe",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
           "price": "200"
         },
         {
-          "serviceName": "Eyebrow Shaping",
+          "serviceName": "MSGSSS Shaping",
           "time": "08/05/2023",
           "duration": "40M",
           "practitioner": "Kristen D'Souza",
@@ -86,6 +85,6 @@
         "tax": "3",
         "grandTotal": "325"
       }
-    }   
+    }
   ]
-}
+

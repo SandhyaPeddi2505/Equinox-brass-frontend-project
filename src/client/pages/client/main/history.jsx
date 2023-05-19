@@ -17,8 +17,8 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import AppointmentHistoryTable from "../components/clientHistory/appointmentHistory/table/appointmentHistIndex";
-import PurchaseHistoryTable from "../components/clientHistory/purchaseHistory/purchaseHistoryTable";
+import AppointmentHistory from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistory.jsx";
+import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistory.jsx";
 export default function ClientHistory(props) {
   const [open, setOpen] = React.useState(false);
   const [activeTab, setActiveTab] = useState(1);
@@ -35,10 +35,10 @@ export default function ClientHistory(props) {
           </TabList>
         </Box>
         <TabPanel value="1">
-          <AppointmentHistoryTable />
+          <AppointmentHistory />
         </TabPanel>
         <TabPanel value="2">
-          <PurchaseHistoryTable />
+          <PurchaseHistory />
         </TabPanel>
       </TabContext>
     </>

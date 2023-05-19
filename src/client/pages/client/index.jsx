@@ -44,7 +44,7 @@ const Client = (props) => {
 
   return (
     <>
-      <ClientTable></ClientTable>
+      {/* <ClientTable></ClientTable> */}
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );

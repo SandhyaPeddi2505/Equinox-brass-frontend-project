@@ -1,13 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { CLIENT_HISTORY } from "@config/api-config";
+import { CLIENT_HISTORY as CLIENT_HISTORY1  } from "@config/api-config";
 
 const initialState = {
   loading: false,
   error: "",
   success: "",
-  data: []
+  data: [],
+  createData: []
 };
 
 // LOCATIONS REDUCER
@@ -55,19 +56,20 @@ export const clientHistorySlice = createSlice({
 });
 
 export const appointmentHistoryList = createAsyncThunk("appointmentHistoryList", (data) => {
-  return apiCall({ url: CLIENT_HISTORY.appointmentHistoryList(data), method: "GET", data }).then((response) => {
+  return apiCall({ url: CLIENT_HISTORY1.appointmentHistoryList(data), method: "GET", data }).then((response) => {
     console.log("Response", response);
     return response;
   });
 });
 
 export const purchaseHistoryList = createAsyncThunk("purchaseHistoryList", (data) => {
-  return apiCall({ url: CLIENT_HISTORY.purchaseHistoryList(data), method: "GET", data }).then((response) => {
+  return apiCall({ url: CLIENT_HISTORY1.purchaseHistoryList(data), method: "GET", data }).then((response) => {
     console.log("Response", response);
     return response;
   });
 });
 
-// export const { registerUser, clearRegisterUser } = locationsSlice.actions;
+
+// export const { registerUser, clearRegisterUser } = clientHistorySlice.actions;
 
 export default clientHistorySlice.reducer;

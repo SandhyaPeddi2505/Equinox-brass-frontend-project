@@ -16,6 +16,7 @@ const DataDetailsComponent = (props) => {
     <>
       {servicepackage.services.map((data, index) => {
         return (
+          // eslint-disable-next-line react/jsx-key
           <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
             <Box sx={{ ml: 3 }}>
               <Grid container>
