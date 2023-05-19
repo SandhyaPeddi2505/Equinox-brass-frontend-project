@@ -105,7 +105,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         paddingBottom: "12px",
         borderBottom: "1px solid #eee",
         paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
-        paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" }
+        paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
       }}
     >
       <Toolbar disableGutters pr={0} sx={{ paddingRight: "0" }}>
