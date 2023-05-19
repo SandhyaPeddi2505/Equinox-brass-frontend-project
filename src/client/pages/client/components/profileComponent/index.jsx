@@ -407,69 +407,6 @@ export default function profile() {
                 )}
               />
             </Grid>
-            {/* <Grid item lg={3}>
-              <Controller
-                name="country"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].COUNTRY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.country}
-                    helperText={errors.country ? errors.country.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="state"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].STATE}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.state}
-                    helperText={errors.state ? errors.state.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="city"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].CITY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.city}
-                    helperText={errors.city ? errors.city.message : null}
-                  />
-                )}
-              />
-            </Grid> */}
             <CountryAndState control={control} errors={errors} personalDetails={personalDetails} />
             <Grid item lg={3}>
               <Controller

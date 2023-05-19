@@ -122,7 +122,6 @@ function countryAndState(props) {
               select
               onChange={(value) => {
                 onChange(value);
-                // handleStateChange(value);
               }}
               value={value?.toLowerCase()}
               error={!!errors.city}
