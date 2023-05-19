@@ -24,6 +24,7 @@ import { locationsList, updateLocation } from "@redux/slices/locations.slice";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 
@@ -348,29 +349,11 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   </Grid>
                 </Grid>
               </DialogContent>
-              <DialogActions sx={styleData.actionButtonGroup}>
-                <Button
-                  autoFocus
-                  onClick={handleClose}
-                  sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1
-                  }}
-                >
+              <DialogActions sx={(styleData.actionButtonGroup, { marginRight: "20px" })}>
+                <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>
-                <Button
-                  autoFocus
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                  onClick={handleSubmit(onSubmit)}
-                >
+                <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
                   {locales[language].UPDATE_LOCATION}
                 </Button>
               </DialogActions>

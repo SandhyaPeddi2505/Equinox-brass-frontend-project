@@ -4,6 +4,7 @@ import { useTheme } from "@mui/material/styles";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CONSTANTS } from "@config/app-config";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 export default function SampleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [imageUrl, setImageUrl] = React.useState(null);
@@ -50,17 +51,7 @@ export default function SampleDialog(props) {
                 <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
                   <Typography>{locales[language].PROFILE_DELETE_CONFIRMATION}</Typography>
                 </Grid>
-                <Button
-                  autoFocus
-                  onClick={deleteImage}
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                >
+                <Button autoFocus onClick={deleteImage} sx={CommonStyleConstants().saveChangesButton}>
                   {locales[language].YES}
                 </Button>
               </>
@@ -69,17 +60,7 @@ export default function SampleDialog(props) {
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
             {type === CONSTANTS.EDIT && (
-              <Button
-                autoFocus
-                onClick={handleClose}
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  }
-                }}
-              >
+              <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().saveChangesButton}>
                 {locales[language].DONE}
               </Button>
             )}

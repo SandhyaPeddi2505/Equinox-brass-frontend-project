@@ -1,5 +1,5 @@
 import { Box, Button, Grid, IconButton, Paper, Typography } from "@mui/material";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
@@ -10,16 +10,7 @@ export default function preferences() {
   return (
     <>
       <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
-        <Button
-          autoFocus
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText,
-            "&:hover": {
-              bgcolor: (theme) => theme.palette.button.main
-            }
-          }}
-        >
+        <Button autoFocus sx={CommonStyleConstants().saveChangesButton}>
           Add Preference
         </Button>
       </Box>

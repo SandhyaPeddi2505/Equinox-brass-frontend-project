@@ -9,7 +9,12 @@ const UserStyles = () => {
   const borderBottomStyle07Solid = {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
-  const addLocationButton = { mt: 3, "&:hover": { backgroundColor: "transparent" } };
+  const addLocationButton = {
+    mt: 3,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": { backgroundColor: "transparent" }
+  };
 
   const listItemButton = {
     borderBottomStyle07Solid,
@@ -71,7 +76,8 @@ const UserStyles = () => {
     borderWidth: "1px",
     width: "100%",
     textTransform: "Capitalize",
-    marginTop: "40px"
+    marginTop: "40px",
+    padding: "8px 28px"
   };
 
   const userDialogPaper = {
@@ -123,12 +129,19 @@ const UserStyles = () => {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
     border: 1,
-    bordercolor: (theme) => theme.palette.button.main
+    bordercolor: (theme) => theme.palette.button.main,
+    padding: "8px 28px",
+    textTransform: "capitalize"
   };
 
   const proceedButton = {
     bgcolor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.contrastText
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
   };
 
   const subHeaderBox = { display: "flex", justifyContent: "center", gap: "27rem", alignItems: "center", mb: 4, mt: 2 };
@@ -154,8 +167,9 @@ const UserStyles = () => {
     backgroundColor: (theme) => theme.palette.button.active,
     color: (theme) => theme.palette.dark.main,
     height: "80%",
-    padding: 1,
-    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" }
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize"
   };
   const activeUsersButton = {
     border: 1,
@@ -163,8 +177,9 @@ const UserStyles = () => {
     color: (theme) => theme.palette.dark.main,
     borderColor: (theme) => theme.palette.primary.main,
     height: "80%",
-    padding: 1,
-    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" }
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize"
   };
   const tuneIcon = { color: (theme) => theme.palette.button.main };
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };

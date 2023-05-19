@@ -144,7 +144,9 @@ const UserLocations = ({ locations }) => {
                   borderColor: (theme) => theme.palette.button.main,
                   color: (theme) => theme.palette.button.main,
                   border: 1,
-                  mr: 1
+                  mr: 1,
+                  padding: "8px 28px",
+                  textTransform: "capitalize"
                 }}
               >
                 Cancel
@@ -156,7 +158,9 @@ const UserLocations = ({ locations }) => {
                   color: (theme) => theme.palette.button.contrastText,
                   "&:hover": {
                     bgcolor: (theme) => theme.palette.button.main
-                  }
+                  },
+                  padding: "8px 28px",
+                  textTransform: "capitalize"
                 }}
               >
                 Save Changes

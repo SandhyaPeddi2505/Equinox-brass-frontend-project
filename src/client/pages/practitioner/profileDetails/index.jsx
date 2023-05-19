@@ -116,6 +116,8 @@ const PractitionerEdit = () => {
           <Box display="flex" sx={{ justifyContent: "end" }}>
             <Button
               sx={{
+                textTransform: "capitalize",
+                padding: "8px 28px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {

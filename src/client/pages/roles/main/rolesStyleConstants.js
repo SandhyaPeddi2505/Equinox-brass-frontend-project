@@ -78,13 +78,17 @@ const RolesStyles = () => {
     borderColor: (theme) => theme.palette.button.main,
     "&:hover": {
       borderColor: (theme) => theme.palette.button.main
-    }
+    },
+    padding: "8px 28px",
+    textTransform: "capitalize"
   };
 
   const saveButton = {
     ml: 2,
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
+    textTransform: "capitalize",
+    padding: "8px 28px",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -103,7 +107,8 @@ const RolesStyles = () => {
     mt: 4,
     mb: 3,
     pl: 3,
-    pr: 3
+    pr: 3,
+    textTransform: "capitalize"
   };
   const addRoleButton = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -111,7 +116,8 @@ const RolesStyles = () => {
     mt: 4,
     mb: 3,
     pl: 3,
-    pr: 3
+    pr: 3,
+    textTransform: "capitalize"
   };
   const deleteLocationIcon = {
     "&:hover": {
