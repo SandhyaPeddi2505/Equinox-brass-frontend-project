@@ -182,7 +182,7 @@ const details = (props) => {
               />
             </Grid>
             <Grid item lg={4}>
-              <Controller
+            <Controller
                 name="gender"
                 control={control}
                 rules={{
@@ -190,13 +190,27 @@ const details = (props) => {
                 }}
                 render={({ field }) => (
                   <TextField
-                    label="Gender"
+                    {...field}
+                    id="outlined-select-currency"
+                    sx={{ minWidth: "100%", mt: 2 }}
+                    select
                     variant="outlined"
                     fullWidth
                     margin="normal"
                     size="small"
                     width="100%"
-                  ></TextField>
+                    error={!!errors.gender}
+                    label={locales[language].GENDER}
+                    value={String(field?.value?.toLowerCase())}
+                    helperText={errors.gender ? errors.gender.message : null}
+                  >
+                    {genders &&
+                      genders.map((option) => (
+                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                          {option.label}
+                        </MenuItem>
+                      ))}
+                  </TextField>
                 )}
               />
             </Grid>
@@ -206,7 +220,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -230,7 +244,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -324,15 +338,18 @@ const details = (props) => {
               />
             </Grid>
           </Grid>
-          <Button
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText
-            }}
-            type="submit"
-          >
-            Save
-          </Button>
+
+          <Box sx={{ textAlign: "end" }}>
+            <Button
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText
+              }}
+              type="submit"
+            >
+              Save
+            </Button>
+          </Box>
         </form>
       </Grid>
     </Container>

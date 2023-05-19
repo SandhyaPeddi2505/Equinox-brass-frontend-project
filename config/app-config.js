@@ -75,7 +75,8 @@ module.exports = {
     AVAILABILITY: "Availability"
   },
   DATE_CONFIG: {
-    FORMAT: "MM/DD/yyyy"
+    FORMAT: "MM/DD/yyyy",
+    DATE_FORMAT: "MM/DD/YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -240,7 +241,10 @@ module.exports = {
     alternateSameEmail: "Alternate email cannot be the same as the existing email",
     alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
     alternetPhoneNumber: "Alternet Phone Number is required",
-    maxZipPattern: "Zip code must be in betwen 1 to 15"
+    maxZipPattern: "Zip code must be in betwen 1 to 15",
+    membered: "MEMBER",
+    non_membered: "NON MEMBER",
+    expeired: "EXPIRED",
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },
@@ -263,5 +267,15 @@ module.exports = {
     const lastIndex = hasDynamicRoute && menuPathName?.lastIndexOf("/"); // CHECKS LAST SLASH INDEX
     const activeMenu = lastIndex ? menuPathName?.substring(0, lastIndex) : location?.pathname;
     return activeMenu;
+  },
+  CONSTANTS:{
+    EDIT: "edit",
+    DELETE: "delete"
+  },
+  CARD_TYPES:{
+    VISA: "VISA",
+    MASTER: "MASTER",
+    DISCOVER: "DISCOVER",
+    AMEX: "AMEX"
   }
 };

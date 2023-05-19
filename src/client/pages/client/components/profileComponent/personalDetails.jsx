@@ -1,5 +1,6 @@
 import React from "react";
 import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
+import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 import ClientStyles from "../../ClientStyleConstants";
 import { useSelector } from "react-redux";
@@ -68,7 +69,7 @@ function personalDetails(props) {
             {locales[language].DOB}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format("MM/DD/YYYY") : "--"}
+              {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
             </Typography>
           </Box>
         </Grid>

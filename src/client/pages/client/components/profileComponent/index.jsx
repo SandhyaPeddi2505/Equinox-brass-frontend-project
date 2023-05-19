@@ -1,36 +1,64 @@
-import React, { useEffect, useState, lazy } from "react";
-import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton, Divider } from "@mui/material";
+import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
+import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+
+import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
-import MenuItem from "@mui/material/MenuItem";
-import { showSnackBar } from "@redux/slices/global";
+import ClientStyles from "../../ClientStyleConstants";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import { locales } from "@translations";
+import ImageUploadDialog from "./fileUploadDialog";
+import { masterList } from "@redux/slices/master.slice";
+import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
-import ServiceStyles from "../../ClientStyleConstants";
+import EditAction from "@assets/images/svg/editAction.svg";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import { locales } from "@translations";
+import moment from "moment";
+import { useParams } from "react-router-dom";
+import { showSnackBar } from "@redux/slices/global";
+
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
+const CountryAndState = lazy(() => import("./countryAndState"));
+
 export default function profile() {
-  const clientId = "1342"; // keeping constant as of now
+  const { clientId } = useParams();
+  const clientID = clientId || "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const detailsData = useSelector((state) => state.clientDetails.data);
   const [enableEdit, setEnableEdit] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [editProfileImage, setEditProfile] = useState(false);
+  const [deleteProfileImage, setDeleteProfile] = useState(false);
+  const [updatedProfileImage, setProfileImage] = useState(null);
   const personalDetails = detailsData.personalDetails || {};
   const membershipData = detailsData.membershipData || {};
+  const cardOnFileData = detailsData.cardOnFile || [];
   useEffect(() => {
-    if (Object.keys(detailsData).length === 0) {
-      dispatch(getClientDetails(clientId));
+    if (localStorage.getItem("app_meta") === null) {
+      dispatch(masterList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta", JSON.stringify(response));
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
     }
   }, []);
-  console.log(personalDetails);
+
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -42,7 +70,9 @@ export default function profile() {
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
-    dob: personalDetails.birthdate,
+    dob:
+      moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
+      moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     personalAddress: personalDetails.personalAddress,
     city: personalDetails.city,
@@ -61,6 +91,8 @@ export default function profile() {
   });
   const onSubmit = (data) => {
     const payload = {};
+    // commented this code as it needs to be tested with real API
+    // data.profileImage = updatedProfileImage;
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
@@ -69,6 +101,7 @@ export default function profile() {
       .unwrap()
       .then((response) => {
         setShowModal(!showModal);
+        dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
         dispatch(
@@ -84,29 +117,55 @@ export default function profile() {
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };
-
+  const setEditProfileImage = () => {
+    setEditProfile(!editProfileImage);
+  };
+  const setDeleteProfileImage = () => {
+    setDeleteProfile(!deleteProfileImage);
+  };
   return (
     <>
       {!enableEdit ? (
         <>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
-            <IconButton color="secondary" onClick={setEditOpen} aria-label="edit">
-              <EditOutlinedIcon />
-            </IconButton>
+            <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
+            <img src={EditAction} onClick={setEditOpen} />
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
           <MembershipData membershipData={membershipData} />
           <Divider></Divider>
-          <CardOnFile />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
+                <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
+              </Box>
+            </Grid>
+            <Grid item lg={12}>
+              <Box sx={ClientStyles().userHeaderBoxContent}>
+                <Box>
+                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <Box sx={ClientStyles().userHeaderBoxContentEdit}>
+                    <img src={EditAction} onClick={setEditProfileImage} style={{ marginRight: "8px" }} />
+                    <img src={DeleteAction} onClick={setDeleteProfileImage} />
+                  </Box>
+                </Box>
+                <Box>
+                  <Typography sx={ClientStyles().profileTypography}>
+                    {`${personalDetails.firstName} ${personalDetails.lastName}`}
+                    <br />
+                    <Box sx={{ display: "flex", mt: 1 }}>
+                      <Typography sx={ClientStyles().userHeaderContent}>
+                        {locales[language].CLIENT_ID} -{" "}
+                        <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails.clientId}</span>
+                      </Typography>
+                    </Box>
+                  </Typography>
+                </Box>
               </Box>
             </Grid>
             <Grid item lg={3}>
@@ -222,7 +281,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -244,7 +303,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -265,17 +324,15 @@ export default function profile() {
                 name="dob"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  required: errorMessage.Required
                 }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
+                render={({ field: { value, ...rest } }) => (
+                  <DatePicker
+                    value={moment(value)}
+                    name={"dob"}
+                    sx={{ width: "100%", mt: 2 }}
                     label={locales[language].DOB}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
+                    {...rest}
                     error={!!errors.dob}
                     helperText={errors.dob ? errors.dob.message : null}
                   />
@@ -297,7 +354,7 @@ export default function profile() {
                     select
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value.toLowerCase())}
+                    value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
                   >
                     {genders &&
@@ -331,69 +388,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="country"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].COUNTRY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.country}
-                    helperText={errors.country ? errors.country.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="state"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].STATE}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.state}
-                    helperText={errors.state ? errors.state.message : null}
-                  />
-                )}
-              />
-            </Grid>
-            <Grid item lg={3}>
-              <Controller
-                name="city"
-                control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
-                defaultValue=""
-                render={({ field }) => (
-                  <TextField
-                    {...field}
-                    label={locales[language].CITY}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
-                    error={!!errors.city}
-                    helperText={errors.city ? errors.city.message : null}
-                  />
-                )}
-              />
-            </Grid>
+            <CountryAndState control={control} errors={errors} personalDetails={personalDetails} />
             <Grid item lg={3}>
               <Controller
                 name="zipCode"
@@ -419,12 +414,14 @@ export default function profile() {
           <Divider></Divider>
           <MembershipData membershipData={membershipData} />
           <Divider></Divider>
-          <CardOnFile />
+          <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.button.contrastText,
                 color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                borderColor: (theme) => theme.palette.button.main,
                 mr: 2
               }}
               onClick={setEditOpen}
@@ -433,8 +430,11 @@ export default function profile() {
             </Button>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.primary.main,
-                color: (theme) => theme.palette.button.contrastText
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
               }}
               type="submit"
             >
@@ -445,6 +445,22 @@ export default function profile() {
       )}
       {showModal && (
         <SuccessDialog open={showModal} setShowModal={setShowModal} showModal={showModal} setEditOpen={setEditOpen} />
+      )}
+      {editProfileImage && (
+        <ImageUploadDialog
+          open={editProfileImage}
+          setProfileImage={setProfileImage}
+          setEditProfileImage={setEditProfileImage}
+          type={CONSTANTS.EDIT}
+        />
+      )}
+      {deleteProfileImage && (
+        <ImageUploadDialog
+          open={deleteProfileImage}
+          setProfileImage={setProfileImage}
+          setDeleteProfileImage={setDeleteProfileImage}
+          type={CONSTANTS.DELETE}
+        />
       )}
     </>
   );

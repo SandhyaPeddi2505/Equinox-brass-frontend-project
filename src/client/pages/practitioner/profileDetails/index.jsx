@@ -162,7 +162,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Box
             sx={
@@ -173,7 +173,7 @@ const PractitionerEdit = () => {
           >
             <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
-                <ListItem onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -188,9 +188,10 @@ const PractitionerEdit = () => {
                       technicianDetails.technicianName || "--"
                     } ${technicianDetails.technicianLastName || "--"}`}</Typography>
 
-                    <Typography
-                      sx={{ fontWeight: "400" }}
-                    >{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+                    </Box>
                   </Box>
                 </ListItem>
               </List>
@@ -262,7 +263,7 @@ const PractitionerEdit = () => {
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id)}
+                      // selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                       sx={styleData.listItemButton}
                     >

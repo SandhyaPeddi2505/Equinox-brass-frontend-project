@@ -86,7 +86,7 @@ const ServiceProfile = ({
     return editMode ? (
       <Item>{renderItemById(id)}</Item>
     ) : (
-      <Item>
+      <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
         <Typography sx={ServiceStyles().profileTitle}>{key}</Typography>
         <Typography sx={ServiceStyles().profileContent}>{value}</Typography>
       </Item>
@@ -202,9 +202,9 @@ const ServiceProfile = ({
   return (
     <Box sx={{ flexGrow: 1 }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
-        <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+        <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
           {profileData.map((serviceDetail, index) => (
-            <Grid xs={2} sm={4} md={4} key={index}>
+            <Grid xs={2} sm={4} md={4} key={index} p={0}>
               {renderItem(EditMode, serviceDetail)}
             </Grid>
           ))}

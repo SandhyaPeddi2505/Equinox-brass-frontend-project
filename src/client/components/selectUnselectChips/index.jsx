@@ -78,6 +78,8 @@ const SelectUnselectText = ({
                   sx={{
                     mr: 1,
                     mb: 1,
+                    height: "26px",
+
                     "& .MuiChip-deleteIcon": {
                       display: checked ? "block" : "none"
                     }
@@ -85,21 +87,24 @@ const SelectUnselectText = ({
                 />
               );
             })}
-
-          <Chip
-            label={assignButtonText}
-            variant="outlined"
-            deleteIcon={
-              formChipsState ? (
-                <RemoveCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
-              ) : (
-                <AddCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
-              )
-            }
-            onClick={handleClick}
-            onDelete={handleClick}
-            sx={CommonStyleConstants().chipAssignButton}
-          />
+          {!formChipsState ? (
+            <Chip
+              label={assignButtonText}
+              variant="outlined"
+              deleteIcon={
+                formChipsState ? (
+                  <RemoveCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
+                ) : (
+                  <AddCircleIcon sx={CommonStyleConstants().chipsAddRemoveCircleIcon} />
+                )
+              }
+              onClick={handleClick}
+              onDelete={handleClick}
+              sx={CommonStyleConstants().chipAssignButton}
+            />
+          ) : (
+            ""
+          )}
         </Box>
       )}
 
@@ -125,6 +130,7 @@ const SelectUnselectText = ({
                 sx={{
                   mr: 1,
                   mb: 1,
+                  height: "26px",
                   backgroundColor: chip.selected ? "#E2EBFF" : "",
                   color: chip.selected ? "#6391FC" : "",
                   "&:hover": {

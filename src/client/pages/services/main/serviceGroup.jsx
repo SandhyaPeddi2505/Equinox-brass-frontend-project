@@ -21,6 +21,7 @@ function ServiceGroup(props) {
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const count = serviceData.length;
 
   const getName = (n) => {
     serviceData.map((data) => {
@@ -69,7 +70,8 @@ function ServiceGroup(props) {
               margin: "13px",
               borderRadius: "50%",
               backgroundColor: "#8C71DF",
-              "&.Mui-disabled": { opacity: 0 }
+              "&.Mui-disabled": { opacity: 0 },
+              display: count <= 8 ? "none" : "block"
             }
           }}
         >

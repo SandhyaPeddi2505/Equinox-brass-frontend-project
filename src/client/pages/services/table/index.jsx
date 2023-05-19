@@ -200,7 +200,7 @@ const LocationGridTable = (props) => {
         {
           field: "Location",
           headerName: locales[language].LOCATION,
-          width: 130
+          width: 130,
         },
         {
           field: "Availability",
@@ -364,11 +364,18 @@ const LocationGridTable = (props) => {
         {
           field: "Location",
           headerName: locales[language].LOCATION_DEFAULT,
-          width: 150
+          headerAlign: "left",
+          minWidth: 150,
+          flex: 1,
+          align: "left"
         },
         {
           field: "Availability",
           headerName: " ",
+          headerAlign: "left",
+          minWidth: 150,
+          flex: 1,
+          align: "left",
           renderHeader: () => (
             <Box>
               {isDefault ? <Checkbox checked={isChecked} onChange={onSelectAllHandler} /> : ""}

@@ -15,12 +15,9 @@
       "birthdate": "06/28/1999",
       "gender": "female",
       "personalAddress": "2030 Richmond Avenue, Texas, 77098, USA",
-      "city": "Palasa",
-
-      "state": "Andhra Pradesh",
-
+      "city": "Kolhapur",
+      "state": "Maharashtra",
       "country": "India",
-
       "zip": "532218"
     },
     "membershipData": {
@@ -31,12 +28,12 @@
     },
     "cardOnFile": [
       {
-        "cardType": "string",
-        "cardNumber": "string"
+        "cardType": "VISA",
+        "cardNumber": "1234"
       },
       {
-        "cardType": "string",
-        "cardNumber": "string"
+        "cardType": "MASTER",
+        "cardNumber": "5678"
       }
     ]
   }

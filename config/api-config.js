@@ -94,8 +94,7 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
-      payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -256,6 +255,23 @@ export const MASTERDEFAULTLOCATIONS = {
     return `${BASE_URI_LOCAL_TEST}/defaultLocations`;
   }
 };
+export const CLIENTLISTDETAILS = {
+
+  fetchClientList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  },
+  fetchPageClientList: (currentPage, search, pageSize) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
+
+export const POSTCLIENTDETAILS = {
+  postClientList: () => {
+    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
@@ -305,6 +321,9 @@ export const SERVICE_PACKAGE = {
 export const CLIENT = {
   preferences: (prefID) =>
     prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
+  addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
+  // NOTE: can remove this and use locations api directly later.
+  prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (data) => {
     return `${BASE_URI_LOCAL_TEST}/clientDetails`;
   }
