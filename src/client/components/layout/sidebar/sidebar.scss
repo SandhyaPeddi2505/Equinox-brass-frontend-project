@@ -36,9 +36,9 @@
   padding-right: 0 !important;
 }
 .MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
-  padding-left: 0;
-  float: left;
-  align-items: start;
+  min-width: auto;
+  margin-right: 42px;
+  padding: 0;
 }
 .MuiDialog-paper {
   background-color: #fff;

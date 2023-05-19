@@ -1,8 +1,7 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-import { Delete, Edit } from "@mui/icons-material";
+
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,8 +13,11 @@ import { masterList } from "@redux/slices/master.slice";
 import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
+import EditAction from "@assets/images/svg/editAction.svg";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { locales } from "@translations";
 import moment from "moment";
+import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
@@ -24,7 +26,8 @@ const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
 
 export default function profile() {
-  const clientId = "1342"; // keeping constant as of now
+  const { clientId } = useParams();
+  const clientID = clientId || "1342"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -56,11 +59,12 @@ export default function profile() {
     }
   }, []);
 
-  useEffect(() => {
-    if (Object.keys(detailsData).length === 0) {
-      dispatch(getClientDetails(clientId));
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (Object.keys(detailsData).length === 0) {
+  //     dispatch(getClientDetails(clientId));
+  //   }
+  // }, []);
+
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -103,6 +107,7 @@ export default function profile() {
       .unwrap()
       .then((response) => {
         setShowModal(!showModal);
+        dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
         dispatch(
@@ -129,10 +134,8 @@ export default function profile() {
       {!enableEdit ? (
         <>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
-            <IconButton color="secondary" onClick={setEditOpen} aria-label="edit">
-              <EditOutlinedIcon />
-            </IconButton>
+            <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
+            <img src={EditAction} onClick={setEditOpen} />
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
@@ -145,32 +148,16 @@ export default function profile() {
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                <Typography variant="h6">{locales[language].PERSONAL_DETAILS}</Typography>
+                <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
               </Box>
             </Grid>
             <Grid item lg={12}>
               <Box sx={ClientStyles().userHeaderBoxContent}>
                 <Box>
                   <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-                  <Box sx={ClientStyles().userHeaderBoxContent}>
-                    <Button
-                      onClick={setEditProfileImage}
-                      sx={{
-                        borderColor: (theme) => theme.palette.header.contrastText,
-                        color: (theme) => theme.palette.header.contrastText
-                      }}
-                    >
-                      <Edit />
-                    </Button>
-                    <Button
-                      onClick={setDeleteProfileImage}
-                      sx={{
-                        borderColor: (theme) => theme.palette.header.contrastText,
-                        color: (theme) => theme.palette.header.contrastText
-                      }}
-                    >
-                      <Delete />
-                    </Button>
+                  <Box sx={ClientStyles().userHeaderBoxContentEdit}>
+                    <img src={EditAction} onClick={setEditProfileImage} style={{ marginRight: "8px" }} />
+                    <img src={DeleteAction} onClick={setDeleteProfileImage} />
                   </Box>
                 </Box>
                 <Box>

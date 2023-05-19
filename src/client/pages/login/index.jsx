@@ -11,7 +11,7 @@ import { homePath } from "@routes/routePaths";
 // import images
 import dtLogo from "@assets/images/DT-Logo.png";
 import outlookSiginIcon from "@assets/images/svg/outlook-signin-img.svg";
-import BGIMG from "@assets/images/login-background.png";
+import BGIMG from "@assets/images/login-background.jpg";
 import BGIMG2 from "@assets/images/login-overlay.png";
 
 const StyledButton = styled(Button)(({ theme }) => ({

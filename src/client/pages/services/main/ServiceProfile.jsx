@@ -86,7 +86,7 @@ const ServiceProfile = ({
     return editMode ? (
       <Item>{renderItemById(id)}</Item>
     ) : (
-      <Item>
+      <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
         <Typography sx={ServiceStyles().profileTitle}>{key}</Typography>
         <Typography sx={ServiceStyles().profileContent}>{value}</Typography>
       </Item>

@@ -101,14 +101,15 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       stepCount: 0,
       caption: locales[language].DETAILS,
       renderComponent: (
-        <AddNewServiceForm
-          sx={{ margin: "0 32px" }}
-          serviceGroup={serviceGroup}
-          setLoading={setLoading}
-          control={control}
-          errors={errors}
-          register={register}
-        />
+        <Box sx={{ margin: "0 32px 0 56px" }}>
+          <AddNewServiceForm
+            serviceGroup={serviceGroup}
+            setLoading={setLoading}
+            control={control}
+            errors={errors}
+            register={register}
+          />
+        </Box>
       )
     },
     {
@@ -116,7 +117,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].ADDONS,
       renderComponent: (
         <>
-          <Box sx={{ margin: "0 32px" }}>
+          <Box sx={{ margin: "0 32px 0 56px" }}>
             <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
               Create Add ons for ‘The ultimate’{" "}
             </Typography>
@@ -140,7 +141,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       stepCount: 2,
       caption: locales[language].COMPLIMENTRY,
       renderComponent: (
-        <Box sx={{ margin: "0 32px" }}>
+        <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
             Create Complimentary Service for ‘The ultimate’{" "}
           </Typography>
@@ -163,7 +164,11 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     {
       stepCount: 3,
       caption: locales[language].SERVICE_DETAILS_SUMMARY,
-      renderComponent: <AddNewServiceSummary getValues={getValues} addOnsData={addOnsData} />
+      renderComponent: (
+        <Box sx={{ margin: "0 32px 0 56px" }}>
+          <AddNewServiceSummary getValues={getValues} addOnsData={addOnsData} />
+        </Box>
+      )
     }
   ];
 
