@@ -154,6 +154,6 @@
   "PROFILE_EDIT_NOTE":"Les modifications seront reflétées lors de l'enregistrement des détails !",
   "CLIENT_ID": "Client Id" ,
   "CLIENT_NAME": "Nom du client",
-  "LAST_VISITED":"DERNIÈRE_VISITE"
-
+  "LAST_VISITED":"DERNIÈRE_VISITE",
+  "SEARCH_CLIENT":"Rechercher un client"
 }
