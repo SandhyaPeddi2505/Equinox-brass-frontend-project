@@ -157,7 +157,7 @@ Resources:
       LoadBalancers:
         - ContainerPort: !Ref PortParameter
           ContainerName: !Sub 'px-spa-${EnvironmentParameter}-${ServiceNameParameter}-container' # Load Balancer must be created in core-infrastructure
-          TargetGroupArn: !Ref DefaultTargetGroup
+          TargetGroupArn: !Ref WebTargetGroup
   ServiceLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
