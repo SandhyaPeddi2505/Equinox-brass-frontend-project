@@ -14,34 +14,51 @@ const DataDetailsComponent = (props) => {
   const { servicepackage } = props;
   return (
     <>
-      {servicepackage.services.map((data, index) => {
-        return (
-          <Box sx={{ backgroundColor: "#F5F9FF", minWidth: "1000" }}>
-            <Box sx={{ ml: 3 }}>
-              <Grid container spacing={2}>
-                <Grid item lg={8}>
-                  <Box sx={{ display: "flex", justifyContent: "space-between", mt: 4 }}>
-                    <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
-                    <Chip label={locales[language].SERVICE_BALANCE} sx={ClientStyles().serviceBalanceChip}></Chip>
+      <Box sx={{ backgroundColor: "#F5F9FF", minWidth: "1000" }}>
+        <Box sx={{ ml: 3 }}>
+          <Grid container spacing={2}>
+            <Grid item lg={8}>
+              {servicepackage.services.map((data, index) => {
+                return (
+                  <Box>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", mt: 4 }}>
+                      <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
+                      <Chip
+                        label={locales[language].SERVICE_BALANCE}
+                        sx={
+                          data.serviceBalance === true
+                            ? ClientStyles().serviceBalanceChip
+                            : ClientStyles().serviceAvailedChip
+                        }
+                      ></Chip>
+                    </Box>
+                    <Grid container spacing={2} sx={{ mt: 1 }}>
+                      <Grid item lg={4}>
+                        <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADD_ONS}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.addOns}</Typography>
+                      </Grid>
+                      <Grid item lg={4}>
+                        <Typography sx={ClientStyles().collapseTableBody}>
+                          {locales[language].ADD_ON_DURATION}
+                        </Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration}</Typography>
+                      </Grid>
+                      <Grid item lg={4}>
+                        <Typography sx={ClientStyles().collapseTableBody}>
+                          {locales[language].TOTAL_DURATION}
+                        </Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.totalDuration}</Typography>
+                      </Grid>
+                    </Grid>
+                    <Divider sx={{ mt: 2, mb: 2 }}></Divider>
                   </Box>
-                  <Grid container spacing={2} sx={{ mt: 1 }}>
-                    <Grid item lg={4}>
-                      <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADD_ONS}</Typography>
-                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.addOns}</Typography>
-                    </Grid>
-                    <Grid item lg={4}>
-                      <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADD_ON_DURATION}</Typography>
-                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration}</Typography>
-                    </Grid>
-                    <Grid item lg={4}>
-                      <Typography sx={ClientStyles().collapseTableBody}>{locales[language].TOTAL_DURATION}</Typography>
-                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.totalDuration}</Typography>
-                    </Grid>
-                  </Grid>
-                  <Divider sx={{ mt: 2, mb: 2 }}></Divider>
-                </Grid>
-                {index == 0 ? (
-                  <Grid item lg={4}>
+                );
+              })}
+            </Grid>
+            <Grid item lg={4}>
+              {servicepackage.services.map((data, index) => {
+                return index === 0 ? (
+                  <>
                     <Grid item lg={12} sx={{ mt: 2, mb: 2 }}>
                       <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT_DETAILS}</Typography>
                     </Grid>
@@ -87,15 +104,15 @@ const DataDetailsComponent = (props) => {
                         <Typography sx={ClientStyles().collapseTablePurchaseTotal}>$269.00</Typography>
                       </Grid>
                     </Grid>
-                  </Grid>
+                  </>
                 ) : (
                   ""
-                )}
-              </Grid>
-            </Box>
-          </Box>
-        );
-      })}
+                );
+              })}
+            </Grid>
+          </Grid>
+        </Box>
+      </Box>
     </>
   );
 };
