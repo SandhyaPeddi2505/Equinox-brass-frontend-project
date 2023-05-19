@@ -75,11 +75,7 @@ const ClientStyles = () => {
   };
 
   const datepickerStyle = {
-    paddingTop: "15px",
-    inlineSize: "195px",
-    width: "220",
-    marginRight: "12px",
-    svg: { color: "#8C71DF" }
+ width: "100%", mt: 2 
   };
   const parentBoxList = {
     width: "30%",

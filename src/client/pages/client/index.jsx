@@ -5,13 +5,14 @@ import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { useDispatch } from "react-redux";
-
+import { addNewClient ,fetchClientList} from "@redux/slices/addNewClient";
 const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(fetchLocationDetails());
+    dispatch(fetchClientList());
   }, []);
 
   const dialogHandleClose = () => {
