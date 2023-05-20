@@ -155,7 +155,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           </DialogContentText>
         </DialogContent>
       </Dialog>
-      ;
     </>
   );
 };
