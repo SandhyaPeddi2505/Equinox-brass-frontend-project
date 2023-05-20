@@ -75,7 +75,8 @@ const ClientStyles = () => {
   };
 
   const datepickerStyle = {
- width: "100%", mt: 2 
+    width: "100%",
+    mt: 2
   };
   const parentBoxList = {
     width: "30%",
@@ -236,7 +237,7 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "10px",
     p: 0.3,
-    mr: 2
+    mr: 4
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -248,7 +249,7 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "10px",
     p: 0.3,
-    mr: 2
+    mr: 4
   };
   const userHeaderBoxContent = {
     display: "flex",
@@ -256,7 +257,7 @@ const ClientStyles = () => {
   };
   const userHeaderBoxContentEdit = {
     display: "flex",
-    justifyContent: "space-between"
+    justifyContent: "space-around"
   };
 
   const profileImageStyle = {

@@ -29,7 +29,7 @@ function cardonFile(props) {
     path: "/",
     maxAge: 1200,
     domain: process.env.environment === "localhost" ? "localhost" : ".equinox.com",
-    secure: process.env.environment === "localhost" ? false : true
+    secure: process.env.environment !== "localhost"
   };
   const token =
     "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImVnM192QVRONEZ1LUVBbTJQTU9GRiJ9.eyJodHRwczovL2VxdWlub3guY29tL3Byb3BlcnRpZXMiOnsiZW1haWwiOiI1NTUwMjhAZXF1aW5veC5jb20iLCJlcXVpbm94TWVtYmVySWQiOiIxMDAyNDA2OTUxIiwiZXF1aW5veFVzZXJJZCI6NTU1MDI4LCJlcXVpbm94VHJhY2tpbmdJZCI6IjE2MTlDODQ4NjQwOTRGRjk4NUZDMDA1N0QzNDA4MzlCIiwiY2xpZW50SWQiOiJ3ZWJzaXRlIiwiZXF1aW5veFBsdXNJZCI6ImI4NDBkYmNhLWNjZTktNGQ4Ny04OTgzLTdiYWJiMDQ2YzlkYSIsImJyYW5kcyI6eyJlcXVpbm94IjoiMTAwMjQwNjk1MSJ9LCJzdWJzY3JpcHRpb25BY3RpdmUiOnRydWUsInN1YnNjcmlwdGlvblR5cGUiOiJwcmltYXJ5Iiwic3Vic2NyaXB0aW9uU291cmNlIjoic3Vic2NyaXB0aW9uIiwiZXAiOiIyNTAwMSIsImV0IjpudWxsLCJlYSI6dHJ1ZSwiZWMiOiJ1cyJ9LCJpc3MiOiJodHRwczovL2RldmVsb3AubG9naW4uZXF1aW5veHBsdXMuY29tLyIsInN1YiI6ImF1dGgwfDU1NTAyOCIsImF1ZCI6WyJodHRwczovL2FwaS5kZXZlbG9wLmNvcmUuZXF1aW5veHBsdXMuY29tLyIsImh0dHBzOi8vZXF1aW5veHBsdXMtZGV2ZWxvcC51cy5hdXRoMC5jb20vdXNlcmluZm8iXSwiaWF0IjoxNjg0MjIwOTExLCJleHAiOjE2ODQyMjE4MTEsImF6cCI6InA2bXdReEdlY3BtOERtR0dIVXJsd1hnTnY3MjdCVlVuIiwic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCBvZmZsaW5lX2FjY2VzcyJ9.bW0qbchJj_CXkZSvcBK_g2RveavpoqMqw7H80qlvxvr7ikHI0fSvKFGGMKxWyUJENmMBVST8Q3GHeVWuWv6Z1pjn3iJB2Fj3AKH_K9JX8bFpVKnT2PPkh6NZCyMbYPVHCZaPyfO_WZEHF7toWquvUsXedy_J6uEvMa5U63YCo-qGgSTVIT4lse3FMzrTl66KpR07uOXt5xdnUZEYcxqX1DcCU8wS1AChH3Cvmv9bHpEshIStYmeMUrr193cyqDnPWJBGpNcFiAudgsRFcUgUfvcD7EeCjg8wzrvBQoaJZrwhEKMk_BnNToZUJgH25JWR71C3O2t4mP6lJEH3aNlThA";
@@ -50,11 +50,11 @@ function cardonFile(props) {
   };
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px", marginBottom: "32px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].CARD_ON_FILE}</Typography>
       </Box>
       {!enableEdit && (
-        <Grid container sx={{ marginTop: "35px" }}>
+        <Grid container sx={{ marginTop: "32px" }}>
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
@@ -223,6 +223,8 @@ function cardonFile(props) {
           </RadioGroup>
           <Button
             sx={{
+              padding: "8px 28px",
+              textTransform: "capitalize",
               color: "#EBEBED",
               border: 1,
               borderColor: "#EBEBED"
