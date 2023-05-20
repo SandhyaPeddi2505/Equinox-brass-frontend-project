@@ -1,4 +1,4 @@
-import { Button, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { Button, DialogActions, DialogContent, Grid, TextField, Typography, Divider } from "@mui/material";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 
 import { Controller } from "react-hook-form";
@@ -16,6 +16,10 @@ const addNewUserForm = (props) => {
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
       <DialogContent sx={UserStyles().backGroundColorTheme}>
+        <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
+          Create new User
+        </Typography>
+        <Divider sx={{ mt: 4, mb: 4 }}></Divider>
         <Grid container spacing={3} sx={{ pl: 0.2, pb: 15 }}>
           <Grid item lg={6}>
             <Controller

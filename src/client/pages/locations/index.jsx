@@ -200,7 +200,7 @@ const Locations = () => {
           size="small"
           placeholder="Search"
           sx={{ mb: 2, mt: 4, width: "300px", height: "38px" }}
-          label={locales[language].SEARCH}
+          label={"Search Location"}
           onChange={searchValue}
           InputProps={{
             endAdornment: (

@@ -104,5 +104,19 @@
         }
       }
     }
-  }
+  },
+  "locations": [
+    {
+      "id": 1,
+      "name": "Club Greenwich"
+    },
+    {
+      "id": 2,
+      "name": "Club Dubai"
+    },
+    {
+      "id": 3,
+      "name": "Club Kolhapur"
+    }
+  ]
 }

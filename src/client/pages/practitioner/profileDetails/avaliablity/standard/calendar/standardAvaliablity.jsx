@@ -1,11 +1,108 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { Divider, Button, Box } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
+import Popover from "@mui/material/Popover";
 import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
+import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
+import ConfirmDialog from "@components/dialog/confirmDialog";
+import map from "lodash.map";
+import find from "lodash.find";
+import flatten from "lodash.flatten";
 import "./react-big-calendar.css";
-const localizer = momentLocalizer(moment);
+import { locales } from "@translations";
+import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
 
-const StandardAvaliablity = () => {
-  // const [myEvents, setEvents] = useState(events);
+const localizer = momentLocalizer(moment);
+const DragAndDropCalendar = withDragAndDrop(Calendar);
+
+const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
+const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
+
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [eventDetails, setevent] = useState([]);
+  const [state, setstate] = useState([]);
+  const [isOpen, setOpen] = useState(false);
+  const [isUpdateOpen, setUpdateOpen] = useState(false);
+  const [isDeleteOpen, setDeleteOpen] = useState(false);
+  const [selectedDay, setSelectedDay] = useState("");
+  const dispatch = useDispatch();
+  const [isPopOver, setIsPopOver] = React.useState(null);
+  const [showAllLocations, setShowAllLocations] = useState(true);
+  const [allLocationRecords, setAllLocationsRecords] = useState([]);
+
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [locationName, setLocationName] = useState("");
+  const [slotDate, setSlotDate] = useState("");
+
+  useEffect(() => {
+    return () => {
+      dispatch(standardAvailabilityList({ employeeId }))
+        .unwrap()
+        .then((resp) => {
+          setAllLocationsRecords(resp);
+          const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
+          setevent(scheduledData);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    };
+  }, []);
+
+  const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
+    const currentLocationDetails = find(standardAvaliabilityRecords, { locationId });
+    const locationName = currentLocationDetails.locationName;
+    const scheduledData = map(currentLocationDetails.availability, (availability, key) => {
+      const availabilityDate = availability.date;
+      return map(availability.timeSlots, (timeSlots, key) => {
+        const dateWitStartTime = availabilityDate + " " + timeSlots.start;
+        const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+        return {
+          id: 0,
+          title: locationName,
+          start: new Date(dateWitStartTime),
+          end: new Date(dateWitEndTime),
+          locationId
+        };
+      })[0];
+    });
+    return scheduledData;
+  };
+
+  const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
+    const scheduledData = map(standardAvaliabilityRecords, (record, key) => {
+      const locationName = record.locationName;
+      const locationId = record.locationId;
+      return map(record.availability, (availability, key) => {
+        const availabilityDate = availability.date;
+        return map(availability.timeSlots, (timeSlots, key) => {
+          const dateWitStartTime = availabilityDate + " " + timeSlots.start;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+          return {
+            id: 0,
+            title: locationName,
+            start: new Date(dateWitStartTime),
+            end: new Date(dateWitEndTime),
+            locationId
+          };
+        })[0];
+      });
+    });
+    setevent(flatten(scheduledData));
+  };
   const { views, formats } = useMemo(
     () => ({
       views: {
@@ -25,10 +122,129 @@ const StandardAvaliablity = () => {
     }),
     []
   );
+  const defaultDate = useMemo(() => new Date(2023, 4, 7), []);
+  const handleDialogCreateOpen = () => {
+    setOpen(!isOpen);
+  };
+  const handleDialogUpdateOpen = () => {
+    setUpdateOpen(!isUpdateOpen);
+  };
+  const handleDialogDeleteOpen = () => {
+    setDeleteOpen(!isDeleteOpen);
+  };
+  const onEventDrop = ({ event, start, end }) => {};
+  const handleSelectSlot = useCallback(
+    ({ start, end }) => {
+      setSelectedDay(getDayNameFromDate(new Date(start)));
+      handleDialogCreateOpen();
+    },
+    [state]
+  );
+
+  const handleClose = () => {
+    setIsPopOver(null);
+  };
+  const open = Boolean(isPopOver);
+  const popOverId = open ? "simple-popover" : undefined;
+  const handleSelectedEvent = (event, e) => {
+    const { id, title, start, end, desc } = event;
+    setStartTime(getMilitaryTime(start));
+    setEndTime(getMilitaryTime(end));
+    setSlotDate(getDateTime(start, false));
+    setLocationName(title);
+    setIsPopOver(e.target);
+  };
+  const resizeEvent = useCallback(
+    ({ event, start, end }) => {
+      const existing = eventDetails.find((ev) => ev.id === event.id) ?? {};
+      const filtered = eventDetails.filter((ev) => ev.id !== event.id);
+    },
+    [eventDetails]
+  );
+
+  const handleSlotVisibility = () => {
+    setShowAllLocations(!showAllLocations);
+    if (showAllLocations) {
+      getScheduleSlotsAllLocations(allLocationRecords);
+    } else {
+      const scheduledData = getScheduleSlotsByLocations(allLocationRecords, selectedLocationId);
+      setevent(scheduledData);
+    }
+  };
+  const handleDelete = (prefID) => {
+    const payload = {
+      userId: 1,
+      locationId: selectedLocationId,
+      startTime,
+      endTime,
+      slotDate
+    };
+    dispatch(deleteAvailability(payload))
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].PREFERENCE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
+            type: "success"
+          })
+        );
+        handleDialogDeleteOpen(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        handleDialogDeleteOpen(false);
+      });
+  };
+  const eventStyleGetter = (event, start, end, isSelected) => {
+    let backgroundColor = "#8C71DF";
+    if (event.locationId !== selectedLocationId) {
+      backgroundColor = "#CCC";
+    }
+    const style = {
+      backgroundColor,
+      borderRadius: "0px",
+      color: "black",
+      border: "0px",
+      display: "block"
+    };
+    return {
+      style
+    };
+  };
 
   return (
     <>
-      <Calendar
+      <Box sx={{ display: "flex", flexDirection: "row-reverse", marginBottom: "12px" }}>
+        <Button
+          type="submit"
+          sx={{
+            border: 1,
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            color: (theme) => theme.palette.button.main
+          }}
+          onClick={() => handleSlotVisibility(allLocationRecords)}
+        >
+          {locales[language].ALL_LOCATIONS}
+        </Button>
+      </Box>
+      <DragAndDropCalendar
+        defaultDate={defaultDate}
+        events={eventDetails}
+        onEventDrop={onEventDrop}
+        onSelectSlot={handleSelectSlot}
+        onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+        onEventResize={resizeEvent}
         defaultView={Views.WEEK}
         views={views}
         localizer={localizer}
@@ -38,7 +254,60 @@ const StandardAvaliablity = () => {
         toolbar={false}
         step={30}
         formats={formats}
+        selectable
+        resizable
+        eventPropGetter={eventStyleGetter}
       />
+      <Popover
+        id={popOverId}
+        open={open}
+        anchorEl={isPopOver}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left"
+        }}
+      >
+        <Button
+          sx={{ p: 2 }}
+          onClick={() => {
+            handleDialogUpdateOpen();
+          }}
+        >
+          {locales[language].EDIT}
+        </Button>
+        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+        <Button sx={{ p: 2 }} onClick={() => handleDialogDeleteOpen()}>
+          {locales[language].DELETE}
+        </Button>
+      </Popover>
+      <CreateAvailabilityDialog
+        isOpen={isOpen}
+        onClose={handleDialogCreateOpen}
+        locationId={selectedLocationId}
+        employeeId={1}
+        selectedDay={selectedDay}
+      />
+      <UpdateAvailabilityDialog
+        isOpen={isUpdateOpen}
+        onClose={handleDialogUpdateOpen}
+        locationId={selectedLocationId}
+        locationName={locationName}
+        employeeId={1}
+        slotStartTime={startTime}
+        slotEndTime={endTime}
+        slotDate={slotDate}
+      />
+      <ConfirmDialog
+        open={isDeleteOpen}
+        onClose={handleDialogDeleteOpen}
+        btnTxt={locales[language].YES}
+        onSave={() => handleDelete()}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };

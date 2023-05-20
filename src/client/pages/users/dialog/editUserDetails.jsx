@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
+import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 
 import Stepper from "./../commonComponents/stepper";
@@ -10,8 +10,8 @@ import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { updateUser } from "@redux/slices/users";
-import { useDispatch } from "react-redux";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+
 import { useTheme } from "@mui/material/styles";
 
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
@@ -141,17 +141,19 @@ const EditUser = (props) => {
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit)}
-          module="user"
-          completedStep={completedStep}
-          setCompletedStep={setCompletedStep}
-          currentStep={currentStep}
-          setCurrentStep={setCurrentStep}
-          proceed={proceed}
-        />
+        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            savePersonalDetails={handleSubmit(onSubmit)}
+            module="user"
+            completedStep={completedStep}
+            setCompletedStep={setCompletedStep}
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
+            proceed={proceed}
+          />
+        </Container>
       </Dialog>
     </div>
   );

@@ -104,11 +104,11 @@ export const styleData = {
     marginBottom: "26px"
   },
   startTime: {
-    width: "156px",
+    width: "140px",
     marginRight: "12px"
   },
   endTime: {
-    width: "156px",
+    width: "140px",
     marginRight: "12px",
     "& .MuiFormHelperText-root": {
       textAlign: "right",

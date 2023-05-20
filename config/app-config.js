@@ -16,6 +16,15 @@ module.exports = {
       /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
     ALTERPHONE_NUMBER: /^([+]\d{2}[ ])?\d{10}$/
   },
+  dayOfWeek: {
+    MONDAY: "Monday",
+    TUESDAY: "Tuesday",
+    WEDNESDAY: "Wednesday",
+    THRUSDAY: "Thursday",
+    FRIDAY: "Friday",
+    SATURDAY: "Saturday",
+    SUNDAY: "Sunday"
+  },
   errorMessage: {
     Required: "This field is required",
     validText: "Please enter valid text",
@@ -36,7 +45,8 @@ module.exports = {
     userDeleted: "User Deleted Successfully!",
     avaiablityCreated: "Avaiablity Created Successfully",
     genericDelete: "Deleted Successfully!",
-    employeeDetailsUpdate: "Employee Details Updated Successfully!"
+    employeeDetailsUpdate: "Employee Details Updated Successfully!",
+    avaliablityCreated: "Avaliablity Created Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -57,6 +67,11 @@ module.exports = {
     edit: "/sample-crud/edit/",
     details: "/sample-crud/details/",
     register: "/sample-crud/register"
+  },
+  recursiveOptions: {
+    REPEAT_ON: "repeat_on",
+    WORK_WEEK: "work_week",
+    REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
     details: "/practitioner/details"
@@ -98,6 +113,7 @@ module.exports = {
     SERVICE_GROUP: "serviceGroupDetails",
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
+    STANDARD_AVAILABILITY: "standardAvailability",
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",
@@ -241,7 +257,10 @@ module.exports = {
     alternateSameEmail: "Alternate email cannot be the same as the existing email",
     alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
     alternetPhoneNumber: "Alternet Phone Number is required",
-    maxZipPattern: "Zip code must be in betwen 1 to 15"
+    maxZipPattern: "Zip code must be in betwen 1 to 15",
+    membered: "MEMBER",
+    non_membered: "NON MEMBER",
+    expeired: "EXPIRED",
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },

@@ -274,7 +274,15 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           {editable && editState && (
             <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
               <Button
-                sx={CommonStyleConstants().cancelButton}
+                sx={{
+                  color: (theme) => theme.palette.button.main,
+                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                  border: 1,
+                  padding: "8px 28px",
+                  borderColor: (theme) => theme.palette.button.main,
+                  textTransform: "capitalize",
+                  mr: 1
+                }}
                 color="info"
                 type="button"
                 onClick={() => {

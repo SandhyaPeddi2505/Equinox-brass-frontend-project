@@ -12,6 +12,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { getDateTime, getDurationBetweenTime } from "@utils/date";
 import { timeSlots } from "@utils/countDownTimer";
 import { locales } from "@translations";
+import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
 import { styleData } from "../../../practitionerStyles";
 
 import DateCalendarNotes from "./dateCalendarNotes";
@@ -119,7 +120,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item xl={6} lg={6}>
+        <Grid item xl={8} lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -250,33 +251,25 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
             <Box sx={styleData.availabilityButtonStyles}>
               <Button
                 sx={{
-                  borderColor: (theme) => theme.palette.button.main,
                   color: (theme) => theme.palette.button.main,
+                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  marginBottom: "12px",
-                  marginRight: "8px"
+                  padding: "8px 28px",
+                  borderColor: (theme) => theme.palette.button.main,
+                  textTransform: "capitalize",
+                  mr: 1
                 }}
                 onClick={() => setCustomUpdateView({ viewState: false })}
               >
                 {locales[language].CANCEL}
               </Button>
-              <Button
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  },
-                  marginBottom: "12px"
-                }}
-                onClick={handleSubmit(onSubmit)}
-              >
+              <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
                 {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].UPDATED}
               </Button>
             </Box>
           </form>
         </Grid>
-        <Grid item xl={6} lg={6}>
+        <Grid item xl={4} lg={6}>
           <Paper variant="outlined" sx={styleData.calendarBaseStyle}>
             <DateCalendarNotes locationId={1} />
           </Paper>

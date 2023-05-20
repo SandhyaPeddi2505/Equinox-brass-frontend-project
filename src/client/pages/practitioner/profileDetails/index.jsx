@@ -19,10 +19,11 @@ import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
 
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
-import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import InputAdornment from "@mui/material/InputAdornment";
 import PropTypes from "prop-types";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
@@ -116,6 +117,8 @@ const PractitionerEdit = () => {
           <Box display="flex" sx={{ justifyContent: "end" }}>
             <Button
               sx={{
+                textTransform: "capitalize",
+                padding: "8px 28px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {
@@ -173,7 +176,7 @@ const PractitionerEdit = () => {
           >
             <Box sx={styleData.profileBox}>
               <List>
-                <ListItem onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -230,7 +233,7 @@ const PractitionerEdit = () => {
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id)}
+                      // selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                     >
                       {loc.locationName}
@@ -279,7 +282,7 @@ const PractitionerEdit = () => {
                     <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    Standard Availability
+                    <StandardAvaliablity locationId={1} employeeId={1} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

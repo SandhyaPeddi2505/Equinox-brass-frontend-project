@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button, Dialog, Grid, DialogActions, DialogContent, TextField, Typography, Paper } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 export default function SampleDialog(props) {
@@ -12,7 +13,7 @@ export default function SampleDialog(props) {
 
   const handleClose = () => {
     setShowModal(!showModal);
-    setEditOpen()
+    setEditOpen();
   };
 
   return (
@@ -28,17 +29,7 @@ export default function SampleDialog(props) {
             </Grid>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}>
-            <Button
-              autoFocus
-              onClick={handleClose}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
+            <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().saveChangesButton}>
               {locales[language].DONE}
             </Button>
           </DialogActions>

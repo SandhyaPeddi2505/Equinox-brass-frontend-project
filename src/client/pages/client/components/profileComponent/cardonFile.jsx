@@ -50,11 +50,11 @@ function cardonFile(props) {
   };
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "27px", marginBottom: "32px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].CARD_ON_FILE}</Typography>
       </Box>
       {!enableEdit && (
-        <Grid container sx={{ marginTop: "35px" }}>
+        <Grid container sx={{ marginTop: "32px" }}>
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
@@ -223,6 +223,8 @@ function cardonFile(props) {
           </RadioGroup>
           <Button
             sx={{
+              padding: "8px 28px",
+              textTransform: "capitalize",
               color: "#EBEBED",
               border: 1,
               borderColor: "#EBEBED"

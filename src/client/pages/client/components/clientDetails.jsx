@@ -47,7 +47,6 @@ const Client = (props) => {
     <>
       <Box sx={ClientStyles().tabPanelPaper}>
         <Paper variant="outlined" sx={ClientStyles().clientPaper}>
-          <Typography sx={{ marginBottom: "48px", fontSize: "12px" }}>{serviceDetails?.description}</Typography>
           <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
             <Box sx={ClientStyles().userHeaderBoxContent}>
               <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />

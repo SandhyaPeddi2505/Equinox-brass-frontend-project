@@ -40,22 +40,13 @@ const ClientStyles = () => {
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-    padding: (theme) => theme.spacing(2, 2),
+    padding: (theme) => theme.spacing(3, 3),
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
     postition: "absolute"
   };
-  const noteButton = {
-    bgcolor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.contrastText,
-    marginLeft: "190px",
-    marginTop: "40px",
-    marginBottom: "30px",
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.button.main
-    }
-  };
+
   const noteButtonSection = {
     textAlign: "end"
   };
@@ -77,11 +68,8 @@ const ClientStyles = () => {
   };
 
   const datepickerStyle = {
-    paddingTop: "15px",
-    inlineSize: "195px",
-    width: "220",
-    marginRight: "12px",
-    svg: { color: "#8C71DF" }
+    width: "100%",
+    mt: 2
   };
   const parentBoxList = {
     width: "30%",
@@ -241,7 +229,8 @@ const ClientStyles = () => {
     height: "100%",
     fontWeight: "600",
     fontSize: "10px",
-    p: 0.3
+    p: 0.3,
+    mr: 4
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -252,7 +241,8 @@ const ClientStyles = () => {
     height: "100%",
     fontWeight: "600",
     fontSize: "10px",
-    p: 0.3
+    p: 0.3,
+    mr: 4
   };
   const userHeaderBoxContent = {
     display: "flex",
@@ -260,7 +250,7 @@ const ClientStyles = () => {
   };
   const userHeaderBoxContentEdit = {
     display: "flex",
-    justifyContent: "space-between"
+    justifyContent: "space-around"
   };
 
   const profileImageStyle = {
@@ -379,13 +369,7 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 };
-  const addNewClientButton = {
-    bgcolor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.contrastText,
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.button.main
-    }
-  };
+
   const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
   const notesDevider = { marginLeft: "24px", marginRight: "24px" };
   return {
@@ -403,7 +387,7 @@ const ClientStyles = () => {
     collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
-    noteButton,
+
     notesListPaper,
     rolesList,
     notesView,
@@ -457,7 +441,7 @@ const ClientStyles = () => {
     profileChipNonMember,
     profileChipExpired,
     addNewCloseButton,
-    addNewClientButton,
+
     notesCloseButton,
     notesDevider
   };

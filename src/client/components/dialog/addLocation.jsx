@@ -15,6 +15,7 @@ import {
   Divider
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
 
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
@@ -88,14 +89,7 @@ export default function SampleDialog(props) {
               <TextField id="outlined-basic" label="Zip" variant="outlined" fullWidth sx={{ mb: 2 }} />
             </Grid>
             <Grid item lg={6}>
-              <Button
-                autoFocus
-                sx={{
-                  borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main,
-                  border: 1
-                }}
-              >
+              <Button autoFocus sx={CommonStyleConstants().backButtons}>
                 + Add Notes
               </Button>
             </Grid>

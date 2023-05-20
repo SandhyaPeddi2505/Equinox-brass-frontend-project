@@ -3,6 +3,7 @@ import React, { useState } from "react";
 
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import PropTypes from "prop-types";
 
 const AddNotes = ({ isOpen, onClose }) => {
@@ -60,7 +61,7 @@ const AddNotes = ({ isOpen, onClose }) => {
             />
           </Box>
           <br />
-          <Button autoFocus sx={ClientStyles().noteButton}>
+          <Button autoFocus sx={CommonStyleConstants().saveChangesButton}>
             Save
           </Button>
         </Paper>

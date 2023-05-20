@@ -4,7 +4,7 @@ import { Button, Box, TextField } from "@mui/material";
 import { REDUX_KEYS, ACTION_OPTIONS, sampleCrudRoutes } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { emitter } from "@utils/emitter";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { getListData, deleteMemberData } from "@redux/slices/sampleCRUD";
 import InputAdornment from "@mui/material/InputAdornment";
 import AttachMoneyIcon from "@mui/icons-material/Search";
@@ -176,6 +176,7 @@ const MemberAccess = () => {
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           Do you want to Delete this record?
         </Box>
+        <Button sx={CommonStyleConstants().saveChangesButton}>Yes</Button>
       </ConfirmDialog>
     </>
   );

@@ -96,7 +96,8 @@ const ServiceStyles = () => {
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
     marginLeft: "24px",
-    marginTop: "200px"
+    marginTop: "200px",
+    textTransform: "capitalize"
   };
 
   const selectedServiceListItemButton = {
