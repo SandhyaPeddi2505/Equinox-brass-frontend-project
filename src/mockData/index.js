@@ -5,6 +5,7 @@ const locationsManagement = require("./locations.json");
 const users = require("./users.json");
 const technicians = require("./technicians.json");
 const technicianDetails = require("./technicianDetails.json");
+const standardAvailability = require("./standardAvailability.json");
 const services = require("./services.json");
 const clientDetails = require("./clientDetails.json");
 const locationPost = require("./locationPost.json");
@@ -28,6 +29,7 @@ module.exports = () => ({
   technicians,
   technicianDetails,
   services,
+  standardAvailability,
   clientDetails,
   locationsManagement,
   locationPost,
