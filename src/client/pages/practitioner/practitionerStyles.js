@@ -162,7 +162,7 @@ export const styleData = {
   listPaper: {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
-    maxHeight: "639px",
+    maxHeight: "100vh",
     overflowY: "auto",
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,

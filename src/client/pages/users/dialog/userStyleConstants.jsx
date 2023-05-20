@@ -195,12 +195,12 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
+  const locationListPaper = { height: "100%", maxHeight: "100vh", backgroundColor };
   return {
     locationHeader,
     locationDetailTitle,
     userHeaderContent,
     locationDetailData,
-
     borderBottomStyle07Solid,
     flexEnd,
     backGroundColorTheme,
@@ -233,7 +233,8 @@ const UserStyles = () => {
     addLocationButton,
     addLocationTitle,
     addLocationTextfield,
-    locationList
+    locationList,
+    locationListPaper
   };
 };
 

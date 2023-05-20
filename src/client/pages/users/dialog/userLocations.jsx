@@ -48,9 +48,9 @@ const UserLocations = ({ locations }) => {
 
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
-      <Grid container spacing={4} sx={{ p: 0.7 }}>
+      <Grid container spacing={3.5} sx={{ p: 0.7 }}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
+          <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
               <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>

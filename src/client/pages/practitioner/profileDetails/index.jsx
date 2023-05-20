@@ -250,8 +250,9 @@ const PractitionerEdit = () => {
               variant="outlined"
               sx={{
                 padding: "24px",
-                height: "100%",
-                overflowY: "scroll",
+                paddingBottom: "100px",
+                height: "120%",
+                maxHeight: "100vh",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,
