@@ -25,7 +25,23 @@ const ConfirmDialog = ({
       {customFooter ? (
         customFooter()
       ) : (
-        <Button type="submit" variant={variant} color={color} onClick={onSave} disabled={disableSave}>
+        <Button
+          disableElevation
+          type="submit"
+          variant={variant}
+          color={color}
+          onClick={onSave}
+          disabled={disableSave}
+          sx={{
+            bgcolor: (theme) => theme.palette.button.main,
+            color: (theme) => theme.palette.button.contrastText,
+            "&:hover": {
+              bgcolor: (theme) => theme.palette.button.main
+            },
+            padding: "8px 16px",
+            textTransform: "capitalize"
+          }}
+        >
           {btnTxt || "Save"}
         </Button>
       )}

@@ -39,7 +39,7 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails;
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "0px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
         <IconButton color="secondary" aria-label="edit">
           <EditOutlinedIcon />
