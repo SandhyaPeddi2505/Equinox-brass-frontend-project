@@ -81,9 +81,9 @@
   color: #dc4c74;
 }
 .MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
-  padding-left: 0;
-  float: left;
-  align-items: start;
+  min-width: auto;
+  margin-right: 42px;
+  padding: 0;
 }
 .MuiTabPanel-root {
   padding-left: 0;

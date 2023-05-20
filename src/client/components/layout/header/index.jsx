@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { isUndefined } from "lodash";
+import { pageNotFound, rootPath } from "@routes/routePaths";
 import {
   Avatar,
   MenuItem,
@@ -19,7 +20,7 @@ import {
 import { MenuRounded } from "@mui/icons-material";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
-
+import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
 
 import { useSyncExternalStore } from "react";
@@ -102,113 +103,114 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         boxShadow: "none",
         paddingTop: "24px",
         paddingBottom: "12px",
-        borderBottom: "1px solid #eee"
+        borderBottom: "1px solid #eee",
+        paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
+        paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "24px" }
       }}
     >
-      <Container maxWidth="false">
-        <Toolbar disableGutters>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 1, display: { md: "none" } }}
+      <Toolbar disableGutters pr={0} sx={{ paddingRight: "0" }}>
+        <IconButton
+          color="inherit"
+          aria-label="open drawer"
+          edge="start"
+          onClick={handleDrawerToggle}
+          sx={{ mr: 1, display: { md: "none" } }}
+        >
+          <MenuRounded />
+        </IconButton>
+        <Box ml={"16px"} sx={{ display: "flex", alignItems: "center" }}>
+          <Typography
+            mr={2}
+            component="span"
+            sx={{
+              display: { xs: "none", md: "block", fontWeight: 600 },
+              color: (theme) => theme.palette.header.contrastText
+            }}
           >
-            <MenuRounded />
-          </IconButton>
-          <Box ml={"16px"} sx={{ display: "flex", alignItems: "center" }}>
-            <Typography
-              mr={2}
-              component="span"
-              sx={{
-                display: { xs: "none", md: "block", fontWeight: 600 },
-                color: (theme) => theme.palette.header.contrastText
-              }}
-            >
-              {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
-              <br></br>
+            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            <br></br>
+
+            <Box>
+              <img src={LocationPin} style={{ height: "14px", width: "12px", marginRight: "8px" }} />
               <Typography
                 mr={2}
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.main }}
                 component={"span"}
               >
-                <IconButton p={0}>
-                  <LocationOnOutlinedIcon sx={{ mr: 1 }} />
-                </IconButton>
                 Dallas Market Place
-                <IconButton edge="start">
-                  <KeyboardArrowDownOutlinedIcon sx={{ ml: 1 }} />
-                </IconButton>
               </Typography>
-            </Typography>
-          </Box>
-          <Autocomplete
-            freeSolo
-            id="free-solo-2-demo"
-            sx={{ marginLeft: "auto", minWidth: { lg: "376px", md: "50px", sm: "50px" }, marginRight: "auto" }}
-            disableClearable
-            options={[]}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Search here.."
-                InputProps={{
-                  ...params.InputProps,
-                  type: "search"
-                }}
-              />
-            )}
-          />
-          <Box ml={"auto"} sx={{ display: "flex", alignItems: "left" }}>
-            <TranslateIcon onClick={handleOpenLanguageMenu} sx={{ p: 0 }} />
-            <Menu
-              sx={{ mt: "45px" }}
-              id="menu-appbar"
-              anchorEl={languageMenu}
-              anchorOrigin={{
-                vertical: "top",
-                horizontal: "right"
+              <IconButton edge="start">
+                <KeyboardArrowDownOutlinedIcon sx={{ ml: 1 }} />
+              </IconButton>
+            </Box>
+          </Typography>
+        </Box>
+        <Autocomplete
+          freeSolo
+          id="free-solo-2-demo"
+          sx={{ marginLeft: "auto", minWidth: { lg: "376px", md: "50px", sm: "50px" }, marginRight: "auto" }}
+          disableClearable
+          options={[]}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Search here.."
+              InputProps={{
+                ...params.InputProps,
+                type: "search"
               }}
-              keepMounted
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right"
-              }}
-              open={Boolean(languageMenu)}
-              onClose={handleCloseLanguageMenu}
-            >
-              {languages.map(({ name, action }) => (
-                <MenuItem key={name} onClick={action}>
-                  <Typography component="span" textAlign="center">
-                    {name}
-                  </Typography>
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
+            />
+          )}
+        />
+        <Box ml={"auto"} sx={{ display: "flex", alignItems: "left" }}>
+          <TranslateIcon onClick={handleOpenLanguageMenu} sx={{ p: 0 }} />
+          <Menu
+            sx={{ mt: "45px" }}
+            id="menu-appbar"
+            anchorEl={languageMenu}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right"
+            }}
+            keepMounted
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right"
+            }}
+            open={Boolean(languageMenu)}
+            onClose={handleCloseLanguageMenu}
+          >
+            {languages.map(({ name, action }) => (
+              <MenuItem key={name} onClick={action}>
+                <Typography component="span" textAlign="center">
+                  {name}
+                </Typography>
+              </MenuItem>
+            ))}
+          </Menu>
+        </Box>
 
-          <Box component="div">
-            {headerBtnAttr && (
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                onClick={headerBtnAttr?.onClickMethod}
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  display: headerBtnAttr?.isVisible ? "block" : "none",
-                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                  marginRight: { lg: "0", md: "4px", sm: "4px" }
-                }}
-              >
-                + {headerBtnAttr?.title}
-              </Button>
-            )}
-          </Box>
-        </Toolbar>
-      </Container>
+        <Box component="div">
+          {headerBtnAttr && (
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              onClick={headerBtnAttr?.onClickMethod}
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                display: headerBtnAttr?.isVisible ? "block" : "none",
+                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                marginRight: { lg: "0", md: "4px", sm: "4px" }
+              }}
+            >
+              + {headerBtnAttr?.title}
+            </Button>
+          )}
+        </Box>
+      </Toolbar>
     </AppBar>
   );
 };

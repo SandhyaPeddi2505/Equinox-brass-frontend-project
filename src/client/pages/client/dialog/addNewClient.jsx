@@ -178,10 +178,7 @@ function SimpleDialog(props) {
               <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
                 Add New Client
               </DialogTitle>
-              <Close
-                sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }}
-                onClick={handleClose}
-              ></Close>
+              <Close sx={ClientStyles().addNewCloseButton} onClick={handleClose}></Close>
             </Box>
             <Box>
               <Divider sx={{ ml: 2, mr: 2 }}></Divider>
@@ -574,13 +571,7 @@ function SimpleDialog(props) {
                     type="submit"
                     variant="contained"
                     onClick={() => setaddClicked(true)}
-                    sx={{
-                      bgcolor: (theme) => theme.palette.button.main,
-                      color: (theme) => theme.palette.button.contrastText,
-                      "&:hover": {
-                        bgcolor: (theme) => theme.palette.button.main
-                      }
-                    }}
+                    sx={ClientStyles().addNewClientButton}
                   >
                     Add New Client
                   </Button>

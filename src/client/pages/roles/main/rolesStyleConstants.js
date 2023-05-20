@@ -21,12 +21,12 @@ const RolesStyles = () => {
     fontWeight: "700"
   };
 
-  const rolesTextField = {
-    marginLeft: "20px",
-    maxWidth: { lg: "314px", md: "50px", sm: "50px" },
-    marginRight: "auto",
-    marginTop: "8px",
-    width: "88%"
+  const rolesTextFieldBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginLeft: "24px",
+    marginRight: "24px",
+    marginBottom: "16px"
   };
 
   const rolesPaperGrid = {
@@ -48,7 +48,11 @@ const RolesStyles = () => {
       backgroundColor: "transparent"
     }
   };
-
+  const listStyle = {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
+  };
   const assignPermissionLbl = {
     fontWeight: "500",
     fontSize: "14px",
@@ -120,7 +124,7 @@ const RolesStyles = () => {
     rolesPaper,
     rolesBox,
     rolesTypography,
-    rolesTextField,
+    rolesTextFieldBox,
     rolesPaperGrid,
     badgeStyle,
     listButtonStyle,
@@ -140,7 +144,8 @@ const RolesStyles = () => {
     cancelRoleButton,
     addRoleButton,
     deleteLocationIcon,
-    subTitleDesc
+    subTitleDesc,
+    listStyle
   };
 };
 

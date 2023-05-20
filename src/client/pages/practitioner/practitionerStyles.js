@@ -139,5 +139,33 @@ export const styleData = {
     "& .MuiBadge-anchorOriginBottomRightCircular": {
       right: "19px"
     }
+  },
+  arrowIcon: { marginLeft: "30px", marginTop: "30px", color: (theme) => theme.palette.button.main },
+  profileBox: { display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" },
+  listHeaderBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    margin: "24px"
+  },
+  listTypography: {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700"
+  },
+  listBadge: { color: (theme) => theme.palette.secondary.grey, fontWeight: "400", fontSize: "12px" },
+  textfieldBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginLeft: "24px",
+    marginRight: "24px",
+    marginBottom: "16px"
+  },
+  listPaper: {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "639px",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
   }
 };

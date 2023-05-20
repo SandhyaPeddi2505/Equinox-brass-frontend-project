@@ -139,7 +139,7 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.secondary.grey,
     borderRadius: "4px",
     border: 1,
-    borderStyle: "dotted",
+    borderStyle: "dashed",
     bgcolor: (theme) => theme.palette.button.contrastText,
     color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px",

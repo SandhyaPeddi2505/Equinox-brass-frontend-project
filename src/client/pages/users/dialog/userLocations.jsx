@@ -52,21 +52,36 @@ const UserLocations = ({ locations }) => {
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
             <List>
-              <Typography variant="h6" sx={UserStyles().locationHeader}>
-                Locations{" "}
-              </Typography>
+              <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
-            <List sx={{ width: "295px" }}>
+            <List sx={UserStyles().locationList}>
               {locations?.map((location) => {
                 return (
                   <ListItem
-                    sx={UserStyles().userLocationListItems}
                     onClick={() => {
                       setCurrentLocation(location);
                     }}
-                    className={location?.id === currentLocation?.id && "selectedLocation"}
+                    sx={
+                      location?.id === currentLocation?.id
+                        ? { backgroundColor: "#f7f5fd", fontWeight: 600 }
+                        : {
+                            borderColor: (theme) => theme.palette.button.main,
+                            backgroundColor: (theme) => theme.palette.button.contrastText,
+                            "&::after": {
+                              content: '""',
+                              position: "absolute",
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: "1px",
+                              width: "90%",
+                              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                              marginLeft: "24px"
+                            }
+                          }
+                    }
                   >
-                    <ListItemButton disablePadding sx={UserStyles().listItemButton}>
+                    <ListItemButton disableRipple disablePadding sx={UserStyles().listItemButton}>
                       {location.name}
                       {location?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
                     </ListItemButton>
@@ -77,7 +92,7 @@ const UserLocations = ({ locations }) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().addLocationButton}>
+                  <ListItemButton disableRipple disablePadding sx={UserStyles().addLocationButton}>
                     <Button
                       type="button"
                       onClick={() => setupNewLocation(true)}
@@ -97,20 +112,7 @@ const UserLocations = ({ locations }) => {
             {isSetupNewLocation ? (
               <>
                 <Typography sx={UserStyles().addLocationTitle}>Add New Location</Typography>
-                {/* <Autocomplete
-                  id="search"
-                  options={locationListData?.data?.locations?.map((option) => option.locationName)}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="Search input"
-                      InputProps={{
-                        ...params.InputProps,
-                        type: "search"
-                      }}
-                    />
-                  )}
-                /> */}
+
                 <TextField
                   size="small"
                   label="Search Location"
@@ -150,6 +152,31 @@ const UserLocations = ({ locations }) => {
               setSelectedData={setSelectedData}
               setFormChipsState={setFormChipsState}
             />
+            <Box sx={{ display: "flex", justifyContent: "end" }}>
+              <Button
+                autoFocus
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1,
+                  mr: 1
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                autoFocus
+                sx={{
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  "&:hover": {
+                    bgcolor: (theme) => theme.palette.button.main
+                  }
+                }}
+              >
+                Save Changes
+              </Button>
+            </Box>
           </Paper>
         </Grid>
       </Grid>

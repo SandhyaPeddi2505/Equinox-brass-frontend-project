@@ -8,10 +8,7 @@ const ServiceStyles = () => {
     backgroundColor,
     height: "100%",
     maxHeight: "100vh",
-    overflowY: "auto",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between"
+    overflowY: "auto"
   };
   const profileTitle = {
     fontWeight: "400",
@@ -34,21 +31,19 @@ const ServiceStyles = () => {
   };
 
   const listItemParentBox = {
-    display: "flex",
-    justifyContent: "space-between",
     marginLeft: "24px",
-    marginRight: "24px"
+    marginRight: "24px",
+    marginBottom: "16px"
   };
 
-  const listHeaderTypograph = {
-    color,
-    fontWeight: "bold",
-    paddingLeft: "12px"
-  };
+  const listHeaderBox = { display: "flex", justifyContent: "space-between", margin: "24px" };
+
+  const listHeaderTypograph = { color: (theme) => theme.palette.header.contrastText, fontWeight: "700" };
 
   const serviceListHeaderCountBadge = {
-    color,
-    marginRight: "12px"
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+    fontSize: "12px"
   };
 
   const serviceAutoComplete = {
@@ -76,14 +71,16 @@ const ServiceStyles = () => {
       height: "1px",
       width: "90%",
       borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-      margin: "auto"
+      marginLeft: "15px"
     }
   };
 
   const listItemButton = {
+    marginLeft: "12px",
     "&:hover": {
-      bgcolor: "transparent",
-      cursor: "pointer"
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
     }
   };
 
@@ -94,10 +91,12 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "90%",
+    width: "88%",
+
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
-    marginBottom: "24px"
+    marginLeft: "24px",
+    marginTop: "200px"
   };
 
   const selectedServiceListItemButton = {
@@ -139,7 +138,8 @@ const ServiceStyles = () => {
     tabStyle,
     serviceGroupTab,
     profileTitle,
-    profileContent
+    profileContent,
+    listHeaderBox
   };
 };
 

@@ -105,6 +105,7 @@ export default function ServiceGroupDialog(props) {
           <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <DialogTitle
+                sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D" }}
                 id="customized-dialog-title"
                 onClose={() => {
                   handleClose();
@@ -112,9 +113,12 @@ export default function ServiceGroupDialog(props) {
               >
                 {locales[language].ADD_NEW_SERVICE_GROUP}
               </DialogTitle>
-              <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
+              <CloseIcon
+                onClick={handleClose}
+                sx={{ color: (theme) => theme.palette.secondary.main, margin: 2 }}
+              ></CloseIcon>
             </Box>
-            <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
+            <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
             <form onSubmit={handleSubmit(onSubmit)}>
               <DialogContent>
                 <Box sx={{ marginBottom: "15px" }}>
@@ -144,6 +148,7 @@ export default function ServiceGroupDialog(props) {
                   />
                 </Box>
                 <TextField
+                  sx={{ backgroundColor: "#fff" }}
                   id="iconUrl"
                   select
                   value={imgValue}
@@ -159,25 +164,49 @@ export default function ServiceGroupDialog(props) {
                     )
                   }}
                 >
-                  <Typography variant="body2" sx={{ padding: "0 26px" }}>
+                  <Typography
+                    sx={{
+                      pt: 2,
+                      pl: 4,
+                      pr: 4,
+                      backgroundColor: "#fff",
+                      fontWeight: "400",
+                      fontSize: "12px",
+                      color: "#232429",
+                      paddingBottom: "10px"
+                    }}
+                  >
                     {locales[language].ICONS_SELECT_MESSAGE}
                   </Typography>
+                  <Divider sx={{ ml: 4, mr: 4 }} />
                   <MenuItem
                     sx={{
-                      padding: "0 26px",
+                      padding: "8px 26px",
+                      backgroundColor: "#fff",
                       "&:hover": {
-                        bgcolor: "transparent",
+                        backgroundColor: "#fff",
                         cursor: "pointer"
                       }
                     }}
                   >
-                    <List component="div">
+                    <List
+                      component="div"
+                      sx={{
+                        paddingTop: "0px",
+                        paddingBottom: "0px",
+                        bgcolor: "#fff",
+                        "&:hover": {
+                          bgcolor: "#fff",
+                          cursor: "pointer"
+                        }
+                      }}
+                    >
                       <ListItemButton
                         height="24"
                         sx={{
                           padding: "0",
                           "&:hover": {
-                            bgcolor: "transparent",
+                            bgcolor: "#fff",
                             cursor: "pointer"
                           }
                         }}
@@ -185,6 +214,7 @@ export default function ServiceGroupDialog(props) {
                         {Icons.map((item, index) => {
                           return (
                             <ListItemIcon
+                              sx={{ paddingTop: "0px", paddingBottom: "0px" }}
                               disablePadding
                               height="24"
                               onClick={() => {
@@ -198,7 +228,7 @@ export default function ServiceGroupDialog(props) {
                                 width="32"
                                 height="32"
                                 style={{
-                                  border: "1px solid #84858F",
+                                  border: "1px solid rgba(132, 133, 143, 1)",
                                   borderRadius: "2px",
                                   padding: "6px",
                                   marginLeft: "8px"

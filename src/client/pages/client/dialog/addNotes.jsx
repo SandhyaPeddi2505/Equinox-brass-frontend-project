@@ -17,12 +17,9 @@ const AddNotes = ({ isOpen, onClose }) => {
             <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
               Add Notes
             </DialogTitle>
-            <Close
-              sx={{ color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" }}
-              onClick={onClose}
-            ></Close>
+            <Close sx={ClientStyles().notesCloseButton} onClick={onClose}></Close>
           </Box>
-          <Divider sx={{ marginLeft: "24px", marginRight: "24px" }}></Divider>
+          <Divider sx={ClientStyles().notesDevider}></Divider>
           <Typography sx={ClientStyles().addNotesDesc}>
             To add Notes please select one of the following Sharing options
           </Typography>

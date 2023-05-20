@@ -12,7 +12,6 @@ const UserStyles = () => {
   const addLocationButton = { mt: 3, "&:hover": { backgroundColor: "transparent" } };
 
   const listItemButton = {
-    borderBottomStyle07Solid,
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -23,10 +22,9 @@ const UserStyles = () => {
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
-    paddingLeft: "24px",
-    fontSize: "14px",
-    marginTop: "15px",
-    marginLeft: "10px"
+    marginLeft: "33px",
+    marginTop: "12px",
+    marginBottom: "12px"
   };
   const locationDetailTitle = {
     color: "rgba(0,0,0, 0.3)",
@@ -48,11 +46,6 @@ const UserStyles = () => {
     color: "#44455D",
     fontWeight: "700",
     fontSize: "14px"
-  };
-  const userLocationListItems = {
-    borderColor,
-    fontWeight: "600",
-    color: (theme) => theme.palette.secondary.main
   };
 
   const flexEnd = {
@@ -88,7 +81,9 @@ const UserStyles = () => {
   const userDetailsHeader = {
     display: "flex",
     justifyContent: "space-between",
-    backgroundColor
+    backgroundColor,
+    paddingLeft: "36px",
+    paddingTop: "26px"
   };
 
   const profileImageStyle = {
@@ -144,7 +139,7 @@ const UserStyles = () => {
     width: "12rem",
     float: "right",
     gap: "10px",
-    justifyContent: "center",
+    justifyContent: "end",
     flexDirection: "revert"
   };
 
@@ -179,6 +174,11 @@ const UserStyles = () => {
     marginRight: "auto",
     width: "88%",
     mb: 2
+  };
+  const locationList = {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
   };
   return {
     locationHeader,
@@ -217,7 +217,8 @@ const UserStyles = () => {
     userHeaderDataLabel,
     addLocationButton,
     addLocationTitle,
-    addLocationTextfield
+    addLocationTextfield,
+    locationList
   };
 };
 

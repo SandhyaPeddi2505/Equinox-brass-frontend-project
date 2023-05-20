@@ -16,7 +16,6 @@ const Client = (props) => {
 
   const dialogHandleClose = () => {
     setClientDialogopen(!clientDialogopen);
-    console.log("called");
   };
 
   useEffect(() => {

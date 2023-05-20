@@ -162,7 +162,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Box
             sx={
@@ -171,7 +171,7 @@ const PractitionerEdit = () => {
               // backgroundColor: (theme) => theme.palette.primary.lightPurple
             }
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
+            <Box sx={styleData.profileBox}>
               <List>
                 <ListItem onClick={openEmployeeDetails}>
                   <ListItemAvatar>
@@ -195,59 +195,18 @@ const PractitionerEdit = () => {
                   </Box>
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined
-                sx={{
-                  marginLeft: "30px",
-                  marginTop: "30px",
-                  color: (theme) => theme.palette.button.main
-                }}
-              />{" "}
+              <ArrowForwardIosOutlined sx={styleData.arrowIcon} />{" "}
             </Box>
           </Box>
 
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "639px",
-              overflowY: "auto",
-              border: 1,
-              borderColor: (theme) => theme.palette.secondary.lightGrey,
-              borderRadius: "8px"
-            }}
-          >
+          <Paper variant="outlined" sx={styleData.listPaper}>
             <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  margin: "24px"
-                }}
-              >
-                <Typography
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-                    fontWeight: "700"
-                  }}
-                >
-                  {locales[language].LOCATIONS}
-                </Typography>
-                <Typography
-                  sx={{ color: (theme) => theme.palette.secondary.grey, fontWeight: "400", fontSize: "12px" }}
-                >
-                  {technicianDetails?.locations?.length || 0}
-                </Typography>
+              <Box sx={styleData.listHeaderBox}>
+                <Typography sx={styleData.listTypography}>{locales[language].LOCATIONS}</Typography>
+                <Typography sx={styleData.listBadge}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  marginLeft: "24px",
-                  marginRight: "24px"
-                }}
-              >
+              <Box sx={styleData.textfieldBox}>
                 <TextField
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}

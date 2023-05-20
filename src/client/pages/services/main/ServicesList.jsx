@@ -45,19 +45,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <List>
-          <Box sx={{ display: "flex", justifyContent: "space-between", margin: "24px" }}>
-            <Typography sx={{ color: (theme) => theme.palette.header.contrastText, fontWeight: "700" }}>
-              {locales[language].SERVICES}
-            </Typography>
-            <Typography
-              sx={{
-                color: (theme) => theme.palette.secondary.grey,
-                fontWeight: "400",
-                fontSize: "12px"
-              }}
-            >
-              {servicesListData?.length || "0"}
-            </Typography>
+          <Box sx={ServiceStyles().listHeaderBox}>
+            <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
+            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{servicesListData?.length || "0"}</Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
@@ -81,7 +71,15 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
               key={service.name + "_" + service.id}
               disableGutters
             >
-              <ListItemButton onClick={() => setSelectedService(service)}>{service.name}</ListItemButton>
+              <ListItemButton
+                onClick={() => setSelectedService(service)}
+                disablePadding
+                disableRipple
+                disableFocusRipple
+                sx={ServiceStyles().ListItemButton}
+              >
+                {service.name}{" "}
+              </ListItemButton>
             </ListItem>
           ))}
         </List>

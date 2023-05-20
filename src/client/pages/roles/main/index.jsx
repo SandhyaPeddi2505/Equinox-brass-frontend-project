@@ -184,7 +184,7 @@ const Roles = () => {
 
   return (
     <>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
@@ -194,14 +194,7 @@ const Roles = () => {
                   {count}
                 </Typography>
               </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  marginLeft: "24px",
-                  marginRight: "24px"
-                }}
-              >
+              <Box sx={RolesStyles().rolesTextFieldBox}>
                 <TextField
                   label={locales[language].SEARCH_ROLES}
                   onChange={searchValue}
@@ -216,7 +209,6 @@ const Roles = () => {
                   fullWidth
                   size="small"
                   id="free-solo-2-demo"
-                  // sx={RolesStyles().rolesTextField}
                 />
               </Box>
             </List>
@@ -226,22 +218,11 @@ const Roles = () => {
               rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
-                  <List
-                    key={index}
-                    sx={{
-                      bgcolor: (theme) => theme.palette.background.default,
-                      paddingTop: "0px",
-                      paddingBottom: "0px"
-                    }}
-                  >
+                  <List key={index} sx={RolesStyles().listStyle}>
                     <ListItem
-                      // sx={{
-                      //   backgroundColor:
-                      //     role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null"
-                      // }}
                       sx={
                         role?.id === selectRole?.id
-                          ? { backgroundColor: "#f7f5fd", fontWeight: 600 }
+                          ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
                           : {
                               borderColor: (theme) => theme.palette.button.main,
                               backgroundColor: (theme) => theme.palette.button.contrastText,
@@ -254,7 +235,7 @@ const Roles = () => {
                                 height: "1px",
                                 width: "90%",
                                 borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-                                margin: "auto"
+                                marginLeft: "24px"
                               }
                             }
                       }
