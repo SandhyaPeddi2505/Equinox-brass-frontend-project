@@ -19,13 +19,13 @@ import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
 
-import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
-import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import InputAdornment from "@mui/material/InputAdornment";
 import PropTypes from "prop-types";
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
@@ -233,7 +233,7 @@ const PractitionerEdit = () => {
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      // selected={String(selectedLocation) === String(loc.id)}
+                      selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                     >
                       {loc.locationName}

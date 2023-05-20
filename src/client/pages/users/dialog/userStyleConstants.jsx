@@ -200,7 +200,7 @@ const UserStyles = () => {
     locationDetailTitle,
     userHeaderContent,
     locationDetailData,
-    userLocationListItems,
+
     borderBottomStyle07Solid,
     flexEnd,
     backGroundColorTheme,
