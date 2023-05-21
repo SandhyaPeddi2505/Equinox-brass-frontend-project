@@ -92,7 +92,10 @@ export default function AppointmentHistoryTable({ appointmentHistory }) {
   return (
     <Box>
       <TableContainer>
-        <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
+        <Table
+          sx={{ minWidth: 500, backgroundColor: "white", marginLeft: "0px", marginRight: "0px" }}
+          aria-label="simple table"
+        >
           <TableHead>
             <TableRow>
               {cell.map((cellName) => {

@@ -18,66 +18,78 @@ const AppointmentHistDetailsComponent = (props) => {
         return (
           <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
             <Box sx={{ ml: 3 }}>
-              <Grid container>
-                <Grid item lg={8}>
+              <Grid container spacing={2}>
+                <Grid item lg={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
                   <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                    <Typography sx={{ fontWeight: "700" }}>{data.serviceName}</Typography>
+                    <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
                   </Box>
                   <Grid container spacing={2} sx={{ mt: 1 }}>
                     <Grid item lg={4}>
-                      <Typography sx={ClientStyles().tableBody}>Time</Typography>
-                      <Typography sx={{ fontWeight: "500" }}>{data.time}</Typography>
+                      <Typography sx={ClientStyles().collapseTableBody}>Time</Typography>
+                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.time}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ClientStyles().tableBody}>Duration</Typography>
-                      <Typography sx={{ fontWeight: "500" }}>{data.duration}</Typography>
+                      <Typography sx={ClientStyles().collapseTableBody}>Duration</Typography>
+                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration}</Typography>
                     </Grid>
                     <Grid item lg={4}>
-                      <Typography sx={ClientStyles().tableBody}>Practitioner</Typography>
-                      <Typography sx={{ fontWeight: "500" }}>{data.practitioner}</Typography>
+                      <Typography sx={ClientStyles().collapseTableBody}>Practitioner</Typography>
+                      <Typography sx={ClientStyles().collapseTableBodyData}>{data.practitioner}</Typography>
                     </Grid>
                   </Grid>
-                  <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+                  <Divider
+                    sx={{
+                      // visibility: servicepackage.services.length - 1 === index ? "hidden" : "visible",
+                      mt: 2,
+                      mb: 2,
+                      mr: 3
+                    }}
+                  ></Divider>
                 </Grid>
                 {index == 0 ? (
-                  <Grid item lg={4}>
-                    <Grid item lg={12} sx={{ color: "#737485", fontWeight: "500", mt: 2, mb: 2 }}>
-                      <Typography>Payment Details</Typography>
+                  <Grid item lg={4} sx={{ paddingLeft: "36px" }}>
+                    <Grid item lg={12} sx={{ paddingLeft: "36px", mt: 2, mb: 2 }}>
+                      <Typography sx={ClientStyles().collapseTableBody}>Payment Details</Typography>
                     </Grid>
-                    <Grid container spacing={2}>
-                      <Grid item lg={6}>
-                        <Typography sx={ClientStyles().tableHead}>{data.serviceName}</Typography>
+                    <Grid container spacing={2} sx={{ paddingLeft: "36px" }}>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+                        <Typography sx={ClientStyles().collapseTablePurchaseBold}>{data.serviceName}</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().tableBody}>{listData.serviceDetails.price}</Typography>
                       </Grid>
-                      <Grid item lg={6}>
-                        <Typography sx={ClientStyles().tableHead}>{locales[language].EXTRA_DISCOUNT}</Typography>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+                        <Typography sx={ClientStyles().collapseTablePurchaseText}>
+                          {locales[language].EXTRA_DISCOUNT}
+                        </Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.extraDiscount}</Typography>
                       </Grid>
-                      <Grid item lg={6}>
-                        <Typography sx={{ fontWeight: "500" }}>{locales[language].GRATUITY}</Typography>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+                        <Typography sx={ClientStyles().collapseTablePurchaseText}>
+                          {locales[language].GRATUITY}
+                        </Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.gratuity}</Typography>
                       </Grid>
-                      <Grid item lg={6}>
-                        <Typography sx={{ fontWeight: "500" }}>{locales[language].TAX}</Typography>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+                        <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().tableBody}>{listData.paymentDetails.tax}</Typography>
                       </Grid>
+                      <Grid item lg={12} sx={{ paddingLeft: "0" }}>
+                        <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e", mr: 2 }}></Divider>
+                      </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ClientStyles().tableHead}>
+                        <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                           {locales[language].GRAND_TOTAL}
                         </Typography>
                       </Grid>
                       <Grid item lg={6}>
-                        <Typography variant="h6" sx={ClientStyles().tableHead}>
-                          $7777
-                        </Typography>
+                        <Typography sx={ClientStyles().collapseTablePurchaseTotal}>$7777</Typography>
                       </Grid>
                     </Grid>
                   </Grid>

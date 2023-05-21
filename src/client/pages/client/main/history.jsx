@@ -20,7 +20,7 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import AppointmentHistory from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistory.jsx";
-import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistory.jsx";
+import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/PurchaseHistory.jsx";
 export default function ClientHistory(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;

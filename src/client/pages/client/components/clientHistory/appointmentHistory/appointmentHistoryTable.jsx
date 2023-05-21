@@ -81,11 +81,14 @@ Row.propTypes = {
 
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
-  
+
   return (
     <Box>
       <TableContainer>
-        <Table sx={{ minWidth: 500, ml: 3, backgroundColor: "white" }} aria-label="simple table">
+        <Table
+          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "white" }}
+          aria-label="simple table"
+        >
           <TableHead>
             <TableRow>
               {cell.map((cellName) => {
