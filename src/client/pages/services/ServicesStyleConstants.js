@@ -112,6 +112,8 @@ const ServiceStyles = () => {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     margin: "50px auto 25px auto",
+    textTransform: "capitalize",
+    padding: "8px 28px",
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     }
@@ -136,6 +138,7 @@ const ServiceStyles = () => {
   };
 
   const serviceGroupAddButton = {
+    textTransform: "capitalize",
     borderColor: (theme) => theme.palette.secondary.grey,
     borderRadius: "4px",
     border: 1,

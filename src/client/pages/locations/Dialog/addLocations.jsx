@@ -21,7 +21,7 @@ import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { createLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
@@ -342,7 +342,8 @@ const AddLocation = ({ isOpen, onClose }) => {
                         borderColor: (theme) => theme.palette.button.main,
                         color: (theme) => theme.palette.button.main,
                         border: 1,
-                        height: "54px"
+                        height: "54px",
+                        textTransform: "capitalize"
                       }}
                       onClick={() => setRte(true)}
                     >
@@ -356,29 +357,11 @@ const AddLocation = ({ isOpen, onClose }) => {
                   )}
                 </Grid>
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "right" }}>
-                <Button
-                  autoFocus
-                  onClick={handleClose}
-                  sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1
-                  }}
-                >
+              <DialogActions sx={{ display: "flex", justifyContent: "right", marginRight: "20px" }}>
+                <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>
-                <Button
-                  autoFocus
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                  onClick={handleSubmit(onSubmit)}
-                >
+                <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
                   {locales[language].ADD_LOCATION}
                 </Button>
               </DialogActions>

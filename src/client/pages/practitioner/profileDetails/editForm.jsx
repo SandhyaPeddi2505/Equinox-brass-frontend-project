@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import MenuItem from "@mui/material/MenuItem";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -182,7 +182,7 @@ const details = (props) => {
               />
             </Grid>
             <Grid item lg={4}>
-            <Controller
+              <Controller
                 name="gender"
                 control={control}
                 rules={{
@@ -342,11 +342,20 @@ const details = (props) => {
           <Box sx={{ textAlign: "end" }}>
             <Button
               sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText
+                color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                padding: "8px 28px",
+                borderColor: (theme) => theme.palette.button.main,
+                textTransform: "capitalize",
+                mr: 1
               }}
+              mr={1}
               type="submit"
             >
+              Cancel
+            </Button>
+            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
               Save
             </Button>
           </Box>

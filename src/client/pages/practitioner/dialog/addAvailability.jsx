@@ -30,6 +30,7 @@ import { useDispatch } from "react-redux";
 import { createUser, getUsers } from "@redux/slices/users";
 import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
 import { showSnackBar } from "@redux/slices/global";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 
 const TabPanelAvailability = (props) => {
   const { children, value, index, ...other } = props;
@@ -312,14 +313,7 @@ export default function AddNewUserDialog(props) {
             </Box>
           </DialogContent>
           <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
-            <Button
-              autoFocus
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText
-              }}
-              type="submit"
-            >
+            <Button autoFocus sx={CommonStyleConstants().saveChangesButton} type="submit">
               Proceed
             </Button>
           </DialogActions>

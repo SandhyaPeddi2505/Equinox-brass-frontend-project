@@ -12,7 +12,9 @@ import {
   Paper,
   TextField,
   Typography,
-  DialogContent, DialogContentText, DialogActions
+  DialogContent,
+  DialogContentText,
+  DialogActions
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
@@ -20,6 +22,7 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -121,7 +124,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta", JSON.stringify(response));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
     if (localStorage.getItem("app_meta_location") === null) {
       dispatch(masterLocationList())
@@ -129,7 +132,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta_location", JSON.stringify(response));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
   }, []);
 
@@ -163,17 +166,17 @@ function SimpleDialog(props) {
             type: "success"
           })
         );
-        setOpenSuccessDialog(true)
+        setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch((err) => { });
+      .catch((err) => {});
     reset();
     handleClose();
   };
 
   const okayClickHandler = () => {
-    setOpenSuccessDialog(false)
-  }
+    setOpenSuccessDialog(false);
+  };
 
   return (
     <>
@@ -182,7 +185,10 @@ function SimpleDialog(props) {
           <Paper variant="outlined" sx={ClientStyles().dialogPaper}>
             <Box sx={ClientStyles().dialogTitle}>
               <DialogTitle id="customized-dialog-title">Add New Client</DialogTitle>
-              <Close sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }} onClick={handleClose}></Close>
+              <Close
+                sx={{ color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 }}
+                onClick={handleClose}
+              ></Close>
             </Box>
             <Box sx={{ ml: 5, mr: 5 }}>
               <Divider sx={{ ml: 2, mr: 2 }}></Divider>
@@ -311,9 +317,7 @@ function SimpleDialog(props) {
                           inputProps={{ min: 0, style: { textAlign: "center" } }}
                           renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
                         />
-                        <Box sx={ClientStyles().errorMessage}>
-                          {errors.birthDate && locales[language].BIRTHDATE}
-                        </Box>
+                        <Box sx={ClientStyles().errorMessage}>{errors.birthDate && locales[language].BIRTHDATE}</Box>
                       </LocalizationProvider>
                     )}
                   />
@@ -354,7 +358,8 @@ function SimpleDialog(props) {
                         onChange={(value) => {
                           handleCountryChange(value);
                         }}
-                        label={locales[language].COUNTRY}                      >
+                        label={locales[language].COUNTRY}
+                      >
                         {Object.values(items.countries).map((country) => (
                           <MenuItem key={country.countryId} value={country.countryId}>
                             {country.name}
@@ -369,7 +374,7 @@ function SimpleDialog(props) {
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
-                     name="state"
+                    name="state"
                     control={control}
                     sx={ClientStyles().dialogTextField}
                     render={({ field }) => (
@@ -574,13 +579,7 @@ function SimpleDialog(props) {
                     type="submit"
                     variant="contained"
                     onClick={() => setaddClicked(true)}
-                    sx={{
-                      bgcolor: (theme) => theme.palette.button.main,
-                      color: (theme) => theme.palette.button.contrastText,
-                      "&:hover": {
-                        bgcolor: (theme) => theme.palette.button.main
-                      }
-                    }}
+                    sx={CommonStyleConstants().saveChangesButton}
                   >
                     Add New Client
                   </Button>
@@ -596,20 +595,10 @@ function SimpleDialog(props) {
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />
             <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-              {'New Client Added Successfully!'}
+              {"New Client Added Successfully!"}
             </Typography>
 
-            <Button
-              autoFocus
-              onClick={() => setOpenSuccessDialog(false)}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
+            <Button autoFocus onClick={() => setOpenSuccessDialog(false)} sx={CommonStyleConstants().saveChangesButton}>
               Okay
             </Button>
           </DialogContentText>

@@ -14,7 +14,7 @@ function personalDetails(props) {
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={3}>
-          <Box>
+          <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].DEFAULT_LOCATION}
             </Typography>
@@ -24,7 +24,7 @@ function personalDetails(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box>
+          <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].PHONE_NUMBER}
             </Typography>
@@ -34,9 +34,9 @@ function personalDetails(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box>
+          <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-            {locales[language].ALTERNATE_PHONE}
+              {locales[language].ALTERNATE_PHONE}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.alternatePhone}
@@ -44,9 +44,9 @@ function personalDetails(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box>
+          <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-            {locales[language].EMAIL}
+              {locales[language].EMAIL}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.email}
@@ -56,7 +56,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "14px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-            {locales[language].ALTERNATE_EMAIL}
+              {locales[language].ALTERNATE_EMAIL}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.alternateEmail}
@@ -66,7 +66,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "14px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-            {locales[language].DOB}
+              {locales[language].DOB}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
@@ -76,7 +76,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "14px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-            {locales[language].GENDER}
+              {locales[language].GENDER}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.gender}

@@ -271,7 +271,7 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "10px",
     p: 0.3,
-    mr: 2
+    mr: 4
   };
   const serviceAvailedChip = {
     backgroundColor: "transparent",
@@ -283,7 +283,7 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "10px",
     p: 0.3,
-    mr: 2
+    mr: 4
   };
   const userHeaderBoxContent = {
     display: "flex",
@@ -291,7 +291,7 @@ const ClientStyles = () => {
   };
   const userHeaderBoxContentEdit = {
     display: "flex",
-    justifyContent: "space-between"
+    justifyContent: "space-around"
   };
 
   const profileImageStyle = {

@@ -16,7 +16,7 @@ function membershipData(props) {
       </Box>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
+          <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].MEMBERSHIP_AGREEMENT}
             </Typography>
@@ -26,7 +26,7 @@ function membershipData(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
+          <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].START_DATE}
             </Typography>
@@ -36,7 +36,7 @@ function membershipData(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
+          <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].END_DATE}
             </Typography>
@@ -46,7 +46,7 @@ function membershipData(props) {
           </Box>
         </Grid>
         <Grid item lg={3}>
-          <Box sx={{ marginTop: "24px" }}>
+          <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].ACCESS}
             </Typography>

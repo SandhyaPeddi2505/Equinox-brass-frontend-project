@@ -78,7 +78,7 @@ export default function AddNewUserDialog(props) {
       caption: locales[language].ASSIGN_LOCATIONS_ROLES,
       renderComponent: (
         <>
-          <Box ml={2} mr={2} sx={UserStyles().userHeaderBoxContent}>
+          <Box ml={4} mr={2} sx={UserStyles().userHeaderBoxContent}>
             <Typography variant="h6">
               {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
               <br />

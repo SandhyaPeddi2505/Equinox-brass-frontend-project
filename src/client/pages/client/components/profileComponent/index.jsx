@@ -5,6 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import ClientStyles from "../../ClientStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -14,7 +15,8 @@ import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
 import EditAction from "@assets/images/svg/editAction.svg";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import EditBlueAction from "@assets/images/svg/edit-icon-blue.svg";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { locales } from "@translations";
 import moment from "moment";
 import { useParams } from "react-router-dom";
@@ -141,7 +143,7 @@ export default function profile() {
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+              <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "0px" }}>
                 <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
               </Box>
             </Grid>
@@ -150,8 +152,8 @@ export default function profile() {
                 <Box>
                   <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
                   <Box sx={ClientStyles().userHeaderBoxContentEdit}>
-                    <img src={EditAction} onClick={setEditProfileImage} style={{ marginRight: "8px" }} />
-                    <img src={DeleteAction} onClick={setDeleteProfileImage} />
+                    <img src={EditBlueAction} onClick={setEditProfileImage} />
+                    <img src={DeleteBlueAction} onClick={setDeleteProfileImage} style={{ marginRight: "4px" }} />
                   </Box>
                 </Box>
                 <Box>
@@ -421,23 +423,16 @@ export default function profile() {
                 color: (theme) => theme.palette.button.main,
                 bgackgroundColor: (theme) => theme.palette.button.contrastText,
                 border: 1,
+                padding: "8px 28px",
                 borderColor: (theme) => theme.palette.button.main,
-                mr: 2
+                textTransform: "capitalize",
+                mr: 1
               }}
               onClick={setEditOpen}
             >
               {locales[language].CANCEL}
             </Button>
-            <Button
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-              type="submit"
-            >
+            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
               {locales[language].SAVE}
             </Button>
           </Box>

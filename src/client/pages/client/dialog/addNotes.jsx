@@ -1,6 +1,6 @@
 import { Box, Button, Dialog, DialogTitle, Divider, Paper, Radio, Typography } from "@mui/material";
 import React, { useState } from "react";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import PropTypes from "prop-types";
@@ -44,7 +44,7 @@ const AddNotes = ({ isOpen, onClose }) => {
             name="radio-buttons"
             inputProps={{ "aria-label": "A" }}
           />
-          <Button autoFocus sx={ClientStyles().noteButton}>
+          <Button autoFocus sx={CommonStyleConstants().saveChangesButton}>
             Save
           </Button>
         </Paper>
