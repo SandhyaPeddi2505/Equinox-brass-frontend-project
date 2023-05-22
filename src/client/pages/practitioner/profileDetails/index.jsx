@@ -19,13 +19,13 @@ import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
 
-import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
-import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import InputAdornment from "@mui/material/InputAdornment";
 import PropTypes from "prop-types";
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
@@ -165,7 +165,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
             <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
@@ -192,78 +192,37 @@ const PractitionerEdit = () => {
                   </Box>
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined
-                sx={{
-                  marginLeft: "30px",
-                  marginTop: "30px",
-                  color: (theme) => theme.palette.button.main
-                }}
-              />{" "}
+              <ArrowForwardIosOutlined sx={styleData.arrowIcon} />{" "}
             </Box>
           </Box>
 
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "639px",
-              overflowY: "auto",
-              border: 1,
-              borderColor: (theme) => theme.palette.secondary.lightGrey,
-              borderRadius: "8px"
-            }}
-          >
+          <Paper variant="outlined" sx={styleData.listPaper}>
             <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  paddingBottom: "12px",
-                  marginTop: "15px",
-                  marginRight: "20px",
-                  marginLeft: "20px"
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-                    fontWeight: "bold",
-                    paddingLeft: "12px"
-                  }}
-                >
-                  {locales[language].LOCATIONS}
-                </Typography>
-                <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
+              <Box sx={styleData.listHeaderBox}>
+                <Typography sx={styleData.listTypography}>{locales[language].LOCATIONS}</Typography>
+                <Typography sx={styleData.listBadge}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
-              <TextField
-                size="small"
-                sx={{ mt: 1, ml: 4, width: "280px" }}
-                label={locales[language].SEARCH_LOCATIONS}
-                onChange={searchValue}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end" sx={{ size: "2px" }}>
-                      <AttachMoneyIcon />
-                    </InputAdornment>
-                  )
-                }}
-              />
+
+              <Box sx={styleData.textfieldBox}>
+                <TextField
+                  label={locales[language].SEARCH_LOCATIONS}
+                  onChange={searchValue}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end" sx={{ size: "2px" }}>
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                />
+              </Box>
             </List>
             <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem sx={styleData.listItem}>
-                    <ListItemButton
-                      onClick={getLocation}
-                      disablePadding
-                      disableRipple
-                      disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id) && !employeeDetails}
-                      id={loc.id}
-                      sx={styleData.listItemButton}
-                    >
+                  <ListItem selected={String(selectedLocation) === String(loc.id)}>
+                    <ListItemButton onClick={getLocation} disablePadding disableRipple disableFocusRipple id={loc.id}>
                       {loc.locationName}
                     </ListItemButton>
                   </ListItem>
@@ -278,8 +237,9 @@ const PractitionerEdit = () => {
               variant="outlined"
               sx={{
                 padding: "24px",
-                height: "100%",
-                overflowY: "scroll",
+                paddingBottom: "100px",
+                height: "120%",
+                maxHeight: "100vh",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,

@@ -17,7 +17,6 @@ const UserStyles = () => {
   };
 
   const listItemButton = {
-    borderBottomStyle07Solid,
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -28,10 +27,9 @@ const UserStyles = () => {
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
-    paddingLeft: "24px",
-    fontSize: "14px",
-    marginTop: "15px",
-    marginLeft: "10px"
+    marginLeft: "33px",
+    marginTop: "12px",
+    marginBottom: "12px"
   };
   const locationDetailTitle = {
     color: "rgba(0,0,0, 0.3)",
@@ -53,11 +51,6 @@ const UserStyles = () => {
     color: "#44455D",
     fontWeight: "700",
     fontSize: "14px"
-  };
-  const userLocationListItems = {
-    borderColor,
-    fontWeight: "600",
-    color: (theme) => theme.palette.secondary.main
   };
 
   const flexEnd = {
@@ -197,12 +190,17 @@ const UserStyles = () => {
     width: "88%",
     mb: 2
   };
+  const locationList = {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
+  };
+  const locationListPaper = { height: "100%", maxHeight: "100vh", backgroundColor };
   return {
     locationHeader,
     locationDetailTitle,
     userHeaderContent,
     locationDetailData,
-    userLocationListItems,
     borderBottomStyle07Solid,
     flexEnd,
     backGroundColorTheme,
@@ -234,7 +232,9 @@ const UserStyles = () => {
     userHeaderDataLabel,
     addLocationButton,
     addLocationTitle,
-    addLocationTextfield
+    addLocationTextfield,
+    locationList,
+    locationListPaper
   };
 };
 

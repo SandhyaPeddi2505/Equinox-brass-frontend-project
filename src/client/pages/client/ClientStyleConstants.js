@@ -46,14 +46,7 @@ const ClientStyles = () => {
     justifyContent: "space-between",
     postition: "absolute"
   };
-  const noteButton = {
-    bgcolor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.contrastText,
-    marginBottom: "12px",
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.button.main
-    }
-  };
+
   const noteButtonSection = {
     textAlign: "end"
   };
@@ -322,9 +315,8 @@ const ClientStyles = () => {
   };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 4, mb: 2 };
-  const dialogTitle = { display: "flex", justifyContent: "space-between", ml: 5, mr: 5 };
-  const dialogPaper = { margin: "24px", backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = { width: "100%" };
   const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
@@ -360,6 +352,26 @@ const ClientStyles = () => {
   };
 
   const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
+  const addNotesTitle = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const addNotesDesc = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "18px",
+    marginLeft: "24px",
+    marginBottom: "18px"
+  };
+  const notesDialogBox = { width: "520px", margin: "auto" };
+  const radioLabel = {
+    fontWeight: "700",
+    fontSize: "13px",
+    marginBottom: "5px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 };
+
+  const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
+  const notesDevider = { marginLeft: "24px", marginRight: "24px" };
   return {
     clientPaper,
     listItemParentBox,
@@ -375,7 +387,7 @@ const ClientStyles = () => {
     collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
-    noteButton,
+
     notesListPaper,
     rolesList,
     notesView,
@@ -399,7 +411,6 @@ const ClientStyles = () => {
     tableHead,
     tableBody,
     dialogBox,
-    dialogPaper,
     dialogTitle,
     dialogTextField,
     dialogBoxMaxWidth,
@@ -419,11 +430,20 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
+    userHeaderBoxContentEdit,
+    addNotesTitle,
+    addNotesDesc,
+    notesDialogBox,
+    radioLabel,
     activeServiceGroup,
     deactiveServiceGroup,
     userHeaderBoxContentEdit,
     profileChipNonMember,
-    profileChipExpired
+    profileChipExpired,
+    addNewCloseButton,
+
+    notesCloseButton,
+    notesDevider
   };
 };
 
