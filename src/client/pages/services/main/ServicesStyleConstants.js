@@ -76,6 +76,7 @@ const ServiceStyles = () => {
   };
 
   const listItemButton = {
+    paddingLeft: "26px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
