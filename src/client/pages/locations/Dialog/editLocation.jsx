@@ -13,7 +13,8 @@ import {
   Paper,
   Select,
   Typography,
-  Divider
+  Divider,
+  CircularProgress
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
@@ -29,6 +30,7 @@ import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
+  console.log("🖖 ~ file: editLocation.jsx:32 ~ EditLocation ~ data:", data);
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,6 +38,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const dispatch = useDispatch();
 
   const [isLoading, setLoading] = useState(false);
+  const [submitInProgress, setSubmitInProgress] = useState(false);
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
   const [listStates, setListStates] = useState("");
@@ -45,21 +48,115 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
+  // const items = {
+  //   countries: {
+  //     1: {
+  //       id: 1,
+  //       code: "IN",
+  //       name: "India",
+  //       states: {
+  //         1: {
+  //           id: 1,
+  //           name: "Maharashtra",
+  //           cities: {
+  //             1: {
+  //               id: 1,
+  //               name: "Mumbai"
+  //             },
+  //             2: {
+  //               id: 2,
+  //               name: "Pune"
+  //             },
+  //             3: {
+  //               id: 3,
+  //               name: "Kolhapur"
+  //             }
+  //           }
+  //         },
+  //         2: {
+  //           id: 2,
+  //           name: "Karnataka",
+  //           cities: {
+  //             4: {
+  //               id: 4,
+  //               name: "Bangalore"
+  //             },
+  //             5: {
+  //               id: 5,
+  //               name: "Belgaum"
+  //             }
+  //           }
+  //         }
+  //       }
+  //     },
+  //     2: {
+  //       id: 2,
+  //       code: "UAE",
+  //       name: "United Arab Emirates",
+  //       states: {
+  //         3: {
+  //           id: 3,
+  //           name: "Dubai",
+  //           cities: {
+  //             6: {
+  //               id: 6,
+  //               name: "Abu Dhabi"
+  //             },
+  //             7: {
+  //               id: 7,
+  //               name: "Al Ain"
+  //             },
+  //             8: {
+  //               id: 8,
+  //               name: "Ajman"
+  //             }
+  //           }
+  //         }
+  //       }
+  //     },
+  //     3: {
+  //       id: 3,
+  //       code: "US",
+  //       name: "United States",
+  //       states: {
+  //         4: {
+  //           id: 4,
+  //           name: "Florida",
+  //           cities: {
+  //             9: {
+  //               id: 9,
+  //               name: "Miami"
+  //             },
+  //             10: {
+  //               id: 10,
+  //               name: "Orlando"
+  //             },
+  //             11: {
+  //               id: 11,
+  //               name: "Tampa"
+  //             }
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+  // };
 
   useEffect(() => {
-    handleCountryChange({ target: { value: data.country } });
+    handleCountryChange({ target: { value: data.countryId } });
   }, [data]);
 
   useEffect(() => {
-    handleStateChange({ target: { value: data.state } });
+    handleStateChange({ target: { value: data.stateId } });
   }, [data, listStates]);
 
   useEffect(() => {
-    handleCityChange({ target: { value: data.city } });
+    handleCityChange({ target: { value: data.cityId } });
   }, [data]);
 
   // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
+    console.log("🖖 ~ file: editLocation.jsx:157 ~ handleCountryChange ~ event:", event);
     setCountryId(event.target.value);
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
@@ -96,26 +193,26 @@ const EditLocation = ({ isOpen, onClose, data }) => {
     defaultValues: {
       id: data.id,
       name: data.name,
-      phone: data.phone,
-      address1: data.address1,
-      address2: data.address2,
-      country: data.country,
-      state: data.state,
-      city: data.city,
-      code: data.code,
+      phoneNumber: data.phoneNumber,
+      addressLine1: data.addressLine1,
+      address2Line: data.addressLine2,
+      countryId: data.countryId,
+      stateId: data.stateId,
+      cityId: data.cityId,
+      locationCode: data.code,
       zip: data.zip,
       notes: data.notes
     },
     values: {
       id: data.id,
       name: data.name,
-      phone: data.phone,
-      address1: data.address1,
-      address2: data.address2,
-      country: data.country,
-      state: data.state,
-      city: data.city,
-      code: data.code,
+      phoneNumber: data.phoneNumber,
+      addressLine1: data.addressLine1,
+      addressLine2: data.addressLine2,
+      countryId: data.country,
+      stateId: data.state,
+      cityId: data.city,
+      locationCode: data.locationCode,
       zip: data.zip,
       notes: data.notes
     }
@@ -123,11 +220,20 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   // TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
+    setSubmitInProgress(true);
+    console.log("dATA");
     data.notes = muiInput;
-    setLoading(true);
+    data.basePrice = 10;
+    data.modifiedBy = "user";
+    data.isActive = true;
+    // setLoading(true);
+    // console.log("Asdfg")
+    // dispatch(updateLocation(data))
+    // return 0;
     dispatch(updateLocation(data))
       .unwrap()
       .then((resp) => {
+        console.log("rtretert");
         dispatch(
           showSnackBar({
             open: true,
@@ -138,6 +244,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
         dispatch(locationsList());
         reset();
         setLoading(false);
+        setSubmitInProgress(false);
         onClose();
       })
       .catch((err) => {
@@ -151,6 +258,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
         dispatch(locationsList());
         reset();
         setLoading(false);
+        setSubmitInProgress(false);
         onClose();
       });
   };
@@ -198,7 +306,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="code"
+                      id="locationCode"
                       label={locales[language].LOCATION_CODE}
                       variant="outlined"
                       fullWidth
@@ -209,7 +317,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="address1"
+                      id="addressLine1"
                       label={locales[language].ADDRESS_LINE1}
                       variant="outlined"
                       fullWidth
@@ -220,7 +328,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="address2"
+                      id="addressLine2"
                       label={locales[language].ADDRESS_LINE2}
                       variant="outlined"
                       fullWidth
@@ -230,10 +338,10 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="country"
+                      name="countryId"
                       control={control}
                       rules={{ required: "Country Required" }}
-                      defaultValue={data.country}
+                      defaultValue={data.countryId}
                       render={({ field: { onChange, value } }) => (
                         <FormControl fullWidth>
                           <InputLabel id="demo-simple-select-label">{locales[language].COUNTRY}</InputLabel>
@@ -248,7 +356,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                             labelId="countryLocation"
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.countryId} value={country.countryId}>
+                              <MenuItem key={country.id} value={country.id}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -259,7 +367,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="state"
+                      name="stateId"
                       control={control}
                       rules={{ required: "State Required" }}
                       defaultValue={data.stateId}
@@ -277,7 +385,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                             labelId="stateLocation"
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.stateId} value={state.stateId}>
+                              <MenuItem key={state.id} value={state.id}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -288,7 +396,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="city"
+                      name="cityId"
                       control={control}
                       rules={{ required: "City Required" }}
                       defaultValue={data.cityId}
@@ -306,7 +414,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                             labelId="cityLocation"
                           >
                             {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.cityId} value={city.cityId}>
+                              <MenuItem key={city.id} value={city.id}>
                                 {city.name}
                               </MenuItem>
                             ))}
@@ -318,7 +426,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   <Grid item lg={3}>
                     <TextFieldInput
                       isRequired
-                      id="phone"
+                      id="phoneNumber"
                       label={locales[language].PHONE_NUMBER}
                       variant="outlined"
                       fullWidth
@@ -353,8 +461,16 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>
-                <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
-                  {locales[language].UPDATE_LOCATION}
+                <Button
+                  autoFocus
+                  sx={CommonStyleConstants().saveChangesButton}
+                  onClick={!submitInProgress ? handleSubmit(onSubmit) : ""}
+                >
+                  {submitInProgress ? (
+                    <CircularProgress color="inherit" size={21} />
+                  ) : (
+                    locales[language].UPDATE_LOCATION
+                  )}
                 </Button>
               </DialogActions>
             </form>

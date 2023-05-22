@@ -12,7 +12,8 @@ import {
   Paper,
   Select,
   Typography,
-  Divider
+  Divider,
+  CircularProgress
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
@@ -66,6 +67,7 @@ const AddLocation = ({ isOpen, onClose }) => {
   const [stateId, setStateId] = useState("");
   const [city, setCity] = useState([]);
   const [muiInput, setMUIInput] = useState("");
+  const [submitInProgress, setSubmitInProgress] = useState(false);
 
   // TO SELECT COUNTRY, STATE AND CITY
   const handleCountryChange = (event) => {
@@ -103,13 +105,13 @@ const AddLocation = ({ isOpen, onClose }) => {
   } = useForm({
     defaultValues: {
       name: "",
-      phone: "",
-      address1: "",
-      address2: "",
-      country: "",
-      state: "",
-      city: "",
-      code: "",
+      phoneNumber: "",
+      addressLine1: "",
+      addressLine2: "",
+      countryId: "",
+      stateId: "",
+      cityId: "",
+      locationCode: "",
       zip: "",
       notes: ""
     }
@@ -117,8 +119,15 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   // TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
-    data.notes = muiInput;
+    console.log("🖖 ~ file: addLocations.jsx:213 ~ onSubmit ~ data:", data, muiInput);
+    setSubmitInProgress(true);
     setLoading(true);
+
+    data.notes = muiInput;
+    data.createdBy = "user";
+    data.basePrice = 1;
+    data.isActive = true;
+
     dispatch(createLocation(data))
       .unwrap()
       .then((resp) => {
@@ -132,6 +141,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         dispatch(locationsList());
         reset();
         setLoading(false);
+        setSubmitInProgress(false);
         onClose();
       })
       .catch((err) => {
@@ -145,6 +155,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         dispatch(locationsList());
         reset();
         setLoading(false);
+        setSubmitInProgress(false);
         onClose();
       });
   };
@@ -192,7 +203,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="code"
+                      id="locationCode"
                       label={locales[language].LOCATION_CODE}
                       variant="outlined"
                       fullWidth
@@ -203,7 +214,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="address1"
+                      id="addressLine1"
                       label={locales[language].ADDRESS_LINE1}
                       variant="outlined"
                       fullWidth
@@ -214,7 +225,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   <Grid item lg={6}>
                     <TextFieldInput
                       isRequired
-                      id="address2"
+                      id="addressLine2"
                       label={locales[language].ADDRESS_LINE2}
                       variant="outlined"
                       fullWidth
@@ -224,7 +235,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="country"
+                      name="countryId"
                       control={control}
                       rules={{ required: "Country Required" }}
                       render={({ field: { onChange, value } }) => (
@@ -240,7 +251,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                             labelId="countryLocation"
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.countryId} value={country.countryId}>
+                              <MenuItem key={country.id} value={country.id}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -252,7 +263,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="state"
+                      name="stateId"
                       control={control}
                       rules={{ required: "State Required" }}
                       render={({ field: { onChange, value } }) => (
@@ -268,7 +279,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                             labelId="stateLocation"
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.stateId} value={state.stateId}>
+                              <MenuItem key={state.id} value={state.id}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -280,7 +291,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
-                      name="city"
+                      name="cityId"
                       control={control}
                       rules={{ required: "City Required" }}
                       render={({ field: { onChange, value } }) => (
@@ -296,7 +307,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                             labelId="cityLocation"
                           >
                             {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.cityId} value={city.cityId}>
+                              <MenuItem key={city.id} value={city.id}>
                                 {city.name}
                               </MenuItem>
                             ))}
@@ -309,7 +320,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                   <Grid item lg={3}>
                     <TextFieldInput
                       isRequired
-                      id="phone"
+                      id="phoneNumber"
                       label={locales[language].PHONE_NUMBER}
                       variant="outlined"
                       fullWidth
@@ -361,8 +372,13 @@ const AddLocation = ({ isOpen, onClose }) => {
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>
-                <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
-                  {locales[language].ADD_LOCATION}
+
+                <Button
+                  autoFocus
+                  sx={CommonStyleConstants().saveChangesButton}
+                  onClick={!submitInProgress ? handleSubmit(onSubmit) : ""}
+                >
+                  {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].ADD_LOCATION}
                 </Button>
               </DialogActions>
             </form>
