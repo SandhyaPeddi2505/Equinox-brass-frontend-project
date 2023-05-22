@@ -180,23 +180,10 @@ const SelectPractitionerPreference = ({
 
   return (
     <Box sx={{ marginLeft: "60px" }}>
-      <Typography
-        sx={{
-          fontWeight: "600",
-          fontSize: "16px",
-          color: (theme) => theme.palette.header.groupText
-        }}
-      >
+      <Typography sx={ClientStyles().preferenceDialogTitle}>
         {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
       </Typography>
-      <Typography
-        sx={{
-          marginBottom: "24px",
-          fontWeight: "400",
-          fontSize: "12px",
-          color: (theme) => theme.palette.secondary.grey
-        }}
-      >
+      <Typography sx={ClientStyles().selectPractitionerDesc}>
         {locales[language].PLEASE.concat(
           " ",
           locales[language].SELECT,
@@ -224,7 +211,7 @@ const SelectPractitionerPreference = ({
       <Box sx={{ marginTop: "45px" }}>{getCurrentGroupButtons()}</Box>
       <FormGroup sx={{ marginTop: "18px", marginBottom: "18px" }}>
         <FormControlLabel
-          sx={{ fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+          sx={ClientStyles().anyPractitioner}
           control={<Checkbox onChange={handleAnyPractCheck} />}
           value={`any_pract_${currentGroupID}`}
           checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
@@ -233,14 +220,7 @@ const SelectPractitionerPreference = ({
       </FormGroup>
       <Box sx={{ display: "flex" }}>
         <Box sx={{ marginRight: "50px" }}>
-          <Typography
-            sx={{
-              fontWeight: "700",
-              fontSize: "13px",
-              color: (theme) => theme.palette.header.groupText,
-              marginBottom: "10px"
-            }}
-          >
+          <Typography sx={ClientStyles().radioGroupTitle}>
             {locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
           </Typography>
           <RadioGroup
@@ -249,7 +229,7 @@ const SelectPractitionerPreference = ({
             disabled={true}
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
-            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            sx={ClientStyles().preferenceRadioLabel}
           >
             <FormControlLabel value="any_pract_male" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&
@@ -263,14 +243,7 @@ const SelectPractitionerPreference = ({
           </RadioGroup>
         </Box>
         <Box sx={{ display: "flex", flexDirection: "column" }}>
-          <Typography
-            sx={{
-              fontWeight: "700",
-              fontSize: "13px",
-              color: (theme) => theme.palette.header.groupText,
-              marginBottom: "10px"
-            }}
-          >
+          <Typography sx={ClientStyles().radioGroupTitle}>
             {locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
           </Typography>
           <RadioGroup
@@ -278,7 +251,7 @@ const SelectPractitionerPreference = ({
             name="femalePract"
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
-            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            sx={ClientStyles().preferenceRadioLabel}
           >
             <FormControlLabel value="any_pract_female" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&

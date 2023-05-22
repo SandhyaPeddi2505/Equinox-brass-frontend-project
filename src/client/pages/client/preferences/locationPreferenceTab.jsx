@@ -1,6 +1,7 @@
 import { Autocomplete, Box, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
+import ClientStyles from "../ClientStyleConstants";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -27,25 +28,10 @@ const AddLocationPreference = ({
   return (
     <>
       <Box sx={{ m: 4 }}>
-        <Typography
-          sx={{
-            fontWeight: "600",
-            fontSize: "16px",
-            color: (theme) => theme.palette.header.groupText
-          }}
-        >
+        <Typography sx={ClientStyles().preferenceDialogTitle}>
           {locales[language].SELECT.concat(" ", locales[language].LOCATION, " ", locales[language].PREFERENCE)}
         </Typography>
-        <Typography
-          sx={{
-            marginBottom: "50px",
-            fontWeight: "400",
-            fontSize: "12px",
-            color: (theme) => theme.palette.secondary.grey
-          }}
-        >
-          {locales[language].SELECT_LOC_TO_CONTINUE}
-        </Typography>
+        <Typography sx={ClientStyles().selectLocDesc}>{locales[language].SELECT_LOC_TO_CONTINUE}</Typography>
         <Autocomplete
           id="disabled-options-demo"
           freeSolo

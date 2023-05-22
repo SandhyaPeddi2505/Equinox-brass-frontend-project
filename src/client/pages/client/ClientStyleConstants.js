@@ -372,6 +372,35 @@ const ClientStyles = () => {
 
   const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
   const notesDevider = { marginLeft: "24px", marginRight: "24px" };
+  const preferenceDialogTitle = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const selectLocDesc = {
+    marginBottom: "50px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const selectPractitionerDesc = {
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const anyPractitioner = { fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const radioGroupTitle = {
+    fontWeight: "700",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    marginBottom: "10px"
+  };
+  const preferenceRadioLabel = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -387,7 +416,7 @@ const ClientStyles = () => {
     collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
-
+    anyPractitioner,
     notesListPaper,
     rolesList,
     notesView,
@@ -441,9 +470,13 @@ const ClientStyles = () => {
     profileChipNonMember,
     profileChipExpired,
     addNewCloseButton,
-
+    preferenceDialogTitle,
     notesCloseButton,
-    notesDevider
+    notesDevider,
+    selectLocDesc,
+    selectPractitionerDesc,
+    radioGroupTitle,
+    preferenceRadioLabel
   };
 };
 
