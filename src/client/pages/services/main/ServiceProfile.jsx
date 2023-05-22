@@ -105,13 +105,11 @@ const ServiceProfile = ({
             type: "success"
           })
         );
-        console.log(resp);
         dispatch(getServiceDetailsById());
         reset();
         setLoading(false);
       })
       .catch((err) => {
-        console.log(err);
         dispatch(
           showSnackBar({
             open: true,
