@@ -227,13 +227,13 @@ const PractitionerEdit = () => {
             <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem>
+                  <ListItem selected={String(selectedLocation) === String(loc.id)}>
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id)}
+                      // selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
                     >
                       {loc.locationName}
