@@ -1,24 +1,25 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
 import {
   Autocomplete,
   Badge,
   Box,
   Button,
+  IconButton,
+  InputAdornment,
   Link,
   List,
   ListItem,
   ListItemButton,
   Paper,
   TextField,
-  Typography,
-  IconButton,
-  InputAdornment
+  Typography
 } from "@mui/material";
-import { spacing } from "@mui/system";
+import React, { useEffect, useState } from "react";
+
+import SearchIcon from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import SearchIcon from "@mui/icons-material";
+import { spacing } from "@mui/system";
+import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -44,17 +45,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
         <List>
-          <Box sx={ServiceStyles().listItemParentBox}>
-            <Typography sx={{ fontWeight: "bold" }}>{locales[language].SERVICES}</Typography>
-            <Typography
-              sx={{
-                fontWeight: "400",
-                fontSize: "12px",
-                color: "#84858F"
-              }}
-            >
-              {servicesListData?.length || "0"}
-            </Typography>
+          <Box sx={ServiceStyles().listHeaderBox}>
+            <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
+            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{servicesListData?.length || "0"}</Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
@@ -71,14 +64,22 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
           {(serviceAutoCompleteList || servicesListData)?.map((service) => (
             <ListItem
               sx={
-                selectedService?.id == service.id
+                selectedService?.id === service.id
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }
               key={service.name + "_" + service.id}
               disableGutters
             >
-              <ListItemButton onClick={() => setSelectedService(service)}>{service.name}</ListItemButton>
+              <ListItemButton
+                onClick={() => setSelectedService(service)}
+                disablePadding
+                disableRipple
+                disableFocusRipple
+                sx={ServiceStyles().ListItemButton}
+              >
+                {service.name}{" "}
+              </ListItemButton>
             </ListItem>
           ))}
         </List>

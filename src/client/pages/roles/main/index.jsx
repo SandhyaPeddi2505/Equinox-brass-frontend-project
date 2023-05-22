@@ -184,34 +184,33 @@ const Roles = () => {
 
   return (
     <>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
               <Box sx={RolesStyles().rolesBox}>
-                <Typography variant="h6" sx={RolesStyles().rolesTypography}>
-                  {locales[language].ROLES}
-                </Typography>
-                <Typography variant="body1" href="#" underline="none" sx={RolesStyles().badgeStyle}>
+                <Typography sx={RolesStyles().rolesTypography}>{locales[language].ROLES}</Typography>
+                <Typography href="#" underline="none" sx={RolesStyles().badgeStyle}>
                   {count}
                 </Typography>
               </Box>
-              <TextField
-                label={locales[language].SEARCH_ROLES}
-                onChange={searchValue}
-                value={value}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <AttachMoneyIcon />
-                    </InputAdornment>
-                  )
-                }}
-                fullWidth
-                size="small"
-                id="free-solo-2-demo"
-                sx={RolesStyles().rolesTextField}
-              />
+              <Box sx={RolesStyles().rolesTextFieldBox}>
+                <TextField
+                  label={locales[language].SEARCH_ROLES}
+                  onChange={searchValue}
+                  value={value}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                  fullWidth
+                  size="small"
+                  id="free-solo-2-demo"
+                />
+              </Box>
             </List>
             {rolesData.length === 0 ? (
               <Typography sx={RolesStyles().listNoData}>{locales[language].NO_DATA}</Typography>
@@ -219,30 +218,27 @@ const Roles = () => {
               rolesData.length &&
               rolesData?.map((role, index) => {
                 return (
-                  <List
-                    key={index}
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-around",
-                      marginLeft: "19px",
-                      width: "294px",
-                      height: "60px",
-                      fontWeight: "600",
-                      color: (theme) => theme.palette.secondary.main,
-                      padding: "0px",
-                      borderBottom: role?.id === selectRole?.id ? "null" : "0.7px solid rgba(0, 0, 0, 0.2)"
-                    }}
-                  >
+                  <List key={index} sx={RolesStyles().listStyle}>
                     <ListItem
-                      sx={{
-                        paddingLeft: "0",
-                        paddingRight: "0",
-                        paddingTop: "0",
-                        paddingBottom: "0",
-                        backgroundColor:
-                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
-                        width: "550px"
-                      }}
+                      sx={
+                        role?.id === selectRole?.id
+                          ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
+                          : {
+                              borderColor: (theme) => theme.palette.button.main,
+                              backgroundColor: (theme) => theme.palette.button.contrastText,
+                              "&::after": {
+                                content: '""',
+                                position: "absolute",
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: "1px",
+                                width: "90%",
+                                borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                                marginLeft: "24px"
+                              }
+                            }
+                      }
                     >
                       <ListItemButton
                         onClick={getRole}
@@ -253,14 +249,6 @@ const Roles = () => {
                       >
                         {role.roleName}
                       </ListItemButton>
-                    </ListItem>
-                    <ListItem
-                      sx={{
-                        backgroundColor:
-                          role?.id === selectRole?.id ? (theme) => theme.palette.primary.lightPurple : "null",
-                        width: "59px"
-                      }}
-                    >
                       <IconButton onClick={() => openConfirmDialog(role.id)} sx={RolesStyles().deleteLocationIcon}>
                         <img src={DeleteIcon} />
                       </IconButton>
