@@ -227,7 +227,27 @@ const PractitionerEdit = () => {
             <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem selected={String(selectedLocation) === String(loc.id)}>
+                  <ListItem
+                    sx={
+                      String(selectedLocation) === String(loc.id) && !employeeDetails
+                        ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
+                        : {
+                            borderColor: (theme) => theme.palette.button.main,
+                            backgroundColor: (theme) => theme.palette.button.contrastText,
+                            "&::after": {
+                              content: '""',
+                              position: "absolute",
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: "1px",
+                              width: "90%",
+                              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                              marginLeft: "24px"
+                            }
+                          }
+                    }
+                  >
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
@@ -235,6 +255,7 @@ const PractitionerEdit = () => {
                       disableFocusRipple
                       id={loc.id}
                       sx={{
+                        paddingLeft: "11px",
                         "&:hover": {
                           cursor: "pointer",
                           color: (theme) => theme.palette.dark.main,
