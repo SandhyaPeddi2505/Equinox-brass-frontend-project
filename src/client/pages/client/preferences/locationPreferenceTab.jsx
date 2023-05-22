@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { Autocomplete, Box, TextField, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
 
-import { Autocomplete, Typography, TextField, Box } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const AddLocationPreference = ({
   locations,
@@ -24,14 +24,26 @@ const AddLocationPreference = ({
     }
   }, [formEditMode]);
 
-
   return (
     <>
       <Box sx={{ m: 4 }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+        <Typography
+          sx={{
+            fontWeight: "600",
+            fontSize: "16px",
+            color: (theme) => theme.palette.header.groupText
+          }}
+        >
           {locales[language].SELECT.concat(" ", locales[language].LOCATION, " ", locales[language].PREFERENCE)}
         </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
+        <Typography
+          sx={{
+            marginBottom: "50px",
+            fontWeight: "400",
+            fontSize: "12px",
+            color: (theme) => theme.palette.secondary.grey
+          }}
+        >
           {locales[language].SELECT_LOC_TO_CONTINUE}
         </Typography>
         <Autocomplete
@@ -60,6 +72,7 @@ const AddLocationPreference = ({
             <TextField
               {...params}
               size="small"
+              sx={{ width: "80%" }}
               label={locales[language].SEARCH.concat(" ", locales[language].LOCATIONS)}
             />
           )}

@@ -1,28 +1,28 @@
-import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
-  Button,
   Box,
+  Button,
   FormControl,
-  Radio,
-  TextField,
-  Typography,
-  RadioGroup,
   InputAdornment,
+  Radio,
+  RadioGroup,
+  Tab,
   Tabs,
-  Tab
+  TextField,
+  Typography
 } from "@mui/material";
-import { tabsClasses } from "@mui/material/Tabs";
+import React, { useEffect, useState } from "react";
+import { find as _find, findIndex as _findIndex } from "lodash";
+import { useDispatch, useSelector } from "react-redux";
+
 import Checkbox from "@mui/material/Checkbox";
+import ClientStyles from "../ClientStyleConstants";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
-import SearchIcon from "@mui/icons-material/Search";
 import Icons from "@assets/images/icons";
-import { find as _find, findIndex as _findIndex } from "lodash";
-import ClientStyles from "../ClientStyleConstants";
-
+import SearchIcon from "@mui/icons-material/Search";
 import { locales } from "@translations";
+import { tabsClasses } from "@mui/material/Tabs";
 
 const SelectPractitionerPreference = ({
   groupwisePractitioners,
@@ -66,7 +66,7 @@ const SelectPractitionerPreference = ({
         {groupwisePractitioners &&
           groupwisePractitioners.map((group) => {
             const icon = _find(Icons, { name: group.serviceGroupName.toLowerCase() });
-          
+
             return (
               <Tab
                 key={group.id}
@@ -179,11 +179,24 @@ const SelectPractitionerPreference = ({
   };
 
   return (
-    <Box sx={{ m: 4 }}>
-      <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+    <Box sx={{ marginLeft: "60px" }}>
+      <Typography
+        sx={{
+          fontWeight: "600",
+          fontSize: "16px",
+          color: (theme) => theme.palette.header.groupText
+        }}
+      >
         {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
       </Typography>
-      <Typography variant="body2" sx={{ marginBottom: "16px" }}>
+      <Typography
+        sx={{
+          marginBottom: "24px",
+          fontWeight: "400",
+          fontSize: "12px",
+          color: (theme) => theme.palette.secondary.grey
+        }}
+      >
         {locales[language].PLEASE.concat(
           " ",
           locales[language].SELECT,
@@ -195,8 +208,9 @@ const SelectPractitionerPreference = ({
       </Typography>
       <TextField
         size="small"
+        fullWidth
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        sx={{ justifyContent: "end", width: "350px" }}
+        sx={{ justifyContent: "end", width: "75%" }}
         label={locales[language].SEARCH}
         onChange={searchPractitoner}
         InputProps={{
@@ -207,9 +221,10 @@ const SelectPractitionerPreference = ({
           )
         }}
       />
-      <Box my="34px">{getCurrentGroupButtons()}</Box>
-      <FormGroup my="20px">
+      <Box sx={{ marginTop: "45px" }}>{getCurrentGroupButtons()}</Box>
+      <FormGroup sx={{ marginTop: "18px", marginBottom: "18px" }}>
         <FormControlLabel
+          sx={{ fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
           control={<Checkbox onChange={handleAnyPractCheck} />}
           value={`any_pract_${currentGroupID}`}
           checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
@@ -217,14 +232,24 @@ const SelectPractitionerPreference = ({
         />
       </FormGroup>
       <Box sx={{ display: "flex" }}>
-        <Box sx={{ mr: "26px" }}>
-          <Typography variant="h6">{locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}</Typography>
+        <Box sx={{ marginRight: "50px" }}>
+          <Typography
+            sx={{
+              fontWeight: "700",
+              fontSize: "13px",
+              color: (theme) => theme.palette.header.groupText,
+              marginBottom: "10px"
+            }}
+          >
+            {locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
+          </Typography>
           <RadioGroup
             aria-labelledby="demo-controlled-radio-buttons-group"
             name="malePract"
             disabled={true}
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
           >
             <FormControlLabel value="any_pract_male" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&
@@ -238,12 +263,22 @@ const SelectPractitionerPreference = ({
           </RadioGroup>
         </Box>
         <Box sx={{ display: "flex", flexDirection: "column" }}>
-          <Typography variant="h6">{locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}</Typography>
+          <Typography
+            sx={{
+              fontWeight: "700",
+              fontSize: "13px",
+              color: (theme) => theme.palette.header.groupText,
+              marginBottom: "10px"
+            }}
+          >
+            {locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
+          </Typography>
           <RadioGroup
             aria-labelledby="demo-controlled-radio-buttons-group"
             name="femalePract"
             value={getCurrentSelectedPract()}
             onChange={(e, v) => handlePractSelect(v)}
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
           >
             <FormControlLabel value="any_pract_female" control={<Radio />} label={locales[language].ANY} />
             {currentGroupData &&
