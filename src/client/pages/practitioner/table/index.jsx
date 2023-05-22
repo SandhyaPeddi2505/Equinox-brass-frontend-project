@@ -95,7 +95,7 @@ const PractitionerGridTable = (props) => {
           pageSize={9}
           rowsPerPageOptions={[10]}
           sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
-          getRowId={(row) => row[id]}
+          getRowId={(row) => row.employeeId}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
           paginationModel={pageSize}

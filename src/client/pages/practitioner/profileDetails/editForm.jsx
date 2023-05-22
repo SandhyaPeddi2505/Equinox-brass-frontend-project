@@ -350,6 +350,7 @@ const details = (props) => {
                 textTransform: "capitalize",
                 mr: 1
               }}
+              onClick={props.handleEdit}
               mr={1}
               type="submit"
             >

@@ -106,6 +106,15 @@ export const styleData = {
     borderRadius: "8px",
     marginBottom: "26px"
   },
+  profileTabBoxSelected:{
+    backgroundColor: (theme) => theme.palette.primary.lightPurple,
+    boxSizing: "border-box",
+    height: "103px",
+    border: "1px solid",
+    borderColor: (theme) => theme.palette.primary.lightPurple,
+    borderRadius: "8px",
+    marginBottom: "26px"
+  },
   startTime: {
     width: "140px",
     marginRight: "12px"

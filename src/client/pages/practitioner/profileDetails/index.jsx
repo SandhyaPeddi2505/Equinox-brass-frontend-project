@@ -167,13 +167,7 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={4}>
-          <Box
-            sx={
-              styleData.profileTabBox
-              // Background color for active profile tab
-              // backgroundColor: (theme) => theme.palette.primary.lightPurple
-            }
-          >
+          <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
             <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
                 <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
@@ -266,7 +260,7 @@ const PractitionerEdit = () => {
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      // selected={String(selectedLocation) === String(loc.id)}
+                      selected={String(selectedLocation) === String(loc.id) && !employeeDetails}
                       id={loc.id}
                       sx={styleData.listItemButton}
                     >

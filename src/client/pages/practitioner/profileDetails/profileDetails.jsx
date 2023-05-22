@@ -34,7 +34,7 @@ const ProfileDetails = (props) => {
           borderRadius: "8px"
         }}
       >
-        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} />
+        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
         {!isEditOpen && (
           <Grid container spacing={2}>
             <Grid item lg={12}>
