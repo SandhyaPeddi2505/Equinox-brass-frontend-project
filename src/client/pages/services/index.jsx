@@ -15,21 +15,29 @@ import "./index.scss";
 
 const Services = (props) => {
   const dispatch = useDispatch();
-  const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  // const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedService, setSelectedService] = useState();
+  const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
+  const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
   useEffect(() => {
     // Component Load fetch data
-    dispatch(getServiceGroups());
+    dispatch(getServiceGroups())
+      .unwrap()
+      .then((resp) => {
+        setServiceGroup(resp);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
     dispatch(fetchLocationTax());
-    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
-  }, []);
-
+    setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
+  }, [refreshServiceGroup]);
   useEffect(() => {
     dispatch(setServicesData(servicesData));
   }, [servicesData]);
@@ -74,8 +82,12 @@ const Services = (props) => {
 
   return (
     <>
-      {serviceGroup && serviceGroup?.length && (
-        <ServiceGroup serviceData={serviceGroup} getSelectedGroupId={getSelectedGroupId} />
+      {serviceGroup && serviceGroup.data?.length && (
+        <ServiceGroup
+          serviceData={serviceGroup?.data}
+          getSelectedGroupId={getSelectedGroupId}
+          setRefreshServiceGroup={setRefreshServiceGroup}
+        />
       )}
       {serviceGroup && serviceGroup?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>

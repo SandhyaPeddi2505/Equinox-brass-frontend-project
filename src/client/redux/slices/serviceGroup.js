@@ -109,14 +109,14 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
   });
 });
 
-export const createServiceGroup = createAsyncThunk("createServiceGroup",(data)=>{
+export const createServiceGroup = createAsyncThunk("createServiceGroup", (data) => {
   return apiCall({ url: SERVICEGROUP.createServiceGroup(), method: "POST", data }).then((response) => {
     return response;
   });
 });
 
 export const updateServiceGroup = createAsyncThunk("updateServiceGroup", (data) => {
-  return apiCall({ url: SERVICEGROUP.updateServiceGroup(data.id), method: "PUT", data }).then((response) => {
+  return apiCall({ url: SERVICEGROUP.updateServiceGroup(), method: "PUT", data }).then((response) => {
     return response;
   });
 });
