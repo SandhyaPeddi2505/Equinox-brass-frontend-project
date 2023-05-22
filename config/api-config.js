@@ -252,16 +252,16 @@ export const EVENTTYPEEAPI = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/`;
   },
   createServiceGroup: () => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
   },
-  updateServiceGroup: (groupId) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${groupId}`;
+  updateServiceGroup: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
   },
   deleteServiceGroup: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
   }
 };
 
