@@ -5,8 +5,13 @@ import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import PropTypes from "prop-types";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const AddNotes = ({ isOpen, onClose }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+
+  const { language } = globalReducer;
   const handleChange = (event) => {
     // handle radio button change
   };
@@ -21,9 +26,7 @@ const AddNotes = ({ isOpen, onClose }) => {
             <Close sx={ClientStyles().notesCloseButton} onClick={onClose}></Close>
           </Box>
           <Divider sx={ClientStyles().notesDevider}></Divider>
-          <Typography sx={ClientStyles().addNotesDesc}>
-            To add Notes please select one of the following Sharing options
-          </Typography>
+          <Typography sx={ClientStyles().addNotesDesc}>{locales[language].ADD_NOTE_DESC}</Typography>
           <Box sx={{ marginLeft: "10px" }}>
             <Radio
               onChange={handleChange}
