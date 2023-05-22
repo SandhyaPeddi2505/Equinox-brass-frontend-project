@@ -45,11 +45,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   }, [formInputs, formEditMode]);
 
   const handleSetOperationDialog = (m, msgStr) => {
-    const msg = formEditMode ? locales[language].UPDATED : locales[language].SAVED;
+    const msg = formEditMode ? locales[language].UPDATED : locales[language].ADDED;
 
     setOperationDialog({
       open: true,
-      message: locales[language].CLIENT.concat(
+      message: locales[language].NEW.concat(
         " ",
         locales[language].PREFERENCE,
         " ",
