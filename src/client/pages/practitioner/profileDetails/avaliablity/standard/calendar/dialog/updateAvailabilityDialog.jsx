@@ -122,7 +122,7 @@ const UpdateAvailabilityDialog = ({
   return (
     <DialogPopup
       fullWidth
-      maxWidth="md"
+      maxWidth="sm"
       open={isOpen}
       onClose={handleClose}
       loading={isLoading}
