@@ -286,7 +286,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         localizer={localizer}
         startAccessor="start"
         endAccessor="end"
-        style={{ height: 500 }}
+        style={{ height: 475 }}
         toolbar={false}
         step={30}
         formats={formats}
