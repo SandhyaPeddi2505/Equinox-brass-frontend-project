@@ -71,12 +71,11 @@ const ServiceStyles = () => {
       height: "1px",
       width: "90%",
       borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-      marginLeft: "15px"
+      marginLeft: "24px"
     }
   };
 
   const listItemButton = {
-    marginLeft: "12px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
