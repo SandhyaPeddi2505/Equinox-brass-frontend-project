@@ -228,7 +228,20 @@ const PractitionerEdit = () => {
               {locations?.map((loc) => {
                 return (
                   <ListItem selected={String(selectedLocation) === String(loc.id)}>
-                    <ListItemButton onClick={getLocation} disablePadding disableRipple disableFocusRipple id={loc.id}>
+                    <ListItemButton
+                      onClick={getLocation}
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      id={loc.id}
+                      sx={{
+                        "&:hover": {
+                          cursor: "pointer",
+                          color: (theme) => theme.palette.dark.main,
+                          backgroundColor: "transparent"
+                        }
+                      }}
+                    >
                       {loc.locationName}
                     </ListItemButton>
                   </ListItem>
