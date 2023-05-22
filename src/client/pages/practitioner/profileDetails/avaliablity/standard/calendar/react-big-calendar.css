@@ -82,8 +82,6 @@ button.rbc-input::-moz-focus-inner {
   padding: 10px 3px;
   text-align: center;
   vertical-align: middle;
-  /* font-weight: bold;
-  font-size: 90%; */
   min-height: 0;
   border-bottom: 1px solid #ddd;
   font-weight: 600;
