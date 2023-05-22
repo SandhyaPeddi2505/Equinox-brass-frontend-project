@@ -1,17 +1,19 @@
-import React, { useState, useEffect } from "react";
+import "../index.scss";
+
+import { Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { Button, Container, Dialog, DialogContent, DialogContentText, DialogActions, Typography } from "@mui/material";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import dialogStyle from "../ClientStyleConstants";
+
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-import { showSnackBar } from "@redux/slices/global";
-import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
-import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import dialogStyle from "../ClientStyleConstants";
 import { locales } from "@translations";
-import "../index.scss";
+import { showSnackBar } from "@redux/slices/global";
+import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -139,16 +141,35 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       </Dialog>
       <Dialog open={operationDialog.open} loading={isLoading} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
         <DialogContent>
-          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center", marginTop: "30px" }}>
             <img src={successDialogIcon} height="150" />
-            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+            <Typography
+              variant="h6"
+              sx={{
+                marginTop: "30px",
+                marginBottom: "30px",
+                fontWeight: "600",
+                fontSize: "18px",
+                color: (theme) => theme.palette.header.groupText
+              }}
+            >
               {operationDialog.message}
             </Typography>
 
             <Button
               autoFocus
               onClick={() => setOperationDialog(!operationDialog)}
-              sx={CommonStyleConstants().saveChangesButton}
+              sx={{
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                padding: "8px 28px",
+                textTransform: "capitalize",
+                marginBottom: "25px",
+                marginRight: "5px",
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                }
+              }}
             >
               {locales[language].DONE}
             </Button>

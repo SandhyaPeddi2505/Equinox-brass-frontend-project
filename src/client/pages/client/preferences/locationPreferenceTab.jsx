@@ -64,7 +64,7 @@ const AddLocationPreference = ({
             }
           }}
           renderOption={(props, option) => (
-            <li {...props} key={option.id}>
+            <li {...props} key={option.id} style={{ backgroundColor: "#FFF" }}>
               {option.locationName}
             </li>
           )}
