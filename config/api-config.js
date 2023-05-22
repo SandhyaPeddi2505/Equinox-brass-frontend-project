@@ -314,7 +314,7 @@ export const SERVICEDETAILS = {
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/staff-manager-service/v1/staff-manager/employees`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employees`;
   },
   getTechniciansDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
