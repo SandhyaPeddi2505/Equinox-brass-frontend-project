@@ -48,25 +48,40 @@ const UserLocations = ({ locations }) => {
 
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
-      <Grid container spacing={4} sx={{ p: 0.7 }}>
+      <Grid container spacing={3.5} sx={{ p: 0.7 }}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
+          <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
-              <Typography variant="h6" sx={UserStyles().locationHeader}>
-                Locations{" "}
-              </Typography>
+              <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
-            <List sx={{ width: "295px" }}>
+            <List sx={UserStyles().locationList}>
               {locations?.map((location) => {
                 return (
                   <ListItem
-                    sx={UserStyles().userLocationListItems}
                     onClick={() => {
                       setCurrentLocation(location);
                     }}
-                    className={location?.id === currentLocation?.id && "selectedLocation"}
+                    sx={
+                      location?.id === currentLocation?.id
+                        ? { backgroundColor: "#f7f5fd", fontWeight: 600 }
+                        : {
+                            borderColor: (theme) => theme.palette.button.main,
+                            backgroundColor: (theme) => theme.palette.button.contrastText,
+                            "&::after": {
+                              content: '""',
+                              position: "absolute",
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: "1px",
+                              width: "90%",
+                              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                              marginLeft: "24px"
+                            }
+                          }
+                    }
                   >
-                    <ListItemButton disablePadding sx={UserStyles().listItemButton}>
+                    <ListItemButton disableRipple disablePadding sx={UserStyles().listItemButton}>
                       {location.name}
                       {location?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
                     </ListItemButton>
@@ -77,7 +92,7 @@ const UserLocations = ({ locations }) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().addLocationButton}>
+                  <ListItemButton disableRipple disablePadding sx={UserStyles().addLocationButton}>
                     <Button
                       type="button"
                       onClick={() => setupNewLocation(true)}

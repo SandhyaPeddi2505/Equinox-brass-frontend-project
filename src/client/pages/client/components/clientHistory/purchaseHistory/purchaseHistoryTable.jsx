@@ -40,11 +40,11 @@ function Row(props) {
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.type === "servicePackage" ? (
-            <Chip label="SERVICE PACKAGE" sx={ClientStyles().servicePackage}></Chip>
+            <Chip label="SERVICE PACKAGE" sx={ClientStyles().purchaseServicePackage}></Chip>
           ) : row.type === "product" ? (
-            <Chip label="PRODUCT" sx={ClientStyles().product}></Chip>
+            <Chip label="PRODUCT" sx={ClientStyles().purchaseProduct}></Chip>
           ) : (
-            <Chip label="SERVICE" sx={ClientStyles().service}></Chip>
+            <Chip label="SERVICE" sx={ClientStyles().purchaseService}></Chip>
           )}
         </TableCell>
         <TableCell>
@@ -92,7 +92,7 @@ export default function PurchaseHistoryTable(props) {
           sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "white" }}
           aria-label="simple table"
         >
-          <TableHead>
+          <TableHead sx={{ borderBottom: "1px solid rgba(224, 224, 224, 1)" }}>
             <TableRow>
               {cell.map((cellName) => {
                 return (

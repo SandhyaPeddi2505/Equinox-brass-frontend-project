@@ -102,12 +102,16 @@ export default function AddNewRoleDialog(props) {
           <form onSubmit={handleSubmit(onSubmit)}>
             <Box sx={RolesStyles().dialogBorder}>
               <DialogTitle id="responsive-dialog-title" sx={RolesStyles().backgroundColor}>
-                <Typography component="span" sx={RolesStyles().dialogTitle}>
-                  {locales[language].ADD_NEW_ROLE}
-                </Typography>
-                <CloseIcon onClick={closeDialog} sx={RolesStyles().dialogClose}></CloseIcon>
+                <Box sx={{ display: "flex", justifyContent: "space-between", marginLeft: "4px", marginRight: "1px" }}>
+                  <Typography component="span" sx={RolesStyles().dialogTitle}>
+                    {locales[language].ADD_NEW_ROLE}
+                  </Typography>
+                  <CloseIcon onClick={closeDialog} sx={RolesStyles().dialogClose}></CloseIcon>
+                </Box>
               </DialogTitle>
-              <Divider sx={RolesStyles().dialogDivider}></Divider>
+              <Box sx={{ marginLeft: "10px", marginRight: "10px" }}>
+                <Divider sx={RolesStyles().dialogDivider}></Divider>
+              </Box>
               <DialogContent sx={RolesStyles().backgroundColor}>
                 <Box sx={{ mb: 3 }}>
                   <TextFieldInput
