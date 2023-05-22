@@ -161,7 +161,7 @@ export const CUSTOMAVAIABLITY = {
     return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
   },
   create: () => {
-    return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+    return `${API_BASE_ENDPOINT}v1/employee-working-hours/customAvailability`;
   },
   update: (id) => {
     return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
