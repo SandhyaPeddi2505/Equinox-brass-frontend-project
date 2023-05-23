@@ -33,11 +33,12 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
 
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
-
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  console.log('locationDetailsData',locationDetailsData);
   useEffect(() => {
     dispatch(getServiceDetailsById(selectedService?.id));
     dispatch(fetchLocationDetails());
+    // dispatch(fetchLocationDetails(id));
   }, []);
 
   const handleChange = (event, newValue) => {
