@@ -1,91 +1,112 @@
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { REDUX_KEYS } from "@config/app-config";
-import {
-  Box,
-  Chip,
-  Collapse,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Typography
-} from "@mui/material";
+import * as React from "react";
+import PropTypes from "prop-types";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import Collapse from "@mui/material/Collapse";
+import IconButton from "@mui/material/IconButton";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import ClientStyles from "../../../ClientStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import PropTypes from "prop-types";
-import { Search } from "@mui/icons-material";
-import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
-import { locales } from "@translations";
-import AppointmentHistoryTable from "./table/appointmentHistIndex";
+import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 
+function Row(props) {
+  const { row } = props;
+  const [open, setOpen] = React.useState(false);
 
-const AppointmentHistory = () => {
-  const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
-  const dispatch = useDispatch();
-  const listData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
-  const [appointmentHistory, setAppointmentHistory] = useState([]);
+  return (
+    <React.Fragment>
+      <TableRow key={row.servicePackage} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+          {row.servicePackage}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.dateAndTime}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.location}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          ${row.totalAmount}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.status === "Completed" ? (
+            <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
+          ) : row.status === "No Show" ? (
+            <Chip label="NO SHOW" sx={ClientStyles().nonMemberChip}></Chip>
+          ) : (
+            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+          )}
+        </TableCell>
+        <TableCell>
+          <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
+            {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+          </IconButton>
+        </TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell style={{ padding: 0 }} colSpan={7}>
+          <Collapse in={open} timeout="auto" unmountOnExit>
+            <AppointmentDetailsComponent mainData={row} />
+          </Collapse>
+        </TableCell>
+      </TableRow>
+    </React.Fragment>
+  );
+}
 
-  useEffect(() => {
-    return () => {
-      dispatch(appointmentHistoryList());
-    };
-  }, []);
+Row.propTypes = {
+  row: PropTypes.shape({
+    DateTime: PropTypes.number.isRequired,
+    TotalAmount: PropTypes.number.isRequired,
+    Location: PropTypes.string.isRequired,
+    history: PropTypes.arrayOf(
+      PropTypes.shape({
+        amount: PropTypes.number.isRequired,
+        customerId: PropTypes.string.isRequired,
+        date: PropTypes.string.isRequired
+      })
+    ).isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+    protein: PropTypes.number.isRequired
+  }).isRequired
+};
 
-  const appointmentHistorySearch = (e) => {
-    const history = [];
-    listData?.map((historyData) => {
-      historyData.services.map((historyList) => {
-        if (historyList.serviceName === e.target.value) {
-          history.push(historyData);
-        }
-      });
-      if (historyData.services === e.target.value) {
-        history.push(historyData);
-      }
-    });
-    setAppointmentHistory(history);
-  };
+export default function AppointmentHistoryTable(props) {
+  const { cell, appointmentHistoryData } = props;
 
   return (
     <Box>
-      <Grid container spacing={2} alignItems="center">
-        <Grid item>
-          <TextField
-            size="medium"
-            label="Search"
-            onChange={appointmentHistorySearch}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              )
-            }}
-          />
-        </Grid>
-      </Grid>
       <TableContainer>
-        <Table sx={{ minWidth: 1000, ml: 3, backgroundColor: "white" }} aria-label="simple table">
+        <Table
+          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "white" }}
+          aria-label="simple table"
+        >
+          <TableHead sx={{ borderBottom: "1px solid rgba(224, 224, 224, 1)" }}>
+            <TableRow>
+              {cell.map((cellName) => {
+                return (
+                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                    {cellName}
+                  </TableCell>
+                );
+              })}
+            </TableRow>
+          </TableHead>
           <TableBody>
-            <AppointmentHistoryTable
-              cell={cell}
-              listData={appointmentHistory.length === 0 ? listData : listData.appointmentHistory}
-            />
+            {appointmentHistoryData?.map((row, index) => (
+              <Row key={index} row={row} />
+            ))}
           </TableBody>
         </Table>
       </TableContainer>
     </Box>
   );
-};
-
-export default AppointmentHistory;
+}
