@@ -5,7 +5,6 @@ import Stepper from "@components/stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import { useDispatch, useSelector } from "react-redux";
-// import dialogStyle from "../ServicesStyleConstants";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
