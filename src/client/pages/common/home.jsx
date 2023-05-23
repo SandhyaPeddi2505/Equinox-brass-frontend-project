@@ -61,7 +61,7 @@ const Home = () => {
     dispatch(masterList())
       .unwrap()
       .then((response) => {
-        localStorage.setItem("app_meta", JSON.stringify(response.data));
+        localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
       })
       .catch((err) => {
         dispatch(

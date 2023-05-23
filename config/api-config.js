@@ -213,8 +213,8 @@ export const ROLES = {
 // LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    if (data) return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager?name_like=${data}`;
+    else return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   countryList: (data) => {
     if (data) return `${BASE_URL_LOCATION}/countries/${data}`;
@@ -227,13 +227,13 @@ export const LOCATIONS = {
     return `${BASE_URL_LOCATION}/cities`;
   },
   createLocation: () => {
-    return `${BASE_URL_LOCATION}/locationsManagement`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   updateLocation: (id) => {
-    return `${BASE_URL_LOCATION}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   deleteLocation: (id) => {
-    return `${BASE_URL_LOCATION}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/${id}`;
   }
 };
 
