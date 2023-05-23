@@ -260,7 +260,7 @@ module.exports = {
     maxZipPattern: "Zip code must be in betwen 1 to 15",
     membered: "MEMBER",
     non_membered: "NON MEMBER",
-    expeired: "EXPIRED",
+    expeired: "EXPIRED"
   },
   TimeZones: [
     { label: "Eastern Standard Time", value: "Eastern Standard Time" },
@@ -284,11 +284,11 @@ module.exports = {
     const activeMenu = lastIndex ? menuPathName?.substring(0, lastIndex) : location?.pathname;
     return activeMenu;
   },
-  CONSTANTS:{
+  CONSTANTS: {
     EDIT: "edit",
     DELETE: "delete"
   },
-  CARD_TYPES:{
+  CARD_TYPES: {
     VISA: "VISA",
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",

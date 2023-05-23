@@ -3,6 +3,11 @@ export function getServicePath() {
   return process.env.API_ENDPOINT;
 }
 
+export function getApiBaseEndPoint() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_BASE_ENDPOINT;
+}
+
 export function getServiceLocalTestPath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT_LOCAL_TEST;
@@ -20,6 +25,9 @@ export function getLocationDetails() {
   return process.env.LOCATION_DETAILS;
 }
 
+export function getLocationEndPoint() {
+  return process.env.API_ENDPOINT_LOCATION_TEST;
+}
 // FOR API END POINT VERSION and BASE PATH OF THE API
 const versionType = "v1";
 const BASE_URI = `${getServicePath()}/api/${versionType}`;
@@ -28,6 +36,8 @@ const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
 const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
 const LOCATION_TAX_URI = `${getLocationTax()}`;
 const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
+const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
+const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
 
 // FOR GETITNG THE LOGGED IN USER PERMISSIONS
 export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
@@ -94,7 +104,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -177,52 +188,52 @@ export const STANDARDAVAILABILITY = {
 };
 
 export const PERMISSIONS = {
-  getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
+  getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/access?applicationId=1`
 };
 
 export const ROLES = {
   getRoleData: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/rolesData/?roleName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    if (data) return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/roles/${data}`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles`;
   },
 
   createRole: () => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   },
 
   deleteRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role/${roleId}`;
   },
 
   updateRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   }
 };
 
 // LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/locationsManagement/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/locationsManagement`;
+    if (data) return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager?name_like=${data}`;
+    else return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   countryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/countries/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/countries`;
+    if (data) return `${BASE_URL_LOCATION}/countries/${data}`;
+    else return `${BASE_URL_LOCATION}/countries`;
   },
   stateList: (countryId) => {
-    return `${BASE_URI_LOCAL_TEST}/states`;
+    return `${BASE_URL_LOCATION}/states`;
   },
   cityList: (stateId) => {
-    return `${BASE_URI_LOCAL_TEST}/cities`;
+    return `${BASE_URL_LOCATION}/cities`;
   },
   createLocation: () => {
-    return `${BASE_URI_LOCAL_TEST}/locationsManagement`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   updateLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   deleteLocation: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/${id}`;
   }
 };
 
@@ -241,16 +252,16 @@ export const EVENTTYPEEAPI = {
 
 export const SERVICEGROUP = {
   getServiceGroup: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/`;
   },
   createServiceGroup: () => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
   },
-  updateServiceGroup: (groupId) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${groupId}`;
+  updateServiceGroup: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
   },
   deleteServiceGroup: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceGroup/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
   }
 };
 
@@ -261,18 +272,14 @@ export const SERVICES = {
 };
 
 export const MASTER = {
-  masterList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/master/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/master`;
-  }
-};
-export const MASTERDEFAULTLOCATIONS = {
+  masterList: () => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/getAllCountriesStatesCities`;
+  },
   masterLocationList: () => {
-    return `${BASE_URI_LOCAL_TEST}/defaultLocations`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   }
 };
 export const CLIENTLISTDETAILS = {
-
   fetchClientList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/clientListing`;

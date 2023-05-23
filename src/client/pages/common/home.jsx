@@ -58,24 +58,36 @@ const Home = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (localStorage.getItem("app_meta") === null) {
-      dispatch(masterList())
-        .unwrap()
+    dispatch(masterList())
+      .unwrap()
+      .then((response) => {
+        localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
+      });
+    dispatch(masterLocationList())
+      .unwrap()
 
-        .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
-        })
+      .then((response) => {
+        localStorage.setItem("app_meta_location", JSON.stringify(response.data));
+      })
 
-        .catch((err) => {
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: constants.error,
-              type: "error"
-            })
-          );
-        });
-    }
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
+      });
   }, []);
   return (
     <Grid container spacing={4}>

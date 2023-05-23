@@ -162,7 +162,7 @@ export const locationsSlice = createSlice({
 export const { getLocations } = locationsSlice.actions;
 
 export const createLocation = createAsyncThunk("createLocation", (data) => {
-  data.id = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
+  // data.id = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
   return apiCall({ url: LOCATIONS.createLocation(), method: "POST", data }).then((response) => {
     return response;
   });
@@ -181,7 +181,17 @@ export const deleteLocation = createAsyncThunk("deleteLocation", (id) => {
 });
 
 export const locationsList = createAsyncThunk("locationsList", (data) => {
-  return apiCall({ url: LOCATIONS.locationsList(data), method: "GET", data }).then((response) => response);
+  return apiCall({ url: LOCATIONS.locationsList(data), method: "GET", data }).then((response) => {
+    // if (response.data) {
+    //   // console.log(response);
+    //   response.data = response.data.map(({ locationId: id, ...rest }) => ({
+    //     id,
+    //     ...rest
+    //   }));
+    // }
+    // return response.data;
+    return response;
+  });
 });
 
 export const countryList = createAsyncThunk("countryList", (data) => {
