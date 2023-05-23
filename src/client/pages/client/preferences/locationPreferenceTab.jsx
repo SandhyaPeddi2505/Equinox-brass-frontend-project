@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { Autocomplete, Box, TextField, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
 
-import { Autocomplete, Typography, TextField, Box } from "@mui/material";
+import ClientStyles from "../ClientStyleConstants";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const AddLocationPreference = ({
   locations,
@@ -24,16 +25,13 @@ const AddLocationPreference = ({
     }
   }, [formEditMode]);
 
-
   return (
     <>
-      <Box sx={{ m: 4 }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+      <Box sx={{ m: 4, marginBottom: "250px", marginLeft: "40px" }}>
+        <Typography sx={ClientStyles().preferenceDialogTitle}>
           {locales[language].SELECT.concat(" ", locales[language].LOCATION, " ", locales[language].PREFERENCE)}
         </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-          {locales[language].SELECT_LOC_TO_CONTINUE}
-        </Typography>
+        <Typography sx={ClientStyles().selectLocDesc}>{locales[language].SELECT_LOC_TO_CONTINUE}</Typography>
         <Autocomplete
           id="disabled-options-demo"
           freeSolo
@@ -52,7 +50,7 @@ const AddLocationPreference = ({
             }
           }}
           renderOption={(props, option) => (
-            <li {...props} key={option.id}>
+            <li {...props} key={option.id} style={{ backgroundColor: "#FFF" }}>
               {option.locationName}
             </li>
           )}
@@ -60,6 +58,7 @@ const AddLocationPreference = ({
             <TextField
               {...params}
               size="small"
+              sx={{ width: "80%" }}
               label={locales[language].SEARCH.concat(" ", locales[language].LOCATIONS)}
             />
           )}
