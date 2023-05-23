@@ -6,6 +6,7 @@ import { addPreference, editPreference, getPrefFormData } from "@redux/slices/cl
 import { useDispatch, useSelector } from "react-redux";
 
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
+import ClientStyles from "../ClientStyleConstants";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
@@ -143,33 +144,14 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center", marginTop: "30px" }}>
             <img src={successDialogIcon} height="150" />
-            <Typography
-              variant="h6"
-              sx={{
-                marginTop: "30px",
-                marginBottom: "30px",
-                fontWeight: "600",
-                fontSize: "18px",
-                color: (theme) => theme.palette.header.groupText
-              }}
-            >
+            <Typography variant="h6" sx={ClientStyles().operationDialogMsg}>
               {operationDialog.message}
             </Typography>
 
             <Button
               autoFocus
               onClick={() => setOperationDialog(!operationDialog)}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                padding: "8px 28px",
-                textTransform: "capitalize",
-                marginBottom: "25px",
-                marginRight: "5px",
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
+              sx={ClientStyles().doneSuccessModuleButton}
             >
               {locales[language].DONE}
             </Button>

@@ -212,7 +212,7 @@ const SelectPractitionerPreference = ({
       <FormGroup sx={{ marginTop: "18px", marginBottom: "18px" }}>
         <FormControlLabel
           sx={ClientStyles().anyPractitioner}
-          control={<Checkbox onChange={handleAnyPractCheck} />}
+          control={<Checkbox onChange={handleAnyPractCheck} sx={ClientStyles().checkBoxStyle} />}
           value={`any_pract_${currentGroupID}`}
           checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
           label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
@@ -231,12 +231,21 @@ const SelectPractitionerPreference = ({
             onChange={(e, v) => handlePractSelect(v)}
             sx={ClientStyles().preferenceRadioLabel}
           >
-            <FormControlLabel value="any_pract_male" control={<Radio />} label={locales[language].ANY} />
+            <FormControlLabel
+              value="any_pract_male"
+              control={<Radio sx={ClientStyles().radioButtonStyle} />}
+              label={locales[language].ANY}
+            />
             {currentGroupData &&
               currentGroupData.practitioners?.map((pract) => {
                 return (
                   pract.gender === "male" && (
-                    <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
+                    <FormControlLabel
+                      key={pract.id}
+                      value={pract.id}
+                      control={<Radio sx={ClientStyles().radioButtonStyle} />}
+                      label={pract.name}
+                    />
                   )
                 );
               })}
@@ -253,12 +262,21 @@ const SelectPractitionerPreference = ({
             onChange={(e, v) => handlePractSelect(v)}
             sx={ClientStyles().preferenceRadioLabel}
           >
-            <FormControlLabel value="any_pract_female" control={<Radio />} label={locales[language].ANY} />
+            <FormControlLabel
+              value="any_pract_female"
+              control={<Radio sx={ClientStyles().radioButtonStyle} />}
+              label={locales[language].ANY}
+            />
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
                   pract.gender === "female" && (
-                    <FormControlLabel key={pract.id} value={pract.id} control={<Radio />} label={pract.name} />
+                    <FormControlLabel
+                      key={pract.id}
+                      value={pract.id}
+                      control={<Radio sx={ClientStyles().radioButtonStyle} />}
+                      label={pract.name}
+                    />
                   )
                 );
               })}

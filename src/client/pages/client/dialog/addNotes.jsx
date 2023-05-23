@@ -33,7 +33,7 @@ const AddNotes = ({ isOpen, onClose }) => {
               label="Everyone"
               value="end"
               name="radio-buttons"
-              sx={ClientStyles().radioLabel}
+              sx={ClientStyles().radioButtonStyle}
             />
             <br />
             <Radio
@@ -42,7 +42,7 @@ const AddNotes = ({ isOpen, onClose }) => {
               name="radio-buttons"
               inputProps={{ "aria-label": "A" }}
               label="Selected Practitioner"
-              sx={ClientStyles().radioLabel}
+              sx={ClientStyles().radioButtonStyle}
             />
             <br />
             <Radio
@@ -51,7 +51,7 @@ const AddNotes = ({ isOpen, onClose }) => {
               name="radio-buttons"
               inputProps={{ "aria-label": "A" }}
               label="Preferred Practitioner"
-              sx={ClientStyles().radioLabel}
+              sx={ClientStyles().radioButtonStyle}
             />
             <br />
             <Radio
@@ -60,11 +60,11 @@ const AddNotes = ({ isOpen, onClose }) => {
               name="radio-buttons"
               inputProps={{ "aria-label": "A" }}
               label="All Practitioner"
-              sx={ClientStyles().radioLabel}
+              sx={ClientStyles().radioButtonStyle}
             />
           </Box>
           <br />
-          <Button autoFocus sx={CommonStyleConstants().saveChangesButton}>
+          <Button autoFocus sx={ClientStyles().notesSaveButton}>
             Save
           </Button>
         </Paper>

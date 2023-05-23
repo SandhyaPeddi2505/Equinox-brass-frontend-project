@@ -27,7 +27,7 @@ const AddLocationPreference = ({
 
   return (
     <>
-      <Box sx={{ m: 4 }}>
+      <Box sx={{ m: 4, marginBottom: "250px", marginLeft: "40px" }}>
         <Typography sx={ClientStyles().preferenceDialogTitle}>
           {locales[language].SELECT.concat(" ", locales[language].LOCATION, " ", locales[language].PREFERENCE)}
         </Typography>
