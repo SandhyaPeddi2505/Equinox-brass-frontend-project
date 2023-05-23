@@ -1,57 +1,115 @@
-import React, { useEffect, useState } from "react";
+import * as React from "react";
+import PropTypes from "prop-types";
 import Box from "@mui/material/Box";
-import { Search } from "@mui/icons-material";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import PurchaseHistoryTable from "./table/purchaseHistIndex";
-import { REDUX_KEYS } from "@config/app-config";
-import { useSelector, useDispatch } from "react-redux";
-import { purchaseHistoryList } from "@redux/slices/client/clientHistory.slice";
+import Chip from "@mui/material/Chip";
+import Collapse from "@mui/material/Collapse";
+import ClientStyles from "../../../ClientStyleConstants";
+import IconButton from "@mui/material/IconButton";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import ServiceStyles from "@pages/client/ClientStyleConstants.js";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
 
-
-export default function ServicePackage() {
-  const dispatch = useDispatch();
-  const servicePackage = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
-  console.log(servicePackage, "servicePackage");
-  const [service, setServicePackages] = useState([]);
-
-  useEffect(() => {
-    return () => {
-      dispatch(purchaseHistoryList());
-    };
-  }, []);
-
-  const servicePackageSearch = (e) => {
-    const packages = [];
-    servicePackage?.map((packageData) => {
-      packageData.services.map((serviceList) => {
-        if (serviceList.serviceName === e.target.value) {
-          packages.push(packageData);
-        }
-      });
-      if (packageData.servicePackageName === e.target.value) {
-        packages.push(packageData);
-      }
-    });
-    setServicePackages(packages);
-  };
+function Row(props) {
+  const { row } = props;
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <Box p={0}>
-      <TextField
-        size="medium"
-        onChange={servicePackageSearch}
-        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
-        label="Search Practitioner Name"
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <Search />
-            </InputAdornment>
-          )
-        }}
-      />
-      <PurchaseHistoryTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
+    <React.Fragment>
+      <TableRow key={row.items} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+        <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
+          {row.items}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.date}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.location}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          ${row.totalAmount}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.quantity}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.type === "servicePackage" ? (
+            <Chip label="SERVICE PACKAGE" sx={ClientStyles().purchaseServicePackage}></Chip>
+          ) : row.type === "product" ? (
+            <Chip label="PRODUCT" sx={ClientStyles().purchaseProduct}></Chip>
+          ) : (
+            <Chip label="SERVICE" sx={ClientStyles().purchaseService}></Chip>
+          )}
+        </TableCell>
+        <TableCell>
+          <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)}>
+            {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+          </IconButton>
+        </TableCell>
+      </TableRow>
+      <TableRow>
+        <TableCell style={{ padding: 0 }} colSpan={7}>
+          <Collapse in={open} timeout="auto" unmountOnExit>
+            <PurchaseDetailsComponent mainData={row} />
+          </Collapse>
+        </TableCell>
+      </TableRow>
+    </React.Fragment>
+  );
+}
+
+Row.propTypes = {
+  row: PropTypes.shape({
+    DateTime: PropTypes.number.isRequired,
+    TotalAmount: PropTypes.number.isRequired,
+    Location: PropTypes.string.isRequired,
+    history: PropTypes.arrayOf(
+      PropTypes.shape({
+        amount: PropTypes.number.isRequired,
+        customerId: PropTypes.string.isRequired,
+        date: PropTypes.string.isRequired
+      })
+    ).isRequired,
+    name: PropTypes.string.isRequired,
+    price: PropTypes.number.isRequired,
+    protein: PropTypes.number.isRequired
+  }).isRequired
+};
+
+export default function PurchaseHistoryTable(props) {
+  const { cell, purchaseHistoryData } = props;
+
+  return (
+    <Box>
+      <TableContainer>
+        <Table
+          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "white" }}
+          aria-label="simple table"
+        >
+          <TableHead sx={{ borderBottom: "1px solid rgba(224, 224, 224, 1)" }}>
+            <TableRow>
+              {cell.map((cellName) => {
+                return (
+                  <TableCell align="left" sx={ServiceStyles().tableHead}>
+                    {cellName}
+                  </TableCell>
+                );
+              })}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {purchaseHistoryData?.map((row, index) => (
+              <Row key={index} row={row} />
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </Box>
   );
 }

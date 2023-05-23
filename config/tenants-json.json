@@ -23,7 +23,8 @@
         "main": "#8C71DF",
         "contrastText": "#FFF",
         "active": "#F5F6FA",
-        "backgroundFilterList": "#FFFFFF"
+        "backgroundFilterList": "#FFFFFF",
+        "CTAPurple": "#8C71DF"
       },
       "secondary": {
         "main": "rgba(116, 116, 116, 0.8)",
@@ -51,7 +52,10 @@
         "main": "#EF4770",
         "contrastText": "#fff",
         "lightRed": "#DF4970",
-        "deleteIcon": "#F14771"
+        "deleteIcon": "#F14771",
+        "darkRed": "#862C43",
+        "semanticYellow": "#FFBF45",
+        "semanticBlue": "#458FE6"        
       },
       "background": {
         "paper": "#FAFAFA",
