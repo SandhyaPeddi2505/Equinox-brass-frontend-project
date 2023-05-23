@@ -220,6 +220,40 @@ const ClientStyles = () => {
     fontWeight: "500",
     fontSize: "12px"
   };
+  const product = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const service = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const servicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
   const serviceBalanceChip = {
     backgroundColor: "transparent",
     color: (theme) => theme.palette.warning.orangeDelight,
@@ -244,10 +278,56 @@ const ClientStyles = () => {
     p: 0.3,
     mr: 4
   };
+  const purchaseServicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.darkRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.darkRed,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseProduct = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticYellow,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticYellow,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseService = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticBlue,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticBlue,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+
+  const reorderButton = {
+    backgroundColor: (theme) => theme.palette.button.CTAPurple,
+    color: (theme) => theme.palette.button.backgroundFilterList,
+    borderColor: (theme) => theme.palette.button.CTAPurple,
+    padding: (theme) => theme.spacing(1, 1),
+    width: "112px",
+    height: "38px",
+    borderRadius: "4px"
+    // marginLeft: "928px"
+  };
+
   const userHeaderBoxContent = {
     display: "flex",
     justifyContent: "start"
   };
+
   const userHeaderBoxContentEdit = {
     display: "flex",
     justifyContent: "space-around"
@@ -495,6 +575,9 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
+    product,
+    service,
+    servicePackage,
     userHeaderBoxContentEdit,
     addNotesTitle,
     addNotesDesc,
@@ -502,13 +585,16 @@ const ClientStyles = () => {
     checkBoxStyle,
     activeServiceGroup,
     deactiveServiceGroup,
-    userHeaderBoxContentEdit,
     profileChipNonMember,
     profileChipExpired,
     addNewCloseButton,
-    preferenceDialogTitle,
     notesCloseButton,
     notesDevider,
+    purchaseServicePackage,
+    purchaseProduct,
+    purchaseService,
+    reorderButton,
+    preferenceDialogTitle,
     selectLocDesc,
     selectPractitionerDesc,
     radioGroupTitle,
