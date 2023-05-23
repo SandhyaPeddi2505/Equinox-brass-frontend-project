@@ -36,7 +36,15 @@
   padding-right: 0 !important;
 }
 .MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
-  padding-left: 0;
-  float: left;
-  align-items: start;
+  min-width: auto;
+  margin-right: 42px;
+  padding: 0;
+  text-transform: capitalize;
+}
+.MuiDialog-paper {
+  background-color: #fff;
+}
+.MuiFormHelperText-root {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }

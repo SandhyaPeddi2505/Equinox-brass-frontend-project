@@ -12,7 +12,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { serviceData, getSelectedGroupId } = props;
+  const { serviceData, getSelectedGroupId, setRefreshServiceGroup } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
@@ -21,17 +21,18 @@ function ServiceGroup(props) {
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const count = serviceData.length;
 
   const getName = (n) => {
     serviceData.map((data) => {
-      if (data.name === n) {
+      if (data.serviceGroupName === n) {
         setGrpName(data);
       }
     });
   };
 
   useEffect(() => {
-    setSelectedGroupId(get(serviceData[0], "id"));
+    setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
   }, []);
 
   const handleClickOpen = () => {
@@ -69,7 +70,8 @@ function ServiceGroup(props) {
               margin: "13px",
               borderRadius: "50%",
               backgroundColor: "#8C71DF",
-              "&.Mui-disabled": { opacity: 0 }
+              "&.Mui-disabled": { opacity: 0 },
+              display: count <= 8 ? "none" : "block"
             }
           }}
         >
@@ -81,14 +83,14 @@ function ServiceGroup(props) {
             serviceData.length &&
             serviceData?.map((serviceGrp) => {
               return Icons.map((item, index) => {
-                if (item.name === serviceGrp.iconUrl) {
+                if (item.name === serviceGrp.iconURL) {
                   return (
                     <Tab
                       onClick={() => {
-                        getGroupData(serviceGrp.name, serviceGrp.id);
+                        getGroupData(serviceGrp.serviceGroupName, serviceGrp.serviceGroupId);
                       }}
                       sx={
-                        selectedGroupId === serviceGrp.id
+                        selectedGroupId === serviceGrp.serviceGroupId
                           ? ServiceStyles().activeServiceGroup
                           : ServiceStyles().deactiveServiceGroup
                       }
@@ -96,9 +98,9 @@ function ServiceGroup(props) {
                         <Box sx={{ display: "flex" }}>
                           <img src={item.url} alt="no-icon" />
                           <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
-                            {serviceGrp.name}
+                            {serviceGrp.serviceGroupName}
                           </Typography>
-                          {serviceGrp.id === selectedGroupId ? (
+                          {serviceGrp.serviceGroupId === selectedGroupId ? (
                             <EditOutlinedIcon
                               sx={{ height: "16px", width: "16px" }}
                               onClick={() => {
@@ -120,11 +122,16 @@ function ServiceGroup(props) {
           + {locales[language].ADD_NEW_SERVICE_GROUP}
         </Button>
       </Box>
-      <ServiceGroupDialog open={open} setopen={setOpen}></ServiceGroupDialog>
+      <ServiceGroupDialog
+        open={open}
+        setopen={setOpen}
+        setRefreshServiceGroup={setRefreshServiceGroup}
+      ></ServiceGroupDialog>
       <EditServiceGroupDialog
         open={editDialogOpen}
         seteditopen={setEditOpen}
         editdata={editData}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       ></EditServiceGroupDialog>
     </>
   );

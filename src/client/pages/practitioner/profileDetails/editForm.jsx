@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import MenuItem from "@mui/material/MenuItem";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -190,13 +190,27 @@ const details = (props) => {
                 }}
                 render={({ field }) => (
                   <TextField
-                    label="Gender"
+                    {...field}
+                    id="outlined-select-currency"
+                    sx={{ minWidth: "100%", mt: 2 }}
+                    select
                     variant="outlined"
                     fullWidth
                     margin="normal"
                     size="small"
                     width="100%"
-                  ></TextField>
+                    error={!!errors.gender}
+                    label={locales[language].GENDER}
+                    value={String(field?.value?.toLowerCase())}
+                    helperText={errors.gender ? errors.gender.message : null}
+                  >
+                    {genders &&
+                      genders.map((option) => (
+                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                          {option.label}
+                        </MenuItem>
+                      ))}
+                  </TextField>
                 )}
               />
             </Grid>
@@ -206,7 +220,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -230,7 +244,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.Email, message: errorMessage.validEmail }
+                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -324,15 +338,27 @@ const details = (props) => {
               />
             </Grid>
           </Grid>
-          <Button
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText
-            }}
-            type="submit"
-          >
-            Save
-          </Button>
+
+          <Box sx={{ textAlign: "end" }}>
+            <Button
+              sx={{
+                color: (theme) => theme.palette.button.main,
+                bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                border: 1,
+                padding: "8px 28px",
+                borderColor: (theme) => theme.palette.button.main,
+                textTransform: "capitalize",
+                mr: 1
+              }}
+              mr={1}
+              type="submit"
+            >
+              Cancel
+            </Button>
+            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
+              Save
+            </Button>
+          </Box>
         </form>
       </Grid>
     </Container>

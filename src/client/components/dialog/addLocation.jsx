@@ -11,9 +11,11 @@ import {
   MenuItem,
   Select,
   TextField,
-  Typography
+  Typography,
+  Divider
 } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
 
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
@@ -35,7 +37,7 @@ export default function SampleDialog(props) {
         >
           <Typography variant="h6">Add Location</Typography>
         </DialogTitle>
-        <hr></hr>
+        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={6}>
@@ -87,14 +89,7 @@ export default function SampleDialog(props) {
               <TextField id="outlined-basic" label="Zip" variant="outlined" fullWidth sx={{ mb: 2 }} />
             </Grid>
             <Grid item lg={6}>
-              <Button
-                autoFocus
-                sx={{
-                  borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main,
-                  border: 1
-                }}
-              >
+              <Button autoFocus sx={CommonStyleConstants().backButtons}>
                 + Add Notes
               </Button>
             </Grid>

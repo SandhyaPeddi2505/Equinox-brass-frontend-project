@@ -3,6 +3,7 @@ import {
   Button,
   DialogContent,
   Grid,
+  InputAdornment,
   List,
   ListItem,
   ListItemButton,
@@ -176,7 +177,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={UserStyles().backGroundColorTheme}>
+          <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
               <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
@@ -213,7 +214,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
               return (
                 <List>
                   <ListItem
-                    sx={UserStyles().userLocationListItems}
                     onClick={() => {
                       selectCurrentLocation(obj);
                     }}

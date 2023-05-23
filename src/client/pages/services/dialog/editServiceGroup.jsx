@@ -13,7 +13,8 @@ import {
   Typography,
   ListItemButton,
   ListItemIcon,
-  Divider
+  Divider,
+  CircularProgress
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
@@ -22,18 +23,19 @@ import Icons from "@assets/images/icons";
 import { useSelector, useDispatch } from "react-redux";
 import { getServiceGroups, updateServiceGroup, deleteServiceGroup } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
-
-import DeleteIcon from "@mui/icons-material/Delete";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
-import { errorMessage, successMessage, REGEX } from "@config/app-config";
+import { errorMessage, REGEX } from "@config/app-config";
+import { getCachedUser } from "@config/msal-auth";
+import moment from "moment";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
-  const { open, seteditopen, editdata } = props;
+  const { open, seteditopen, editdata, setRefreshServiceGroup } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
       name: "",
@@ -48,6 +50,7 @@ export default function EditServiceGroupDialog(props) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState();
+  const [isLoading, setLoading] = useState(false);
 
   const handleDelete = (id) => {
     dispatch(deleteServiceGroup(id))
@@ -88,10 +91,11 @@ export default function EditServiceGroupDialog(props) {
   };
 
   useEffect(() => {
-    setValue("name", editdata.name);
+    setValue("serviceGroupName", editdata.serviceGroupName);
     setValue("description", editdata.description);
-    setDelID(editdata.id);
-    setIconName(editdata.iconUrl);
+    setValue("displayName", editdata.serviceGroupName);
+    setDelID(editdata.serviceGroupId);
+    setIconName(editdata.iconURL);
   }, [editdata]);
 
   const selectIcon = (name, url) => {
@@ -103,11 +107,25 @@ export default function EditServiceGroupDialog(props) {
     seteditopen(!open);
     reset();
     setImgValue(undefined);
+    setRefreshServiceGroup((state) => !state);
   };
 
   const onSubmit = (data) => {
-    const serviceGroupData = { ...editdata, ...data, iconUrl: iconName, isActive: true };
-    dispatch(updateServiceGroup(serviceGroupData))
+    setLoading(true);
+    const modifiedBy = getCachedUser().username;
+    const modifiedOn = moment().format("YYYY-MM-DDT23:59:00.000[Z]");
+    const payload = {
+      serviceGroupId: editdata.serviceGroupId,
+      serviceGroupName: data.serviceGroupName,
+      description: data.description,
+      displayName: data.serviceGroupName,
+      orgClientId: 0,
+      modifiedOn,
+      modifiedBy,
+      iconURL: iconName,
+      isActive: true
+    };
+    dispatch(updateServiceGroup(payload))
       .unwrap()
       .then((resp) => {
         dispatch(
@@ -121,6 +139,7 @@ export default function EditServiceGroupDialog(props) {
         reset();
         setImgValue(undefined);
         handleClose();
+        setLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -131,132 +150,169 @@ export default function EditServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
+        setLoading(false);
       });
   };
   return (
     <>
       <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
-        <Paper variant="outlined" sx={{ margin: "24px" }}>
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <DialogTitle
-              id="customized-dialog-title"
-              onClose={() => {
-                handleClose();
-              }}
-            >
-              {locales[language].EDIT_SERVICE_GROUP}
-              <DeleteIcon
-                sx={{ height: "16px", width: "16px", marginTop: "4px", marginLeft: "4px" }}
-                onClick={oepnDeleteDialog}
-              ></DeleteIcon>
-            </DialogTitle>
-            <CloseIcon onClick={handleClose} sx={{ color: (theme) => theme.palette.secondary.main }}></CloseIcon>
-          </Box>
-          <Divider sx={{ borderBottomWidth: 1, width: "720px", margin: "auto" }} />
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <DialogContent>
-              <Box sx={{ marginBottom: "15px" }}>
-                <TextFieldInput
-                  isRequired
-                  type={"text"}
-                  control={control}
-                  id="name"
-                  label={locales[language].SERVICE_GROUP_NAME}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ marginBottom: "12px" }}
-                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
-                />
-              </Box>
-              <Box sx={{ marginBottom: "15px" }}>
-                <TextFieldInput
-                  isRequired
-                  type={"text"}
-                  control={control}
-                  id="description"
-                  label={locales[language].DESCRIPTION}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ marginBottom: "12px" }}
-                  pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
-                />
-              </Box>
-              <TextField
-                id="iconUrl"
-                select
-                value={imgValue}
-                control={control}
-                defaultValue=""
-                fullWidth
-                label={locales[language].SELECT_GROUP_ICON}
-                InputProps={{
-                  startAdornment: isUndefined(imgValue) ? (
-                    Icons.map((item) => {
-                      if (item.name === editdata.iconUrl) {
-                        return <img src={item.url} alt="bodywork-icon" width="auto" height="24" />;
-                      }
-                    })
-                  ) : (
-                    <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
-                  )
+        <Paper variant="outlined" sx={{ backgroundColor: "#fff" }}>
+          <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <DialogTitle
+                sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D" }}
+                id="customized-dialog-title"
+                onClose={() => {
+                  handleClose();
                 }}
               >
-                <Typography variant="body2" sx={{ padding: "0 26px" }}>
-                  {locales[language].ICONS_SELECT_MESSAGE}
-                </Typography>
-                <MenuItem
-                  sx={{
-                    padding: "0 26px",
-                    "&:hover": {
-                      bgcolor: "transparent",
-                      cursor: "pointer"
-                    }
+                {locales[language].EDIT_SERVICE_GROUP}
+                <img src={DeleteAction} onClick={oepnDeleteDialog} style={{ marginLeft: "12px" }} />
+              </DialogTitle>
+              <CloseIcon
+                onClick={handleClose}
+                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0" }}
+              ></CloseIcon>
+            </Box>
+            <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <DialogContent>
+                <Box sx={{ marginBottom: "15px" }}>
+                  <TextFieldInput
+                    isRequired
+                    type={"text"}
+                    control={control}
+                    id="serviceGroupName"
+                    label={locales[language].SERVICE_GROUP_NAME}
+                    variant="outlined"
+                    fullWidth
+                    sx={{ marginBottom: "12px" }}
+                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                  />
+                </Box>
+                <Box sx={{ marginBottom: "15px" }}>
+                  <TextFieldInput
+                    isRequired
+                    type={"text"}
+                    control={control}
+                    id="description"
+                    label={locales[language].DESCRIPTION}
+                    variant="outlined"
+                    fullWidth
+                    sx={{ marginBottom: "12px" }}
+                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                  />
+                </Box>
+                <TextField
+                  sx={{ backgroundColor: "#fff" }}
+                  id="iconUrl"
+                  select
+                  value={imgValue}
+                  control={control}
+                  defaultValue=""
+                  fullWidth
+                  label={locales[language].SELECT_GROUP_ICON}
+                  InputProps={{
+                    startAdornment: isUndefined(imgValue) ? (
+                      Icons.map((item) => {
+                        if (item.name === editdata.iconURL) {
+                          return <img src={item.url} alt="bodywork-icon" width="auto" height="24" />;
+                        }
+                      })
+                    ) : (
+                      <img src={imgValue} alt="bodywork-icon" width="auto" height="24" />
+                    )
                   }}
                 >
-                  <List component="div" disablePadding>
-                    <ListItemButton
+                  <Typography
+                    sx={{
+                      pl: 4,
+                      pr: 4,
+                      pt: 2,
+                      backgroundColor: "#fff",
+                      fontWeight: "400",
+                      fontSize: "12px",
+                      color: "#232429",
+                      paddingBottom: "10px"
+                    }}
+                  >
+                    {locales[language].ICONS_SELECT_MESSAGE}
+                  </Typography>
+                  <Divider sx={{ ml: 4, mr: 4 }} />
+                  <MenuItem
+                    sx={{
+                      padding: "8px 26px",
+                      backgroundColor: "#fff",
+                      "&:hover": {
+                        backgroundColor: "#fff",
+                        cursor: "pointer"
+                      }
+                    }}
+                  >
+                    <List
+                      component="div"
+                      disablePadding
                       sx={{
-                        padding: "0",
+                        paddingTop: "0px",
+                        paddingBottom: "0px",
+                        bgcolor: "#fff",
                         "&:hover": {
-                          bgcolor: "transparent",
+                          bgcolor: "#fff",
                           cursor: "pointer"
                         }
                       }}
                     >
-                      {Icons.map((item, index) => {
-                        return (
-                          <ListItemIcon
-                            onClick={() => {
-                              selectIcon(item.name, item.url);
-                            }}
-                            key={index}
-                          >
-                            <img
-                              src={item.url}
-                              alt="bodywork-icon"
-                              width="32"
-                              height="32"
-                              style={{
-                                border: "1px solid #84858F",
-                                borderRadius: "2px",
-                                padding: "6px",
-                                marginLeft: "8px"
+                      <ListItemButton
+                        sx={{
+                          padding: "0",
+                          "&:hover": {
+                            bgcolor: "transparent",
+                            cursor: "pointer"
+                          }
+                        }}
+                      >
+                        {Icons.map((item, index) => {
+                          return (
+                            <ListItemIcon
+                              sx={{ paddingTop: "0px", paddingBottom: "0px" }}
+                              onClick={() => {
+                                selectIcon(item.name, item.url);
                               }}
-                            />
-                          </ListItemIcon>
-                        );
-                      })}
-                    </ListItemButton>
-                  </List>
-                </MenuItem>
-              </TextField>
-            </DialogContent>
-            <DialogActions>
-              <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
-                Save
-              </Button>
-            </DialogActions>
-          </form>
+                              key={index}
+                            >
+                              <img
+                                src={item.url}
+                                alt="bodywork-icon"
+                                width="32"
+                                height="32"
+                                style={{
+                                  border: "1px solid #84858F",
+                                  borderRadius: "2px",
+                                  padding: "6px",
+                                  marginLeft: "8px"
+                                }}
+                              />
+                            </ListItemIcon>
+                          );
+                        })}
+                      </ListItemButton>
+                    </List>
+                  </MenuItem>
+                </TextField>
+              </DialogContent>
+              <DialogActions>
+                {isLoading ? (
+                  <Button autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                    <CircularProgress color="inherit" size={16} />
+                  </Button>
+                ) : (
+                  <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                    Update
+                  </Button>
+                )}
+              </DialogActions>
+            </form>
+          </Box>
         </Paper>
       </Dialog>
 

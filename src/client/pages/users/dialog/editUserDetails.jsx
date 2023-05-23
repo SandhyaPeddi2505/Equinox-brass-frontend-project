@@ -1,6 +1,8 @@
 import * as React from "react";
-import { Box, Dialog, Step, StepContent, StepLabel, Typography } from "@mui/material";
+
+import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
@@ -8,8 +10,8 @@ import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { updateUser } from "@redux/slices/users";
-import { useDispatch } from "react-redux";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+
 import { useTheme } from "@mui/material/styles";
 import UserHeaderInfo from "./userHeaderInfo";
 
@@ -119,7 +121,8 @@ const EditUser = (props) => {
               <br />
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
-                  {locales[language].EMPLOYEE_ID} <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  {locales[language].EMPLOYEE_ID}{" "}
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
                 </Typography>
                 <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER} ${
                   userData?.mobileNo || errorMessage.notAvailable
@@ -146,17 +149,19 @@ const EditUser = (props) => {
         aria-labelledby="responsive-dialog-title"
         loading={isLoading}
       >
-        <Stepper
-          stepDefinations={stepDefinations}
-          handleClose={handleClose}
-          savePersonalDetails={handleSubmit(onSubmit)}
-          module="user"
-          completedStep={completedStep}
-          setCompletedStep={setCompletedStep}
-          currentStep={currentStep}
-          setCurrentStep={setCurrentStep}
-          proceed={proceed}
-        />
+        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            savePersonalDetails={handleSubmit(onSubmit)}
+            module="user"
+            completedStep={completedStep}
+            setCompletedStep={setCompletedStep}
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
+            proceed={proceed}
+          />
+        </Container>
       </Dialog>
     </div>
   );

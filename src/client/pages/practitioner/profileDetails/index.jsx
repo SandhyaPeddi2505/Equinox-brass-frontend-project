@@ -25,6 +25,7 @@ import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablit
 import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import InputAdornment from "@mui/material/InputAdornment";
 import PropTypes from "prop-types";
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
@@ -116,6 +117,8 @@ const PractitionerEdit = () => {
           <Box display="flex" sx={{ justifyContent: "end" }}>
             <Button
               sx={{
+                textTransform: "capitalize",
+                padding: "8px 28px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {
@@ -162,7 +165,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={2}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Box
             sx={
@@ -171,9 +174,9 @@ const PractitionerEdit = () => {
               // backgroundColor: (theme) => theme.palette.primary.lightPurple
             }
           >
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
+            <Box sx={styleData.profileBox}>
               <List>
-                <ListItem onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -188,83 +191,77 @@ const PractitionerEdit = () => {
                       technicianDetails.technicianName || "--"
                     } ${technicianDetails.technicianLastName || "--"}`}</Typography>
 
-                    <Typography
-                      sx={{ fontWeight: "400" }}
-                    >{`Employee ID - ${technicianDetails.employeeId}`}</Typography>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+                    </Box>
                   </Box>
                 </ListItem>
               </List>
-              <ArrowForwardIosOutlined
-                sx={{
-                  marginLeft: "30px",
-                  marginTop: "30px",
-                  color: (theme) => theme.palette.button.main
-                }}
-              />{" "}
+              <ArrowForwardIosOutlined sx={styleData.arrowIcon} />{" "}
             </Box>
           </Box>
 
-          <Paper
-            variant="outlined"
-            sx={{
-              backgroundColor: (theme) => theme.palette.primary.contrastText,
-              height: "100%",
-              maxHeight: "639px",
-              overflowY: "auto",
-              border: 1,
-              borderColor: (theme) => theme.palette.secondary.lightGrey,
-              borderRadius: "8px"
-            }}
-          >
+          <Paper variant="outlined" sx={styleData.listPaper}>
             <List>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  paddingBottom: "12px",
-                  marginTop: "15px",
-                  marginRight: "20px",
-                  marginLeft: "20px"
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    color: (theme) => theme.palette.header.contrastText,
-                    fontWeight: "bold",
-                    paddingLeft: "12px"
-                  }}
-                >
-                  {locales[language].LOCATIONS}
-                </Typography>
-                <Typography sx={{ marginRight: "12px" }}>{technicianDetails?.locations?.length || 0}</Typography>
+              <Box sx={styleData.listHeaderBox}>
+                <Typography sx={styleData.listTypography}>{locales[language].LOCATIONS}</Typography>
+                <Typography sx={styleData.listBadge}>{technicianDetails?.locations?.length || 0}</Typography>
               </Box>
-              <TextField
-                size="small"
-                sx={{ mt: 1, ml: 4, width: "280px" }}
-                label={locales[language].SEARCH_LOCATIONS}
-                onChange={searchValue}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end" sx={{ size: "2px" }}>
-                      <AttachMoneyIcon />
-                    </InputAdornment>
-                  )
-                }}
-              />
+
+              <Box sx={styleData.textfieldBox}>
+                <TextField
+                  label={locales[language].SEARCH_LOCATIONS}
+                  onChange={searchValue}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end" sx={{ size: "2px" }}>
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                />
+              </Box>
             </List>
             <List sx={styleData.listStyle}>
               {locations?.map((loc) => {
                 return (
-                  <ListItem sx={styleData.listItem}>
+                  <ListItem
+                    sx={
+                      String(selectedLocation) === String(loc.id) && !employeeDetails
+                        ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
+                        : {
+                            borderColor: (theme) => theme.palette.button.main,
+                            backgroundColor: (theme) => theme.palette.button.contrastText,
+                            "&::after": {
+                              content: '""',
+                              position: "absolute",
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: "1px",
+                              width: "90%",
+                              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                              marginLeft: "24px"
+                            }
+                          }
+                    }
+                  >
                     <ListItemButton
                       onClick={getLocation}
                       disablePadding
                       disableRipple
                       disableFocusRipple
-                      selected={String(selectedLocation) === String(loc.id)}
                       id={loc.id}
-                      sx={styleData.listItemButton}
+                      sx={{
+                        paddingLeft: "11px",
+                        "&:hover": {
+                          cursor: "pointer",
+                          color: (theme) => theme.palette.dark.main,
+                          backgroundColor: "transparent"
+                        }
+                      }}
                     >
                       {loc.locationName}
                     </ListItemButton>
@@ -280,8 +277,9 @@ const PractitionerEdit = () => {
               variant="outlined"
               sx={{
                 padding: "24px",
-                height: "100%",
-                overflowY: "scroll",
+                paddingBottom: "100px",
+                height: "120%",
+                maxHeight: "100vh",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,
@@ -312,7 +310,7 @@ const PractitionerEdit = () => {
                     <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    Standard Availability
+                    <StandardAvaliablity locationId={1} employeeId={1} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

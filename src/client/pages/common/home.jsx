@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { styled } from "@mui/material/styles";
-import { Grid, Typography, Paper, Box, Link, IconButton } from "@mui/material";
+import { Grid, Typography, Paper, Box, Link, IconButton, Divider } from "@mui/material";
 import CircleRoundedIcon from "@mui/icons-material/CircleRounded";
 import bookingImage from "@assets/images/booking-bg.png";
 import waitlistImage from "@assets/images/waitlist-bg.png";
@@ -55,52 +55,39 @@ const BorderLinearProgressPink = styled(LinearProgress)(({ theme }) => ({
   }
 }));
 const Home = () => {
-
   const dispatch = useDispatch();
 
   useEffect(() => {
-
-    if (localStorage.getItem("app_meta") === null) {
-
-      dispatch(masterList())
-
-        .unwrap()
-
-        .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
-
-        })
-
-        .catch((err) => {
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: constants.error,
-              type: "error"
-            })
-          );
-        });
-
-    }
+    dispatch(masterList())
+      .unwrap()
+      .then((response) => {
+        localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
+      });
     dispatch(masterLocationList())
-
       .unwrap()
 
       .then((response) => {
-        localStorage.setItem("app_meta_location", JSON.stringify(response));
-
+        localStorage.setItem("app_meta_location", JSON.stringify(response.data));
       })
 
       .catch((err) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: constants.error,
+            message: err,
             type: "error"
           })
         );
       });
-
   }, []);
   return (
     <Grid container spacing={4}>
@@ -234,14 +221,14 @@ const Home = () => {
             </IconButton>
             New appointment request from<b>Isabella Smith</b>
           </Typography>
-          <hr></hr>
+          <Divider></Divider>
           <Typography variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
             <IconButton edge="start">
               <CircleRoundedIcon sx={{ mr: 1, color: "#EF4770", fontSize: "5px" }} />
             </IconButton>
             Submit Monthly Report{" "}
           </Typography>
-          <hr></hr>
+          <Divider></Divider>
           <Typography variant="body2" sx={{ color: (theme) => theme.palette.secondary.main }}>
             <IconButton edge="start">
               <CircleRoundedIcon sx={{ mr: 1, color: "#FFBF45", fontSize: "5px" }} />

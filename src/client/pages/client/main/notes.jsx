@@ -1,16 +1,14 @@
 import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography } from "@mui/material";
 import React, { lazy, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import ClientStyles from "../ClientStyleConstants";
 import JEditor from "@components/RichEditor/JEditor";
-import ServiceStyles from "../ClientStyleConstants";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
 const Notes = () => {
-  const onEditorChange = () =>{
-    
-  }
+  const onEditorChange = () => {};
   const save = (data) => {};
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const myTheme = createTheme({});
@@ -19,50 +17,50 @@ const Notes = () => {
   };
   return (
     <>
-      <Box sx={ServiceStyles().noteButtonSection}>
-        <Button autoFocus sx={ServiceStyles().noteButton} onClick={() => handleDialogOpen()}>
+      <Box sx={ClientStyles().noteButtonSection}>
+        <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
           + Add Notes
         </Button>
       </Box>
       <Grid container spacing={2}>
         <Grid item lg={4}>
-          <Paper variant="outlined" sx={ServiceStyles().notesPaper}>
-            <List sx={ServiceStyles().rolesList}>
+          <Paper variant="outlined" sx={ClientStyles().notesPaper}>
+            <List sx={ClientStyles().rolesList}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
-                <ListItemButton sx={ServiceStyles().listButtonStyle}>
+                <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
-                    <Typography sx={ServiceStyles().notesListTitle}>Recent Surgeries</Typography>
-                    <Typography sx={ServiceStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+                    <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
+                    <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
                 </ListItemButton>
               </ListItem>
             </List>
-            <List sx={ServiceStyles().rolesList}>
+            <List sx={ClientStyles().rolesList}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
-                <ListItemButton sx={ServiceStyles().listButtonStyle}>
+                <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
-                    <Typography sx={ServiceStyles().notesListTitle}>Recent Surgeries</Typography>
-                    <Typography sx={ServiceStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+                    <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
+                    <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
                 </ListItemButton>
               </ListItem>
             </List>
-            <List sx={ServiceStyles().rolesList}>
+            <List sx={ClientStyles().rolesList}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
-                <ListItemButton sx={ServiceStyles().listButtonStyle}>
+                <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
-                    <Typography sx={ServiceStyles().notesListTitle}>Recent Surgeries</Typography>
-                    <Typography sx={ServiceStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+                    <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
+                    <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
                 </ListItemButton>
               </ListItem>
             </List>
-            <List sx={ServiceStyles().rolesList}>
+            <List sx={ClientStyles().rolesList}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
-                <ListItemButton sx={ServiceStyles().listButtonStyle}>
+                <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
-                    <Typography sx={ServiceStyles().notesListTitle}>Recent Surgeries</Typography>
-                    <Typography sx={ServiceStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+                    <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
+                    <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
                 </ListItemButton>
               </ListItem>
@@ -70,12 +68,12 @@ const Notes = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
-          <Paper variant="outlined" sx={ServiceStyles().notesPaper}>
-            <Box sx={ServiceStyles().notesView}>
-              <Typography sx={ServiceStyles().notesListTitle}>Medical Notes</Typography>
-              <Typography sx={ServiceStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+          <Paper variant="outlined" sx={ClientStyles().notesPaper}>
+            <Box sx={ClientStyles().notesView}>
+              <Typography sx={ClientStyles().notesListTitle}>Medical Notes</Typography>
+              <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
             </Box>
-            <Box sx={ServiceStyles().notesData}>
+            <Box sx={ClientStyles().notesData}>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
               dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
               ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet,
@@ -83,7 +81,7 @@ const Notes = () => {
               minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
               irure dolor in reprehenderit in voluptate
             </Box>
-              <JEditor value={""} onChange={() => onEditorChange} />
+            <JEditor value={""} onChange={() => onEditorChange} />
           </Paper>
         </Grid>
       </Grid>

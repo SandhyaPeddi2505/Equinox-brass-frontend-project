@@ -1,13 +1,14 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, REDUX_KEYS, successMessage } from "@config/app-config";
-import { Box, Checkbox, Chip, TextField } from "@mui/material";
+import { Box, Checkbox, Chip, Stack, TextField } from "@mui/material";
+import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
-import AttachMoneyIcon from "@mui/icons-material/Search";
 import { Button } from "@mui/material";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DisabledByDefaultRounded } from "@mui/icons-material";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
@@ -253,7 +254,7 @@ const Users = () => {
       headerAlign: "left",
       align: "left",
       headerName: locales[language].ACTIONS,
-      width: 120,
+
       renderCell: (params) => {
         return (
           <Box>
@@ -345,45 +346,41 @@ const Users = () => {
   };
   return (
     <>
-      <Box display="flex" sx={{ justifyContent: "space-between" }}>
+      <Box sx={UserStyles().subHeaderBox}>
         <TextField
+          flex={5}
           size="small"
-          sx={{ mb: 2, mt: 4, width: "299px" }}
-          label="Search"
+          sx={UserStyles().subHeaderTextField}
+          label="Search employee ID, Name, email, etc."
           onChange={searchValue}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <AttachMoneyIcon />
+                <Search />
               </InputAdornment>
             )
           }}
         />
-        <Button
-          sx={
-            !showInactiveUsers
-              ? {
-                  backgroundColor: (theme) => theme.palette.button.active,
-                  color: (theme) => theme.palette.dark.main,
-                  height: "80%",
-                  mt: 5,
-                  padding: 1,
-                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
-                }
-              : {
-                  border: 1,
-                  borderColor: (theme) => theme.palette.primary.main,
-                  height: "80%",
-                  mt: 5,
-                  padding: 1,
-                  "&:hover": { bgcolor: "transparent", cursor: "pointer" }
-                }
-          }
-          onClick={setShowInactive}
-        >
-          {locales[language].SHOW_INACTIVE_USERS}
-        </Button>
+        <Box flex={1} sx={UserStyles().subHeaderButtonBox}>
+          <Button
+            sx={!showInactiveUsers ? UserStyles().inActiveUsersButton : UserStyles().activeUsersButton}
+            onClick={setShowInactive}
+          >
+            {locales[language].SHOW_INACTIVE_USERS}
+          </Button>
+          <Button
+            flex={1}
+            id="basic-button"
+            size="medium"
+            aria-haspopup="true"
+            sx={CommonStyleConstants().filterButton}
+          >
+            <Tune sx={UserStyles().tuneIcon} /> {locales[language].FILTER}
+            <KeyboardArrowDown sx={UserStyles().KeyboardArrowDown} />
+          </Button>
+        </Box>
       </Box>
+
       <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
       <AddNewUserDialog
         data={rowRecord}
@@ -395,8 +392,8 @@ const Users = () => {
       />
       <ConfirmDialog
         open={isDeleteOpen}
+        btnTxt="yes"
         onClose={closeDialog}
-        btnTxt="Yes"
         onSave={() => deleteUserRecord(rowRecord.userId)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

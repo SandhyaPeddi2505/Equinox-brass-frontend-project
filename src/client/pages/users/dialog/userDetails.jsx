@@ -1,25 +1,19 @@
-import React, {useState, useEffect} from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  Grid
-} from "@mui/material";
-
+import React, { useState, useEffect } from "react";
+import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations";
-import "./detailsDialog.scss"
+import "./detailsDialog.scss";
+import UserStyles from "./userStyleConstants";
 
 export default function UserEditDialog(props) {
-
-  const [userInfo, setUserInfo]=useState(()=>{
-    const initialState=props?.data // This data should contain location information as well
+  const [userInfo, setUserInfo] = useState(() => {
+    const initialState = props?.data;
     return initialState;
   });
 
-  useEffect(()=>{
-    setUserInfo(props?.data)
-  })
+  useEffect(() => {
+    setUserInfo(props?.data);
+  });
 
   const handleClose = () => {
     const { onClose } = props;
@@ -29,28 +23,17 @@ export default function UserEditDialog(props) {
   const [isLoading, setLoading] = useState(false);
   return (
     <div>
-      <Dialog fullWidth
-        maxWidth="lg" 
-        open={props?.open} 
-        onClose={handleClose} 
-        isLoading={isLoading}
-        aria-labelledby="responsive-dialog-title">
-        <Grid container spacing={2}>
-          <UserHeaderInfo data={props?.data}></UserHeaderInfo>
-        </Grid>
-        <hr></hr>
-        <UserLocations 
-          locations={userInfo?.locations} 
-          userInfo={userInfo} 
-          setLoading={setLoading} 
-          onClose={handleClose}
-          />
-        <DialogActions>
-          <Button autoFocus onClick={handleClose}>
-            Close
-          </Button>
-        </DialogActions>
+      <Dialog
+        fullWidth
+        maxWidth="lg"
+        open={props?.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <UserHeaderInfo data={props?.data}></UserHeaderInfo>
+        <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
+        <UserLocations locations={userInfo?.locations}></UserLocations>
       </Dialog>
     </div>
-  )
+  );
 }

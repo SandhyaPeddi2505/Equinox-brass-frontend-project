@@ -1,14 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
-import { MASTER,MASTERDEFAULTLOCATIONS } from "@config/api-config";
+import { MASTER } from "@config/api-config";
 
 const initialState = {
   loading: false,
   error: "",
   success: "",
   data: [],
-  locationList:[]
+  locationList: []
 };
 
 // Master reducers
@@ -25,7 +25,7 @@ export const masterSlice = createSlice({
       state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
-      state. locationList = [];
+      state.locationList = [];
     }
   },
   extraReducers: (builder) => {
@@ -37,7 +37,7 @@ export const masterSlice = createSlice({
     });
     builder.addCase(masterList.fulfilled, (state, action) => {
       state.loading = false;
-      state.success = "success";
+      state.success = action.payload.status;
       state.data = action.payload;
       state.error = "";
     });
@@ -55,8 +55,8 @@ export const masterSlice = createSlice({
     });
     builder.addCase(masterLocationList.fulfilled, (state, action) => {
       state.loading = false;
-      state.success = "success";
-      state.locationList = action.payload;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
       state.error = "";
     });
     builder.addCase(masterLocationList.rejected, (state, action) => {
@@ -74,7 +74,7 @@ export const masterList = createAsyncThunk("masterList", (data) => {
   });
 });
 export const masterLocationList = createAsyncThunk("masterLocationList", (data) => {
-  return apiCall({ url: MASTERDEFAULTLOCATIONS.masterLocationList(), method: "GET", data }).then((response) => {
+  return apiCall({ url: MASTER.masterLocationList(), method: "GET", data }).then((response) => {
     return response;
   });
 });

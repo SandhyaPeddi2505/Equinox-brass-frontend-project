@@ -1,13 +1,15 @@
 // import packages
-import React, { lazy, useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+
 import { Box, useTheme } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { pageNotFound, rootPath } from "@routes/routePaths";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
+
 import { InteractionStatus } from "@azure/msal-browser";
 import { getCachedUser } from "@config/msal-auth";
+import { useLocation } from "react-router-dom";
 
 // import route paths
-import { pageNotFound, rootPath } from "@routes/routePaths";
 
 // import components
 const Header = lazy(() => import("@components/layout/header"));
@@ -61,7 +63,6 @@ export default function BaseLayout({ children }) {
             flexGrow: 1,
             height: "100vh",
             backgroundColor: (theme) => theme.palette.background.default,
-            paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
             overflowY: "auto"
           }}
         >
@@ -76,9 +77,12 @@ export default function BaseLayout({ children }) {
             <>
               <Box
                 sx={{
+                  marginTop: "26px",
                   p: 2,
                   height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
-                  backgroundColor: (theme) => theme.palette.background.default
+                  backgroundColor: (theme) => theme.palette.background.default,
+                  paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
+                  paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
                 }}
               >
                 {children}

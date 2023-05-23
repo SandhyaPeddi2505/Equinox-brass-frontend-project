@@ -8,6 +8,7 @@ import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
+import { styleData } from "./locationsStyles";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -21,13 +22,12 @@ const Locations = () => {
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]);
+  const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data;
 
   useEffect(() => {
-    return () => {
-      dispatch(locationsList());
-    };
+    dispatch(locationsList());
   }, []);
+
 
   // SETTING UP HEADER BUTTON
   useEffect(() => {
@@ -36,16 +36,18 @@ const Locations = () => {
     emitter.setHeaderButtonAttr(btnAttr);
   }, [language]);
 
-  const [isOpen, setOpen] = useState(false);
+  const [isOpenAddLocation, setOpenAddLocation] = useState(false);
   const [isEditOpen, setEditOpen] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
+
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
+  const [rowRecord, setRowRecord] = useState({});
 
   const handleDialogCreateOpen = () => {
-    setOpen(!isOpen);
+    setOpenAddLocation(!isOpenAddLocation);
   };
   const handleAlertDeleteOpen = () => {
     setDeleteOpen(!isDeleteOpen);
@@ -66,13 +68,12 @@ const Locations = () => {
         handleAlertDeleteOpen();
     }
   };
-
-  // TO CLICK ANY CELL TO OPEN DETAILS
-  const handleCellClick = (rowData) => {
-    handleDialogDetailOpen();
-    setLocationRowRecord(rowData);
+  const viewDetails = (event) => {
+    if (event.field !== "actions") {
+      setRowRecord(event.row);
+      setDetailOpen(true);
+    }
   };
-
   // SEARCH LOCATION
   const searchValue = (event) => {
     const searchVal = event.target.value;
@@ -102,31 +103,31 @@ const Locations = () => {
   const columns = [
     {
       field: "name",
-      headerName: locales[language].LOCATION,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
-      field: "phone",
-      headerName: locales[language].PHONE_NUMBER,
+      field: "phoneNumber",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].PHONE_NUMBER}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
-      field: "address1",
-      headerName: locales[language].ADDRESS_LINE1,
+      field: "addressLine1",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ADDRESS_LINE1}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
-      field: "code",
-      headerName: "Location Code",
+      field: "locationCode",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].LOCATION_CODE}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -134,7 +135,7 @@ const Locations = () => {
     },
     {
       field: "zip",
-      headerName: locales[language].ZIP,
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ZIP}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -144,7 +145,7 @@ const Locations = () => {
       field: "actions",
       headerAlign: "center",
       align: "center",
-      headerName: "Actions",
+      renderHeader: () => <Box sx={styleData.tableHead}>{locales[language].ACTIONS}</Box>,
       width: 120,
       renderCell: (params) => {
         return (
@@ -195,7 +196,7 @@ const Locations = () => {
           size="small"
           placeholder="Search"
           sx={{ mb: 2, mt: 4, width: "300px", height: "38px" }}
-          label={locales[language].SEARCH}
+          label={"Search Location"}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
@@ -208,17 +209,12 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table
-            labelRowsPerPage={"Per"}
-            handleCellClick={handleCellClick}
-            rows={locationsTableList()}
-            columns={columns}
-          />
+          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
-      <AddLocation isOpen={isOpen} onClose={handleDialogCreateOpen} />
+      <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} />
       <EditLocation isOpen={isEditOpen} onClose={handleDialogEditOpen} data={locationRowRecord} />
-      <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={locationRowRecord} />
+      <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={rowRecord} />
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}

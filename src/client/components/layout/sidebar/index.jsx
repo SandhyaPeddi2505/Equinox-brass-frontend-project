@@ -3,13 +3,13 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Drawer, Box, Toolbar, Divider, List, ListItem, ListItemButton } from "@mui/material";
+import SidebarStyleConstants from "../sidebar/sidebarStyleConstants";
 import dashboardIcon from "@assets/images/svg/dashboard-icon-grey.svg";
 import schedulerIcon from "@assets/images/svg/scheduler-icon-grey.svg";
 import servicesIcon from "@assets/images/svg/services-icon-grey.svg";
 import equipmentIcon from "@assets/images/svg/equipment-icon-grey.svg";
 
 import dtLogo from "@assets/images/dt-gradient-logo.png";
-
 // import redux actions
 import { fetchUserPermissions } from "@redux/slices/permissions";
 
@@ -62,28 +62,35 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
           </ListItem>
         </List>
         <List>
-          <ListItem sx={{ justifyContent: "center", color: (theme) => theme.palette.header.contrastText }}>
+          <ListItem
+            sx={{
+              justifyContent: "center",
+              color: (theme) => theme.palette.header.contrastText,
+              fontWeight: "500",
+              fontSize: "15px"
+            }}
+          >
             MENU
           </ListItem>
         </List>
         <List>
-          <ListItem sx={{ paddingTop: "26px", paddingBottom: "26px" }}>
-            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
               <img src={dashboardIcon} alt="dashboard-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
-          <ListItem sx={{ paddingTop: "26px", paddingBottom: "26px" }}>
-            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
               <img src={schedulerIcon} alt="scheduler-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
-          <ListItem sx={{ paddingTop: "26px", paddingBottom: "26px" }}>
-            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
               <img src={servicesIcon} alt="services-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
-          <ListItem sx={{ paddingTop: "26px", paddingBottom: "26px" }}>
-            <ListItemButton sx={{ justifyContent: "center", p: 0 }}>
+          <ListItem sx={{ p: 0 }}>
+            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
               <img src={equipmentIcon} alt="equipment-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm, Controller } from "react-hook-form";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
@@ -61,19 +62,32 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   };
   const onSubmit = (data) => {
     setLoading(true);
+    // const payload = {
+    //   employeeId,
+    //   locationId,
+    //   avaiablity: {
+    //     fromDate: data.fromDate,
+    //     toDate: data.toDate,
+    //     isDayOff: data.isDayOff,
+    //     note: data.note,
+    //     timeSlots: {
+    //       start: data.startTime,
+    //       end: data.endTime
+    //     }
+    //   }
+    // };
     const payload = {
-      employeeId,
-      locationId,
-      avaiablity: {
-        fromDate: data.fromDate,
-        toDate: data.toDate,
-        isDayOff: data.isDayOff,
-        note: data.note,
-        timeSlots: {
-          start: data.startTime,
-          end: data.endTime
+      customWorkingHours: [
+        {
+          employeeId,
+          locationId,
+          effectiveStartDate: data.fromDate,
+          effectiveEndDate: data.toDate,
+          startTime: data.startTime,
+          endTime: data.endTime,
+          note: data.note
         }
-      }
+      ]
     };
     dispatch(createAvaiablity(payload))
       .unwrap()
@@ -226,33 +240,25 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
               <Box sx={styleData.availabilityStyles}>
-                <TextFieldInput type={"text"} id={"note"} label={"Comments"} control={control} />
+                <TextFieldInput type={"text"} id={"note"} label={locales[language].NOTES} control={control} />
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>
               <Button
                 sx={{
-                  borderColor: (theme) => theme.palette.button.main,
                   color: (theme) => theme.palette.button.main,
+                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
                   border: 1,
-                  marginBottom: "12px",
-                  marginRight: "8px"
+                  padding: "8px 28px",
+                  borderColor: (theme) => theme.palette.button.main,
+                  textTransform: "capitalize",
+                  mr: 1
                 }}
                 onClick={() => setCustomCreateView(false)}
               >
                 {locales[language].CANCEL}
               </Button>
-              <Button
-                sx={{
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  "&:hover": {
-                    bgcolor: (theme) => theme.palette.button.main
-                  },
-                  marginBottom: "12px"
-                }}
-                onClick={handleSubmit(onSubmit)}
-              >
+              <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
                 {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].SAVE}
               </Button>
             </Box>

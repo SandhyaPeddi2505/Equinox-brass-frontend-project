@@ -69,7 +69,8 @@ export const styleData = {
     alignItems: "center",
     size: "12px",
     marginTop: "5px",
-    color: (theme) => theme.palette.header.groupText
+    color: (theme) => theme.palette.header.groupText,
+    height: "16px"
   },
   checkBoxListTitle: {
     fontWeight: "700",
@@ -82,20 +83,17 @@ export const styleData = {
     height: "55px",
     marginRight: "10px"
   },
-  listStyle: { marginLeft: "8px", width: "320px" },
+  listStyle: {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
+  },
   listItem: {
     borderColor: (theme) => theme.palette.button.main,
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main
   },
-  listItemButton: {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
-    "&:hover": {
-      cursor: "pointer",
-      color: (theme) => theme.palette.dark.main,
-      backgroundColor: "transparent"
-    }
-  },
+
   profileTabBox: {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     boxSizing: "border-box",
@@ -103,14 +101,14 @@ export const styleData = {
     border: "1px solid",
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px",
-    marginBottom: "15px"
+    marginBottom: "26px"
   },
   startTime: {
-    width: 140,
+    width: "140px",
     marginRight: "12px"
   },
   endTime: {
-    width: 140,
+    width: "140px",
     marginRight: "12px",
     "& .MuiFormHelperText-root": {
       textAlign: "right",
@@ -141,5 +139,33 @@ export const styleData = {
     "& .MuiBadge-anchorOriginBottomRightCircular": {
       right: "19px"
     }
+  },
+  arrowIcon: { marginLeft: "30px", marginTop: "30px", color: (theme) => theme.palette.button.main },
+  profileBox: { display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" },
+  listHeaderBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    margin: "24px"
+  },
+  listTypography: {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700"
+  },
+  listBadge: { color: (theme) => theme.palette.secondary.grey, fontWeight: "400", fontSize: "12px" },
+  textfieldBox: {
+    display: "flex",
+    justifyContent: "space-between",
+    marginLeft: "24px",
+    marginRight: "24px",
+    marginBottom: "16px"
+  },
+  listPaper: {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
   }
 };

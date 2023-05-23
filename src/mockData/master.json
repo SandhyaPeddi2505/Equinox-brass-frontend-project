@@ -58,17 +58,17 @@
           "cities": {
             "6": {
               "cityId": 6,
-              "name": "AAA",
+              "name": "Abu Dhabi",
               "stateId": 3
             },
             "7": {
               "cityId": 7,
-              "name": "BBB",
+              "name": "Al Ain",
               "stateId": 3
             },
             "8": {
               "cityId": 8,
-              "name": "CCC",
+              "name": "Ajman",
               "stateId": 3
             }
           }
@@ -104,5 +104,19 @@
         }
       }
     }
-  }
+  },
+  "locations": [
+    {
+      "id": 1,
+      "name": "Club Greenwich"
+    },
+    {
+      "id": 2,
+      "name": "Club Dubai"
+    },
+    {
+      "id": 3,
+      "name": "Club Kolhapur"
+    }
+  ]
 }

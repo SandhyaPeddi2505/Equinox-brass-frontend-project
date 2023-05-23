@@ -1,11 +1,13 @@
-import React from "react";
-import { Grid, DialogContent, TextField, DialogActions, Button } from "@mui/material";
+import { Button, DialogActions, DialogContent, Grid, TextField, Typography, Divider } from "@mui/material";
+import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+
 import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
-import { useSelector } from "react-redux";
-import { locales } from "@translations";
+import React from "react";
 import UserStyles from "../dialog/userStyleConstants";
-import { genders, REGEX, errorMessage, successMessage } from "@config/app-config";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+
 const addNewUserForm = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -13,8 +15,12 @@ const addNewUserForm = (props) => {
   const onError = (data) => {};
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
-      <DialogContent>
-        <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
+      <DialogContent sx={UserStyles().backGroundColorTheme}>
+        <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
+          Create new User
+        </Typography>
+        <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+        <Grid container spacing={3} sx={{ pl: 0.2, pb: 15 }}>
           <Grid item lg={6}>
             <Controller
               name="firstName"
@@ -29,7 +35,7 @@ const addNewUserForm = (props) => {
                   label={locales[language].FIRST_NAME}
                   variant="outlined"
                   fullWidth
-                  margin="normal"
+                  sx={{ mb: 1 }}
                   error={!!errors.firstName}
                   helperText={errors.firstName ? errors.firstName.message : null}
                 />
@@ -50,7 +56,6 @@ const addNewUserForm = (props) => {
                   label={locales[language].MIDDLE_NAME}
                   variant="outlined"
                   fullWidth
-                  margin="normal"
                   error={!!errors.middleName}
                   helperText={errors.middleName ? errors.middleName.message : null}
                 />
@@ -71,7 +76,7 @@ const addNewUserForm = (props) => {
                   label={locales[language].LAST_NAME}
                   variant="outlined"
                   fullWidth
-                  margin="normal"
+                  sx={{ mb: 1 }}
                   error={!!errors.lastName}
                   helperText={errors.lastName ? errors.lastName.message : null}
                 />
@@ -93,7 +98,6 @@ const addNewUserForm = (props) => {
                   label={locales[language].EMAIL}
                   variant="outlined"
                   fullWidth
-                  margin="normal"
                   error={!!errors.email}
                   helperText={errors.email ? errors.email.message : null}
                 />
@@ -115,38 +119,9 @@ const addNewUserForm = (props) => {
                   label={locales[language].PHONE_NUMBER}
                   variant="outlined"
                   fullWidth
-                  margin="normal"
                   error={!!errors.mobileNo}
                   helperText={errors.mobileNo ? errors.mobileNo.message : null}
                 />
-              )}
-            />
-          </Grid>
-          <Grid item lg={6}>
-            <Controller
-              name="gender"
-              control={control}
-              rules={{
-                required: errorMessage.Required
-              }}
-              defaultValue=""
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  id="outlined-select-currency"
-                  sx={{ minWidth: "100%", mt: 2 }}
-                  select
-                  error={!!errors.gender}
-                  label={locales[language].GENDER}
-                  helperText={errors.gender ? errors.gender.message : null}
-                >
-                  {genders &&
-                    genders.map((option) => (
-                      <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                </TextField>
               )}
             />
           </Grid>

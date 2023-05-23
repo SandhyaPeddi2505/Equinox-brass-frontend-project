@@ -8,12 +8,18 @@ const ServiceStyles = () => {
     backgroundColor,
     height: "100%",
     maxHeight: "100vh",
-    overflowY: "auto",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between"
+    overflowY: "auto"
   };
-
+  const profileTitle = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#84858F"
+  };
+  const profileContent = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
   const parentBoxList = {
     width: "30%",
     marginRight: "24px"
@@ -25,21 +31,19 @@ const ServiceStyles = () => {
   };
 
   const listItemParentBox = {
-    display: "flex",
-    justifyContent: "space-between",
-    paddingBottom: "12px",
-    padding: (theme) => theme.spacing(1, 4)
+    marginLeft: "24px",
+    marginRight: "24px",
+    marginBottom: "16px"
   };
 
-  const listHeaderTypograph = {
-    color,
-    fontWeight: "bold",
-    paddingLeft: "12px"
-  };
+  const listHeaderBox = { display: "flex", justifyContent: "space-between", margin: "24px" };
+
+  const listHeaderTypograph = { color: (theme) => theme.palette.header.contrastText, fontWeight: "700" };
 
   const serviceListHeaderCountBadge = {
-    color,
-    marginRight: "12px"
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+    fontSize: "12px"
   };
 
   const serviceAutoComplete = {
@@ -50,10 +54,9 @@ const ServiceStyles = () => {
   };
 
   const serviceList = {
-    justifyContent: "space-around",
     bgcolor: (theme) => theme.palette.background.default,
-    height: "100%",
-    overflow: "auto"
+    paddingTop: "0px",
+    paddingBottom: "0px"
   };
 
   const serviceListItem = {
@@ -68,14 +71,16 @@ const ServiceStyles = () => {
       height: "1px",
       width: "90%",
       borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-      margin: "auto"
+      marginLeft: "24px"
     }
   };
 
   const listItemButton = {
+    paddingLeft: "26px",
     "&:hover": {
-      bgcolor: "transparent",
-      cursor: "pointer"
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
     }
   };
 
@@ -86,11 +91,13 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "90%",
+    width: "88%",
+
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
-    marginTop: "10px",
-    marginBottom: "10px"
+    marginLeft: "24px",
+    marginTop: "200px",
+    textTransform: "capitalize"
   };
 
   const selectedServiceListItemButton = {
@@ -109,9 +116,15 @@ const ServiceStyles = () => {
     paddingTop: "0",
     paddingBottom: "0"
   };
-
+  const stepperTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    marginBottom: "8px"
+  };
   return {
     servicePaper,
+    stepperTitle,
     listItemParentBox,
     listHeaderTypograph,
     serviceListHeaderCountBadge,
@@ -124,7 +137,10 @@ const ServiceStyles = () => {
     parentBoxMeta,
     selectedServiceListItemButton,
     tabStyle,
-    serviceGroupTab
+    serviceGroupTab,
+    profileTitle,
+    profileContent,
+    listHeaderBox
   };
 };
 

@@ -18,19 +18,28 @@ const CommonStyleConstants = () => {
   };
 
   const stepperButtonsRight = {
-    position: "absolute",
-    bottom: 32,
-    right: 32,
-    Button: {
-      bgcolor: (theme) => theme.palette.button.main,
-      color: (theme) => theme.palette.button.contrastText,
-      "&:hover": {
-        bgcolor: (theme) => theme.palette.button.main
-      },
-      m: 1
-    }
+    textAlign: "right",
+    marginRight: "30px",
+    marginBottom: "24px"
   };
-
+  const proceedButtons = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 1
+  };
+  const backButtons = {
+    color: (theme) => theme.palette.button.main,
+    bgackgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 28px",
+    borderColor: (theme) => theme.palette.button.main,
+    textTransform: "capitalize"
+  };
   const saveChangesButtonDiv = {
     justifyContent: "flex-end",
     position: "sticky",
@@ -40,21 +49,27 @@ const CommonStyleConstants = () => {
   };
 
   const saveChangesButton = {
-    borderColor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.main,
-    border: 1
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
   };
 
   const cancelButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
-    border: 1
+    border: 1,
+    m: 1
   };
 
   const stepperBox = {
     m: 2,
     border: "1px solid rgba(0, 0, 0, 0.04)",
-    minWidth: 660
+    minWidth: 660,
+    backgroundColor: (theme) => theme.palette.primary.contrastText
   };
 
   const filterButton = {
@@ -87,8 +102,20 @@ const CommonStyleConstants = () => {
     border: 1,
     borderColor: (theme) => theme.palette.chip.main,
     color: (theme) => theme.palette.chip.contrastText,
-    bgcolor: (theme) => theme.palette.chip.background
+    bgcolor: (theme) => theme.palette.primary.contrastText,
+    "&:hover": {
+      backgroundColor: (theme) => theme.palette.primary.contrastText
+    }
   };
+  const assignedText = {
+    fontWeight: "700",
+    fontSize: "14px",
+    mt: 6,
+    mb: 2,
+    color: (theme) => theme.palette.header.titleColor
+  };
+
+  const stepperContentBox = { border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 };
 
   return {
     gridContainer,
@@ -105,7 +132,10 @@ const CommonStyleConstants = () => {
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,
-    chipAssignButton
+    chipAssignButton,
+    backButtons,
+    proceedButtons,
+    assignedText
   };
 };
 

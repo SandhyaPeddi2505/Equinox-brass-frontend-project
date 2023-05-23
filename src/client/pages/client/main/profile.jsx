@@ -11,7 +11,8 @@ import { locales } from "@translations";
 
 import ClientStyles from "../ClientStyleConstants";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import visaIcon from "@assets/images/visa.svg";
+import React from "react";
+import visaIcon from "@assets/images/svg/visa.svg";
 
 export default function profile() {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -29,10 +30,8 @@ export default function profile() {
     control,
     reset,
     formState: { errors }
-  } = useForm({
-  });
-  const onSubmit = (data) => {
-  }
+  } = useForm({});
+  const onSubmit = (data) => {};
   const onError = (data) => {};
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
@@ -40,7 +39,7 @@ export default function profile() {
   const personalDetails = detailsData.personalDetails;
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "0px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
         <IconButton color="secondary" aria-label="edit">
           <EditOutlinedIcon />
