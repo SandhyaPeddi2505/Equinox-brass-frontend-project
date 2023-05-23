@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { Divider, Button, Box } from "@mui/material";
+import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
 import moment from "moment";
@@ -15,6 +15,10 @@ import flatten from "lodash.flatten";
 import "./react-big-calendar.css";
 import { locales } from "@translations";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
+import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
+import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
+import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -207,16 +211,21 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       });
   };
   const eventStyleGetter = (event, start, end, isSelected) => {
-    let backgroundColor = "#8C71DF";
+    let backgroundColor = "#BAAAEC";
+    let color = "#232429";
     if (event.locationId !== selectedLocationId) {
-      backgroundColor = "#CCC";
+      backgroundColor = "#F0F0F0";
+      color = "rgba(132, 133, 143, 0.8)";
     }
     const style = {
       backgroundColor,
-      borderRadius: "0px",
-      color: "black",
+      color,
       border: "0px",
-      display: "block"
+      display: "block",
+      borderRadius: "4px",
+      fontWeight: "600",
+      fontSize: "10px",
+      padding: "10px 8px"
     };
     return {
       style
@@ -225,17 +234,44 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "row-reverse", marginBottom: "12px" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: "12px",
+          paddingLeft: "0px",
+          paddingRight: "0px"
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between"
+          }}
+        >
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429", marginRight: "8px" }}>
+            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
+            Current Location
+          </Typography>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429" }}>
+            {" "}
+            <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
+            Different Location
+          </Typography>
+        </Box>
         <Button
           type="submit"
           sx={{
+            bgackgroundColor: "#F5F6FA",
+            padding: "8px 28px",
+            textTransform: "capitalize",
             border: 1,
             borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
             color: (theme) => theme.palette.button.main
           }}
           onClick={() => handleSlotVisibility(allLocationRecords)}
         >
-          {locales[language].ALL_LOCATIONS}
+          {locales[language].ALL_LOCATIONS} <img src={AllLocationsIcon} style={{ marginLeft: "8px" }} />
         </Button>
       </Box>
       <DragAndDropCalendar
@@ -250,7 +286,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         localizer={localizer}
         startAccessor="start"
         endAccessor="end"
-        style={{ height: 500 }}
+        style={{ height: 475 }}
         toolbar={false}
         step={30}
         formats={formats}
@@ -264,20 +300,26 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         anchorEl={isPopOver}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left"
+          vertical: "center",
+          horizontal: "right"
         }}
+        sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{ p: 2 }}
+          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
         >
+          <img src={EditAction} style={{ marginRight: "8px", height: "12px" }} />
           {locales[language].EDIT}
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-        <Button sx={{ p: 2 }} onClick={() => handleDialogDeleteOpen()}>
+        <Button
+          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          onClick={() => handleDialogDeleteOpen()}
+        >
+          <img src={DeleteAction} style={{ marginRight: "8px" }} />
           {locales[language].DELETE}
         </Button>
       </Popover>

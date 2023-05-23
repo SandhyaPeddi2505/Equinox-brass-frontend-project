@@ -1,6 +1,7 @@
 import React, { lazy, useState, useEffect, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Grid, Button, Autocomplete, TextField, CircularProgress } from "@mui/material";
+import CommonStyleConstants from "../../../../../../../components/CommonStyleConstants";
+import { Box, Grid, Button, Autocomplete, TextField, CircularProgress, Divider } from "@mui/material";
 import { successMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
@@ -122,13 +123,14 @@ const UpdateAvailabilityDialog = ({
   return (
     <DialogPopup
       fullWidth
-      maxWidth="md"
+      maxWidth="sm"
       open={isOpen}
       onClose={handleClose}
       loading={isLoading}
       aria-labelledby="responsive-dialog-title"
       title="Edit Availability"
     >
+      <Divider sx={{ mb: 2 }}></Divider>
       To edit your availability for location {locationName} please select the start time and end time
       <Box component="div" sx={{ mt: 6 }}>
         <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
@@ -176,17 +178,7 @@ const UpdateAvailabilityDialog = ({
           {isLoading ? (
             <CircularProgress color="inherit" size={16} />
           ) : (
-            <Button
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                },
-                marginBottom: "12px"
-              }}
-              onClick={() => onSubmit()}
-            >
+            <Button sx={CommonStyleConstants().saveChangesButton} onClick={() => onSubmit()}>
               Done
             </Button>
           )}
