@@ -17,8 +17,7 @@ export const fetchLocationTax = createAsyncThunk("locationDefultSlice/fetchLocat
 });
 // FOR FETCHING Location Details
 export const fetchLocationDetails = createAsyncThunk("locationDefultSlice/fetchLocationDetails", (payload) => {
-  return apiCall({ url: LOCATION_DETAILS.fetch_location_details(), method: "GET" }).then((response) => {
-    console.log('response',response.data);
+  return apiCall({ url: LOCATION_DETAILS.fetch_location_details(payload), method: "GET" }).then((response) => {
     return response;
   });
 });
