@@ -1,17 +1,20 @@
-import React, { useState, useEffect } from "react";
+import "../index.scss";
+
+import { Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { Button, Container, Dialog, DialogContent, DialogContentText, DialogActions, Typography } from "@mui/material";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import dialogStyle from "../ClientStyleConstants";
+
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
+import ClientStyles from "../ClientStyleConstants";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-import { showSnackBar } from "@redux/slices/global";
-import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
-import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import dialogStyle from "../ClientStyleConstants";
 import { locales } from "@translations";
-import "../index.scss";
+import { showSnackBar } from "@redux/slices/global";
+import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -43,11 +46,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   }, [formInputs, formEditMode]);
 
   const handleSetOperationDialog = (m, msgStr) => {
-    const msg = formEditMode ? locales[language].UPDATED : locales[language].SAVED;
+    const msg = formEditMode ? locales[language].UPDATED : locales[language].ADDED;
 
     setOperationDialog({
       open: true,
-      message: locales[language].CLIENT.concat(
+      message: locales[language].NEW.concat(
         " ",
         locales[language].PREFERENCE,
         " ",
@@ -139,16 +142,16 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       </Dialog>
       <Dialog open={operationDialog.open} loading={isLoading} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
         <DialogContent>
-          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center", marginTop: "30px" }}>
             <img src={successDialogIcon} height="150" />
-            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+            <Typography variant="h6" sx={ClientStyles().operationDialogMsg}>
               {operationDialog.message}
             </Typography>
 
             <Button
               autoFocus
               onClick={() => setOperationDialog(!operationDialog)}
-              sx={CommonStyleConstants().saveChangesButton}
+              sx={ClientStyles().doneSuccessModuleButton}
             >
               {locales[language].DONE}
             </Button>
