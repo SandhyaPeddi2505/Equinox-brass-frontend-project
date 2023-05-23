@@ -18,7 +18,9 @@ const CommonStyleConstants = () => {
   };
 
   const stepperButtonsRight = {
-    textAlign: "right"
+    textAlign: "right",
+    marginRight: "30px",
+    marginBottom: "24px"
   };
   const proceedButtons = {
     bgcolor: (theme) => theme.palette.button.main,

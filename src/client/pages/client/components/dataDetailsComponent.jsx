@@ -20,6 +20,7 @@ const DataDetailsComponent = (props) => {
             <Grid item lg={8} sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}>
               {servicepackage.services.map((data, index) => {
                 return (
+                  // eslint-disable-next-line react/jsx-key
                   <Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
                       <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
