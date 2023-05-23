@@ -50,14 +50,16 @@ deploy:
       skip_cleanup: true
       on:
         branch: develop
+        tags: false
     - provider: script
       script: ENV=stag DEPLOY=1 scripts/ecs_build_and_deploy.sh
       skip_cleanup: true
       on:
-        all_branches: true
-        condition: $TRAVIS_BRANCH =~ ^release\/
+        all_branches: release
+        tags: false
     - provider: script
       script: ENV=prod DEPLOY=1 scripts/ecs_build_and_deploy.sh
       skip_cleanup: true
       on:
         branch: master
+        tags: false

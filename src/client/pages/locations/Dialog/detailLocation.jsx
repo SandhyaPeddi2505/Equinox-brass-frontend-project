@@ -9,6 +9,7 @@ import { styleData } from "../locationsStyles";
 
 const DetailLocation = ({ isOpen, onClose, data }) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
+
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -16,15 +17,16 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
   const [country, setCountry] = useState("");
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
-  const desiredCountryId = data.country;
-  const desiredStateId = data.state;
-  const desiredCityId = data.city;
+  const desiredCountryId = data?.countryId;
+  const desiredStateId = data?.stateId;
+  const desiredCityId = data?.cityId;
   const handleClose = () => {
     onClose();
   };
 
   // Accessing the country name, state name and city name
   useEffect(() => {
+
     if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
       const country = items.countries[desiredCountryId].name;
       setCountry(country);
@@ -69,7 +71,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                   <Typography sx={styleData.detailDataLable} name="code">
                     {locales[language].CODE}
                   </Typography>
-                  <Typography sx={styleData.detailData}>{data?.code ? data.code : "--"}</Typography>
+                  <Typography sx={styleData.detailData}>{data?.locationCode ? data.locationCode : "--"}</Typography>
                 </Grid>
                 <Grid item lg={4}>
                   <Typography sx={styleData.detailDataLable} name="address">
@@ -77,7 +79,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                     {locales[language].ADDRESS_LINE1}
                   </Typography>
                   <Typography sx={({ wordBreak: "break-word" }, styleData.detailData)}>
-                    {data?.address1 ? data.address1 : "--"}
+                    {data?.addressLine1 ? data.addressLine1 : "--"}
                   </Typography>
                 </Grid>
                 <Grid item lg={4}>
@@ -86,7 +88,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                     {locales[language].ADDRESS_LINE2}
                   </Typography>
                   <Typography sx={({ wordBreak: "break-word" }, styleData.detailData)}>
-                    {data?.address2 ? data.address2 : "--"}
+                    {data?.addressLine2 ? data.addressLine2 : "--"}
                   </Typography>
                 </Grid>
                 <Grid item lg={4}>
@@ -111,7 +113,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                   <Typography sx={styleData.detailDataLable} name="phone">
                     {locales[language].PHONE_NUMBER}
                   </Typography>
-                  <Typography sx={styleData.detailData}>{data?.phone ? data.phone : "--"}</Typography>
+                  <Typography sx={styleData.detailData}>{data?.phoneNumber ? data.phoneNumber : "--"}</Typography>
                 </Grid>
                 <Grid item lg={4}>
                   <Typography sx={styleData.detailDataLable} name="zip">

@@ -188,33 +188,33 @@ export const STANDARDAVAILABILITY = {
 };
 
 export const PERMISSIONS = {
-  getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
+  getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/access?applicationId=1`
 };
 
 export const ROLES = {
   getRoleData: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/rolesData/?roleName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    if (data) return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/roles/${data}`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles`;
   },
 
   createRole: () => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   },
 
   deleteRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role/${roleId}`;
   },
 
   updateRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   }
 };
 
 // LOCATIONS MANAGEMENT
 export const LOCATIONS = {
   locationsList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}`;
+    if (data) return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager?name_like=${data}`;
+    else return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   countryList: (data) => {
     if (data) return `${BASE_URL_LOCATION}/countries/${data}`;
@@ -227,13 +227,13 @@ export const LOCATIONS = {
     return `${BASE_URL_LOCATION}/cities`;
   },
   createLocation: () => {
-    return `${BASE_URL_LOCATION}/locationsManagement`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   updateLocation: (id) => {
-    return `${BASE_URL_LOCATION}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   },
   deleteLocation: (id) => {
-    return `${BASE_URL_LOCATION}/locationsManagement/${id}`;
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/${id}`;
   }
 };
 
@@ -330,8 +330,8 @@ export const CLIENT_HISTORY = {
     else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList`;
+    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistory/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/purchaseHistory`;
   }
 };
 
