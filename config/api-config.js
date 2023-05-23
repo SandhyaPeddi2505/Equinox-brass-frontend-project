@@ -188,25 +188,25 @@ export const STANDARDAVAILABILITY = {
 };
 
 export const PERMISSIONS = {
-  getPermissionsData: () => `${BASE_URI_LOCAL_TEST}/permissions`
+  getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/access?applicationId=1`
 };
 
 export const ROLES = {
   getRoleData: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/rolesData/?roleName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    if (data) return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/roles/${data}`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles`;
   },
 
   createRole: () => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   },
 
   deleteRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role/${roleId}`;
   },
 
   updateRole: (roleId) => {
-    return `${BASE_URI_LOCAL_TEST}/rolesData/${roleId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
   }
 };
 
