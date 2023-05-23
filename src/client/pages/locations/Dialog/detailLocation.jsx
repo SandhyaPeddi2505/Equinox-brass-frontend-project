@@ -8,7 +8,9 @@ import { useSelector } from "react-redux";
 import { styleData } from "../locationsStyles";
 
 const DetailLocation = ({ isOpen, onClose, data }) => {
+  console.log("🖖 ~ file: detailLocation.jsx:11 ~ DetailLocation ~ data:", data);
   const items = JSON.parse(localStorage.getItem("app_meta"));
+  console.log("🖖 ~ file: detailLocation.jsx:13 ~ DetailLocation ~ items:", items);
 
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);

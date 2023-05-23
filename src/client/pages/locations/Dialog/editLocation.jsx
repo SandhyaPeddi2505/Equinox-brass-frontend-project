@@ -30,7 +30,6 @@ import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
-  console.log("🖖 ~ file: editLocation.jsx:32 ~ EditLocation ~ data:", data);
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -48,99 +47,6 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   // TO EDIT COUNTRY,STATE AND CITY
   const items = JSON.parse(localStorage.getItem("app_meta"));
-  // const items = {
-  //   countries: {
-  //     1: {
-  //       id: 1,
-  //       code: "IN",
-  //       name: "India",
-  //       states: {
-  //         1: {
-  //           id: 1,
-  //           name: "Maharashtra",
-  //           cities: {
-  //             1: {
-  //               id: 1,
-  //               name: "Mumbai"
-  //             },
-  //             2: {
-  //               id: 2,
-  //               name: "Pune"
-  //             },
-  //             3: {
-  //               id: 3,
-  //               name: "Kolhapur"
-  //             }
-  //           }
-  //         },
-  //         2: {
-  //           id: 2,
-  //           name: "Karnataka",
-  //           cities: {
-  //             4: {
-  //               id: 4,
-  //               name: "Bangalore"
-  //             },
-  //             5: {
-  //               id: 5,
-  //               name: "Belgaum"
-  //             }
-  //           }
-  //         }
-  //       }
-  //     },
-  //     2: {
-  //       id: 2,
-  //       code: "UAE",
-  //       name: "United Arab Emirates",
-  //       states: {
-  //         3: {
-  //           id: 3,
-  //           name: "Dubai",
-  //           cities: {
-  //             6: {
-  //               id: 6,
-  //               name: "Abu Dhabi"
-  //             },
-  //             7: {
-  //               id: 7,
-  //               name: "Al Ain"
-  //             },
-  //             8: {
-  //               id: 8,
-  //               name: "Ajman"
-  //             }
-  //           }
-  //         }
-  //       }
-  //     },
-  //     3: {
-  //       id: 3,
-  //       code: "US",
-  //       name: "United States",
-  //       states: {
-  //         4: {
-  //           id: 4,
-  //           name: "Florida",
-  //           cities: {
-  //             9: {
-  //               id: 9,
-  //               name: "Miami"
-  //             },
-  //             10: {
-  //               id: 10,
-  //               name: "Orlando"
-  //             },
-  //             11: {
-  //               id: 11,
-  //               name: "Tampa"
-  //             }
-  //           }
-  //         }
-  //       }
-  //     }
-  //   }
-  // };
 
   useEffect(() => {
     handleCountryChange({ target: { value: data.countryId } });
@@ -156,7 +62,6 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   // TO EDIT COUNTRY,STATE AND CITY
   const handleCountryChange = (event) => {
-    console.log("🖖 ~ file: editLocation.jsx:157 ~ handleCountryChange ~ event:", event);
     setCountryId(event.target.value);
     const selectedCountry = items.countries[event.target.value];
     if (selectedCountry) {
@@ -221,19 +126,14 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   // TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
     setSubmitInProgress(true);
-    console.log("dATA");
     data.notes = muiInput;
     data.basePrice = 10;
     data.modifiedBy = "user";
     data.isActive = true;
-    // setLoading(true);
-    // console.log("Asdfg")
-    // dispatch(updateLocation(data))
-    // return 0;
+  
     dispatch(updateLocation(data))
       .unwrap()
       .then((resp) => {
-        console.log("rtretert");
         dispatch(
           showSnackBar({
             open: true,

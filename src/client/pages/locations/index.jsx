@@ -24,30 +24,10 @@ const Locations = () => {
   const dispatch = useDispatch();
   const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data;
 
-  // const [refreshLocation, setRefreshLocation] = useState(false);
-
   useEffect(() => {
     dispatch(locationsList());
-    // .unwrap()
-    // .then((resp) => {
-    //   console.log("🖖 ~ file: index.jsx:33 ~ .then ~ resp:", resp);
-    // })
-    // .catch((err) => {
-    //   dispatch(
-    //     showSnackBar({
-    //       open: true,
-    //       message: err.message,
-    //       type: "error"
-    //     })
-    //   );
-    // });
   }, []);
 
-  // useEffect(() => {
-  //   return () => {
-  //     dispatch(locationsList());
-  //   };
-  // }, []);
 
   // SETTING UP HEADER BUTTON
   useEffect(() => {
@@ -61,10 +41,6 @@ const Locations = () => {
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [isDetailOpen, setDetailOpen] = useState(false);
   const [locationRowRecord, setLocationRowRecord] = useState({});
-
-  useEffect(() => {
-    console.log("🖖 ~ file: index.jsx:48 ~ useEffect ~ locationRowRecord:", locationRowRecord);
-  }, [locationRowRecord]);
 
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
@@ -93,7 +69,6 @@ const Locations = () => {
     }
   };
   const viewDetails = (event) => {
-    console.log("🖖 ~ file: index.jsx:81 ~ viewDetails ~ event:", event);
     if (event.field !== "actions") {
       setRowRecord(event.row);
       setDetailOpen(true);

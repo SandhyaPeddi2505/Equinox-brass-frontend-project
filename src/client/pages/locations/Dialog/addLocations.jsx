@@ -79,8 +79,8 @@ const AddLocation = ({ isOpen, onClose }) => {
     }
   };
   const handleStateChange = (event) => {
-    setStateId(event.target.value);
     const selectedState = listStates[event.target.value];
+    setStateId(event.target.value);
     if (selectedState) {
       const listCities = selectedState.cities;
       setListCities(listCities);
@@ -119,7 +119,6 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   // TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
-    console.log("🖖 ~ file: addLocations.jsx:213 ~ onSubmit ~ data:", data, muiInput);
     setSubmitInProgress(true);
     setLoading(true);
 
