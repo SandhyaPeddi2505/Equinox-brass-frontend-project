@@ -9,7 +9,8 @@ import {
   Paper,
   TextField,
   Toolbar,
-  Typography
+  Typography,
+  CircularProgress
 } from "@mui/material";
 import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
@@ -31,10 +32,13 @@ import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import { getCachedUser } from "@config/msal-auth";
 
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
+  console.log("✅ rolesData    ", rolesData);
+
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -57,6 +61,7 @@ const Roles = () => {
   const [formInputState, setFormInputState] = useState(false);
   const [formChipsState, setFormChipsState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
+  const [isLoading, setLoading] = useState(false);
   const count = rolesData?.length;
 
   //  DELETE DIALOGUE
@@ -98,7 +103,7 @@ const Roles = () => {
   };
 
   const getRole = (e) => {
-    rolesData.map((item, index) => {
+    rolesData?.map((item, index) => {
       if (e.target.outerText === item.roleName) {
         setRole(item);
         setValue("roleName", item.roleName);
@@ -112,6 +117,7 @@ const Roles = () => {
   };
 
   const handleDelete = (id) => {
+    setLoading(true);
     dispatch(deleteUserRole(id))
       .unwrap()
       .then((resp) => {
@@ -124,6 +130,7 @@ const Roles = () => {
         );
         setRole();
         dispatch(getUserRolesData());
+        setLoading(false);
         handleClickClose();
       })
       .catch((err) => {
@@ -135,6 +142,7 @@ const Roles = () => {
           })
         );
         dispatch(getUserRolesData());
+        setLoading(false);
         handleClickClose();
       });
   };
@@ -155,16 +163,45 @@ const Roles = () => {
   };
 
   const onSubmit = (data) => {
-    const selRoleID = has(selectRole, "id") ? selectRole.id : rolesData[0].id;
-    setRole({ roleName: data.roleName, roleDescription: data.roleDescription, accessIds: [...selectedPermissions] });
+    const userId = getCachedUser().username;
+    const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : rolesData[0].roleId;
+    setLoading(true);
+    const accessIds = selectedPermissions.map(({ key: accessId, value: accessName }) => ({
+      accessId,
+      accessName,
+      accessDescription: "",
+      applicationId: 1,
+      active: true
+    }));
+
+    setRole({
+      role: {
+        roleName: data.roleName,
+        roleDescription: data.roleDescription,
+        accessDetails: [...accessIds],
+        applicationId: 1
+      },
+      createdBy: {
+        userId,
+        role: "MEMBER"
+      },
+      asyncRequest: true
+    });
 
     const payload = {
-      id: selRoleID,
-      roleName: data.roleName,
-      roleDescription: data.roleDescription,
-      accessIds: [...selectedPermissions]
+      role: {
+        roleId: selRoleID,
+        roleName: data.roleName,
+        roleDescription: data.roleDescription,
+        accessDetails: [...accessIds],
+        applicationId: 1
+      },
+      createdBy: {
+        userId,
+        role: "MEMBER"
+      },
+      asyncRequest: true
     };
-
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
@@ -179,6 +216,17 @@ const Roles = () => {
         dispatch(getUserRolesData());
         setFormInputState(false);
         setFormChipsState(false);
+        setLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
       });
   };
 
@@ -212,16 +260,16 @@ const Roles = () => {
                 />
               </Box>
             </List>
-            {rolesData.length === 0 ? (
+            {rolesData?.length === 0 ? (
               <Typography sx={RolesStyles().listNoData}>{locales[language].NO_DATA}</Typography>
             ) : (
-              rolesData.length &&
+              rolesData?.length &&
               rolesData?.map((role, index) => {
                 return (
                   <List key={index} sx={RolesStyles().listStyle}>
                     <ListItem
                       sx={
-                        role?.id === selectRole?.id
+                        role?.roleId === selectRole?.roleId
                           ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
                           : {
                               borderColor: (theme) => theme.palette.button.main,
@@ -249,7 +297,7 @@ const Roles = () => {
                       >
                         {role.roleName}
                       </ListItemButton>
-                      <IconButton onClick={() => openConfirmDialog(role.id)} sx={RolesStyles().deleteLocationIcon}>
+                      <IconButton onClick={() => openConfirmDialog(role.roleId)} sx={RolesStyles().deleteLocationIcon}>
                         <img src={DeleteIcon} />
                       </IconButton>
                     </ListItem>
@@ -261,7 +309,7 @@ const Roles = () => {
         </Grid>
         <Grid item lg={8}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaperGrid}>
-            {rolesData.length > 0 && (
+            {rolesData?.length > 0 && (
               <Box
                 sx={{
                   marginBottom: "48px",
@@ -270,12 +318,12 @@ const Roles = () => {
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
                   <Typography sx={RolesStyles().subTitle}>
-                    {isUndefined(selectRole) ? rolesData?.[0]?.roleName : selectRole.roleName}
+                    {isUndefined(selectRole) ? rolesData[0]?.roleName : selectRole.roleName}
                   </Typography>
                   <img src={EditFormIcon} onClick={() => setFormInputState(true)} />
                 </Box>
                 <Typography sx={RolesStyles().subTitleDesc}>
-                  {isUndefined(selectRole) ? rolesData?.[0]?.roleDescription : selectRole.roleDescription}
+                  {isUndefined(selectRole) ? rolesData[0]?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>
             )}
@@ -312,7 +360,7 @@ const Roles = () => {
             <SelectUnselectChips
               assignedText={locales[language].ASSIGN_PERMISSIONS}
               selectText={locales[language].SELECT_PERMISSIONS}
-              assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessIds : selectRole?.accessIds}
+              assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessDetails : selectRole?.accessDetails}
               selectData={userPermissions}
               addForm={true}
               setSelectedData={handleSelectPermission}
@@ -334,9 +382,15 @@ const Roles = () => {
                 >
                   {locales[language].CANCEL}
                 </Button>
-                <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
-                  {locales[language].SAVE_CHANGES}
-                </Button>
+                {isLoading ? (
+                  <Button variant="contained" sx={RolesStyles().saveButton}>
+                    <CircularProgress color="inherit" size={16} />
+                  </Button>
+                ) : (
+                  <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
+                    {locales[language].SAVE_CHANGES}
+                  </Button>
+                )}
               </Toolbar>
             )}
           </Paper>

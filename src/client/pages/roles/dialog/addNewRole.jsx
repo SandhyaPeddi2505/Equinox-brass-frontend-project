@@ -22,6 +22,7 @@ import { isUndefined } from "lodash";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import { getCachedUser } from "@config/msal-auth";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -51,12 +52,31 @@ export default function AddNewRoleDialog(props) {
   };
 
   const onSubmit = (data) => {
+    const userId = getCachedUser().username;
+    const accessIds = selectedRoles.map(({ key: accessId, value: accessName }) => ({
+      accessId,
+      accessName,
+      accessDescription: "",
+      applicationId: 1,
+      active: true
+    }));
+    const rolesData = {
+      role: {
+        roleId: 1,
+        roleName: data.roleName,
+        roleDescription: data.roleDescription,
+        accessDetails: [...accessIds],
+        applicationId: 1
+      },
+      createdBy: {
+        userId,
+        role: "MEMBER"
+      },
+      asyncRequest: true
+    };
+
     if (selectedRoles.length === 0) return;
 
-    const rolesData = {
-      ...data,
-      accessIds: [...selectedRoles]
-    };
     dispatch(createUserRolesData(rolesData))
       .unwrap()
       .then((resp) => {
