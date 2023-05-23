@@ -1,0 +1,353 @@
+export function getServicePath() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_ENDPOINT;
+}
+
+export function getApiBaseEndPoint() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_BASE_ENDPOINT;
+}
+
+export function getServiceLocalTestPath() {
+  // #TODO: Handle ENV switching (QA, STAG, PROD)
+  return process.env.API_ENDPOINT_LOCAL_TEST;
+}
+export function getCalenderPath() {
+  return process.env.CALENDAR_URL;
+}
+export function getResourcePath() {
+  return process.env.RESOURCE_URL;
+}
+export function getLocationTax() {
+  return process.env.LOCATION_TAX;
+}
+export function getLocationDetails() {
+  return process.env.LOCATION_DETAILS;
+}
+
+export function getLocationEndPoint() {
+  return process.env.API_ENDPOINT_LOCATION_TEST;
+}
+// FOR API END POINT VERSION and BASE PATH OF THE API
+const versionType = "v1";
+const BASE_URI = `${getServicePath()}/api/${versionType}`;
+const BASE_URI_LOCAL_TEST = `${getServiceLocalTestPath()}`;
+const BASE_URI_CALENDAR_TEST = `${getCalenderPath()}`;
+const BASE_URI_RESOURCE_TEST = `${getResourcePath()}`;
+const LOCATION_TAX_URI = `${getLocationTax()}`;
+const LOCATION_DETAILS_URI = `${getLocationDetails()}`;
+const BASE_URL_LOCATION = `${getLocationEndPoint()}`;
+const API_BASE_ENDPOINT = `${getApiBaseEndPoint()}`;
+
+// FOR GETITNG THE LOGGED IN USER PERMISSIONS
+export const FETCH_USER_PERMISSIONS = (userId) => `${BASE_URI}/security/user/get/${userId}/permissions`;
+const BASE_URI_EVENT_TYPE_TEST = `${getEventTypePath()}`;
+
+export const UPDATE_REGISTER_MEMBER = () => `${BASE_URI}/member/registerMember/put/`; // register member API
+
+// UPDATE EQUIPMENT INFO API URL'S
+export const UPDATE_EQUIPMENT_INFO = {
+  fetch_studio_layouts_listing: (facilityId) => `${BASE_URI}/StudioCycling/${facilityId}/layouts`,
+  fetch_layout_informaion: (facilityStudioLayoutId) => `${BASE_URI}/StudioCycling/layout/${facilityStudioLayoutId}`,
+  change_equip_availability: (payload) =>
+    `${BASE_URI}/StudioCycling/Bike/${payload.statusType}/${payload.reservableEquipId}/${payload.layoutTypeId}/${payload.deviceId}`,
+  equip_reserve_status: (payload) =>
+    `${BASE_URI}/StudioCycling/equipment/${payload.reservableEquipId}/reserve-status/${payload.status}`,
+  show_reservations_info: (payload) => `${BASE_URI}/StudioCycling/MemberReservations/${payload.reservableEquipId}`
+};
+
+// BOOKING PENALTY REPORT API URL'S
+export const BOOKING_PENALTY_REPORT = {
+  class_booking_details: (payload) =>
+    `${BASE_URI}/studioCycling/${payload.facilityId}/bookingDetail/${payload.classInstanceId}`,
+  overRide_penalty: (payload) =>
+    `${BASE_URI}/StudioCycling/Penalty/${payload.reservationPenaltyId}/${payload.reasonId}/${payload.userSecId}`,
+  overRide_peanlty_reasons: () => `${BASE_URI}/studioCycling/Penalty/Reasons`,
+  search_penalty_by_member: (payload) => `${BASE_URI}/studioCycling/Search/User?${payload.type}=${payload.value}`
+};
+
+// ENDPOINTS CYCLING AND BOOKING SECTION
+export const CYCLING_AND_BOOKING = {
+  clubs: `${BASE_URI}/clubs/get/`,
+  print_signUp_classes_list: (clubId) => `${BASE_URI}/StudioCycling/Club/${clubId}/signUp/classes`,
+  print_signUp_class: (classId) => `${BASE_URI}/GroupFitness/Class/${classId}/signUp/print`,
+  club_wise_classes: (clubId, date) => `${BASE_URI}/StudioCycling/${clubId}/class/${String(date).replaceAll("-", " ")}`,
+  bike_reservation: (classId, IsCycling, layoutId) =>
+    `${BASE_URI}/StudioCycling/class/${classId}/${IsCycling}/${layoutId}/BikeReservation`,
+  standby_lsit: (classId) => `${BASE_URI}/standbylist/${classId}`,
+  waitlist: (classId) => `${BASE_URI}/waitlist/${classId}`,
+  get_users: (type, value, classId) =>
+    `${BASE_URI}/studioCycling/Search/UserWithReservation/?${type}=${value}&classInstanceId=${classId}`,
+  book_for_member: (params) => `${BASE_URI}/studioCycling/Book/?${params}`,
+  switch_member: `${BASE_URI}/studioCycling/Switch`,
+  cancel_reservation: (classId) => `${BASE_URI}/StudioCycling/Class/BikeReservation`,
+  toggle_attendance: `${BASE_URI}/StudioCycling/classAttendance`
+};
+
+// STUDIO LAYOUT TYPES URL
+export const STUDIO_LAYOUT = {
+  fetch_studio_layout_types: () => `${BASE_URI}/StudioCycling/layouttypes`
+};
+
+// SEARCH INFO
+export const SEARCH_INFO = {
+  fetch_member_info_by_memberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`,
+  fetch_User_Preferences: () => `${BASE_URI}/member/userpreferences/put/`,
+  fetch_booking_info_by_memberId: (userSecurityId) => `${BASE_URI}/studioCycling/Reservation/History/${userSecurityId}`,
+  update_gender: (memberId, gender) => `${BASE_URI}/member/gender/put/${memberId}/${gender}`,
+  fetch_Time_Zones: () => `${BASE_URI}/get/timezones`,
+  update_timezone: (userSecId, zone) => `${BASE_URI}/member/timezone/put/${userSecId}/${zone}`,
+  fetch_Code_Pin: (userSecurityId) => `${BASE_URI}/member/connectedcode/${userSecurityId}`,
+  update_billing: (userSecId, value) => `${BASE_URI}/member/billing/put/${userSecId}/${value}`
+};
+
+// SEARCH MEMBER
+export const SEARCH_MEMBER = {
+  fetch_search_By_MemberId: (payload) =>
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
+    }`,
+  fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
+};
+
+export const EVENTAPI = {
+  fetch_events: () => `${BASE_URI_CALENDAR_TEST}`,
+  post_events: (payload) => `${BASE_URI_CALENDAR_TEST}`,
+  edit_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`,
+  delete_by_id_events: (payload) => `${BASE_URI_CALENDAR_TEST}/${payload?.id}`
+  // return process.env.CALENDAR_URL;
+};
+export const RESOURCEAPI = {
+  fetch_resource: () => `${BASE_URI_RESOURCE_TEST}`
+};
+export const LOCATION_TAX = {
+  fetch_location_tax: () => `${LOCATION_TAX_URI}`
+};
+export const LOCATION_DETAILS = {
+  fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
+  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
+  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
+};
+
+export const SAMPLE_CRUD = {
+  getListData: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}`;
+  }
+};
+
+export const USERS = {
+  usersList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/users`;
+  },
+  createUsers: () => {
+    return `${BASE_URI_LOCAL_TEST}/users`;
+  },
+  updateUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
+  },
+  deleteUser: (userId) => {
+    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
+  }
+};
+
+export const CUSTOMAVAIABLITY = {
+  customAvaiablityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  calanderNotesList: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  }
+};
+
+export const STANDARDAVAILABILITY = {
+  standardAvailabilityList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvailability?employeeId=${data.employeeId}`;
+    else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+  },
+  create: () => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+  },
+  update: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability/`;
+  },
+  delete: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
+  }
+};
+
+export const PERMISSIONS = {
+  getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/access?applicationId=1`
+};
+
+export const ROLES = {
+  getRoleData: (data) => {
+    if (data) return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/roles/${data}`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles`;
+  },
+
+  createRole: () => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
+  },
+
+  deleteRole: (roleId) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role/${roleId}`;
+  },
+
+  updateRole: (roleId) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/role`;
+  }
+};
+
+// LOCATIONS MANAGEMENT
+export const LOCATIONS = {
+  locationsList: (data) => {
+    if (data) return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager?name_like=${data}`;
+    else return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  countryList: (data) => {
+    if (data) return `${BASE_URL_LOCATION}/countries/${data}`;
+    else return `${BASE_URL_LOCATION}/countries`;
+  },
+  stateList: (countryId) => {
+    return `${BASE_URL_LOCATION}/states`;
+  },
+  cityList: (stateId) => {
+    return `${BASE_URL_LOCATION}/cities`;
+  },
+  createLocation: () => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  updateLocation: (id) => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  deleteLocation: (id) => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/${id}`;
+  }
+};
+
+export function getEventTypePath() {
+  return process.env.API_EVENT_TYPE;
+}
+export const EVENTTYPEEAPI = {
+  fetch_types: (payload) => {
+    if (payload) return `${BASE_URI_EVENT_TYPE_TEST}/?displayName_like=${payload}`;
+    else return `${BASE_URI_EVENT_TYPE_TEST}`;
+  },
+  post_types: (payload) => `${BASE_URI_EVENT_TYPE_TEST}`,
+  edit_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`,
+  delete_types_by_id: (payload) => `${BASE_URI_EVENT_TYPE_TEST}/${payload}`
+};
+
+export const SERVICEGROUP = {
+  getServiceGroup: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/`;
+  },
+  createServiceGroup: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
+  },
+  updateServiceGroup: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/save`;
+  },
+  deleteServiceGroup: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
+  }
+};
+
+export const SERVICES = {
+  addServices: (type) => {
+    return `${BASE_URI_LOCAL_TEST}/${type}`;
+  }
+};
+
+export const MASTER = {
+  masterList: () => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager/getAllCountriesStatesCities`;
+  },
+  masterLocationList: () => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  }
+};
+export const CLIENTLISTDETAILS = {
+  fetchClientList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  },
+  fetchPageClientList: (currentPage, search, pageSize) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
+    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
+
+export const POSTCLIENTDETAILS = {
+  postClientList: () => {
+    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  }
+};
+
+export const SERVICEDETAILS = {
+  getServiceDetailsById: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  createServiceDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+  updateServiceDetails: (id) => {
+    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+  },
+  getServiceDetails: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  }
+};
+
+export const TECHNICIANS = {
+  getTechniciansData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/technicians`;
+  },
+  getTechniciansDetails: () => {
+    return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  },
+  getSelectedServices: () => {
+    return `${BASE_URI_LOCAL_TEST}/selectedService`;
+  }
+};
+
+export const CLIENT_HISTORY = {
+  appointmentHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/appointmentHistory/?name_like=${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
+  },
+  purchaseHistoryList: (data) => {
+    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList/${data}`;
+    else return `${BASE_URI_LOCAL_TEST}/purchaseHistoryList`;
+  }
+};
+
+export const SERVICE_PACKAGE = {
+  getServicePackage: () => {
+    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  }
+};
+// CLIENT DETAILS PAGE WITH TABS
+export const CLIENT = {
+  preferences: (prefID) =>
+    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
+  addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
+  // NOTE: can remove this and use locations api directly later.
+  prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
+  getClientsData: (data) => {
+    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
+  }
+};

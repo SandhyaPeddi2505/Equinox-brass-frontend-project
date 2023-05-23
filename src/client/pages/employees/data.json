@@ -1,0 +1,64 @@
+[
+    {   
+        "id": 1,
+        "createdBy": "codex",
+        "dateOfBirth": "1992-06-04",
+        "email": "code3@gmail.com",
+        "firstName": "codex",
+        "gender": "M",
+        "lastName": "solution",
+        "prefix": "Mrg",
+        "address": [
+        {
+            "addressLine1": "House no 20",
+            "addressLine2": "XYZ",
+            "addressType": 1,
+            "city": "BPL",
+            "country": "IND",
+            "state": "MP",
+            "zip": "462020"
+        }
+        ],
+        "phoneNumber": [
+            {
+                "phoneNumber": "7999865522",
+                "phoneNumberType": 1
+            },
+            {
+                "phoneNumber": "8147892055",
+                "phoneNumberType": 1
+            }
+        ]
+    },
+    {   
+        "id": 2,
+        "createdBy": "codex",
+        "dateOfBirth": "1992-06-04",
+        "email": "code3@gmail.com",
+        "firstName": "codex",
+        "gender": "M",
+        "lastName": "solution",
+        "prefix": "Mrg",
+        "address": [
+        {
+            "addressLine1": "House no 20",
+            "addressLine2": "XYZ",
+            "addressType": 1,
+            "city": "BPL",
+            "country": "IND",
+            "state": "MP",
+            "zip": "462020"
+        }
+        ],
+        "phoneNumber": [
+            {
+                "phoneNumber": "7999865522",
+                "phoneNumberType": 1
+            },
+            {
+                "phoneNumber": "8147892055",
+                "phoneNumberType": 1
+            }
+        ]
+    }
+]

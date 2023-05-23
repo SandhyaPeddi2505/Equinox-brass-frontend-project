@@ -1,0 +1,42 @@
+ [
+      {
+        "id": 1,
+        "name": "Club Greenwich",
+        "phone": "9799865622",
+        "address1": "923 Greenwich Village, Ste 435",
+        "address2": "923 Greenwich Village, Ste 435",
+        "country": 1,
+        "state": 1,
+        "city": 1,
+        "code": "120-663-2",
+        "zip": "10016",
+        "notes": "this are notes"
+      },
+      {
+        "id": 2,
+        "name": "Club Dubai",
+        "phone": "9799865622",
+        "address1": "923 Greenwich Village, Ste 435",
+        "address2": "923 Greenwich Village, Ste 435",
+        "country": 2,
+        "state": 3,
+        "city": 6,
+        "code": "120-663-2",
+        "zip": "10016",
+        "notes": "this are notes"
+      },
+      {
+        "id": 3,
+        "name": "Club Kolhapur",
+        "phone": "9799865622",
+        "address1": "923 Greenwich Village, Ste 435",
+        "address2": "923 Greenwich Village, Ste 435",
+        "country": 3,
+        "state": 4,
+        "city": 9,
+        "code": "120-663-2",
+        "zip": "10016",
+        "notes": "this are notes"
+      }
+    ]
+

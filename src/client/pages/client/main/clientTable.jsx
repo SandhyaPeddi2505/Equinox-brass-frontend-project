@@ -1,0 +1,289 @@
+import React, { useState, lazy, useEffect } from "react";
+import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { Box, Chip, Typography, TextField, InputAdornment } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Search } from "@mui/icons-material";
+import { fetchSearchClientList, fetchClientList } from "@redux/slices/addNewClient";
+import ClientStyles from "../ClientStyleConstants";
+import { locales } from "@translations";
+import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
+
+const defaultProps = {
+  columns: [],
+  rows: [],
+  id: "id",
+  paginationModel: { page: 0, pageSize: 10 },
+  rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
+  height: 372,
+  autoHeight: false,
+  sortColumn: "",
+  sortBy: "desc",
+  filters: false,
+  title: "",
+  toggleTitle: true,
+  hideFooter: false,
+  emptyData: "No Data Found"
+};
+
+const ClientTable = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const columnsData = [
+    {
+      field: "clientId", headerName: locales[language].CLIENT_ID, headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "firstName",
+      headerName: locales[language].CLIENT_NAME,
+      headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left",
+      renderCell: (params) => {
+        return (
+          <Box>
+            {params.row.firstName} {params.row.lastName}
+          </Box>
+        );
+      }
+    },
+    {
+      field: "defaultLocation", headerName: locales[language].DEFAULT_LOCATION, minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "email", headerName: locales[language].EMAIL, headerAlign: "left",
+      minWidth: 150,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "lastVisited",
+      headerName: locales[language].LAST_VISITED,
+      headerAlign: "left",
+      minWidth: 250,
+      flex: 1,
+      align: "left"
+    },
+    {
+      field: "status",
+      headerName: locales[language].STATUS, headerAlign: "left",
+      minWidth: 100,
+      flex: 1,
+      align: "left",
+      renderCell: (params) => {
+        return (
+          <Box>
+            {params.row.status === 'Membered' ? <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip> : params.row.status === 'Non Membered' ? <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip> : <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>}
+          </Box>
+        );
+      }
+    }
+  ];
+
+  const {
+    id,
+    autoHeight,
+    sortColumn,
+    rowsPerPageOptions,
+    sortBy,
+    filters,
+    title,
+    toggleTitle,
+  } = props;
+  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
+
+  const [filteredList, setFilteredList] = useState(clientDetailsList);
+  const [paginationModelData, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });  //coming from API
+  const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
+  const [searchedValue, setsearchedValue] = useState("");
+  const [isLoading, setIsLoading] = useState(true);// loading of data
+  const [currentPage, setCurrentPage] = useState(1);//Always one coming from api
+  const [totalPages, setTotalPages] = useState(8); // coming from API  
+
+  useEffect(() => {
+    const search = searchedValue ? searchedValue : "*";
+
+    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setsearchedValue('')
+        // setTotalPages(resp.totalNumberOfPages)
+        // setCurrentPage(resp.currentPage)
+        // setPaginationModel((prev) => (
+        //   {
+        //     ...prev,
+        //     page:resp.currentPage,
+        //     pageSize: resp.pageSize
+        //   }
+        // ));
+
+      })
+      .catch((err) => {
+        setIsLoading(false);
+      });
+  }, []);
+  const Toolbar = () => {
+    return (
+      <Box
+        sx={{
+          display: (toggleTitle && title) || filters ? "flex" : "none",
+          alignItems: "center",
+          py: 1,
+          px: 2,
+          borderBottom: (theme) => "1px solid " + theme.palette.divider
+        }}
+      >
+        {toggleTitle && title && (
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+            {title}
+          </Typography>
+        )}
+        {filters && <GridToolbar />}
+      </Box>
+    );
+  };
+  const dispatch = useDispatch();
+
+  const clientTableList = () => {
+    if (filteredList?.length > 0) {
+      return filteredList || "";
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
+      return [];
+    } else {
+      return clientDetailsList || ""
+    }
+  };
+
+  const handleRowClick = (row) => {
+    navigate(`/client/details/:${row.row.clientId}`);
+  };
+
+  const navigate = useNavigate();
+
+  const handlePaginationChange = (event, value) => {
+    const search = searchValue ? searchValue : '*';
+    const currentPage = value;
+    setCurrentPage(value);
+    setIsLoading(true);
+    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false)
+      })
+      .catch((err) => {
+        setIsLoading(false)
+      });
+
+  }
+
+  const onPageChange = (model) => {
+    const search = searchValue ? searchValue : '*';
+    const pageSize = model.pageSize;
+    const currentPage = model.page;
+    setCurrentPage(model.page);
+    setIsLoading(true)
+    setPaginationModel((prev) => (
+      {
+        ...prev,
+        pageSize: model.pageSize,//total num of data
+        page: model.page// current page
+      }
+    ));
+
+    // dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false)
+      })
+      .catch((err) => {
+        setIsLoading(false)
+      });
+    setPageSize(model)
+  }
+
+  const searchValue = (event) => {
+    const search = event.target.value;
+    const searchVal = event.target.value;
+    setsearchedValue(event.target.value);
+    if (searchVal.length > 3) {
+      //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+      dispatch(fetchSearchClientList(searchVal)).unwrap()
+        .then((resp) => {
+          setFilteredList(resp)
+        })
+        .catch((err) => {
+        });
+    } else {
+      dispatch(fetchClientList()).unwrap()
+        .then((resp) => {
+          setFilteredList(resp)
+        })
+        .catch((err) => {
+        });;
+    }
+    if (searchVal === "") {
+      setFilteredList(clientDetailsList);
+      return;
+    }
+  };
+
+  return (
+    <>
+      <TextField
+        size="small"
+        sx={{ mb: 2, ml: 5, width: "299px" }}
+        label={locales[language].SEARCH_CLIENT}
+        onChange={searchValue}
+        InputProps={{
+          endAdornment: (
+            <InputAdornment position="end">
+              <Search />
+            </InputAdornment>
+          )
+        }}
+      />
+      <Box component="div" sx={{ height: 400, width: "100%" }}>
+        {clientDetailsList && (
+          <DataGrid
+            rows={clientTableList()}
+            columns={columnsData}
+            loading={isLoading}
+            pageSizeOptions={rowsPerPageOptions} //option for page size
+            // rowCount={90}//total no of data //api
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+            getRowId={(row) => row[id]}
+            onPaginationModelChange={(model) => onPageChange(model)}
+            paginationModel={paginationModelData}//intial page 0 and page size 5 coming from api
+            autoHeight={autoHeight}
+            initialState={{
+              sorting: {
+                sortModel: [{ field: sortColumn, sort: sortBy }]
+              }
+            }}
+            slots={{
+              toolbar: Toolbar
+            }}
+            hideFooter={false}
+            disableRowSelectionOnClick
+            onCellClick={(row) => handleRowClick(row)}
+          />
+        )}
+      </Box>
+    </>
+  )
+};
+ClientTable.defaultProps = defaultProps;
+export default ClientTable;

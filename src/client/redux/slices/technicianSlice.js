@@ -1,0 +1,123 @@
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { apiCall } from "@config/http-config";
+import { REDUX_KEYS } from "@config/app-config";
+import { TECHNICIANS } from "@config/api-config";
+
+const initialState = {
+  loading: false,
+  error: "",
+  success: "",
+  data: []
+};
+
+export const technicians = createSlice({
+  name: REDUX_KEYS.TECHNICIANS,
+  initialState,
+  reducers: {
+    registerUser: (state, { payload }) => {
+      state.data = { ...payload.data };
+      payload.callBack();
+    },
+    clearRegisterUser: (state) => {
+      state.loading = false;
+      state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    }
+  },
+  extraReducers: (builder) => {
+    builder.addCase(getAllTechnicians.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getAllTechnicians.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getAllTechnicians.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(updateTechnician.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateTechnician.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = [action.payload];
+      state.error = "";
+    });
+    builder.addCase(updateTechnician.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(getTechnicianDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(getTechnicianDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getTechnicianDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+    builder.addCase(updateServices.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateServices.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
+  }
+});
+
+export const getAllTechnicians = createAsyncThunk("getAllTechnicians", (data) => {
+  return apiCall({ url: TECHNICIANS.getTechniciansData(), method: "GET", data }).then((response) => response);
+});
+
+export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id) => {
+  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "GET" }).then((response) => response);
+});
+
+export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails", (data) => {
+  const id = data.id;
+  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "PUT", data }).then(
+    (response) => response
+  );
+});
+
+export const updateServices = createAsyncThunk("updateServices", (data) => {
+  return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then(
+    (response) => response
+  );
+});

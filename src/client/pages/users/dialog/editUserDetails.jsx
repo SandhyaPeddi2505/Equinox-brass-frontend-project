@@ -1,0 +1,162 @@
+import * as React from "react";
+
+import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+
+import Stepper from "./../commonComponents/stepper";
+import UserLocations from "./userLocations";
+import UserStyles from "./userStyleConstants";
+import dialogStyle from "../cssConstants";
+import { errorMessage } from "@config/app-config";
+import { locales } from "@translations";
+import { updateUser } from "@redux/slices/users";
+import { useDispatch, useSelector } from "react-redux";
+
+import { useTheme } from "@mui/material/styles";
+
+const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
+const EditUser = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [completedStep, setCompletedStep] = React.useState(0);
+  const [currentStep, setCurrentStep] = React.useState(0);
+  const dispatch = useDispatch();
+  const theme = useTheme();
+  const [userData, setUserData] = React.useState({});
+  const handleDelete = () => {};
+  const handleClose = () => {
+    props.onClose();
+  };
+  const handleNextStep = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
+    defaultValues: {
+      firstName: props?.data?.firstName,
+      lastName: props?.data?.lastName,
+      middleName: props?.data?.middleName,
+      email: props?.data?.email,
+      mobileNo: props?.data?.mobileNo,
+      gender: props?.data?.gender
+    },
+    values: {
+      firstName: props?.data?.firstName,
+      lastName: props?.data?.lastName,
+      middleName: props?.data?.middleName,
+      email: props?.data?.email,
+      mobileNo: props?.data?.mobileNo,
+      gender: props?.data?.gender
+    }
+  });
+  const onError = () => {};
+  const onSubmit = (data) => {
+    const payload = {
+      applicationId: 1,
+      email: data?.email,
+      firstName: data?.firstName,
+      middleName: data?.middleName,
+      lastName: data?.lastName,
+      mobileNo: data?.mobileNo,
+      gender: data?.gender,
+      userId: props?.data?.userId
+    };
+    setUserData(payload);
+    dispatch(updateUser(payload))
+      .unwrap()
+      .then((response) => {
+        props.getUsersList();
+        props.handleNextStep();
+      });
+    proceed();
+  };
+
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
+
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
+
+  const stepDefinations = [
+    {
+      stepCount: 0,
+      caption: locales[language].EDIT_USER,
+      renderComponent: (
+        <EditUserForms
+          handleClose={handleClose}
+          close={props.close}
+          handleNextStep={handleNextStep}
+          getUsersList={props.getUsersList}
+          data={props.data}
+          setUserData={setUserData}
+          handleSubmit={handleSubmit}
+          control={control}
+          errors={errors}
+          onSubmit={onSubmit}
+        />
+      )
+    },
+    {
+      stepCount: 1,
+      caption: locales[language].EDIT_LOCATION_ROLES,
+      renderComponent: (
+        <>
+          <Box sx={UserStyles().userHeaderBoxContent}>
+            <Typography variant="h6">
+              {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
+              <br />
+              <Box sx={{ display: "flex" }}>
+                <Typography sx={UserStyles().userHeaderContent}>
+                  {locales[language].EMPLOYEE_ID}{" "}
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                </Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER} ${
+                  userData?.mobileNo || errorMessage.notAvailable
+                }`}</Typography>
+                <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].EMAIL}: ${
+                  userData?.email || errorMessage.notAvailable
+                }`}</Typography>
+              </Box>
+            </Typography>
+          </Box>
+          <UserLocations locations={userData?.locations || []} />
+        </>
+      )
+    }
+  ];
+  return (
+    <div>
+      <Dialog
+        fullWidth
+        maxWidth={dialogStyle().dialogBoxMaxWidth}
+        PaperProps={dialogStyle().dialogBoxPaperProps}
+        open={props.open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            savePersonalDetails={handleSubmit(onSubmit)}
+            module="user"
+            completedStep={completedStep}
+            setCompletedStep={setCompletedStep}
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
+            proceed={proceed}
+          />
+        </Container>
+      </Dialog>
+    </div>
+  );
+};
+
+export default EditUser;

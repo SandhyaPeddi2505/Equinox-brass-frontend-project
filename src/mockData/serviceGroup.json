@@ -1,0 +1,37 @@
+{
+  "serviceGroup": [
+    {
+      "name": "spa",
+      "description": "spa",
+      "iconUrl": "bodywork",
+      "isActive": true,
+      "id": 2,
+      "services": [
+        {
+          "id": 1,
+          "name": "BodyScrub#0",
+          "description": "BodyScrub Description"
+        },
+        {
+          "id": 2,
+          "name": "Facial",
+          "description": "Facial Description"
+        }
+      ]
+    },
+    {
+      "name": "Gym",
+      "description": "gym",
+      "iconUrl": "skincare",
+      "isActive": true,
+      "id": 4,
+      "services": [
+        {
+          "id": 1,
+          "name": "BodyScrub#1",
+          "description": "BodyScrub Description"
+        }
+      ]
+    }
+  ]
+}

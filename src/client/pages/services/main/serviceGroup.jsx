@@ -1,0 +1,140 @@
+import React, { useEffect, useState } from "react";
+import { Box, Button, Typography } from "@mui/material";
+import { useSelector, useDispatch } from "react-redux";
+import Tabs, { tabsClasses } from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Icons from "@assets/images/icons";
+import { get } from "lodash";
+import { locales } from "@translations";
+import EditServiceGroupDialog from "../dialog/editServiceGroup";
+import ServiceGroupDialog from "../dialog/addNewServiceGroup";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import ServiceStyles from "../ServicesStyleConstants";
+
+function ServiceGroup(props) {
+  const { serviceData, getSelectedGroupId, setRefreshServiceGroup } = props;
+  const [open, setOpen] = useState(false);
+  const [editDialogOpen, setEditOpen] = useState(false);
+  const [editData, setEditData] = useState({});
+  const [selectedGroupId, setSelectedGroupId] = useState();
+  const [name, setGrpName] = useState({});
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const count = serviceData.length;
+
+  const getName = (n) => {
+    serviceData.map((data) => {
+      if (data.serviceGroupName === n) {
+        setGrpName(data);
+      }
+    });
+  };
+
+  useEffect(() => {
+    setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
+  }, []);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const getGroupData = (grpName, id) => {
+    getSelectedGroupId(id);
+    setSelectedGroupId(id);
+    getName(grpName);
+  };
+
+  const openEditDialog = (service) => {
+    setEditData(service);
+    setEditOpen(true);
+  };
+
+  return (
+    <>
+      <Box sx={{ display: "flex", marginBottom: "18px" }}>
+        <Tabs
+          value={false}
+          variant="scrollable"
+          scrollButtons
+          aria-label="visible arrows tabs example"
+          sx={{
+            flexGrow: 1,
+            maxWidth: { xs: 700, sm: 700, lg: "100%" },
+            paddingTop: "0",
+            paddingBottom: "0",
+            [`& .${tabsClasses.scrollButtons}`]: {
+              color: "#FFF",
+              width: "20px",
+              height: "20px",
+              margin: "13px",
+              borderRadius: "50%",
+              backgroundColor: "#8C71DF",
+              "&.Mui-disabled": { opacity: 0 },
+              display: count <= 8 ? "none" : "block"
+            }
+          }}
+        >
+          {serviceData?.length === 0 ? (
+            <Typography variant="body2" sx={{ padding: "0 26px" }}>
+              {locales[language].GROUPS_NOT_AVAILABLES}
+            </Typography>
+          ) : (
+            serviceData.length &&
+            serviceData?.map((serviceGrp) => {
+              return Icons.map((item, index) => {
+                if (item.name === serviceGrp.iconURL) {
+                  return (
+                    <Tab
+                      onClick={() => {
+                        getGroupData(serviceGrp.serviceGroupName, serviceGrp.serviceGroupId);
+                      }}
+                      sx={
+                        selectedGroupId === serviceGrp.serviceGroupId
+                          ? ServiceStyles().activeServiceGroup
+                          : ServiceStyles().deactiveServiceGroup
+                      }
+                      icon={
+                        <Box sx={{ display: "flex" }}>
+                          <img src={item.url} alt="no-icon" />
+                          <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
+                            {serviceGrp.serviceGroupName}
+                          </Typography>
+                          {serviceGrp.serviceGroupId === selectedGroupId ? (
+                            <EditOutlinedIcon
+                              sx={{ height: "16px", width: "16px" }}
+                              onClick={() => {
+                                openEditDialog(serviceGrp);
+                              }}
+                            />
+                          ) : null}
+                        </Box>
+                      }
+                      key={index}
+                    ></Tab>
+                  );
+                }
+              });
+            })
+          )}
+        </Tabs>
+        <Button type="submit" sx={ServiceStyles().serviceGroupAddButton} onClick={handleClickOpen}>
+          + {locales[language].ADD_NEW_SERVICE_GROUP}
+        </Button>
+      </Box>
+      <ServiceGroupDialog
+        open={open}
+        setopen={setOpen}
+        setRefreshServiceGroup={setRefreshServiceGroup}
+      ></ServiceGroupDialog>
+      <EditServiceGroupDialog
+        open={editDialogOpen}
+        seteditopen={setEditOpen}
+        editdata={editData}
+        setRefreshServiceGroup={setRefreshServiceGroup}
+      ></EditServiceGroupDialog>
+    </>
+  );
+}
+
+export default ServiceGroup;

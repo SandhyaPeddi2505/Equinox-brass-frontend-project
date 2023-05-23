@@ -1,0 +1,40 @@
+[
+  {
+    "id": "1342",
+    "personalDetails": {
+      "profileImage": "string",
+      "firstName": "Pam",
+      "lastName": "Andrea",
+      "clientId": "1342",
+      "status": "member",
+      "defaultLocation": "Dallas",
+      "phone": "0987654321",
+      "alternatePhone": "0987654321",
+      "email": "a@gmail.com",
+      "alternateEmail": "a@gmail.com",
+      "birthdate": "06/28/1999",
+      "gender": "female",
+      "personalAddress": "2030 Richmond Avenue, Texas, 77098, USA",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "country": "India",
+      "zip": "532218"
+    },
+    "membershipData": {
+      "agreement": "Agreement 1",
+      "startDate": "08/22/2022",
+      "endDate": "07/21/2023",
+      "accesses": ["spa", "pt", "gf"]
+    },
+    "cardOnFile": [
+      {
+        "cardType": "VISA",
+        "cardNumber": "1234"
+      },
+      {
+        "cardType": "MASTER",
+        "cardNumber": "5678"
+      }
+    ]
+  }
+]
