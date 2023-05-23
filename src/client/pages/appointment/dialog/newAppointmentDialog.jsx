@@ -3,13 +3,14 @@ import { useForm } from "react-hook-form";
 import { Dialog, Container } from "@mui/material";
 import Stepper from "@components/stepper";
 import dialogStyle from "../AppointmentStyleConstants";
+import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import { useDispatch, useSelector } from "react-redux";
 // import dialogStyle from "../ServicesStyleConstants";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
-
+import "../index.scss";
 import { locales } from "@translations";
 const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -38,7 +39,7 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     {
       stepCount: 0,
       caption: "Search Customer",
-      renderComponent: "ddd"
+      renderComponent: <NewAppointment />
     },
     {
       stepCount: 1,
