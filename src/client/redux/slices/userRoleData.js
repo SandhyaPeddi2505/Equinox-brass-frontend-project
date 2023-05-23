@@ -105,7 +105,16 @@ export const userRolesData = createSlice({
 
 export const getUserRolesData = createAsyncThunk("getRolesData", (data) => {
   return apiCall({ url: ROLES.getRoleData(data), method: "GET", data }).then((response) => {
-    return response;
+    const dt = response.roles;
+    dt.map((roles) => {
+      const d = roles.accessDetails.map(({ accessId: key, accessName: value, ...rest }) => ({
+        key,
+        value,
+        ...rest
+      }));
+      roles.accessDetails = d;
+    });
+    return dt;
   });
 });
 
@@ -116,7 +125,7 @@ export const createUserRolesData = createAsyncThunk("createRolesData", (data) =>
 });
 
 export const updateUserRolesData = createAsyncThunk("updateRolesData", (data) => {
-  return apiCall({ url: ROLES.updateRole(data.id), method: "PUT", data }).then((response) => {
+  return apiCall({ url: ROLES.updateRole(), method: "PUT", data }).then((response) => {
     return response;
   });
 });
