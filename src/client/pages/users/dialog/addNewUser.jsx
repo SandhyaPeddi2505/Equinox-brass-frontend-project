@@ -4,6 +4,7 @@ import { Box, Dialog, Typography, Container } from "@mui/material";
 
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
+import UserLoc from "./userLocations2";
 import UserStyles from "./userStyleConstants";
 import { createUser } from "@redux/slices/users";
 import dialogStyle from "../cssConstants";
@@ -69,17 +70,20 @@ export default function AddNewUserDialog(props) {
       stepCount: 0,
       caption: locales[language].CREATE_NEW_USER,
       renderComponent: (
-        <AddNewUserForm
-          handleClose={handleClose}
-          close={props.close}
-          handleNextStep={handleNextStep}
-          getUsersList={props.getUsersList}
-          setUserData={setUserData}
-          onSubmit={onSubmit}
-          handleSubmit={handleSubmit}
-          control={control}
-          errors={errors}
-        />
+        <>
+          <AddNewUserForm
+            handleClose={handleClose}
+            close={props.close}
+            handleNextStep={handleNextStep}
+            getUsersList={props.getUsersList}
+            setUserData={setUserData}
+            onSubmit={onSubmit}
+            handleSubmit={handleSubmit}
+            control={control}
+            errors={errors}
+          />
+          <UserLoc />
+        </>
       )
     },
     {
@@ -105,7 +109,8 @@ export default function AddNewUserDialog(props) {
               </Box>
             </Typography>
           </Box>
-          <UserLocations />
+          {/* <UserLocations /> */}
+          <UserLoc />
         </>
       )
     }
