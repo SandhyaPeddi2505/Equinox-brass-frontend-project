@@ -4,6 +4,8 @@ import { Dialog, Container } from "@mui/material";
 import Stepper from "@components/stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
+import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
@@ -43,7 +45,7 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     {
       stepCount: 1,
       caption: "Select Location",
-      renderComponent: "kjhs "
+      renderComponent: <SelectLocation />
     },
     {
       stepCount: 2,
@@ -53,7 +55,7 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     {
       stepCount: 3,
       caption: "Select Date & Time",
-      renderComponent: "kjhs "
+      renderComponent: <SelectDateTime />
     }
   ];
 

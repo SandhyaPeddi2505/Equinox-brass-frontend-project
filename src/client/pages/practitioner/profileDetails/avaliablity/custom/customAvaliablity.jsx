@@ -6,6 +6,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { customAvaiablityList, deleteAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { locales } from "@translations";
 import { styleData } from "../../../practitionerStyles";
+
 const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
