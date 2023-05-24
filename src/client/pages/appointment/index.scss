@@ -1,0 +1,92 @@
+.speech-bubble {
+  position: relative;
+  background: #f7f5fd;
+  min-height: 100px;
+  display: flex;
+  align-items: left;
+  padding: 20px;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 14px;
+  img {
+    width: 70px;
+  }
+}
+
+.speech-bubble:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 1.469em solid transparent;
+  border-left-color: #f7f5fd;
+  border-right: 0;
+  margin-top: -1.469em;
+  margin-right: -1.469em;
+}
+
+.circle {
+  background: #8c71df;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-right: -18px;
+}
+
+.stepDone {
+  border-right: 2px solid #8c71df;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .doneIcon {
+    color: #fff;
+    width: 35px;
+    margin-right: -20px;
+  }
+
+  .doneTitle {
+    color: #949494;
+    padding-left: 20px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+}
+
+.stepUntouched {
+  margin: 15px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #000;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.iconButton {
+  margin: 0px;
+}
+
+.doneIcon {
+  color: #54dcb4;
+}
+
+.cancelIcon {
+  color: #dc4c74;
+}
+.MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
+  min-width: auto;
+  margin-right: 42px;
+  padding: 0;
+  text-transform: capitalize;
+}
+.MuiTabPanel-root {
+  padding-left: 0;
+  padding-right: 0;
+}
