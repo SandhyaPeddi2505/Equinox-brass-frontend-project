@@ -124,8 +124,8 @@ export const LOCATION_TAX = {
 };
 export const LOCATION_DETAILS = {
   fetch_location_details: (id) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/${id}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
-  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
+  edit_location_details: () => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`,
+  edit_location_row_details: (payload) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`
 };
 
 export const SAMPLE_CRUD = {

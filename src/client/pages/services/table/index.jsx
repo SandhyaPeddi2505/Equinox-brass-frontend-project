@@ -97,29 +97,34 @@ const LocationGridTable = (props) => {
       if (locationDetails.locationId === rowDetails.locationId) {
         return {
           ...locationDetails,
-          Availability: availability !== "" ? availability : locationDetails.Availability,
+          inStock: availability !== "" ? availability : locationDetails.inStock,
           taxGroupId: taxes || locationDetails.taxGroupId,
-          price: price || locationDetails.price,
-          eventTypeId: 5
+          basePrice: price || locationDetails.basePrice,
+          eventTypeId: locationDetails.eventTypeId
         };
       }
       return locationDetails;
     });
 
-    const singleEditRow = {
-      id: details.id,
-      locationId: 1,
-      Location: details.Location,
-      Availability: availability || details.Availability,
-      taxGroupId: taxes || details.taxGroupId,
-      price: price || details.price,
-      eventTypeId: 5
-    };
+    const singleEditRow = 
+      [
+        {
+          id: details.id,
+          eventTypeId: details.eventTypeId,
+          locationId: details.locationId,
+          locationName: details.locationName,
+          inStock: availability && availability || details.inStock,
+          taxGroupId: taxes && taxes || details.taxGroupId,
+          basePrice: price && price || details.basePrice,
+          createdOn: details.createdOn,
+          modifiedOn: details.modifiedOn,
+          modifiedBy: details.modifiedBy,
+        }
+      ]
+    ;
 
     setDefaultLocations(editLocationArray);
-    setPrice("");
-    setSelectedTaxes("");
-    setAvailability("");
+
     setEditCheck(false);
     dispatch(editLocationRowDetails(singleEditRow))
       .unwrap()
@@ -153,8 +158,8 @@ const LocationGridTable = (props) => {
     const chekAllAvailability = _.map(defaultLocations, (locationData) => {
       return {
         ...locationData,
-        eventTypeId: 5,
-        Availability: !isChecked
+        eventTypeId: locationData.eventTypeId,
+        inStock: !isChecked
       };
     });
 
@@ -167,8 +172,8 @@ const LocationGridTable = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].LOCATION_ERROR_MESSAGE,
-            type: "error"
+            message: locales[language].LOCATION_SUCCESS_MESSAGE,
+            type: "success"
           })
         );
       })
@@ -176,8 +181,8 @@ const LocationGridTable = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].LOCATION_SUCCESS_MESSAGE,
-            type: "success"
+            message: locales[language].LOCATION_ERROR_MESSAGE,
+            type: "error"
           })
         );
       });
@@ -470,7 +475,6 @@ const LocationGridTable = (props) => {
         width: 100,
 
         renderCell: (params) => {
-          console.log('params', params);
           return (
             <>
               {params.row.id === rowDetails?.id && editCheck ? (
@@ -500,7 +504,7 @@ const LocationGridTable = (props) => {
     const handleEditClick = () => {
       setEditCheck(true);
       setRowDetails(index);
-      setTextPrice(index.price);
+      setTextPrice(index.basePrice);
       setSelectedTaxId(index.taxGroupId);
     };
 
@@ -554,7 +558,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+    {defaultLocations &&  <Box component="div" sx={{ height: 400, width: "100%" }}>
         <DataGrid
           rows={defaultLocations}
           columns={columnsData}
@@ -577,7 +581,8 @@ const LocationGridTable = (props) => {
           hideFooter={hideFooter}
           disableRowSelectionOnClick
         />
-      </Box>
+      </Box>}
+     
     </>
   );
 };

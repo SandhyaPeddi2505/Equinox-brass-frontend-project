@@ -23,7 +23,7 @@ export const fetchLocationDetails = createAsyncThunk("locationDefultSlice/fetchL
 });
 // FOR Editing Location Details
 export const editLocationDetails = createAsyncThunk("locationDefultSlice/editLocationDetails", (payload) => {
-  return apiCall({ url: LOCATION_DETAILS.edit_location_details(payload), method: "POST" }).then((response) => {
+  return apiCall({ url: LOCATION_DETAILS.edit_location_details(payload), method: "PUT", data: payload }).then((response) => {
     return response;
   });
 });
