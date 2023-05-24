@@ -121,13 +121,15 @@ function Stepper({
                   </Button>
                 )}
                 {currentStep === stepDefinations?.length - 1 ? (
-                  <Button sx={stepperStyle().proceedButtons} onClick={submitButtonCallBack}>
+                  <Button 
+                    sx={stepperStyle().proceedButtons} 
+                    onClick={() => submitButtonCallBack()}>
                     {submitButtonText}
                   </Button>
                 ) : (
                   <Button
                     sx={stepperStyle().proceedButtons}
-                    onClick={proceed}
+                    onClick={() => submitButtonCallBack(proceed)} //proceed
                     disabled={currentStep >= stepDefinations.length - 1}
                   >
                     {locales[language].PROCEED}

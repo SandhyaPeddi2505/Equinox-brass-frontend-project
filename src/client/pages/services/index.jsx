@@ -15,7 +15,7 @@ import "./index.scss";
 
 const Services = (props) => {
   const dispatch = useDispatch();
-  // const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedService, setSelectedService] = useState();
@@ -89,7 +89,7 @@ const Services = (props) => {
           setRefreshServiceGroup={setRefreshServiceGroup}
         />
       )}
-      {serviceGroup && serviceGroup?.length ? (
+      {serviceGroup && serviceGroup?.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
             servicesListData={getAllServicesByGroupId(selectedGroupId)}
@@ -104,7 +104,7 @@ const Services = (props) => {
           ></ServiceMeta>
         </Box>
       ) : null}
-      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup}></AddNewServiceDialog>
+      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup?.data}></AddNewServiceDialog>
     </>
   );
 };

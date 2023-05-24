@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Dialog, Container, Typography, Divider, Box } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
@@ -22,6 +22,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
+  //const [isSubmitDataOnFinalStep, setIsSubmitDataOnFinalStep] = useState(false);
+  const [currentStep, setCurrentStep] = useState(1);
 
   const {
     register,
@@ -49,6 +51,24 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       complementaryServices: null
     }
   });
+  
+  const isEmpty = (obj) => {
+    for (const prop in obj) {
+      if (Object.hasOwn(obj, prop)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  useEffect(() => {
+    console.log(currentStep);
+  }, [currentStep])
+
+  useEffect(() => {
+    errors.error = 'Initial Load'
+  },[]);
+  
 
   const onSubmit = (data) => {
     setLoading(true);
@@ -92,8 +112,11 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     dispatch(addServicesData(data));
   };
 
-  const onSubmitCallBack = () => {
-    formRef.current.requestSubmit();
+  const onSubmitCallBack = (proceed) => {
+    console.log(currentStep, proceed);
+    console.log(isEmpty(errors)); 
+    formRef.current.requestSubmit()
+    isEmpty(errors) && proceed();
   };
 
   const stepDefinations = [
@@ -132,6 +155,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
               control={control}
               setValue={setValue}
               editable={false}
+              errors={errors}
             />
           </Box>
         </>
@@ -182,14 +206,16 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
         PaperProps={ServiceStyles().dialogBoxPaperProps}
         fullWidth
       >
+        {currentStep}
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+          <form onSubmit={currentStep === stepDefinations && stepDefinations?.length - 1 ? handleSubmit(onSubmit) : handleSubmit(void(0))} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
               handleClose={handleClose}
               showBackButton={true}
               submitButtonText={locales[language].CREATE_SERVICE}
               submitButtonCallBack={onSubmitCallBack}
+              setCurrentStep={setCurrentStep}
             />
           </form>
         </Container>
