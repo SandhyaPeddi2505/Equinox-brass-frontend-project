@@ -58,10 +58,10 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: addOnIds,
-      createdOn: "2023-05-24T13:07:55.217Z",
-      modifiedOn: "2023-05-24T13:07:55.217Z",
-      createdBy: "string",
-      modifiedBy: "string"
+      createdOn: "",
+      modifiedOn: "",
+      createdBy: "",
+      modifiedBy: ""
     };
 
     dispatch(addServicesData(data))
@@ -102,10 +102,10 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
       addOnEventTypeID: compleIDs,
-      createdOn: "2023-05-24T13:07:55.217Z",
-      modifiedOn: "2023-05-24T13:07:55.217Z",
-      createdBy: "string",
-      modifiedBy: "string"
+      createdOn: "",
+      modifiedOn: "",
+      createdBy: "",
+      modifiedBy: ""
     };
 
     dispatch(addServicesData(data))

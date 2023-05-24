@@ -251,8 +251,8 @@ const Services = (props) => {
     dispatch(getServiceGroups())
       .unwrap()
       .then((resp) => {
-        // setServiceGroup(resp);
-        setServiceGroup(tmpData);
+        setServiceGroup(resp);
+        // setServiceGroup(tmpData);
       })
       .catch((err) => {
         console.log(err);
@@ -283,9 +283,10 @@ const Services = (props) => {
 
   useEffect(() => {
     console.log("selectedService", selectedService);
-    // if(selectedService)
-    // dispatch(getServiceDetailsById(selectedService?.id));
-    dispatch(getServiceDetailsById(selectedService?.serviceId));
+    if(selectedService){
+      // dispatch(getServiceDetailsById(selectedService?.id));
+      dispatch(getServiceDetailsById(selectedService?.serviceId));
+    }
   }, [selectedService]);
 
   useEffect(() => {}, [serviceDetails]);

@@ -48,14 +48,14 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           setCheckBoxDataList(resp);
         });
     } else {
-      console.log("tertete", servicesData)
+      console.log("tertete", servicesData);
       setCheckBoxDataList(servicesData);
       setCheckBoxDataListInit(servicesData);
     }
   }, []);
 
   useEffect(() => {
-    console.log("checkBoxDataListInit", checkBoxDataListInit)
+    console.log("checkBoxDataListInit", checkBoxDataListInit);
   }, [checkBoxDataListInit]);
 
   const checkBoxLabel = {
@@ -77,7 +77,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
   // SEARCH AND FILTER DATA BY GROUP AND SUBGROUP
   const searchValue = (event) => {
-    
     if (event) {
       const searchVal = event.target.value.toLowerCase();
 
@@ -101,7 +100,11 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         } else {
           const matchedSubGroups = obj.services.filter((ob) => ob.serviceName.toLowerCase().includes(searchVal));
           if (matchedSubGroups.length) {
-            newFilteredList.push({ serviceGroupId: obj.serviceGroupId, serviceGroupName: obj.serviceGroupName, services: matchedSubGroups });
+            newFilteredList.push({
+              serviceGroupId: obj.serviceGroupId,
+              serviceGroupName: obj.serviceGroupName,
+              services: matchedSubGroups
+            });
           }
         }
       });
@@ -148,7 +151,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   };
 
   useEffect(() => {
-    console.log("selectedCheckBoxIDs", selectedCheckBoxIDs)
+    console.log("selectedCheckBoxIDs", selectedCheckBoxIDs);
   }, [selectedCheckBoxIDs]);
 
   const [checkedItems, setCheckedItems] = useState([]);
@@ -217,7 +220,12 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           >
             {!isEmpty(checkBoxDataListInit) &&
               checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName }) => {
-              console.log("🖖 ~ file: groupwiseCheckbox.jsx:240 ~ checkBoxDataListInit.map ~ loop:", serviceGroupId, selectedCheckBoxIDs, selectedCheckBoxIDs.includes(serviceGroupId) ? 1:2);
+                console.log(
+                  "🖖 ~ file: groupwiseCheckbox.jsx:240 ~ checkBoxDataListInit.map ~ loop:",
+                  serviceGroupId,
+                  selectedCheckBoxIDs,
+                  selectedCheckBoxIDs.includes(serviceGroupId) ? 1 : 2
+                );
 
                 return (
                   <MenuItem
@@ -253,27 +261,38 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                     <Grid item md={6} key={serviceGroupId}>
                       <FormGroup>
                         <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
-                        {services?.map(({ serviceId, serviceName, eventServiceType, addOnIDs, complemIDs }) => {
-                          const parentMapped =
-                            type === "regular" && complemIDs?.length && complemIDs.includes(currentDataID);
+                        {services?.map(
+                          ({
+                            serviceId,
+                            serviceName,
+                            eventServiceType,
+                            addOnEventTypeIds,
+                            complementoryEventTypeIds
+                          }) => {
+                            const parentMapped =
+                              type === "regular" &&
+                              complementoryEventTypeIds?.length &&
+                              complementoryEventTypeIds.includes(currentDataID);
 
-                          return (
-                            (type === "all" || (type === eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
-                              <FormControlLabel
-                                key={serviceId}
-                                sx={{ checkBoxLabel }}
-                                control={
-                                  <Checkbox
-                                    sx={CommonStyleConstants().groupwiseCheckbox}
-                                    onChange={() => handleFilterItemChecked(serviceId)}
-                                    checked={checkedItems.includes(serviceId)}
-                                  />
-                                }
-                                label={serviceName}
-                              />
-                            )
-                          );
-                        })}
+                            return (
+                              (type === "all" ||
+                                (type === eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
+                                <FormControlLabel
+                                  key={serviceId}
+                                  sx={{ checkBoxLabel }}
+                                  control={
+                                    <Checkbox
+                                      sx={CommonStyleConstants().groupwiseCheckbox}
+                                      onChange={() => handleFilterItemChecked(serviceId)}
+                                      checked={checkedItems.includes(serviceId)}
+                                    />
+                                  }
+                                  label={serviceName}
+                                />
+                              )
+                            );
+                          }
+                        )}
                       </FormGroup>
                     </Grid>
                   )
