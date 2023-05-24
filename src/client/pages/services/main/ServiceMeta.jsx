@@ -14,7 +14,8 @@ import EditIcon from "@mui/icons-material/Edit";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+// import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import GroupwiseCheckBoxes from "../common/groupwiseCheckbox";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
@@ -32,11 +33,13 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  console.log("🖖 ~ file: ServiceMeta.jsx:36 ~ ServiceMeta ~ serviceDetails:", serviceDetails, selectedService);
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
-    dispatch(getServiceDetailsById(selectedService?.id));
+    console.log("🖖 ~ file: ServiceMeta.jsx:44 ~ useEffect ~ selectedService:", selectedService);
+    if (selectedService?.serviceId) dispatch(getServiceDetailsById(selectedService?.serviceId));
     dispatch(fetchLocationDetails());
   }, []);
 
@@ -44,12 +47,22 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
     setActiveTab(newValue);
   };
 
-  const saveAddOnsData = (data) => {
+  const saveAddOnsData = (addOnIds) => {
+    console.log("🖖 ~ file: ServiceMeta.jsx:49 ~ saveAddOnsData ~ data:", data);
     // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(data)) {
+    if (!size(addOnIds)) {
       dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
       return;
     }
+    const data = {
+      serviceType: "ADDON",
+      eventTypeId: selectedService.serviceId,
+      addOnEventTypeID: addOnIds,
+      createdOn: "2023-05-24T13:07:55.217Z",
+      modifiedOn: "2023-05-24T13:07:55.217Z",
+      createdBy: "string",
+      modifiedBy: "string"
+    };
 
     dispatch(addServicesData(data))
       .unwrap()
@@ -57,7 +70,12 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].ADD_ONS_MAPPED,
+            message: locales[language].ADDON_SERVICES.concat(
+              " ",
+              locales[language].SAVED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
@@ -73,14 +91,37 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       });
   };
 
-  const saveCompleData = (data) => {
+  const saveCompleData = (compleIDs) => {
+
+    if (!size(compleIDs)) {
+      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
+      return;
+    }
+
+    const data = {
+      serviceType: "REGULAR",
+      eventTypeId: selectedService.serviceId,
+      addOnEventTypeID: compleIDs,
+      createdOn: "2023-05-24T13:07:55.217Z",
+      modifiedOn: "2023-05-24T13:07:55.217Z",
+      createdBy: "string",
+      modifiedBy: "string"
+    };
+
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].COMPLE_MAPPED,
+            message: locales[language].COMPLIMENTRY.concat(
+              " ",
+              locales[language].SERVICES,
+              " ",
+              locales[language].SAVED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
@@ -102,7 +143,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
             {serviceDetails?.name}
-            <Chip label={serviceDetails?.serviceType} sx={{ ml: 1 }} />
+            <Chip label={serviceDetails?.serviceName} sx={{ ml: 1 }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
             {editModeOn ? (
@@ -171,7 +212,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveAddOnsData}
                 type="addOn"
-                currentDataID={serviceDetails?.id}
+                currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.addOns}
                 editable={true}
               />
@@ -180,7 +221,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveCompleData}
                 type="regular"
-                currentDataID={serviceDetails?.id}
+                currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.complementaryServices}
                 editable={true}
               />

@@ -16,6 +16,7 @@ export const services = createSlice({
   initialState,
   reducers: {
     setServicesData: (state, action) => {
+      // console.log("🖖 ~ file: services.slice.js:22 ~ action:", action);
       state.setData.data = action.payload;
     }
   },
@@ -79,9 +80,12 @@ export const services = createSlice({
 });
 
 export const getServicesData = createAsyncThunk("getServicesData", (data) => {
-  return apiCall({ url: SERVICES.addServices("services"), method: "GET", data }).then((response) => {
-    return response;
-  });
+  return apiCall({ url: SERVICES.addServices("event-service/service-group/"), method: "GET", data }).then(
+    (response) => {
+      console.log("api data backed", response);
+      return response;
+    }
+  );
 });
 
 export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {
@@ -91,7 +95,11 @@ export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById",
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
-  return apiCall({ url: SERVICES.addServices("addOns"), method: "POST", data }).then((response) => {
+  return apiCall({
+    url: SERVICES.addServices("event-service/event-type/saveAddonOrComplementory"),
+    method: "POST",
+    data
+  }).then((response) => {
     return response;
   });
 });

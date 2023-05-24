@@ -35,7 +35,7 @@
   "ASSIGN_PERMISSIONS": "Attribuer des autorisations",
   "SELECT_PERMISSIONS": "Sélectionnez les autorisations",
   "SAVE_CHANGES": "Sauvegarder les modifications",
-  "ATLEAST_ONE_SERVICE": "Select Atleast One Service",
+  "ATLEAST_ONE_SERVICE": "Sélectionnez au moins un service",
   "ATLEAST_ONE_PERMISSION": "Sélectionnez au moins une autorisation",
   "TO_CREATE_ATLEAST_ONE_PERMISSION": "Pour créer un nouveau rôle, veuillez sélectionner au moins une autorisation",
   "DELETE_RECORD": "voulez-vous supprimer cet enregistrement ?",

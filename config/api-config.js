@@ -267,7 +267,10 @@ export const SERVICEGROUP = {
 
 export const SERVICES = {
   addServices: (type) => {
-    return `${BASE_URI_LOCAL_TEST}/${type}`;
+    console.log("🖖 ~ file: api-config.js:274 ~ export  SERVICES.addServices:", `${API_BASE_ENDPOINT}/${type}`);
+    
+    // return `${API_BASE_ENDPOINT}${type}`;
+    return `${API_BASE_ENDPOINT}${type}`;
   }
 };
 
@@ -298,7 +301,9 @@ export const POSTCLIENTDETAILS = {
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    // return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
+
   },
   createServiceDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails`;

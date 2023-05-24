@@ -32,6 +32,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
+  console.log("🖖 ~ file: index.jsx:35 ~ GroupwiseCheckbox ~ servicesData:", servicesData);
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
@@ -50,6 +51,10 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
       setCheckBoxDataListInit(servicesData);
     }
   }, []);
+
+  useEffect(() => {
+    console.log("CheckBoxDataList", checkBoxDataList)
+  }, [checkBoxDataList]);
 
   const checkBoxLabel = {
     fontWeight: "400",

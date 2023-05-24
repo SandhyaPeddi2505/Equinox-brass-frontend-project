@@ -19,6 +19,7 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
+  console.log("🖖 ~ file: ServiceProfile.jsx:22 ~ ServiceGroupName:", ServiceGroupName);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
