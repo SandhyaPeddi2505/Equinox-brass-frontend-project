@@ -57,7 +57,8 @@ export const sampleCrudListEdit = `${sampleCrud}/edit/:details`;
 // SAMPLE CRUD
 export const selectChipsTmp = "/select-chips-tmp";
 export const selectChipsTmpPage = "/select-chips-tmp/page";
-
+//  APPOINTMENT
+export const appointment = "/appointment";
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
@@ -68,7 +69,7 @@ export const services = "/services";
 
 //  CLIENT
 export const client = "/client";
-export const clientDetails = `${client}/details/:clientId`
+export const clientDetails = `${client}/details/:clientId`;
 // PRCTITIONER
 export const practitioner = "/practitioner";
 export const practitionerMain = `${practitioner}/details/:employeeId`;
