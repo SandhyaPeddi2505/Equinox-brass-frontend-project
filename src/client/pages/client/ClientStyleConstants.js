@@ -516,6 +516,7 @@ const ClientStyles = () => {
       bgcolor: (theme) => theme.palette.button.main
     }
   };
+
   return {
     clientPaper,
     listItemParentBox,
