@@ -293,6 +293,7 @@ export const CLIENTLISTDETAILS = {
 export const POSTCLIENTDETAILS = {
   postClientList: () => {
     return `${BASE_URI_LOCAL_TEST}/clientListing`;
+    // return `${API_BASE_ENDPOINT}event-service/service-group/`;
   }
 };
 

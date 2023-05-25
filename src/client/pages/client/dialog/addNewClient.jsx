@@ -21,7 +21,6 @@ import React, { useEffect, useState } from "react";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
-
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
@@ -123,9 +122,9 @@ function SimpleDialog(props) {
       dispatch(masterList())
         .unwrap()
         .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
-        .catch((err) => {});
+        .catch((err) => { });
     }
     if (localStorage.getItem("app_meta_location") === null) {
       dispatch(masterLocationList())
@@ -133,11 +132,12 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta_location", JSON.stringify(response));
         })
-        .catch((err) => {});
+        .catch((err) => { });
     }
   }, []);
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const onSubmit = (data) => {
     setaddClicked(true);
     const AddNewClientObj = {
@@ -170,7 +170,7 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch((err) => {});
+      .catch((err) => { });
     reset();
     handleClose();
   };
@@ -257,8 +257,8 @@ function SimpleDialog(props) {
                           select
                           label={locales[language].DEFAULT_LOCATION}
                         >
-                          {items.locations &&
-                            items.locations.map((option) => (
+                          {locations?.data &&
+                            locations?.data?.map((option) => (
                               <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
                                 {option.name}
                               </MenuItem>
@@ -358,7 +358,7 @@ function SimpleDialog(props) {
                           label={locales[language].COUNTRY}
                         >
                           {Object.values(items.countries).map((country) => (
-                            <MenuItem key={country.countryId} value={country.countryId}>
+                            <MenuItem key={country.id} value={country.id}>
                               {country.name}
                             </MenuItem>
                           ))}
@@ -386,7 +386,7 @@ function SimpleDialog(props) {
                           }}
                         >
                           {Object.values(listStates).map((state) => (
-                            <MenuItem key={state.stateId} value={state.stateId}>
+                            <MenuItem key={state.id} value={state.id}>
                               {state.name}
                             </MenuItem>
                           ))}
@@ -414,7 +414,7 @@ function SimpleDialog(props) {
                           }}
                         >
                           {Object.values(listCities).map((city) => (
-                            <MenuItem key={city.cityId} value={city.cityId}>
+                            <MenuItem key={city.id} value={city.id}>
                               {city.name}
                             </MenuItem>
                           ))}
