@@ -32,13 +32,13 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [activeTab, setActiveTab] = useState(1);
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-  console.log("🖖 ~ file: ServiceMeta.jsx:36 ~ ServiceMeta ~ serviceDetails:", serviceDetails, selectedService);
+
+  const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const serviceDetails = serviceDetailsData.data;
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
 
   useEffect(() => {
-    console.log("🖖 ~ file: ServiceMeta.jsx:44 ~ useEffect ~ selectedService:", selectedService);
     if (selectedService?.serviceId) dispatch(getServiceDetailsById(selectedService?.serviceId));
     dispatch(fetchLocationDetails());
   }, []);
@@ -48,7 +48,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   };
 
   const saveAddOnsData = (addOnIds) => {
-    console.log("🖖 ~ file: ServiceMeta.jsx:49 ~ saveAddOnsData ~ data:", data);
     // IF NO ANY SERVICE SELECTED, SHOW ALERT
     if (!size(addOnIds)) {
       dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
@@ -92,7 +91,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   };
 
   const saveCompleData = (compleIDs) => {
-
     if (!size(compleIDs)) {
       dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
       return;
@@ -143,7 +141,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
             {serviceDetails?.name}
-            <Chip label={serviceDetails?.serviceName} sx={{ ml: 1 }} />
+            <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
             {editModeOn ? (
@@ -194,7 +192,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
               </TabList>
             </Box>
             <TabPanel value={1}>
-              <ServiceProfile
+              {/* <ServiceProfile
                 Profile={serviceDetails?.profile}
                 ServiceType={serviceDetails?.serviceType}
                 ServiceGroupName={serviceDetails?.serviceGroupName}
@@ -203,6 +201,16 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 serviceGroupData={serviceGroupData}
                 formRef={formRef}
                 selectedServiceId={selectedService?.id}
+              /> */}
+               <ServiceProfile
+                Profile={serviceDetails}
+                ServiceType={serviceDetails?.eventServiceType}
+                ServiceGroupName={serviceDetails?.serviceGroupName}
+                EditMode={editModeOn}
+                selectedGroupId={selectedGroupId}
+                serviceGroupData={serviceGroupData?.data}
+                formRef={formRef}
+                selectedServiceId={selectedService?.serviceId}
               />
             </TabPanel>
             <TabPanel value={2}>

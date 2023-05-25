@@ -25,7 +25,7 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
-  console.log("🖖 ~ file: groupwiseCheckbox.jsx:28 ~ GroupwiseCheckbox ~ selectedDataIDs:", currentDataID);
+ 
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -33,7 +33,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-  console.log("🖖 ~ file: index.jsx:35 ~ GroupwiseCheckbox ~ servicesData:", servicesData);
+ 
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
@@ -48,15 +48,11 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           setCheckBoxDataList(resp);
         });
     } else {
-      console.log("tertete", servicesData);
+      
       setCheckBoxDataList(servicesData);
       setCheckBoxDataListInit(servicesData);
     }
   }, []);
-
-  useEffect(() => {
-    console.log("checkBoxDataListInit", checkBoxDataListInit);
-  }, [checkBoxDataListInit]);
 
   const checkBoxLabel = {
     fontWeight: "400",
@@ -139,7 +135,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const handleClose = () => setAnchorEl(null);
 
   const showHideFilterCheckBoxClick = (e) => {
-    console.log("🖖 ~ file: groupwiseCheckbox.jsx:146 ~ showHideFilterCheckBoxClick ~ e:", e, selectedCheckBoxIDs);
     setSelectedCheckBoxIDs((prevIDs) => {
       if (!prevIDs.includes(e)) return [...prevIDs, e];
       else {
@@ -149,10 +144,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
       }
     });
   };
-
-  useEffect(() => {
-    console.log("selectedCheckBoxIDs", selectedCheckBoxIDs);
-  }, [selectedCheckBoxIDs]);
 
   const [checkedItems, setCheckedItems] = useState([]);
 
@@ -220,13 +211,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           >
             {!isEmpty(checkBoxDataListInit) &&
               checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName }) => {
-                console.log(
-                  "🖖 ~ file: groupwiseCheckbox.jsx:240 ~ checkBoxDataListInit.map ~ loop:",
-                  serviceGroupId,
-                  selectedCheckBoxIDs,
-                  selectedCheckBoxIDs.includes(serviceGroupId) ? 1 : 2
-                );
-
+               
                 return (
                   <MenuItem
                     sx={{

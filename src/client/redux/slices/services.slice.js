@@ -16,7 +16,6 @@ export const services = createSlice({
   initialState,
   reducers: {
     setServicesData: (state, action) => {
-      // console.log("🖖 ~ file: services.slice.js:22 ~ action:", action);
       state.setData.data = action.payload;
     }
   },

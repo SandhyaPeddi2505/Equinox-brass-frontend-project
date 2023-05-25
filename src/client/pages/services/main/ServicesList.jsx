@@ -22,7 +22,6 @@ import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
-console.log("🖖 ~ file: ServicesList.jsx:25 ~ ServicesList ~ servicesListData:", selectedService, servicesListData, serviceAutoCompleteList );
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
@@ -38,12 +37,6 @@ console.log("🖖 ~ file: ServicesList.jsx:25 ~ ServicesList ~ servicesListData:
     });
     setServiceAutoCompleteList(filteredServiceList || servicesListData);
   };
-
-  console.log(
-    "🖖 ~ file: ServicesList.jsx:27 ~ ServicesList ~ globalReducer:",
-    serviceAutoCompleteList,
-    servicesListData
-  );
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);

@@ -13,6 +13,7 @@ import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
   const { serviceData, getSelectedGroupId, setRefreshServiceGroup } = props;
+ 
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
