@@ -1,10 +1,12 @@
 import "../index.scss";
 
-import { Container, Dialog } from "@mui/material";
 import React, { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
+import { Dialog } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
+import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import SelectPractitioner from "../components/selectPractitioner";
 import SelectServices from "../components/selectServices";
 import Stepper from "@components/stepper";
@@ -48,7 +50,7 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     {
       stepCount: 1,
       caption: "Select Location",
-      renderComponent: "kjhs "
+      renderComponent: <SelectLocation />
     },
     {
       stepCount: 2,
@@ -63,7 +65,7 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     {
       stepCount: 4,
       caption: "Select Date & Time",
-      renderComponent: "kjhs "
+      renderComponent: <SelectDateTime />
     }
   ];
 

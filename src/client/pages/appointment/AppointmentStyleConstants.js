@@ -1,5 +1,5 @@
 const AppointmentStyles = () => {
-  const dialogBoxMaxWidth = "lg";
+  const dialogBoxMaxWidth = "xl";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const preferenceDialogTitle = {
     fontWeight: "600",
@@ -12,6 +12,13 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
+  };
+  const dateTimeText = {
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#232429"
   };
   const customerServiceContent = {
     fontWeight: "500",
@@ -104,6 +111,32 @@ const AppointmentStyles = () => {
     width: "800px"
   };
   const tableHead = { fontWeight: "700", fontSize: "12px", color: (theme) => theme.palette.header.titleColor };
+  const paperForDateCalender = {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  };
+  const calendarnotesTitle = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingRight: "12px"
+  };
+  const calendarnotesSubtitle = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.darkBlue
+  };
+  const badgeCircle = {
+    "& .MuiBadge-anchorOriginBottomRightCircular": {
+      right: "19px"
+    }
+  };
+  const dividerText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#84858F"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -125,7 +158,13 @@ const AppointmentStyles = () => {
     serviceAvailedChip,
     collapseTableBody,
     tableBody,
-    tableHead
+    tableHead,
+    paperForDateCalender,
+    calendarnotesTitle,
+    calendarnotesSubtitle,
+    badgeCircle,
+    dateTimeText,
+    dividerText
   };
 };
 export default AppointmentStyles;
