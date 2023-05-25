@@ -67,7 +67,6 @@ export const columnsData = (locales, language) => {
       align: "left",
       renderCell: (params) => {
         const locations = params?.row?.locations;
-        console.log(locations);
         return (
           <>
             <Box>

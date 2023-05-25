@@ -22,8 +22,8 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
         )}
       </ListItemAvatar>
       <Box sx={{ marginLeft: "5px" }}>
-        <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${technicianDetails.technicianName || "--"} ${
-          technicianDetails.technicianLastName || "--"
+        <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${technicianDetails.firstName || "--"} ${
+          technicianDetails.lastName || "--"
         }`}</Typography>
 
         <Box sx={{ display: "flex" }}>

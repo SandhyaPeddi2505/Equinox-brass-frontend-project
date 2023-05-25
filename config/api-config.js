@@ -316,8 +316,8 @@ export const TECHNICIANS = {
   getTechniciansData: (data) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employees`;
   },
-  getTechniciansDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  getTechniciansDetails: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
   },
   getSelectedServices: () => {
     return `${BASE_URI_LOCAL_TEST}/selectedService`;

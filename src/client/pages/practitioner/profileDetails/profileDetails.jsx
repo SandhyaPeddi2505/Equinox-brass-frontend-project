@@ -13,6 +13,7 @@ const ProfileDetails = (props) => {
   const { technicianDetails, getData } = props;
   const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);
+  const profileData = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
   const handleEdit = useCallback(() => {
     setEditOpen(!isEditOpen);
   });
@@ -34,7 +35,7 @@ const ProfileDetails = (props) => {
           borderRadius: "8px"
         }}
       >
-        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
+        <CommonProfile technicianDetails={profileData} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
         {!isEditOpen && (
           <Grid container spacing={2}>
             <Grid item lg={12}>
@@ -45,23 +46,23 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].PHONE_NUMBER}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.phone || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.phoneNumber || "--"}</Typography>
             </Grid>
             <Grid item lg={8}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_PHONE}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.alternatePhone || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.alternatePhone || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].GENDER}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.gender || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.gender || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].EMAIL}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.email || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.email || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_EMAIL}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.alternateEmail || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.alternateEmail || "--"}</Typography>
             </Grid>
             <Grid item lg={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
@@ -71,20 +72,20 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].JOINING_DATE}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.joiningDate || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.joiningDate || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].LICENCE}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.licence || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.licence || "--"}</Typography>
             </Grid>
             <Grid item lg={4}></Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ROLE}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.role || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.role || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].MANAGER}</Typography>
-              <Typography sx={styleData.profileData}>{technicianDetails?.manager || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.manager || "--"}</Typography>
             </Grid>
           </Grid>
         )}
