@@ -238,9 +238,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         sx={{
           display: "flex",
           justifyContent: "space-between",
-          marginBottom: "12px",
-          paddingLeft: "0px",
-          paddingRight: "0px"
+          marginBottom: "12px"
         }}
       >
         <Box
