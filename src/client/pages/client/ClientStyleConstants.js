@@ -220,6 +220,40 @@ const ClientStyles = () => {
     fontWeight: "500",
     fontSize: "12px"
   };
+  const product = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const service = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const servicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
   const serviceBalanceChip = {
     backgroundColor: "transparent",
     color: (theme) => theme.palette.warning.orangeDelight,
@@ -244,10 +278,56 @@ const ClientStyles = () => {
     p: 0.3,
     mr: 4
   };
+  const purchaseServicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.darkRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.darkRed,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseProduct = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticYellow,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticYellow,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseService = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticBlue,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticBlue,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+
+  const reorderButton = {
+    backgroundColor: (theme) => theme.palette.button.CTAPurple,
+    color: (theme) => theme.palette.button.backgroundFilterList,
+    borderColor: (theme) => theme.palette.button.CTAPurple,
+    padding: (theme) => theme.spacing(1, 1),
+    width: "112px",
+    height: "38px",
+    borderRadius: "4px"
+    // marginLeft: "928px"
+  };
+
   const userHeaderBoxContent = {
     display: "flex",
     justifyContent: "start"
   };
+
   const userHeaderBoxContentEdit = {
     display: "flex",
     justifyContent: "space-around"
@@ -362,16 +442,81 @@ const ClientStyles = () => {
     marginBottom: "18px"
   };
   const notesDialogBox = { width: "520px", margin: "auto" };
-  const radioLabel = {
-    fontWeight: "700",
-    fontSize: "13px",
-    marginBottom: "5px",
-    color: (theme) => theme.palette.header.groupText
-  };
+
   const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 };
 
   const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
   const notesDevider = { marginLeft: "24px", marginRight: "24px" };
+  const preferenceDialogTitle = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const selectLocDesc = {
+    marginBottom: "50px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const selectPractitionerDesc = {
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const anyPractitioner = { fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const radioGroupTitle = {
+    fontWeight: "700",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    marginBottom: "10px"
+  };
+  const preferenceRadioLabel = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const radioButtonStyle = {
+    color: "#BBBBBB",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const doneSuccessModuleButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    marginBottom: "25px",
+    marginRight: "5px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const operationDialogMsg = {
+    marginTop: "30px",
+    marginBottom: "30px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const notesSaveButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    marginLeft: "190px",
+    marginBottom: "24px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -387,7 +532,7 @@ const ClientStyles = () => {
     collapseTablePurchaseTotal,
     notesDialogText,
     noteButtonSection,
-
+    anyPractitioner,
     notesListPaper,
     rolesList,
     notesView,
@@ -430,20 +575,34 @@ const ClientStyles = () => {
     profileChip,
     homeIcon,
     errorMessage,
+    product,
+    service,
+    servicePackage,
     userHeaderBoxContentEdit,
     addNotesTitle,
     addNotesDesc,
     notesDialogBox,
-    radioLabel,
+    checkBoxStyle,
     activeServiceGroup,
     deactiveServiceGroup,
-    userHeaderBoxContentEdit,
     profileChipNonMember,
     profileChipExpired,
     addNewCloseButton,
-
     notesCloseButton,
-    notesDevider
+    notesDevider,
+    purchaseServicePackage,
+    purchaseProduct,
+    purchaseService,
+    reorderButton,
+    preferenceDialogTitle,
+    selectLocDesc,
+    selectPractitionerDesc,
+    radioGroupTitle,
+    preferenceRadioLabel,
+    radioButtonStyle,
+    doneSuccessModuleButton,
+    operationDialogMsg,
+    notesSaveButton
   };
 };
 

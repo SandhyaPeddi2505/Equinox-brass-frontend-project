@@ -62,19 +62,32 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   };
   const onSubmit = (data) => {
     setLoading(true);
+    // const payload = {
+    //   employeeId,
+    //   locationId,
+    //   avaiablity: {
+    //     fromDate: data.fromDate,
+    //     toDate: data.toDate,
+    //     isDayOff: data.isDayOff,
+    //     note: data.note,
+    //     timeSlots: {
+    //       start: data.startTime,
+    //       end: data.endTime
+    //     }
+    //   }
+    // };
     const payload = {
-      employeeId,
-      locationId,
-      avaiablity: {
-        fromDate: data.fromDate,
-        toDate: data.toDate,
-        isDayOff: data.isDayOff,
-        note: data.note,
-        timeSlots: {
-          start: data.startTime,
-          end: data.endTime
+      customWorkingHours: [
+        {
+          employeeId,
+          locationId,
+          effectiveStartDate: data.fromDate,
+          effectiveEndDate: data.toDate,
+          startTime: data.startTime,
+          endTime: data.endTime,
+          note: data.note
         }
-      }
+      ]
     };
     dispatch(createAvaiablity(payload))
       .unwrap()

@@ -42,6 +42,9 @@ const Practitioner = lazy(() => import("@pages/practitioner"));
 
 // users
 const Users = lazy(() => import("@pages/users"));
+
+// Appointment
+const Appointment = lazy(() => import("@pages/appointment"));
 // EVENTSTYPES
 const EventTypes = lazy(() => import("@pages/eventTypes"));
 
@@ -103,6 +106,7 @@ const AllRoutes = () => {
               <Route path={paths.users} element={<Users />}>
                 <Route path={paths.usersMain} element={<RolesMain />} />
               </Route>
+              <Route path={paths.appointment} element={<Appointment />} />
               <Route path={paths.services} element={<Services />} />
               <Route path={paths.client} element={<Client />} />
               <Route path={paths.clientDetails} element={<ClientDetails />} />

@@ -76,7 +76,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
                 disablePadding
                 disableRipple
                 disableFocusRipple
-                sx={ServiceStyles().ListItemButton}
+                sx={ServiceStyles().listItemButton}
               >
                 {service.name}{" "}
               </ListItemButton>

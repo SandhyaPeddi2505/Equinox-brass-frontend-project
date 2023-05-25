@@ -1,14 +1,13 @@
-{
-  "appointmentHistory": [
+ [
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "HydraFacial Deluxe",
+      "dateAndTime": "08/05/2023",
+      "location": "Kolhapur",
+      "totalAmount": "800",
+      "status": "Completed",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "HydraFacial ",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
@@ -24,27 +23,27 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }
     },
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "Chiro",
+      "dateAndTime": "08/05/2023",
+      "location": "Dallas",
+      "totalAmount": "800",
+      "status": "No Show",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "Chiro Deluxe",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
           "price": "200"
         },
         {
-          "serviceName": "Eyebrow Shaping",
+          "serviceName": "Chiro Shaping",
           "time": "08/05/2023",
           "duration": "40M",
           "practitioner": "Kristen D'Souza",
@@ -53,27 +52,27 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }
     },
     {
-      "services": "HydraFacial Deluxe",
-      "DateAndTime": "08/05/2023",
-      "Location": "Dallas",
-      "TotalAmount": "800",
-      "Status": "completed",
+      "servicePackage": "MSG",
+      "dateAndTime": "08/05/2023",
+      "location": "Pune",
+      "totalAmount": "800",
+      "status": "Canceled",
       "serviceDetails": [
         {
-          "serviceName": "HydraFacial Deluxe",
+          "serviceName": "MSG Deluxe",
           "time": "08/05/2023",
           "duration": "55M",
           "practitioner": "Kristen D'Souza",
           "price": "200"
         },
         {
-          "serviceName": "Eyebrow Shaping",
+          "serviceName": "MSGSSS Shaping",
           "time": "08/05/2023",
           "duration": "40M",
           "practitioner": "Kristen D'Souza",
@@ -82,10 +81,10 @@
       ],
       "paymentDetails": {
         "extraDiscount": "5.00",
-        "gratuity": "10%",
+        "gratuity": "10",
         "tax": "3",
         "grandTotal": "325"
       }
-    }   
+    }
   ]
-}
+

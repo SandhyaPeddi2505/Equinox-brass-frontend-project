@@ -13,7 +13,8 @@ import {
   Typography,
   ListItemButton,
   ListItemIcon,
-  Divider
+  Divider,
+  CircularProgress
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
@@ -28,11 +29,13 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
-import { errorMessage, successMessage, REGEX } from "@config/app-config";
+import { errorMessage, REGEX } from "@config/app-config";
+import { getCachedUser } from "@config/msal-auth";
+import moment from "moment";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
-  const { open, seteditopen, editdata } = props;
+  const { open, seteditopen, editdata, setRefreshServiceGroup } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
       name: "",
@@ -47,6 +50,7 @@ export default function EditServiceGroupDialog(props) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState();
+  const [isLoading, setLoading] = useState(false);
 
   const handleDelete = (id) => {
     dispatch(deleteServiceGroup(id))
@@ -87,10 +91,11 @@ export default function EditServiceGroupDialog(props) {
   };
 
   useEffect(() => {
-    setValue("name", editdata.name);
+    setValue("serviceGroupName", editdata.serviceGroupName);
     setValue("description", editdata.description);
-    setDelID(editdata.id);
-    setIconName(editdata.iconUrl);
+    setValue("displayName", editdata.serviceGroupName);
+    setDelID(editdata.serviceGroupId);
+    setIconName(editdata.iconURL);
   }, [editdata]);
 
   const selectIcon = (name, url) => {
@@ -102,11 +107,25 @@ export default function EditServiceGroupDialog(props) {
     seteditopen(!open);
     reset();
     setImgValue(undefined);
+    setRefreshServiceGroup((state) => !state);
   };
 
   const onSubmit = (data) => {
-    const serviceGroupData = { ...editdata, ...data, iconUrl: iconName, isActive: true };
-    dispatch(updateServiceGroup(serviceGroupData))
+    setLoading(true);
+    const modifiedBy = getCachedUser().username;
+    const modifiedOn = moment().format("YYYY-MM-DDT23:59:00.000[Z]");
+    const payload = {
+      serviceGroupId: editdata.serviceGroupId,
+      serviceGroupName: data.serviceGroupName,
+      description: data.description,
+      displayName: data.serviceGroupName,
+      orgClientId: 0,
+      modifiedOn,
+      modifiedBy,
+      iconURL: iconName,
+      isActive: true
+    };
+    dispatch(updateServiceGroup(payload))
       .unwrap()
       .then((resp) => {
         dispatch(
@@ -120,6 +139,7 @@ export default function EditServiceGroupDialog(props) {
         reset();
         setImgValue(undefined);
         handleClose();
+        setLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -130,6 +150,7 @@ export default function EditServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
+        setLoading(false);
       });
   };
   return (
@@ -161,7 +182,7 @@ export default function EditServiceGroupDialog(props) {
                     isRequired
                     type={"text"}
                     control={control}
-                    id="name"
+                    id="serviceGroupName"
                     label={locales[language].SERVICE_GROUP_NAME}
                     variant="outlined"
                     fullWidth
@@ -194,7 +215,7 @@ export default function EditServiceGroupDialog(props) {
                   InputProps={{
                     startAdornment: isUndefined(imgValue) ? (
                       Icons.map((item) => {
-                        if (item.name === editdata.iconUrl) {
+                        if (item.name === editdata.iconURL) {
                           return <img src={item.url} alt="bodywork-icon" width="auto" height="24" />;
                         }
                       })
@@ -280,9 +301,15 @@ export default function EditServiceGroupDialog(props) {
                 </TextField>
               </DialogContent>
               <DialogActions>
-                <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
-                  Save
-                </Button>
+                {isLoading ? (
+                  <Button autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                    <CircularProgress color="inherit" size={16} />
+                  </Button>
+                ) : (
+                  <Button type="submit" autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                    Update
+                  </Button>
+                )}
               </DialogActions>
             </form>
           </Box>

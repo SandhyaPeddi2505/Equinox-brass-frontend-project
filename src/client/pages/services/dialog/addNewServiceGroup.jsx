@@ -13,7 +13,8 @@ import {
   ListItemIcon,
   ListItemButton,
   List,
-  Divider
+  Divider,
+  CircularProgress
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { useForm } from "react-hook-form";
@@ -25,11 +26,13 @@ import { showSnackBar } from "@redux/slices/global";
 import ServiceStyles from "../ServicesStyleConstants";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
-import { errorMessage, successMessage, REGEX } from "@config/app-config";
+import { errorMessage, REGEX } from "@config/app-config";
+import { getCachedUser } from "@config/msal-auth";
+import moment from "moment";
 
 export default function ServiceGroupDialog(props) {
   const dispatch = useDispatch();
-  const { open, setopen } = props;
+  const { open, setopen, setRefreshServiceGroup } = props;
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -44,6 +47,7 @@ export default function ServiceGroupDialog(props) {
   const [imgValue, setImgValue] = useState(undefined);
   const [iconName, setIconName] = useState(undefined);
   const [message, setMessage] = useState(false);
+  const [isLoading, setLoading] = useState(false);
 
   const selectIcon = (name, url) => {
     setImgValue(url);
@@ -57,6 +61,7 @@ export default function ServiceGroupDialog(props) {
     setImgValue(undefined);
     setIconName(undefined);
     setMessage(false);
+    setRefreshServiceGroup((state) => !state);
   };
 
   const iconSelectMessage = () => {
@@ -70,7 +75,18 @@ export default function ServiceGroupDialog(props) {
       setMessage(true);
       return false;
     }
-    const serviceGroupData = { ...data, iconUrl: iconName, isActive: true };
+    setLoading(true);
+    const createdBy = getCachedUser().username;
+    const createdOn = moment().format("YYYY-MM-DDT23:59:00.000[Z]");
+    const serviceGroupData = {
+      serviceGroupName: data.name,
+      description: data.description,
+      displayName: data.name,
+      iconURL: iconName,
+      createdOn,
+      createdBy,
+      isActive: true
+    };
     dispatch(createServiceGroup(serviceGroupData))
       .unwrap()
       .then((resp) => {
@@ -84,6 +100,7 @@ export default function ServiceGroupDialog(props) {
         dispatch(getServiceGroups());
         reset();
         setImgValue(undefined);
+        setLoading(false);
         handleClose();
       })
       .catch((err) => {
@@ -95,6 +112,7 @@ export default function ServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
+        setLoading(false);
       });
   };
 
@@ -259,15 +277,21 @@ export default function ServiceGroupDialog(props) {
                 )}
               </DialogContent>
               <DialogActions>
-                <Button
-                  type="submit"
-                  onClick={iconSelectMessage}
-                  autoFocus
-                  variant="contained"
-                  sx={ServiceStyles().serviceGroupDialogButton}
-                >
-                  {locales[language].CREATE_GROUP}
-                </Button>
+                {isLoading ? (
+                  <Button autoFocus variant="contained" sx={ServiceStyles().serviceGroupDialogButton}>
+                    <CircularProgress color="inherit" size={16} />
+                  </Button>
+                ) : (
+                  <Button
+                    type="submit"
+                    onClick={iconSelectMessage}
+                    autoFocus
+                    variant="contained"
+                    sx={ServiceStyles().serviceGroupDialogButton}
+                  >
+                    {locales[language].CREATE_GROUP}
+                  </Button>
+                )}
               </DialogActions>
             </form>
           </Box>

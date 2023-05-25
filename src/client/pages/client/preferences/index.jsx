@@ -1,27 +1,28 @@
 import {
   Box,
   Button,
+  Dialog,
+  DialogContent,
+  DialogContentText,
   Divider,
   Grid,
   IconButton,
   Paper,
-  Typography,
-  Dialog,
-  DialogContent,
-  DialogContentText
+  Typography
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
-import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
+
 import AddEditPreferencesDialog from "@pages/client/preferences/addEditPreferencesDialog";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
-import HomeAction from "@assets/images/svg/homeIcon.svg";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
-import { showSnackBar } from "@redux/slices/global";
-import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
+import HomeAction from "@assets/images/svg/homeIcon.svg";
+import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 
 export default function Preferences() {
   const dispatch = useDispatch();
