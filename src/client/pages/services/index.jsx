@@ -56,8 +56,9 @@ const Services = (props) => {
   useEffect(() => {}, [serviceDetails]);
 
   useEffect(() => {
-    const initialSelectedService = selectedServiceGroup && selectedServiceGroup?.services?.length && selectedServiceGroup?.services[0];
-    console.log({initialSelectedService});
+    const initialSelectedService =
+      selectedServiceGroup && selectedServiceGroup?.services?.length && selectedServiceGroup?.services[0];
+    console.log({ initialSelectedService });
     setSelectedService(initialSelectedService);
   }, [selectedGroupId]);
 
@@ -85,7 +86,6 @@ const Services = (props) => {
   };
 
   const demo = (data) => {
-    console.log("✅ data from servicegrp   ", data);
     serviceGroup.data?.map((item) => {
       if (item.serviceGroupId === data) {
         setSelectedServiceGroup(item);

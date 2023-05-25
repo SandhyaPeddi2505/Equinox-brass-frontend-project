@@ -26,10 +26,10 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
 
   useEffect(() => {
     console.log(selectedAddOnsList);
-    setValue("addOnEventTypeIds", selectedAddOnsList)
-    setValue("complementoryEventTypeIds", selectedAddOnsList)
-  }, [selectedAddOnsList.length])
-  
+    setValue("addOnEventTypeIds", selectedAddOnsList);
+    setValue("complementoryEventTypeIds", selectedAddOnsList);
+  }, [selectedAddOnsList.length]);
+
   const {
     register,
     handleSubmit,
@@ -65,48 +65,48 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       }
     }
     return true;
-  }
+  };
 
   useEffect(() => {
     console.log(currentStep);
-  }, [currentStep])
+  }, [currentStep]);
 
   useEffect(() => {
-    errors.error = 'Initial Load'
-  },[]);
-  
-  const currentFormValues = watch();
-  
-  const onSubmit = (data) => {
-      console.log({data});
-      const payLoad = {
-        "eventGroupId": data?.serviceGroupId || 0,
-        "name": data?.name || "",
-        "duration": data?.duration || 0,
-        "description": data?.description || "",
-        "displayName": data?.name || "",
-        "orgClientId": 1,
-        "isActive": 1,
-        "createdBy": 1,
-        "modifiedBy": null,
-        "eventServiceType": data?.serviceType || "REGULAR",
-        "remarks": "Good",
-        "instructions": data?.instructions || "",
-        "eventCategory": null,
-        "eventSubCategory": null,
-        "evetClassification": null,
-        "eventCode": "MT",
-        "prepTime": data?.prepTime || 0,
-        "cleanupTime": data?.cleanUpTime || 0,
-        "basePrice": data?.basePrice || 0,
-        "minClient": 1,
-        "maxClient": 1,
-        "isPricingByLocation": true,
-        "addOnEventTypeIds": data?.addOnEventTypeIds,
-        "complementoryEventTypeIds": data?.complementoryEventTypeIds
-    }
+    errors.error = "Initial Load";
+  }, []);
 
-    //console.log({payLoad});    
+  const currentFormValues = watch();
+
+  const onSubmit = (data) => {
+    console.log({ data });
+    const payLoad = {
+      eventGroupId: data?.serviceGroupId || 0,
+      name: data?.name || "",
+      duration: data?.duration || 0,
+      description: data?.description || "",
+      displayName: data?.name || "",
+      orgClientId: 1,
+      isActive: 1,
+      createdBy: 1,
+      modifiedBy: null,
+      eventServiceType: data?.serviceType || "REGULAR",
+      remarks: "Good",
+      instructions: data?.instructions || "",
+      eventCategory: null,
+      eventSubCategory: null,
+      evetClassification: null,
+      eventCode: "MT",
+      prepTime: data?.prepTime || 0,
+      cleanupTime: data?.cleanUpTime || 0,
+      basePrice: data?.basePrice || 0,
+      minClient: 1,
+      maxClient: 1,
+      isPricingByLocation: true,
+      addOnEventTypeIds: data?.addOnEventTypeIds,
+      complementoryEventTypeIds: data?.complementoryEventTypeIds
+    };
+
+    //console.log({payLoad});
     setLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
@@ -149,8 +149,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   };
 
   const onSubmitCallBack = (proceed) => {
-    formRef.current.requestSubmit()
-    isEmpty(errors) && typeof(proceed) === "function" && proceed();
+    formRef.current.requestSubmit();
+    isEmpty(errors) && typeof proceed === "function" && proceed();
   };
 
   const stepDefinations = [
@@ -181,7 +181,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
-              type="all"
+              type="ADDONS"
               currentDataID={3}
               selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
@@ -201,7 +201,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
             saveCheckBoxData={saveAddOnsData}
-            type="all"
+            type="REGULAR"
             currentDataID={3}
             selectedDataIDs={selectedAddOnsList}
             editable={false}
@@ -215,7 +215,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].SERVICE_DETAILS_SUMMARY,
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
-          <AddNewServiceSummary getValues={getValues} selectedAddOnsList={selectedAddOnsList}/>
+          <AddNewServiceSummary getValues={getValues} selectedAddOnsList={selectedAddOnsList} />
         </Box>
       )
     }
@@ -233,7 +233,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-          <form onSubmit={currentStep === maxStepsCount ? handleSubmit(onSubmit) : handleSubmit(void(0))} ref={formRef}>
+          <form onSubmit={currentStep === maxStepsCount ? handleSubmit(onSubmit) : handleSubmit(void 0)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
               handleClose={handleClose}

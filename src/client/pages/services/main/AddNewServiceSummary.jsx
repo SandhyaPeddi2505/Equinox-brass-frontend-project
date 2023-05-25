@@ -7,7 +7,7 @@ import dialogStyle from "../ServicesStyleConstants";
 
 const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => {
   console.log(addOnsData, selectedAddOnsList);
-  const addOnSelectedServices = []
+  const addOnSelectedServices = [];
   /*addOnsData?.map((service) => {
     console.log(service.id);
     selectedAddOnsList.includes(service.id) && addOnSelectedServices.push(service.name)
@@ -16,14 +16,14 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
   console.log(addOnSelectedServices);
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
-  
+
   const selectedAdOns = [];
   servicesData?.addOnsData?.data?.data?.map((service) => {
-      service?.services?.map((addOns) => {
-        console.log(selectedAddOnsList, addOns.serviceId);
-        selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName)
-      })
-  })
+    service?.services?.map((addOns) => {
+      console.log(selectedAddOnsList, addOns.serviceId);
+      selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
+    });
+  });
   console.log("selectedAdOns", selectedAdOns);
 
   const { language } = globalReducer;
@@ -150,7 +150,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {selectedAdOns.join()}
+              {/* {selectedAdOns.join()} */}
             </Typography>
           </Item>
           <Item>
@@ -164,6 +164,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
+              {selectedAdOns.join()}
               {/*getSelectedServices(summary?.complementaryServices)*/}
             </Typography>
           </Item>

@@ -25,7 +25,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
-  console.log({selectedService});
+  console.log({ selectedService });
   const [values, setValues] = React.useState({
     searchService: ""
   });
@@ -39,6 +39,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
+    console.log("✅ servicesListData    ", servicesListData);
   }, []);
 
   return (
