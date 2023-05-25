@@ -210,7 +210,7 @@ const Users = () => {
                     </span>
                   );
                 })}
-                <span>{`+${locations?.length - 2}`}</span>
+                {locations.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
               </Box>
             ) : (
               "--"
@@ -386,7 +386,7 @@ const Users = () => {
         data={rowRecord}
         setRowRecord={setRowRecord}
         open={openCreate}
-        close={handleCreate}
+        onClose={handleCreate}
         getUsersList={getUsersList}
         locationsData={locationsData}
       />
@@ -407,6 +407,7 @@ const Users = () => {
         data={rowRecord}
         locationsData={locationsData}
         addNewUser={false}
+        userList={userList}
       />
       <DialogBox open={isDetailsDialogOpen} userList={userList} onClose={closeDetails} data={rowRecord} />
     </>

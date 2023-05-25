@@ -12,8 +12,11 @@ import {
   TextField,
   Typography,
   Chip,
-  Fade
+  Fade,
+  Checkbox
 } from "@mui/material";
+import { Delete } from "@mui/icons-material";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import UserStyles from "./userStyleConstants";
 import "./detailsDialog.scss";
@@ -28,25 +31,31 @@ import { getRolesLocation } from "@redux/slices/users.slice";
 import { setLocation } from "@redux/slices/users.slice";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
-const userLocations2 = () => {
+import { createUser, updateUser } from "@redux/slices/users";
+const userLocations2 = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
   const [roles, setRoles] = useState([]);
+  const [assignedLoc, setAssignedLoc] = useState(() => {
+    const initialState = props?.assignedLocations?.locations || [];
+    return initialState;
+  });
   const [locations, setLocation] = useState([]);
   const [isSetupNewLocation, setupNewLocation] = useState(false);
-  const [currentLocation, setCurrentLocation] = useState();
+  const [currentLocation, setCurrentLocation] = useState(null);
   const [allRoles, setAllRoles] = useState([]);
+  // const [assignedRoles, setAssignedLocations] = useState([]);
   const [formChipsState, setFormChipsState] = useState(false);
   const [newlySelctedLocation, setNewLocation] = useState({});
   const [selectedRoles, setSelectedRoles] = useState([]);
-  const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getRoles())
       .unwrap()
       .then((resp) => {
         setRoles(resp.userLocationRoles);
-        setAllRoles();
-        console.log(resp);
+        const allroles = rolesArray(resp?.userLocationRoles);
+        setAllRoles(allroles);
       });
   }, []);
 
@@ -55,58 +64,24 @@ const userLocations2 = () => {
       .unwrap()
       .then((resp) => {
         setLocation(resp?.userLocation);
-        if (assignedLocations) setCurrentLocation(assignedLocations[0]);
-        console.log(resp);
+        if (assignedLoc.length > 0) setCurrentLocation(assignedLoc[0]);
+        else {
+          setAssignedLoc([resp?.userLocation[0]]);
+          setCurrentLocation(resp?.userLocation[0]);
+        }
       });
   }, []);
-  const assignedLocations = [
-    {
-      id: 1,
-      name: "dallas",
-      isDefault: true,
-      address: "xyz",
-      roles: [
-        {
-          id: 1,
-          name: "role1"
-        },
-        {
-          id: 2,
-          name: "role2"
-        }
-      ]
-    },
-    {
-      id: 2,
-      name: "Austin",
-      address: "abc",
-      roles: [
-        {
-          id: 3,
-          name: "role3"
-        },
-        {
-          id: 2,
-          name: "role2"
-        }
-      ]
-    }
-  ];
-  // const assignedLocations = [];
   const selectCurrentLocation = (obj) => {
     setCurrentLocation(obj);
   };
 
   const handleLocationChange = (e) => {
-    console.log("selectedLoc", e.target.value);
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
-        console.log(loc);
         if (loc.id === e.target.value) return loc;
       });
     setNewLocation(selctedLoc[0]);
-    console.log(selctedLoc[0]);
   };
 
   const renameKeys = (obj, newKeys) => {
@@ -117,14 +92,13 @@ const userLocations2 = () => {
     return Object.assign({}, ...keyValues);
   };
 
-  const rolesArray = () => {
+  const rolesArray = (data) => {
     const newRole = [];
-    roles?.map((d) => {
+    data?.map((d) => {
       const newKeys = { id: "key", name: "value" };
       const renamedObj = renameKeys(d, newKeys);
       newRole.push(renamedObj);
     });
-    console.log(newRole);
     return newRole;
   };
   const asssignedRolesArray = () => {
@@ -134,32 +108,26 @@ const userLocations2 = () => {
       const renamedObj = renameKeys(d, newKeys);
       newRole.push(renamedObj);
     });
-    console.log(newRole);
     return newRole;
   };
-  // let selectedRoless = [];
   const handleSelectRoles = (obj) => {
     console.log(obj);
-    // selectedRoless = obj;
     let renamedObj = [];
     obj.map((d) => {
       const newKeys = { key: "id", value: "name" };
       renamedObj.push(renameKeys(d, newKeys));
     });
-    console.log(renamedObj);
-    // setSelectedRoles(renamedObj)
-    setSelectedRoles((ob) => [...obj]);
-    // const payload = {};
-    // payload.roles = obj;
-    // payload.id = newlySelctedLocation.id || currentLocation.id;
-    // payload.address = newlySelctedLocation.address || currentLocation.address;
-    // payload.name = newlySelctedLocation.name || currentLocation.name;
-    // payload.isDefault = newlySelctedLocation.isDefault || false;
-
-    // console.log(payload);
+    setSelectedRoles((ob) => [...renamedObj]);
   };
-  // console.log(selectedRoless);
-  console.log(roles);
+  const filterLocations = () => {
+    const filteredList = [];
+    locations.map((loc) => {
+      if (!assignedLoc.find((assLoc) => assLoc.id === loc.id)) {
+        filteredList.push(loc);
+      }
+    });
+    setLocation(filteredList);
+  };
   const saveChanges = () => {
     console.log(selectedRoles);
     const payload = {};
@@ -168,8 +136,51 @@ const userLocations2 = () => {
     payload.address = newlySelctedLocation.address || currentLocation.address;
     payload.name = newlySelctedLocation.name || currentLocation.name;
     payload.isDefault = newlySelctedLocation.isDefault || false;
-    // // assignedLocations.push(payload);
-    console.log(payload);
+    filterLocations();
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
+
+    if (isAssignedLoc) {
+      const index = assignedLoc.indexOf(isAssignedLoc);
+      const allLocations = assignedLoc;
+      allLocations.splice(index, 1, payload);
+      setAssignedLoc(allLocations);
+    } else {
+      allLocations.push(payload);
+      setAssignedLoc(allLocations);
+    }
+    if (newlySelctedLocation) setCurrentLocation(newlySelctedLocation);
+    setupNewLocation(!isSetupNewLocation);
+  };
+  const assignedRoles = asssignedRolesArray();
+  const saveUser = () => {
+    const { userData, getUsersList } = props;
+    const payload = {
+      applicationId: 1,
+      email: userData?.email,
+      firstName: userData?.firstName,
+      middleName: userData?.middleName,
+      lastName: userData?.lastName,
+      mobileNo: userData?.mobileNo,
+      gender: userData?.gender,
+      locations: assignedLoc // Need data.location data here
+    };
+    if (props.module === "addUser") payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
+    else payload.userId = userData;
+    payload.id = payload.userId;
+    if (props.module === "addUser") {
+      dispatch(createUser(payload))
+        .unwrap()
+        .then((response) => {
+          getUsersList();
+        });
+    }
+    if (props.module === "editUser") {
+      dispatch(updateUser(payload))
+        .unwrap()
+        .then((response) => {
+          getUsersList();
+        });
+    }
   };
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
@@ -179,7 +190,7 @@ const userLocations2 = () => {
             <List>
               <Typography sx={UserStyles().locationHeader}>Locations </Typography>
             </List>
-            {assignedLocations?.map((obj) => {
+            {assignedLoc?.map((obj) => {
               return (
                 <List>
                   <ListItem
@@ -188,9 +199,13 @@ const userLocations2 = () => {
                     }}
                     // className={obj?.id === currentLocation?.id && "selectedLocation"}
                   >
-                    <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
+                    <ListItemButton
+                      selected={obj?.id === currentLocation?.id}
+                      disablePadding
+                      sx={UserStyles().borderBottomStyle07Solid}
+                    >
                       {obj.name}
-                      {obj?.isDefault && <HomeOutlinedIcon sx={UserStyles().flexEnd} />}
+                      <Delete sx={UserStyles().flexEnd} />
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -202,7 +217,7 @@ const userLocations2 = () => {
                   <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
                     <Button
                       type="button"
-                      onClick={() => setupNewLocation(true)}
+                      onClick={() => setupNewLocation(!isSetupNewLocation)}
                       disabled={isSetupNewLocation}
                       sx={UserStyles().addNewButton}
                     >
@@ -235,7 +250,7 @@ const userLocations2 = () => {
                 <SelectUnselectChips
                   selectText={locales[language].SELECTED_ROLES}
                   assignedData={[]}
-                  selectData={rolesArray()}
+                  selectData={allRoles}
                   addForm={true}
                   setSelectedData={handleSelectRoles}
                   setFormChipsState={setFormChipsState}
@@ -246,31 +261,44 @@ const userLocations2 = () => {
             )}
             {!isSetupNewLocation && (
               <>
-                <Box sx={UserStyles().locationsMetaData}>
-                  <Typography sx={UserStyles().locationDetailTitle}>Location Name</Typography>
-                  <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
-                </Box>
-                <Box sx={UserStyles().locationsMetaData}>
-                  <Typography sx={UserStyles().locationDetailTitle}>Address</Typography>
-                  <Typography>{currentLocation?.address}</Typography>
-                </Box>
-                <SelectUnselectChips
-                  assignedText={locales[language].ASSIGNED_ROLES}
-                  selectText={locales[language].SELECTED_ROLES}
-                  assignedData={asssignedRolesArray() || []}
-                  selectData={rolesArray()}
-                  addForm={true}
-                  setSelectedData={handleSelectRoles}
-                  setFormChipsState={setFormChipsState}
-                  formChipsState={formChipsState}
-                  assignButtonText="Assign roles"
-                />
+                {currentLocation && (
+                  <>
+                    <Box sx={UserStyles().locationsMetaData}>
+                      <Typography sx={UserStyles().locationDetailTitle}>Location Name</Typography>
+                      <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                      {currentLocation?.isDefault && (
+                        <FormControlLabel
+                          control={<Checkbox defaultChecked={currentLocation?.isDefault || false} />}
+                          label="Select as Home Location"
+                        />
+                      )}
+                      {!currentLocation?.isDefault && (
+                        <FormControlLabel control={<Checkbox />} label="Select as Home Location" />
+                      )}
+                    </Box>
+                    <Box sx={UserStyles().locationsMetaData}>
+                      <Typography sx={UserStyles().locationDetailTitle}>Address</Typography>
+                      <Typography>{currentLocation?.address}</Typography>
+                    </Box>
+                    <SelectUnselectChips
+                      assignedText={locales[language].ASSIGNED_ROLES}
+                      selectText={locales[language].SELECTED_ROLES}
+                      assignedData={assignedRoles}
+                      selectData={allRoles}
+                      addForm={true}
+                      setSelectedData={(obj) => handleSelectRoles(obj)}
+                      setFormChipsState={setFormChipsState}
+                      formChipsState={formChipsState}
+                      assignButtonText="Assign roles"
+                    />
+                  </>
+                )}
               </>
             )}
             {/* {!addNewUser && ( */}
             <>
               <Box>
-                <Button onClick={() => setupNewLocation(false)}>Cancel</Button>
+                <Button onClick={() => setupNewLocation(!isSetupNewLocation)}>Cancel</Button>
                 <Button type="submit" onClick={saveChanges}>
                   Save Changes
                 </Button>
@@ -278,6 +306,11 @@ const userLocations2 = () => {
             </>
             {/* )} */}
           </Paper>
+          <Box>
+            <Button type="submit" onClick={saveUser}>
+              Save
+            </Button>
+          </Box>
         </Grid>
       </Grid>
     </DialogContent>

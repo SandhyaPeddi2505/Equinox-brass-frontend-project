@@ -27,6 +27,7 @@ export default function AddNewUserDialog(props) {
   const [userData, setUserData] = React.useState({});
   const handleClose = () => {
     reset();
+    props.onClose();
   };
   const {
     handleSubmit,
@@ -41,8 +42,6 @@ export default function AddNewUserDialog(props) {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
   };
   const onSubmit = (data) => {
-    console.log("✅ data    ", data);
-
     const payload = {
       applicationId: 1,
       email: data.email,
@@ -55,11 +54,11 @@ export default function AddNewUserDialog(props) {
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
     setUserData(payload);
-    dispatch(createUser(payload))
-      .unwrap()
-      .then((response) => {
-        props.getUsersList();
-      });
+    // dispatch(createUser(payload))
+    //   .unwrap()
+    //   .then((response) => {
+    //     props.getUsersList();
+    //   });
     proceed();
   };
 
@@ -82,7 +81,6 @@ export default function AddNewUserDialog(props) {
             control={control}
             errors={errors}
           />
-          <UserLoc />
         </>
       )
     },
@@ -110,7 +108,7 @@ export default function AddNewUserDialog(props) {
             </Typography>
           </Box>
           {/* <UserLocations /> */}
-          <UserLoc />
+          <UserLoc userData={userData} getUsersList={props.getUsersList} module="addUser"/>
         </>
       )
     }

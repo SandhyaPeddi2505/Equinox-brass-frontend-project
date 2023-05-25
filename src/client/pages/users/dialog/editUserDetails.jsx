@@ -4,7 +4,7 @@ import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from
 import { Controller, useForm } from "react-hook-form";
 
 import Stepper from "./../commonComponents/stepper";
-import UserLocations from "./userLocations";
+import UserLocations from "./userLocations2";
 import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
@@ -29,9 +29,16 @@ const EditUser = (props) => {
   const handleClose = () => {
     props.onClose();
   };
-  
+  const getUser = () => {
+    const selected = props?.userList?.filter((u) => {
+      if (u.userId === props.data.userId) {
+        return u;
+      }
+    });
+    return selected[0] || [];
+  };
   const handleNextStep = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    setCurrentStep((prevActiveStep) => prevActiveStep + 1);
   };
   const {
     handleSubmit,
@@ -40,7 +47,8 @@ const EditUser = (props) => {
     setValue,
     formState: { errors }
   } = useForm({
-    defaultValues: { // default values should contain location details inside here to save/populate the data
+    defaultValues: {
+      // default values should contain location details inside here to save/populate the data
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
       middleName: props?.data?.middleName,
@@ -70,15 +78,15 @@ const EditUser = (props) => {
       mobileNo: data?.mobileNo,
       gender: data?.gender,
       userId: props?.data?.userId,
-      locations: data?.locations // Map locations data here 
+      locations: data?.locations // Map locations data here
     };
     setUserData(payload);
-    dispatch(updateUser(payload))
-      .unwrap()
-      .then((response) => {
-        props.getUsersList();
-        props.handleNextStep();
-      });
+    // dispatch(updateUser(payload))
+    //   .unwrap()
+    //   .then((response) => {
+    props.getUsersList();
+    handleNextStep();
+    // });
     proceed();
   };
 
@@ -90,7 +98,7 @@ const EditUser = (props) => {
   const back = () => {
     setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
   };
-  
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -101,7 +109,7 @@ const EditUser = (props) => {
           close={props.close}
           handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
-          data={props.data} // We need to have location data in users response as well to populate location values in edit mode 
+          data={props.data} // We need to have location data in users response as well to populate location values in edit mode
           setUserData={setUserData}
           handleSubmit={handleSubmit}
           control={control}
@@ -133,7 +141,7 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations locations={userData?.locations || []} />
+          <UserLocations assignedLocations={getUser() || []} userData={userData} module="editUser"/>
         </>
       )
     }
