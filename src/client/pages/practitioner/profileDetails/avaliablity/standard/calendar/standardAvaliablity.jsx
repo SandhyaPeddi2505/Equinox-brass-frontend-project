@@ -2,6 +2,7 @@ import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { Divider, Button, Box, Typography } from "@mui/material";
+import "../../../../index.scss";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
 import moment from "moment";
@@ -238,9 +239,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         sx={{
           display: "flex",
           justifyContent: "space-between",
-          marginBottom: "12px",
-          paddingLeft: "0px",
-          paddingRight: "0px"
+          marginBottom: "12px"
         }}
       >
         <Box
