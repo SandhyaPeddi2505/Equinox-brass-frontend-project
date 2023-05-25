@@ -5,8 +5,27 @@ import { Box, Typography, Grid, Chip, Divider, FormLabel } from "@mui/material";
 import { locales } from "@translations";
 import dialogStyle from "../ServicesStyleConstants";
 
-const AddNewServiceSummary = ({ getValues, addOnsData }) => {
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => {
+  console.log(addOnsData, selectedAddOnsList);
+  const addOnSelectedServices = []
+  /*addOnsData?.map((service) => {
+    console.log(service.id);
+    selectedAddOnsList.includes(service.id) && addOnSelectedServices.push(service.name)
+  })*/
+
+  console.log(addOnSelectedServices);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const servicesData = useSelector((state) => state.services);
+  
+  const selectedAdOns = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+      service?.services?.map((addOns) => {
+        console.log(selectedAddOnsList, addOns.serviceId);
+        selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName)
+      })
+  })
+  console.log("selectedAdOns", selectedAdOns);
+
   const { language } = globalReducer;
   const summary = getValues();
   const Item = styled(Grid)(({ theme }) => ({
@@ -131,7 +150,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {getSelectedServices(summary?.addOns)}
+              {selectedAdOns.join()}
             </Typography>
           </Item>
           <Item>
@@ -145,7 +164,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {getSelectedServices(summary?.complementaryServices)}
+              {/*getSelectedServices(summary?.complementaryServices)*/}
             </Typography>
           </Item>
         </Grid>

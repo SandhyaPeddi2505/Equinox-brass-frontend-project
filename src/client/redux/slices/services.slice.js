@@ -79,9 +79,12 @@ export const services = createSlice({
 });
 
 export const getServicesData = createAsyncThunk("getServicesData", (data) => {
-  return apiCall({ url: SERVICES.addServices("services"), method: "GET", data }).then((response) => {
-    return response;
-  });
+  return apiCall({ url: SERVICES.addServices("event-service/service-group/"), method: "GET", data }).then(
+    (response) => {
+      console.log("api data backed", response);
+      return response;
+    }
+  );
 });
 
 export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {

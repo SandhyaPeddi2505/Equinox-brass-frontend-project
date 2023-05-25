@@ -154,6 +154,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
       if (cID > -1) checkedItems.splice(cID, 1);
       setCheckedItems([...checkedItems]);
     }
+    !editable && saveCheckBoxData(checkedItems, checkBoxDataListInit);
   };
 
   // SAVE CHANGES CLICKED
