@@ -48,6 +48,15 @@ const CommonStyleConstants = () => {
     borderColor: "#6391FC",
     textTransform: "capitalize"
   };
+  const borderBlueButtonsSmall = {
+    color: "#6391FC",
+    backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
   const saveChangesButtonDiv = {
     justifyContent: "flex-end",
     position: "sticky",
@@ -143,6 +152,7 @@ const CommonStyleConstants = () => {
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
+    borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
     assignedText
