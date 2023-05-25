@@ -160,8 +160,8 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item lg={4} sx={{ paddingLeft: "36px" }}>
-                <Grid item lg={12} sx={{ paddingLeft: "36px", mt: 2, mb: 2 }}>
+              <Grid item lg={4} sx={{ paddingLeft: "36px", paddingRight: "36px" }}>
+                <Grid item lg={12} sx={{ mt: 2, mb: 2 }}>
                   <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PAYMENT_DETAILS}</Typography>
                 </Grid>
                 <Grid container spacing={2}>
@@ -206,14 +206,14 @@ const PurchaseDetailsComponent = (props) => {
                     <Typography sx={ClientStyles().tableBody}>${mainData.paymentDetails.tax}</Typography>
                   </Grid>
                   <Grid item lg={12} sx={{ paddingLeft: "0" }}>
-                    <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e", mr: 2 }}></Divider>
+                    <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
                   </Grid>
                   <Grid item lg={6}>
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       {locales[language].GRAND_TOTAL}
                     </Typography>
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} sx={{ textAlign: "end" }}>
                     <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
                       ${mainData.paymentDetails.grandTotal}
                     </Typography>
