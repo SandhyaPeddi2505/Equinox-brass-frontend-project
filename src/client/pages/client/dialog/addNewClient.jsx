@@ -30,6 +30,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import PropTypes from "prop-types";
 import { addNewClient } from "@redux/slices/addNewClient";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
@@ -141,6 +142,7 @@ function SimpleDialog(props) {
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const onSubmit = (data) => {
     setaddClicked(true);
+    const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,
@@ -156,7 +158,8 @@ function SimpleDialog(props) {
       citiesId,
       countryId,
       stateId,
-      zip: data.Zip
+      zip: data.Zip,
+      createdBy
     };
 
     dispatch(addNewClient(AddNewClientObj))
@@ -172,7 +175,10 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch((err) => {});
+      .catch(() => {
+        reset();
+        handleClose();
+      });
     reset();
     handleClose();
   };
@@ -573,7 +579,7 @@ function SimpleDialog(props) {
                     />
                   </Grid>
 
-                  <Grid item lg={6} sx={{ textAlign: "end" }}>
+                  <Grid item lg={6} sx={{ textAlign: "end", marginTop: "18px" }}>
                     <Button
                       type="submit"
                       variant="contained"
