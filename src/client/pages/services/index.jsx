@@ -22,8 +22,11 @@ const Services = (props) => {
   const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
   const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
+  const [selectedServiceGroup, setSelectedServiceGroup] = useState({});
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+
+  console.log("✅ selectedServiceGroup    ", selectedServiceGroup);
 
   useEffect(() => {
     // Component Load fetch data
@@ -53,8 +56,9 @@ const Services = (props) => {
   useEffect(() => {}, [serviceDetails]);
 
   useEffect(() => {
-    const initialSelectedService = getAllServicesByGroupId(selectedGroupId);
-    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
+    const initialSelectedService = selectedServiceGroup && selectedServiceGroup?.services?.length && selectedServiceGroup?.services[0];
+    console.log({initialSelectedService});
+    setSelectedService(initialSelectedService);
   }, [selectedGroupId]);
 
   useEffect(() => {
@@ -80,6 +84,15 @@ const Services = (props) => {
     );
   };
 
+  const demo = (data) => {
+    console.log("✅ data from servicegrp   ", data);
+    serviceGroup.data?.map((item) => {
+      if (item.serviceGroupId === data) {
+        setSelectedServiceGroup(item);
+      }
+    });
+  };
+
   return (
     <>
       {serviceGroup && serviceGroup?.data?.length && (
@@ -87,12 +100,13 @@ const Services = (props) => {
           serviceData={serviceGroup?.data}
           getSelectedGroupId={getSelectedGroupId}
           setRefreshServiceGroup={setRefreshServiceGroup}
+          demo={demo}
         />
       )}
       {serviceGroup && serviceGroup?.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
-            servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            servicesListData={selectedServiceGroup.services} //getAllServicesByGroupId(selectedGroupId)
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
@@ -104,7 +118,11 @@ const Services = (props) => {
           ></ServiceMeta>
         </Box>
       ) : null}
-      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup?.data}></AddNewServiceDialog>
+      <AddNewServiceDialog
+        open={isOpen}
+        handleClose={handleClose}
+        serviceGroup={serviceGroup?.data}
+      ></AddNewServiceDialog>
     </>
   );
 };
