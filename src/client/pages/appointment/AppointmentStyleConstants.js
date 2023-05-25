@@ -1,5 +1,5 @@
 const AppointmentStyles = () => {
-  const dialogBoxMaxWidth = "lg";
+  const dialogBoxMaxWidth = "xl";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const preferenceDialogTitle = {
     fontWeight: "600",
@@ -13,17 +13,158 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
+  const dateTimeText = {
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#232429"
+  };
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
     color: "#55565E"
+  };
+  const tabsButton = {
+    display: "flex",
+    justifyContent: "end",
+    border: "1px solid #EEE",
+    padding: "10px",
+    borderRadius: "12px"
+  };
+  const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
+  const dialogTitle = { fontWeight: "600", fontSize: "16px", color: (theme) => theme.palette.header.groupText };
+  const dialogTitleDesc = {
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const servicePackageButton = {
+    marginLeft: "30px",
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    height: "80%",
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize"
+  };
+  const checkBoxTitle = {
+    fontWeight: "700",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    marginBottom: "12px"
+  };
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const yourSelection = {
+    marginBottom: "12px",
+    marginLeft: "12px",
+    fontWeight: "700",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const yourSelectionDesc = {
+    marginLeft: "12px",
+    fontWeight: "400",
+    fontSize: "12px",
+    fontStyle: "italic",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const checkBoxLabel = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const anyPractitioner = { fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const serviceBalanceChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "140px",
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const serviceAvailedChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "140px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTableBody = {
+    paddingBottom: 0,
+    paddingTop: 0,
+    backgroundColor: "#F3F1FC"
+  };
+  const tableBody = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    marginTop: "50px",
+    width: "800px"
+  };
+  const tableHead = { fontWeight: "700", fontSize: "12px", color: (theme) => theme.palette.header.titleColor };
+  const paperForDateCalender = {
+    bgcolor: "#FAFAFA",
+    borderRadius: "10px",
+    width: "100%"
+  };
+  const calendarnotesTitle = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingRight: "12px"
+  };
+  const calendarnotesSubtitle = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.darkBlue
+  };
+  const badgeCircle = {
+    "& .MuiBadge-anchorOriginBottomRightCircular": {
+      right: "19px"
+    }
+  };
+  const dividerText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#84858F"
   };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
     preferenceDialogTitle,
     customerServiceContent,
-    selectLocDesc
+    selectLocDesc,
+    tabsButton,
+    tabsTypography,
+    dialogTitle,
+    dialogTitleDesc,
+    servicePackageButton,
+    checkBoxTitle,
+    checkBoxStyle,
+    checkBoxLabel,
+    yourSelection,
+    yourSelectionDesc,
+    anyPractitioner,
+    serviceBalanceChip,
+    serviceAvailedChip,
+    collapseTableBody,
+    tableBody,
+    tableHead,
+    paperForDateCalender,
+    calendarnotesTitle,
+    calendarnotesSubtitle,
+    badgeCircle,
+    dateTimeText,
+    dividerText
   };
 };
 export default AppointmentStyles;

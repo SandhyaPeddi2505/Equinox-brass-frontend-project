@@ -21,6 +21,7 @@ import React, { useEffect, useState } from "react";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
+
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
@@ -124,7 +125,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
     if (localStorage.getItem("app_meta_location") === null) {
       dispatch(masterLocationList())
@@ -132,7 +133,7 @@ function SimpleDialog(props) {
         .then((response) => {
           localStorage.setItem("app_meta_location", JSON.stringify(response));
         })
-        .catch((err) => { });
+        .catch((err) => {});
     }
   }, []);
 
@@ -157,6 +158,7 @@ function SimpleDialog(props) {
       stateId,
       zip: data.Zip
     };
+
     dispatch(addNewClient(AddNewClientObj))
       .unwrap()
       .then((resp) => {
@@ -170,7 +172,7 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch((err) => { });
+      .catch((err) => {});
     reset();
     handleClose();
   };

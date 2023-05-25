@@ -205,7 +205,6 @@ const ClientStyles = () => {
     height: "100%",
     pt: 0.3,
     pb: 0.3,
-
     fontWeight: "500",
     fontSize: "12px"
   };
