@@ -284,8 +284,9 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+    console.log(data);
+    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; //search
+    else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
   },
   fetchPageClientList: (currentPage, search, pageSize) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
@@ -295,7 +296,7 @@ export const CLIENTLISTDETAILS = {
 
 export const POSTCLIENTDETAILS = {
   postClientList: () => {
-    return `${BASE_URI_LOCAL_TEST}/clientListing`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/save`;
   }
 };
 
