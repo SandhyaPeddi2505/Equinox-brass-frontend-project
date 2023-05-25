@@ -70,7 +70,7 @@ function Stepper({
 
   const stepCurrentVisual = (caption, index) => {
     return (
-      <div class="speech-bubble" key={index}>
+      <div className="speech-bubble" key={index}>
         <img src={profile_data}></img>
         {caption}
       </div>
@@ -83,30 +83,28 @@ function Stepper({
     });
   };
 
-  let isFunction = typeof handleClose === "function";
+  const isFunction = typeof handleClose === "function";
 
   return (
     <>
       <Box sx={CommonStyleConstants().stepperBox}>
-        <Box sx={CommonStyleConstants().stepperContentBox}>
-          <Grid container>
-            <Grid item md={3} sx={CommonStyleConstants().stepperGridBorderRight}>
-              {stepManager(completedStep, currentStep)}
-            </Grid>
-            <Grid item md={9}>
-              <Box sx={CommonStyleConstants().stepperStepsColumn}>
-                {isFunction && (
-                  <Box sx={CommonStyleConstants().stepperCloseButtonsRight}>
-                    <IconButton onClick={handleClose} aria-label="close">
-                      <CloseIcon />
-                    </IconButton>
-                  </Box>
-                )}
-                {renderSelectedStepComponent(currentStep)}
-              </Box>
-            </Grid>
+        <Grid container>
+          <Grid item md={3} sx={CommonStyleConstants().stepperGridBorderRight}>
+            {stepManager(completedStep, currentStep)}
           </Grid>
-        </Box>
+          <Grid item md={9}>
+            <Box sx={CommonStyleConstants().stepperStepsColumn}>
+              {isFunction && (
+                <Box sx={CommonStyleConstants().stepperCloseButtonsRight}>
+                  <IconButton onClick={handleClose} aria-label="close">
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
+              )}
+              {renderSelectedStepComponent(currentStep)}
+            </Box>
+          </Grid>
+        </Grid>
       </Box>
     </>
   );
