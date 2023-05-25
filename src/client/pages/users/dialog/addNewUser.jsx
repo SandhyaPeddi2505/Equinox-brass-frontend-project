@@ -46,7 +46,7 @@ export default function AddNewUserDialog(props) {
       applicationId: 1,
       email: data.email,
       firstName: data.firstName,
-      middleName: data.middleName,
+      employeeId: data.employeeId,
       lastName: data.lastName,
       mobileNo: data.mobileNo,
       gender: data.gender,
@@ -96,7 +96,7 @@ export default function AddNewUserDialog(props) {
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
                   {locales[language].EMPLOYEE_ID}{" "}
-                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.employeeId}`}</span>
                 </Typography>
                 <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER}: ${
                   userData?.mobileNo || errorMessage.notAvailable
@@ -108,7 +108,13 @@ export default function AddNewUserDialog(props) {
             </Typography>
           </Box>
           {/* <UserLocations /> */}
-          <UserLoc userData={userData} getUsersList={props.getUsersList} module="addUser"/>
+          <UserLoc
+            userData={userData}
+            handleClose={handleClose}
+            back={back}
+            getUsersList={props.getUsersList}
+            module="addUser"
+          />
         </>
       )
     }

@@ -61,8 +61,6 @@ const Users = () => {
       });
   };
 
-  console.log("✅ location    ", location);
-
   const manageUsersData = (users) => {
     const active = [];
     const inActive = [];
@@ -409,7 +407,7 @@ const Users = () => {
         addNewUser={false}
         userList={userList}
       />
-      <DialogBox open={isDetailsDialogOpen} userList={userList} onClose={closeDetails} data={rowRecord} />
+      <DialogBox open={isDetailsDialogOpen} userList={userList} getUsersList={getUsersList} onClose={closeDetails} data={rowRecord} />
     </>
   );
 };

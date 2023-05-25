@@ -42,26 +42,6 @@ const editUserForm = (props) => {
           </Grid>
           <Grid item lg={6}>
             <Controller
-              name="middleName"
-              control={control}
-              rules={{
-                required: errorMessage.Required
-              }}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  label={locales[language].MIDDLE_NAME}
-                  variant="outlined"
-                  fullWidth
-                  margin="normal"
-                  error={!!errors.middleName}
-                  helperText={errors.middleName ? errors.middleName.message : null}
-                />
-              )}
-            />
-          </Grid>
-          <Grid item lg={6}>
-            <Controller
               name="lastName"
               control={control}
               rules={{
@@ -103,6 +83,27 @@ const editUserForm = (props) => {
           </Grid>
           <Grid item lg={6}>
             <Controller
+              name="employeeId"
+              control={control}
+              rules={{
+                required: errorMessage.Required
+              }}
+              defaultValue=""
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  label={locales[language].EMPLOYEE_ID}
+                  variant="outlined"
+                  fullWidth
+                  margin="normal"
+                  error={!!errors.employeeId}
+                  helperText={errors.employeeId ? errors.employeeId.message : null}
+                />
+              )}
+            />
+          </Grid>
+          <Grid item lg={6}>
+            <Controller
               name="mobileNo"
               control={control}
               rules={{
@@ -119,34 +120,6 @@ const editUserForm = (props) => {
                   error={!!errors.mobileNo}
                   helperText={errors.mobileNo ? errors.mobileNo.message : null}
                 />
-              )}
-            />
-          </Grid>
-          <Grid item lg={6}>
-            <Controller
-              name="gender"
-              control={control}
-              rules={{
-                required: errorMessage.Required
-              }}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  id="outlined-select-currency"
-                  sx={{ minWidth: "100%", mt: 2 }}
-                  select
-                  error={!!errors.gender}
-                  label={locales[language].GENDER}
-                  value={String(field?.value)}
-                  helperText={errors.gender ? errors.gender.message : null}
-                >
-                  {genders &&
-                    genders.map((option) => (
-                      <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                </TextField>
               )}
             />
           </Grid>

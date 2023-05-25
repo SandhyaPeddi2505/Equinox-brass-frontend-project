@@ -40,7 +40,7 @@ const SelectUnselectText = ({
     if (selChips?.length && chips?.length) {
       const filteredChips = chips.filter((chip) => chip.selected);
 
-      // setSelectedData([...selChips, ...filteredChips]);
+      setSelectedData([...selChips, ...filteredChips]);
     }
   }, [selChips]);
 

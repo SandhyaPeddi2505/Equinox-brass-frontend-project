@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
-import UserLocations from "./userLocations";
+import UserLocations from "./userLocations2";
 import "./detailsDialog.scss";
 import UserStyles from "./userStyleConstants";
 
@@ -20,6 +20,15 @@ export default function UserEditDialog(props) {
     onClose();
   };
 
+  const getUser = () => {
+    const selected = props?.userList?.filter((u) => {
+      if (u.userId === props.data.userId) {
+        return u;
+      }
+    });
+    return selected[0] || [];
+  };
+
   const [isLoading, setLoading] = useState(false);
   return (
     <div>
@@ -27,12 +36,17 @@ export default function UserEditDialog(props) {
         fullWidth
         maxWidth="lg"
         open={props?.open}
-        onClose={handleClose}
+        onClose={props.onClose}
         aria-labelledby="responsive-dialog-title"
       >
         <UserHeaderInfo data={props?.data}></UserHeaderInfo>
         <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
-        <UserLocations locations={userInfo?.locations}></UserLocations>
+        <UserLocations
+          handleClose={handleClose}
+          getUsersList={props.getUsersList}
+          module="details"
+          assignedLocations={getUser() || []}
+        ></UserLocations>
       </Dialog>
     </div>
   );

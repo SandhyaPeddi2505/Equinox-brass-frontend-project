@@ -48,23 +48,20 @@ const EditUser = (props) => {
     formState: { errors }
   } = useForm({
     defaultValues: {
-      // default values should contain location details inside here to save/populate the data
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      middleName: props?.data?.middleName,
+      employeeId: props?.data?.employeeId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
-      gender: props?.data?.gender,
-      locations: [] // need default location data from users API
+      gender: props?.data?.gender
     },
     values: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      middleName: props?.data?.middleName,
+      employeeId: props?.data?.employeeId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
-      gender: props?.data?.gender,
-      locations: [] // need default location data from users API
+      gender: props?.data?.gender
     }
   });
   const onError = () => {};
@@ -73,12 +70,11 @@ const EditUser = (props) => {
       applicationId: 1,
       email: data?.email,
       firstName: data?.firstName,
-      middleName: data?.middleName,
+      employeeId: data?.employeeId,
       lastName: data?.lastName,
       mobileNo: data?.mobileNo,
       gender: data?.gender,
-      userId: props?.data?.userId,
-      locations: data?.locations // Map locations data here
+      userId: props?.data?.userId
     };
     setUserData(payload);
     // dispatch(updateUser(payload))
@@ -141,7 +137,14 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations assignedLocations={getUser() || []} userData={userData} module="editUser"/>
+          <UserLocations
+            assignedLocations={getUser() || []}
+            getUsersList={props.getUsersList}
+            userData={userData}
+            module="editUser"
+            handleClose={handleClose}
+            back={back}
+          />
         </>
       )
     }

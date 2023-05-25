@@ -47,13 +47,13 @@ const userLocations2 = (props) => {
   const [allRoles, setAllRoles] = useState([]);
   // const [assignedRoles, setAssignedLocations] = useState([]);
   const [formChipsState, setFormChipsState] = useState(false);
-  const [newlySelctedLocation, setNewLocation] = useState({});
+  const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
   useEffect(() => {
     dispatch(getRoles())
       .unwrap()
       .then((resp) => {
-        setRoles(resp.userLocationRoles);
+        // setRoles(resp.userLocationRoles);
         const allroles = rolesArray(resp?.userLocationRoles);
         setAllRoles(allroles);
       });
@@ -64,15 +64,21 @@ const userLocations2 = (props) => {
       .unwrap()
       .then((resp) => {
         setLocation(resp?.userLocation);
-        if (assignedLoc.length > 0) setCurrentLocation(assignedLoc[0]);
-        else {
+        if (assignedLoc.length > 0) {
+          setCurrentLocation(assignedLoc[0]);
+          const rolesArray = asssignedRolesArray(assignedLoc[0]);
+          setRoles(rolesArray);
+        } else {
           setAssignedLoc([resp?.userLocation[0]]);
           setCurrentLocation(resp?.userLocation[0]);
+          const rolesArray = asssignedRolesArray(resp?.userLocation[0]);
+          setRoles(rolesArray);
         }
       });
   }, []);
   const selectCurrentLocation = (obj) => {
     setCurrentLocation(obj);
+    if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 
   const handleLocationChange = (e) => {
@@ -101,9 +107,9 @@ const userLocations2 = (props) => {
     });
     return newRole;
   };
-  const asssignedRolesArray = () => {
+  const asssignedRolesArray = (loc) => {
     const newRole = [];
-    currentLocation?.roles?.map((d) => {
+    loc?.roles?.map((d) => {
       const newKeys = { id: "key", name: "value" };
       const renamedObj = renameKeys(d, newKeys);
       newRole.push(renamedObj);
@@ -111,13 +117,7 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
-    console.log(obj);
-    let renamedObj = [];
-    obj.map((d) => {
-      const newKeys = { key: "id", value: "name" };
-      renamedObj.push(renameKeys(d, newKeys));
-    });
-    setSelectedRoles((ob) => [...renamedObj]);
+    setSelectedRoles((ob) => [...obj]);
   };
   const filterLocations = () => {
     const filteredList = [];
@@ -129,49 +129,55 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    console.log(selectedRoles);
     const payload = {};
-    payload.roles = selectedRoles;
-    payload.id = newlySelctedLocation.id || currentLocation.id;
-    payload.address = newlySelctedLocation.address || currentLocation.address;
-    payload.name = newlySelctedLocation.name || currentLocation.name;
-    payload.isDefault = newlySelctedLocation.isDefault || false;
+    const selected = { roles: selectedRoles };
+    const rolesArray = asssignedRolesArray(selected);
+    setRoles(rolesArray);
+    payload.roles = rolesArray;
+    payload.id = newlySelctedLocation?.id || currentLocation?.id;
+    payload.address = newlySelctedLocation?.address || currentLocation?.address;
+    payload.name = newlySelctedLocation?.name || currentLocation?.name;
+    payload.isDefault = newlySelctedLocation?.isDefault || false;
     filterLocations();
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
-
+    const allLocations = assignedLoc;
     if (isAssignedLoc) {
       const index = assignedLoc.indexOf(isAssignedLoc);
-      const allLocations = assignedLoc;
       allLocations.splice(index, 1, payload);
       setAssignedLoc(allLocations);
     } else {
       allLocations.push(payload);
       setAssignedLoc(allLocations);
     }
-    if (newlySelctedLocation) setCurrentLocation(newlySelctedLocation);
-    setupNewLocation(!isSetupNewLocation);
+
+    if (newlySelctedLocation) {
+      setCurrentLocation(newlySelctedLocation);
+      setupNewLocation(!isSetupNewLocation);
+      setNewLocation(null);
+    }
+    // setFormChipsState(!formChipsState);
   };
-  const assignedRoles = asssignedRolesArray();
   const saveUser = () => {
     const { userData, getUsersList } = props;
     const payload = {
       applicationId: 1,
       email: userData?.email,
       firstName: userData?.firstName,
-      middleName: userData?.middleName,
+      employeeId: userData?.employeeId,
       lastName: userData?.lastName,
       mobileNo: userData?.mobileNo,
       gender: userData?.gender,
-      locations: assignedLoc // Need data.location data here
+      locations: assignedLoc
     };
     if (props.module === "addUser") payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
-    else payload.userId = userData;
+    else payload.userId = userData.userId;
     payload.id = payload.userId;
     if (props.module === "addUser") {
       dispatch(createUser(payload))
         .unwrap()
         .then((response) => {
           getUsersList();
+          props.handleClose();
         });
     }
     if (props.module === "editUser") {
@@ -179,6 +185,7 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           getUsersList();
+          props.handleClose();
         });
     }
   };
@@ -197,7 +204,6 @@ const userLocations2 = (props) => {
                     onClick={() => {
                       selectCurrentLocation(obj);
                     }}
-                    // className={obj?.id === currentLocation?.id && "selectedLocation"}
                   >
                     <ListItemButton
                       selected={obj?.id === currentLocation?.id}
@@ -246,7 +252,12 @@ const userLocations2 = (props) => {
                     return <MenuItem value={data.id}>{data.name}</MenuItem>;
                   })}
                 </Select>
-
+                {newlySelctedLocation && (
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={UserStyles().locationHeader}>Selected Location: </Typography>
+                    <Typography>{newlySelctedLocation.name} </Typography>
+                  </Box>
+                )}
                 <SelectUnselectChips
                   selectText={locales[language].SELECTED_ROLES}
                   assignedData={[]}
@@ -283,10 +294,10 @@ const userLocations2 = (props) => {
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
                       selectText={locales[language].SELECTED_ROLES}
-                      assignedData={assignedRoles}
+                      assignedData={roles}
                       selectData={allRoles}
                       addForm={true}
-                      setSelectedData={(obj) => handleSelectRoles(obj)}
+                      setSelectedData={handleSelectRoles}
                       setFormChipsState={setFormChipsState}
                       formChipsState={formChipsState}
                       assignButtonText="Assign roles"
@@ -295,22 +306,34 @@ const userLocations2 = (props) => {
                 )}
               </>
             )}
-            {/* {!addNewUser && ( */}
             <>
               <Box>
-                <Button onClick={() => setupNewLocation(!isSetupNewLocation)}>Cancel</Button>
+                {/* <Button onClick={() => setupNewLocation(!isSetupNewLocation)}>Cancel</Button> */}
                 <Button type="submit" onClick={saveChanges}>
                   Save Changes
                 </Button>
               </Box>
             </>
-            {/* )} */}
           </Paper>
-          <Box>
-            <Button type="submit" onClick={saveUser}>
-              Save
-            </Button>
-          </Box>
+          {props.module !== "details" ? (
+            <Box sx={UserStyles().dialogActions}>
+              <Button autoFocus onClick={props.back} sx={UserStyles().cancelButton}>
+                {locales[language].CANCEL}
+              </Button>
+              <Button autoFocus sx={UserStyles().proceedButton} onClick={saveUser}>
+                {locales[language].PROCEED}
+              </Button>
+            </Box>
+          ) : (
+            <Box sx={UserStyles().dialogActions}>
+              <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
+                {locales[language].CANCEL}
+              </Button>
+              <Button autoFocus sx={UserStyles().proceedButton} onClick={saveUser}>
+                {locales[language].PROCEED}
+              </Button>
+            </Box>
+          )}
         </Grid>
       </Grid>
     </DialogContent>
