@@ -13,14 +13,14 @@ const initialState = {
 
 // REGISTER MEMBER REDUCER
 export const serviceGroupDetails = createSlice({
-  name: REDUX_KEYS.SERVICE_GROUP,
+  name: REDUX_KEYS.SERVICE_DETAILS,
   initialState,
   reducers: {
-    registerUser: (state, { payload }) => {
+    getServiceDetails: (state, { payload }) => {
       state.data = { ...payload.data };
       payload.callBack();
     },
-    clearRegisterUser: (state) => {
+    createServiceDetails: (state) => {
       state.loading = false;
       state.success = { IsSuccess: false };
       state.error = "";
@@ -110,7 +110,7 @@ export const getServiceDetailsById = createAsyncThunk("getServiceDetailsById", (
 });
 
 export const createServiceDetails = createAsyncThunk("createServiceDetails",(data)=>{
-  console.log(data);
+  //console.log({data});
   return apiCall({ url: SERVICEDETAILS.createServiceDetails(), method: "POST", data }).then((response) => {
     return response;
   });

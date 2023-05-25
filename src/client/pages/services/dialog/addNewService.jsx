@@ -51,8 +51,37 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   });
 
   const onSubmit = (data) => {
+      //console.log({data});    
+      const payLoad = {
+        "eventGroupId": data?.serviceGroupId || 0,
+        "name": data?.name || "",
+        "duration": data?.duration || 0,
+        "description": data?.description || "",
+        "displayName": data?.name || "",
+        "orgClientId": 1,
+        "isActive": 1,
+        "createdBy": 1,
+        "modifiedBy": null,
+        "eventServiceType": data?.serviceType || "REGULAR",
+        "remarks": "Good",
+        "instructions": data?.instructions || "",
+        "eventCategory": null,
+        "eventSubCategory": null,
+        "evetClassification": null,
+        "eventCode": "MT",
+        "prepTime": data?.prepTime || 0,
+        "cleanupTime": data?.cleanUpTime || 0,
+        "basePrice": data?.basePrice || 0,
+        "minClient": 1,
+        "maxClient": 1,
+        "isPricingByLocation": true,
+        "addOnEventTypeIds": [],
+        "complementoryEventTypeIds": []
+    }
+
+    //console.log({payLoad});    
     setLoading(true);
-    dispatch(createServiceDetails(data))
+    dispatch(createServiceDetails(payLoad))
       .unwrap()
       .then((resp) => {
         dispatch(

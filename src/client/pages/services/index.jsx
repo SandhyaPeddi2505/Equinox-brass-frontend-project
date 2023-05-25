@@ -82,14 +82,14 @@ const Services = (props) => {
 
   return (
     <>
-      {serviceGroup && serviceGroup.data?.length && (
+      {serviceGroup && serviceGroup?.data?.length && (
         <ServiceGroup
           serviceData={serviceGroup?.data}
           getSelectedGroupId={getSelectedGroupId}
           setRefreshServiceGroup={setRefreshServiceGroup}
         />
       )}
-      {serviceGroup && serviceGroup?.length ? (
+      {serviceGroup && serviceGroup?.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
             servicesListData={getAllServicesByGroupId(selectedGroupId)}
@@ -100,11 +100,11 @@ const Services = (props) => {
           <ServiceMeta
             selectedService={selectedService}
             selectedGroupId={selectedGroupId}
-            serviceGroupData={serviceGroup}
+            serviceGroupData={serviceGroup?.data}
           ></ServiceMeta>
         </Box>
       ) : null}
-      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup}></AddNewServiceDialog>
+      <AddNewServiceDialog open={isOpen} handleClose={handleClose} serviceGroup={serviceGroup?.data}></AddNewServiceDialog>
     </>
   );
 };

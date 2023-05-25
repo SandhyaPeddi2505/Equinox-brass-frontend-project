@@ -301,7 +301,7 @@ export const SERVICEDETAILS = {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
   },
   createServiceDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   updateServiceDetails: (id) => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
