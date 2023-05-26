@@ -1,34 +1,40 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { POSTCLIENTDETAILS,CLIENTLISTDETAILS } from "@config/api-config";
+import { CLIENTLISTDETAILS, POSTCLIENTDETAILS } from "@config/api-config";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+
 import { apiCall } from "@config/http-config";
 
 const initialState = {
   clientListing: { loading: false, data: [], error: "" },
-  addClientListing: { loading: false, data: [], error: "" },
+  addClientListing: { loading: false, data: [], error: "" }
 };
 
-// FOR FETCHING client 
+// FOR FETCHING client
 export const fetchClientList = createAsyncThunk("addNewClientSlice/fetchClientList", () => {
   return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(), method: "GET" }).then((response) => {
     return response;
   });
 });
-// FOR FETCHING client 
+// FOR FETCHING client
 export const fetchSearchClientList = createAsyncThunk("addNewClientSlice/fetchSearchClientList", (data) => {
   return apiCall({ url: CLIENTLISTDETAILS.fetchClientList(data), method: "GET" }).then((response) => {
     return response;
   });
 });
-// FOR FETCHING  pagination client 
-export const fetchPaginationClientList = createAsyncThunk("addNewClientSlice/fetchPaginationClientList", (currentPage, search, pageSize) => {
-  return apiCall({ url: CLIENTLISTDETAILS.fetchPageClientList(currentPage, search, pageSize), method: "GET" }).then((response) => {
-    return response;
-  });
-});
+// FOR FETCHING  pagination client
+export const fetchPaginationClientList = createAsyncThunk(
+  "addNewClientSlice/fetchPaginationClientList",
+  (currentPage, search, pageSize) => {
+    return apiCall({ url: CLIENTLISTDETAILS.fetchPageClientList(currentPage, search, pageSize), method: "GET" }).then(
+      (response) => {
+        return response;
+      }
+    );
+  }
+);
 
 // FOR add new client
 export const addNewClient = createAsyncThunk("addNewClientSlice/addNewClient", (payload) => {
-  return apiCall({ url: POSTCLIENTDETAILS.postClientList(payload), method: "POST" }).then((response) => {
+  return apiCall({ url: POSTCLIENTDETAILS.postClientList(payload), method: "POST", data: payload }).then((response) => {
     return response;
   });
 });
@@ -38,7 +44,6 @@ export const addNewClientSlice = createSlice({
   initialState,
 
   extraReducers: (builder) => {
-
     builder.addCase(addNewClient.pending, (state) => {
       state.addClientListing.loading = true;
       state.addClientListing.data = [];

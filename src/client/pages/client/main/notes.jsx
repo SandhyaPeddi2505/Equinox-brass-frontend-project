@@ -22,7 +22,7 @@ const Notes = () => {
           + Add Notes
         </Button>
       </Box>
-      <Grid container spacing={2}>
+      <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={ClientStyles().notesPaper}>
             <List sx={ClientStyles().rolesList}>
