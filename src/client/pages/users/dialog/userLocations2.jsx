@@ -326,7 +326,7 @@ const userLocations2 = (props) => {
                       disablePadding
                       sx={UserStyles().borderBottomStyle07Solid}
                     >
-                      {obj.name}
+                      {obj?.name}
                       <Delete sx={UserStyles().flexEnd} />
                     </ListItemButton>
                   </ListItem>
