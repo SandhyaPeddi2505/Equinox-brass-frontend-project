@@ -39,7 +39,6 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
-    console.log("✅ servicesListData    ", servicesListData);
   }, []);
 
   return (

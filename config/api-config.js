@@ -267,8 +267,6 @@ export const SERVICEGROUP = {
 
 export const SERVICES = {
   addServices: (type) => {
-    console.log("🖖 ~ file: api-config.js:274 ~ export  SERVICES.addServices:", `${API_BASE_ENDPOINT}/${type}`);
-    
     // return `${API_BASE_ENDPOINT}${type}`;
     return `${API_BASE_ENDPOINT}${type}`;
   }

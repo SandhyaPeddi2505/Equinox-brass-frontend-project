@@ -22,7 +22,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
-  //const [isSubmitDataOnFinalStep, setIsSubmitDataOnFinalStep] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
 
   useEffect(() => {
@@ -68,9 +67,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     return true;
   };
 
-  useEffect(() => {
-    console.log(currentStep);
-  }, [currentStep]);
+  useEffect(() => {}, [currentStep]);
 
   useEffect(() => {
     errors.error = "Initial Load";

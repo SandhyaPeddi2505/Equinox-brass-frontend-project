@@ -30,16 +30,14 @@ function Stepper({
   useEffect(() => {
     setCompletedStep(0);
     setCurrentStep(0);
-    setCurrentStepInParent(0)
+    setCurrentStepInParent(0);
   }, []);
 
   useEffect(() => {}, [completedStep, open]);
 
   useEffect(() => {
-    console.log(currentStep);
-    setCurrentStepInParent(currentStep)
-  }, [currentStep])
-  
+    setCurrentStepInParent(currentStep);
+  }, [currentStep]);
 
   const stepManager = (completedStep, currentStep) => {
     return stepDefinations.map((item, index) => {
@@ -129,9 +127,7 @@ function Stepper({
                   </Button>
                 )}
                 {currentStep === stepDefinations?.length - 1 ? (
-                  <Button 
-                    sx={stepperStyle().proceedButtons} 
-                    onClick={() => submitButtonCallBack()}>
+                  <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
                     {submitButtonText}
                   </Button>
                 ) : (
