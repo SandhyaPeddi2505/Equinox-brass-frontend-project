@@ -104,8 +104,7 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
-      payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -124,9 +123,9 @@ export const LOCATION_TAX = {
   fetch_location_tax: () => `${LOCATION_TAX_URI}`
 };
 export const LOCATION_DETAILS = {
-  fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
-  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
+  fetch_location_details: (id) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/${id}`,
+  edit_location_details: () => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`,
+  edit_location_row_details: (payload) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`
 };
 
 export const SAMPLE_CRUD = {

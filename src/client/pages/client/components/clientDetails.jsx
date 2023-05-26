@@ -105,16 +105,7 @@ const Client = (props) => {
               <TabPanel value="4">
                 <ServicePackage />
               </TabPanel>
-              <TabPanel value="5">
-                Intake Form
-                <GroupwiseCheckBoxes
-                  checkBoxData={addOnsData}
-                  saveCheckBoxData={saveAddOnsData}
-                  type="addOn"
-                  currentDataID={3}
-                  selectedDataIDs={[8, 10]}
-                />
-              </TabPanel>
+              <TabPanel value="5">Intake Form</TabPanel>
               <TabPanel value="6">
                 <Notes />
               </TabPanel>
