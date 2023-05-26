@@ -23,9 +23,6 @@ function ServiceGroup(props) {
   const { language } = globalReducer;
   const count = serviceData?.length;
 
-  console.log("✅ name    ", name);
-  console.log("✅ serviceData    ", serviceData);
-
   const getName = (n) => {
     serviceData.map((data) => {
       if (data.serviceGroupName === n) {
@@ -43,8 +40,6 @@ function ServiceGroup(props) {
   };
 
   const getGroupData = (grpName, id) => {
-    console.log("✅ grpName,id    ", grpName, id);
-
     getSelectedGroupId(id);
     setSelectedGroupId(id);
     getName(grpName);

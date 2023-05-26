@@ -26,15 +26,13 @@ const Services = (props) => {
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
-  console.log("✅ selectedServiceGroup    ", selectedServiceGroup);
-  console.log("✅ e///////////   ", serviceGroup);
-
   useEffect(() => {
     // Component Load fetch data
     dispatch(getServiceGroups())
       .unwrap()
       .then((resp) => {
         setServiceGroup(resp);
+        setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
         console.log(err);
@@ -107,7 +105,7 @@ const Services = (props) => {
       {serviceGroup && serviceGroup?.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
-            servicesListData={selectedServiceGroup?.services} //getAllServicesByGroupId(selectedGroupId)
+            servicesListData={selectedServiceGroup} //getAllServicesByGroupId(selectedGroupId)
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
