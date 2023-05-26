@@ -90,7 +90,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {summary?.serviceGroupId}
+              {summary?.name}
             </Typography>
           </Item>
 

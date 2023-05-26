@@ -21,9 +21,10 @@ function ServiceGroup(props) {
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const count = serviceData.length;
+  const count = serviceData?.length;
 
   console.log("✅ name    ", name);
+  console.log("✅ serviceData    ", serviceData);
 
   const getName = (n) => {
     serviceData.map((data) => {
@@ -85,7 +86,7 @@ function ServiceGroup(props) {
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
-            serviceData.length &&
+            serviceData?.length &&
             serviceData?.map((serviceGrp) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconURL) {

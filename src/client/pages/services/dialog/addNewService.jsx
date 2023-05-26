@@ -6,12 +6,13 @@ import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import Stepper from "@components/stepper";
 import ServiceStyles from "../ServicesStyleConstants";
-import GroupwiseCheckbox from "../common/groupwiseCheckbox";
+import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
+import { getCachedUser } from "@config/msal-auth";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -78,6 +79,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const currentFormValues = watch();
 
   const onSubmit = (data) => {
+    const createdBy = getCachedUser().username;
     console.log({ data });
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
@@ -86,24 +88,24 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       description: data?.description || "",
       displayName: data?.name || "",
       orgClientId: 1,
-      isActive: 1,
-      createdBy: 1,
+      isActive: true,
+      createdBy,
       modifiedBy: null,
       eventServiceType: data?.serviceType || "REGULAR",
-      remarks: "Good",
+      remarks: null,
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: "MT",
+      eventCode: "1",
       prepTime: data?.prepTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
-      minClient: 1,
-      maxClient: 1,
+      minClient: null,
+      maxClient: null,
       isPricingByLocation: true,
       addOnEventTypeIds: data?.addOnEventTypeIds,
-      complementoryEventTypeIds: data?.complementoryEventTypeIds
+      complementoryEventTypeIds: []
     };
 
     //console.log({payLoad});
@@ -181,7 +183,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
-              type="ADDONS"
+              type="ADDON"
               currentDataID={3}
               selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
