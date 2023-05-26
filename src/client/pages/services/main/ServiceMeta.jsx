@@ -37,7 +37,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   useEffect(() => {
     dispatch(getServiceDetailsById(selectedService?.id));
     dispatch(fetchLocationDetails(10));
-    // dispatch(fetchLocationDetails(id));
   }, []);
 
   const handleChange = (event, newValue) => {
