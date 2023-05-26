@@ -30,6 +30,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import PropTypes from "prop-types";
 import { addNewClient } from "@redux/slices/addNewClient";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
@@ -123,7 +124,7 @@ function SimpleDialog(props) {
       dispatch(masterList())
         .unwrap()
         .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
         .catch((err) => {});
     }
@@ -138,8 +139,10 @@ function SimpleDialog(props) {
   }, []);
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
+  const locations = JSON.parse(localStorage.getItem("app_meta_location"));
   const onSubmit = (data) => {
     setaddClicked(true);
+    const createdBy = getCachedUser().username;
     const AddNewClientObj = {
       firstName: data.first_name,
       lastName: data.last_name,
@@ -155,8 +158,10 @@ function SimpleDialog(props) {
       citiesId,
       countryId,
       stateId,
-      zip: data.Zip
+      zip: data.Zip,
+      createdBy
     };
+
     dispatch(addNewClient(AddNewClientObj))
       .unwrap()
       .then((resp) => {
@@ -170,7 +175,10 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch((err) => {});
+      .catch(() => {
+        reset();
+        handleClose();
+      });
     reset();
     handleClose();
   };
@@ -257,8 +265,8 @@ function SimpleDialog(props) {
                           select
                           label={locales[language].DEFAULT_LOCATION}
                         >
-                          {items.locations &&
-                            items.locations.map((option) => (
+                          {locations?.data &&
+                            locations?.data?.map((option) => (
                               <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
                                 {option.name}
                               </MenuItem>
@@ -358,7 +366,7 @@ function SimpleDialog(props) {
                           label={locales[language].COUNTRY}
                         >
                           {Object.values(items.countries).map((country) => (
-                            <MenuItem key={country.countryId} value={country.countryId}>
+                            <MenuItem key={country.id} value={country.id}>
                               {country.name}
                             </MenuItem>
                           ))}
@@ -386,7 +394,7 @@ function SimpleDialog(props) {
                           }}
                         >
                           {Object.values(listStates).map((state) => (
-                            <MenuItem key={state.stateId} value={state.stateId}>
+                            <MenuItem key={state.id} value={state.id}>
                               {state.name}
                             </MenuItem>
                           ))}
@@ -414,7 +422,7 @@ function SimpleDialog(props) {
                           }}
                         >
                           {Object.values(listCities).map((city) => (
-                            <MenuItem key={city.cityId} value={city.cityId}>
+                            <MenuItem key={city.id} value={city.id}>
                               {city.name}
                             </MenuItem>
                           ))}
@@ -571,7 +579,7 @@ function SimpleDialog(props) {
                     />
                   </Grid>
 
-                  <Grid item lg={6} sx={{ textAlign: "end" }}>
+                  <Grid item lg={6} sx={{ textAlign: "end", marginTop: "18px" }}>
                     <Button
                       type="submit"
                       variant="contained"
