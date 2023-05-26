@@ -6,21 +6,12 @@ import { locales } from "@translations";
 import dialogStyle from "../ServicesStyleConstants";
 
 const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
-  console.log(addOnsData, selectedAddOnsList);
-  const addOnSelectedServices = [];
-  /*addOnsData?.map((service) => {
-    console.log(service.id);
-    selectedAddOnsList.includes(service.id) && addOnSelectedServices.push(service.name)
-  })*/
-
-  console.log(addOnSelectedServices);
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
 
   const selectedAdOns = [];
   servicesData?.addOnsData?.data?.data?.map((service) => {
     service?.services?.map((addOns) => {
-      console.log(selectedAddOnsList, addOns.serviceId);
       selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
     });
   });
@@ -28,12 +19,9 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
   const selectedComple = [];
   servicesData?.addOnsData?.data?.data?.map((service) => {
     service?.services?.map((addOns) => {
-      console.log(selectedComplList, addOns.serviceId);
       selectedComplList.includes(addOns.serviceId) && selectedComple.push(addOns.serviceName);
     });
   });
-
-  console.log("selectedAdOns", selectedAdOns);
 
   const { language } = globalReducer;
   const summary = getValues();
