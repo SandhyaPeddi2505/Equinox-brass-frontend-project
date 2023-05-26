@@ -205,7 +205,6 @@ const ClientStyles = () => {
     height: "100%",
     pt: 0.3,
     pb: 0.3,
-
     fontWeight: "500",
     fontSize: "12px"
   };
@@ -313,14 +312,16 @@ const ClientStyles = () => {
   };
 
   const reorderButton = {
-    backgroundColor: (theme) => theme.palette.button.CTAPurple,
-    color: (theme) => theme.palette.button.backgroundFilterList,
-    borderColor: (theme) => theme.palette.button.CTAPurple,
-    padding: (theme) => theme.spacing(1, 1),
-    width: "112px",
-    height: "38px",
-    borderRadius: "4px"
-    // marginLeft: "928px"
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 1,
+    mt: 1,
+    mb: 1
   };
 
   const userHeaderBoxContent = {
@@ -517,6 +518,7 @@ const ClientStyles = () => {
       bgcolor: (theme) => theme.palette.button.main
     }
   };
+
   return {
     clientPaper,
     listItemParentBox,

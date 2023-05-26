@@ -25,6 +25,7 @@ import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
+  console.log("🖖 ~ file: ServiceMeta.jsx:28 ~ ServiceMeta ~ selectedService:", selectedService);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -36,12 +37,17 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
 
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    if (selectedService?.serviceId) dispatch(getServiceDetailsById(selectedService?.serviceId));
-    dispatch(fetchLocationDetails());
-  }, []);
+    // console.log("selectedService", selectedService);
+    dispatch(fetchLocationDetails(selectedService?.serviceId));
+    // if (selectedService?.serviceId) {
+    // console.log("Called Location", selectedService);
+    dispatch(getServiceDetailsById(selectedService?.serviceId));
+    // dispatch(fetchLocationDetails(10));
+    // }
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -202,7 +208,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
                 formRef={formRef}
                 selectedServiceId={selectedService?.id}
               /> */}
-               <ServiceProfile
+              <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
                 ServiceGroupName={serviceDetails?.serviceGroupName}
