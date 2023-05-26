@@ -264,12 +264,12 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                             complementoryEventTypeIds
                           }) => {
                             const parentMapped =
-                              type === "REGULAR" &&
+                              type === locales[language].REGULAR.toUpperCase() &&
                               complementoryEventTypeIds?.length &&
                               complementoryEventTypeIds.includes(currentDataID);
 
                             return (
-                              (type === "all" ||
+                              (type === locales[language].ALL.toUpperCase() ||
                                 (type == eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
                                 <FormControlLabel
                                   key={serviceId}

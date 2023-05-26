@@ -138,7 +138,6 @@ const ServiceProfile = ({
           })
         );
         dispatch(getServiceDetailsById());
-        // reset();
         setLoading(false);
       })
       .catch((err) => {
@@ -163,7 +162,6 @@ const ServiceProfile = ({
       <Controller
         name="serviceGroupId"
         control={control}
-        // rules={{ required: "Group Required" }}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
             <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>

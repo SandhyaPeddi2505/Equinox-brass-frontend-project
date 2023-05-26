@@ -131,11 +131,13 @@
   "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
   "PROCEED":"Procéder",
+    
   "BACK": "Dos",
   "EMPLOYEE_ID": "Identifiant de l'employé",
   "SHOW_INACTIVE_USERS": "Afficher les utilisateurs inactifs",
   "REQUIRED_START_END_TIME": "L'heure de début et l'heure de fin sont requises",
   "ADD_ONS": "Ajouts - Ons",
+  "ALL": "All",
   "ADD_ON_DURATION": "Ajouter - Sur la durée",
   "TOTAL_DURATION": "Durée totale",
   "SERVICE_BALANCE": "BALANCE DES SERVICES",

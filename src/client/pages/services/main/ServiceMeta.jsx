@@ -193,16 +193,6 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
               </TabList>
             </Box>
             <TabPanel value={1}>
-              {/* <ServiceProfile
-                Profile={serviceDetails?.profile}
-                ServiceType={serviceDetails?.serviceType}
-                ServiceGroupName={serviceDetails?.serviceGroupName}
-                EditMode={editModeOn}
-                selectedGroupId={selectedGroupId}
-                serviceGroupData={serviceGroupData}
-                formRef={formRef}
-                selectedServiceId={selectedService?.id}
-              /> */}
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}

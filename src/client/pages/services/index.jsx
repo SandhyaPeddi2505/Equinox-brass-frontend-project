@@ -25,12 +25,10 @@ const Services = (props) => {
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
   useEffect(() => {
-    // Component Load fetch data
     dispatch(getServiceGroups())
       .unwrap()
       .then((resp) => {
         setServiceGroup(resp);
-        // setServiceGroup(tmpData);
       })
       .catch((err) => {
         console.log(err);
@@ -93,7 +91,6 @@ const Services = (props) => {
       const a = serviceGroup.data.find((item) => item.serviceGroupId === getAllServicesByGroupId);
     }
     return (
-      // serviceGroup && serviceGroup?.length && serviceGroup.find((item) => item.id === getAllServicesByGroupId)?.services
       serviceGroup &&
       serviceGroup.data?.length &&
       serviceGroup.data.find((item) => item.serviceGroupId === getAllServicesByGroupId)?.services
