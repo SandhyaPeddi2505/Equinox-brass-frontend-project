@@ -12,6 +12,7 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
+import { getCachedUser } from "@config/msal-auth";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -21,7 +22,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
-  //const [isSubmitDataOnFinalStep, setIsSubmitDataOnFinalStep] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
 
   useEffect(() => {
@@ -69,9 +69,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     return true;
   };
 
-  useEffect(() => {
-    console.log(currentStep);
-  }, [currentStep]);
+  useEffect(() => {}, [currentStep]);
 
   useEffect(() => {
     errors.error = "Initial Load";
@@ -80,7 +78,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const currentFormValues = watch();
 
   const onSubmit = (data) => {
-    console.log({ data });
+    const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
       name: data?.name || "",
@@ -89,7 +87,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       displayName: data?.name || "",
       orgClientId: 1,
       isActive: 1,
-      createdBy: 1,
+      createdBy,
       modifiedBy: null,
       eventServiceType: data?.serviceType || "REGULAR",
       remarks: "Good",
@@ -108,7 +106,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       complementoryEventTypeIds: data?.complementoryEventTypeIds
     };
 
-    //console.log({payLoad});
     setLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
