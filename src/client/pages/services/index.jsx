@@ -43,7 +43,6 @@ const Services = (props) => {
     dispatch(getServicesData())
       .unwrap()
       .then((resp) => {
-        // dispatch(setServicesData(tmpData.data));
         dispatch(setServicesData(resp.data));
       });
   }, []);

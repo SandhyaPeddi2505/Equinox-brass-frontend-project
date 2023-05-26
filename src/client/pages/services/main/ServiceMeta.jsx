@@ -14,7 +14,6 @@ import EditIcon from "@mui/icons-material/Edit";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
-// import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import GroupwiseCheckBoxes from "../common/groupwiseCheckbox";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";

@@ -320,9 +320,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
               >
                 {locales[language].CANCEL}
               </Button>
-              {/* <Button onClick={!submitInProgress ? handleSave() : ""} sx={CommonStyleConstants().saveChangesButton}>
-                {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
-              </Button> */}
               <Button onClick={!submitInProgress ? handleSave : ""} sx={CommonStyleConstants().saveChangesButton}>
                 {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
               </Button>
