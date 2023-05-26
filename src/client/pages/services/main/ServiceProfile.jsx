@@ -8,6 +8,7 @@ import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/servi
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import ServiceStyles from "./ServicesStyleConstants";
+import {getCachedUser} from "@config/msal-auth.js";
 
 const ServiceProfile = ({
   Profile,
@@ -19,6 +20,7 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
+  console.log("🖖 ~ file: ServiceProfile.jsx:23 ~ Profile:", Profile);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -116,11 +118,10 @@ const ServiceProfile = ({
   };
 
   const onSubmit = (obj) => {
-
     obj.id = selectedServiceId;
-    obj.name = "lorem ipsum dolas";
+    obj.name = Profile?.name;
     obj.eventGroupId = groupId;
-    obj.createdBy = 1;
+    obj.createdBy = getCachedUser().username;
     obj.basePrice = parseInt(obj.basePrice);
     obj.cleanupTime = parseInt(obj.cleanupTime);
     obj.duration = parseInt(obj.duration);
@@ -133,7 +134,7 @@ const ServiceProfile = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_CREATED,
+            message: locales[language].SERVICE_UPDATED,
             type: "success"
           })
         );

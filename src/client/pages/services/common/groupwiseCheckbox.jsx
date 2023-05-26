@@ -25,7 +25,7 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
- 
+  console.log("🖖 ~ file: groupwiseCheckbox.jsx:28 ~ GroupwiseCheckbox ~ selectedDataIDs:", editable);
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -33,7 +33,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
- 
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
@@ -48,7 +47,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           setCheckBoxDataList(resp);
         });
     } else {
-      
       setCheckBoxDataList(servicesData);
       setCheckBoxDataListInit(servicesData);
     }
@@ -147,6 +145,11 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
   const [checkedItems, setCheckedItems] = useState([]);
 
+  
+  useEffect(() => {
+    console.log("Checked Items", checkedItems, selectedDataIDs)
+  }, [checkedItems]);
+
   useEffect(() => {
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
   }, [selectedDataIDs]);
@@ -211,7 +214,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           >
             {!isEmpty(checkBoxDataListInit) &&
               checkBoxDataListInit.map(({ serviceGroupId, serviceGroupName }) => {
-               
                 return (
                   <MenuItem
                     sx={{
@@ -255,13 +257,20 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                             complementoryEventTypeIds
                           }) => {
                             const parentMapped =
-                              type === "regular" &&
+                              type === "REGULAR" &&
                               complementoryEventTypeIds?.length &&
                               complementoryEventTypeIds.includes(currentDataID);
-
+                            console.log({
+                              type,
+                              eventServiceType,
+                              serviceName,
+                              currentDataID,
+                              serviceId,
+                              parentMapped
+                            });
                             return (
                               (type === "all" ||
-                                (type === eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
+                                (type == eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
                                 <FormControlLabel
                                   key={serviceId}
                                   sx={{ checkBoxLabel }}

@@ -102,7 +102,7 @@ const Services = (props) => {
 
   return (
     <>
-      {serviceGroup && serviceGroup.data?.length && (
+      {serviceGroup && serviceGroup?.data && (
         <ServiceGroup
           serviceData={serviceGroup?.data}
           getSelectedGroupId={getSelectedGroupId}

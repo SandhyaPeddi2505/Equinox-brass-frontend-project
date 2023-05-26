@@ -225,7 +225,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             <TabPanel value={3}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveAddOnsData}
-                type="addOn"
+                type="ADDON"
                 currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.addOns}
                 editable={true}
@@ -234,7 +234,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             <TabPanel value={4}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveCompleData}
-                type="regular"
+                type="REGULAR"
                 currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.complementaryServices}
                 editable={true}
