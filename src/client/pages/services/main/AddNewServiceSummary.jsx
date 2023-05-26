@@ -5,7 +5,7 @@ import { Box, Typography, Grid, Chip, Divider, FormLabel } from "@mui/material";
 import { locales } from "@translations";
 import dialogStyle from "../ServicesStyleConstants";
 
-const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => {
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
   console.log(addOnsData, selectedAddOnsList);
   const addOnSelectedServices = [];
   /*addOnsData?.map((service) => {
@@ -24,6 +24,15 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
       selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
     });
   });
+
+  const selectedComple = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+    service?.services?.map((addOns) => {
+      console.log(selectedComplList, addOns.serviceId);
+      selectedComplList.includes(addOns.serviceId) && selectedComple.push(addOns.serviceName);
+    });
+  });
+
   console.log("selectedAdOns", selectedAdOns);
 
   const { language } = globalReducer;
@@ -150,7 +159,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {/* {selectedAdOns.join()} */}
+              {selectedAdOns?.join()}
             </Typography>
           </Item>
           <Item>
@@ -164,8 +173,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList }) => 
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {selectedAdOns.join()}
-              {/*getSelectedServices(summary?.complementaryServices)*/}
+              {selectedComple?.join()}
             </Typography>
           </Item>
         </Grid>

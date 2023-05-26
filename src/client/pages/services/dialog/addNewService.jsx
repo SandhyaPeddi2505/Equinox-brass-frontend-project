@@ -12,7 +12,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
-import { getCachedUser } from "@config/msal-auth";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -22,13 +21,16 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const [isLoading, setLoading] = useState(false);
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
+  //const [isSubmitDataOnFinalStep, setIsSubmitDataOnFinalStep] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
 
   useEffect(() => {
-    console.log(selectedAddOnsList);
     setValue("addOnEventTypeIds", selectedAddOnsList);
-    setValue("complementoryEventTypeIds", selectedAddOnsList);
   }, [selectedAddOnsList.length]);
+
+  useEffect(() => {
+    setValue("complementoryEventTypeIds", selectedComplList);
+  }, [selectedComplList.length]);
 
   const {
     register,
@@ -67,7 +69,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     return true;
   };
 
-  useEffect(() => {}, [currentStep]);
+  useEffect(() => {
+    console.log(currentStep);
+  }, [currentStep]);
 
   useEffect(() => {
     errors.error = "Initial Load";
@@ -76,7 +80,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const currentFormValues = watch();
 
   const onSubmit = (data) => {
-    const createdBy = getCachedUser().username;
     console.log({ data });
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
@@ -85,24 +88,24 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       description: data?.description || "",
       displayName: data?.name || "",
       orgClientId: 1,
-      isActive: true,
-      createdBy,
+      isActive: 1,
+      createdBy: 1,
       modifiedBy: null,
       eventServiceType: data?.serviceType || "REGULAR",
-      remarks: null,
+      remarks: "Good",
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: "1",
+      eventCode: "MT",
       prepTime: data?.prepTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
-      minClient: null,
-      maxClient: null,
+      minClient: 1,
+      maxClient: 1,
       isPricingByLocation: true,
       addOnEventTypeIds: data?.addOnEventTypeIds,
-      complementoryEventTypeIds: []
+      complementoryEventTypeIds: data?.complementoryEventTypeIds
     };
 
     //console.log({payLoad});
@@ -136,8 +139,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   };
 
   const saveAddOnsData = (data) => {
-    setValue("addOns", data);
     setSelectedAddOnsList(data);
+    dispatch(addServicesData(data));
+  };
+
+  const saveComplData = (data) => {
+    setSelectedComplList(data);
     dispatch(addServicesData(data));
   };
 
@@ -180,7 +187,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
-              type="ADDON"
+              type="all"
               currentDataID={3}
               selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
@@ -199,12 +206,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
           </Typography>
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
-            saveCheckBoxData={saveAddOnsData}
-            type="REGULAR"
+            saveCheckBoxData={saveComplData}
+            type="all"
             currentDataID={3}
-            selectedDataIDs={selectedAddOnsList}
+            selectedDataIDs={selectedComplList}
             editable={false}
-            setSelectedAddOnsList={setSelectedAddOnsList}
+            setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>
       )
@@ -214,7 +221,11 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       caption: locales[language].SERVICE_DETAILS_SUMMARY,
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
-          <AddNewServiceSummary getValues={getValues} selectedAddOnsList={selectedAddOnsList} />
+          <AddNewServiceSummary
+            getValues={getValues}
+            selectedAddOnsList={selectedAddOnsList}
+            selectedComplList={selectedComplList}
+          />
         </Box>
       )
     }
