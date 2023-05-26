@@ -77,7 +77,7 @@ export default function ServiceGroupDialog(props) {
     }
     setLoading(true);
     const createdBy = getCachedUser().username;
-    const createdOn = moment().format("YYYY-MM-DDT23:59:00.000[Z]");
+    const createdOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
     const serviceGroupData = {
       serviceGroupName: data.name,
       description: data.description,

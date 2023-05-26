@@ -25,7 +25,7 @@ import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
 const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
-  console.log("🖖 ~ file: ServiceMeta.jsx:28 ~ ServiceMeta ~ selectedService:", selectedService);
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -40,13 +40,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    // console.log("selectedService", selectedService);
     dispatch(fetchLocationDetails(selectedService?.serviceId));
-    // if (selectedService?.serviceId) {
-    // console.log("Called Location", selectedService);
     dispatch(getServiceDetailsById(selectedService?.serviceId));
-    // dispatch(fetchLocationDetails(10));
-    // }
   }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {

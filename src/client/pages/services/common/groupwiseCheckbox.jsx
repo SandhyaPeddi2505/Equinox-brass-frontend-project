@@ -10,7 +10,8 @@ import {
   MenuItem,
   TextField,
   Toolbar,
-  Typography
+  Typography,
+  CircularProgress
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
@@ -25,7 +26,6 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
 const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
-  console.log("🖖 ~ file: groupwiseCheckbox.jsx:28 ~ GroupwiseCheckbox ~ selectedDataIDs:", editable);
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -36,6 +36,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
+  const [submitInProgress, setSubmitInProgress] = useState(false);
 
   useEffect(() => {
     if (!servicesData.length) {
@@ -66,6 +67,10 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const [editState, setEditState] = useState(false);
   const [searchedValue, setSearchedValue] = useState("");
 
+  useEffect(() => {
+    setEditState(false);
+    setCheckedItems([]);
+  }, [currentDataID]);
   const [selectedCheckBoxIDs, setSelectedCheckBoxIDs] = useState([]);
   const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -145,11 +150,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
   const [checkedItems, setCheckedItems] = useState([]);
 
-  
-  useEffect(() => {
-    console.log("Checked Items", checkedItems, selectedDataIDs)
-  }, [checkedItems]);
-
   useEffect(() => {
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
   }, [selectedDataIDs]);
@@ -169,6 +169,11 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   // SAVE CHANGES CLICKED
   const handleSave = () => {
     saveCheckBoxData(checkedItems, checkBoxDataListInit);
+    setSubmitInProgress(true);
+    setTimeout(() => {
+      setSubmitInProgress(false);
+      setEditState(false);
+    }, 5000);
   };
 
   return (
@@ -247,7 +252,9 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                   !isEmpty(services) && (
                     <Grid item md={6} key={serviceGroupId}>
                       <FormGroup>
-                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
+                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>
+                          {serviceGroupName} {services.length ? services.length : "false"}
+                        </Typography>
                         {services?.map(
                           ({
                             serviceId,
@@ -260,14 +267,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                               type === "REGULAR" &&
                               complementoryEventTypeIds?.length &&
                               complementoryEventTypeIds.includes(currentDataID);
-                            console.log({
-                              type,
-                              eventServiceType,
-                              serviceName,
-                              currentDataID,
-                              serviceId,
-                              parentMapped
-                            });
+
                             return (
                               (type === "all" ||
                                 (type == eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
@@ -315,12 +315,16 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                 type="button"
                 onClick={() => {
                   setEditState(false);
+                  setCheckedItems([]);
                 }}
               >
                 {locales[language].CANCEL}
               </Button>
-              <Button onClick={() => handleSave()} sx={CommonStyleConstants().saveChangesButton}>
-                {locales[language].SAVE_CHANGES}
+              {/* <Button onClick={!submitInProgress ? handleSave() : ""} sx={CommonStyleConstants().saveChangesButton}>
+                {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
+              </Button> */}
+              <Button onClick={!submitInProgress ? handleSave : ""} sx={CommonStyleConstants().saveChangesButton}>
+                {submitInProgress ? <CircularProgress color="inherit" size={21} /> : locales[language].SAVE_CHANGES}
               </Button>
             </Toolbar>
           )}

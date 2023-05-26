@@ -8,7 +8,7 @@ import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/servi
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import ServiceStyles from "./ServicesStyleConstants";
-import {getCachedUser} from "@config/msal-auth.js";
+import { getCachedUser } from "@config/msal-auth.js";
 
 const ServiceProfile = ({
   Profile,
@@ -20,7 +20,6 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
-  console.log("🖖 ~ file: ServiceProfile.jsx:23 ~ Profile:", Profile);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
