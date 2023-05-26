@@ -50,7 +50,7 @@ const EditUser = (props) => {
     defaultValues: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      employeeId: props?.data?.employeeId,
+      employeeId: props?.data?.externalId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
       gender: props?.data?.gender
@@ -58,7 +58,7 @@ const EditUser = (props) => {
     values: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      employeeId: props?.data?.employeeId,
+      employeeId: props?.data?.externalId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
       gender: props?.data?.gender
@@ -77,12 +77,8 @@ const EditUser = (props) => {
       userId: props?.data?.userId
     };
     setUserData(payload);
-    // dispatch(updateUser(payload))
-    //   .unwrap()
-    //   .then((response) => {
     props.getUsersList();
     handleNextStep();
-    // });
     proceed();
   };
 
@@ -144,6 +140,7 @@ const EditUser = (props) => {
             module="editUser"
             handleClose={handleClose}
             back={back}
+            setIsLoading={props.setIsLoading}
           />
         </>
       )

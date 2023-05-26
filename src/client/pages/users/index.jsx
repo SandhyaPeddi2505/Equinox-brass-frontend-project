@@ -40,16 +40,18 @@ const Users = () => {
   const [isEdit, setIsEdit] = useState(false);
   const [showInactiveUsers, setShow] = useState(false);
   const [locationsData, setLocationsList] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const location = useSelector((state) => state.usersSlice.locations.userLocation);
   const roles = useSelector((state) => state.usersRolesSlice.data.userLocationRoles);
 
-  const getUsersList = () => {
+  const getUsersList = (loading) => {
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
-        setUserList(manageUsersData(response));
-        manageUsersData(response);
+        setUserList(manageUsersData(response.users));
+        manageUsersData(response.users);
+        if (loading) setIsLoading(false);
       });
   };
 
@@ -113,6 +115,7 @@ const Users = () => {
     }
   };
   const handleChange = (event) => {
+    setIsLoading(true);
     const targetUser =
       userList.length > 0 &&
       userList.filter((user) => {
@@ -120,16 +123,43 @@ const Users = () => {
           return user;
         }
       });
+    // const payload1 = {
+    //   validationOnly: true,
+    //   ignoreWarnings: true,
+    //   user: {
+    //     externalId: targetUser[0]?.externalId || "",
+    //     firstName: targetUser[0].firstName || "",
+    //     lastName: targetUser[0].lastName || "",
+    //     applicationId: 1,
+    //     email: targetUser[0]?.email || "",
+    //     accessLocked: event?.target?.checked,
+    //     userLocationRoles: targetUser[0]?.userLocationRoles || null
+    //   },
+    //   createdBy: {
+    //     userId: "string",
+    //     role: "MEMBER"
+    //   },
+    //   asyncRequest: true
+    // };
     const payload = {
-      applicationId: 1,
-      email: targetUser[0]?.email || "",
-      firstName: targetUser[0].firstName || "",
-      middleName: targetUser[0].middleName || "",
-      lastName: targetUser[0].lastName || "",
-      mobileNo: targetUser[0].mobileNo || "",
-      gender: targetUser[0].gender || "",
-      userId: targetUser[0].userId,
-      accessLocked: event?.target?.checked
+      validationOnly: true,
+      ignoreWarnings: true,
+      user: {
+        userId: targetUser[0]?.userId,
+        externalId: targetUser[0]?.externalId || "",
+        firstName: targetUser[0].firstName || "",
+        lastName: targetUser[0].lastName || "",
+        applicationId: 1,
+        phoneNumber: targetUser[0].phoneNumber || "",
+        email: targetUser[0]?.email || "",
+        accessLocked: event?.target?.checked,
+        userLocationRoles: targetUser[0]?.userLocationRoles || null
+      },
+      createdBy: {
+        userId: "string",
+        role: "MEMBER"
+      },
+      asyncRequest: true
     };
     dispatch(updateUser(payload))
       .unwrap()
@@ -142,6 +172,7 @@ const Users = () => {
             type: "success"
           })
         );
+        setIsLoading(false);
       })
       .catch((err) => {
         getUsersList();
@@ -152,6 +183,7 @@ const Users = () => {
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
   const columns = [
@@ -188,14 +220,68 @@ const Users = () => {
       align: "left"
     },
     {
-      field: "locations",
+      field: "userLocationRoles",
       headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
       align: "left",
       renderCell: (params) => {
-        const locations = params?.row?.locations;
+        const loc = [
+          {
+            locationId: 1,
+            locationName: "string",
+            roles: [
+              {
+                roleId: 1,
+                roleName: "string",
+                roleDescription: "string",
+                accessDetails: [],
+                applicationId: 1
+              }
+            ]
+          },
+          {
+            locationId: 2,
+            locationName: "string",
+            roles: [
+              {
+                roleId: 1,
+                roleName: "string",
+                roleDescription: "string",
+                accessDetails: [],
+                applicationId: 1
+              }
+            ]
+          },
+          {
+            locationId: 3,
+            locationName: "string",
+            roles: [
+              {
+                roleId: 1,
+                roleName: "string",
+                roleDescription: "string",
+                accessDetails: [],
+                applicationId: 1
+              }
+            ]
+          },
+          {
+            locationId: 1,
+            locationName: "string",
+            roles: [
+              {
+                roleId: 1,
+                roleName: "string",
+                roleDescription: "string",
+                accessDetails: [],
+                applicationId: 1
+              }
+            ]
+          }
+        ];
+        const locations = params?.row?.userLocationRoles || loc;
         return (
           <>
             {locations?.length > 0 ? (
@@ -203,8 +289,8 @@ const Users = () => {
                 {locations?.slice(0, 2).map((location, index) => {
                   return (
                     <span>
-                      {location.name}
-                      {index !== 1 && ", "}
+                      {location.locationName}
+                      {locations.length - 1 > index && ", "}
                     </span>
                   );
                 })}
@@ -268,10 +354,19 @@ const Users = () => {
     }
   ];
   const deleteUserRecord = (userId) => {
+    setIsLoading(true);
     dispatch(deleteUser(String(userId)))
       .unwrap()
       .then((resp) => {
         getUsersList();
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.userDeleted,
+            type: "success"
+          })
+        );
+        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
       })
       .catch((err) => {
@@ -282,6 +377,7 @@ const Users = () => {
             type: "error"
           })
         );
+        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
       });
   };
@@ -379,7 +475,9 @@ const Users = () => {
         </Box>
       </Box>
 
-      <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
+      {!isLoading && (
+        <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
+      )}
       <AddNewUserDialog
         data={rowRecord}
         setRowRecord={setRowRecord}
@@ -387,6 +485,7 @@ const Users = () => {
         onClose={handleCreate}
         getUsersList={getUsersList}
         locationsData={locationsData}
+        setIsLoading={setIsLoading}
       />
       <ConfirmDialog
         open={isDeleteOpen}
@@ -406,8 +505,16 @@ const Users = () => {
         locationsData={locationsData}
         addNewUser={false}
         userList={userList}
+        setIsLoading={setIsLoading}
       />
-      <DialogBox open={isDetailsDialogOpen} userList={userList} getUsersList={getUsersList} onClose={closeDetails} data={rowRecord} />
+      <DialogBox
+        open={isDetailsDialogOpen}
+        userList={userList}
+        getUsersList={getUsersList}
+        onClose={closeDetails}
+        data={rowRecord}
+        setIsLoading={setIsLoading}
+      />
     </>
   );
 };

@@ -26,12 +26,25 @@ import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { useDispatch, useSelector } from "react-redux";
 import { getRoles } from "@redux/slices/usersRoles.slice";
-import { setRoles } from "@redux/slices/usersRoles.slice";
-import { getRolesLocation } from "@redux/slices/users.slice";
-import { setLocation } from "@redux/slices/users.slice";
+import { getUserRolesData } from "@redux/slices/userRoleData";
+import { locationsList } from "@redux/slices/locations.slice";
+import { showSnackBar } from "@redux/slices/global";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
 import { createUser, updateUser } from "@redux/slices/users";
+import { successMessage } from "@config/app-config";
+const filterRoles = (assignedRoles, allRoles) => {
+  
+  const filteredList = [];
+  if (allRoles.length > 0) {
+    allRoles.map((role) => {
+      if (!assignedRoles?.find((asrol) => asrol.key === role.key)) {
+        filteredList.push(role);
+      }
+    });
+  }
+  return filteredList;
+};
 const userLocations2 = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -45,39 +58,61 @@ const userLocations2 = (props) => {
   const [isSetupNewLocation, setupNewLocation] = useState(false);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [allRoles, setAllRoles] = useState([]);
-  // const [assignedRoles, setAssignedLocations] = useState([]);
   const [formChipsState, setFormChipsState] = useState(false);
   const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
   useEffect(() => {
-    dispatch(getRoles())
+    dispatch(getUserRolesData())
       .unwrap()
       .then((resp) => {
-        // setRoles(resp.userLocationRoles);
-        const allroles = rolesArray(resp?.userLocationRoles);
-        setAllRoles(allroles);
+        const rolesArray = [];
+        if (resp && resp.length > 0) {
+          resp.map((res) => {
+            const role = {};
+            role.key = res.roleId;
+            role.value = res.roleName;
+            rolesArray.push(role);
+          });
+        }
+        setAllRoles(rolesArray);
       });
   }, []);
 
   useEffect(() => {
-    dispatch(getRolesLocation())
+    dispatch(locationsList())
       .unwrap()
       .then((resp) => {
-        setLocation(resp?.userLocation);
+        const locationsArray = [];
+        if (resp && resp?.data?.length > 0) {
+          resp.data.map((loc) => {
+            const location = {};
+            location.id = loc.id;
+            location.name = loc.name;
+            location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            locationsArray.push(location);
+          });
+        }
+        setLocation(locationsArray);
         if (assignedLoc.length > 0) {
-          setCurrentLocation(assignedLoc[0]);
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
           setRoles(rolesArray);
+          filterLocations();
+          setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
         } else {
-          setAssignedLoc([resp?.userLocation[0]]);
-          setCurrentLocation(resp?.userLocation[0]);
-          const rolesArray = asssignedRolesArray(resp?.userLocation[0]);
+          setAssignedLoc([locationsArray[0]]);
+          const rolesArray = asssignedRolesArray(locationsArray[0]);
           setRoles(rolesArray);
+          setCurrentLocation({ ...locationsArray[0], roles: rolesArray });
         }
       });
   }, []);
   const selectCurrentLocation = (obj) => {
     setCurrentLocation(obj);
+    const loc = assignedLoc.filter((l) => {
+      if (isSetupNewLocation.id === obj.id) {
+        return l;
+      }
+    });
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 
@@ -129,15 +164,24 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
+    props.setIsLoading(true);
     const payload = {};
-    const selected = { roles: selectedRoles };
-    const rolesArray = asssignedRolesArray(selected);
-    setRoles(rolesArray);
+    const newRole = [];
+    selectedRoles?.map((d) => {
+      const newKeys = { key: "id", value: "name" };
+      const renamedObj = renameKeys(d, newKeys);
+      newRole.push(renamedObj);
+    });
+    const rolesArray = newRole;
+    setRoles(selectedRoles);
     payload.roles = rolesArray;
     payload.id = newlySelctedLocation?.id || currentLocation?.id;
     payload.address = newlySelctedLocation?.address || currentLocation?.address;
     payload.name = newlySelctedLocation?.name || currentLocation?.name;
     payload.isDefault = newlySelctedLocation?.isDefault || false;
+    const currentLoc = payload;
+    currentLoc.roles = selectedRoles;
+    setCurrentLocation(currentLoc);
     filterLocations();
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
     const allLocations = assignedLoc;
@@ -149,43 +193,115 @@ const userLocations2 = (props) => {
       allLocations.push(payload);
       setAssignedLoc(allLocations);
     }
-
     if (newlySelctedLocation) {
-      setCurrentLocation(newlySelctedLocation);
+      // setCurrentLocation(newlySelctedLocation);
       setupNewLocation(!isSetupNewLocation);
       setNewLocation(null);
     }
-    // setFormChipsState(!formChipsState);
+    if (formChipsState) setFormChipsState(false);
   };
   const saveUser = () => {
     const { userData, getUsersList } = props;
+    const userRolesLocations = [];
+    assignedLoc.map((loc) => {
+      const userLoc = {};
+      userLoc.locationId = loc.id;
+      // userLoc.isDefault = loc.isDefault;
+      // userLoc.address = loc.address;
+      userLoc.locationName = loc.name;
+      const userRoles = [];
+      loc?.roles?.map((ro) => {
+        const rolesPayload = {
+          roleId: ro.id,
+          roleName: ro.name,
+          roleDescription: "string",
+          accessDetails: [],
+          applicationId: 1
+        };
+        userRoles.push(rolesPayload);
+      });
+      userLoc.roles = userRoles;
+      userRolesLocations.push(userLoc);
+    });
     const payload = {
-      applicationId: 1,
-      email: userData?.email,
-      firstName: userData?.firstName,
-      employeeId: userData?.employeeId,
-      lastName: userData?.lastName,
-      mobileNo: userData?.mobileNo,
-      gender: userData?.gender,
-      locations: assignedLoc
+      validationOnly: true,
+      ignoreWarnings: true,
+      user: {
+        externalId: userData?.employeeId || 0,
+        firstName: userData?.firstName || "",
+        lastName: userData?.firstName || "",
+        applicationId: 1,
+        email: userData?.email || "",
+        phoneNumber: userData?.mobileNo,
+        userLocationRoles: userRolesLocations,
+        accessLocked: false
+      },
+      asyncRequest: true
     };
-    if (props.module === "addUser") payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
-    else payload.userId = userData.userId;
-    payload.id = payload.userId;
+    if (props.module === "editUser" || props.module === "details") {
+      payload.user.userId = userData.userId;
+      payload.user.accessLocked = props?.assignedLocations?.accessLocked;
+      payload.modifiedBy = {
+        userId: "string",
+        role: "MEMBER"
+      };
+    }
+    if (props.module === "addUser") {
+      payload.createdBy = {
+        userId: "string",
+        role: "MEMBER"
+      };
+    }
     if (props.module === "addUser") {
       dispatch(createUser(payload))
         .unwrap()
         .then((response) => {
-          getUsersList();
+          getUsersList(true);
           props.handleClose();
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: successMessage.userCreated,
+              type: "success"
+            })
+          );
+        })
+        .catch((err) => {
+          getUsersList(true);
+          props.handleClose();
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
         });
     }
-    if (props.module === "editUser") {
+    if (props.module === "editUser" || props.module === "details") {
       dispatch(updateUser(payload))
         .unwrap()
         .then((response) => {
-          getUsersList();
+          getUsersList(true);
           props.handleClose();
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: successMessage.userUpdated,
+              type: "success"
+            })
+          );
+        })
+        .catch((err) => {
+          props.handleClose();
+          getUsersList(true);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
         });
     }
   };
@@ -294,8 +410,8 @@ const userLocations2 = (props) => {
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
                       selectText={locales[language].SELECTED_ROLES}
-                      assignedData={roles}
-                      selectData={allRoles}
+                      assignedData={currentLocation.roles}
+                      selectData={filterRoles(currentLocation?.roles, allRoles)}
                       addForm={true}
                       setSelectedData={handleSelectRoles}
                       setFormChipsState={setFormChipsState}
@@ -306,14 +422,13 @@ const userLocations2 = (props) => {
                 )}
               </>
             )}
-            <>
+            {formChipsState && (
               <Box>
-                {/* <Button onClick={() => setupNewLocation(!isSetupNewLocation)}>Cancel</Button> */}
-                <Button type="submit" onClick={saveChanges}>
+                <Button type="submit" onClick={() => saveChanges()}>
                   Save Changes
                 </Button>
               </Box>
-            </>
+            )}
           </Paper>
           {props.module !== "details" ? (
             <Box sx={UserStyles().dialogActions}>

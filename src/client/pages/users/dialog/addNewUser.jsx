@@ -54,11 +54,6 @@ export default function AddNewUserDialog(props) {
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
     setUserData(payload);
-    // dispatch(createUser(payload))
-    //   .unwrap()
-    //   .then((response) => {
-    //     props.getUsersList();
-    //   });
     proceed();
   };
 
@@ -114,6 +109,7 @@ export default function AddNewUserDialog(props) {
             back={back}
             getUsersList={props.getUsersList}
             module="addUser"
+            setIsLoading={props.setIsLoading}
           />
         </>
       )
