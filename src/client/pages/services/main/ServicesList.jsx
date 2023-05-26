@@ -22,6 +22,7 @@ import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
@@ -31,8 +32,8 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
   });
 
   const handleChange = (prop) => (event) => {
-    const filteredServiceList = servicesListData?.filter(({ name }) => {
-      return name?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
+    const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
+      return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
     });
     setServiceAutoCompleteList(filteredServiceList || servicesListData);
   };
@@ -64,11 +65,11 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
           {(serviceAutoCompleteList || servicesListData)?.map((service) => (
             <ListItem
               sx={
-                selectedService?.id === service.id
+                selectedService?.serviceId === service.serviceId
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }
-              key={service.name + "_" + service.id}
+              key={service.serviceName + "_" + service.serviceId}
               disableGutters
             >
               <ListItemButton
@@ -78,7 +79,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
                 disableFocusRipple
                 sx={ServiceStyles().listItemButton}
               >
-                {service.name}{" "}
+                {service.serviceName}{" "}
               </ListItemButton>
             </ListItem>
           ))}

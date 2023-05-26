@@ -15,7 +15,6 @@ import "./index.scss";
 
 const Services = (props) => {
   const dispatch = useDispatch();
-  // const { serviceGroup } = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedService, setSelectedService] = useState();
@@ -26,7 +25,6 @@ const Services = (props) => {
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
   useEffect(() => {
-    // Component Load fetch data
     dispatch(getServiceGroups())
       .unwrap()
       .then((resp) => {
@@ -37,17 +35,26 @@ const Services = (props) => {
       });
     dispatch(fetchLocationTax());
     setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
+    
   }, [refreshServiceGroup]);
+
   useEffect(() => {
-    dispatch(setServicesData(servicesData));
-  }, [servicesData]);
+
+    dispatch(getServicesData())
+      .unwrap()
+      .then((resp) => {
+        dispatch(setServicesData(resp.data));
+      });
+  }, []);
 
   useEffect(() => {
     // Update on isOpen Change
   }, [isOpen]);
 
   useEffect(() => {
-    dispatch(getServiceDetailsById(selectedService?.id));
+    if (selectedService) {
+      dispatch(getServiceDetailsById(selectedService?.serviceId));
+    }
   }, [selectedService]);
 
   useEffect(() => {}, [serviceDetails]);
@@ -58,15 +65,18 @@ const Services = (props) => {
   }, [selectedGroupId]);
 
   useEffect(() => {
-    setSelectedGroupId(serviceGroup && serviceGroup.length && serviceGroup[0].id);
-  }, [serviceGroup && serviceGroup?.length]);
+    if (serviceGroup?.data?.length) {
+      setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
+    }
+  }, [serviceGroup]);
 
   const handleClose = () => {
     setIsOpen(false);
   };
 
   const handleSelectedService = (e) => {
-    dispatch(getServiceDetailsById(e?.id));
+
+    dispatch(getServiceDetailsById(e?.serviceId));
     setSelectedService(e);
   };
 
@@ -75,21 +85,27 @@ const Services = (props) => {
   };
 
   const getAllServicesByGroupId = (getAllServicesByGroupId) => {
+
+    if (serviceGroup && serviceGroup.data?.length) {
+      const a = serviceGroup.data.find((item) => item.serviceGroupId === getAllServicesByGroupId);
+    }
     return (
-      serviceGroup && serviceGroup?.length && serviceGroup.find((item) => item.id === getAllServicesByGroupId)?.services
+      serviceGroup &&
+      serviceGroup.data?.length &&
+      serviceGroup.data.find((item) => item.serviceGroupId === getAllServicesByGroupId)?.services
     );
   };
 
   return (
     <>
-      {serviceGroup && serviceGroup.data?.length && (
+      {serviceGroup && serviceGroup?.data && (
         <ServiceGroup
           serviceData={serviceGroup?.data}
           getSelectedGroupId={getSelectedGroupId}
           setRefreshServiceGroup={setRefreshServiceGroup}
         />
       )}
-      {serviceGroup && serviceGroup?.length ? (
+      {serviceGroup && serviceGroup.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
             servicesListData={getAllServicesByGroupId(selectedGroupId)}

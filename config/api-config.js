@@ -104,7 +104,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -265,9 +266,7 @@ export const SERVICEGROUP = {
 };
 
 export const SERVICES = {
-  addServices: (type) => {
-    return `${BASE_URI_LOCAL_TEST}/${type}`;
-  }
+  addServices: (type) => `${API_BASE_ENDPOINT}${type}`
 };
 
 export const MASTER = {
@@ -280,7 +279,6 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    console.log(data);
     if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; //search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
   },
@@ -298,13 +296,13 @@ export const POSTCLIENTDETAILS = {
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   },
   createServiceDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
   },
   updateServiceDetails: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;

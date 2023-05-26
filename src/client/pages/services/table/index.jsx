@@ -189,7 +189,7 @@ const LocationGridTable = (props) => {
   };
   const handlePriceChange = (event) => {
     const regex = REGEX.NUMERICVALUE;
-    if (event.target.value === "" || regex.test(event.target.value)) {
+    if ( regex.test(event.target.value)) {
       setPrice(event.target.value);
       setTextPrice(event.target.value);
     }
