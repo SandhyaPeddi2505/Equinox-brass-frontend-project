@@ -56,6 +56,7 @@ const userLocations2 = (props) => {
       const location = {};
       location.id = d.locationId;
       location.name = d.locationName;
+      location.address = d?.address;
       const roles = [];
       d?.roles?.map((r) => {
         const rol = {};
