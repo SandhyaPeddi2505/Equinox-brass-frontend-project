@@ -228,7 +228,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
-  console.log(currentStep === maxStepsCount, currentStep, maxStepsCount);
   return (
     <>
       <Dialog
@@ -248,6 +247,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
               submitButtonText={locales[language].CREATE_SERVICE}
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
+              isLoading={isLoading}
             />
           </form>
         </Container>
