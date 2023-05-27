@@ -233,5 +233,7 @@
   "ALTERNATEPHONENUMBER": "Le numéro de téléphone Alternet est requis",
   "MAXZIPPATTERN": "Le code postal doit être compris entre 1 et 15",
   "REORDER_BUTTON":"Réorganiser",
-  "REBOOK_BUTTON":"Rebook"
+  "REBOOK_BUTTON":"Rebook",
+  "ADD_AS_HOME_LOCATION":"Sélectionner comme emplacement d'origine",
+  "ASSIGN_ROLES": "Attribuer des rôles"
 }

@@ -1,7 +1,7 @@
 import "./index.scss";
 
-import { ACTION_OPTIONS, REDUX_KEYS, successMessage } from "@config/app-config";
-import { Box, Checkbox, Chip, Stack, TextField } from "@mui/material";
+import { ACTION_OPTIONS, successMessage } from "@config/app-config";
+import { Box, Checkbox, TextField } from "@mui/material";
 import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
@@ -15,11 +15,6 @@ import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { locationsList } from "@redux/slices/locations.slice";
-import { getRolesLocation } from "@redux/slices/users.slice";
-import { setLocation } from "@redux/slices/users.slice";
-import { getRoles } from "@redux/slices/usersRoles.slice";
-import { setRoles } from "@redux/slices/usersRoles.slice";
 
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -39,11 +34,8 @@ const Users = () => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isEdit, setIsEdit] = useState(false);
   const [showInactiveUsers, setShow] = useState(false);
-  const [locationsData, setLocationsList] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
-  const location = useSelector((state) => state.usersSlice.locations.userLocation);
-  const roles = useSelector((state) => state.usersRolesSlice.data.userLocationRoles);
 
   const getUsersList = (loading) => {
     dispatch(getUsers())
@@ -52,14 +44,6 @@ const Users = () => {
         setUserList(manageUsersData(response.users));
         manageUsersData(response.users);
         if (loading) setIsLoading(false);
-      });
-  };
-
-  const getLocationsList = () => {
-    dispatch(locationsList())
-      .unwrap()
-      .then((response) => {
-        setLocationsList(response);
       });
   };
 
@@ -76,24 +60,7 @@ const Users = () => {
   };
 
   useEffect(() => {
-    dispatch(getRolesLocation());
-  }, []);
-
-  useEffect(() => {
-    dispatch(setLocation(location));
-  }, [location]);
-
-  useEffect(() => {
-    dispatch(getRoles());
-  }, []);
-
-  useEffect(() => {
-    dispatch(setRoles(roles));
-  }, [roles]);
-
-  useEffect(() => {
     getUsersList();
-    getLocationsList();
     const onClickMethod = () => {
       setOpenCreate(!openCreate);
     };
@@ -123,24 +90,6 @@ const Users = () => {
           return user;
         }
       });
-    // const payload1 = {
-    //   validationOnly: true,
-    //   ignoreWarnings: true,
-    //   user: {
-    //     externalId: targetUser[0]?.externalId || "",
-    //     firstName: targetUser[0].firstName || "",
-    //     lastName: targetUser[0].lastName || "",
-    //     applicationId: 1,
-    //     email: targetUser[0]?.email || "",
-    //     accessLocked: event?.target?.checked,
-    //     userLocationRoles: targetUser[0]?.userLocationRoles || null
-    //   },
-    //   createdBy: {
-    //     userId: "string",
-    //     role: "MEMBER"
-    //   },
-    //   asyncRequest: true
-    // };
     const payload = {
       validationOnly: true,
       ignoreWarnings: true,
@@ -155,7 +104,7 @@ const Users = () => {
         accessLocked: event?.target?.checked,
         userLocationRoles: targetUser[0]?.userLocationRoles || null
       },
-      createdBy: {
+      modifiedBy: {
         userId: "string",
         role: "MEMBER"
       },
@@ -227,61 +176,7 @@ const Users = () => {
       flex: 1,
       align: "left",
       renderCell: (params) => {
-        const loc = [
-          {
-            locationId: 1,
-            locationName: "string",
-            roles: [
-              {
-                roleId: 1,
-                roleName: "string",
-                roleDescription: "string",
-                accessDetails: [],
-                applicationId: 1
-              }
-            ]
-          },
-          {
-            locationId: 2,
-            locationName: "string",
-            roles: [
-              {
-                roleId: 1,
-                roleName: "string",
-                roleDescription: "string",
-                accessDetails: [],
-                applicationId: 1
-              }
-            ]
-          },
-          {
-            locationId: 3,
-            locationName: "string",
-            roles: [
-              {
-                roleId: 1,
-                roleName: "string",
-                roleDescription: "string",
-                accessDetails: [],
-                applicationId: 1
-              }
-            ]
-          },
-          {
-            locationId: 1,
-            locationName: "string",
-            roles: [
-              {
-                roleId: 1,
-                roleName: "string",
-                roleDescription: "string",
-                accessDetails: [],
-                applicationId: 1
-              }
-            ]
-          }
-        ];
-        const locations = params?.row?.userLocationRoles || loc;
+        const locations = params?.row?.userLocationRoles || [];
         return (
           <>
             {locations?.length > 0 ? (
@@ -289,12 +184,12 @@ const Users = () => {
                 {locations?.slice(0, 2).map((location, index) => {
                   return (
                     <span>
-                      {location.locationName}
-                      {locations.length - 1 > index && ", "}
+                      {location?.locationName}
+                      {locations?.length - 1 > index && ", "}
                     </span>
                   );
                 })}
-                {locations.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
+                {locations?.length > 2 && <span>{`+${locations?.length - 2}`}</span>}
               </Box>
             ) : (
               "--"
@@ -484,7 +379,6 @@ const Users = () => {
         open={openCreate}
         onClose={handleCreate}
         getUsersList={getUsersList}
-        locationsData={locationsData}
         setIsLoading={setIsLoading}
       />
       <ConfirmDialog
@@ -502,7 +396,6 @@ const Users = () => {
         onClose={closeEdit}
         getUsersList={getUsersList}
         data={rowRecord}
-        locationsData={locationsData}
         addNewUser={false}
         userList={userList}
         setIsLoading={setIsLoading}

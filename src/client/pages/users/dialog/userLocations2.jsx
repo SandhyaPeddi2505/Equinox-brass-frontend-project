@@ -15,7 +15,7 @@ import {
   Fade,
   Checkbox
 } from "@mui/material";
-import { Delete } from "@mui/icons-material";
+import { Delete, HdrAutoSelectOutlined } from "@mui/icons-material";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import UserStyles from "./userStyleConstants";
@@ -25,7 +25,6 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { useDispatch, useSelector } from "react-redux";
-import { getRoles } from "@redux/slices/usersRoles.slice";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
@@ -34,7 +33,6 @@ import { locales } from "@translations";
 import { createUser, updateUser } from "@redux/slices/users";
 import { successMessage } from "@config/app-config";
 const filterRoles = (assignedRoles, allRoles) => {
-  
   const filteredList = [];
   if (allRoles.length > 0) {
     allRoles.map((role) => {
@@ -61,6 +59,7 @@ const userLocations2 = (props) => {
   const [formChipsState, setFormChipsState] = useState(false);
   const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -122,6 +121,12 @@ const userLocations2 = (props) => {
       locations.filter((loc) => {
         if (loc.id === e.target.value) return loc;
       });
+    const asLoc =
+      assignedLoc &&
+      assignedLoc.filter((as) => {
+        if (allRoles.id === selctedLoc) return as;
+      });
+    const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
     setNewLocation(selctedLoc[0]);
   };
 
@@ -132,7 +137,24 @@ const userLocations2 = (props) => {
     });
     return Object.assign({}, ...keyValues);
   };
-
+  const homeAndDeleteIcon = (isHomeLocation, id) => {
+    if (props.module === "details" && isHomeLocation) {
+      return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
+    } else {
+      return <Delete onClick={() => handleDeleteLocation(id)} sx={UserStyles().flexEnd} />;
+    }
+  };
+  const handleDeleteLocation = (id) => {
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === id);
+    if (isAssignedLoc) {
+      const index = assignedLoc.indexOf(isAssignedLoc);
+      assignedLoc.splice(index, 1);
+    }
+    const current = assignedLoc.length > 0 ? assignedLoc[0] : null;
+    setCurrentLocation(current);
+    setAssignedLoc(assignedLoc);
+  };
+  console.log(currentLocation, assignedLoc);
   const rolesArray = (data) => {
     const newRole = [];
     data?.map((d) => {
@@ -194,20 +216,20 @@ const userLocations2 = (props) => {
       setAssignedLoc(allLocations);
     }
     if (newlySelctedLocation) {
-      // setCurrentLocation(newlySelctedLocation);
       setupNewLocation(!isSetupNewLocation);
       setNewLocation(null);
     }
     if (formChipsState) setFormChipsState(false);
   };
   const saveUser = () => {
+    setIsLoading(true);
     const { userData, getUsersList } = props;
     const userRolesLocations = [];
     assignedLoc.map((loc) => {
       const userLoc = {};
       userLoc.locationId = loc.id;
-      // userLoc.isDefault = loc.isDefault;
-      // userLoc.address = loc.address;
+      userLoc.isDefault = loc.isDefault;
+      userLoc.address = loc.address;
       userLoc.locationName = loc.name;
       const userRoles = [];
       loc?.roles?.map((ro) => {
@@ -256,6 +278,7 @@ const userLocations2 = (props) => {
       dispatch(createUser(payload))
         .unwrap()
         .then((response) => {
+          setIsLoading(false);
           getUsersList(true);
           props.handleClose();
           dispatch(
@@ -267,6 +290,7 @@ const userLocations2 = (props) => {
           );
         })
         .catch((err) => {
+          setIsLoading(false);
           getUsersList(true);
           props.handleClose();
           dispatch(
@@ -282,6 +306,7 @@ const userLocations2 = (props) => {
       dispatch(updateUser(payload))
         .unwrap()
         .then((response) => {
+          setIsLoading(false);
           getUsersList(true);
           props.handleClose();
           dispatch(
@@ -293,6 +318,7 @@ const userLocations2 = (props) => {
           );
         })
         .catch((err) => {
+          setIsLoading(false);
           props.handleClose();
           getUsersList(true);
           dispatch(
@@ -305,13 +331,27 @@ const userLocations2 = (props) => {
         });
     }
   };
+  const handleChange = (event) => {
+    let index;
+    const asLoc =
+      assignedLoc &&
+      assignedLoc.filter((al, id) => {
+        if (al.id.toString() === event.target.id.toString()) {
+          index = id;
+          return al;
+        }
+      });
+    asLoc[0].isDefault = true;
+    assignedLoc[index] = asLoc[0];
+    setAssignedLoc(assignedLoc);
+  };
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={2}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
-              <Typography sx={UserStyles().locationHeader}>Locations </Typography>
+              <Typography sx={UserStyles().locationHeader}>{locales[language].ASSIGN_ROLES} </Typography>
             </List>
             {assignedLoc?.map((obj) => {
               return (
@@ -327,7 +367,7 @@ const userLocations2 = (props) => {
                       sx={UserStyles().borderBottomStyle07Solid}
                     >
                       {obj?.name}
-                      <Delete sx={UserStyles().flexEnd} />
+                      {homeAndDeleteIcon(obj?.isDefault, obj.id)}
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -382,25 +422,34 @@ const userLocations2 = (props) => {
                   setSelectedData={handleSelectRoles}
                   setFormChipsState={setFormChipsState}
                   formChipsState={formChipsState}
-                  assignButtonText="Assign roles"
+                  assignButtonText={locales[language].ASSIGN_ROLES}
                 />
               </FormControl>
             )}
             {!isSetupNewLocation && (
               <>
-                {currentLocation && (
+                {currentLocation && assignedLoc.length > 0 && (
                   <>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>Location Name</Typography>
                       <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
                       {currentLocation?.isDefault && (
                         <FormControlLabel
-                          control={<Checkbox defaultChecked={currentLocation?.isDefault || false} />}
-                          label="Select as Home Location"
+                          control={
+                            <Checkbox
+                              id={currentLocation?.id}
+                              onChange={handleChange}
+                              defaultChecked={currentLocation?.isDefault || false}
+                            />
+                          }
+                          label={locales[language].ADD_AS_HOME_LOCATION}
                         />
                       )}
                       {!currentLocation?.isDefault && (
-                        <FormControlLabel control={<Checkbox />} label="Select as Home Location" />
+                        <FormControlLabel
+                          control={<Checkbox id={currentLocation?.id} onChange={handleChange} />}
+                          label={locales[language].ADD_AS_HOME_LOCATION}
+                        />
                       )}
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
@@ -425,30 +474,25 @@ const userLocations2 = (props) => {
             {formChipsState && (
               <Box>
                 <Button type="submit" onClick={() => saveChanges()}>
-                  Save Changes
+                  {locales[language].ADD_LOCATION}
                 </Button>
               </Box>
             )}
           </Paper>
-          {props.module !== "details" ? (
-            <Box sx={UserStyles().dialogActions}>
-              <Button autoFocus onClick={props.back} sx={UserStyles().cancelButton}>
+          <Box sx={UserStyles().dialogActions}>
+            {props.module !== "details" ? (
+              <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
                 {locales[language].CANCEL}
               </Button>
-              <Button autoFocus sx={UserStyles().proceedButton} onClick={saveUser}>
-                {locales[language].PROCEED}
-              </Button>
-            </Box>
-          ) : (
-            <Box sx={UserStyles().dialogActions}>
-              <Button autoFocus onClick={props.handleClose} sx={UserStyles().cancelButton}>
+            ) : (
+              <Button autoFocus disabled={isLoading} onClick={props.handleClose} sx={UserStyles().cancelButton}>
                 {locales[language].CANCEL}
               </Button>
-              <Button autoFocus sx={UserStyles().proceedButton} onClick={saveUser}>
-                {locales[language].PROCEED}
-              </Button>
-            </Box>
-          )}
+            )}
+            <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+              {locales[language].PROCEED}
+            </Button>
+          </Box>
         </Grid>
       </Grid>
     </DialogContent>

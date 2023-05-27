@@ -28,8 +28,6 @@ export const usersSlice = createSlice({
       state.data = [];
     },
     setLocation: (state, action) => {
-      console.log("✅ action from slice    ", action);
-
       state.setData.data = action.payload;
     }
   },

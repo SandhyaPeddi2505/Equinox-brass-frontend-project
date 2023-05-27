@@ -102,7 +102,6 @@ export default function AddNewUserDialog(props) {
               </Box>
             </Typography>
           </Box>
-          {/* <UserLocations /> */}
           <UserLoc
             userData={userData}
             handleClose={handleClose}
