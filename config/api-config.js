@@ -266,7 +266,9 @@ export const SERVICEGROUP = {
 };
 
 export const SERVICES = {
-  addServices: (type) => `${API_BASE_ENDPOINT}${type}`
+  addServices: (type) => {
+    return `${API_BASE_ENDPOINT}${type}`;
+  }
 };
 
 export const MASTER = {
@@ -299,7 +301,7 @@ export const SERVICEDETAILS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   },
   createServiceDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   updateServiceDetails: (id) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/save`;

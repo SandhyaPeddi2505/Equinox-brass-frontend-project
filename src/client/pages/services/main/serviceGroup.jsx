@@ -12,8 +12,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { serviceData, getSelectedGroupId, setRefreshServiceGroup } = props;
- 
+  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo, getSelectedGroupName } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
@@ -22,7 +21,7 @@ function ServiceGroup(props) {
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const count = serviceData.length;
+  const count = serviceData?.length;
 
   const getName = (n) => {
     serviceData.map((data) => {
@@ -41,9 +40,11 @@ function ServiceGroup(props) {
   };
 
   const getGroupData = (grpName, id) => {
+    getSelectedGroupName(grpName)
     getSelectedGroupId(id);
     setSelectedGroupId(id);
     getName(grpName);
+    demo(id);
   };
 
   const openEditDialog = (service) => {
@@ -81,7 +82,7 @@ function ServiceGroup(props) {
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
-            serviceData.length &&
+            serviceData?.length &&
             serviceData?.map((serviceGrp) => {
               return Icons.map((item, index) => {
                 if (item.name === serviceGrp.iconURL) {

@@ -26,7 +26,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
-
+  console.log({ selectedService });
   const [values, setValues] = React.useState({
     searchService: ""
   });
@@ -62,10 +62,11 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
           </Box>
         </List>
         <List sx={ServiceStyles().serviceList}>
-          {(serviceAutoCompleteList || servicesListData)?.map((service) => (
+          {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
             <ListItem
               sx={
-                selectedService?.serviceId === service.serviceId
+                selectedService?.serviceId === service.serviceId ||
+                (selectedService?.serviceId === undefined && index === 0)
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }

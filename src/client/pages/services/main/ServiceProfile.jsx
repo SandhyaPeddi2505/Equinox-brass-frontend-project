@@ -13,7 +13,7 @@ import { getCachedUser } from "@config/msal-auth.js";
 const ServiceProfile = ({
   Profile,
   ServiceType,
-  ServiceGroupName,
+  selectedGroupName,
   EditMode,
   formRef,
   selectedGroupId,
@@ -66,7 +66,7 @@ const ServiceProfile = ({
     {
       id: "serviceGroup",
       key: locales[language].SERVICE_GROUP_NAME,
-      value: ServiceGroupName || "to be fetched from parent"
+      value: selectedGroupName || "NA"
     },
     { id: "basePrice", key: locales[language].BEST_PRICE, value: Profile?.basePrice },
     { id: "eventCode", key: locales[language].SERVICE_CODE, value: Profile?.eventCode },

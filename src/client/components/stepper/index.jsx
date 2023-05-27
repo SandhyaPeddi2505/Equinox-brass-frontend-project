@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
 import DoneIcon from "@mui/icons-material/Done";
@@ -19,19 +20,26 @@ function Stepper({
   submitButtonText,
   submitButtonCallBack,
   savePersonalDetails,
-  module
+  module,
+  setCurrentStepInParent,
+  isLoading
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  
   useEffect(() => {
     setCompletedStep(0);
     setCurrentStep(0);
+    setCurrentStepInParent(0);
   }, []);
 
   useEffect(() => {}, [completedStep, open]);
+
+  useEffect(() => {
+    setCurrentStepInParent(currentStep);
+  }, [currentStep]);
 
   const stepManager = (completedStep, currentStep) => {
     return stepDefinations.map((item, index) => {
@@ -120,18 +128,20 @@ function Stepper({
                     {locales[language].BACK}
                   </Button>
                 )}
-                {currentStep === stepDefinations?.length - 1 ? (
-                  <Button sx={stepperStyle().proceedButtons} onClick={submitButtonCallBack}>
-                    {submitButtonText}
-                  </Button>
-                ) : (
-                  <Button
-                    sx={stepperStyle().proceedButtons}
-                    onClick={proceed}
-                    disabled={currentStep >= stepDefinations.length - 1}
-                  >
-                    {locales[language].PROCEED}
-                  </Button>
+                {isLoading ? <Button sx={stepperStyle().proceedButtons}>
+                    <CircularProgress />
+                  </Button> : currentStep === stepDefinations?.length - 1 ? (
+                    <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
+                      {submitButtonText}
+                    </Button>
+                  ) : (
+                    <Button
+                      sx={stepperStyle().proceedButtons}
+                      onClick={() => submitButtonCallBack(proceed)} //proceed
+                      disabled={currentStep >= stepDefinations.length - 1}
+                    >
+                      {locales[language].PROCEED}
+                    </Button>
                 )}
               </Box>
             </Grid>

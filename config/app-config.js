@@ -153,6 +153,9 @@ module.exports = {
     attended: "Attended",
     penalties: "Penalties & Overriden"
   },
+  serviceConstant: {
+    all: "all"
+  },
   thirtyMinPackSizeOptions: [
     { label: "0 Sessions - Off", value: "0" },
     { label: "1 Session", value: "1" },

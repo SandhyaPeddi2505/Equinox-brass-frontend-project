@@ -112,7 +112,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
     } else {
       if (selectedCheckBoxIDs.length) {
         const newData = [];
-        checkBoxDataListInit.map((data, idx) => {
+        checkBoxDataListInit?.map((data, idx) => {
           if (selectedCheckBoxIDs.includes(data.serviceGroupId)) return newData.push(data);
         });
 

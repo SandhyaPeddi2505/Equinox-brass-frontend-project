@@ -33,6 +33,11 @@ function Stepper({
     setCurrentStep(0);
   }, []);
 
+  useEffect(() => {
+    setCurrentStep(currentStep)
+  }, [currentStep])
+  
+
   useEffect(() => {}, [completedStep, open]);
 
   const stepManager = (completedStep, currentStep) => {
