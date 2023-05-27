@@ -130,6 +130,10 @@
   "END_TIME_GREATER_START_TIME": "L'heure de fin doit être supérieure à l'heure de début",
   "LOCATION_SUCCESS_MESSAGE": "Enregistrement modifié avec succès!",
   "LOCATION_ERROR_MESSAGE": "Erreur quelque chose s'est mal passé.",
+  "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
+  "REGULAR": "Regular",
+  "ASSIGNED_ROLES":"Assigned Roles",
+  "SELECTED_ROLES":"Select Roles",
   "PROCEED":"Procéder",
     
   "BACK": "Dos",
@@ -160,6 +164,7 @@
   "VISA": "Visa",
   "DONE": "Fait",
   "CARD_ON_FILE": "Carte au dossier",
+  "PROFILE_UPDATION": "Les détails du profil ont été mis à jour avec succès",
   "PROFILE_UPDATION": "Les détails du profil ont été mis à jour avec succès",
   "APPOINTMENT_HISTORY": "Historique des rendez-vous",
   "PURCHASE_HISTORY": "Historique d'achat",
@@ -231,5 +236,7 @@
   "ALTERNATEPHONENUMBER": "Le numéro de téléphone Alternet est requis",
   "MAXZIPPATTERN": "Le code postal doit être compris entre 1 et 15",
   "REORDER_BUTTON":"Réorganiser",
-  "REBOOK_BUTTON":"Rebook"
+  "REBOOK_BUTTON":"Rebook",
+  "ADD_AS_HOME_LOCATION":"Sélectionner comme emplacement d'origine",
+  "ASSIGN_ROLES": "Attribuer des rôles"
 }

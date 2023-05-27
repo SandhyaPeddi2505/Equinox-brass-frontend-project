@@ -119,6 +119,9 @@ module.exports = {
     CLIENT_HISTORY: "clientHistorySlice",
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
+    MASTER: "masterSlice",
+    CLIENT_PREFERENCE: "clientPreference",
+    USERS_ROLES: "usersRolesSlice",
     CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {

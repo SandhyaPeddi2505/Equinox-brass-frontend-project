@@ -159,6 +159,9 @@
   "ICON_SELECT": "Please Select The Icon",
   "SHOW_INACTIVE_USERS": "Show Inactive Users",
   "END_TIME_GREATER_START_TIME": "End time must be greater then strat time",
+  "STEPPER_SUBMIT_TEXT_USER": "Save Changes",
+  "ASSIGNED_ROLES":"Assigned Roles",
+  "SELECTED_ROLES":"Select Roles",
   "REQUIRED_START_END_TIME": "Start time and end Time is required",
   "ADD_ONS": "Add - Ons",
   "ADD_ON_DURATION": "Add - On Duration",
@@ -179,7 +182,6 @@
   "TO_CONTINUE": "to continue",
   "MALE": "Male",
   "FEMALE": "Female",
-
   "VISA": "Visa",
   "CARD_ON_FILE": "Card on File",
   "DONE": "Done!",
@@ -228,7 +230,6 @@
   "CLIENT_NAME": "Client Name",
   "LAST_VISITED":"LAST VISITED",
   "SEARCH_CLIENT":"Search Client",
-
   "FIRSTNAME": "First Name is required",
   "FIRSTNAMEPATTERN": "Invalid First Name",
   "MINFIRSTNAMEPATTERN": "First Name must be at least 3 characters",
@@ -255,5 +256,7 @@
   "ALTERNATEPHONENUMBER": "Alternet Phone Number is required",
   "MAXZIPPATTERN": "Zip code must be in betwen 1 to 15",
   "REORDER_BUTTON":"Reorder",
-  "REBOOK_BUTTON":"Rebook"
+  "REBOOK_BUTTON":"Rebook",
+  "ADD_AS_HOME_LOCATION":"Select as Home Location",
+  "ASSIGN_ROLES": "Assign Roles"
 }
