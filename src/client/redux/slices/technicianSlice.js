@@ -8,7 +8,8 @@ const initialState = {
   error: "",
   success: "",
   data: [],
-  technicianData: []
+  technicianData: [],
+  updateTechnicianData: [],
 };
 
 export const technicians = createSlice({
@@ -85,19 +86,19 @@ export const technicians = createSlice({
       state.loading = true;
       state.error = "";
       state.success = "";
-      state.data = [];
+      state.updateTechnicianData = [];
     });
     builder.addCase(updateTechnicianDetails.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
-      state.data = action.payload;
+      state.updateTechnicianData = action.payload;
       state.error = "";
     });
     builder.addCase(updateTechnicianDetails.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
-      state.data = [];
+      state.updateTechnicianData = [];
     });
   }
 });
@@ -111,8 +112,8 @@ export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id
 });
 
 export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails", (data) => {
-  const id = data.id;
-  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "PUT", data }).then(
+  const id = data.employeeId;
+  return apiCall({ url: `${TECHNICIANS.updateTechnicianDetailsServices(id)}`, method: "PUT", data }).then(
     (response) => response
   );
 });

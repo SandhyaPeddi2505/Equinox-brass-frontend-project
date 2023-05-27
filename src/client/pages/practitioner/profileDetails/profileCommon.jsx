@@ -6,29 +6,30 @@ import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen, language) => {
+const nameAndImageComponent = ( setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
     setProfileImage(null);
   };
+  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
   return (
     <ListItem sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
       <ListItemAvatar>
-        {!technicianDetails.profileImage ? (
+        {!technicianDetails?.profileImage ? (
           <Avatar sx={styleData.avatarStyle}></Avatar>
         ) : (
           <Avatar sx={styleData.avatarStyle}>
-            <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
+            <img src={technicianDetails?.profileImage} alt="dashboard-icon" height="154" />
           </Avatar>
         )}
       </ListItemAvatar>
       <Box sx={{ marginLeft: "5px" }}>
-        <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${technicianDetails.firstName || "--"} ${
-          technicianDetails.lastName || "--"
+        <Typography sx={{ fontWeight: "700", marginBottom: "7px" , cursor: 'default'}}>{`${technicianDetails?.firstName || "--"} ${
+          technicianDetails?.lastName || "--"
         }`}</Typography>
 
         <Box sx={{ display: "flex" }}>
-          <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-          <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+          <Typography sx={styleData.profileDataLabel}>{`Employee Id - `}</Typography>
+          <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
         </Box>
       </Box>
     </ListItem>

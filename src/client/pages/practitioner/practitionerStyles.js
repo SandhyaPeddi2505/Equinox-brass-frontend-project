@@ -11,7 +11,8 @@ export const styleData = {
   profileDataTitle: {
     marginBottom: "12px",
     fontSize: "12px",
-    fontWeight: "700"
+    fontWeight: "700",
+    cursor: 'default'
   },
   dayoffPaper: {
     backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
@@ -56,13 +57,15 @@ export const styleData = {
     marginBottom: "6px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.secondary.main
+    color: (theme) => theme.palette.secondary.main,
+    cursor: 'default'
   },
   profileData: {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.dark.main
+    color: (theme) => theme.palette.dark.main,
+    cursor: 'default'
   },
   checkBoxLabel: {
     fontWeight: "400",
@@ -176,5 +179,8 @@ export const styleData = {
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px"
+  },
+  text_no_cursor:{
+    cursor: 'default'
   }
 };

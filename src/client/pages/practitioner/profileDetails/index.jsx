@@ -82,7 +82,7 @@ const PractitionerEdit = () => {
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
-        setTechnicianDetails(response);
+        setTechnicianDetails(response.data);
         setSelectedLocation(response?.locations[0]?.id);
       });
   };
@@ -181,13 +181,13 @@ const PractitionerEdit = () => {
                     )}
                   </ListItemAvatar>
                   <Box sx={{ marginLeft: "5px" }}>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
-                      technicianDetails.technicianName || "--"
-                    } ${technicianDetails.technicianLastName || "--"}`}</Typography>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: 'default'}}>{`${
+                      technicianDetails?.firstName || "--"
+                    } ${technicianDetails?.lastName || "--"}`}</Typography>
 
                     <Box sx={{ display: "flex" }}>
                       <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-                      <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
                     </Box>
                   </Box>
                 </ListItem>

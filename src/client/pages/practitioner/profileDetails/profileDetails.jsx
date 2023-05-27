@@ -35,7 +35,7 @@ const ProfileDetails = (props) => {
           borderRadius: "8px"
         }}
       >
-        <CommonProfile technicianDetails={profileData} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
+        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
         {!isEditOpen && (
           <Grid container spacing={2}>
             <Grid item lg={12}>
@@ -50,7 +50,7 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={8}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_PHONE}</Typography>
-              <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.alternatePhone || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.alternatePhoneNo || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].GENDER}</Typography>
@@ -76,12 +76,12 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].LICENCE}</Typography>
-              <Typography sx={styleData.profileData}>{profileData?.licence || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.license || "--"}</Typography>
             </Grid>
             <Grid item lg={4}></Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ROLE}</Typography>
-              <Typography sx={styleData.profileData}>{profileData?.role || "--"}</Typography>
+              <Typography sx={styleData.profileData}>{profileData?.employeeRole || "--"}</Typography>
             </Grid>
             <Grid item lg={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].MANAGER}</Typography>
