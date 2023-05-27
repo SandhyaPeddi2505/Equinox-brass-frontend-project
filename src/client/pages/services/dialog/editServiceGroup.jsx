@@ -113,7 +113,7 @@ export default function EditServiceGroupDialog(props) {
   const onSubmit = (data) => {
     setLoading(true);
     const modifiedBy = getCachedUser().username;
-    const modifiedOn = moment().format("YYYY-MM-DDT23:59:00.000[Z]");
+    const modifiedOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
     const payload = {
       serviceGroupId: editdata.serviceGroupId,
       serviceGroupName: data.serviceGroupName,

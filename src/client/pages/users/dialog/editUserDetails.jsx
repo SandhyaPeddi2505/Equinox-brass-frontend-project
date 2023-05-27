@@ -4,7 +4,7 @@ import { Box, Dialog, Step, StepContent, StepLabel, Container, Typography } from
 import { Controller, useForm } from "react-hook-form";
 
 import Stepper from "./../commonComponents/stepper";
-import UserLocations from "./userLocations";
+import UserLocations from "./userLocations2";
 import UserStyles from "./userStyleConstants";
 import dialogStyle from "../cssConstants";
 import { errorMessage } from "@config/app-config";
@@ -13,6 +13,7 @@ import { updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
 import { useTheme } from "@mui/material/styles";
+import UserHeaderInfo from "./userHeaderInfo";
 
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
@@ -23,23 +24,33 @@ const EditUser = (props) => {
   const dispatch = useDispatch();
   const theme = useTheme();
   const [userData, setUserData] = React.useState({});
+  const [isLoading, setLoading] = React.useState(false);
   const handleDelete = () => {};
   const handleClose = () => {
     props.onClose();
   };
+  const getUser = () => {
+    const selected = props?.userList?.filter((u) => {
+      if (u.userId === props.data.userId) {
+        return u;
+      }
+    });
+    return selected[0] || [];
+  };
   const handleNextStep = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    setCurrentStep((prevActiveStep) => prevActiveStep + 1);
   };
   const {
     handleSubmit,
     control,
     reset,
+    setValue,
     formState: { errors }
   } = useForm({
     defaultValues: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      middleName: props?.data?.middleName,
+      employeeId: props?.data?.externalId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
       gender: props?.data?.gender
@@ -47,7 +58,7 @@ const EditUser = (props) => {
     values: {
       firstName: props?.data?.firstName,
       lastName: props?.data?.lastName,
-      middleName: props?.data?.middleName,
+      employeeId: props?.data?.externalId,
       email: props?.data?.email,
       mobileNo: props?.data?.mobileNo,
       gender: props?.data?.gender
@@ -59,19 +70,15 @@ const EditUser = (props) => {
       applicationId: 1,
       email: data?.email,
       firstName: data?.firstName,
-      middleName: data?.middleName,
+      employeeId: data?.employeeId,
       lastName: data?.lastName,
       mobileNo: data?.mobileNo,
       gender: data?.gender,
       userId: props?.data?.userId
     };
     setUserData(payload);
-    dispatch(updateUser(payload))
-      .unwrap()
-      .then((response) => {
-        props.getUsersList();
-        props.handleNextStep();
-      });
+    props.getUsersList();
+    handleNextStep();
     proceed();
   };
 
@@ -94,7 +101,7 @@ const EditUser = (props) => {
           close={props.close}
           handleNextStep={handleNextStep}
           getUsersList={props.getUsersList}
-          data={props.data}
+          data={props.data} // We need to have location data in users response as well to populate location values in edit mode
           setUserData={setUserData}
           handleSubmit={handleSubmit}
           control={control}
@@ -126,7 +133,15 @@ const EditUser = (props) => {
               </Box>
             </Typography>
           </Box>
-          <UserLocations locations={userData?.locations || []} />
+          <UserLocations
+            assignedLocations={getUser() || []}
+            getUsersList={props.getUsersList}
+            userData={userData}
+            module="editUser"
+            handleClose={handleClose}
+            back={back}
+            setIsLoading={props.setIsLoading}
+          />
         </>
       )
     }
@@ -140,6 +155,7 @@ const EditUser = (props) => {
         open={props.open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
+        loading={isLoading}
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <Stepper

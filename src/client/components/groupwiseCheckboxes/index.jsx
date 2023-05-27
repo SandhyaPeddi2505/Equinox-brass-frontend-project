@@ -32,7 +32,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
 
@@ -154,6 +153,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
       if (cID > -1) checkedItems.splice(cID, 1);
       setCheckedItems([...checkedItems]);
     }
+    !editable && saveCheckBoxData(checkedItems, checkBoxDataListInit);
   };
 
   // SAVE CHANGES CLICKED
@@ -240,7 +240,9 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                         <Typography sx={CommonStyleConstants().checkBoxGroupName}>{groupName}</Typography>
                         {subGroup?.map(({ id, name, sGtype, addOnIDs, complemIDs }) => {
                           const parentMapped =
-                            type === "regular" && complemIDs.length && complemIDs.includes(currentDataID);
+                            type === locales[language].REGULAR.toUpperCase() &&
+                            complemIDs.length &&
+                            complemIDs.includes(currentDataID);
 
                           return (
                             (type === "all" || (type === sGtype && currentDataID !== id && !parentMapped)) && (

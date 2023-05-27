@@ -5,7 +5,7 @@ module.exports = {
   REGEX: {
     ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
-    NUMERICVALUE: /^[1-9\b]+$/,
+    NUMERICVALUE: /^\d+(\.\d{0,2})?$/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
@@ -119,6 +119,9 @@ module.exports = {
     CLIENT_HISTORY: "clientHistorySlice",
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
+    MASTER: "masterSlice",
+    CLIENT_PREFERENCE: "clientPreference",
+    USERS_ROLES: "usersRolesSlice",
     CLIENT_PREFERENCE: "clientPreference"
   },
   ACTION_OPTIONS: {
@@ -149,6 +152,9 @@ module.exports = {
     all: "All",
     attended: "Attended",
     penalties: "Penalties & Overriden"
+  },
+  serviceConstant: {
+    all: "all"
   },
   thirtyMinPackSizeOptions: [
     { label: "0 Sessions - Off", value: "0" },

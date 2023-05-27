@@ -4,6 +4,7 @@ import { Box, Dialog, Typography, Container } from "@mui/material";
 
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations";
+import UserLoc from "./userLocations2";
 import UserStyles from "./userStyleConstants";
 import { createUser } from "@redux/slices/users";
 import dialogStyle from "../cssConstants";
@@ -12,24 +13,28 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
+import UserHeaderInfo from "./userHeaderInfo";
+import isLoading from "lodash";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {
+  const dispatch = useDispatch();
+  const { locationsData } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [completedStep, setCompletedStep] = React.useState(0);
   const [currentStep, setCurrentStep] = React.useState(0);
-  const { language } = globalReducer;
-  const theme = useTheme();
-  const dispatch = useDispatch();
   const [userData, setUserData] = React.useState({});
   const handleClose = () => {
-    props.close();
     reset();
+    props.onClose();
   };
   const {
     handleSubmit,
     control,
     reset,
+    setValue,
+    getValues,
     formState: { errors }
   } = useForm();
   const onError = () => {};
@@ -41,36 +46,37 @@ export default function AddNewUserDialog(props) {
       applicationId: 1,
       email: data.email,
       firstName: data.firstName,
-      middleName: data.middleName,
+      employeeId: data.employeeId,
       lastName: data.lastName,
       mobileNo: data.mobileNo,
-      gender: data.gender
+      gender: data.gender,
+      locations: [] // Need data.location data here
     };
     payload.userId = Math.floor(Math.random() * (9999 - 0 + 1)) + 0;
     setUserData(payload);
-    dispatch(createUser(payload))
-      .unwrap()
-      .then((response) => {
-        props.getUsersList();
-      });
     proceed();
   };
+
+  const userDetails = getValues();
+
   const stepDefinations = [
     {
       stepCount: 0,
       caption: locales[language].CREATE_NEW_USER,
       renderComponent: (
-        <AddNewUserForm
-          handleClose={handleClose}
-          close={props.close}
-          handleNextStep={handleNextStep}
-          getUsersList={props.getUsersList}
-          setUserData={setUserData}
-          onSubmit={onSubmit}
-          handleSubmit={handleSubmit}
-          control={control}
-          errors={errors}
-        />
+        <>
+          <AddNewUserForm
+            handleClose={handleClose}
+            close={props.close}
+            handleNextStep={handleNextStep}
+            getUsersList={props.getUsersList}
+            setUserData={setUserData}
+            onSubmit={onSubmit}
+            handleSubmit={handleSubmit}
+            control={control}
+            errors={errors}
+          />
+        </>
       )
     },
     {
@@ -85,7 +91,7 @@ export default function AddNewUserDialog(props) {
               <Box sx={{ display: "flex" }}>
                 <Typography sx={UserStyles().userHeaderContent}>
                   {locales[language].EMPLOYEE_ID}{" "}
-                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.userId}`}</span>
+                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>{`${userData?.employeeId}`}</span>
                 </Typography>
                 <Typography sx={UserStyles().userHeaderContent}>{`${locales[language].PHONE_NUMBER}: ${
                   userData?.mobileNo || errorMessage.notAvailable
@@ -96,7 +102,14 @@ export default function AddNewUserDialog(props) {
               </Box>
             </Typography>
           </Box>
-          <UserLocations />
+          <UserLoc
+            userData={userData}
+            handleClose={handleClose}
+            back={back}
+            getUsersList={props.getUsersList}
+            module="addUser"
+            setIsLoading={props.setIsLoading}
+          />
         </>
       )
     }
@@ -119,6 +132,7 @@ export default function AddNewUserDialog(props) {
       open={props.open}
       onClose={handleClose}
       aria-labelledby="responsive-dialog-title"
+      loading={isLoading}
     >
       <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
         <Stepper
