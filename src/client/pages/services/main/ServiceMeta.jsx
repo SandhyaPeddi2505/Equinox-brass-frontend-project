@@ -23,8 +23,7 @@ import { locales } from "@translations";
 import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
-
+const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -195,9 +194,9 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
-                ServiceGroupName={serviceDetails?.serviceGroupName}
                 EditMode={editModeOn}
                 selectedGroupId={selectedGroupId}
+                selectedGroupName={selectedGroupName}
                 serviceGroupData={serviceGroupData?.data}
                 formRef={formRef}
                 selectedServiceId={selectedService?.serviceId}

@@ -117,7 +117,7 @@ const GroupwiseCheckbox = ({
     } else {
       if (selectedCheckBoxIDs.length) {
         const newData = [];
-        checkBoxDataListInit?.data?.map((data, idx) => {
+        checkBoxDataListInit?.map((data, idx) => {
           if (selectedCheckBoxIDs.includes(data.serviceGroupId)) return newData.push(data);
         });
 
@@ -224,7 +224,7 @@ const GroupwiseCheckbox = ({
             }}
           >
             {!isEmpty(checkBoxDataListInit) &&
-              checkBoxDataListInit?.data?.map(({ serviceGroupId, serviceGroupName }) => {
+              checkBoxDataListInit?.map(({ serviceGroupId, serviceGroupName }) => {
                 return (
                   <MenuItem
                     sx={{
@@ -253,7 +253,7 @@ const GroupwiseCheckbox = ({
         <Box position="relative">
           <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
             {!isEmpty(checkBoxDataList) ? (
-              checkBoxDataList?.data?.map(({ serviceGroupId, serviceGroupName, services }) => {
+              checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }) => {
                 return (
                   !isEmpty(services) && (
                     <Grid item md={6} key={serviceGroupId}>

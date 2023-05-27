@@ -184,7 +184,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
-              type="all"
+              type="ADDON"
               currentDataID={3}
               selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
@@ -204,7 +204,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
-            type="all"
+            type="REGULAR"
             currentDataID={3}
             selectedDataIDs={selectedComplList}
             editable={false}

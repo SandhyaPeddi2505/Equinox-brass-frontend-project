@@ -12,7 +12,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo } = props;
+  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo, getSelectedGroupName } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
@@ -40,6 +40,7 @@ function ServiceGroup(props) {
   };
 
   const getGroupData = (grpName, id) => {
+    getSelectedGroupName(grpName)
     getSelectedGroupId(id);
     setSelectedGroupId(id);
     getName(grpName);
