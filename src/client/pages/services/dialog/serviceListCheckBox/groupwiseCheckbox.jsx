@@ -23,6 +23,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
+import { serviceConstant } from "@config/app-config";
 
 const GroupwiseCheckbox = ({
   selectedDataIDs,
@@ -273,7 +274,7 @@ const GroupwiseCheckbox = ({
                               complementoryEventTypeIds.includes(currentDataID);
 
                             return (
-                              (type === "all" ||
+                              (type === serviceConstant.all ||
                                 (type === eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
                                 <FormControlLabel
                                   key={serviceId}
