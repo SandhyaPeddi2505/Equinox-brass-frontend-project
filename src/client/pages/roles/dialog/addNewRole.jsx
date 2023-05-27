@@ -48,7 +48,6 @@ export default function AddNewRoleDialog(props) {
   const [selectedRoles, setSelectedRoles] = useState();
 
   const handleSelectPermission = (dt) => {
-    console.log(dt);
     setSelectedRoles((pdt) => [...dt]);
   };
 
