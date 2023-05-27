@@ -82,7 +82,7 @@ function Stepper({
   };
 
   const proceed = () => {
-    if (currentStep === 0 && module==="user") { // This should be handle at parent level
+    if (currentStep === 0 && module === "user") {
       savePersonalDetails();
     }
     setCompletedStep(currentStep);
