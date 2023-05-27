@@ -93,7 +93,11 @@ export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById",
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
-  return apiCall({ url: SERVICES.addServices("addOns"), method: "POST", data }).then((response) => {
+  return apiCall({
+    url: SERVICES.addServices("event-service/event-type/saveAddonOrComplementory"),
+    method: "POST",
+    data
+  }).then((response) => {
     return response;
   });
 });

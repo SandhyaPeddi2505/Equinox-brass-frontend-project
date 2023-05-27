@@ -50,7 +50,7 @@ export default function AddNewRoleDialog(props) {
   const handleSelectPermission = (dt) => {
     setSelectedRoles((pdt) => [...dt]);
   };
-
+  
   const onSubmit = (data) => {
     const userId = getCachedUser().username;
     const accessIds = selectedRoles.map(({ key: accessId, value: accessName }) => ({

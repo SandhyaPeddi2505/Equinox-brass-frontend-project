@@ -281,7 +281,6 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    console.log(data);
     if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; //search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
   },
@@ -299,13 +298,13 @@ export const POSTCLIENTDETAILS = {
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   },
   createServiceDetails: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   updateServiceDetails: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;

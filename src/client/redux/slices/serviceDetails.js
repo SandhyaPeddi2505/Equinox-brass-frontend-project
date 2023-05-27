@@ -116,7 +116,7 @@ export const createServiceDetails = createAsyncThunk("createServiceDetails", (da
 });
 
 export const updateServiceDetails = createAsyncThunk("updateServiceDetails", (data) => {
-  return apiCall({ url: SERVICEDETAILS.updateServiceDetails(data.id), method: "PUT", data }).then((response) => {
+  return apiCall({ url: SERVICEDETAILS.updateServiceDetails(), method: "PUT", data }).then((response) => {
     return response;
   });
 });

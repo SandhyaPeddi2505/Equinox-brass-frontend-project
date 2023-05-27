@@ -22,6 +22,7 @@ import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
@@ -69,7 +70,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }
-              key={service.serviceName + "_" + service.id}
+              key={service.serviceName + "_" + service.serviceId}
               disableGutters
             >
               <ListItemButton

@@ -5,7 +5,7 @@ module.exports = {
   REGEX: {
     ALPHABATES: /^[A-Za-z\s]*$/,
     NUMERIC: /\/([0-9]+)/,
-    NUMERICVALUE: /^[1-9\b]+$/,
+    NUMERICVALUE: /^\d+(\.\d{0,2})?$/,
     LEADING_SLASH: /^\/+/,
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
