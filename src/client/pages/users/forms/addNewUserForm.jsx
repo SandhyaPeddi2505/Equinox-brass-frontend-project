@@ -44,26 +44,6 @@ const addNewUserForm = (props) => {
           </Grid>
           <Grid item lg={6}>
             <Controller
-              name="middleName"
-              control={control}
-              rules={{
-                required: errorMessage.Required
-              }}
-              defaultValue=""
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  label={locales[language].MIDDLE_NAME}
-                  variant="outlined"
-                  fullWidth
-                  error={!!errors.middleName}
-                  helperText={errors.middleName ? errors.middleName.message : null}
-                />
-              )}
-            />
-          </Grid>
-          <Grid item lg={6}>
-            <Controller
               name="lastName"
               control={control}
               rules={{
@@ -100,6 +80,26 @@ const addNewUserForm = (props) => {
                   fullWidth
                   error={!!errors.email}
                   helperText={errors.email ? errors.email.message : null}
+                />
+              )}
+            />
+          </Grid>
+          <Grid item lg={6}>
+            <Controller
+              name="employeeId"
+              control={control}
+              rules={{
+                required: errorMessage.Required
+              }}
+              defaultValue=""
+              render={({ field }) => (
+                <TextField
+                  {...field}
+                  label={locales[language].EMPLOYEE_ID}
+                  variant="outlined"
+                  fullWidth
+                  error={!!errors.employeeId}
+                  helperText={errors.employeeId ? errors.employeeId.message : null}
                 />
               )}
             />

@@ -7,7 +7,9 @@ const initialState = {
   loading: false,
   error: "",
   success: "",
-  data: []
+  data: [],
+  setData: { loading: false, success: "", data: [], error: "" },
+  locations: []
 };
 
 // REGISTER MEMBER REDUCER
@@ -24,6 +26,9 @@ export const usersSlice = createSlice({
       state.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
+    },
+    setLocation: (state, action) => {
+      state.setData.data = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -98,6 +103,24 @@ export const usersSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(getRolesLocation.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locations = [];
+    });
+    builder.addCase(getRolesLocation.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.locations = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getRolesLocation.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = "";
+      state.locations = [];
+    });
   }
 });
 
@@ -125,6 +148,10 @@ export const userList = createAsyncThunk("userList", (data) => {
   return apiCall({ url: USERS.usersList(data), method: "GET", data }).then((response) => response);
 });
 
-export const { registerUser, clearRegisterUser } = usersSlice.actions;
+export const getRolesLocation = createAsyncThunk("getRolesLocation", (data) => {
+  return apiCall({ url: "http://localhost:3000/userLocation", method: "GET", data }).then((response) => response);
+});
+
+export const { registerUser, clearRegisterUser, setLocation } = usersSlice.actions;
 
 export default usersSlice.reducer;

@@ -14,7 +14,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
+import GroupwiseCheckBoxes from "../common/groupwiseCheckbox";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
@@ -23,7 +23,7 @@ import { locales } from "@translations";
 import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => {
+const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -31,25 +31,36 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
   const [activeTab, setActiveTab] = useState(1);
   const [editModeOn, setEditModeOn] = useState(false);
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
 
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data.locationDetails);
+  const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const serviceDetails = serviceDetailsData.data;
+
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    dispatch(getServiceDetailsById(selectedService?.id));
-    dispatch(fetchLocationDetails());
-  }, []);
+    dispatch(fetchLocationDetails(selectedService?.serviceId));
+    dispatch(getServiceDetailsById(selectedService?.serviceId));
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
-  const saveAddOnsData = (data) => {
+  const saveAddOnsData = (addOnIds) => {
     // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(data)) {
+    if (!size(addOnIds)) {
       dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
       return;
     }
+    const data = {
+      serviceType: "ADDON",
+      eventTypeId: selectedService.serviceId,
+      addOnEventTypeID: addOnIds,
+      createdOn: "",
+      modifiedOn: "",
+      createdBy: "",
+      modifiedBy: ""
+    };
 
     dispatch(addServicesData(data))
       .unwrap()
@@ -57,7 +68,12 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].ADD_ONS_MAPPED,
+            message: locales[language].ADDON_SERVICES.concat(
+              " ",
+              locales[language].SAVED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
@@ -73,14 +89,36 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
       });
   };
 
-  const saveCompleData = (data) => {
+  const saveCompleData = (compleIDs) => {
+    if (!size(compleIDs)) {
+      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
+      return;
+    }
+
+    const data = {
+      serviceType: "REGULAR",
+      eventTypeId: selectedService.serviceId,
+      addOnEventTypeID: compleIDs,
+      createdOn: "",
+      modifiedOn: "",
+      createdBy: "",
+      modifiedBy: ""
+    };
+
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].COMPLE_MAPPED,
+            message: locales[language].COMPLIMENTRY.concat(
+              " ",
+              locales[language].SERVICES,
+              " ",
+              locales[language].SAVED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
@@ -102,7 +140,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
             {serviceDetails?.name}
-            <Chip label={serviceDetails?.serviceType} sx={{ ml: 1 }} />
+            <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
             {editModeOn ? (
@@ -154,14 +192,14 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             </Box>
             <TabPanel value={1}>
               <ServiceProfile
-                Profile={serviceDetails?.profile}
-                ServiceType={serviceDetails?.serviceType}
-                ServiceGroupName={serviceDetails?.serviceGroupName}
+                Profile={serviceDetails}
+                ServiceType={serviceDetails?.eventServiceType}
                 EditMode={editModeOn}
                 selectedGroupId={selectedGroupId}
-                serviceGroupData={serviceGroupData}
+                selectedGroupName={selectedGroupName}
+                serviceGroupData={serviceGroupData?.data}
                 formRef={formRef}
-                selectedServiceId={selectedService?.id}
+                selectedServiceId={selectedService?.serviceId}
               />
             </TabPanel>
             <TabPanel value={2}>
@@ -170,8 +208,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             <TabPanel value={3}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveAddOnsData}
-                type="addOn"
-                currentDataID={serviceDetails?.id}
+                type="ADDON"
+                currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.addOns}
                 editable={true}
               />
@@ -179,8 +217,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData }) => 
             <TabPanel value={4}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveCompleData}
-                type="regular"
-                currentDataID={serviceDetails?.id}
+                type="REGULAR"
+                currentDataID={selectedService?.serviceId}
                 selectedDataIDs={serviceDetails?.complementaryServices}
                 editable={true}
               />

@@ -61,7 +61,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
                       <em>None</em>
                     </MenuItem>
                     {serviceGroup?.map((item) => {
-                      return <MenuItem value={item?.id}>{item?.name}</MenuItem>;
+                      return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
                     })}
                   </Select>
                 </FormControl>

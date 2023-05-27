@@ -1,0 +1,32 @@
+{
+  "RESOURCES": [
+      {
+          "admin_id": 1,
+          "title": "John",
+          "mobile": "555666777",
+          "avatar": "https://picsum.photos/200/350",
+          "color": "#F26469"
+        },
+        {
+         "admin_id": 2,
+          "title": "Sarah",
+          "mobile": "545678354",
+          "avatar": "https://picsum.photos/201/300",
+          "color": "#717EEE"
+        },
+        {
+         "admin_id": 3,
+          "title": "Joseph",
+          "mobile": "543678433",
+          "avatar": "https://picsum.photos/203/300",
+          "color": "#FFB885"
+        },
+        {
+         "admin_id": 4,
+          "title": "Mera",
+          "mobile": "507487620",
+          "avatar": "https://picsum.photos/255/300",
+          "color": "#D8FAFF"
+        }
+  ]
+}

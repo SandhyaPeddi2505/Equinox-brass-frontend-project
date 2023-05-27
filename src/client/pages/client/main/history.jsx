@@ -1,9 +1,14 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
+
+import AppointmentHistory from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistory.jsx";
 import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
 import Collapse from "@mui/material/Collapse";
 import IconButton from "@mui/material/IconButton";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import Paper from "@mui/material/Paper";
+import PropTypes from "prop-types";
+import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistory.jsx";
 import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
@@ -15,12 +20,9 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import AppointmentHistory from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistory.jsx";
-import PurchaseHistory from "@pages/client/components/clientHistory/purchaseHistory/purchaseHistory.jsx";
+
 export default function ClientHistory(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;

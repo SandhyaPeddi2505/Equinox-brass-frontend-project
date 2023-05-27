@@ -62,7 +62,6 @@ const SelectUnselectText = ({
 
     setSelectedData([...selChips, ...selectedChips]);
   };
-
   return (
     <>
       {addForm && (
@@ -81,7 +80,7 @@ const SelectUnselectText = ({
                     height: "26px",
 
                     "& .MuiChip-deleteIcon": {
-                      display: checked ? "block" : "none"
+                      display: formChipsState && checked ? "block" : "none"
                     }
                   }}
                 />

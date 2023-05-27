@@ -8,11 +8,12 @@ import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/servi
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import ServiceStyles from "./ServicesStyleConstants";
+import { getCachedUser } from "@config/msal-auth.js";
 
 const ServiceProfile = ({
   Profile,
   ServiceType,
-  ServiceGroupName,
+  selectedGroupName,
   EditMode,
   formRef,
   selectedGroupId,
@@ -24,8 +25,15 @@ const ServiceProfile = ({
 
   const [groupId, setGroupId] = useState(selectedGroupId);
   const [selectedServiceType, setSelectedServiceType] = useState(ServiceType);
+  const [addOnsVal, setAddOnsVal] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (selectedGroupId) {
+      setGroupId(selectedGroupId);
+    }
+  }, [selectedGroupId]);
 
   const { register, control, handleSubmit } = useForm({
     initialValues: {
@@ -34,11 +42,11 @@ const ServiceProfile = ({
       description: "",
       serviceType: "regular",
       basePrice: 0,
-      serviceCode: "",
+      eventCode: "",
       isPricingByLocation: null,
       duration: 0,
-      preparationTime: 0,
-      cleanUpTime: 0,
+      prepTime: 0,
+      cleanupTime: 0,
       instructions: "",
       locationDefault: null,
       addOns: null,
@@ -58,15 +66,18 @@ const ServiceProfile = ({
     {
       id: "serviceGroup",
       key: locales[language].SERVICE_GROUP_NAME,
-      value: ServiceGroupName || "to be fetched from parent"
+      value: selectedGroupName || "NA"
     },
     { id: "basePrice", key: locales[language].BEST_PRICE, value: Profile?.basePrice },
-    { id: "serviceCode", key: locales[language].SERVICE_CODE, value: Profile?.serviceCode },
+    { id: "eventCode", key: locales[language].SERVICE_CODE, value: Profile?.eventCode },
     { id: "duration", key: locales[language].DURATION, value: Profile?.duration },
-    { id: "preparationTime", key: locales[language].PREPARATION_TIME, value: Profile?.preparationTime },
-    { id: "cleanUpTime", key: locales[language].CLEAN_UP_TIME, value: Profile?.cleanUpTime },
-    { id: "pricingByLocation", key: locales[language].PRICING_BY_LOCATION, value: Profile?.isPricingByLocation },
-    { id: "serviceType", key: locales[language].SERVICE_TYPE, value: ServiceType }
+    { id: "prepTime", key: locales[language].PREPARATION_TIME, value: Profile?.prepTime },
+    { id: "cleanupTime", key: locales[language].CLEAN_UP_TIME, value: Profile?.cleanupTime },
+    {
+      id: "pricingByLocation",
+      key: locales[language].PRICING_BY_LOCATION
+    },
+    { id: "serviceType", key: locales[language].SERVICE_TYPE }
   ];
 
   const renderItem = (editMode, { id, key, value }) => {
@@ -75,9 +86,21 @@ const ServiceProfile = ({
         case "serviceGroup":
           return groupDropdown();
         case "serviceType":
-          return <FormControlLabel fullWidth control={<Checkbox />} label={locales[language].ADDON_SERVICES} />;
+          return (
+            <FormControlLabel
+              fullWidth
+              control={<Checkbox checked={value} />}
+              label={locales[language].ADDON_SERVICES}
+            />
+          );
         case "pricingByLocation":
-          return <FormControlLabel fullWidth control={<Checkbox />} label={locales[language].PRICING_BY_LOCATION} />;
+          return (
+            <FormControlLabel
+              fullWidth
+              control={<Checkbox checked={value} />}
+              label={locales[language].PRICING_BY_LOCATION}
+            />
+          );
         default:
           return <TextField {...register(id)} id={id} label={key} variant="outlined" fullWidth defaultValue={value} />;
       }
@@ -94,19 +117,27 @@ const ServiceProfile = ({
   };
 
   const onSubmit = (obj) => {
+    obj.id = selectedServiceId;
+    obj.name = Profile?.name;
+    obj.eventGroupId = groupId;
+    obj.createdBy = getCachedUser().username;
+    obj.basePrice = parseInt(obj.basePrice);
+    obj.cleanupTime = parseInt(obj.cleanupTime);
+    obj.duration = parseInt(obj.duration);
+    obj.prepTime = parseInt(obj.prepTime);
+
     setLoading(true);
-    dispatch(updateServiceDetails(selectedServiceId))
+    dispatch(updateServiceDetails(obj))
       .unwrap()
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_CREATED,
+            message: locales[language].SERVICE_UPDATED,
             type: "success"
           })
         );
         dispatch(getServiceDetailsById());
-        reset();
         setLoading(false);
       })
       .catch((err) => {
@@ -131,7 +162,6 @@ const ServiceProfile = ({
       <Controller
         name="serviceGroupId"
         control={control}
-        rules={{ required: "Group Required" }}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
             <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>
@@ -148,7 +178,7 @@ const ServiceProfile = ({
                 <em>None</em>
               </MenuItem>
               {serviceGroupData?.map((item) => {
-                return <MenuItem value={item?.id}>{item?.name}</MenuItem>;
+                return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
               })}
             </Select>
           </FormControl>
@@ -201,11 +231,13 @@ const ServiceProfile = ({
     <Box sx={{ flexGrow: 1 }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-          {profileData.map((serviceDetail, index) => (
-            <Grid xs={2} sm={4} md={4} key={index} p={0}>
-              {renderItem(EditMode, serviceDetail)}
-            </Grid>
-          ))}
+          {profileData.map((serviceDetail, index) => {
+            return (
+              <Grid xs={2} sm={4} md={4} key={index} p={0}>
+                {renderItem(EditMode, serviceDetail)}
+              </Grid>
+            );
+          })}
         </Grid>
         {EditMode ? (
           <TextField

@@ -8,18 +8,37 @@
     "lastName": "Thomas",
     "userId": 1469,
     "id": 1469,
+    "employeeId":1469,
     "locations": [
       {
         "id": 1,
-        "name": "dallas"
+        "name": "dallas",
+        "address": "xyz",
+        "roles": [
+          {
+            "id": 1,
+            "name": "role1"
+          },
+          {
+            "id": 2,
+            "name": "role2"
+          }
+        ]
       },
       {
         "id": 2,
-        "name": "Austin"
-      },
-      {
-        "id": 3,
-        "name": "Washington"
+        "name": "Austin",
+        "address": "abc",
+        "roles": [
+          {
+            "id": 3,
+            "name": "role3"
+          },
+          {
+            "id": 2,
+            "name": "role2"
+          }
+        ]
       }
     ]
   },
@@ -32,18 +51,37 @@
     "lastName": "Peter",
     "userId": 1467,
     "id": 1467,
+    "employeeId":1467,
     "locations": [
       {
         "id": 1,
-        "name": "dallas"
+        "name": "dallas",
+        "address": "xyz",
+        "roles": [
+          {
+            "id": 1,
+            "name": "role1"
+          },
+          {
+            "id": 2,
+            "name": "role2"
+          }
+        ]
       },
       {
         "id": 2,
-        "name": "Austin"
-      },
-      {
-        "id": 3,
-        "name": "Washington"
+        "name": "Austin",
+        "address": "abc",
+        "roles": [
+          {
+            "id": 3,
+            "name": "role3"
+          },
+          {
+            "id": 2,
+            "name": "role2"
+          }
+        ]
       }
     ]
   },
@@ -56,6 +94,7 @@
     "lastName": "Peter",
     "userId": 1466,
     "id": 1466,
+    "employeeId":1466,
     "locations": [
       {
         "id": 1,
@@ -84,7 +123,8 @@
     "middleName": "abcd",
     "lastName": "abcd",
     "userId": 3968,
-    "id": 3968
+    "id": 3968,
+    "employeeId":3968
   },
   {
     "accessLocked": true,
@@ -95,7 +135,8 @@
     "middleName": "Kiren",
     "lastName": "Jacob",
     "userId": 2422,
-    "id": 2422
+    "id": 2422,
+    "employeeId":2422
   },
   {
     "accessLocked": true,
@@ -106,7 +147,8 @@
     "middleName": "Arin",
     "lastName": "Seigler",
     "userId": 2406,
-    "id": 2406
+    "id": 2406,
+    "employeeId":2406
   },
   {
     "accessLocked": true,
@@ -117,7 +159,8 @@
     "middleName": "MiddleName",
     "lastName": "LastNAme",
     "userId": 9330,
-    "id": 9330
+    "id": 9330,
+    "employeeId":9330
   },
   {
     "applicationId": 1,
@@ -128,7 +171,8 @@
     "mobileNo": "0987654321",
     "gender": "female",
     "userId": 7093,
-    "id": 7093
+    "id": 7093,
+    "employeeId":7093
   },
   {
     "applicationId": 1,
@@ -139,6 +183,7 @@
     "mobileNo": "0987654321",
     "gender": "female",
     "userId": 9679,
-    "id": 9679
+    "id": 9679,
+    "employeeId":9679
   }
 ]

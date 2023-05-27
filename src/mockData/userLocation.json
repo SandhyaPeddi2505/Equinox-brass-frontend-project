@@ -1,0 +1,24 @@
+{
+	"userLocation": [
+		{
+			"id": 1,
+			"name": "dallas",
+			"address": "xyz"
+		},
+		{
+			"id": 2,
+			"name": "Austin",
+			"address": "abc"
+		},
+		{
+			"id": 3,
+			"name": "Washington",
+			"address": "ppp"
+		},
+		{
+			"id": 4,
+			"name": "NY",
+			"address": "bbb"
+		}
+	]
+}

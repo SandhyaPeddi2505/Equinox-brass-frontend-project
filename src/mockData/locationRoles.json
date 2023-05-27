@@ -1,0 +1,64 @@
+{
+	"locationRoles": [
+		{
+			"id": 1,
+			"name": "dallas",
+			"address": "xyz",
+			"roles": [
+				{
+					"id": 1,
+					"name": "role1"
+				},
+				{
+					"id": 2,
+					"name": "role2"
+				}
+			]
+		},
+		{
+			"id": 2,
+			"name": "Austin",
+			"address": "abc",
+			"roles": [
+				{
+					"id": 1,
+					"name": "role3"
+				},
+				{
+					"id": 2,
+					"name": "role4"
+				}
+			]
+		},
+		{
+			"id": 3,
+			"name": "Washington",
+			"address": "ppp",
+			"roles": [
+				{
+					"id": 1,
+					"name": "role5"
+				},
+				{
+					"id": 2,
+					"name": "role6"
+				}
+			]
+		},
+		{
+			"id": 4,
+			"name": "NY",
+			"address": "bbb",
+			"roles": [
+				{
+					"id": 1,
+					"name": "role7"
+				},
+				{
+					"id": 2,
+					"name": "role8"
+				}
+			]
+		}
+	]
+}
