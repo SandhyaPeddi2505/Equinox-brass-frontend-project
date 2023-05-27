@@ -43,13 +43,30 @@ const filterRoles = (assignedRoles, allRoles) => {
   }
   return filteredList;
 };
+
 const userLocations2 = (props) => {
+  console.log(props?.assignedLocations);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [roles, setRoles] = useState([]);
   const [assignedLoc, setAssignedLoc] = useState(() => {
-    const initialState = props?.assignedLocations?.locations || [];
+    const initialState = [];
+    props?.assignedLocations?.userLocationRoles?.map((d) => {
+      const location = {};
+      location.id = d.locationId;
+      location.name = d.locationName;
+      location.address = d?.address;
+      const roles = [];
+      d?.roles?.map((r) => {
+        const rol = {};
+        rol.id = r.roleId;
+        rol.name = r.roleName;
+        roles.push(rol);
+      });
+
+      initialState.push({ ...location, roles: roles });
+    });
     return initialState;
   });
   const [locations, setLocation] = useState([]);
@@ -94,6 +111,7 @@ const userLocations2 = (props) => {
         setLocation(locationsArray);
         if (assignedLoc.length > 0) {
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
+          console.log(assignedLoc[0]);
           setRoles(rolesArray);
           filterLocations();
           setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
@@ -129,7 +147,6 @@ const userLocations2 = (props) => {
     const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
     setNewLocation(selctedLoc[0]);
   };
-
   const renameKeys = (obj, newKeys) => {
     const keyValues = Object.keys(obj).map((key) => {
       const newKey = newKeys[key] || key;
@@ -234,8 +251,8 @@ const userLocations2 = (props) => {
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
-          roleId: ro.id,
-          roleName: ro.name,
+          roleId: ro.key,
+          roleName: ro.value,
           roleDescription: "string",
           accessDetails: [],
           applicationId: 1

@@ -237,12 +237,22 @@ const Users = () => {
       renderCell: (params) => {
         return (
           <Box>
-            <ActionMenu
-              options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
-              handleAction={handleAction}
-              rowData={params.row}
-              isIconMenu={true}
-            />
+            {params.row.accessLocked && (
+              <ActionMenu
+                options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
+                handleAction={handleAction}
+                rowData={params.row}
+                isIconMenu={true}
+              />
+            )}
+            {!params.row.accessLocked && (
+              <ActionMenu
+                options={[ACTION_OPTIONS.EDIT]}
+                handleAction={handleAction}
+                rowData={params.row}
+                isIconMenu={true}
+              />
+            )}
           </Box>
         );
       }
