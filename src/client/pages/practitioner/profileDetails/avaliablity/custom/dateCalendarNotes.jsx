@@ -58,7 +58,6 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
   const { language } = globalReducer;
   const [highlightedDays, setHighlightedDays] = useState([]);
   const [notesRecord, setNotesRecord] = useState();
-  const [note, setNote] = useState("");
   const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
   const dispatch = useDispatch();
@@ -89,10 +88,9 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
     }
   };
   const handleMonthChange = (date) => {
-    setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    const year = getMonthFromDate(date.$y);
+    const year = getYearFromDate(date);
     dispatch(
       calanderNotesList({
         locationId,
@@ -103,8 +101,8 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
     )
       .unwrap()
       .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
+        if (response?.notes.length > 0) {
+          setCalenderDates(response.notes);
         } else {
           setHighlightedDays([]);
         }
@@ -122,7 +120,6 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
     if (noteRecord.length > 0) {
       setAvailableTimeSlot(noteRecord[0]?.timeSlots);
     } else {
-      setNote("");
       setAvailableTimeSlot([]);
     }
   };
@@ -167,7 +164,7 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
           onChange={(newValue) => handleDateClick(newValue)}
         />
       </LocalizationProvider>
-      {availableTimeSlot?.length && (
+      {availableTimeSlot?.length > 0 && (
         <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
           <Box sx={{ display: "flex" }}>
             <Badge
