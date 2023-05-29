@@ -39,43 +39,43 @@ const details = (props) => {
     values: formValues
   });
   const onSubmit = (data) => {
-const payload ={
-  employeeId: technicianDetails.employeeId,
-  firstName: data.firstName,
-  lastName: data.lastName,
-  middleName: technicianDetails.middleName,
-  email: data.email,
-  gender: data.gender,
-  dob: technicianDetails.dob,
-  locations:technicianDetails.locations,
-  addressList: technicianDetails.addressList,
-  phoneList: [
-    {
-      phoneId: technicianDetails.phoneList[0].phoneId,
-      phoneNumber: data.phoneNumber,
-      alternatePhoneNo: data.alternatePhoneNo,
-      phoneNumberType: technicianDetails.phoneList[0].phoneNumberType,
-      employeeId: technicianDetails.phoneList[0].employeeId,
-      createdBy: technicianDetails.phoneList[0].createdBy,
-      createdOn:  technicianDetails.phoneList[0].createdOn,
-      modifiedBy:  technicianDetails.phoneList[0].modifiedBy,
-      modifiedOn:  technicianDetails.phoneList[0].modifiedOn
-    }
-  ],
-  isActive: technicianDetails.isActive,
-  activeFromDate: technicianDetails.activeFromDate,
-  activeToDate: technicianDetails.activeFromDate,
-  joiningDate: technicianDetails.joiningDate,
-  alternateEmail: data.alternateEmail,
-  license: data.license,
-  employeeRole: data.employeeRole,
-  manager: data.manager,
-  createdOn: technicianDetails.createdOn,
-  modifiedOn: technicianDetails.modifiedOn,
-  createdBy: technicianDetails.createdBy,
-  modifiedBy: technicianDetails.modifiedBy
-}
- 
+    const payload = {
+      employeeId: technicianDetails?.employeeId,
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      middleName: technicianDetails?.middleName,
+      email: data?.email,
+      gender: data?.gender,
+      dob: technicianDetails?.dob,
+      locations: technicianDetails?.locations,
+      addressList: technicianDetails?.addressList,
+      phoneList: [
+        {
+          phoneId: technicianDetails?.phoneList[0]?.phoneId,
+          phoneNumber: data?.phoneNumber,
+          alternatePhoneNo: data?.alternatePhoneNo,
+          phoneNumberType: technicianDetails?.phoneList[0]?.phoneNumberType,
+          employeeId: technicianDetails?.phoneList[0]?.employeeId,
+          createdBy: technicianDetails?.phoneList[0]?.createdBy,
+          createdOn: technicianDetails?.phoneList[0]?.createdOn,
+          modifiedBy: technicianDetails?.phoneList[0]?.modifiedBy,
+          modifiedOn: technicianDetails?.phoneList[0]?.modifiedOn
+        }
+      ],
+      isActive: technicianDetails?.isActive,
+      activeFromDate: technicianDetails?.activeFromDate,
+      activeToDate: technicianDetails?.activeFromDate,
+      joiningDate: technicianDetails?.joiningDate,
+      alternateEmail: data?.alternateEmail,
+      license: data?.license,
+      employeeRole: data?.employeeRole,
+      manager: data?.manager,
+      createdOn: technicianDetails?.createdOn,
+      modifiedOn: technicianDetails?.modifiedOn,
+      createdBy: technicianDetails?.createdBy,
+      modifiedBy: technicianDetails?.modifiedBy
+    };
+
     dispatch(updateTechnicianDetails(payload))
       .unwrap()
       .then((response) => {
