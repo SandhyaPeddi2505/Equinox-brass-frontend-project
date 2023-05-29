@@ -18,19 +18,18 @@ import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 
 const Client = (props) => {
-  const clientId = "1342"; // keeping constant as of now
+  const clientId = "13"; // keeping constant as of now
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const [activeTab, setActiveTab] = useState("1");
-  const detailsData = useSelector((state) => state.clientDetails.data);
+  const detailsData = useSelector((state) => state.clientDetails.data.data);
+  console.log('detailsData',detailsData);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
 
   useEffect(() => {
-    if (Object.keys(detailsData).length === 0) {
       dispatch(getClientDetails(clientId));
-    }
   }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -43,7 +42,7 @@ const Client = (props) => {
   const saveCompleData = (data) => {
     dispatch(addServicesData(data));
   };
-  const personalDetails = detailsData.personalDetails;
+  const personalDetails = detailsData;
   return (
     <>
       <Box sx={ClientStyles().tabPanelPaper}>

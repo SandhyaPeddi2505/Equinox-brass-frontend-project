@@ -15,6 +15,7 @@ function countryAndState(props) {
   const { control, errors } = props;
   const localData = JSON.parse(localStorage.getItem("app_meta"));
   const countries = localData.countries;
+  console.log('localData',localData);
   const getStateAndCities = () => {
     const data = {};
     const country = getSelectedCountry(localData.countries, personalDetails.country);
@@ -125,7 +126,7 @@ function countryAndState(props) {
               }}
               value={value?.toLowerCase()}
               error={!!errors.city}
-              label={locales[language].STATE}
+              label={locales[language].CITY}
               helperText={errors.city ? errors.city.message : null}
             >
               {stateData &&

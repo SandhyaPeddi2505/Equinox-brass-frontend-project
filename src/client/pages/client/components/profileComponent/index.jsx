@@ -39,9 +39,11 @@ export default function profile() {
   const [editProfileImage, setEditProfile] = useState(false);
   const [deleteProfileImage, setDeleteProfile] = useState(false);
   const [updatedProfileImage, setProfileImage] = useState(null);
-  const personalDetails = detailsData.personalDetails || {};
+  const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+
+  // console.log('personalDetails',personalDetails  );
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -68,7 +70,7 @@ export default function profile() {
     clientId: personalDetails.clientId,
     status: personalDetails.status,
     defaultLocation: personalDetails.defaultLocation,
-    phone: personalDetails.phone,
+    phoneNo: personalDetails?.phoneNo,
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
@@ -76,7 +78,7 @@ export default function profile() {
       moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
       moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
-    personalAddress: personalDetails.personalAddress,
+    addressLine1: personalDetails.addressLine1,
     city: personalDetails.city,
     state: personalDetails.state,
     country: personalDetails.country,
@@ -235,7 +237,7 @@ export default function profile() {
             </Grid>
             <Grid item lg={3}>
               <Controller
-                name="phone"
+                name="phoneNo"
                 control={control}
                 rules={{
                   required: errorMessage.Required,
@@ -249,8 +251,8 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.phone}
-                    helperText={errors.phone ? errors.phone.message : null}
+                    error={!!errors.phoneNo}
+                    helperText={errors.phoneNo ? errors.phoneNo.message : null}
                   />
                 )}
               />
@@ -371,7 +373,7 @@ export default function profile() {
             </Grid>
             <Grid item lg={9}>
               <Controller
-                name="personalAddress"
+                name="addressLine1"
                 control={control}
                 rules={{
                   required: errorMessage.Required
@@ -384,8 +386,8 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.personalAddress}
-                    helperText={errors.personalAddress ? errors.personalAddress.message : null}
+                    error={!!errors.addressLine1}
+                    helperText={errors.addressLine1 ? errors.addressLine1.message : null}
                   />
                 )}
               />

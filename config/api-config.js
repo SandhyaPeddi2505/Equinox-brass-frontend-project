@@ -348,6 +348,7 @@ export const CLIENT = {
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
+    console.log('data',data);
+    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${13}`; ;
   }
 };
