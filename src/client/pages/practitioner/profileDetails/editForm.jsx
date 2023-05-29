@@ -15,17 +15,18 @@ const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const { technicianDetails, getData } = props;
+  const { getData } = props;
+  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
   const formValues = {
-    technicianName: technicianDetails?.technicianName || "",
-    technicianLastName: technicianDetails?.technicianLastName || "",
-    phone: technicianDetails?.phone || "",
+    firstName: technicianDetails?.firstName || "",
+    lastName: technicianDetails?.lastName || "",
+    phoneNumber: technicianDetails?.phoneList[0]?.phoneNumber || "",
     email: technicianDetails?.email || "",
-    alternatePhone: technicianDetails?.alternatePhone || "",
+    alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
     gender: technicianDetails?.gender || "",
     joiningDate: technicianDetails?.joiningDate || "",
-    licence: technicianDetails?.licence || "",
+    license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
   const {
@@ -38,19 +39,43 @@ const details = (props) => {
     values: formValues
   });
   const onSubmit = (data) => {
-    const { technicianDetails } = props;
-    const payload = technicianDetails;
-    (payload.profileImage = props.payload.profileImage),
-      (payload.technicianName = data.technicianName),
-      (payload.technicianLastName = data.technicianLastName),
-      (payload.phone = data.phone),
-      (payload.alternatePhone = data.alternatePhone),
-      (payload.gender = data.gender),
-      (payload.joiningDate = data.joiningDate),
-      (payload.licence = data.licence),
-      (payload.manager = data.manager),
-      (payload.email = data.email),
-      (payload.alternateEmail = data.alternateEmail);
+    const payload = {
+      employeeId: technicianDetails?.employeeId,
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      middleName: technicianDetails?.middleName,
+      email: data?.email,
+      gender: data?.gender,
+      dob: technicianDetails?.dob,
+      locations: technicianDetails?.locations,
+      addressList: technicianDetails?.addressList,
+      phoneList: [
+        {
+          phoneId: technicianDetails?.phoneList[0]?.phoneId,
+          phoneNumber: data?.phoneNumber,
+          alternatePhoneNo: data?.alternatePhoneNo,
+          phoneNumberType: technicianDetails?.phoneList[0]?.phoneNumberType,
+          employeeId: technicianDetails?.phoneList[0]?.employeeId,
+          createdBy: technicianDetails?.phoneList[0]?.createdBy,
+          createdOn: technicianDetails?.phoneList[0]?.createdOn,
+          modifiedBy: technicianDetails?.phoneList[0]?.modifiedBy,
+          modifiedOn: technicianDetails?.phoneList[0]?.modifiedOn
+        }
+      ],
+      isActive: technicianDetails?.isActive,
+      activeFromDate: technicianDetails?.activeFromDate,
+      activeToDate: technicianDetails?.activeFromDate,
+      joiningDate: technicianDetails?.joiningDate,
+      alternateEmail: data?.alternateEmail,
+      license: data?.license,
+      employeeRole: data?.employeeRole,
+      manager: data?.manager,
+      createdOn: technicianDetails?.createdOn,
+      modifiedOn: technicianDetails?.modifiedOn,
+      createdBy: technicianDetails?.createdBy,
+      modifiedBy: technicianDetails?.modifiedBy
+    };
+
     dispatch(updateTechnicianDetails(payload))
       .unwrap()
       .then((response) => {
@@ -89,7 +114,7 @@ const details = (props) => {
             </Grid>
             <Grid item lg={6}>
               <Controller
-                name="technicianName"
+                name="firstName"
                 control={control}
                 rules={{
                   required: errorMessage.Required
@@ -104,15 +129,15 @@ const details = (props) => {
                     margin="normal"
                     size="small"
                     width="100%"
-                    error={!!errors.technicianName}
-                    helperText={errors.technicianName ? errors.technicianName.message : null}
+                    error={!!errors.firstName}
+                    helperText={errors.firstName ? errors.firstName.message : null}
                   />
                 )}
               />
             </Grid>
             <Grid item lg={6}>
               <Controller
-                name="technicianLastName"
+                name="lastName"
                 control={control}
                 rules={{
                   required: errorMessage.Required
@@ -127,19 +152,19 @@ const details = (props) => {
                     margin="normal"
                     size="small"
                     width="100%"
-                    error={!!errors.technicianLastName}
-                    helperText={errors.technicianLastName ? errors.technicianLastName.message : null}
+                    error={!!errors.lastName}
+                    helperText={errors.lastName ? errors.lastName.message : null}
                   />
                 )}
               />
             </Grid>
             <Grid item lg={4}>
               <Controller
-                name="phone"
+                name="phoneNumber"
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -151,19 +176,19 @@ const details = (props) => {
                     margin="normal"
                     size="small"
                     width="100%"
-                    error={!!errors.phone}
-                    helperText={errors.phone ? errors.phone.message : null}
+                    error={!!errors.phoneNumber}
+                    helperText={errors.phoneNumber ? errors.phoneNumber.message : null}
                   />
                 )}
               />
             </Grid>
             <Grid item lg={4}>
               <Controller
-                name="alternatePhone"
+                name="alternatePhoneNo"
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -175,8 +200,8 @@ const details = (props) => {
                     margin="normal"
                     size="small"
                     width="100%"
-                    error={!!errors.alternatePhone}
-                    helperText={errors.alternatePhone ? errors.alternatePhone.message : null}
+                    error={!!errors.alternatePhoneNo}
+                    helperText={errors.alternatePhoneNo ? errors.alternatePhoneNo.message : null}
                   />
                 )}
               />
@@ -293,7 +318,7 @@ const details = (props) => {
             </Grid>
             <Grid item lg={4}>
               <Controller
-                name="licence"
+                name="license"
                 control={control}
                 rules={{
                   required: errorMessage.Required
@@ -308,8 +333,8 @@ const details = (props) => {
                     margin="normal"
                     size="small"
                     width="100%"
-                    error={!!errors.licence}
-                    helperText={errors.licence ? errors.licence.message : null}
+                    error={!!errors.license}
+                    helperText={errors.license ? errors.license.message : null}
                   />
                 )}
               />
@@ -350,6 +375,7 @@ const details = (props) => {
                 textTransform: "capitalize",
                 mr: 1
               }}
+              onClick={props.handleEdit}
               mr={1}
               type="submit"
             >

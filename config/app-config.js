@@ -300,5 +300,11 @@ module.exports = {
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
     AMEX: "AMEX"
-  }
+  },
+  ERROR_STATUS_CODE: {
+    CODE_400: 400,
+    CODE_401: 401,
+    CODE_500: 500
+  },
 };
+
