@@ -350,8 +350,8 @@ export const CLIENT = {
   addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
-  getClientsData: (data) => {
-    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${data}`; ;
+  getClientsData: (id) => {
+    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`; ;
   },
   updateClientData: () => {
     return  `${API_BASE_ENDPOINT}client-manager-service/client-service/update`; ;
