@@ -124,9 +124,9 @@ export const LOCATION_TAX = {
   fetch_location_tax: () => `${LOCATION_TAX_URI}`
 };
 export const LOCATION_DETAILS = {
-  fetch_location_details: () => `${LOCATION_DETAILS_URI}`,
-  edit_location_details: (payload) => `${LOCATION_DETAILS_URI}/${payload}`,
-  edit_location_row_details: (payload) => `${LOCATION_DETAILS_URI}/${payload.id}`
+  fetch_location_details: (id) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/${id}`,
+  edit_location_details: () => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`,
+  edit_location_row_details: (payload) => `${API_BASE_ENDPOINT}event-service/event-type/locationdefault/update`
 };
 
 export const SAMPLE_CRUD = {
@@ -139,16 +139,16 @@ export const SAMPLE_CRUD = {
 export const USERS = {
   usersList: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}?firstName_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/users`;
+    else return `${API_BASE_ENDPOINT}user-access-service/v1/users/1`;
   },
   createUsers: () => {
-    return `${BASE_URI_LOCAL_TEST}/users`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/user`;
   },
   updateUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/user`;
   },
   deleteUser: (userId) => {
-    return `${BASE_URI_LOCAL_TEST}/users/${userId}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
   }
 };
 
@@ -267,7 +267,7 @@ export const SERVICEGROUP = {
 
 export const SERVICES = {
   addServices: (type) => {
-    return `${BASE_URI_LOCAL_TEST}/${type}`;
+    return `${API_BASE_ENDPOINT}${type}`;
   }
 };
 
@@ -281,14 +281,11 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    console.log("ppoopppopop", data);
-    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/0/10`;
-    //search
+    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/0/10`; //Search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
   },
-  fetchPageClientList: (currentPage, search, pageSize) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
-    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  fetchPageClientList: (paginationData) => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;
   }
 };
 
@@ -300,13 +297,13 @@ export const POSTCLIENTDETAILS = {
 
 export const SERVICEDETAILS = {
   getServiceDetailsById: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   },
   createServiceDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   updateServiceDetails: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/serviceDetails/${id}`;
+    return `${API_BASE_ENDPOINT}event-service/event-type/save`;
   },
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;

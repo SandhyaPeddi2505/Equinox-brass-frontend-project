@@ -50,7 +50,9 @@ Mappings:
       Memory: 2048
       NodeEnv: production
       DomainName: 'brass.spa.equinox.com'
-      Scheme: public
+      Scheme: internet-facing
+Conditions: 
+  IsPublic: !Equals [ !FindInMap [ 'Environments', !Ref EnvironmentParameter, 'Scheme' ], internet-facing ]    
 Resources:
   # Create a role for the ECS Task
   EcsTaskRole:
@@ -214,12 +216,7 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::LoadBalancer
     Properties:
       Name: !Sub "${AWS::StackName}-aws-lb"
-      # We still need to add location so that the imports from VpcPrivateSubnetIds for nonprod and VpcPublicSubnetIds for prod
-      # This should be able to be done via a map
-      Subnets:
-        Fn::Split:
-          - ","
-          - Fn::ImportValue: "VpcPrivateSubnetIds"
+      Subnets: !If [IsPublic, !Split [',', !ImportValue VpcPublicSubnetIds], !Split [',', !ImportValue VpcPrivateSubnetIds]]
       SecurityGroups:
         - !Ref  LoadBalancerSecurityGroup
       LoadBalancerAttributes:
