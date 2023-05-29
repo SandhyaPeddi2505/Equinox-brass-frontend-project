@@ -1,7 +1,6 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,11 +20,13 @@ import { locales } from "@translations";
 import moment from "moment";
 import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
+import { getCachedUser } from "@config/msal-auth";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
+const createdBy = getCachedUser().username;
 
 export default function profile() {
   const { clientId } = useParams();
@@ -39,9 +40,10 @@ export default function profile() {
   const [editProfileImage, setEditProfile] = useState(false);
   const [deleteProfileImage, setDeleteProfile] = useState(false);
   const [updatedProfileImage, setProfileImage] = useState(null);
-  const personalDetails = detailsData.personalDetails || {};
+  const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -68,15 +70,15 @@ export default function profile() {
     clientId: personalDetails.clientId,
     status: personalDetails.status,
     defaultLocation: personalDetails.defaultLocation,
-    phone: personalDetails.phone,
+    phoneNo: personalDetails?.phoneNo,
     alternatePhone: personalDetails.alternatePhone,
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
     dob:
-      moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
-      moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
+      moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT) ||
+      moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
-    personalAddress: personalDetails.personalAddress,
+    addressLine1: personalDetails.addressLine1,
     city: personalDetails.city,
     state: personalDetails.state,
     country: personalDetails.country,
@@ -95,11 +97,45 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
+    const myBirthDate = moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+
+    const myBirthDateTime = `${myBirthDate}T06:23:26.083+00:00`
+
+    const updatePayload = {
+      clientId: data?.clientId,
+      prefix: null,
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      middleName: null,
+      email: data?.email,
+      gender: data?.gender,
+      createdBy: createdBy?createdBy:'',
+      createdOn: null,
+      modifiedBy: null,
+      modifiedOn: null,
+      isActive: true,
+      lastVisited: null,
+      profileImage: null,
+      alternateEmail: data?.alternateEmail,
+      alternatePhone: data?.alternatePhone,
+      phoneNo: data?.phoneNo,
+      phoneNumberType: null,
+      status: null,
+      defaultLocation: data?.defaultLocation,
+      birthDate: myBirthDateTime,
+      membershipData: null,
+      cardOnFile: [],
+      addressLine1: data?.addressLine1,
+      city: data?.city,
+      state: data?.state,
+      country: data?.country,
+      zip: data?.zip
+    }
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
     payload.id = detailsData.id;
-    dispatch(updateClientDetails(payload))
+    dispatch(updateClientDetails(updatePayload))
       .unwrap()
       .then((response) => {
         setShowModal(!showModal);
@@ -115,7 +151,7 @@ export default function profile() {
         );
       });
   };
-  const onError = (data) => {};
+  const onError = (data) => { };
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };
@@ -235,22 +271,22 @@ export default function profile() {
             </Grid>
             <Grid item lg={3}>
               <Controller
-                name="phone"
+                name="phoneNo"
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].PHONE_NUMBER}
+                    label={locales[language].ALTERPHONE_NUMBER}
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.phone}
-                    helperText={errors.phone ? errors.phone.message : null}
+                    error={!!errors.phoneNo}
+                    helperText={errors.phoneNo ? errors.phoneNo.message : null}
                   />
                 )}
               />
@@ -261,7 +297,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -371,7 +407,7 @@ export default function profile() {
             </Grid>
             <Grid item lg={9}>
               <Controller
-                name="personalAddress"
+                name="addressLine1"
                 control={control}
                 rules={{
                   required: errorMessage.Required
@@ -384,8 +420,8 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.personalAddress}
-                    helperText={errors.personalAddress ? errors.personalAddress.message : null}
+                    error={!!errors.addressLine1}
+                    helperText={errors.addressLine1 ? errors.addressLine1.message : null}
                   />
                 )}
               />
