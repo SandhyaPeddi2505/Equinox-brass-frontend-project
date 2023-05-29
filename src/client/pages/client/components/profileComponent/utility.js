@@ -1,10 +1,12 @@
 export const getSelectedCountry = (countries, selectedCountryName) => {
   if (selectedCountryName) {
-    const result = countries && Object.values(countries).filter((con) => {
-      if (con.name.toLowerCase().includes(selectedCountryName.toLowerCase())) {
-        return con;
-      }
-    });
+    const result =
+      countries &&
+      Object.values(countries).filter((con) => {
+        if (con.name.toLowerCase().includes(selectedCountryName.toLowerCase())) {
+          return con;
+        }
+      });
     return result;
   }
   return [{}];
