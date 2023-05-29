@@ -157,7 +157,7 @@ export const CUSTOMAVAIABLITY = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom/employee/${data.employeeId}/location/${data.locationId}`;
   },
   calanderNotesList: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&employeeId=${data.employeeId}&month=${data.month}&year=${data.year}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom/${data.year}/${data.month}/employeeId/${data.employeeId}/locationId/${data.locationId}`;
   },
   create: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/customAvailability`;
@@ -280,8 +280,8 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; //search
-    else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
+    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; // search
+    else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (currentPage, search, pageSize) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
