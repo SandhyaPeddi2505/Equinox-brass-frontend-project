@@ -34,6 +34,10 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
         return new Promise(() => {});
       } else if (error && error.response && error.response.status === 500) {
         return new Promise(() => {});
+      } else if (error && error.response && error.response.status === 400) {
+        return Promise.reject({
+          message: error.response?.data?.detail
+        });
       } else {
         return Promise.reject(error);
       }
@@ -43,9 +47,11 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     client
       .request(axiosOptions)
       .then((res) => {
+        console.log("inside Promis succ", {res});
         resolve(res.data);
       })
       .catch((err) => {
+        console.log("inside Promis err", {err});
         reject(err);
       });
   });
