@@ -83,7 +83,7 @@ const CommonStyleConstants = () => {
   };
 
   const stepperBox = {
-    m: 2,
+    margin: "16px 0",
     border: "1px solid rgba(0, 0, 0, 0.04)",
     minWidth: 660,
     backgroundColor: (theme) => theme.palette.primary.contrastText

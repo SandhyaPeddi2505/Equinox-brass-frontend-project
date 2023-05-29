@@ -7,7 +7,9 @@ const UserStyles = () => {
   const fontBold = { fontWeight: "bold" };
 
   const borderBottomStyle07Solid = {
-    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    paddingLeft: "24px",
+    paddingRight: "24px"
   };
   const addLocationButton = {
     mt: 3,
@@ -27,7 +29,7 @@ const UserStyles = () => {
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
-    marginLeft: "33px",
+    marginLeft: "22px",
     marginTop: "12px",
     marginBottom: "12px"
   };
@@ -42,7 +44,8 @@ const UserStyles = () => {
     paddingRight: "8px",
     fontWeight: "400",
     fontSize: "12px",
-    marginRight: "16px"
+    marginRight: "16px",
+    marginBottom: "6px"
   };
   const userHeaderBoxInfo = { fontWeight: "600", fontSize: "16px" };
   const userHeaderBoxSubInfo = { display: "flex", width: "600px", mt: 1 };
@@ -54,7 +57,7 @@ const UserStyles = () => {
   };
 
   const flexEnd = {
-    alignContent: "flex-end"
+    justifyContent: "flex-end"
   };
 
   const backGroundColorTheme = {
@@ -70,7 +73,7 @@ const UserStyles = () => {
     width: "100%",
     textTransform: "Capitalize",
     marginTop: "40px",
-    padding: "8px 28px"
+    padding: "8px 12px"
   };
 
   const userDialogPaper = {
@@ -81,7 +84,8 @@ const UserStyles = () => {
 
   const locationsMetaData = {
     display: "flex",
-    marginBottom: "12px"
+    marginBottom: "12px",
+    justifyContent: "space-between"
   };
 
   const userDetailsHeader = {
@@ -103,7 +107,7 @@ const UserStyles = () => {
   };
 
   const userHeaderBoxContentPadding = {
-    m: 2 
+    m: 2
   };
 
   const activeCheckBox = { color: (theme) => theme.palette.primary.checkBoxColor };
@@ -120,7 +124,8 @@ const UserStyles = () => {
   const dialogActions = {
     display: "flex",
     justifyContent: "end",
-    mr: 2
+
+    mt: 2
   };
 
   const cancelButton = {
@@ -129,7 +134,8 @@ const UserStyles = () => {
     border: 1,
     bordercolor: (theme) => theme.palette.button.main,
     padding: "8px 28px",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    mr: 2
   };
 
   const proceedButton = {
@@ -201,9 +207,16 @@ const UserStyles = () => {
     paddingBottom: "0px"
   };
   const locationListPaper = { height: "100%", maxHeight: "100vh", backgroundColor };
+  const checkBoxStyleLocation = {
+    color: "#D0D1D6",
+    "&.Mui-checked": {
+      color: "#D0D1D6"
+    }
+  };
   return {
     locationHeader,
     locationDetailTitle,
+    checkBoxStyleLocation,
     userHeaderContent,
     locationDetailData,
     borderBottomStyle07Solid,
