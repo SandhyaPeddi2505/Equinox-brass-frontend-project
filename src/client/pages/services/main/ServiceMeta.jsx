@@ -14,7 +14,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
-import GroupwiseCheckBoxes from "../common/groupwiseCheckbox";
+import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
@@ -194,7 +194,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
-                EditMode={editModeOn}
+                EditModeAttr={{ state: editModeOn, fn: setEditModeOn }}
                 selectedGroupId={selectedGroupId}
                 selectedGroupName={selectedGroupName}
                 serviceGroupData={serviceGroupData?.data}
@@ -210,7 +210,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
                 saveCheckBoxData={saveAddOnsData}
                 type="ADDON"
                 currentDataID={selectedService?.serviceId}
-                selectedDataIDs={serviceDetails?.addOns}
+                selectedDataIDs={serviceDetails?.addOnEventTypeIds}
                 editable={true}
               />
             </TabPanel>
@@ -219,7 +219,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
                 saveCheckBoxData={saveCompleData}
                 type="REGULAR"
                 currentDataID={selectedService?.serviceId}
-                selectedDataIDs={serviceDetails?.complementaryServices}
+                selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
                 editable={true}
               />
             </TabPanel>
