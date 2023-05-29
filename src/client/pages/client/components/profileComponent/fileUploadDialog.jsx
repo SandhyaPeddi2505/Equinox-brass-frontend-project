@@ -63,15 +63,15 @@ export default function SampleDialog(props) {
                 <Button
                   variant="contained"
                   component="label"
+                  disableElevation
                   sx={{
+                    color: (theme) => theme.palette.button.main,
+                    bgcolor: "#fff",
+                    border: 1,
                     padding: "8px 28px",
+                    borderColor: (theme) => theme.palette.button.main,
                     textTransform: "capitalize",
-                    marginBottom: "15px",
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
+                    marginBottom: "12px"
                   }}
                 >
                   {locales[language].SELECT_PROFILE_IMAGE}

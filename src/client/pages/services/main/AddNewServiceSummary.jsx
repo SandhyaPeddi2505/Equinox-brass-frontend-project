@@ -5,8 +5,24 @@ import { Box, Typography, Grid, Chip, Divider, FormLabel } from "@mui/material";
 import { locales } from "@translations";
 import dialogStyle from "../ServicesStyleConstants";
 
-const AddNewServiceSummary = ({ getValues, addOnsData }) => {
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const servicesData = useSelector((state) => state.services);
+
+  const selectedAdOns = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+    service?.services?.map((addOns) => {
+      selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
+    });
+  });
+
+  const selectedComple = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+    service?.services?.map((addOns) => {
+      selectedComplList.includes(addOns.serviceId) && selectedComple.push(addOns.serviceName);
+    });
+  });
+
   const { language } = globalReducer;
   const summary = getValues();
   const Item = styled(Grid)(({ theme }) => ({
@@ -71,7 +87,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {summary?.serviceGroupId}
+              {summary?.name}
             </Typography>
           </Item>
 
@@ -131,7 +147,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {getSelectedServices(summary?.addOns)}
+              {selectedAdOns?.join()}
             </Typography>
           </Item>
           <Item>
@@ -145,7 +161,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData }) => {
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
               gutterBottom
             >
-              {getSelectedServices(summary?.complementaryServices)}
+              {selectedComple?.join()}
             </Typography>
           </Item>
         </Grid>

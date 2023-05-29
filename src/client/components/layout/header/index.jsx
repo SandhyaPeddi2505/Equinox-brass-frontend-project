@@ -133,15 +133,15 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             <Box>
               <img src={LocationPin} style={{ height: "14px", width: "12px", marginRight: "8px" }} />
               <Typography
-                mr={2}
+                mr={1}
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.main }}
                 component={"span"}
               >
                 Dallas Market Place
               </Typography>
-              <IconButton edge="start">
-                <KeyboardArrowDownOutlinedIcon sx={{ ml: 1 }} />
+              <IconButton edge="start" sx={{ ml: 1 }}>
+                <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Box>
           </Typography>

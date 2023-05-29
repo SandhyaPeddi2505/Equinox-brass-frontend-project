@@ -117,5 +117,3 @@ export const createUser = createAsyncThunk("createUser", async (data) => {
   data.id = data.userId;
   return apiCall({ url: USERS.createUsers(), method: "POST", data }).then((response) => response);
 });
-
-

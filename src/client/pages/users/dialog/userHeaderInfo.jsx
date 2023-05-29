@@ -8,7 +8,7 @@ import UsersEditIcon from "@assets/images/svg/usersEditIcon.svg";
 import dialogUserImg from "@assets/images/user-img.png";
 import { errorMessage } from "@config/app-config";
 
-const UserHeaderInfo = ({ data }) => {
+const UserHeaderInfo = ({ data, newUser = false }) => {
   return (
     <DialogTitle id="responsive-dialog-title" sx={UserStyles().userDetailsHeader}>
       <Box sx={UserStyles().userHeaderBoxContent}>

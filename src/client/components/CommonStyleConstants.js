@@ -34,10 +34,27 @@ const CommonStyleConstants = () => {
   };
   const backButtons = {
     color: (theme) => theme.palette.button.main,
-    bgackgroundColor: (theme) => theme.palette.button.contrastText,
+    backgroundColor: (theme) => theme.palette.button.contrastText,
     border: 1,
     padding: "8px 28px",
     borderColor: (theme) => theme.palette.button.main,
+    textTransform: "capitalize"
+  };
+  const borderBlueButtons = {
+    color: "#6391FC",
+    backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 28px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
+  const borderBlueButtonsSmall = {
+    color: "#6391FC",
+    backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
     textTransform: "capitalize"
   };
   const saveChangesButtonDiv = {
@@ -128,12 +145,15 @@ const CommonStyleConstants = () => {
     stepperStepsColumn,
     stepperButtonsRight,
     stepperCloseButtonsRight,
+    stepperContentBox,
     filterButton,
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
+    borderBlueButtonsSmall,
+    borderBlueButtons,
     proceedButtons,
     assignedText
   };
