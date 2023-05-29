@@ -1,5 +1,6 @@
 import axios from "axios";
 import { fetchAccessToken } from "./msal-auth";
+import { ERROR_STATUS_CODE } from "@config/app-config";
 
 const client = axios.create({
   // timeout: 1000,
@@ -29,12 +30,13 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       return response;
     },
     function (error) {
-      if (error && error.response && error.response.status === 401) {
+      console.log(ERROR_STATUS_CODE);
+      if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_401) {
         window.location = "/";
         return new Promise(() => {});
-      } else if (error && error.response && error.response.status === 500) {
+      } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_500) {
         return new Promise(() => {});
-      } else if (error && error.response && error.response.status === 400) {
+      } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_400) {
         return Promise.reject({
           message: error.response?.data?.detail
         });
