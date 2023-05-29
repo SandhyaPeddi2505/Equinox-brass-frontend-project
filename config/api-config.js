@@ -320,7 +320,7 @@ export const TECHNICIANS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
   },
   getSelectedServices: () => {
-    return `${BASE_URI_LOCAL_TEST}/selectedService`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
   updateTechnicianDetailsServices: (id) => {
          return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;

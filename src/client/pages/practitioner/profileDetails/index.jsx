@@ -83,7 +83,7 @@ const PractitionerEdit = () => {
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response.data);
-        setSelectedLocation(response?.locations[0]?.id);
+        setSelectedLocation(response?.data?.locations[0]?.id);
       });
   };
   useEffect(() => {
@@ -181,7 +181,7 @@ const PractitionerEdit = () => {
                     )}
                   </ListItemAvatar>
                   <Box sx={{ marginLeft: "5px" }}>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: 'default'}}>{`${
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: "default" }}>{`${
                       technicianDetails?.firstName || "--"
                     } ${technicianDetails?.lastName || "--"}`}</Typography>
 
@@ -257,7 +257,7 @@ const PractitionerEdit = () => {
                         }
                       }}
                     >
-                      {loc.locationName}
+                      {loc.name}
                     </ListItemButton>
                   </ListItem>
                 );
@@ -281,7 +281,7 @@ const PractitionerEdit = () => {
               }}
             >
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography sx={{ fontWeight: "bold" }}>{locationData?.locationName}</Typography>
+                <Typography sx={{ fontWeight: "bold" }}>{locationData?.name}</Typography>
               </Box>
               <Box>
                 <Box sx={{ width: "100%" }}>
@@ -301,7 +301,7 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
+                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} getTechniciansData={getTechniciansData}/>
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <StandardAvaliablity locationId={1} employeeId={1} />
