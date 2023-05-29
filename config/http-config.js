@@ -47,11 +47,9 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     client
       .request(axiosOptions)
       .then((res) => {
-        console.log("inside Promis succ", {res});
         resolve(res.data);
       })
       .catch((err) => {
-        console.log("inside Promis err", {err});
         reject(err);
       });
   });
