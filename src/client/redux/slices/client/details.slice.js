@@ -67,12 +67,11 @@ export const clientDetails = createSlice({
 });
 
 export const getClientDetails = createAsyncThunk("getClientDetails", (id) => {
-  return apiCall({ url: `${CLIENT.getClientsData()}/${id}`, method: "GET", id }).then((response) => response);
+  return apiCall({ url: `${CLIENT.getClientsData(id)}`, method: "GET"}).then((response) => response);
 });
 
 export const updateClientDetails = createAsyncThunk("updateClientDetails", (data) => {
-  const id = data.id;
-  return apiCall({ url: `${CLIENT.getClientsData()}/${id}`, method: "PUT", data }).then((response) => response);
+  return apiCall({ url: `${CLIENT.updateClientData()}`, method: "PUT", data }).then((response) => response);
 });
 
 export const { registerUser, clearRegisterUser } = clientDetails.actions;

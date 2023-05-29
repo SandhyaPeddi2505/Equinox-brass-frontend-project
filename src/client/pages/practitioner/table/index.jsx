@@ -1,6 +1,9 @@
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useState } from "react";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { showSnackBar } from "@redux/slices/global";
 
 import PropTypes from "prop-types";
 
@@ -62,7 +65,7 @@ const PractitionerGridTable = (props) => {
     rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
-
+  const dispatch = useDispatch();
   const Toolbar = () => {
     return (
       <Box
@@ -97,7 +100,7 @@ const PractitionerGridTable = (props) => {
           pageSize={9}
           rowsPerPageOptions={[10]}
           sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
-          getRowId={(row) => row[id]}
+          getRowId={(row) => row.employeeId}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
           paginationModel={pageSize}

@@ -3,11 +3,25 @@ const ServiceStyles = () => {
   const bgcolor = (theme) => theme.palette.button.contrastText;
   const color = (theme) => theme.palette.button.main;
   const backgroundColor = (theme) => theme.palette.primary.contrastText;
-  const dialogBoxWidth = { minWidth: 660 };
-  const dialogBoxMaxWidth = "lg";
-  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
-  const serviceManagerMidSection = { display: "flex", height: "650px" };
+  const dialogWidthStyling = {
+    width: "1214px"
+  };
 
+  const dialogBoxMaxWidth = "xl";
+  const dialogBoxPaperProps = {
+    sx: {
+      minHeight: "80vh",
+      maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
+      minWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
+      left: { xl: "113px", lg: "113px", md: "113px", sm: "113px" },
+      backgroundColor: (theme) => theme.palette.background.default
+    }
+  };
+  const serviceManagerMidSection = { display: "flex", height: "650px" };
+  const userDialogContainerWidth = {
+    maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
+    backgroundColor: "#fff"
+  };
   const servicePaper = {
     backgroundColor,
     height: "100%",
@@ -142,6 +156,8 @@ const ServiceStyles = () => {
   };
 
   return {
+    dialogWidthStyling,
+    userDialogContainerWidth,
     servicePaper,
     listItemParentBox,
     listHeaderTypograph,
@@ -158,7 +174,6 @@ const ServiceStyles = () => {
     serviceGroupDialogButton,
     activeServiceGroup,
     deactiveServiceGroup,
-    dialogBoxWidth,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
     serviceManagerMidSection,

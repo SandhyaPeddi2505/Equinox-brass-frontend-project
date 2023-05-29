@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import Stepper from "./../commonComponents/stepper";
 import UserLocations from "./userLocations2";
 import UserStyles from "./userStyleConstants";
-import dialogStyle from "../cssConstants";
+import ServiceStyles from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { updateUser } from "@redux/slices/users";
@@ -115,7 +115,7 @@ const EditUser = (props) => {
       caption: locales[language].EDIT_LOCATION_ROLES,
       renderComponent: (
         <>
-          <Box sx={UserStyles().userHeaderBoxContent}>
+          <Box ml={4} mr={2} sx={UserStyles().userHeaderBoxContent}>
             <Typography variant="h6">
               {`${userData?.firstName || ""} ${userData?.lastName || ""}`}
               <br />
@@ -149,15 +149,15 @@ const EditUser = (props) => {
   return (
     <div>
       <Dialog
-        fullWidth
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
+        sx={ServiceStyles().dialogWidthStyling}
+        maxWidth={ServiceStyles().dialogBoxMaxWidth}
+        PaperProps={ServiceStyles().dialogBoxPaperProps}
         open={props.open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
         loading={isLoading}
       >
-        <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+        <Container fixed sx={ServiceStyles().userDialogContainerWidth}>
           <Stepper
             stepDefinations={stepDefinations}
             handleClose={handleClose}
