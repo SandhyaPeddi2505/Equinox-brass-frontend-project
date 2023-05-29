@@ -353,7 +353,7 @@ export const CLIENT = {
   getClientsData: (data) => {
     return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${13}`; ;
   },
-  updateClientData: (data) => {
+  updateClientData: () => {
     return  `${API_BASE_ENDPOINT}client-manager-service/client-service/update`; ;
   }
 };
