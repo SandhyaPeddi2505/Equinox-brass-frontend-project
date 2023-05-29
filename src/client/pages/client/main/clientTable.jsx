@@ -117,7 +117,6 @@ const ClientTable = (props) => {
   useEffect(() => {
     const search = searchedValue ? searchedValue : "*";
 
-    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
     dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
@@ -179,7 +178,6 @@ const ClientTable = (props) => {
     setCurrentPage(value);
     setIsLoading(true);
     dispatch(fetchPaginationClientList(paginationData)) //initial API Render
-      // dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -205,7 +203,6 @@ const ClientTable = (props) => {
     }));
 
     dispatch(fetchPaginationClientList(paginationData)) //initial API Render
-      // dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -222,7 +219,6 @@ const ClientTable = (props) => {
     setsearchedValue(event.target.value);
 
     if (searchVal.length > 3) {
-      //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
       dispatch(fetchSearchClientList(searchVal))
         .unwrap()
         .then((resp) => {
