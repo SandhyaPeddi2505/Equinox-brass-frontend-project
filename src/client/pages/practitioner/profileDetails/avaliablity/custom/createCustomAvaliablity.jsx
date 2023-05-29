@@ -7,9 +7,9 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
 import TextFieldInput from "@components/textField";
-import { createAvaiablity, customAvaiablityList } from "@redux/slices/customAvaiablity.slice";
+import { createAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { successMessage } from "@config/app-config";
+import { successMessage, errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { getDurationBetweenTime } from "@utils/date";
@@ -40,11 +40,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
       note: ""
     }
   });
-  useEffect(() => {
-    return () => {
-      dispatch(customAvaiablityList(1));
-    };
-  }, []);
+
   useEffect(() => {
     calculateHours();
   }, [isStartTimeSet, isEndTimeSet]);
@@ -62,27 +58,15 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   };
   const onSubmit = (data) => {
     setLoading(true);
-    // const payload = {
-    //   employeeId,
-    //   locationId,
-    //   avaiablity: {
-    //     fromDate: data.fromDate,
-    //     toDate: data.toDate,
-    //     isDayOff: data.isDayOff,
-    //     note: data.note,
-    //     timeSlots: {
-    //       start: data.startTime,
-    //       end: data.endTime
-    //     }
-    //   }
-    // };
     const payload = {
       customWorkingHours: [
         {
+          workinghoursId: 0,
           employeeId,
           locationId,
           effectiveStartDate: data.fromDate,
           effectiveEndDate: data.toDate,
+          isDayOff,
           startTime: data.startTime,
           endTime: data.endTime,
           note: data.note
@@ -125,7 +109,6 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
               <Controller
                 name={"fromDate"}
                 control={control}
-                rules={{ required: true }}
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
@@ -187,6 +170,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <Controller
                     control={control}
                     name={"startTime"}
+                    rules={{
+                      required: errorMessage.Required
+                    }}
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
@@ -203,6 +189,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             variant="outlined"
                             onChange={onChange}
                             sx={styleData.startTime}
+                            error={!!errors.startTime}
+                            helperText={errors.startTime ? errors.startTime.message : null}
                           />
                         )}
                       />
@@ -212,6 +200,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <Controller
                     control={control}
                     name={"endTime"}
+                    rules={{
+                      required: errorMessage.Required
+                    }}
                     render={({ field: { onChange, value } }) => (
                       <Autocomplete
                         freeSolo
@@ -227,8 +218,14 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            error={isEndLower}
-                            helperText={isEndLower ? locales[language].END_TIME_GREATER_START_TIME : calculatedHours}
+                            error={!!errors.startTime || isEndLower}
+                            helperText={
+                              errors.startTime
+                                ? errors.startTime.message
+                                : isEndLower
+                                ? locales[language].END_TIME_GREATER_START_TIME
+                                : calculatedHours
+                            }
                             sx={styleData.endTime}
                           />
                         )}
@@ -244,29 +241,37 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>
-              <Button
-                sx={{
-                  color: (theme) => theme.palette.button.main,
-                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
-                  border: 1,
-                  padding: "8px 28px",
-                  borderColor: (theme) => theme.palette.button.main,
-                  textTransform: "capitalize",
-                  mr: 1
-                }}
-                onClick={() => setCustomCreateView(false)}
-              >
-                {locales[language].CANCEL}
-              </Button>
-              <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
-                {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].SAVE}
-              </Button>
+              {isLoading ? (
+                <Button sx={CommonStyleConstants().saveChangesButton}>
+                  <CircularProgress color="inherit" size={16} />
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    sx={{
+                      color: (theme) => theme.palette.button.main,
+                      bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                      border: 1,
+                      padding: "8px 28px",
+                      borderColor: (theme) => theme.palette.button.main,
+                      textTransform: "capitalize",
+                      mr: 1
+                    }}
+                    onClick={() => setCustomCreateView(false)}
+                  >
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
+                    {locales[language].SAVE}
+                  </Button>
+                </>
+              )}
             </Box>
           </form>
         </Grid>
         <Grid item xl={6} lg={6}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
-            <DateCalendarNotes locationId={1} />
+            <DateCalendarNotes locationId={1} employeeId={1} />
           </Paper>
         </Grid>
       </Grid>
