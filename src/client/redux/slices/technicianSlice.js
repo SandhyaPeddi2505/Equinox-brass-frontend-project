@@ -7,7 +7,9 @@ const initialState = {
   loading: false,
   error: "",
   success: "",
-  data: []
+  data: [],
+  technicianData: [],
+  updateTechnicianData: [],
 };
 
 export const technicians = createSlice({
@@ -44,42 +46,6 @@ export const technicians = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
-    builder.addCase(updateTechnician.pending, (state) => {
-      state.loading = true;
-      state.error = "";
-      state.success = "";
-      state.data = [];
-    });
-    builder.addCase(updateTechnician.fulfilled, (state, action) => {
-      state.loading = false;
-      state.success = "success";
-      state.data = [action.payload];
-      state.error = "";
-    });
-    builder.addCase(updateTechnician.rejected, (state, action) => {
-      state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
-      state.data = [];
-    });
-    builder.addCase(getTechnicianDetails.pending, (state) => {
-      state.loading = true;
-      state.error = "";
-      state.success = "";
-      state.data = [];
-    });
-    builder.addCase(getTechnicianDetails.fulfilled, (state, action) => {
-      state.loading = false;
-      state.success = "success";
-      state.data = action.payload;
-      state.error = "";
-    });
-    builder.addCase(getTechnicianDetails.rejected, (state, action) => {
-      state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
-      state.data = [];
-    });
     builder.addCase(updateServices.pending, (state) => {
       state.loading = true;
       state.error = "";
@@ -89,7 +55,7 @@ export const technicians = createSlice({
     builder.addCase(updateServices.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
-      state.data = action.payload;
+      state.data = [action.payload];
       state.error = "";
     });
     builder.addCase(updateServices.rejected, (state, action) => {
@@ -97,6 +63,42 @@ export const technicians = createSlice({
       state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.error = ""; // action.error.message;
       state.data = [];
+    });
+    builder.addCase(getTechnicianDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.technicianData = [];
+    });
+    builder.addCase(getTechnicianDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.technicianData = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getTechnicianDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.technicianData = [];
+    });
+    builder.addCase(updateTechnicianDetails.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.updateTechnicianData = [];
+    });
+    builder.addCase(updateTechnicianDetails.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.updateTechnicianData = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateTechnicianDetails.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.updateTechnicianData = [];
     });
   }
 });
@@ -106,12 +108,12 @@ export const getAllTechnicians = createAsyncThunk("getAllTechnicians", (data) =>
 });
 
 export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id) => {
-  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "GET" }).then((response) => response);
+  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails(id)}`, method: "GET" }).then((response) => response);
 });
 
 export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails", (data) => {
-  const id = data.id;
-  return apiCall({ url: `${TECHNICIANS.getTechniciansDetails()}/${id}`, method: "PUT", data }).then(
+  const id = data.employeeId;
+  return apiCall({ url: `${TECHNICIANS.updateTechnicianDetailsServices(id)}`, method: "PUT", data }).then(
     (response) => response
   );
 });
@@ -121,3 +123,5 @@ export const updateServices = createAsyncThunk("updateServices", (data) => {
     (response) => response
   );
 });
+
+export default technicians.reducer;

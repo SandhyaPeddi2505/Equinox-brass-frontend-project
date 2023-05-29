@@ -27,6 +27,7 @@ import clientDetails from "@redux/slices/client/details.slice";
 import clientPreferences from "@redux/slices/client/preferences.slice";
 import usersRolesSlice from "@redux/slices/usersRoles.slice";
 import clientHistorySlice from "@redux/slices/client/clientHistory.slice";
+import techniciansSlice from "@redux/slices/technicianSlice";
 
 import addNewClientSlice from "@redux/slices/addNewClient";
 /* ------------- Assemble The Reducers ------------- */
@@ -53,6 +54,7 @@ export const reducers = combineReducers({
   eventTypeReducer: EventTypeReducers,
   addNewClientReducer: addNewClientSlice,
   locationDefultReducer: locationDefultReducers,
+  techniciansSliceReducer: techniciansSlice,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,
   [REDUX_KEYS.SERVICES]: services,

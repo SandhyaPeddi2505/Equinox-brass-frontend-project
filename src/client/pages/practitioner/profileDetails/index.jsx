@@ -82,8 +82,8 @@ const PractitionerEdit = () => {
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
-        setTechnicianDetails(response);
-        setSelectedLocation(response?.locations[0]?.id);
+        setTechnicianDetails(response.data);
+        setSelectedLocation(response?.data?.locations[0]?.id);
       });
   };
   useEffect(() => {
@@ -167,14 +167,8 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={3}>
         <Grid item lg={4}>
-          <Box
-            sx={
-              styleData.profileTabBox
-              // Background color for active profile tab
-              // backgroundColor: (theme) => theme.palette.primary.lightPurple
-            }
-          >
-            <Box sx={styleData.profileBox}>
+          <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
+            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
               <List>
                 <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
                   <ListItemAvatar>
@@ -187,13 +181,13 @@ const PractitionerEdit = () => {
                     )}
                   </ListItemAvatar>
                   <Box sx={{ marginLeft: "5px" }}>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
-                      technicianDetails.technicianName || "--"
-                    } ${technicianDetails.technicianLastName || "--"}`}</Typography>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: "default" }}>{`${
+                      technicianDetails?.firstName || "--"
+                    } ${technicianDetails?.lastName || "--"}`}</Typography>
 
                     <Box sx={{ display: "flex" }}>
                       <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-                      <Typography sx={styleData.profileData}>{` ${technicianDetails.employeeId}`}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
                     </Box>
                   </Box>
                 </ListItem>
@@ -263,7 +257,7 @@ const PractitionerEdit = () => {
                         }
                       }}
                     >
-                      {loc.locationName}
+                      {loc.name}
                     </ListItemButton>
                   </ListItem>
                 );
@@ -287,7 +281,7 @@ const PractitionerEdit = () => {
               }}
             >
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                <Typography sx={{ fontWeight: "bold" }}>{locationData?.locationName}</Typography>
+                <Typography sx={{ fontWeight: "bold" }}>{locationData?.name}</Typography>
               </Box>
               <Box>
                 <Box sx={{ width: "100%" }}>
@@ -307,7 +301,7 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} />
+                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} getTechniciansData={getTechniciansData}/>
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <StandardAvaliablity locationId={1} employeeId={1} />
