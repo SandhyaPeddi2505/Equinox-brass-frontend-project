@@ -154,20 +154,19 @@ export const USERS = {
 
 export const CUSTOMAVAIABLITY = {
   customAvaiablityList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom/employee/${data.employeeId}/location/${data.locationId}`;
   },
   calanderNotesList: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&employeeId=${data.employeeId}&month=${data.month}&year=${data.year}`;
   },
   create: () => {
-    return `${API_BASE_ENDPOINT}v1/employee-working-hours/customAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/customAvailability`;
   },
-  update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  update: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/customAvailability`;
   },
-  delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  delete: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom?availabilityId=${data.availabilityId}&employeeId=${data.employeeId}&locationId=${data.locationId}`;
   }
 };
 

@@ -96,18 +96,14 @@ const PractitionerEdit = () => {
   function renderOperationalView() {
     if (isCustomCreateView) {
       return (
-        <CreateCustomAvaliablity
-          setCustomCreateView={setCustomCreateView}
-          locationId={selectedLocation}
-          employeeId={employeeId}
-        />
+        <CreateCustomAvaliablity setCustomCreateView={setCustomCreateView} locationId={1} employeeId={employeeId} />
       );
     } else if (customUpdateView.viewState) {
       return (
         <UpdateCustomAvaliablity
           setCustomUpdateView={setCustomUpdateView}
           customUpdateView={customUpdateView}
-          locationId={selectedLocation}
+          locationId={1}
           employeeId={employeeId}
         />
       );
@@ -131,12 +127,7 @@ const PractitionerEdit = () => {
               {locales[language].ADD_NEW}
             </Button>
           </Box>
-          <CustomAvaliablity
-            setCustomUpdateView={setCustomUpdateView}
-            locationId={selectedLocation}
-            employeeId={employeeId}
-          />
-          ;
+          <CustomAvaliablity setCustomUpdateView={setCustomUpdateView} locationId={1} employeeId={employeeId} />
         </>
       );
     }

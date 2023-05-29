@@ -10,7 +10,7 @@ import map from "lodash.map";
 import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
-import { getDayFromDates, getMonthFromDate } from "@utils/date";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
 import { locales } from "@translations";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -53,7 +53,7 @@ ServerDay.propTypes = {
   outsideCurrentMonth: PropTypes.bool.isRequired
 };
 
-export default function DateCalendarNotes({ locationId }) {
+export default function DateCalendarNotes({ locationId, employeeId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [highlightedDays, setHighlightedDays] = useState([]);
@@ -63,7 +63,14 @@ export default function DateCalendarNotes({ locationId }) {
   const [selectedDate, setSelectedDate] = useState("");
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(calanderNotesList({ locationId, month: getMonthFromDate(new Date()) }))
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month: getMonthFromDate(new Date()),
+        year: getYearFromDate(new Date())
+      })
+    )
       .unwrap()
       .then((response) => {
         if (response.length > 0) {
@@ -85,7 +92,15 @@ export default function DateCalendarNotes({ locationId }) {
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, month }))
+    const year = getMonthFromDate(date.$y);
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month,
+        year
+      })
+    )
       .unwrap()
       .then((response) => {
         if (response.length > 0) {

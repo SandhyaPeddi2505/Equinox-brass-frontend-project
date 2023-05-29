@@ -36,7 +36,8 @@ const defaultProps = {
   filters: false,
   title: "",
   toggleTitle: true,
-  hideFooter: false,
+  hideFooter: true,
+  hideFooterPagination: true,
   emptyData: "No Data Found",
   hiddenColumnData: {},
   rowClickAction: () => {}
@@ -57,6 +58,7 @@ const PractitionerGridTable = (props) => {
     toggleTitle,
     hiddenColumnData,
     hideFooter,
+    hideFooterPagination,
     rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
@@ -84,7 +86,7 @@ const PractitionerGridTable = (props) => {
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
-    rowClickAction(e?.row?.employeeId);
+    rowClickAction(e?.row);
   };
   return (
     <>
@@ -108,8 +110,8 @@ const PractitionerGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-          hideFooter={true}
-          hideFooterPagination={true}
+          hideFooter={hideFooter}
+          hideFooterPagination={hideFooterPagination}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
           columnVisibilityModel={columnVisibilityModel}

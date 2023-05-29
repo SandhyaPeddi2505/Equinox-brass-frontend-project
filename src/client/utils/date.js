@@ -25,6 +25,10 @@ export const getMonthFromDate = (date) => {
   return moment(date).month() + 1;
 };
 
+export const getYearFromDate = (date) => {
+  return moment(date).year();
+};
+
 export const getDurationBetweenTime = (startTime, endTime) => {
   const duration = moment.duration(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).asHours();
   const hours = moment.duration(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).hours();
