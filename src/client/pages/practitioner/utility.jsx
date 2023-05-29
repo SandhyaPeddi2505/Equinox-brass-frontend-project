@@ -21,7 +21,7 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
     return;
   }
   const filterBySearch = technicianList.filter((item) => {
-    if (item.technicianName.toLowerCase().includes(searchVal.toLowerCase())) {
+    if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
       return item;
     } else if (String(item.employeeId).includes(searchVal)) {
       return item;
@@ -30,6 +30,8 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
   setFilteredList(filterBySearch);
 };
 
+import React from "react";
+import { Box, Checkbox, Chip, Stack, TextField } from "@mui/material";
 export const columnsData = (locales, language) => {
   return [
     {
@@ -41,7 +43,7 @@ export const columnsData = (locales, language) => {
       align: "left"
     },
     {
-      field: "technicianName",
+      field: "firstName",
       headerName: locales[language].NAME,
       headerAlign: "left",
       minWidth: 150,
@@ -57,12 +59,29 @@ export const columnsData = (locales, language) => {
       align: "left"
     },
     {
-      field: "location",
-      headerName: locales[language].LOCATION,
+      field: "locations",
+      headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
-      align: "left"
+      align: "left",
+      renderCell: (params) => {
+        const locations = params?.row?.locations;
+        return (
+          <>
+            <Box>
+              {locations.map((location, index) => {
+                return (
+                  <span>
+                    {location.name}
+                    {index > locations.length-1 && ", "}
+                  </span>
+                );
+              })}
+            </Box>
+          </>
+        );
+      }
     }
   ];
 };

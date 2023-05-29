@@ -23,7 +23,7 @@ const index = () => {
     dispatch(getAllTechnicians())
       .unwrap()
       .then((response) => {
-        setTechnicianList(response);
+        setTechnicianList(response.data);
       });
   }, []);
   const navigate = useNavigate();
