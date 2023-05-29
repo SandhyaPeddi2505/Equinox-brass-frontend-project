@@ -13,7 +13,7 @@ import { locales } from "@translations";
 const defaultProps = {
   columns: [],
   rows: [],
-  id: "id",
+  id: "clientId",
   paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
@@ -101,9 +101,10 @@ const ClientTable = (props) => {
   ];
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
-  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
+  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
+  console.log("bbbbb", clientDetailsList);
 
-  const [filteredList, setFilteredList] = useState(clientDetailsList);
+  const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
   const [paginationModelData, setPaginationModel] = useState({
     page: 0,
     pageSize: 10
@@ -165,9 +166,10 @@ const ClientTable = (props) => {
     } else if (searchedValue !== "" && filteredList?.length < 1) {
       return [];
     } else {
-      return clientDetailsList || "";
+      return clientDetailsList?.filteredClient || "";
     }
   };
+  console.log("aaaaa", clientTableList());
 
   const handleRowClick = (row) => {
     navigate(`/client/details/:${row.row.clientId}`);
@@ -219,6 +221,8 @@ const ClientTable = (props) => {
     const search = event.target.value;
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
+
+    console.log("search", searchVal);
     if (searchVal.length > 3) {
       //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
       dispatch(fetchSearchClientList(searchVal))

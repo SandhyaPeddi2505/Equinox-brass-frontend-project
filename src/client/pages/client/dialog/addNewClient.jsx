@@ -159,7 +159,8 @@ function SimpleDialog(props) {
       countryId,
       stateId,
       zip: data.Zip,
-      createdBy
+      createdBy,
+      isActive: true
     };
 
     dispatch(addNewClient(AddNewClientObj))

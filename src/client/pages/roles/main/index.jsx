@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  CircularProgress,
   Grid,
   IconButton,
   List,
@@ -9,8 +10,7 @@ import {
   Paper,
   TextField,
   Toolbar,
-  Typography,
-  CircularProgress
+  Typography
 } from "@mui/material";
 import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
@@ -28,11 +28,11 @@ import RolesStyles from "./rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
 import { emitter } from "@utils/emitter";
+import { getCachedUser } from "@config/msal-auth";
 import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import { getCachedUser } from "@config/msal-auth";
 
 const Roles = () => {
   const dispatch = useDispatch();

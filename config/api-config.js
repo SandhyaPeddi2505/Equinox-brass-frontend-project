@@ -281,8 +281,9 @@ export const MASTER = {
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (data) => {
-    console.log(data);
-    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; //search
+    console.log("ppoopppopop", data);
+    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/0/10`;
+    //search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
   },
   fetchPageClientList: (currentPage, search, pageSize) => {
