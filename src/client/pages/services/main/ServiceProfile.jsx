@@ -21,7 +21,6 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -39,8 +38,7 @@ const ServiceProfile = ({
 
     setSelectedServiceType(ServiceType?.toUpperCase());
 
-    if (Profile?.isPricingByLocation !== undefined)
-      setSelectedPricingByLoc(Profile?.isPricingByLocation ? "yes" : "no");
+    if (Profile?.isPricingByLocation !== undefined) setSelectedPricingByLoc(Profile?.isPricingByLocation);
   }, [selectedGroupId, ServiceType, Profile]);
 
   const { register, control, handleSubmit } = useForm({
@@ -48,7 +46,6 @@ const ServiceProfile = ({
       id: Profile?.id,
       name: Profile?.name,
       description: Profile?.description,
-      // serviceGroupId: Profile?.eventGroupId,
       isActive: true,
       orgClientId: Profile?.orgClientId,
       eventServiceType: selectedServiceType,
@@ -124,24 +121,14 @@ const ServiceProfile = ({
     );
   };
 
-  // const [pricingChecked, setPricingChecked] = useState(false);
-  // const [addOnsChecked, setAddOnsChecked] = useState(false);
-
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
-    // obj.createdBy = getCachedUser().username;
+    obj.createdBy = getCachedUser().username;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
 
-    obj.isPricingByLocation = selectedPricingByLoc == "true" ? true : false;
-    // obj.eventServiceType = selectedServiceType;
-    // obj.cleanupTime = parseInt(obj.cleanupTime);
-    // obj.duration = parseInt(obj.duration);
-    // obj.eventServiceType = addOnsChecked ? "ADDON" : "REGULAR";
-    // obj.isPricingByLocation = pricingChecked;
-
-    // return;
+    obj.isPricingByLocation = selectedPricingByLoc;
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -190,15 +177,17 @@ const ServiceProfile = ({
               label={locales[language].SERVICE_GROUP}
               onChange={(e) => {
                 setGroupId(e.target.value);
-                // onChange(value);
-                // handleChange(value);
               }}
             >
               <MenuItem value={0}>
                 <em>None</em>
               </MenuItem>
-              {serviceGroupData?.map((item) => {
-                return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
+              {serviceGroupData?.map((item, idx) => {
+                return (
+                  <MenuItem key={idx} value={item?.serviceGroupId}>
+                    {item?.serviceGroupName}
+                  </MenuItem>
+                );
               })}
             </Select>
           </FormControl>
@@ -208,20 +197,15 @@ const ServiceProfile = ({
   };
 
   const priceByLocDropdown = () => {
-    // const handleChange = (event) => {
-    //   setSelectedPricingByLoc(event.target.value);
-    // };
-
     const priceByLocData = [
-      { id: "yes", name: "Yes" },
-      { id: "no", name: "No" }
+      { id: true, name: locales[language].YES },
+      { id: false, name: locales[language].NO }
     ];
 
     return (
       <Controller
         name="isPricingByLocation"
         control={control}
-        // rules={{ required: "Group Required" }}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
             <InputLabel>{locales[language].PRICING_BY_LOCATION}</InputLabel>
@@ -230,7 +214,6 @@ const ServiceProfile = ({
               value={selectedPricingByLoc}
               label={locales[language].SERVICE_TYPE}
               onChange={(e) => {
-                // onChange(value);
                 setSelectedPricingByLoc(e.target.value);
               }}
             >
@@ -252,20 +235,15 @@ const ServiceProfile = ({
   };
 
   const serviceDropdown = () => {
-    // const handleChange = (event) => {
-    //   setSelectedPricingByLoc(event.target.value);
-    // };
-
     const serviceTypeData = [
-      { id: "ADDON", name: "Add On" },
-      { id: "REGULAR", name: "Regular" }
+      { id: "ADDON", name: locales[language].ADDON.toUpperCase() },
+      { id: "REGULAR", name: locales[language].REGULAR.toUpperCase() }
     ];
 
     return (
       <Controller
-        name="isPricingByLocation1"
+        name="eventServiceType"
         control={control}
-        // rules={{ required: "Group Required" }}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
             <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
@@ -274,7 +252,6 @@ const ServiceProfile = ({
               value={selectedServiceType}
               label={locales[language].SERVICE_CODE}
               onChange={(e) => {
-                // onChange(value);
                 setSelectedServiceType(e.target.value);
               }}
             >
@@ -294,49 +271,6 @@ const ServiceProfile = ({
       />
     );
   };
-
-  // const serviceDropdown = () => {
-  //   // const handleChange = (event) => {
-  //   //   setSelectedServiceType(event.target.value);
-  //   // };
-
-  //   const serviceTypeData = [
-  //     { id: "ADDON", name: "Add On" },
-  //     { id: "REGULAR", name: "Regular" }
-  //   ];
-
-  //   return (
-  //     <Controller
-  //       name="eventServiceType"
-  //       control={control}
-  //       // rules={{ required: "Group Required" }}
-  //       render={({ field: { onChange, value } }) => (
-  //         <FormControl sx={{ width: "100%" }}>
-  //           <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_TYPE}</InputLabel>
-  //           <Select
-  //             labelId="serviceGroupId-helper-label"
-  //             value={selectedServiceType}
-  //             label={locales[language].SERVICE_TYPE}
-  //             onChange={(e) => {
-  //               setSelectedServiceType(e.target.value);
-  //             }}
-  //           >
-  //             <MenuItem value={0}>
-  //               <em>None</em>
-  //             </MenuItem>
-  //             {serviceTypeData?.map((item, idx) => {
-  //               return (
-  //                 <MenuItem key={idx} value={item?.id}>
-  //                   {item?.name}
-  //                 </MenuItem>
-  //               );
-  //             })}
-  //           </Select>
-  //         </FormControl>
-  //       )}
-  //     />
-  //   );
-  // };
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -474,30 +408,11 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            {/* <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <FormControlLabel
-                  fullWidth
-                  control={<Checkbox checked={pricingChecked} onChange={(e) => setPricingChecked(!pricingChecked)} />}
-                  label={locales[language].PRICING_BY_LOCATION}
-                />
-              </Item>
-            </Grid> */}
-            
-            
-            {/* <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <FormControlLabel
-                  fullWidth
-                  control={<Checkbox checked={addOnsChecked} onChange={() => setAddOnsChecked(!addOnsChecked)} />}
-                  label={locales[language].ADDON_SERVICES}
-                />
-              </Item>
-            </Grid> */}
+
             <Grid xs={12} sm={12} md={12} p={0}>
               <Item>
                 <TextField
-                isRequired
+                  isRequired
                   {...register("instructions")}
                   id="instructions"
                   label="Instructions"
@@ -553,9 +468,6 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            {/* <Typography sx={{ marginBottom: "36px", fontSize: "12px", fontWeight: "bold" }}>
-              {Profile?.instructions}
-            </Typography> */}
           </>
         )}
       </form>

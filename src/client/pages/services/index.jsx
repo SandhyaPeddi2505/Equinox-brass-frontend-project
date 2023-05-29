@@ -80,7 +80,6 @@ const Services = (props) => {
   };
 
   const handleSelectedService = (e) => {
-
     dispatch(getServiceDetailsById(e?.serviceId));
     setSelectedService(e);
   };
@@ -91,7 +90,7 @@ const Services = (props) => {
 
   const getSelectedGroupName = (groupName) => {
     setSelectedGroupName(groupName);
-  }
+  };
 
   const getAllServicesByGroupId = (getAllServicesByGroupId) => {
     return (
@@ -136,11 +135,11 @@ const Services = (props) => {
           ></ServiceMeta>
         </Box>
       ) : null}
-      <AddNewServiceDialog 
-        open={isOpen} 
-        handleClose={handleClose} 
-        serviceGroup={serviceGroup?.data}>
-      </AddNewServiceDialog>
+      <AddNewServiceDialog
+        open={isOpen}
+        handleClose={handleClose}
+        serviceGroup={serviceGroup?.data}
+      ></AddNewServiceDialog>
     </>
   );
 };

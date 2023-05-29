@@ -40,7 +40,8 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
   useEffect(() => {
     dispatch(fetchLocationDetails(selectedService?.serviceId));
     dispatch(getServiceDetailsById(selectedService?.serviceId));
-  }, [selectedService?.serviceId]);
+    setEditModeOn(false);
+  }, [selectedService?.serviceId, selectedGroupId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
