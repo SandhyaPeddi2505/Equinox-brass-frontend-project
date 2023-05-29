@@ -2,13 +2,24 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { Drawer, Box, Toolbar, Divider, List, ListItem, ListItemButton } from "@mui/material";
+import {
+  Drawer,
+  Box,
+  Toolbar,
+  Divider,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  ListItemIcon
+} from "@mui/material";
 import SidebarStyleConstants from "../sidebar/sidebarStyleConstants";
 import dashboardIcon from "@assets/images/svg/dashboard-icon-grey.svg";
 import schedulerIcon from "@assets/images/svg/scheduler-icon-grey.svg";
 import servicesIcon from "@assets/images/svg/services-icon-grey.svg";
 import equipmentIcon from "@assets/images/svg/equipment-icon-grey.svg";
-
+import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
+import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import dtLogo from "@assets/images/dt-gradient-logo.png";
 // import redux actions
 import { fetchUserPermissions } from "@redux/slices/permissions";
@@ -19,8 +30,64 @@ import { MENU_LIST } from "./sidebar";
 
 // import css
 import "./sidebar.scss";
-
+const data = [
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "User"
+  },
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "Roles"
+  },
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "Locations"
+  },
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "Clients"
+  },
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "Inventory"
+  },
+  {
+    icon: (
+      <>
+        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+        <Divider orientation="vertical" />
+      </>
+    ),
+    label: "Practitioner"
+  }
+];
 const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) => {
+  const [open, setOpen] = React.useState(true);
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -89,6 +156,64 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               <img src={servicesIcon} alt="services-icon" width="24" height="24" />
             </ListItemButton>
           </ListItem>
+          <ListItem sx={{ p: 0 }}>
+            <Box
+              sx={{
+                bgcolor: open ? "rgba(255, 255, 255, 1)" : null,
+                pb: open ? 2 : 0
+              }}
+            >
+              <ListItemButton
+                alignItems="flex-start"
+                onClick={() => setOpen(!open)}
+                sx={{
+                  px: 3,
+                  pt: 2.5,
+                  pb: open ? 0 : 2.5,
+                  "&:hover, &:focus": { "& svg": { opacity: open ? 1 : 0 } }
+                }}
+              >
+                <ListItemText
+                  primary="Admin"
+                  primaryTypographyProps={{
+                    fontSize: 15,
+                    fontWeight: "medium",
+                    lineHeight: "20px",
+                    mb: "2px",
+                    color: "#000"
+                  }}
+                  // secondary="Authentication, Firestore Database, Realtime Database, Storage, Hosting, Functions, and Machine Learning"
+                  // secondaryTypographyProps={{
+                  //   noWrap: true,
+                  //   fontSize: 12,
+                  //   lineHeight: "16px",
+                  //   color: open ? "rgba(0,0,0,0)" : "#737485"
+                  // }}
+                  sx={{ my: 0 }}
+                />
+                <KeyboardArrowDown
+                  sx={{
+                    mr: -1,
+                    opacity: 0,
+                    transform: open ? "rotate(-180deg)" : "rotate(0)",
+                    transition: "0.2s"
+                  }}
+                />
+              </ListItemButton>
+              {open &&
+                data.map((item) => (
+                  <ListItemButton key={item.label} sx={{ py: 0, minHeight: 32, color: "#737485" }}>
+                    <ListItemIcon sx={{ color: "inherit" }}>{item.icon}</ListItemIcon>
+                    <ListItemText
+                      primary={item.label}
+                      primaryTypographyProps={{ fontSize: 14, fontWeight: "medium" }}
+                    />
+                    d
+                  </ListItemButton>
+                ))}
+            </Box>
+          </ListItem>
+
           <ListItem sx={{ p: 0 }}>
             <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
               <img src={equipmentIcon} alt="equipment-icon" width="24" height="24" />
