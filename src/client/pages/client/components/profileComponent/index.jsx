@@ -97,6 +97,40 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
+    const myBirthDate = moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+
+    const myBirthDateTime = `${myBirthDate}T06:23:26.083+00:00`
+
+    const updatePayload = {
+      clientId: data.clientId,
+      prefix: null,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      middleName: null,
+      email: data.email,
+      gender: data.gender,
+      createdBy: createdBy,
+      createdOn: null,
+      modifiedBy: null,
+      modifiedOn: null,
+      isActive: true,
+      lastVisited: null,
+      profileImage: null,
+      alternateEmail: data.alternateEmail,
+      alternatePhone: data.alternatePhone,
+      phoneNo: data.phoneNo,
+      phoneNumberType: null,
+      status: null,
+      defaultLocation: data.defaultLocation,
+      birthDate: myBirthDateTime,
+      membershipData: null,
+      cardOnFile: [],
+      addressLine1: data.addressLine1,
+      city: data.city,
+      state: data.state,
+      country: data.country,
+      zip: data.zip
+    }
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
@@ -117,7 +151,7 @@ export default function profile() {
         );
       });
   };
-  const onError = (data) => {};
+  const onError = (data) => { };
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };

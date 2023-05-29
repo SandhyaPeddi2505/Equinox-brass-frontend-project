@@ -11,7 +11,6 @@ function personalDetails(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   
-  console.log('personalDetails',personalDetails);
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
