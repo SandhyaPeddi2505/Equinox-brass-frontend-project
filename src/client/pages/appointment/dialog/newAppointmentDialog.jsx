@@ -18,7 +18,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
-const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
+const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
 
@@ -83,4 +83,4 @@ const AddNotes = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
     </>
   );
 };
-export default AddNotes;
+export default NewAppointmentDialog;

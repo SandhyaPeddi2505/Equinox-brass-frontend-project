@@ -7,7 +7,7 @@ import UserLocations from "./userLocations";
 import UserLoc from "./userLocations2";
 import UserStyles from "./userStyleConstants";
 import { createUser } from "@redux/slices/users";
-import dialogStyle from "../cssConstants";
+import ServiceStyles from "../cssConstants";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
@@ -126,15 +126,15 @@ export default function AddNewUserDialog(props) {
 
   return (
     <Dialog
-      fullWidth
-      maxWidth={dialogStyle().dialogBoxMaxWidth}
-      PaperProps={dialogStyle().dialogBoxPaperProps}
+      sx={ServiceStyles().dialogWidthStyling}
+      maxWidth={ServiceStyles().dialogBoxMaxWidth}
+      PaperProps={ServiceStyles().dialogBoxPaperProps}
       open={props.open}
       onClose={handleClose}
       aria-labelledby="responsive-dialog-title"
       loading={isLoading}
     >
-      <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+      <Container fixed sx={ServiceStyles().userDialogContainerWidth}>
         <Stepper
           stepDefinations={stepDefinations}
           handleClose={handleClose}
