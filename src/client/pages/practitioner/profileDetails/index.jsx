@@ -96,14 +96,18 @@ const PractitionerEdit = () => {
   function renderOperationalView() {
     if (isCustomCreateView) {
       return (
-        <CreateCustomAvaliablity setCustomCreateView={setCustomCreateView} locationId={1} employeeId={employeeId} />
+        <CreateCustomAvaliablity
+          setCustomCreateView={setCustomCreateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
       );
     } else if (customUpdateView.viewState) {
       return (
         <UpdateCustomAvaliablity
           setCustomUpdateView={setCustomUpdateView}
           customUpdateView={customUpdateView}
-          locationId={1}
+          locationId={selectedLocation}
           employeeId={employeeId}
         />
       );
@@ -127,7 +131,11 @@ const PractitionerEdit = () => {
               {locales[language].ADD_NEW}
             </Button>
           </Box>
-          <CustomAvaliablity setCustomUpdateView={setCustomUpdateView} locationId={1} employeeId={employeeId} />
+          <CustomAvaliablity
+            setCustomUpdateView={setCustomUpdateView}
+            locationId={selectedLocation}
+            employeeId={employeeId}
+          />
         </>
       );
     }
@@ -292,7 +300,11 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} getTechniciansData={getTechniciansData}/>
+                    <PractitionerServices
+                      technicianDetails={technicianDetails}
+                      selectedLocation={selectedLocation}
+                      getTechniciansData={getTechniciansData}
+                    />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <StandardAvaliablity locationId={1} employeeId={1} />
