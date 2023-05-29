@@ -91,7 +91,7 @@ export const getClientDetails = createAsyncThunk("getClientDetails", (id) => {
         "phoneNumberType": null,
         "status": null,
         "defaultLocation": "SOHO",
-        "birthDate": null,
+        "birthDate": "1998-05-29T06:23:26.083+00:00",
         "membershipData": null,
         "cardOnFile": [],
         "addressLine1": "New Yark street 1 ",
@@ -105,7 +105,7 @@ export const getClientDetails = createAsyncThunk("getClientDetails", (id) => {
 
 export const updateClientDetails = createAsyncThunk("updateClientDetails", (data) => {
   const id = data.id;
-  return apiCall({ url: `${CLIENT.getClientsData()}`, method: "PUT", data }).then((response) => response);
+  return apiCall({ url: `${CLIENT.updateClientData()}`, method: "PUT", data }).then((response) => response);
 });
 
 export const { registerUser, clearRegisterUser } = clientDetails.actions;

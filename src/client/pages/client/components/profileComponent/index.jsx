@@ -1,7 +1,6 @@
 import { Box, Button, Divider, Grid, IconButton, TextField, Typography } from "@mui/material";
 import { CONSTANTS, DATE_CONFIG, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { Controller, useForm } from "react-hook-form";
-
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,11 +20,13 @@ import { locales } from "@translations";
 import moment from "moment";
 import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
+import { getCachedUser } from "@config/msal-auth";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
+const createdBy = getCachedUser().username;
 
 export default function profile() {
   const { clientId } = useParams();
@@ -43,7 +44,6 @@ export default function profile() {
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
 
-  // console.log('personalDetails',personalDetails  );
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
       dispatch(masterList())
@@ -75,8 +75,8 @@ export default function profile() {
     email: personalDetails.email,
     alternateEmail: personalDetails.alternateEmail,
     dob:
-      moment(personalDetails.birthdate).format(DATE_CONFIG.DATE_FORMAT) ||
-      moment(personalDetails.dob).format(DATE_CONFIG.DATE_FORMAT),
+      moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT) ||
+      moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     addressLine1: personalDetails.addressLine1,
     city: personalDetails.city,
@@ -101,7 +101,7 @@ export default function profile() {
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
     payload.id = detailsData.id;
-    dispatch(updateClientDetails(payload))
+    dispatch(updateClientDetails(updatePayload))
       .unwrap()
       .then((response) => {
         setShowModal(!showModal);
@@ -241,13 +241,13 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].PHONE_NUMBER}
+                    label={locales[language].ALTERPHONE_NUMBER}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -263,7 +263,7 @@ export default function profile() {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
