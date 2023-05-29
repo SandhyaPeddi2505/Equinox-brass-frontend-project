@@ -50,9 +50,6 @@ const PractitionerServices = (props) => {
       employeeId: technicianDetails?.employeeId,
       location: selectedLocation,
       services: payload,
-      createdBy: "string",
-      createdOn: "2023-05-25T08:27:32.172Z",
-      modifiedOn: "2023-05-25T08:27:32.172Z",
       modifiedBy: "string"
     };
     dispatch(updateServices(finalPayload))
