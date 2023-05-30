@@ -114,42 +114,6 @@ export const preferences = createSlice({
 // NOTE: can remove this and use locations api directly later.
 // GET: locations, groupwise practitioners
 export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
-  // return {
-  //   status: "Success",
-  //   count: 1,
-  //   data: [
-  //     {
-  //       id: 1,
-  //       serviceGroupName: "Bodywork",
-  //       practitioners: [
-  //         { id: 1, name: "Martin", gender: "male" },
-  //         { id: 2, name: "Justin", gender: "male" },
-  //         { id: 3, name: "Jane", gender: "female" },
-  //         { id: 4, name: "Alexandra", gender: "female" },
-  //         { id: 5, name: "Olivia", gender: "female" }
-  //       ]
-  //     },
-  //     {
-  //       id: 2,
-  //       serviceGroupName: "Skincare",
-  //       practitioners: [
-  //         { id: 6, name: "Lois", gender: "male" },
-  //         { id: 7, name: "Bryan", gender: "male" },
-  //         { id: 8, name: "Vendy", gender: "female" }
-  //       ]
-  //     },
-  //     {
-  //       id: 3,
-  //       serviceGroupName: "Specialities",
-  //       practitioners: [
-  //         { id: 9, name: "Christine", gender: "female" },
-  //         { id: 10, name: "Xevier", gender: "male" },
-  //         { id: 11, name: "Andy", gender: "male" }
-  //       ]
-  //     }
-  //   ]
-  // };
-  console.log("this api")
   return apiCall({ url: CLIENT.groupwisePractitioners(), method: "GET", data }).then((re) => re);
 });
 
@@ -158,7 +122,6 @@ export const getPreferences = createAsyncThunk("getPreferences", (data) => {
 });
 
 export const addPreference = createAsyncThunk("addPreference", (data) => {
-  console.log({ url: CLIENT.addEditPreferences("add"), method: "POST", data });
   return apiCall({ url: CLIENT.addEditPreferences("add"), method: "POST", data }).then((re) => re);
 });
 
@@ -167,7 +130,6 @@ export const editPreference = createAsyncThunk("editPreference", (data) => {
 });
 
 export const deletePreference = createAsyncThunk("deletePreference", (data) => {
-  console.log("🖖 ~ file: preferences.slice.js:168 ~ deletePreference ~ data:", data);
   return apiCall({ url: CLIENT.deletePreferences(data), method: "DELETE" }).then((re) => re);
 });
 
