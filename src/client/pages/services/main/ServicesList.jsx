@@ -23,10 +23,10 @@ import { useSelector } from "react-redux";
 
 function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
 
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
-  console.log({ selectedService });
   const [values, setValues] = React.useState({
     searchService: ""
   });
