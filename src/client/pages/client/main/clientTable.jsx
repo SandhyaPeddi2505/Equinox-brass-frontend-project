@@ -1,14 +1,15 @@
 import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { lazy, useEffect, useState } from "react";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 
 import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
+import { useNavigate } from "react-router-dom";
 
 const defaultProps = {
   columns: [],
@@ -112,16 +113,13 @@ const ClientTable = (props) => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(true); // loading of data
   const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
-  const [totalPages, setTotalPages] = useState(clientDetailsList?.totalNumberOfPages); // coming from API
 
   useEffect(() => {
-    // const search = searchedValue || "*";
     setIsLoading(true);
     dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
         setsearchedValue("");
-        setTotalPages(resp.data.totalNumberOfPages);
         setCurrentPage(resp.data.currentPageNumber);
         setPaginationModel((prev) => ({
           ...prev,
@@ -131,6 +129,13 @@ const ClientTable = (props) => {
         setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
   }, []);
@@ -183,6 +188,13 @@ const ClientTable = (props) => {
         setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
   };
@@ -208,13 +220,19 @@ const ClientTable = (props) => {
         setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
     setPageSize(model.pageSize);
   };
 
   const searchValue = (event) => {
-    const search = event.target.value;
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
 
@@ -229,14 +247,30 @@ const ClientTable = (props) => {
         .then((resp) => {
           setFilteredList(resp);
         })
-        .catch((err) => {});
+        .catch((err) =>
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          )
+        );
     } else {
       dispatch(fetchClientList())
         .unwrap()
         .then((resp) => {
           setFilteredList(resp);
         })
-        .catch((err) => {});
+        .catch((err) =>
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          )
+        );
     }
   };
 
