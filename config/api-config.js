@@ -154,20 +154,19 @@ export const USERS = {
 
 export const CUSTOMAVAIABLITY = {
   customAvaiablityList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/customAvaiablity?locationId=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/customAvaiablity`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom/employee/${data.employeeId}/location/${data.locationId}`;
   },
   calanderNotesList: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/calendarData?locationId=${data.locationId}&month=${data.month}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom/${data.year}/${data.month}/employeeId/${data.employeeId}/locationId/${data.locationId}`;
   },
   create: () => {
-    return `${API_BASE_ENDPOINT}v1/employee-working-hours/customAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/customAvailability`;
   },
-  update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  update: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/customAvailability`;
   },
-  delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/customAvaiablity/${id}`;
+  delete: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/custom?availabilityId=${data.availabilityId}&employeeId=${data.employeeId}&locationId=${data.locationId}`;
   }
 };
 
@@ -314,13 +313,16 @@ export const SERVICEDETAILS = {
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/technicians`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employees`;
   },
-  getTechniciansDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/technicianDetails`;
+  getTechniciansDetails: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
   },
   getSelectedServices: () => {
-    return `${BASE_URI_LOCAL_TEST}/selectedService`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
+  },
+  updateTechnicianDetailsServices: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
   }
 };
 
@@ -347,7 +349,10 @@ export const CLIENT = {
   addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
-  getClientsData: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/clientDetails`;
+  getClientsData: (id) => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`;
+  },
+  updateClientData: () => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/update`;
   }
 };

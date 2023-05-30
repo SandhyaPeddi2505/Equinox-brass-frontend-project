@@ -10,6 +10,7 @@ function personalDetails(props) {
   const { personalDetails, enableEdit } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -29,7 +30,7 @@ function personalDetails(props) {
               {locales[language].PHONE_NUMBER}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.phone}
+              {personalDetails?.phoneNo}
             </Typography>
           </Box>
         </Grid>
@@ -69,7 +70,7 @@ function personalDetails(props) {
               {locales[language].DOB}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.birthdate ? moment(personalDetails?.birthdate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
+              {personalDetails?.birthDate ? moment(personalDetails?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
             </Typography>
           </Box>
         </Grid>
@@ -89,7 +90,7 @@ function personalDetails(props) {
               {locales[language].PERSONAL_ADDRESS}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {personalDetails?.personalAddress}
+              {personalDetails?.addressLine1}
             </Typography>
           </Box>
         </Grid>

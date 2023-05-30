@@ -14,6 +14,7 @@ import { timeSlots } from "@utils/countDownTimer";
 import { locales } from "@translations";
 import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
 import { styleData } from "../../../practitionerStyles";
+import moment from "moment";
 
 import DateCalendarNotes from "./dateCalendarNotes";
 
@@ -51,7 +52,6 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
       note: data?.note
     }
   });
-
   useEffect(() => {
     setDayOff(data?.isDayOff);
     setStartTime(data?.startTime);
@@ -81,16 +81,19 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           end: data.endTime
         };
     const payload = {
-      employeeId,
-      locationId,
-      avaiablity: {
-        id: data?.id,
-        fromDate: getDateTime(data.fromDate, true),
-        toDate: getDateTime(data.toDate, true),
-        isDayOff: data.isDayOff,
-        note: data.note,
-        timeSlots
-      }
+      customWorkingHours: [
+        {
+          workinghoursId: customUpdateView.data.id,
+          employeeId,
+          locationId,
+          effectiveStartDate: moment(data.fromDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
+          effectiveEndDate: moment(data.toDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
+          isDayOff: data.isDayOff,
+          startTime: timeSlots.start,
+          endTime: timeSlots.end,
+          note: data.note
+        }
+      ]
     };
     dispatch(updateAvaiablity(payload))
       .unwrap()
@@ -120,7 +123,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item xl={8} lg={6}>
+        <Grid item xl={6} lg={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -207,7 +210,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                             label={locales[language].START_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            sx={styleData.endTime}
+                            sx={styleData.startTime}
                           />
                         )}
                       />
@@ -249,29 +252,37 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>
-              <Button
-                sx={{
-                  color: (theme) => theme.palette.button.main,
-                  bgackgroundColor: (theme) => theme.palette.button.contrastText,
-                  border: 1,
-                  padding: "8px 28px",
-                  borderColor: (theme) => theme.palette.button.main,
-                  textTransform: "capitalize",
-                  mr: 1
-                }}
-                onClick={() => setCustomUpdateView({ viewState: false })}
-              >
-                {locales[language].CANCEL}
-              </Button>
-              <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
-                {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].UPDATED}
-              </Button>
+              {isLoading ? (
+                <Button sx={CommonStyleConstants().saveChangesButton}>
+                  <CircularProgress color="inherit" size={16} />
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    sx={{
+                      color: (theme) => theme.palette.button.main,
+                      bgackgroundColor: (theme) => theme.palette.button.contrastText,
+                      border: 1,
+                      padding: "8px 28px",
+                      borderColor: (theme) => theme.palette.button.main,
+                      textTransform: "capitalize",
+                      mr: 1
+                    }}
+                    onClick={() => setCustomUpdateView({ viewState: false })}
+                  >
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button sx={CommonStyleConstants().saveChangesButton} onClick={handleSubmit(onSubmit)}>
+                    {isLoading ? <CircularProgress color="inherit" size={16} /> : locales[language].UPDATED}
+                  </Button>
+                </>
+              )}
             </Box>
           </form>
         </Grid>
-        <Grid item xl={4} lg={6}>
-          <Paper variant="outlined" sx={styleData.calendarBaseStyle}>
-            <DateCalendarNotes locationId={1} />
+        <Grid item xl={6} lg={6}>
+          <Paper variant="outlined" sx={styleData.paperForDateCalender}>
+            <DateCalendarNotes locationId={1} employeeId={1} />
           </Paper>
         </Grid>
       </Grid>
