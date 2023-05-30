@@ -32,6 +32,7 @@ const SelectPractitionerPreference = ({
   formEditMode,
   preferredData
 }) => {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
@@ -48,7 +49,6 @@ const SelectPractitionerPreference = ({
         variant="scrollable"
         aria-label="visible arrows tabs example"
         sx={{
-          flexGrow: 1,
           maxWidth: { xs: 700, sm: 700, lg: "100%" },
           paddingTop: "0",
           paddingBottom: "0",
@@ -76,7 +76,7 @@ const SelectPractitionerPreference = ({
                 }
                 icon={
                   <Box sx={{ display: "flex" }}>
-                    <img src={icon.url} alt="no-icon" style={{ marginLeft: "15px" }} />
+                    {icon?.url && <img src={icon?.url} alt="no-icon" style={{ marginLeft: "15px" }} />}
                     <Typography
                       variant="body2"
                       sx={{ paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" }}
@@ -107,7 +107,7 @@ const SelectPractitionerPreference = ({
 
   // AT PAGE LOAD SET FIRST GROUP ID AS CURRENT SELECTED GROUP ID
   useEffect(() => {
-    setCurrentGroupID(groupwisePractitioners && groupwisePractitioners[0].id);
+    setCurrentGroupID(groupwisePractitioners.length && groupwisePractitioners[0]?.id);
   }, [groupwisePractitioners]);
 
   // SET CURRENT GROUP DATA TO LOOP THROUGH
@@ -213,8 +213,8 @@ const SelectPractitionerPreference = ({
         <FormControlLabel
           sx={ClientStyles().anyPractitioner}
           control={<Checkbox onChange={handleAnyPractCheck} sx={ClientStyles().checkBoxStyle} />}
-          value={`any_pract_${currentGroupID}`}
-          checked={`any_pract_${currentGroupID}` == getCurrentSelectedPract()}
+          value="ANY"
+          checked={getCurrentSelectedPract() === "ANY"}
           label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
         />
       </FormGroup>
@@ -232,19 +232,19 @@ const SelectPractitionerPreference = ({
             sx={ClientStyles().preferenceRadioLabel}
           >
             <FormControlLabel
-              value="any_pract_male"
+              value="ANY_MALE"
               control={<Radio sx={ClientStyles().radioButtonStyle} />}
               label={locales[language].ANY}
             />
             {currentGroupData &&
               currentGroupData.practitioners?.map((pract) => {
                 return (
-                  pract.gender === "male" && (
+                  pract.gender.toLowerCase() === "male" && (
                     <FormControlLabel
                       key={pract.id}
                       value={pract.id}
                       control={<Radio sx={ClientStyles().radioButtonStyle} />}
-                      label={pract.name}
+                      label={`${pract.firstName} ${pract.lastName}`}
                     />
                   )
                 );
@@ -263,19 +263,19 @@ const SelectPractitionerPreference = ({
             sx={ClientStyles().preferenceRadioLabel}
           >
             <FormControlLabel
-              value="any_pract_female"
+              value="ANY_FEMALE"
               control={<Radio sx={ClientStyles().radioButtonStyle} />}
               label={locales[language].ANY}
             />
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender === "female" && (
+                  pract.gender.toLowerCase() === "female" && (
                     <FormControlLabel
                       key={pract.id}
                       value={pract.id}
                       control={<Radio sx={ClientStyles().radioButtonStyle} />}
-                      label={pract.name}
+                      label={`${pract.firstName} ${pract.lastName}`}
                     />
                   )
                 );

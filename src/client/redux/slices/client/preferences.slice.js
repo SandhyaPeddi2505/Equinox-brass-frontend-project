@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
 import { CLIENT } from "@config/api-config";
+import { ConstructionOutlined } from "@mui/icons-material";
 
 const initialState = {
   getPreferences: { loading: false, error: "", success: "", data: [] },
@@ -113,7 +114,7 @@ export const preferences = createSlice({
 // NOTE: can remove this and use locations api directly later.
 // GET: locations, groupwise practitioners
 export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
-  return apiCall({ url: CLIENT.preferences(), method: "GET", data }).then((re) => re);
+  return apiCall({ url: CLIENT.groupwisePractitioners(), method: "GET", data }).then((re) => re);
 });
 
 export const getPreferences = createAsyncThunk("getPreferences", (data) => {
@@ -128,8 +129,8 @@ export const editPreference = createAsyncThunk("editPreference", (data) => {
   return apiCall({ url: CLIENT.addEditPreferences("edit"), method: "POST", data }).then((re) => re);
 });
 
-export const deletePreference = createAsyncThunk("deletePreference", (prefID) => {
-  return apiCall({ url: CLIENT.preferences(prefID), method: "DELETE" }).then((re) => re);
+export const deletePreference = createAsyncThunk("deletePreference", (data) => {
+  return apiCall({ url: CLIENT.deletePreferences(data), method: "DELETE" }).then((re) => re);
 });
 
 export default preferences.reducer;

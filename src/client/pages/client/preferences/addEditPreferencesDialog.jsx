@@ -3,6 +3,7 @@ import "../index.scss";
 import { Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
@@ -15,37 +16,56 @@ import dialogStyle from "../ClientStyleConstants";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import { current } from "@reduxjs/toolkit";
+import { getCachedUser } from "@config/msal-auth";
 
-const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
+const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, setRefreshList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
-  const [formInputs, setFormInputs] = useState([]);
+  const [allLocations, setAllLocations] = useState([]);
+  const [groupwisePractitioners, setGroupwisePractitioners] = useState([]);
   const [formSelected, setFormSelected] = useState({ location: "", practitioners: [] });
   const [operationDialog, setOperationDialog] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
+    dispatch(masterLocationList())
+      .unwrap()
+      .then((resp) => {
+        setAllLocations(resp.data);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+
     dispatch(getPrefFormData())
       .unwrap()
       .then((resp) => {
-        setFormInputs(resp);
+        setGroupwisePractitioners(resp.data);
       });
   }, []);
 
   useEffect(() => {
     if (formEditMode) {
-      const locationObj = _find(formInputs?.allLocations, { id: clientPrefData?.locationID });
+      const locationObj = _find(allLocations, { id: clientPrefData?.locationID });
       setFormSelected({
-        location: locationObj ? locationObj.locationName : "",
+        location: locationObj ? locationObj.name : "",
         practitioners: clientPrefData.practitioners
       });
     }
-  }, [formInputs, formEditMode]);
+  }, [allLocations, formEditMode]);
 
-  const handleSetOperationDialog = (m, msgStr) => {
+  const handleSetOperationDialog = () => {
     const msg = formEditMode ? locales[language].UPDATED : locales[language].ADDED;
 
     setOperationDialog({
@@ -61,16 +81,20 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     });
   };
 
-  const handleSubmitPreference = () => {
+  const handleSubmitPreference = (proceed) => {
     let msgStr = "";
-
-    if (!formSelected.location) {
+    if (currentStep === 0 && !formSelected.location) {
       msgStr = locales[language].LOCATION;
+    } else {
+      if (currentStep === 0 && formSelected.location) {
+        typeof proceed === "function" && proceed();
+        return false;
+      } else if (currentStep === 1 && !formSelected.practitioners.length) {
+        msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER;
+      }
     }
-    if (!formSelected.practitioners.length) {
-      msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER;
-    }
-    if (!formSelected.practitioners.length) {
+
+    if (msgStr !== "") {
       dispatch(
         showSnackBar({
           open: true,
@@ -78,16 +102,45 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           type: "error"
         })
       );
-
-      return;
+      return false;
     }
 
-    dispatch(formEditMode ? editPreference(formSelected) : addPreference(formSelected))
-      .unwrap()
-      .then((resp) => handleSetOperationDialog())
-      .catch((err) => handleSetOperationDialog(err));
+    setLoading(true);
 
-    handleClose();
+    formSelected.createdBy = getCachedUser().username;
+    const postPayload = formSelected?.practitioners.map((item) => {
+      return {
+        groupId: item.groupID,
+        pracitioner: item.practitionerID,
+        locationId: formSelected?.locationID ? formSelected?.locationID : clientPrefData?.locationID,
+        clientId: 1,
+        isActive: true,
+        createdBy: formSelected.createdBy,
+        clientPreferenceId: item.clientPreferenceId
+      };
+    });
+
+    if (!formEditMode) delete postPayload.clientPreferenceId;
+
+    dispatch(formEditMode ? editPreference(postPayload) : addPreference(postPayload))
+      .unwrap()
+      .then((resp) => {
+        setRefreshList(true);
+        handleClose();
+        handleSetOperationDialog();
+        setLoading(false);
+      })
+      .catch((err) => {
+        setRefreshList(true);
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   const stepDefinations = [
@@ -96,7 +149,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       caption: locales[language].SELECT.concat(" ", locales[language].LOCATION),
       renderComponent: (
         <AddLocationPreference
-          locations={formInputs?.allLocations}
+          locations={allLocations}
           setFormSelected={setFormSelected}
           formSelected={formSelected}
           setLoading={setLoading}
@@ -110,7 +163,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       caption: locales[language].SELECT.concat(" ", locales[language].PRACTITIONER),
       renderComponent: (
         <SelectPractitionerPreference
-          groupwisePractitioners={formInputs?.groupwisePractitioners}
+          groupwisePractitioners={groupwisePractitioners}
           setFormSelected={setFormSelected}
           formSelected={formSelected}
           formEditMode={formEditMode}
@@ -133,10 +186,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           <Stepper
             stepDefinations={stepDefinations}
             handleClose={handleClose}
-            savePersonalDetails={{}}
             submitButtonText={locales[language].SAVE}
             submitButtonCallBack={handleSubmitPreference}
             showBackButton={true}
+            setCurrentStepInParent={setCurrentStep}
+            isLoading={isLoading}
           />
         </Container>
       </Dialog>
