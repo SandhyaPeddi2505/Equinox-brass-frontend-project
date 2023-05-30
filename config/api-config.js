@@ -280,9 +280,10 @@ export const MASTER = {
   }
 };
 export const CLIENTLISTDETAILS = {
-  fetchClientList: (data) => {
-    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/0/10`; //Search
-    else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; //initial loading it call
+  fetchClientList: (paginationData) => {
+    if (paginationData)
+      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`; // Search
+    else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;

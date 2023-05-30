@@ -3,7 +3,7 @@ import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { lazy, useEffect, useState } from "react";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
@@ -107,20 +107,19 @@ const ClientTable = (props) => {
   const [paginationModelData, setPaginationModel] = useState({
     page: clientDetailsList?.currentPageNumber,
     pageSize: clientDetailsList?.pageSize
-  }); //coming from API
+  }); // coming from API
   const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(true); // loading of data
-  const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); //Always one coming from api
+  const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
   const [totalPages, setTotalPages] = useState(clientDetailsList?.totalNumberOfPages); // coming from API
 
   useEffect(() => {
-    const search = searchedValue ? searchedValue : "*";
-
+    // const search = searchedValue || "*";
+    setIsLoading(true);
     dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
-        setIsLoading(false);
         setsearchedValue("");
         setTotalPages(resp.data.totalNumberOfPages);
         setCurrentPage(resp.data.currentPageNumber);
@@ -129,6 +128,7 @@ const ClientTable = (props) => {
           page: resp.data.currentPageNumber,
           pageSize: resp.data.pageSize
         }));
+        setIsLoading(false);
       })
       .catch((err) => {
         setIsLoading(false);
@@ -157,9 +157,9 @@ const ClientTable = (props) => {
   const dispatch = useDispatch();
 
   const clientTableList = () => {
-    if (filteredList?.length > 0) {
-      return filteredList || "";
-    } else if (searchedValue !== "" && filteredList?.length < 1) {
+    if (filteredList?.data.length > 0) {
+      return filteredList.data;
+    } else if (searchedValue !== "" && filteredList?.data.length < 1) {
       return [];
     } else {
       return clientDetailsList?.filteredClient || "";
@@ -173,11 +173,11 @@ const ClientTable = (props) => {
   const navigate = useNavigate();
 
   const handlePaginationChange = (event, value) => {
-    const search = searchValue ? searchValue : "*";
+    const search = searchValue || "*";
     const currentPage = value;
     setCurrentPage(value);
     setIsLoading(true);
-    dispatch(fetchPaginationClientList(paginationData)) //initial API Render
+    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -189,7 +189,7 @@ const ClientTable = (props) => {
 
   const onPageChange = (model) => {
     const paginationData = {
-      searchData: searchedValue ? searchedValue : "*",
+      searchData: searchedValue || "*",
       pageSize: model.pageSize,
       currentPage: model.page
     };
@@ -198,11 +198,11 @@ const ClientTable = (props) => {
     setIsLoading(true);
     setPaginationModel((prev) => ({
       ...prev,
-      pageSize: model.pageSize, //total num of data
+      pageSize: model.pageSize, // total num of data
       page: model.page // current page
     }));
 
-    dispatch(fetchPaginationClientList(paginationData)) //initial API Render
+    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -210,7 +210,7 @@ const ClientTable = (props) => {
       .catch((err) => {
         setIsLoading(false);
       });
-    setPageSize(model);
+    setPageSize(model.pageSize);
   };
 
   const searchValue = (event) => {
@@ -218,8 +218,13 @@ const ClientTable = (props) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
 
-    if (searchVal.length > 3) {
-      dispatch(fetchSearchClientList(searchVal))
+    const paginationData = {
+      searchData: searchVal || "*",
+      pageSize: pageSize || 10,
+      currentPage
+    };
+    if (searchVal.length > 0) {
+      dispatch(fetchSearchClientList(paginationData))
         .unwrap()
         .then((resp) => {
           setFilteredList(resp);
@@ -232,10 +237,6 @@ const ClientTable = (props) => {
           setFilteredList(resp);
         })
         .catch((err) => {});
-    }
-    if (searchVal === "") {
-      setFilteredList(clientDetailsList);
-      return;
     }
   };
 
@@ -260,12 +261,12 @@ const ClientTable = (props) => {
             rows={clientTableList()}
             columns={columnsData}
             loading={isLoading}
-            pageSizeOptions={rowsPerPageOptions} //option for page size
-            rowCount={clientDetailsList?.totalNoOfElements} //total no of data //api
+            pageSizeOptions={rowsPerPageOptions} // option for page size
+            rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}
-            paginationModel={paginationModelData} //intial page 0 and page size 5 coming from api
+            paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
             autoHeight={autoHeight}
             initialState={{
               sorting: {
