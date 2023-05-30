@@ -36,17 +36,17 @@ export const customAvaiablitySlice = createSlice({
     });
     builder.addCase(customAvaiablityList.fulfilled, (state, action) => {
       state.loading = false;
-      state.success = "success";
-      const data = map(action.payload[0].avaiablity, (value, key) => {
-        const days = getDateTime(value.fromDate, false) + "-" + getDateTime(value.toDate, false);
+      state.success = action.payload.successFlag;
+      const data = map(action?.payload?.empCustomWorkingHours, (value, key) => {
+        const days = getDateTime(value.effectiveStartDate, false) + "-" + getDateTime(value.effectiveEndDate, false);
         return {
-          id: value.id,
-          fromDate: getDateTime(value.fromDate, true),
-          toDate: getDateTime(value.toDate, true),
-          isDayOff: value.isDayOff,
+          id: value.workinghoursId,
+          fromDate: getDateTime(value.effectiveStartDate, true),
+          toDate: getDateTime(value.effectiveEndDate, true),
+          isDayOff: value?.isDayOff,
           days,
-          startTime: value.timeSlots.start,
-          endTime: value.timeSlots.end,
+          startTime: value.startTime,
+          endTime: value.endTime,
           note: value.note
         };
       });
@@ -140,21 +140,19 @@ export const createAvaiablity = createAsyncThunk("createAvaiablity", (data) => {
 });
 
 export const updateAvaiablity = createAsyncThunk("updateAvaiablity", (data) => {
-  return apiCall({ url: CUSTOMAVAIABLITY.update(data.avaiablity.id), method: "PUT", data }).then((response) => {
+  return apiCall({ url: CUSTOMAVAIABLITY.update(), method: "POST", data }).then((response) => {
     return response;
   });
 });
 
-export const deleteAvaiablity = createAsyncThunk("deleteAvaiablity", (id) => {
-  return apiCall({ url: CUSTOMAVAIABLITY.delete(id), method: "DELETE" }).then((response) => {
+export const deleteAvaiablity = createAsyncThunk("deleteAvaiablity", (data) => {
+  return apiCall({ url: CUSTOMAVAIABLITY.delete(data), method: "DELETE" }).then((response) => {
     return response;
   });
 });
 
 export const customAvaiablityList = createAsyncThunk("customAvaiablityList", (data) => {
-  return apiCall({ url: CUSTOMAVAIABLITY.customAvaiablityList(data.locationId), method: "GET" }).then(
-    (response) => response
-  );
+  return apiCall({ url: CUSTOMAVAIABLITY.customAvaiablityList(data), method: "GET" }).then((response) => response);
 });
 
 export const calanderNotesList = createAsyncThunk("calanderNotesList", (data) => {

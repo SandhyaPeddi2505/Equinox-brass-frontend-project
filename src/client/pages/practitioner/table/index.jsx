@@ -39,7 +39,8 @@ const defaultProps = {
   filters: false,
   title: "",
   toggleTitle: true,
-  hideFooter: false,
+  hideFooter: true,
+  hideFooterPagination: true,
   emptyData: "No Data Found",
   hiddenColumnData: {},
   rowClickAction: () => {}
@@ -60,6 +61,7 @@ const PractitionerGridTable = (props) => {
     toggleTitle,
     hiddenColumnData,
     hideFooter,
+    hideFooterPagination,
     rowClickAction
   } = props;
   const [pageSize, setPageSize] = useState(paginationModel);
@@ -87,29 +89,7 @@ const PractitionerGridTable = (props) => {
   const [columnVisibilityModel, setColumnVisibilityModel] = React.useState(hiddenColumnData);
   const handleSearchValue = (event) => {};
   const handleRowClick = (e) => {
-    rowClickAction(e?.row?.employeeId);
-    //API call on this 
-    dispatch(getTechnicianDetails(e?.row?.employeeId))
-    .unwrap()
-    .then((resp) => {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].SUCCESSFULLY,
-          type: "success"
-        })
-      );
-    
-    })
-    .catch((err) => {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: locales[language].LOCATION_ERROR_MESSAGE,
-          type: "error"
-        })
-      );
-    });
+    rowClickAction(e?.row);
   };
   return (
     <>
@@ -120,7 +100,7 @@ const PractitionerGridTable = (props) => {
           pageSize={9}
           rowsPerPageOptions={[10]}
           sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "0" }}
-          getRowId={(row) => row.employeeId}
+          getRowId={(row) => (row.employeeId ? row.employeeId : row.id)}
           onPaginationModelChange={(model) => setPageSize(model)}
           pageSizeOptions={rowsPerPageOptions}
           paginationModel={pageSize}
@@ -133,8 +113,8 @@ const PractitionerGridTable = (props) => {
           slots={{
             toolbar: Toolbar
           }}
-          hideFooter={false}
-          hideFooterPagination={false}
+          hideFooter={hideFooter}
+          hideFooterPagination={hideFooterPagination}
           disableRowSelectionOnClick
           onCellClick={handleRowClick}
           columnVisibilityModel={columnVisibilityModel}

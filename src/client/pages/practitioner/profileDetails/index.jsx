@@ -136,7 +136,6 @@ const PractitionerEdit = () => {
             locationId={selectedLocation}
             employeeId={employeeId}
           />
-          ;
         </>
       );
     }
@@ -301,7 +300,11 @@ const PractitionerEdit = () => {
                     </Tabs>
                   </Box>
                   <TabPanel value={tab} index={0}>
-                    <PractitionerServices technicianDetails={technicianDetails} selectedLocation={selectedLocation} getTechniciansData={getTechniciansData}/>
+                    <PractitionerServices
+                      technicianDetails={technicianDetails}
+                      selectedLocation={selectedLocation}
+                      getTechniciansData={getTechniciansData}
+                    />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
                     <StandardAvaliablity locationId={1} employeeId={1} />

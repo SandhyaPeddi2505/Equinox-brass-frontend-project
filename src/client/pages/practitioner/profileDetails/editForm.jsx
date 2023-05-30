@@ -47,8 +47,6 @@ const details = (props) => {
       email: data?.email,
       gender: data?.gender,
       dob: technicianDetails?.dob,
-      locations: technicianDetails?.locations,
-      addressList: technicianDetails?.addressList,
       phoneList: [
         {
           phoneId: technicianDetails?.phoneList[0]?.phoneId,
