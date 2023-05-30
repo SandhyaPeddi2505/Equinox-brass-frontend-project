@@ -18,6 +18,8 @@ import dashboardIcon from "@assets/images/svg/dashboard-icon-grey.svg";
 import schedulerIcon from "@assets/images/svg/scheduler-icon-grey.svg";
 import servicesIcon from "@assets/images/svg/services-icon-grey.svg";
 import equipmentIcon from "@assets/images/svg/equipment-icon-grey.svg";
+import adminIconGrey from "@assets/images/svg/admin-icon-grey.svg";
+import downArrow from "@assets/images/svg/down-arrow.svg";
 import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import dtLogo from "@assets/images/dt-gradient-logo.png";
@@ -124,7 +126,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         <List>
           <ListItem sx={{ justifyContent: "center" }}>
             <Box sx={{ maxWidth: { xs: "14rem", md: "18rem" } }}>
-              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "36px", width: "44px", marginBottom: "36px" }} />
+              <img src={dtLogo} alt="logo-icon" style={{ marginTop: "18px", width: "44px", marginBottom: "0" }} />
             </Box>
           </ListItem>
         </List>
@@ -159,6 +161,8 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
           <ListItem sx={{ p: 0 }}>
             <Box
               sx={{
+                justifyContent: "center",
+                width: "149px",
                 bgcolor: open ? "rgba(255, 255, 255, 1)" : null,
                 pb: open ? 2 : 0
               }}
@@ -167,20 +171,24 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                 alignItems="flex-start"
                 onClick={() => setOpen(!open)}
                 sx={{
-                  px: 3,
-                  pt: 2.5,
-                  pb: open ? 0 : 2.5,
+                  paddingTop: "26px",
+                  paddingBottom: open ? "0" : "26px",
                   "&:hover, &:focus": { "& svg": { opacity: open ? 1 : 0 } }
                 }}
               >
                 <ListItemText
-                  primary="Admin"
+                  primary={
+                    <>
+                      <img src={adminIconGrey} />
+                    </>
+                  }
                   primaryTypographyProps={{
                     fontSize: 15,
                     fontWeight: "medium",
                     lineHeight: "20px",
                     mb: "2px",
-                    color: "#000"
+                    color: "#000",
+                    textAlign: "center"
                   }}
                   // secondary="Authentication, Firestore Database, Realtime Database, Storage, Hosting, Functions, and Machine Learning"
                   // secondaryTypographyProps={{
@@ -191,33 +199,28 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                   // }}
                   sx={{ my: 0 }}
                 />
-                <KeyboardArrowDown
-                  sx={{
+                <img
+                  src={downArrow}
+                  style={{
                     mr: -1,
-                    opacity: 0,
                     transform: open ? "rotate(-180deg)" : "rotate(0)",
-                    transition: "0.2s"
+                    transition: "0.2s",
+                    marginTop: "10px"
                   }}
                 />
+                {/* <KeyboardArrowDown /> */}
               </ListItemButton>
               {open &&
                 data.map((item) => (
                   <ListItemButton key={item.label} sx={{ py: 0, minHeight: 32, color: "#737485" }}>
-                    <ListItemIcon sx={{ color: "inherit" }}>{item.icon}</ListItemIcon>
+                    <ListItemIcon sx={{ color: "inherit", minWidth: "32px" }}>{item.icon}</ListItemIcon>
                     <ListItemText
                       primary={item.label}
                       primaryTypographyProps={{ fontSize: 14, fontWeight: "medium" }}
                     />
-                    d
                   </ListItemButton>
                 ))}
             </Box>
-          </ListItem>
-
-          <ListItem sx={{ p: 0 }}>
-            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
-              <img src={equipmentIcon} alt="equipment-icon" width="24" height="24" />
-            </ListItemButton>
           </ListItem>
         </List>
         <Toolbar />
