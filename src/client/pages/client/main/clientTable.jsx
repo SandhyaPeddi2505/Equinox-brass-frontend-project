@@ -1,19 +1,20 @@
 import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { lazy, useEffect, useState } from "react";
-import { fetchClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
+import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
 
 import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
+import { useNavigate } from "react-router-dom";
 
 const defaultProps = {
   columns: [],
   rows: [],
-  id: "id",
+  id: "clientId",
   paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
@@ -101,39 +102,40 @@ const ClientTable = (props) => {
   ];
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
-  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data);
+  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
 
-  const [filteredList, setFilteredList] = useState(clientDetailsList);
+  const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
   const [paginationModelData, setPaginationModel] = useState({
-    page: 0,
-    pageSize: 10
-  }); //coming from API
+    page: clientDetailsList?.currentPageNumber,
+    pageSize: clientDetailsList?.pageSize
+  }); // coming from API
   const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(true); // loading of data
-  const [currentPage, setCurrentPage] = useState(1); //Always one coming from api
-  const [totalPages, setTotalPages] = useState(8); // coming from API
+  const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
 
   useEffect(() => {
-    const search = searchedValue ? searchedValue : "*";
-
-    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
+    setIsLoading(true);
     dispatch(fetchClientList())
       .unwrap()
       .then((resp) => {
-        setIsLoading(false);
         setsearchedValue("");
-        // setTotalPages(resp.totalNumberOfPages)
-        // setCurrentPage(resp.currentPage)
-        // setPaginationModel((prev) => (
-        //   {
-        //     ...prev,
-        //     page:resp.currentPage,
-        //     pageSize: resp.pageSize
-        //   }
-        // ));
+        setCurrentPage(resp.data.currentPageNumber);
+        setPaginationModel((prev) => ({
+          ...prev,
+          page: resp.data.currentPageNumber,
+          pageSize: resp.data.pageSize
+        }));
+        setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
   }, []);
@@ -160,12 +162,12 @@ const ClientTable = (props) => {
   const dispatch = useDispatch();
 
   const clientTableList = () => {
-    if (filteredList?.length > 0) {
-      return filteredList || "";
-    } else if (searchedValue !== "" && filteredList?.length < 1) {
+    if (filteredList?.data.length > 0) {
+      return filteredList.data;
+    } else if (searchedValue !== "" && filteredList?.data.length < 1) {
       return [];
     } else {
-      return clientDetailsList || "";
+      return clientDetailsList?.filteredClient || "";
     }
   };
 
@@ -176,68 +178,99 @@ const ClientTable = (props) => {
   const navigate = useNavigate();
 
   const handlePaginationChange = (event, value) => {
-    const search = searchValue ? searchValue : "*";
+    const search = searchValue || "*";
     const currentPage = value;
     setCurrentPage(value);
     setIsLoading(true);
-    //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
-    dispatch(fetchClientList())
+    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
   };
 
   const onPageChange = (model) => {
-    const search = searchValue ? searchValue : "*";
-    const pageSize = model.pageSize;
-    const currentPage = model.page;
+    const paginationData = {
+      searchData: searchedValue || "*",
+      pageSize: model.pageSize,
+      currentPage: model.page
+    };
+
     setCurrentPage(model.page);
     setIsLoading(true);
     setPaginationModel((prev) => ({
       ...prev,
-      pageSize: model.pageSize, //total num of data
+      pageSize: model.pageSize, // total num of data
       page: model.page // current page
     }));
 
-    // dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
-    dispatch(fetchClientList())
+    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
       })
       .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
-    setPageSize(model);
+    setPageSize(model.pageSize);
   };
 
   const searchValue = (event) => {
-    const search = event.target.value;
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
-    if (searchVal.length > 3) {
-      //  dispatch(fetchPaginationClientList(currentPage, search, pageSize)) initial API Render
-      dispatch(fetchSearchClientList(searchVal))
+
+    const paginationData = {
+      searchData: searchVal || "*",
+      pageSize: pageSize || 10,
+      currentPage
+    };
+    if (searchVal.length > 0) {
+      dispatch(fetchSearchClientList(paginationData))
         .unwrap()
         .then((resp) => {
           setFilteredList(resp);
         })
-        .catch((err) => {});
+        .catch((err) =>
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          )
+        );
     } else {
       dispatch(fetchClientList())
         .unwrap()
         .then((resp) => {
           setFilteredList(resp);
         })
-        .catch((err) => {});
-    }
-    if (searchVal === "") {
-      setFilteredList(clientDetailsList);
-      return;
+        .catch((err) =>
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          )
+        );
     }
   };
 
@@ -262,12 +295,12 @@ const ClientTable = (props) => {
             rows={clientTableList()}
             columns={columnsData}
             loading={isLoading}
-            pageSizeOptions={rowsPerPageOptions} //option for page size
-            // rowCount={90}//total no of data //api
+            pageSizeOptions={rowsPerPageOptions} // option for page size
+            rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}
-            paginationModel={paginationModelData} //intial page 0 and page size 5 coming from api
+            paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
             autoHeight={autoHeight}
             initialState={{
               sorting: {

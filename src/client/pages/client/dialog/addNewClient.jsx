@@ -159,7 +159,8 @@ function SimpleDialog(props) {
       countryId,
       stateId,
       zip: data.Zip,
-      createdBy
+      createdBy,
+      isActive: true
     };
 
     dispatch(addNewClient(AddNewClientObj))
@@ -175,7 +176,14 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch(() => {
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         reset();
         handleClose();
       });
