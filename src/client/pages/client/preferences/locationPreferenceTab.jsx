@@ -36,7 +36,6 @@ const AddLocationPreference = ({
           id="disabled-options-demo"
           freeSolo
           value={{ name: preferredLocationName }}
-          // value={ 1 }
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.name}

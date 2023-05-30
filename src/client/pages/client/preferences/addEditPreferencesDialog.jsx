@@ -112,7 +112,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, set
       return {
         groupId: item.groupID,
         pracitioner: item.practitionerID,
-        // locationId: formSelected?.locationID,
         locationId: formSelected?.locationID ? formSelected?.locationID : clientPrefData?.locationID,
         clientId: 1,
         isActive: true,

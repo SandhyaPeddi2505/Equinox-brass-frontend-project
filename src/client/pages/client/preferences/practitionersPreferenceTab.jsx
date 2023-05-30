@@ -32,11 +32,7 @@ const SelectPractitionerPreference = ({
   formEditMode,
   preferredData
 }) => {
-  console.log(
-    "🖖 ~ file: practitionersPreferenceTab.jsx:35 ~ groupwisePractitioners:",
-    groupwisePractitioners,
-    preferredData
-  );
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
@@ -217,9 +213,7 @@ const SelectPractitionerPreference = ({
         <FormControlLabel
           sx={ClientStyles().anyPractitioner}
           control={<Checkbox onChange={handleAnyPractCheck} sx={ClientStyles().checkBoxStyle} />}
-          // value={`any_${currentGroupID}`}
           value="ANY"
-          // checked={`any_${currentGroupID}` == getCurrentSelectedPract()}
           checked={getCurrentSelectedPract() === "ANY"}
           label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
         />

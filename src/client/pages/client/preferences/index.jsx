@@ -42,7 +42,6 @@ export default function Preferences() {
     setPrefDialogState(true);
 
     const clientPref = _find(preferencesList, { locationId: prefID });
-    console.log("🖖 ~ file: index.jsx:52 ~ handleEditPreferences ~ clientPref:", clientPref);
 
     const practitioners = clientPref?.preferences.map((item) => {
       return {
@@ -53,7 +52,7 @@ export default function Preferences() {
     });
 
     setClientPrefData({ locationID: prefID, practitioners });
-    console.log("🖖 ~ file: index.jsx:53 ~ handleEditPreferences ~ clientPrefData:", prefID, practitioners);
+
   };
 
   useEffect(() => {
@@ -61,7 +60,6 @@ export default function Preferences() {
       dispatch(getPreferences())
         .unwrap()
         .then((resp) => {
-          console.log("🖖 ~ file: index.jsx:64 ~ .then ~ resp:", resp);
           setPreferencesList(resp.data);
         });
 
@@ -145,7 +143,6 @@ export default function Preferences() {
                         <img
                           src={EditAction}
                           onClick={() => {
-                            console.log("preference", preference);
                             handleEditPreferences(preference.locationId);
                           }}
                           style={{ marginRight: "16px" }}
