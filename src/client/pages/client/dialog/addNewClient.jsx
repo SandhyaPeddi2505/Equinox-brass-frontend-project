@@ -176,7 +176,14 @@ function SimpleDialog(props) {
         setOpenSuccessDialog(true);
         handleClose();
       })
-      .catch(() => {
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
         reset();
         handleClose();
       });
