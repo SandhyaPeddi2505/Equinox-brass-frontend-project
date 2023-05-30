@@ -9,12 +9,13 @@ import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import ServiceStyles from "./ServicesStyleConstants";
 import { getCachedUser } from "@config/msal-auth.js";
+import TextFieldInput from "@components/textField";
 
 const ServiceProfile = ({
   Profile,
   ServiceType,
   selectedGroupName,
-  EditMode,
+  EditModeAttr,
   formRef,
   selectedGroupId,
   serviceGroupData,
@@ -24,7 +25,8 @@ const ServiceProfile = ({
   const { language } = globalReducer;
 
   const [groupId, setGroupId] = useState(selectedGroupId);
-  const [selectedServiceType, setSelectedServiceType] = useState(ServiceType);
+  const [selectedServiceType, setSelectedServiceType] = useState();
+  const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [addOnsVal, setAddOnsVal] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -33,24 +35,27 @@ const ServiceProfile = ({
     if (selectedGroupId) {
       setGroupId(selectedGroupId);
     }
-  }, [selectedGroupId]);
+
+    setSelectedServiceType(ServiceType?.toUpperCase());
+
+    if (Profile?.isPricingByLocation !== undefined) setSelectedPricingByLoc(Profile?.isPricingByLocation);
+  }, [selectedGroupId, ServiceType, Profile]);
 
   const { register, control, handleSubmit } = useForm({
-    initialValues: {
-      name: "",
-      serviceGroupId: 0,
-      description: "",
-      serviceType: "regular",
-      basePrice: 0,
-      eventCode: "",
-      isPricingByLocation: null,
-      duration: 0,
-      prepTime: 0,
-      cleanupTime: 0,
-      instructions: "",
-      locationDefault: null,
-      addOns: null,
-      complementaryServices: null
+    values: {
+      id: Profile?.id,
+      name: Profile?.name,
+      description: Profile?.description,
+      isActive: true,
+      orgClientId: Profile?.orgClientId,
+      eventServiceType: selectedServiceType,
+
+      basePrice: Profile?.basePrice,
+      eventCode: Profile?.eventCode,
+      duration: Profile?.duration,
+      prepTime: Profile?.prepTime,
+      cleanupTime: Profile?.cleanupTime,
+      instructions: Profile?.instructions
     }
   });
 
@@ -84,12 +89,12 @@ const ServiceProfile = ({
     const renderItemById = (id) => {
       switch (id) {
         case "serviceGroup":
-          return groupDropdown();
+          return groupDropdown1();
         case "serviceType":
           return (
             <FormControlLabel
               fullWidth
-              control={<Checkbox checked={value} />}
+              control={<Checkbox checked={value} onChange={() => handleChecked(1)} />}
               label={locales[language].ADDON_SERVICES}
             />
           );
@@ -97,7 +102,7 @@ const ServiceProfile = ({
           return (
             <FormControlLabel
               fullWidth
-              control={<Checkbox checked={value} />}
+              control={<Checkbox checked={value} onChange={() => handleChecked(2)} />}
               label={locales[language].PRICING_BY_LOCATION}
             />
           );
@@ -118,13 +123,12 @@ const ServiceProfile = ({
 
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
-    obj.name = Profile?.name;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
     obj.basePrice = parseInt(obj.basePrice);
-    obj.cleanupTime = parseInt(obj.cleanupTime);
-    obj.duration = parseInt(obj.duration);
     obj.prepTime = parseInt(obj.prepTime);
+
+    obj.isPricingByLocation = selectedPricingByLoc;
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -137,8 +141,9 @@ const ServiceProfile = ({
             type: "success"
           })
         );
-        dispatch(getServiceDetailsById());
+        dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
+        EditModeAttr.fn(false);
       })
       .catch((err) => {
         dispatch(
@@ -148,12 +153,13 @@ const ServiceProfile = ({
             type: "error"
           })
         );
-        dispatch(getServiceDetailsById());
+        dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
+        EditModeAttr.fn(false);
       });
   };
 
-  const groupDropdown = () => {
+  const groupDropdown1 = () => {
     const handleChange = (event) => {
       setGroupId(event.target.value);
     };
@@ -169,16 +175,57 @@ const ServiceProfile = ({
               labelId="serviceGroupId-helper-label"
               value={groupId}
               label={locales[language].SERVICE_GROUP}
-              onChange={(value) => {
-                onChange(value);
-                handleChange(value);
+              onChange={(e) => {
+                setGroupId(e.target.value);
               }}
             >
               <MenuItem value={0}>
                 <em>None</em>
               </MenuItem>
-              {serviceGroupData?.map((item) => {
-                return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
+              {serviceGroupData?.map((item, idx) => {
+                return (
+                  <MenuItem key={idx} value={item?.serviceGroupId}>
+                    {item?.serviceGroupName}
+                  </MenuItem>
+                );
+              })}
+            </Select>
+          </FormControl>
+        )}
+      />
+    );
+  };
+
+  const priceByLocDropdown = () => {
+    const priceByLocData = [
+      { id: true, name: locales[language].YES },
+      { id: false, name: locales[language].NO }
+    ];
+
+    return (
+      <Controller
+        name="isPricingByLocation"
+        control={control}
+        render={({ field: { onChange, value } }) => (
+          <FormControl sx={{ width: "100%" }}>
+            <InputLabel>{locales[language].PRICING_BY_LOCATION}</InputLabel>
+            <Select
+              labelId="serviceGroupId-helper-label"
+              value={selectedPricingByLoc}
+              label={locales[language].SERVICE_TYPE}
+              onChange={(e) => {
+                setSelectedPricingByLoc(e.target.value);
+              }}
+            >
+              <MenuItem value={0}>
+                <em>None</em>
+              </MenuItem>
+              {priceByLocData?.map((item, idx) => {
+                return (
+                  <MenuItem key={idx} value={item?.id}>
+                    {item?.name}
+                  </MenuItem>
+                );
               })}
             </Select>
           </FormControl>
@@ -188,37 +235,35 @@ const ServiceProfile = ({
   };
 
   const serviceDropdown = () => {
-    const handleChange = (event) => {
-      setSelectedServiceType(event.target.value);
-    };
-
     const serviceTypeData = [
-      { id: "addon", name: "Add On" },
-      { id: "regular", name: "Regular" }
+      { id: "ADDON", name: locales[language].ADDON.toUpperCase() },
+      { id: "REGULAR", name: locales[language].REGULAR.toUpperCase() }
     ];
 
     return (
       <Controller
-        name="serviceType"
+        name="eventServiceType"
         control={control}
-        rules={{ required: "Group Required" }}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
-            <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_TYPE}</InputLabel>
+            <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
             <Select
               labelId="serviceGroupId-helper-label"
               value={selectedServiceType}
-              label={locales[language].SERVICE_TYPE}
-              onChange={(value) => {
-                onChange(value);
-                handleChange(value);
+              label={locales[language].SERVICE_CODE}
+              onChange={(e) => {
+                setSelectedServiceType(e.target.value);
               }}
             >
               <MenuItem value={0}>
                 <em>None</em>
               </MenuItem>
-              {serviceTypeData?.map((item) => {
-                return <MenuItem value={item?.id}>{item?.name}</MenuItem>;
+              {serviceTypeData?.map((item, idx) => {
+                return (
+                  <MenuItem key={idx} value={item?.id}>
+                    {item?.name}
+                  </MenuItem>
+                );
               })}
             </Select>
           </FormControl>
@@ -230,28 +275,200 @@ const ServiceProfile = ({
   return (
     <Box sx={{ flexGrow: 1 }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
-        <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-          {profileData.map((serviceDetail, index) => {
-            return (
-              <Grid xs={2} sm={4} md={4} key={index} p={0}>
-                {renderItem(EditMode, serviceDetail)}
-              </Grid>
-            );
-          })}
-        </Grid>
-        {EditMode ? (
-          <TextField
-            {...register("instructions")}
-            id="instructions"
-            label="Instructions"
-            variant="outlined"
-            fullWidth
-            value={Profile?.instructions}
-          />
+        {EditModeAttr.state ? (
+          <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+            <Grid md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="name"
+                  label={locales[language].NAME}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid md={8} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="description"
+                  label={locales[language].DESCRIPTION}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <Controller
+                  name="serviceGroupId"
+                  id="serviceGroupId"
+                  control={control}
+                  render={({ field: { onChange, value } }) => (
+                    <FormControl sx={{ width: "100%" }}>
+                      <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP_NAME}</InputLabel>
+                      <Select
+                        labelId="serviceGroupId-helper-label"
+                        value={groupId}
+                        label={locales[language].SERVICE_GROUP_NAME}
+                        onChange={(e) => {
+                          setGroupId(e.target.value);
+                        }}
+                      >
+                        <MenuItem value={0}>
+                          <em>None</em>
+                        </MenuItem>
+                        {serviceGroupData?.map((item, idx) => {
+                          return (
+                            <MenuItem key={idx} value={item?.serviceGroupId}>
+                              {item?.serviceGroupName}
+                            </MenuItem>
+                          );
+                        })}
+                      </Select>
+                    </FormControl>
+                  )}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>{serviceDropdown()}</Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="basePrice"
+                  defaultValue={Profile?.basePrice}
+                  label={locales[language].BASE_PRICE}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="eventCode"
+                  label={locales[language].SERVICE_CODE}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>{priceByLocDropdown()}</Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="duration"
+                  label={locales[language].DURATION}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="prepTime"
+                  label={locales[language].PREPARATION_TIME}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+            <Grid xs={2} sm={4} md={4} p={0}>
+              <Item>
+                <TextFieldInput
+                  isRequired
+                  id="cleanupTime"
+                  label={locales[language].CLEANUP_TIME}
+                  variant="outlined"
+                  fullWidth
+                  sx={{ mb: 2 }}
+                  control={control}
+                />
+              </Item>
+            </Grid>
+
+            <Grid xs={12} sm={12} md={12} p={0}>
+              <Item>
+                <TextField
+                  isRequired
+                  {...register("instructions")}
+                  id="instructions"
+                  label="Instructions"
+                  variant="outlined"
+                  fullWidth
+                />
+              </Item>
+            </Grid>
+          </Grid>
         ) : (
-          <Typography sx={{ marginBottom: "36px", fontSize: "12px", fontWeight: "bold" }}>
-            {Profile?.instructions}
-          </Typography>
+          <>
+            <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_GROUP_NAME}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{selectedGroupName || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.basePrice || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_CODE}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.eventCode || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].DURATION}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.duration || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].PREPARATION_TIME}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.prepTime || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].CLEANUP_TIME}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.cleanupTime || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].INSTRUCTIONS}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.instructions}</Typography>
+                </Item>
+              </Grid>
+            </Grid>
+          </>
         )}
       </form>
     </Box>
