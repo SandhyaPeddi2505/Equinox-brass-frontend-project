@@ -32,13 +32,13 @@ function Stepper({
   useEffect(() => {
     setCompletedStep(0);
     setCurrentStep(0);
-    setCurrentStepInParent(0);
+    setCurrentStepInParent instanceof Function && setCurrentStepInParent(0);
   }, []);
 
   useEffect(() => {}, [completedStep, open]);
 
   useEffect(() => {
-    setCurrentStepInParent(currentStep);
+    setCurrentStepInParent instanceof Function && setCurrentStepInParent(currentStep);
   }, [currentStep]);
 
   const stepManager = (completedStep, currentStep) => {
@@ -129,7 +129,7 @@ function Stepper({
                   </Button>
                 )}
                 {isLoading ? <Button sx={stepperStyle().proceedButtons}>
-                    <CircularProgress />
+                    <CircularProgress color="inherit" size={22} />
                   </Button> : currentStep === stepDefinations?.length - 1 ? (
                     <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
                       {submitButtonText}
