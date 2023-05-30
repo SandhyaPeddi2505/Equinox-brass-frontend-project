@@ -10,7 +10,7 @@ import map from "lodash.map";
 import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
-import { getDayFromDates, getMonthFromDate } from "@utils/date";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
 import { locales } from "@translations";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -53,21 +53,27 @@ ServerDay.propTypes = {
   outsideCurrentMonth: PropTypes.bool.isRequired
 };
 
-export default function DateCalendarNotes({ locationId }) {
+export default function DateCalendarNotes({ locationId, employeeId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [highlightedDays, setHighlightedDays] = useState([]);
   const [notesRecord, setNotesRecord] = useState();
-  const [note, setNote] = useState("");
   const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(calanderNotesList({ locationId, month: getMonthFromDate(new Date()) }))
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month: getMonthFromDate(new Date()),
+        year: getYearFromDate(new Date())
+      })
+    )
       .unwrap()
       .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
+        if (response?.notes.length > 0) {
+          setCalenderDates(response.notes);
         } else {
           setHighlightedDays([]);
         }
@@ -75,21 +81,28 @@ export default function DateCalendarNotes({ locationId }) {
   }, []);
 
   const setCalenderDates = (calendarList) => {
-    setNotesRecord(calendarList.notes);
-    if (calendarList?.notes) {
-      const dayArray = getDayFromDates(calendarList?.notes);
+    setNotesRecord(calendarList);
+    if (calendarList) {
+      const dayArray = getDayFromDates(calendarList);
       setHighlightedDays(dayArray);
     }
   };
   const handleMonthChange = (date) => {
-    setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, month }))
+    const year = getYearFromDate(date);
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month,
+        year
+      })
+    )
       .unwrap()
       .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
+        if (response?.notes.length > 0) {
+          setCalenderDates(response.notes);
         } else {
           setHighlightedDays([]);
         }
@@ -99,25 +112,32 @@ export default function DateCalendarNotes({ locationId }) {
     setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
     const noteRecord = filter(notesRecord, (value, key) => {
       if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
-        if (value.note) {
-          return { note: value.note, timeSlots: value.timeSlots };
+        if (value.timeSlots) {
+          return { note: value.timeSlots.note, start: value.timeSlots.startTime, end: value.timeSlots.endTime };
         }
       }
     });
     if (noteRecord.length > 0) {
-      setNote(noteRecord[0]?.note);
       setAvailableTimeSlot(noteRecord[0]?.timeSlots);
     } else {
-      setNote("");
       setAvailableTimeSlot([]);
     }
   };
   const renderTimeSlot = () => {
     return map(availableTimeSlot, (value, key) => {
       return (
-        <p>
-          {value.start} - {value.end}
-        </p>
+        <>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography sx={styleData.calendarnotesTitle}>{value ? locales[language].AVAILABLE_TIME : ""}</Typography>
+            <Typography sx={styleData.calendarnotesSubtitle}>
+              {value.startTime} - {value.endTime}
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography sx={styleData.calendarnotesTitle}>{value.note ? locales[language].NOTE : ""}</Typography>
+            <Typography sx={styleData.calendarnotesSubtitle}>{value.note || ""}</Typography>
+          </Box>
+        </>
       );
     });
   };
@@ -144,7 +164,7 @@ export default function DateCalendarNotes({ locationId }) {
           onChange={(newValue) => handleDateClick(newValue)}
         />
       </LocalizationProvider>
-      {(availableTimeSlot?.length || note) && (
+      {availableTimeSlot?.length > 0 && (
         <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
           <Box sx={{ display: "flex" }}>
             <Badge
@@ -160,18 +180,7 @@ export default function DateCalendarNotes({ locationId }) {
           </Box>
 
           <Divider sx={{ mt: 1, mb: 1 }} />
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography sx={styleData.calendarnotesTitle}>
-              {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
-            </Typography>
-            <Typography sx={styleData.calendarnotesSubtitle}>
-              {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex" }}>
-            <Typography sx={styleData.calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
-            <Typography sx={styleData.calendarnotesSubtitle}>{note || ""}</Typography>
-          </Box>
+          {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
           <Grid container>
             <Grid item lg={6}></Grid>
             <Grid item lg={6}>

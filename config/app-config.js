@@ -91,7 +91,8 @@ module.exports = {
   },
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
-    DATE_FORMAT: "MM/DD/YYYY"
+    DATE_FORMAT: "MM/DD/YYYY",
+    YEAR_DATE_FORMAT: "YYYY-MM-DD"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -299,5 +300,11 @@ module.exports = {
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
     AMEX: "AMEX"
-  }
+  },
+  ERROR_STATUS_CODE: {
+    CODE_400: 400,
+    CODE_401: 401,
+    CODE_500: 500
+  },
 };
+

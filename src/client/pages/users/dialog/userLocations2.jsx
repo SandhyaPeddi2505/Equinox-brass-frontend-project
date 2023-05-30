@@ -4,7 +4,7 @@ import {
   Button,
   DialogContent,
   Grid,
-  InputAdornment,
+  ListItemIcon,
   List,
   ListItem,
   ListItemButton,
@@ -15,7 +15,6 @@ import {
   Fade,
   Checkbox
 } from "@mui/material";
-import { Delete, HdrAutoSelectOutlined } from "@mui/icons-material";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import UserStyles from "./userStyleConstants";
@@ -31,6 +30,7 @@ import { showSnackBar } from "@redux/slices/global";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import { locales } from "@translations";
 import { createUser, updateUser } from "@redux/slices/users";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { successMessage } from "@config/app-config";
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
@@ -65,7 +65,7 @@ const userLocations2 = (props) => {
         roles.push(rol);
       });
 
-      initialState.push({ ...location, roles: roles });
+      initialState.push({ ...location, roles });
     });
     return initialState;
   });
@@ -158,7 +158,7 @@ const userLocations2 = (props) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
     } else {
-      return <Delete onClick={() => handleDeleteLocation(id)} sx={UserStyles().flexEnd} />;
+      return <img src={DeleteBlueAction} onClick={() => handleDeleteLocation(id)} />;
     }
   };
   const handleDeleteLocation = (id) => {
@@ -374,6 +374,7 @@ const userLocations2 = (props) => {
               return (
                 <List>
                   <ListItem
+                    sx={{ padding: "0px" }}
                     onClick={() => {
                       selectCurrentLocation(obj);
                     }}
@@ -381,10 +382,16 @@ const userLocations2 = (props) => {
                     <ListItemButton
                       selected={obj?.id === currentLocation?.id}
                       disablePadding
-                      sx={UserStyles().borderBottomStyle07Solid}
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        paddingLeft: "24px",
+                        paddingRight: "24px"
+                      }}
+                      // sx={UserStyles().borderBottomStyle07Solid}
                     >
-                      {obj?.name}
-                      {homeAndDeleteIcon(obj?.isDefault, obj.id)}
+                      <Typography>{obj?.name}</Typography>
+                      <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -393,16 +400,14 @@ const userLocations2 = (props) => {
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
-                    <Button
-                      type="button"
-                      onClick={() => setupNewLocation(!isSetupNewLocation)}
-                      disabled={isSetupNewLocation}
-                      sx={UserStyles().addNewButton}
-                    >
-                      {locales[language].ADD_NEW_LOCATION}
-                    </Button>
-                  </ListItemButton>
+                  <Button
+                    type="button"
+                    onClick={() => setupNewLocation(!isSetupNewLocation)}
+                    disabled={isSetupNewLocation}
+                    sx={UserStyles().addNewButton}
+                  >
+                    {locales[language].ADD_NEW_LOCATION}
+                  </Button>
                 </ListItem>
               </List>
             }
@@ -448,24 +453,48 @@ const userLocations2 = (props) => {
                 {currentLocation && assignedLoc.length > 0 && (
                   <>
                     <Box sx={UserStyles().locationsMetaData}>
-                      <Typography sx={UserStyles().locationDetailTitle}>Location Name</Typography>
-                      <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                      <Box sx={{ display: "flex" }}>
+                        <Typography sx={UserStyles().locationDetailTitle}>Location Name </Typography>
+                        <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                      </Box>
+
                       {currentLocation?.isDefault && (
                         <FormControlLabel
                           control={
                             <Checkbox
+                              sx={UserStyles().checkBoxStyleLocation}
                               id={currentLocation?.id}
                               onChange={handleChange}
                               defaultChecked={currentLocation?.isDefault || false}
                             />
                           }
                           label={locales[language].ADD_AS_HOME_LOCATION}
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#D0D1D6",
+                              fontWeight: "400",
+                              fontSize: "14px"
+                            }
+                          }}
                         />
                       )}
                       {!currentLocation?.isDefault && (
                         <FormControlLabel
-                          control={<Checkbox id={currentLocation?.id} onChange={handleChange} />}
+                          control={
+                            <Checkbox
+                              id={currentLocation?.id}
+                              onChange={handleChange}
+                              sx={UserStyles().checkBoxStyleLocation}
+                            />
+                          }
                           label={locales[language].ADD_AS_HOME_LOCATION}
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#D0D1D6",
+                              fontWeight: "400",
+                              fontSize: "14px"
+                            }
+                          }}
                         />
                       )}
                     </Box>

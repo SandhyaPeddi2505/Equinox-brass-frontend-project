@@ -1,11 +1,13 @@
 import React, { lazy, useEffect, useState } from "react";
 import { Box, CircularProgress } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS, successMessage } from "@config/app-config";
+import { ACTION_OPTIONS, successMessage } from "@config/app-config";
 import { useDispatch, useSelector } from "react-redux";
 import { showSnackBar } from "@redux/slices/global";
 import { customAvaiablityList, deleteAvaiablity } from "@redux/slices/customAvaiablity.slice";
 import { locales } from "@translations";
 import { styleData } from "../../../practitionerStyles";
+import { getDateTime } from "@utils/date";
+import map from "lodash.map";
 
 const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
@@ -17,16 +19,49 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   const [isLoading, setLoading] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [rowRecord, setRowRecord] = useState({});
-  const avaiablityList = useSelector((store) => store[REDUX_KEYS.CUSTOM_AVAIABLITY]);
+  const [avaiablityList, setAvaiablityList] = useState({});
   const dispatch = useDispatch();
   useEffect(() => {
     return () => {
-      dispatch(customAvaiablityList({ locationId, employeeId }));
+      getCustomAvaiablityList(locationId, employeeId);
     };
   }, []);
-  const deleteAvaiablityRecord = (id) => {
+
+  const getCustomAvaiablityList = (locationId, employeeId) => {
     setLoading(true);
-    dispatch(deleteAvaiablity(id))
+    dispatch(customAvaiablityList({ locationId, employeeId }))
+      .unwrap()
+      .then((response) => {
+        const data = map(response.empCustomWorkingHours, (value, key) => {
+          const days = getDateTime(value.effectiveStartDate, false) + "-" + getDateTime(value.effectiveEndDate, false);
+          return {
+            id: value.workinghoursId,
+            fromDate: getDateTime(value.effectiveStartDate, true),
+            toDate: getDateTime(value.effectiveEndDate, true),
+            isDayOff: value?.isDayOff,
+            days,
+            startTime: value.startTime,
+            endTime: value.endTime,
+            note: value.note
+          };
+        });
+        setAvaiablityList(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
+      });
+  };
+  const deleteAvaiablityRecord = () => {
+    setLoading(true);
+    dispatch(deleteAvaiablity({ locationId, employeeId, availabilityId: rowRecord.id }))
       .unwrap()
       .then((resp) => {
         dispatch(
@@ -36,7 +71,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
             type: "success"
           })
         );
-        dispatch(customAvaiablityList(1));
+        getCustomAvaiablityList(locationId, employeeId);
         setDeleteOpen(!isDeleteOpen);
         setLoading(false);
       })
@@ -138,7 +173,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
     <>
       {isLoading ? (
         <CircularProgress color="inherit" size={16} />
-      ) : avaiablityList.data ? (
+      ) : avaiablityList ? (
         <Table
           hiddenColumnData={{
             // Hide columns status and traderName, the other columns will remain visible
@@ -148,15 +183,17 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
             isDayOff: false
           }}
           labelRowsPerPage={"Per"}
-          rows={avaiablityList.data}
+          rows={avaiablityList}
           columns={columns}
+          hideFooter={false}
+          hideFooterPagination={false}
         />
       ) : null}
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
-        onSave={() => deleteAvaiablityRecord(rowRecord.id)}
+        onSave={() => deleteAvaiablityRecord(rowRecord)}
       >
         <Box component="div" sx={styleData.deleteBox}>
           {locales[language].DELETE_RECORD}

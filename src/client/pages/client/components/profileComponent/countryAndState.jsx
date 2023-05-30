@@ -33,7 +33,16 @@ function countryAndState(props) {
 
   const handleStateChange = (event) => {
     const selectedStateName = event?.target?.value;
-    const stateData = getSelectedState(selectedCountry.states, selectedStateName);
+    let country;
+    if (!selectedCountry) {
+      country = Object.values(countries).filter((c) => {
+        if (c.name.toLowerCase().includes(personalDetails?.country?.toLowerCase())) {
+          return c;
+        }
+      });
+    }
+    const selCountry = selectedCountry || country[0];
+    const stateData = getSelectedState(selCountry.states, selectedStateName);
     setSelectedState(stateData[0]);
   };
   const countryData = selectedCountry || getStateAndCities().country;
@@ -125,7 +134,7 @@ function countryAndState(props) {
               }}
               value={value?.toLowerCase()}
               error={!!errors.city}
-              label={locales[language].STATE}
+              label={locales[language].CITY}
               helperText={errors.city ? errors.city.message : null}
             >
               {stateData &&

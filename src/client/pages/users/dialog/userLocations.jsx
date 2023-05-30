@@ -13,8 +13,8 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useForm } from "react-hook-form";
-import { Controller } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
+
 import Autocomplete from "@mui/material/Autocomplete";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
@@ -22,7 +22,7 @@ import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { REDUX_KEYS } from "@config/app-config";
-import { updateUser, userList } from "@redux/slices/users.slice";
+import { updateUser, userList, getRolesLocation, setLocation } from "@redux/slices/users.slice";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
@@ -30,10 +30,7 @@ import { locales } from "@translations";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
 import "./detailsDialog.scss";
-import { getRoles } from "@redux/slices/usersRoles.slice";
-import { setRoles } from "@redux/slices/usersRoles.slice";
-import { getRolesLocation } from "@redux/slices/users.slice";
-import { setLocation } from "@redux/slices/users.slice";
+import { getRoles, setRoles } from "@redux/slices/usersRoles.slice";
 
 const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onClose, addNewUser }) => {
   const [currentLocation, setCurrentLocation] = useState({});
@@ -122,7 +119,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
     // e.preventDefault();
     // setNewSelectedLocationId(e.target.value);
     console.log("✅ element    ", e.target.value);
-    let newRole = [];
+    const newRole = [];
     locationStore?.setData?.data?.map((data) => {
       if (data.id === e.target.value) {
         setLocationDetails(data);
@@ -142,7 +139,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   };
   const handleSelectRoles = (obj) => {
     console.log("✅ obj    ", obj);
-    let renamedObj = [];
+    const renamedObj = [];
     obj.map((d) => {
       const newKeys = { key: "id", value: "name" };
       renamedObj.push(renameKeys(d, newKeys));
@@ -154,7 +151,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
     });
   };
 
-  let list = [];
+  const list = [];
   const demo = () => {
     const newKeys = { key: "id", value: "name" };
     const e = [];
@@ -214,6 +211,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
               return (
                 <List>
                   <ListItem
+                    sx={{ padding: "0px" }}
                     onClick={() => {
                       selectCurrentLocation(obj);
                     }}
@@ -230,16 +228,14 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
             {
               <List>
                 <ListItem>
-                  <ListItemButton disablePadding sx={UserStyles().borderBottomStyle07Solid}>
-                    <Button
-                      type="button"
-                      onClick={() => setupNewLocation(true)}
-                      disabled={isSetupNewLocation}
-                      sx={UserStyles().addNewButton}
-                    >
-                      {locales[language].ADD_NEW_LOCATION}
-                    </Button>
-                  </ListItemButton>
+                  <Button
+                    type="button"
+                    onClick={() => setupNewLocation(true)}
+                    disabled={isSetupNewLocation}
+                    sx={UserStyles().addNewButton}
+                  >
+                    {locales[language].ADD_NEW_LOCATION}
+                  </Button>
                 </ListItem>
               </List>
             }
