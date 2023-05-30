@@ -32,13 +32,15 @@ function Stepper({
   useEffect(() => {
     setCompletedStep(0);
     setCurrentStep(0);
-    setCurrentStepInParent(0);
+    setCurrentStepInParent instanceof Function && setCurrentStepInParent(0);
+    //setCurrentStepInParent(0);
   }, []);
 
   useEffect(() => {}, [completedStep, open]);
 
   useEffect(() => {
-    setCurrentStepInParent(currentStep);
+    setCurrentStepInParent instanceof Function && setCurrentStepInParent(currentStep);
+    //setCurrentStepInParent(currentStep);
   }, [currentStep]);
 
   const stepManager = (completedStep, currentStep) => {

@@ -3,6 +3,7 @@ import "../index.scss";
 import { Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
@@ -15,8 +16,10 @@ import dialogStyle from "../ClientStyleConstants";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import { current } from "@reduxjs/toolkit";
 
 const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
+  console.log(clientPrefData);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -26,18 +29,36 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
   const [formInputs, setFormInputs] = useState([]);
   const [formSelected, setFormSelected] = useState({ location: "", practitioners: [] });
   const [operationDialog, setOperationDialog] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
+    dispatch(masterLocationList())
+    .unwrap()
+    .then((response) => {
+      setFormInputs(response)
+      console.log(response);
+    })
+    .catch((err) => {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: err.message,
+          type: "error"
+        })
+      );
+    });
+
     dispatch(getPrefFormData())
       .unwrap()
       .then((resp) => {
-        setFormInputs(resp);
+        console.log(resp);
+        setFormInputs(resp.data);
       });
   }, []);
 
   useEffect(() => {
     if (formEditMode) {
-      const locationObj = _find(formInputs?.allLocations, { id: clientPrefData?.locationID });
+      const locationObj = _find(formInputs.data, { id: clientPrefData?.locationID });
       setFormSelected({
         location: locationObj ? locationObj.locationName : "",
         practitioners: clientPrefData.practitioners
@@ -45,7 +66,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     }
   }, [formInputs, formEditMode]);
 
-  const handleSetOperationDialog = (m, msgStr) => {
+  const handleSetOperationDialog = () => {
     const msg = formEditMode ? locales[language].UPDATED : locales[language].ADDED;
 
     setOperationDialog({
@@ -61,16 +82,22 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
     });
   };
 
-  const handleSubmitPreference = () => {
+  const handleSubmitPreference = (proceed) => {
     let msgStr = "";
-
-    if (!formSelected.location) {
+    if(currentStep === 0 && !formSelected.location) {
       msgStr = locales[language].LOCATION;
     }
-    if (!formSelected.practitioners.length) {
-      msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER;
+    else {
+      if(currentStep === 0 && formSelected.location) {
+        typeof proceed === "function" && proceed();
+        return false;
+      }
+      else if(currentStep === 1 && !formSelected.practitioners.length) {
+        msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER
+      }
     }
-    if (!formSelected.practitioners.length) {
+
+    if (msgStr!=="") {
       dispatch(
         showSnackBar({
           open: true,
@@ -78,16 +105,56 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           type: "error"
         })
       );
-
-      return;
+      return false;
     }
 
-    dispatch(formEditMode ? editPreference(formSelected) : addPreference(formSelected))
-      .unwrap()
-      .then((resp) => handleSetOperationDialog())
-      .catch((err) => handleSetOperationDialog(err));
+    console.log({formSelected});
+    const tempTestArray = [{
+      "clientPreferenceId": 1,
+      "groupId": 1,
+      "locationId": 1,
+      "pracitioner": "1",
+      "clientId": 1,
+      "isActive": true,
+      "practitionerName": "Shruti,Latthe",
+      "serviceGroupName": "Body Massage"
+    },
+    {
+      "clientPreferenceId": 2,
+      "groupId": 1,
+      "locationId": 1,
+      "pracitioner": "1",
+      "clientId": 1,
+      "isActive": true,
+      "practitionerName": "GDP",
+      "serviceGroupName": "Body Massage"
+    },
+    {
+      "clientPreferenceId": 1,
+      "groupId": 1,
+      "locationId": 1,
+      "pracitioner": "1",
+      "clientId": 1,
+      "isActive": true,
+      "practitionerName": "CID",
+      "serviceGroupName": "Hair Treatment"
+    }]
 
-    handleClose();
+    dispatch(formEditMode ? editPreference(formSelected) : addPreference(tempTestArray))
+      .unwrap()
+      .then((resp) => {
+        handleClose();
+        handleSetOperationDialog();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   const stepDefinations = [
@@ -96,7 +163,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       caption: locales[language].SELECT.concat(" ", locales[language].LOCATION),
       renderComponent: (
         <AddLocationPreference
-          locations={formInputs?.allLocations}
+          locations={formInputs}
           setFormSelected={setFormSelected}
           formSelected={formSelected}
           setLoading={setLoading}
@@ -133,10 +200,11 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
           <Stepper
             stepDefinations={stepDefinations}
             handleClose={handleClose}
-            savePersonalDetails={{}}
             submitButtonText={locales[language].SAVE}
             submitButtonCallBack={handleSubmitPreference}
             showBackButton={true}
+            setCurrentStepInParent={setCurrentStep}
+            isLoading={isLoading}
           />
         </Container>
       </Dialog>

@@ -46,7 +46,7 @@ export default function Preferences() {
     dispatch(getPreferences())
       .unwrap()
       .then((resp) => {
-        setPreferencesList(resp.mainList);
+        setPreferencesList(resp.data);
       });
   }, []);
 
@@ -89,7 +89,7 @@ export default function Preferences() {
     return (
       <Box sx={{ marginTop: "24px" }} key={data.id}>
         <Typography variant="subtitle2" sx={{ color: (theme) => theme.palette.secondary.grey }}>
-          {data.serviceGroup}
+          {data.serviceGroupName || "NA"}
         </Typography>
         <Typography variant="subtitle2">{data.practitionerName ? data.practitionerName : "Any"}</Typography>
       </Box>

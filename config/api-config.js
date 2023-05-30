@@ -345,8 +345,8 @@ export const SERVICE_PACKAGE = {
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
   preferences: (prefID) =>
-    prefID ? `${BASE_URI_LOCAL_TEST}/clientPreferences/${prefID}` : `${BASE_URI_LOCAL_TEST}/clientPreferences`,
-  addEditPreferences: (methodStr) => `${BASE_URI_LOCAL_TEST}/clientPreferences/${methodStr}`,
+    prefID ? `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${prefID}` : `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/`,
+  addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (id) => {

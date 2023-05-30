@@ -121,6 +121,7 @@ export const getPreferences = createAsyncThunk("getPreferences", (data) => {
 });
 
 export const addPreference = createAsyncThunk("addPreference", (data) => {
+  console.log({ url: CLIENT.addEditPreferences("add"), method: "POST", data });
   return apiCall({ url: CLIENT.addEditPreferences("add"), method: "POST", data }).then((re) => re);
 });
 
