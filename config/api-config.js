@@ -322,7 +322,7 @@ export const TECHNICIANS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
   updateTechnicianDetailsServices: (id) => {
-         return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
   }
 };
 
@@ -345,14 +345,20 @@ export const SERVICE_PACKAGE = {
 // CLIENT DETAILS PAGE WITH TABS
 export const CLIENT = {
   preferences: (prefID) =>
-    prefID ? `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${prefID}` : `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/`,
+    prefID
+      ? `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${prefID}`
+      : `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/`,
   addEditPreferences: (methodStr) => `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/`,
+  groupwisePractitioners: () =>
+    `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/getPractionersByServiceGroup`,
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (id) => {
-    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`; ;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`;
   },
   updateClientData: () => {
-    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/update`; ;
-  }
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/update`;
+  },
+  deletePreferences: (data) =>
+    `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${data.locationId}/${data.clientId}`
 };

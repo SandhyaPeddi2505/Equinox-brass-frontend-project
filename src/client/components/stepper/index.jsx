@@ -131,7 +131,7 @@ function Stepper({
                   </Button>
                 )}
                 {isLoading ? <Button sx={stepperStyle().proceedButtons}>
-                    <CircularProgress />
+                    <CircularProgress color="inherit" size={22} />
                   </Button> : currentStep === stepDefinations?.length - 1 ? (
                     <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
                       {submitButtonText}

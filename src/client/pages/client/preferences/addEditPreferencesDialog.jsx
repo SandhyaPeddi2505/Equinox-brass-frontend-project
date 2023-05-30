@@ -17,54 +17,53 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { current } from "@reduxjs/toolkit";
+import { getCachedUser } from "@config/msal-auth";
 
-const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) => {
-  console.log(clientPrefData);
+const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, setRefreshList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   // FORM DATA FOR DROPDOWNS AND RADIO
-  const [formInputs, setFormInputs] = useState([]);
+  const [allLocations, setAllLocations] = useState([]);
+  const [groupwisePractitioners, setGroupwisePractitioners] = useState([]);
   const [formSelected, setFormSelected] = useState({ location: "", practitioners: [] });
   const [operationDialog, setOperationDialog] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
     dispatch(masterLocationList())
-    .unwrap()
-    .then((response) => {
-      setFormInputs(response)
-      console.log(response);
-    })
-    .catch((err) => {
-      dispatch(
-        showSnackBar({
-          open: true,
-          message: err.message,
-          type: "error"
-        })
-      );
-    });
+      .unwrap()
+      .then((resp) => {
+        setAllLocations(resp.data);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
 
     dispatch(getPrefFormData())
       .unwrap()
       .then((resp) => {
-        console.log(resp);
-        setFormInputs(resp.data);
+        setGroupwisePractitioners(resp.data);
       });
   }, []);
 
   useEffect(() => {
     if (formEditMode) {
-      const locationObj = _find(formInputs.data, { id: clientPrefData?.locationID });
+      const locationObj = _find(allLocations, { id: clientPrefData?.locationID });
       setFormSelected({
-        location: locationObj ? locationObj.locationName : "",
+        location: locationObj ? locationObj.name : "",
         practitioners: clientPrefData.practitioners
       });
     }
-  }, [formInputs, formEditMode]);
+  }, [allLocations, formEditMode]);
 
   const handleSetOperationDialog = () => {
     const msg = formEditMode ? locales[language].UPDATED : locales[language].ADDED;
@@ -84,20 +83,18 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
 
   const handleSubmitPreference = (proceed) => {
     let msgStr = "";
-    if(currentStep === 0 && !formSelected.location) {
+    if (currentStep === 0 && !formSelected.location) {
       msgStr = locales[language].LOCATION;
-    }
-    else {
-      if(currentStep === 0 && formSelected.location) {
+    } else {
+      if (currentStep === 0 && formSelected.location) {
         typeof proceed === "function" && proceed();
         return false;
-      }
-      else if(currentStep === 1 && !formSelected.practitioners.length) {
-        msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER
+      } else if (currentStep === 1 && !formSelected.practitioners.length) {
+        msgStr = msgStr ? msgStr + " & " + locales[language].PRACTITIONER : locales[language].PRACTITIONER;
       }
     }
 
-    if (msgStr!=="") {
+    if (msgStr !== "") {
       dispatch(
         showSnackBar({
           open: true,
@@ -108,45 +105,35 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       return false;
     }
 
-    console.log({formSelected});
-    const tempTestArray = [{
-      "clientPreferenceId": 1,
-      "groupId": 1,
-      "locationId": 1,
-      "pracitioner": "1",
-      "clientId": 1,
-      "isActive": true,
-      "practitionerName": "Shruti,Latthe",
-      "serviceGroupName": "Body Massage"
-    },
-    {
-      "clientPreferenceId": 2,
-      "groupId": 1,
-      "locationId": 1,
-      "pracitioner": "1",
-      "clientId": 1,
-      "isActive": true,
-      "practitionerName": "GDP",
-      "serviceGroupName": "Body Massage"
-    },
-    {
-      "clientPreferenceId": 1,
-      "groupId": 1,
-      "locationId": 1,
-      "pracitioner": "1",
-      "clientId": 1,
-      "isActive": true,
-      "practitionerName": "CID",
-      "serviceGroupName": "Hair Treatment"
-    }]
+    setLoading(true);
 
-    dispatch(formEditMode ? editPreference(formSelected) : addPreference(tempTestArray))
+    formSelected.createdBy = getCachedUser().username;
+    const postPayload = formSelected?.practitioners.map((item) => {
+      return {
+        groupId: item.groupID,
+        pracitioner: item.practitionerID,
+        // locationId: formSelected?.locationID,
+        locationId: formSelected?.locationID ? formSelected?.locationID : clientPrefData?.locationID,
+        clientId: 1,
+        isActive: true,
+        createdBy: formSelected.createdBy,
+        clientPreferenceId: item.clientPreferenceId
+      };
+    });
+
+    if (!formEditMode) delete postPayload.clientPreferenceId;
+
+    dispatch(formEditMode ? editPreference(postPayload) : addPreference(postPayload))
       .unwrap()
       .then((resp) => {
+        setRefreshList(true);
         handleClose();
         handleSetOperationDialog();
+        setLoading(false);
       })
       .catch((err) => {
+        setRefreshList(true);
+        setLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -163,7 +150,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       caption: locales[language].SELECT.concat(" ", locales[language].LOCATION),
       renderComponent: (
         <AddLocationPreference
-          locations={formInputs}
+          locations={allLocations}
           setFormSelected={setFormSelected}
           formSelected={formSelected}
           setLoading={setLoading}
@@ -177,7 +164,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData }) =
       caption: locales[language].SELECT.concat(" ", locales[language].PRACTITIONER),
       renderComponent: (
         <SelectPractitionerPreference
-          groupwisePractitioners={formInputs?.groupwisePractitioners}
+          groupwisePractitioners={groupwisePractitioners}
           setFormSelected={setFormSelected}
           formSelected={formSelected}
           formEditMode={formEditMode}

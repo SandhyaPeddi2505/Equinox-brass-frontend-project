@@ -23,6 +23,7 @@ import HomeAction from "@assets/images/svg/homeIcon.svg";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import { find as _find } from "lodash";
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -33,29 +34,51 @@ export default function Preferences() {
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
   const [formEditMode, setFormEditMode] = useState(false);
+  const [clientPrefData, setClientPrefData] = useState();
+  const [refreshList, setRefreshList] = useState(true);
 
-  const clientPrefData = {
-    locationID: 3,
-    practitioners: [
-      { groupID: 1, practitionerID: 2 },
-      { groupID: 2, practitionerID: 4 }
-    ]
+  const handleEditPreferences = (prefID) => {
+    setFormEditMode(true);
+    setPrefDialogState(true);
+
+    const clientPref = _find(preferencesList, { locationId: prefID });
+    console.log("🖖 ~ file: index.jsx:52 ~ handleEditPreferences ~ clientPref:", clientPref);
+
+    const practitioners = clientPref?.preferences.map((item) => {
+      return {
+        groupID: item.groupId,
+        practitionerID: item.pracitioner,
+        clientPreferenceId: item.clientPreferenceId
+      };
+    });
+
+    setClientPrefData({ locationID: prefID, practitioners });
+    console.log("🖖 ~ file: index.jsx:53 ~ handleEditPreferences ~ clientPrefData:", prefID, practitioners);
   };
 
   useEffect(() => {
-    dispatch(getPreferences())
-      .unwrap()
-      .then((resp) => {
-        setPreferencesList(resp.data);
-      });
-  }, []);
+    if (refreshList) {
+      dispatch(getPreferences())
+        .unwrap()
+        .then((resp) => {
+          console.log("🖖 ~ file: index.jsx:64 ~ .then ~ resp:", resp);
+          setPreferencesList(resp.data);
+        });
+
+      setRefreshList(false);
+    }
+  }, [refreshList]);
 
   // DELETE PREFERENCE BY PREF ID
-  const handleDelete = (prefID) => {
+  const handleDelete = (pref) => {
     setConfirmDeleteData(null);
+    pref.locationId = pref.id;
+    pref.clientId = 1;
+    setRefreshList(true);
 
-    dispatch(deletePreference(prefID))
+    dispatch(deletePreference(pref))
       .then((resp) => {
+        setRefreshList(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -70,6 +93,7 @@ export default function Preferences() {
         );
       })
       .catch((err) => {
+        setRefreshList(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -104,46 +128,52 @@ export default function Preferences() {
         </Button>
       </Box>
       <Grid container spacing={2}>
-        {preferencesList?.map((preference) => {
-          return (
-            <Grid item lg={4} key={preference.id}>
-              <Box sx={ClientStyles().parentBoxMeta}>
-                <Paper variant="outlined" sx={ClientStyles().clientPaper}>
-                  <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
-                      {preference.id === 1 && (
-                        <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
-                      )}
+        {preferencesList.length ? (
+          preferencesList?.map((preference) => {
+            return (
+              <Grid item lg={4} key={preference.locationId}>
+                <Box sx={ClientStyles().parentBoxMeta}>
+                  <Paper variant="outlined" sx={ClientStyles().clientPaper}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+                      <Box sx={{ display: "flex" }}>
+                        <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
+                        {preference.locationId === 1 && (
+                          <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
+                        )}
+                      </Box>
+                      <Box sx={{ mt: 1 }}>
+                        <img
+                          src={EditAction}
+                          onClick={() => {
+                            console.log("preference", preference);
+                            handleEditPreferences(preference.locationId);
+                          }}
+                          style={{ marginRight: "16px" }}
+                        />
+                        <img
+                          src={DeleteAction}
+                          onClick={() =>
+                            setConfirmDeleteData({ id: preference.locationId, locationName: preference.locationName })
+                          }
+                        />
+                      </Box>
                     </Box>
-                    <Box sx={{ mt: 1 }}>
-                      <img
-                        src={EditAction}
-                        onClick={() => {
-                          setFormEditMode(true);
-                          setPrefDialogState(true);
-                        }}
-                        style={{ marginRight: "16px" }}
-                      />
-                      <img
-                        src={DeleteAction}
-                        onClick={() =>
-                          setConfirmDeleteData({ id: preference.id, locationName: preference.locationName })
-                        }
-                      />
-                    </Box>
-                  </Box>
 
-                  <Divider></Divider>
-                  <Typography variant="body1" mt={3} sx={ClientStyles().profileDataTitle}>
-                    {locales[language].PRACTITIONER_PREFS}
-                  </Typography>
-                  {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
-                </Paper>
-              </Box>
-            </Grid>
-          );
-        })}
+                    <Divider></Divider>
+                    <Typography variant="body1" mt={3} sx={ClientStyles().profileDataTitle}>
+                      {locales[language].PRACTITIONER_PREFS}
+                    </Typography>
+                    {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
+                  </Paper>
+                </Box>
+              </Grid>
+            );
+          })
+        ) : (
+          <Grid item lg={12}>
+            {"No Data"}
+          </Grid>
+        )}
       </Grid>
 
       <AddEditPreferencesDialog
@@ -151,6 +181,7 @@ export default function Preferences() {
         handleClose={handlePrefDialog}
         formEditMode={formEditMode}
         clientPrefData={clientPrefData}
+        setRefreshList={setRefreshList}
       />
 
       <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
