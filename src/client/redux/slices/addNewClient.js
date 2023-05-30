@@ -23,12 +23,13 @@ export const fetchSearchClientList = createAsyncThunk("addNewClientSlice/fetchSe
 // FOR FETCHING  pagination client
 export const fetchPaginationClientList = createAsyncThunk(
   "addNewClientSlice/fetchPaginationClientList",
-  (currentPage, search, pageSize) => {
-    return apiCall({ url: CLIENTLISTDETAILS.fetchPageClientList(currentPage, search, pageSize), method: "GET" }).then(
-      (response) => {
-        return response;
-      }
-    );
+  (paginationData) => {
+    return apiCall({
+      url: CLIENTLISTDETAILS.fetchPageClientList(paginationData),
+      method: "GET"
+    }).then((response) => {
+      return response;
+    });
   }
 );
 

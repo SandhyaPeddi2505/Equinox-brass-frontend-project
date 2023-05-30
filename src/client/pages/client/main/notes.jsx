@@ -1,8 +1,9 @@
-import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography } from "@mui/material";
+import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography, Chip } from "@mui/material";
 import React, { lazy, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
+import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import JEditor from "@components/RichEditor/JEditor";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
@@ -18,6 +19,10 @@ const Notes = () => {
   return (
     <>
       <Box sx={ClientStyles().noteButtonSection}>
+        <Button flex={1} id="basic-button" size="medium" aria-haspopup="true" sx={ClientStyles().filterButton}>
+          <Tune sx={ClientStyles().tuneIcon} /> Filter
+          <KeyboardArrowDown sx={ClientStyles().KeyboardArrowDown} />
+        </Button>
         <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
           + Add Notes
         </Button>
@@ -25,13 +30,14 @@ const Notes = () => {
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={ClientStyles().notesPaper}>
-            <List sx={ClientStyles().rolesList}>
+            <List sx={ClientStyles().roleListNewNote}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
                 <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
-                    <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
+                    <Typography sx={ClientStyles().notesListTitle}>New Note</Typography>
                     <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
+                  <Chip label="SOAP" size="small" sx={ClientStyles().blueChip}></Chip>
                 </ListItemButton>
               </ListItem>
             </List>
@@ -42,6 +48,7 @@ const Notes = () => {
                     <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
                     <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
+                  <Chip label="SOAP" size="small" sx={ClientStyles().blueChip}></Chip>
                 </ListItemButton>
               </ListItem>
             </List>
@@ -52,6 +59,7 @@ const Notes = () => {
                     <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
                     <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
                   </Box>
+                  <Chip label="SOAP" size="small" sx={ClientStyles().profileChipNonMember}></Chip>
                 </ListItemButton>
               </ListItem>
             </List>
@@ -68,7 +76,8 @@ const Notes = () => {
           </Paper>
         </Grid>
         <Grid item lg={8}>
-          <Paper variant="outlined" sx={ClientStyles().notesPaper}>
+          {/* <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}> */}
+          <JEditor value={""} onChange={() => onEditorChange} sx={{ height: "100vh" }}>
             <Box sx={ClientStyles().notesView}>
               <Typography sx={ClientStyles().notesListTitle}>Medical Notes</Typography>
               <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
@@ -81,8 +90,8 @@ const Notes = () => {
               minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
               irure dolor in reprehenderit in voluptate
             </Box>
-            <JEditor value={""} onChange={() => onEditorChange} />
-          </Paper>
+          </JEditor>
+          {/* </Paper> */}
         </Grid>
       </Grid>
       <AddNotes isOpen={isNoteOpen} onClose={handleDialogOpen} />
