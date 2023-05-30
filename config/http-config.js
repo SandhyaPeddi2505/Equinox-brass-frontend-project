@@ -30,7 +30,6 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
       return response;
     },
     function (error) {
-      console.log(ERROR_STATUS_CODE);
       if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_401) {
         window.location = "/";
         return new Promise(() => {});
