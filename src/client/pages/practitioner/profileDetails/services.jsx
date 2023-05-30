@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import GroupwiseCheckBoxes from "../common/groupwiseCheckbox";
 import React, { useState } from "react";
+import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { successMessage } from "@config/app-config";
 import { updateServices } from "@redux/slices/technicianSlice";
@@ -29,6 +30,7 @@ const PractitionerServices = (props) => {
   };
 
   const selectedIds = getSelectedIds();
+  const uniqueIds = [...new Set(selectedIds)];
   const saveCompleData = (data, services) => {
     setIsLoading(true);
     const payload = [];
@@ -48,8 +50,11 @@ const PractitionerServices = (props) => {
     });
     const finalPayload = {
       employeeId: technicianDetails?.employeeId,
-      location: selectedLocation,
+      locationId: selectedLocation,
       services: payload,
+      createdBy: "string",
+      createdOn: moment.utc(moment().utc()).format(),
+      modifiedOn: moment.utc(moment().utc()).format(),
       modifiedBy: "string"
     };
     dispatch(updateServices(finalPayload))
@@ -78,15 +83,26 @@ const PractitionerServices = (props) => {
       });
   };
   return (
-    !isLoading && (
-      <GroupwiseCheckBoxes
-        saveCheckBoxData={saveCompleData}
-        isLoading={isLoading}
-        type="ALL"
-        selectedDataIDs={selectedIds}
-        editable={true}
-      />
-    )
+    <>
+      {!isLoading && uniqueIds.length > 0 && (
+        <GroupwiseCheckBoxes
+          saveCheckBoxData={saveCompleData}
+          isLoading={isLoading}
+          type="ALL"
+          selectedDataIDs={uniqueIds}
+          editable={true}
+        />
+      )}
+      {!isLoading && uniqueIds.length < 1 && (
+        <GroupwiseCheckBoxes
+          saveCheckBoxData={saveCompleData}
+          isLoading={isLoading}
+          type="ALL"
+          selectedDataIDs={[]}
+          editable={true}
+        />
+      )}
+    </>
   );
 };
 

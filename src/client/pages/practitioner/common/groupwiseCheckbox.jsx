@@ -229,7 +229,7 @@ const GroupwiseCheckbox = (props) => {
                           color: "#E4E4E4",
                           "&.Mui-checked": { color: "#8C71DF" }
                         }}
-                        checked={selectedCheckBoxIDs.includes(serviceGroupId)}
+                        defaultChecked={selectedCheckBoxIDs.includes(serviceGroupId)}
                       />
                       {serviceGroupName}
                     </Box>
@@ -247,9 +247,7 @@ const GroupwiseCheckbox = (props) => {
                   !isEmpty(services) && (
                     <Grid item md={6} key={serviceGroupId}>
                       <FormGroup>
-                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>
-                          {serviceGroupName}
-                        </Typography>
+                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                         {services?.map(
                           ({
                             serviceId,
@@ -273,7 +271,7 @@ const GroupwiseCheckbox = (props) => {
                                     <Checkbox
                                       sx={CommonStyleConstants().groupwiseCheckbox}
                                       onChange={() => handleFilterItemChecked(serviceId)}
-                                      checked={checkedItems.includes(serviceId)}
+                                      defaultChecked={checkedItems.includes(serviceId)}
                                     />
                                   }
                                   label={serviceName}
