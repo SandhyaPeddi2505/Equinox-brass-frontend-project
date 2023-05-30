@@ -59,10 +59,6 @@ const GroupwiseCheckbox = ({
     }
   }, []);
 
-  useEffect(() => {
-    console.log("checkBoxDataListInit", checkBoxDataListInit);
-  }, [checkBoxDataListInit]);
-
   const checkBoxLabel = {
     fontWeight: "400",
     alignItems: "center",
@@ -153,10 +149,6 @@ const GroupwiseCheckbox = ({
       }
     });
   };
-
-  useEffect(() => {
-    console.log("selectedCheckBoxIDs", selectedCheckBoxIDs);
-  }, [selectedCheckBoxIDs]);
 
   const [checkedItems, setCheckedItems] = useState([]);
 
