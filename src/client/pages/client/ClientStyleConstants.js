@@ -55,7 +55,7 @@ const ClientStyles = () => {
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-    padding: (theme) => theme.spacing(2, 2),
+    padding: 0,
     postition: "absolute"
   };
   const notesListPaper = {
@@ -125,14 +125,18 @@ const ClientStyles = () => {
   const rolesList = {
     display: "flex",
     justifyContent: "space-around",
-    marginLeft: "16px",
-    marginRight: "16px",
+    marginLeft: 0,
+    marginRight: 0,
     height: "60px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
+    padding: 0,
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "0 28px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -394,6 +398,47 @@ const ClientStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const notesPaperDetails = {
+    backgroundColor,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    padding: (theme) => theme.spacing(2, 2),
+    postition: "absolute"
+  };
+  const filterButton = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "145px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    marginRight: "8px"
+  };
+  const roleListNewNote = {
+    display: "flex",
+    justifyContent: "space-around",
+    marginLeft: 0,
+    marginRight: 0,
+    height: "60px",
+    fontWeight: "600",
+    color: (theme) => theme.palette.secondary.main,
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    backgroundColor: "rgba(140, 113, 223, 0.1)"
+  };
+  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const blueChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: "#6391FC",
+    border: 1,
+    borderColor: "#6391FC",
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
@@ -538,6 +583,12 @@ const ClientStyles = () => {
     notesListPaper,
     rolesList,
     notesView,
+    roleListNewNote,
+    filterButton,
+    tuneIcon,
+    blueChip,
+    keyBoardArrowDown,
+    notesPaperDetails,
     notesData,
     notesListTitle,
     notesTimeDate,
