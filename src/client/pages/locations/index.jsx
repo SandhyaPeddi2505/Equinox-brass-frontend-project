@@ -28,7 +28,6 @@ const Locations = () => {
     dispatch(locationsList());
   }, []);
 
-
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     const onClickMethod = handleDialogCreateOpen;
@@ -219,6 +218,7 @@ const Locations = () => {
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}
         btnTxt="Yes"
+        btnCancleTxt="No"
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

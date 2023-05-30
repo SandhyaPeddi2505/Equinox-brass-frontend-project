@@ -155,7 +155,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
               id="demo-radio-buttons-group-label"
               sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
             >
-              {locales[language].COMPLIMENTRY}
+              {locales[language].COMPLIMENTARY}
             </FormLabel>
             <Typography
               sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}

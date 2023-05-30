@@ -13,6 +13,7 @@ const ConfirmDialog = ({
   titleAlign,
   onSave,
   btnTxt,
+  btnCancleTxt,
   disableSave,
   variant,
   color,
@@ -25,25 +26,40 @@ const ConfirmDialog = ({
       {customFooter ? (
         customFooter()
       ) : (
-        <Button
-          disableElevation
-          type="submit"
-          variant={variant}
-          color={color}
-          onClick={onSave}
-          disabled={disableSave}
-          sx={{
-            bgcolor: (theme) => theme.palette.button.main,
-            color: (theme) => theme.palette.button.contrastText,
-            "&:hover": {
-              bgcolor: (theme) => theme.palette.button.main
-            },
-            padding: "8px 16px",
-            textTransform: "capitalize"
-          }}
-        >
-          {btnTxt || "Save"}
-        </Button>
+        <>
+          <Button
+            autoFocus
+            onClick={onClose}
+            sx={{
+              borderColor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.main,
+              border: 1,
+              marginRight: "8px",
+              textTransform: "capitalize"
+            }}
+          >
+            {btnCancleTxt || "Cancel"}
+          </Button>
+          <Button
+            disableElevation
+            type="submit"
+            variant={variant}
+            color={color}
+            onClick={onSave}
+            disabled={disableSave}
+            sx={{
+              bgcolor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.contrastText,
+              "&:hover": {
+                bgcolor: (theme) => theme.palette.button.main
+              },
+              padding: "8px 16px",
+              textTransform: "capitalize"
+            }}
+          >
+            {btnTxt || "Save"}
+          </Button>
+        </>
       )}
     </Box>
   </Dialog>
