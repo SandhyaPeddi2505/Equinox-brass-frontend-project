@@ -32,6 +32,7 @@ import { locales } from "@translations";
 import { createUser, updateUser } from "@redux/slices/users";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { successMessage } from "@config/app-config";
+import { uniqBy as _uniqBy } from "lodash";
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
   if (allRoles.length > 0) {
@@ -187,7 +188,8 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
-    setSelectedRoles((ob) => [...obj]);
+    const ad = _uniqBy(obj, "key");
+    setSelectedRoles((ob) => [...ad]);
   };
   const filterLocations = () => {
     const filteredList = [];
