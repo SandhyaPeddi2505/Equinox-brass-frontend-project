@@ -306,5 +306,9 @@ module.exports = {
     CODE_401: 401,
     CODE_500: 500
   },
+  SERVICE_TYPES: {
+    ADDONS: "ADDONS",
+    REGULAR: "REGULAR"
+  }
 };
 

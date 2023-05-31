@@ -13,6 +13,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { SERVICE_TYPES } from "@config/app-config";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -89,8 +90,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       isActive: 1,
       createdBy,
       modifiedBy: null,
-      eventServiceType: data?.serviceType ? "ADDONS" : "REGULAR",
-      remarks: "Good",
+      eventServiceType: data?.serviceType ? SERVICE_TYPES.ADDONS : SERVICE_TYPES.REGULAR,
+      remarks: "",
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
