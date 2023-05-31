@@ -214,6 +214,7 @@
   "LAST_VISITED":"DERNIÈRE_VISITE",
   "SEARCH_CLIENT":"Rechercher un client",
   "FIRSTNAME": "Le prénom est requis",
+  "FIRSTNAMELABLE": "Prénom",
   "FIRSTNAMEPATTERN": "Prénom invalide ",
   "MINFIRSTNAMEPATTERN": "Le prénom doit comporter au moins 3 caractères",
   "MAXFIRSTNAMEPATTERN": "Le prénom ne doit pas dépasser 20 caractères",
