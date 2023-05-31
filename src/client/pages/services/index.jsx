@@ -126,6 +126,7 @@ const Services = (props) => {
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
+            selectedGroupId={selectedGroupId}
           />
           <ServiceMeta
             selectedService={selectedService}
