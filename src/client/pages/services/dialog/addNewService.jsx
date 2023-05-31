@@ -13,6 +13,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { SERVICE_TYPES } from "@config/app-config";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -46,7 +47,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       name: "",
       serviceGroupId: "",
       description: "",
-      serviceType: "regular",
+      serviceType: false,
       basePrice: null,
       serviceCode: "",
       isPricingByLocation: null,
@@ -89,8 +90,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       isActive: 1,
       createdBy,
       modifiedBy: null,
-      eventServiceType: data?.serviceType || "REGULAR",
-      remarks: "Good",
+      eventServiceType: data?.serviceType ? SERVICE_TYPES.ADDONS : SERVICE_TYPES.REGULAR,
+      remarks: "",
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
@@ -185,8 +186,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
-              currentDataID={3}
-              selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
             />
           </Box>
@@ -205,9 +204,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
             type="REGULAR"
-            currentDataID={3}
-            selectedDataIDs={selectedComplList}
-            editable={false}
             setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>

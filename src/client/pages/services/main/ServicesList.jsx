@@ -48,7 +48,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
         <List>
           <Box sx={ServiceStyles().listHeaderBox}>
             <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
-            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{servicesListData?.length || "0"}</Typography>
+            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{(serviceAutoCompleteList || servicesListData)?.length || "0"}</Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
