@@ -97,7 +97,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       eventSubCategory: null,
       evetClassification: null,
       eventCode: "MT",
-      prepTime: data?.prepTime || 0,
+      prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
       minClient: 1,
