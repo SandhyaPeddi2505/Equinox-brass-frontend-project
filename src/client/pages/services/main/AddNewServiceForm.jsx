@@ -32,7 +32,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
                 name="serviceType"
                 control={control}
                 render={({ field: props }) => (
-                  <Checkbox {...props} checked={props.value} onChange={(e) => props.onChange(e.target.checked)} />
+                  <Checkbox {...props} onChange={(e) => props.onChange(e.target.checked)} />
                 )}
               />
             }

@@ -314,5 +314,9 @@ module.exports = {
   TIME_FORMAT: {
     TIME: "hh:mm A",
     TIME_PATTERN: "HHmmss"
+  },
+  SERVICE_TYPES: {
+    ADDONS: "ADDONS",
+    REGULAR: "REGULAR"
   }
 };

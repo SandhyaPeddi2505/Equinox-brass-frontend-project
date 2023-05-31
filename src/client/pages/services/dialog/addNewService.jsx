@@ -13,6 +13,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { SERVICE_TYPES } from "@config/app-config";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -46,7 +47,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       name: "",
       serviceGroupId: "",
       description: "",
-      serviceType: "regular",
+      serviceType: false,
       basePrice: null,
       serviceCode: "",
       isPricingByLocation: null,
@@ -89,14 +90,14 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       isActive: 1,
       createdBy,
       modifiedBy: null,
-      eventServiceType: data?.serviceType || "REGULAR",
-      remarks: "Good",
+      eventServiceType: data?.serviceType ? SERVICE_TYPES.ADDONS : SERVICE_TYPES.REGULAR,
+      remarks: "",
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
       eventCode: "MT",
-      prepTime: data?.prepTime || 0,
+      prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
       minClient: 1,
@@ -179,14 +180,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
             <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-              Create Add ons for `{currentFormValues?.name}`
+              Create Add ons for '{currentFormValues?.name}'
             </Typography>
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
-              currentDataID={3}
-              selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
             />
           </Box>
@@ -199,15 +198,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Complimentary Service for `{currentFormValues?.name}`
+            Create Complimentary Service for '{currentFormValues?.name}'
           </Typography>
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
             type="REGULAR"
-            currentDataID={3}
-            selectedDataIDs={selectedComplList}
-            editable={false}
             setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>
