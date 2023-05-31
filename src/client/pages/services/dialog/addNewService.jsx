@@ -79,6 +79,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const currentFormValues = watch();
 
   const onSubmit = (data) => {
+    console.log("🖖 ~ file: addNewService.jsx:82 ~ onSubmit ~ data:", data);
     const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
@@ -97,7 +98,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       eventSubCategory: null,
       evetClassification: null,
       eventCode: "MT",
-      prepTime: data?.prepTime || 0,
+      prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
       minClient: 1,
