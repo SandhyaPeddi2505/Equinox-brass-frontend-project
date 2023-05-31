@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CommonStyleConstants from "./CommonStyleConstants";
 import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
-
+import { uniqBy as _uniqBy } from "lodash";
 const SelectUnselectText = ({
   assignedText,
   selectText,
@@ -17,11 +17,10 @@ const SelectUnselectText = ({
   assignButtonText
 }) => {
   const [checked, setChecked] = useState(formChipsState);
-
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
 
-  const [chips, setChips] = useState([]);
+  const [chips, setChips] = useState(() => {});
   const [selected, setSelected] = useState([]);
 
   useEffect(() => {
@@ -30,7 +29,7 @@ const SelectUnselectText = ({
   }, [selectData]);
 
   useEffect(() => {
-    setSelChips(assignedData);
+    setSelChips(_uniqBy(assignedData, "key"));
   }, [assignedData]);
 
   const handleDelete = (newChip) => {
@@ -55,14 +54,20 @@ const SelectUnselectText = ({
       newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
     );
     setChips(updatedChipsData);
-
     const selectedChips = updatedChipsData
       .filter((chip) => chip.selected)
       .map((obj) => ({ key: obj.key, value: obj.value }));
+    const isSelected = selected.find((ch) => ch.key === newChip.key);
     const selectedChip = selected;
-    selectedChip.push(newChip);
-    setSelected([...selectedChip]);
-    setSelectedData([...selChips, ...selectedChips]);
+    if (isSelected) {
+      const index = selected.indexOf(isSelected);
+      selected.splice(index, 1);
+      setSelected([...selectedChip]);
+    } else {
+      selectedChip.push(newChip);
+      setSelected([...selectedChip]);
+    }
+    setSelectedData([...selChips, ...selected]);
   };
   return (
     <>
