@@ -8,7 +8,9 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ClientStyles from "../../../ClientStyleConstants";
 import { CLIENT_HISTORY } from "@config/app-config";
-
+import { DATE_CONFIG } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
+import moment from "moment";
 
 const PurchaseDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -240,7 +242,10 @@ const PurchaseDetailsComponent = (props) => {
                   </Grid>
                   <Grid item lg={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PURCHASED_ON}</Typography>
-                    <Typography sx={ClientStyles().collapseTableBodyData}>{mainData.service.purchasedOn}</Typography>
+                    <Typography sx={ClientStyles().collapseTableBodyData}>
+                      {moment(mainData.service.purchasedOn).format(DATE_CONFIG.DATE_FORMAT)} -
+                      {moment(mainData.service.purchasedOn).format(TIME_FORMAT.TIME)}
+                    </Typography>
                   </Grid>
                   <Grid item lg={4}>
                     <Typography sx={ClientStyles().collapseTableBody}>{locales[language].SKU}</Typography>
