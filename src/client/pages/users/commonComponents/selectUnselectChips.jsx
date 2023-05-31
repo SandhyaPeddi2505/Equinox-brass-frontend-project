@@ -51,21 +51,17 @@ const SelectUnselectText = ({
   };
 
   const handleAddChip = (newChip, idx) => {
-    console.log(newChip);
     const updatedChipsData = chips.map((chip) =>
       newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
     );
-    console.log(updatedChipsData);
     setChips(updatedChipsData);
 
     const selectedChips = updatedChipsData
       .filter((chip) => chip.selected)
       .map((obj) => ({ key: obj.key, value: obj.value }));
-    // console(selectedChips);
     const selectedChip = selected;
     selectedChip.push(newChip);
     setSelected([...selectedChip]);
-    console.log(selectedChip);
     setSelectedData([...selChips, ...selectedChips]);
   };
   return (
@@ -127,9 +123,7 @@ const SelectUnselectText = ({
             {selectText}
           </Typography>
           {chips?.map((chip, idx) => {
-            console.log(selected, chips);
             const isSelected = chip.selected || selected.find((ch) => ch.key === chip.key);
-            console.log(isSelected, chip.key);
             return (
               <Chip
                 key={chip.key}
