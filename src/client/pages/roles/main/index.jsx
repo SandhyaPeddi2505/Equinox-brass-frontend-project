@@ -37,7 +37,6 @@ import { useForm } from "react-hook-form";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
-  console.log("✅ rolesData    ", rolesData);
 
   const userPermissions = useSelector((state) => state.userPermissions.data);
 
@@ -56,14 +55,13 @@ const Roles = () => {
   });
 
   const [open, setOpen] = useState(false);
-
+  const [rolesCompleteList, setRolesCompleteList] = useState(rolesData);
   // *** STATE TO HIDE/SHOW FORM WHEN CLICKED ON PENCIL
   const [formInputState, setFormInputState] = useState(false);
   const [formChipsState, setFormChipsState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const [isLoading, setLoading] = useState(false);
-  const count = rolesData?.length;
-
+  const [count, setCount] = useState(0);
   //  DELETE DIALOGUE
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState(0);
@@ -76,7 +74,9 @@ const Roles = () => {
   }, []);
 
   useEffect(() => {
+    setRolesCompleteList(rolesData);
     setRole(rolesData[0]);
+    setCount(rolesData.length);
   }, [rolesData]);
 
   // SETTING UP HEADER BUTTON
@@ -90,17 +90,6 @@ const Roles = () => {
   }, [language]);
 
   const [selectRole, setRole] = useState();
-
-  const [value, setValueN] = useState("");
-  const searchValue = (event) => {
-    setValueN(event.target.value);
-    const val = event.target.value;
-    if (val.length > 1) {
-      dispatch(getUserRolesData(event.target.value));
-    } else {
-      dispatch(getUserRolesData());
-    }
-  };
 
   const getRole = (e) => {
     rolesData?.map((item, index) => {
@@ -230,6 +219,14 @@ const Roles = () => {
       });
   };
 
+  const handleChange = (prop) => (event) => {
+    const filteredRolesData = rolesData?.filter(({ roleName }) => {
+      return roleName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
+    });
+    setCount((filteredRolesData || rolesData)?.length || 0);
+    setRolesCompleteList(filteredRolesData || rolesData);
+  };
+
   return (
     <>
       <Grid container spacing={3}>
@@ -245,8 +242,7 @@ const Roles = () => {
               <Box sx={RolesStyles().rolesTextFieldBox}>
                 <TextField
                   label={locales[language].SEARCH_ROLES}
-                  onChange={searchValue}
-                  value={value}
+                  onChange={handleChange()}
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end">
@@ -260,11 +256,11 @@ const Roles = () => {
                 />
               </Box>
             </List>
-            {rolesData?.length === 0 ? (
+            {(rolesCompleteList || rolesData)?.length === 0 ? (
               <Typography sx={RolesStyles().listNoData}>{locales[language].NO_DATA}</Typography>
             ) : (
-              rolesData?.length &&
-              rolesData?.map((role, index) => {
+              (rolesCompleteList || rolesData)?.length &&
+              (rolesCompleteList || rolesData)?.map((role, index) => {
                 return (
                   <List key={index} sx={RolesStyles().listStyle}>
                     <ListItem
@@ -401,6 +397,7 @@ const Roles = () => {
         open={isOpen}
         onClose={handleClickClose}
         btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
         onSave={() => handleDelete(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

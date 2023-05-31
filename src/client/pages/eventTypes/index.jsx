@@ -13,6 +13,7 @@ import { showSnackBar } from "@redux/slices/global";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
 const Table = lazy(() => import("@components/table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddEventDialog = lazy(() => import("@pages/eventTypes/dialog/addNewEventTypeDialog"));
@@ -24,6 +25,9 @@ const EventTypes = () => {
   const [editDialogopen, setEditDialogClose] = useState(false);
   const [delID, setDelID] = useState(0);
   const [searchValue, setSearchValue] = useState("");
+
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   const dispatch = useDispatch();
   const eventTypesData = useSelector((state) => state.eventTypeReducer.typeListing.data);
@@ -233,7 +237,13 @@ const EventTypes = () => {
           <Table labelRowsPerPage={"Per"} rows={eventTypesActiveData} columns={columns} rowRoute={eventTypesRoutes} />
         ) : null}
       </Box>
-      <ConfirmDialog open={isOpen} onClose={handleClickOpen} btnTxt="Yes" onSave={() => deleteRow(delID)}>
+      <ConfirmDialog
+        open={isOpen}
+        onClose={handleClickOpen}
+        btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
+        onSave={() => deleteRow(delID)}
+      >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           Do you want to Delete this record?
         </Box>

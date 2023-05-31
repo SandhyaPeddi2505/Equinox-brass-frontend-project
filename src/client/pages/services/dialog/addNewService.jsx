@@ -195,7 +195,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 2,
-      caption: locales[language].COMPLIMENTRY,
+      caption: locales[language].COMPLIMENTARY,
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
