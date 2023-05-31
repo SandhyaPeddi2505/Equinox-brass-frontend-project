@@ -434,8 +434,8 @@ const userLocations2 = (props) => {
                 </Select>
                 {newlySelctedLocation && (
                   <Box sx={{ display: "flex" }}>
-                    <Typography sx={UserStyles().locationHeader}>Selected Location: </Typography>
-                    <Typography>{newlySelctedLocation.name} </Typography>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>Location Name </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
                   </Box>
                 )}
                 <SelectUnselectChips
@@ -475,7 +475,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />
@@ -494,7 +495,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />
@@ -520,8 +522,20 @@ const userLocations2 = (props) => {
               </>
             )}
             {formChipsState && (
-              <Box>
-                <Button type="submit" onClick={() => saveChanges()}>
+              <Box sx={{ textAlign: "end" }}>
+                <Button
+                  type="submit"
+                  onClick={() => saveChanges()}
+                  sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    padding: "8px 28px",
+                    textTransform: "capitalize",
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
                   {locales[language].ADD_LOCATION}
                 </Button>
               </Box>

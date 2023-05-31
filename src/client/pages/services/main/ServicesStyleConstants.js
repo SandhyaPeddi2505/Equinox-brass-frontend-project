@@ -122,6 +122,11 @@ const ServiceStyles = () => {
     color: "#44455D",
     marginBottom: "8px"
   };
+  const errorMessage = {
+    color: (theme) => theme.palette.error.main,
+    fontWight: "400",
+    fontSize: "0.75rem"
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -140,7 +145,8 @@ const ServiceStyles = () => {
     serviceGroupTab,
     profileTitle,
     profileContent,
-    listHeaderBox
+    listHeaderBox,
+    errorMessage
   };
 };
 
