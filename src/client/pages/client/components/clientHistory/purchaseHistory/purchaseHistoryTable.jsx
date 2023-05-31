@@ -15,6 +15,7 @@ import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PurchaseDetailsComponent from "@pages/client/components/clientHistory/purchaseHistory/purchaseDetailsComponent.jsx";
+import moment from "moment";
 
 function Row(props) {
   const { row } = props;
@@ -27,7 +28,13 @@ function Row(props) {
           {row.items}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.date}
+          {row.date ? (
+            <>
+              {moment(row.dateAndTime).format("MM/DD/YYYY")} | {moment(row.dateAndTime).format("hh:mm A")}
+            </>
+          ) : (
+            "--"
+          )}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}
@@ -41,7 +48,7 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.type === "servicePackage" ? (
             <Chip label="SERVICE PACKAGE" sx={ClientStyles().purchaseServicePackage}></Chip>
-          ) : row.type === "product" ? (
+          ) : row.type === "Product" ? (
             <Chip label="PRODUCT" sx={ClientStyles().purchaseProduct}></Chip>
           ) : (
             <Chip label="SERVICE" sx={ClientStyles().purchaseService}></Chip>
