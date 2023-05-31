@@ -16,7 +16,7 @@ const SelectUnselectText = ({
   formChipsState,
   assignButtonText
 }) => {
-  const [checked, setChecked] = useState(formChipsState);
+  const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
 
@@ -37,7 +37,8 @@ const SelectUnselectText = ({
   };
 
   useEffect(() => {
-    if (selChips?.length && chips?.length) {
+    // if (selChips?.length && chips?.length) {
+    if (selChips?.length) {
       const filteredChips = chips.filter((chip) => chip.selected);
 
       setSelectedData([...selChips, ...filteredChips]);
@@ -87,7 +88,8 @@ const SelectUnselectText = ({
                     height: "26px",
 
                     "& .MuiChip-deleteIcon": {
-                      display: formChipsState && checked ? "block" : "none"
+                      // display: formChipsState && checked ? "block" : "none"
+                      display: formChipsState ? "block" : "none"
                     }
                   }}
                 />
