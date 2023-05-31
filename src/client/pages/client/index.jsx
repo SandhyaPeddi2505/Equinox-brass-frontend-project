@@ -8,16 +8,18 @@ import { useDispatch } from "react-redux";
 
 const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true); // loading of data
   const dispatch = useDispatch();
-
   useEffect(() => {
     dispatch(fetchClientList());
   }, []);
 
   const dialogHandleClose = () => {
+    setIsLoading(true);
     dispatch(fetchClientList())
     .unwrap()
     .then((resp) => {
+      setIsLoading(false);
         })
     .catch((err) => {
       dispatch(
@@ -27,6 +29,7 @@ const Client = (props) => {
           type: "error"
         })
       );
+      setIsLoading(false);
     });
     setClientDialogopen(!clientDialogopen);
   };
@@ -46,7 +49,7 @@ const Client = (props) => {
 
   return (
     <>
-      <ClientTable></ClientTable>
+      <ClientTable isLoading={isLoading}/>
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );
