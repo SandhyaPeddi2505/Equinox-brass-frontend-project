@@ -4,7 +4,6 @@ import { addNewClient, fetchClientList } from "@redux/slices/addNewClient";
 import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
-import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { useDispatch } from "react-redux";
 
 const Client = (props) => {
@@ -12,11 +11,23 @@ const Client = (props) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(fetchLocationDetails());
     dispatch(fetchClientList());
   }, []);
 
   const dialogHandleClose = () => {
+    dispatch(fetchClientList())
+    .unwrap()
+    .then((resp) => {
+        })
+    .catch((err) => {
+      dispatch(
+        closeSnackBar({
+          open: true,
+          message: err,
+          type: "error"
+        })
+      );
+    });
     setClientDialogopen(!clientDialogopen);
   };
 
