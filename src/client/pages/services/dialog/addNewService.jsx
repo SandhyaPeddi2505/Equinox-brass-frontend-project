@@ -46,7 +46,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       name: "",
       serviceGroupId: "",
       description: "",
-      serviceType: "regular",
+      serviceType: false,
       basePrice: null,
       serviceCode: "",
       isPricingByLocation: null,
@@ -89,7 +89,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       isActive: 1,
       createdBy,
       modifiedBy: null,
-      eventServiceType: data?.serviceType || "REGULAR",
+      eventServiceType: data?.serviceType ? "ADDONS" : "REGULAR",
       remarks: "Good",
       instructions: data?.instructions || "",
       eventCategory: null,
@@ -185,8 +185,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
-              currentDataID={3}
-              selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
             />
           </Box>
@@ -205,9 +203,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
             type="REGULAR"
-            currentDataID={3}
-            selectedDataIDs={selectedComplList}
-            editable={false}
             setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>
