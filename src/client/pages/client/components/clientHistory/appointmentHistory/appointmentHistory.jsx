@@ -24,7 +24,7 @@ export default function AppointmentHistory() {
   ];
 
   const dispatch = useDispatch();
-  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
+  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
 
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
