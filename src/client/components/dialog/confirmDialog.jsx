@@ -1,6 +1,7 @@
 // import packages
 import React, { lazy } from "react";
 import { Box, Button } from "@mui/material";
+import CommonStyleConstants from "../CommonStyleConstants";
 
 // import componets
 const Dialog = lazy(() => import("."));
@@ -13,7 +14,7 @@ const ConfirmDialog = ({
   titleAlign,
   onSave,
   btnTxt,
-  btnCancleTxt,
+  btnCancelTxt,
   disableSave,
   variant,
   color,
@@ -27,18 +28,8 @@ const ConfirmDialog = ({
         customFooter()
       ) : (
         <>
-          <Button
-            autoFocus
-            onClick={onClose}
-            sx={{
-              borderColor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.main,
-              border: 1,
-              marginRight: "8px",
-              textTransform: "capitalize"
-            }}
-          >
-            {btnCancleTxt || "Cancel"}
+          <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
+            {btnCancelTxt || "Cancel"}
           </Button>
           <Button
             disableElevation
@@ -47,15 +38,7 @@ const ConfirmDialog = ({
             color={color}
             onClick={onSave}
             disabled={disableSave}
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText,
-              "&:hover": {
-                bgcolor: (theme) => theme.palette.button.main
-              },
-              padding: "8px 16px",
-              textTransform: "capitalize"
-            }}
+            sx={CommonStyleConstants().confirmYesButton}
           >
             {btnTxt || "Save"}
           </Button>

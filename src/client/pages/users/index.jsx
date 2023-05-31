@@ -392,7 +392,7 @@ const Users = () => {
       <ConfirmDialog
         open={isDeleteOpen}
         btnTxt={locales[language].YES}
-        btnCancleTxt={locales[language].NO}
+        btnCancelTxt={locales[language].NO}
         onClose={closeDialog}
         onSave={() => deleteUserRecord(rowRecord.userId)}
       >

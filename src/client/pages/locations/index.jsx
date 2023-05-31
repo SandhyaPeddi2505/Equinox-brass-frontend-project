@@ -218,7 +218,7 @@ const Locations = () => {
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
-        btnCancleTxt={locales[language].NO}
+        btnCancelTxt={locales[language].NO}
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

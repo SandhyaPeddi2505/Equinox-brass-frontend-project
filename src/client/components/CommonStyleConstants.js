@@ -22,6 +22,22 @@ const CommonStyleConstants = () => {
     marginRight: "30px",
     marginBottom: "24px"
   };
+  const confirmNoButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    marginRight: "8px",
+    textTransform: "capitalize"
+  };
+  const confirmYesButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    padding: "8px 16px",
+    textTransform: "capitalize"
+  };
   const proceedButtons = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
@@ -155,7 +171,9 @@ const CommonStyleConstants = () => {
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
-    assignedText
+    assignedText,
+    confirmNoButton,
+    confirmYesButton
   };
 };
 

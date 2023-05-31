@@ -241,7 +241,7 @@ const EventTypes = () => {
         open={isOpen}
         onClose={handleClickOpen}
         btnTxt={locales[language].YES}
-        btnCancleTxt={locales[language].NO}
+        btnCancelTxt={locales[language].NO}
         onSave={() => deleteRow(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
