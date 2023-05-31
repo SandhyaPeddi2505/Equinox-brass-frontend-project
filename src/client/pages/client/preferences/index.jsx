@@ -52,7 +52,6 @@ export default function Preferences() {
     });
 
     setClientPrefData({ locationID: prefID, practitioners });
-
   };
 
   useEffect(() => {
@@ -139,7 +138,7 @@ export default function Preferences() {
                           <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
                         )}
                       </Box>
-                      <Box sx={{ mt: 1 }}>
+                      <Box>
                         <img
                           src={EditAction}
                           onClick={() => {
