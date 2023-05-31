@@ -217,8 +217,8 @@ const Locations = () => {
       <ConfirmDialog
         open={isDeleteOpen}
         onClose={handleAlertDeleteOpen}
-        btnTxt="Yes"
-        btnCancleTxt="No"
+        btnTxt={locales[language].YES}
+        btnCancleTxt={locales[language].NO}
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

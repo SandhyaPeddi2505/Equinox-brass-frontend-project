@@ -316,7 +316,13 @@ export default function EditServiceGroupDialog(props) {
         </Paper>
       </Dialog>
 
-      <ConfirmDialog open={isOpen} onClose={handleClickClose} onSave={() => handleDelete(delID)}>
+      <ConfirmDialog
+        open={isOpen}
+        onClose={handleClickClose}
+        btnTxt={locales[language].YES}
+        btnCancleTxt={locales[language].NO}
+        onSave={() => handleDelete(delID)}
+      >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           {locales[language].DELETE_RECORD}
         </Box>

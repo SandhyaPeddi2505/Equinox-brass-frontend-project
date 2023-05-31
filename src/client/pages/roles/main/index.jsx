@@ -401,6 +401,7 @@ const Roles = () => {
         open={isOpen}
         onClose={handleClickClose}
         btnTxt={locales[language].YES}
+        btnCancleTxt={locales[language].NO}
         onSave={() => handleDelete(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
