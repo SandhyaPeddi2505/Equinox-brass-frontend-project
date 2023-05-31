@@ -30,7 +30,7 @@ export default function PurchaseHistory() {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(purchaseHistoryList(6));
+    dispatch(purchaseHistoryList(clientId));
   }, []);
 
   const purchaseHistorySearch = (event) => {

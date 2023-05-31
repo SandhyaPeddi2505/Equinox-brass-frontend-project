@@ -16,6 +16,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
 import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -30,7 +32,8 @@ function Row(props) {
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.dateAndTime ? (
             <>
-              {moment(row.dateAndTime).format("MM/DD/YYYY")} | {moment(row.dateAndTime).format("hh:mm A")}
+              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
             </>
           ) : (
             "--"

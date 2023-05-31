@@ -7,6 +7,8 @@ import { Button, Divider } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ClientStyles from "../../../ClientStyleConstants";
+import { CLIENT_HISTORY } from "@config/app-config";
+
 
 const PurchaseDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -14,7 +16,7 @@ const PurchaseDetailsComponent = (props) => {
   const { mainData } = props;
 
   const typeDetail = (mainData) => {
-    if (mainData.type === "servicePackage") {
+    if (mainData.type === CLIENT_HISTORY.SERVICE_PACKAGES) {
       return (
         <>
           <Box sx={{ backgroundColor: "#F5F9FF", minWidth: "1000" }}>
@@ -131,7 +133,7 @@ const PurchaseDetailsComponent = (props) => {
           </Box>
         </>
       );
-    } else if (mainData.type === "Product") {
+    } else if (mainData.type === CLIENT_HISTORY.PRODUCT) {
       return (
         <Box sx={{ backgroundColor: "#F5F9FF", minWidth: 1000 }}>
           <Box sx={{ ml: 3 }}>

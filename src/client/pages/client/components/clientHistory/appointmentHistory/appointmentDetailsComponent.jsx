@@ -7,6 +7,7 @@ import { Button, Divider } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import moment from "moment";
+import { TIME_FORMAT } from "@config/app-config";
 
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -30,8 +31,8 @@ const AppointmentDetailsComponent = (props) => {
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].TIME}</Typography>
                         <Typography sx={ClientStyles().collapseTableBodyData}>
-                          {moment(data.startTime, "HHmmss").format("hh:mm:A")} -
-                          {moment(data.endTime, "HHmmss").format("hh:mm:A")}
+                          {moment(data.startTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)} -
+                          {moment(data.endTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)}
                         </Typography>
                       </Grid>
                       <Grid item lg={4}>
