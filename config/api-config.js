@@ -328,12 +328,10 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/appointmentHistory/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data}`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistory/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/purchaseHistory`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/purchase_history/${data}`;
   }
 };
 

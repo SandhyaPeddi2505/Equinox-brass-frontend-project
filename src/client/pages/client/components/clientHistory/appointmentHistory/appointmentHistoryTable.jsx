@@ -15,6 +15,9 @@ import ClientStyles from "../../../ClientStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import AppointmentDetailsComponent from "@pages/client/components/clientHistory/appointmentHistory/appointmentDetailsComponent.jsx";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -22,12 +25,19 @@ function Row(props) {
 
   return (
     <React.Fragment>
-      <TableRow key={row.servicePackage} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+      <TableRow key={row.serviceName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ServiceStyles().tableBody}>
-          {row.servicePackage}
+          {row.serviceName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.dateAndTime}
+          {row.dateAndTime ? (
+            <>
+              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+            </>
+          ) : (
+            "--"
+          )}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.location}

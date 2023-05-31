@@ -1,4 +1,4 @@
-import { ADD_CLIENT_TYPE_VALIDATION, REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { REGEX, genders} from "@config/app-config";
 import {
   Box,
   Button,
@@ -62,6 +62,42 @@ function SimpleDialog(props) {
   const [addClicked, setaddClicked] = useState();
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const theme = useTheme();
+
+  useEffect(() => {
+    if (localStorage.getItem("app_meta") === null) {
+      dispatch(masterList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          );
+        });
+    }
+    if (localStorage.getItem("app_meta_location") === null) {
+      dispatch(masterLocationList())
+        .unwrap()
+        .then((response) => {
+          localStorage.setItem("app_meta_location", JSON.stringify(response.data));
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err,
+              type: "error"
+            })
+          );
+        });
+    }
+  }, []);
+
   const handleClose = () => {
     reset();
     setLocation("");
@@ -118,25 +154,6 @@ function SimpleDialog(props) {
     }
     setAlterEmail(event.target.value);
   };
-
-  useEffect(() => {
-    if (localStorage.getItem("app_meta") === null) {
-      dispatch(masterList())
-        .unwrap()
-        .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
-        })
-        .catch((err) => {});
-    }
-    if (localStorage.getItem("app_meta_location") === null) {
-      dispatch(masterLocationList())
-        .unwrap()
-        .then((response) => {
-          localStorage.setItem("app_meta_location", JSON.stringify(response));
-        })
-        .catch((err) => {});
-    }
-  }, []);
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
@@ -223,7 +240,7 @@ function SimpleDialog(props) {
                       render={({ field }) => (
                         <TextField
                           {...field}
-                          label={locales[language].FIRSTNAME}
+                          label={locales[language].FIRSTNAMELABLE}
                           variant="outlined"
                           fullWidth
                           margin="normal"
@@ -273,8 +290,8 @@ function SimpleDialog(props) {
                           select
                           label={locales[language].DEFAULT_LOCATION}
                         >
-                          {locations?.data &&
-                            locations?.data?.map((option) => (
+                          {locations &&
+                            locations?.map((option) => (
                               <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
                                 {option.name}
                               </MenuItem>
