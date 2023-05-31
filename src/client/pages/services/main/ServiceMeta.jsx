@@ -204,7 +204,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
               />
             </TabPanel>
             <TabPanel value={2}>
-              <Table locationDetailsData={locationDetailsData} />
+              <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
             </TabPanel>
             <TabPanel value={3}>
               <GroupwiseCheckBoxes
