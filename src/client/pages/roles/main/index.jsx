@@ -191,6 +191,7 @@ const Roles = () => {
       },
       asyncRequest: true
     };
+
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
