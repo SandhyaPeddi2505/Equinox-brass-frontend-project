@@ -179,7 +179,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
             <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-              Create Add ons for `{currentFormValues?.name}`
+              Create Add ons for '{currentFormValues?.name}'
             </Typography>
             <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
@@ -199,7 +199,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Complimentary Service for `{currentFormValues?.name}`
+            Create Complimentary Service for '{currentFormValues?.name}'
           </Typography>
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
