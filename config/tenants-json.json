@@ -2,6 +2,7 @@
   "LIGHT": {
     "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
     "typography": { "fontFamily": "Poppins, sans-serif" },
+    "translationSupport": false,
     "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },
 
     "palette": {
@@ -79,6 +80,7 @@
   "EQUINOX": {
     "breakpoints": { "values": { "xs": 0, "sm": 420, "md": 821, "lg": 1024, "xl": 1440 } },
     "typography": { "fontFamily": "Poppins, sans-serif" },
+    "translationSupport": true,
     "logo": { "url": "https://assets.cdn-equinox.com/images/equinox-white.svg" },
     "palette": {
       "mode": "dark",
