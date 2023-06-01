@@ -4,10 +4,12 @@ export function getServicePath() {
 }
 
 // Client side API switching:
-const { location: { origin } } = window;
-const isLocalhost = origin.indexOf('localhost') > -1;
-const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
-const isStag = origin.indexOf('stag-') > -1;
+const {
+  location: { origin }
+} = window;
+const isLocalhost = origin.indexOf("localhost") > -1;
+const isQA = origin.indexOf("qa-") > -1 || origin.indexOf("int-") > -1 || origin.indexOf("test-") > -1;
+const isStag = origin.indexOf("stag-") > -1;
 const isProd = !isQA && !isStag && !isLocalhost;
 
 export function getApiBaseEndPoint() {
@@ -20,7 +22,6 @@ export function getApiBaseEndPoint() {
   } else {
     return process.env.API_BASE_ENDPOINT;
   }
-  return process.env.API_BASE_ENDPOINT;
 }
 
 export function getServiceLocalTestPath() {
@@ -168,10 +169,14 @@ export const USERS = {
 
 export const CUSTOMAVAIABLITY = {
   customAvaiablityList: (data) => {
-    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom/employee/${data.employeeId}/location/${data.locationId}`;
+    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom/employee/${
+      data.employeeId
+    }/location/${data.locationId}`;
   },
   calanderNotesList: (data) => {
-    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom/${data.year}/${data.month}/employeeId/${data.employeeId}/locationId/${data.locationId}`;
+    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom/${data.year}/${
+      data.month
+    }/employeeId/${data.employeeId}/locationId/${data.locationId}`;
   },
   create: () => {
     return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/customAvailability`;
@@ -180,7 +185,9 @@ export const CUSTOMAVAIABLITY = {
     return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/customAvailability`;
   },
   delete: (data) => {
-    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom?availabilityId=${data.availabilityId}&employeeId=${data.employeeId}&locationId=${data.locationId}`;
+    return `${getApiBaseEndPoint()}staff-manager-service/v1/employee-working-hours/custom?availabilityId=${
+      data.availabilityId
+    }&employeeId=${data.employeeId}&locationId=${data.locationId}`;
   }
 };
 
@@ -190,13 +197,13 @@ export const STANDARDAVAILABILITY = {
     else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
   },
   create: () => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
   update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
-  delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
+  delete: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standard?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
   }
 };
 
@@ -295,11 +302,16 @@ export const MASTER = {
 export const CLIENTLISTDETAILS = {
   fetchClientList: (paginationData) => {
     if (paginationData)
-      return `${getApiBaseEndPoint()}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`; // Search
+      return `${getApiBaseEndPoint()}client-manager-service/client-service/find/${paginationData.searchData}/${
+        paginationData.currentPage
+      }/${paginationData.pageSize}`;
+    // Search
     else return `${getApiBaseEndPoint()}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
-    return `${getApiBaseEndPoint()}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;
+    return `${getApiBaseEndPoint()}client-manager-service/client-service/find/${paginationData.searchData}/${
+      paginationData.currentPage
+    }/${paginationData.pageSize}`;
   }
 };
 
