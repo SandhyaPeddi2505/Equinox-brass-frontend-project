@@ -189,7 +189,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 1,
-      caption: locales[language].ADD_ONS,
+      caption: locales[language].ADD.concat("-", locales[language].ONS),
       renderComponent: (
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
