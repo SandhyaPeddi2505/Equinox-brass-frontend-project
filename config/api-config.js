@@ -13,13 +13,13 @@ export const isProd = !isQA && !isStag && !isLocalhost;
 export function getApiBaseEndPoint() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   if (isQA) {
-    return process.env.API_DEV_BASE_ENDPOINT;
+    return process.env.API_BASE_ENDPOINT;
   } else if (isStag) {
     return process.env.API_STAG_BASE_ENDPOINT;
   } else if (isProd) {
-    return process.env.API_BASE_ENDPOINT;
+    return process.env.API_PROD_BASE_ENDPOINT;
   } else {
-    return process.env.API_DEV_BASE_ENDPOINT;
+    return process.env.API_BASE_ENDPOINT;
   }
 }
 
