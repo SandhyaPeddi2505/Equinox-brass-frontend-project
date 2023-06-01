@@ -79,7 +79,7 @@ function ServiceGroup(props) {
               borderRadius: "50%",
               backgroundColor: "#8C71DF",
               "&.Mui-disabled": { opacity: 0 },
-              display: count <= 8 ? "none" : "block"
+              display: count <= 4 ? "none" : "block"
             }
           }}
         >

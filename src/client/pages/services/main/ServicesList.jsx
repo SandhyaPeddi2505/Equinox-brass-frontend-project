@@ -21,17 +21,21 @@ import { locales } from "@translations";
 import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
-function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
+function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService, selectedGroupId }) {
 
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
-  const [values, setValues] = React.useState({
-    searchService: ""
-  });
+  const [searchService, setSearchService] = useState("");
+
+  useEffect(() => {
+    setSearchService("")
+    setServiceAutoCompleteList(servicesListData)
+  }, [selectedGroupId])
 
   const handleChange = (prop) => (event) => {
+    setSearchService(event?.target?.value)
     const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
       return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
     });
@@ -40,6 +44,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
+    return () => {
+      setServiceAutoCompleteList([])
+    };
   }, []);
 
   return (
@@ -56,6 +63,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
               label={locales[language].SEARCH_SERVICES}
               variant="outlined"
               fullWidth
+              value={searchService}
               onChange={handleChange()}
               endAdornment={<InputAdornment position="end"></InputAdornment>}
             />

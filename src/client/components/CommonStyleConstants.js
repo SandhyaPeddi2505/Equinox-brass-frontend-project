@@ -130,6 +130,9 @@ const CommonStyleConstants = () => {
   };
 
   const chipAssignButton = {
+    height: "26px",
+    fontSize: "12px",
+    fontWeight: "500",
     mr: 1,
     mb: 1,
     border: 1,

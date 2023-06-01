@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import CommonStyleConstants from "./CommonStyleConstants";
 import RemoveCircleIcon from "@mui/icons-material/RemoveCircle";
-
+import { uniqBy as _uniqBy } from "lodash";
 const SelectUnselectText = ({
   assignedText,
   selectText,
@@ -16,12 +16,11 @@ const SelectUnselectText = ({
   formChipsState,
   assignButtonText
 }) => {
-  const [checked, setChecked] = useState(formChipsState);
-
+  const [checked, setChecked] = useState();
   // ALREADY SELECTED CHIPS DATA
   const [selChips, setSelChips] = useState([]);
 
-  const [chips, setChips] = useState([]);
+  const [chips, setChips] = useState(() => {});
   const [selected, setSelected] = useState([]);
 
   useEffect(() => {
@@ -30,15 +29,20 @@ const SelectUnselectText = ({
   }, [selectData]);
 
   useEffect(() => {
-    setSelChips(assignedData);
+    setSelChips(_uniqBy(assignedData, "key"));
   }, [assignedData]);
 
   const handleDelete = (newChip) => {
     setSelChips((chips) => chips.filter((chip) => chip.key !== newChip.key));
+    const isSelected = selected.find((ch) => ch.key === newChip.key);
+    const selectedChip = selected;
+    const index = selected.indexOf(isSelected);
+    selected.splice(index, 1);
+    setSelected([...selectedChip]);
   };
 
   useEffect(() => {
-    if (selChips?.length && chips?.length) {
+    if (selChips?.length) {
       const filteredChips = chips.filter((chip) => chip.selected);
 
       setSelectedData([...selChips, ...filteredChips]);
@@ -55,14 +59,20 @@ const SelectUnselectText = ({
       newChip.key === chip.key ? { ...chip, selected: !chip.selected } : chip
     );
     setChips(updatedChipsData);
-
     const selectedChips = updatedChipsData
       .filter((chip) => chip.selected)
       .map((obj) => ({ key: obj.key, value: obj.value }));
+    const isSelected = selected.find((ch) => ch.key === newChip.key);
     const selectedChip = selected;
-    selectedChip.push(newChip);
-    setSelected([...selectedChip]);
-    setSelectedData([...selChips, ...selectedChips]);
+    if (isSelected) {
+      const index = selected.indexOf(isSelected);
+      selected.splice(index, 1);
+      setSelected([...selectedChip]);
+    } else {
+      selectedChip.push(newChip);
+      setSelected([...selectedChip]);
+    }
+    setSelectedData([...selChips, ...selected]);
   };
   return (
     <>
@@ -80,9 +90,12 @@ const SelectUnselectText = ({
                     mr: 1,
                     mb: 1,
                     height: "26px",
+                    fontSize: "12px",
+                    fontWeight: "500",
+                    color: "#232429",
 
                     "& .MuiChip-deleteIcon": {
-                      display: formChipsState && checked ? "block" : "none"
+                      display: formChipsState ? "block" : "none"
                     }
                   }}
                 />
@@ -132,9 +145,11 @@ const SelectUnselectText = ({
                 sx={{
                   mr: 1,
                   mb: 1,
+                  fontSize: "12px",
+                  fontWeight: "500",
                   height: "26px",
                   backgroundColor: isSelected ? "#E2EBFF" : "",
-                  color: isSelected ? "#6391FC" : "",
+                  color: isSelected ? "#232429" : "",
                   "&:hover": {
                     backgroundColor: "#E2EBFF",
                     color: "#6391FC"

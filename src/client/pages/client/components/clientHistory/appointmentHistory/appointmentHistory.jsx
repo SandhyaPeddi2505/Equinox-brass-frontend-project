@@ -8,11 +8,13 @@ import { useSelector, useDispatch } from "react-redux";
 import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
-
+import { useParams } from "react-router-dom";
 
 export default function AppointmentHistory() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const { clientId } = useParams();
+
   const cell = [
     locales[language].SERVICES,
     locales[language].DATE_TIME,
@@ -22,13 +24,13 @@ export default function AppointmentHistory() {
   ];
 
   const dispatch = useDispatch();
-  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
+  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
 
   const [filteredList, setFilteredList] = useState(appointmentHistoryData);
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(appointmentHistoryList());
+    dispatch(appointmentHistoryList(clientId));
   }, []);
 
   const appointmentHistorySearch = (event) => {
