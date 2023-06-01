@@ -53,7 +53,6 @@ function ServiceGroup(props) {
   };
 
   const getGroupIconURL = (groupIconName = "na") => {
-    console.log("🖖 ~ file: serviceGroup.jsx:56 ~ getGroupIconURL ~ groupIconName:", groupIconName);
     const icn = _find(Icons, { name: groupIconName.toLowerCase() });
     return icn ? icn.url : "";
   };
@@ -90,15 +89,8 @@ function ServiceGroup(props) {
           ) : (
             serviceData?.length &&
             serviceData?.map((serviceGrp, index) => {
-              // console.log(
-              //   "🖖 ~ file: serviceGroup.jsx:92 ~ serviceData?.map ~ serviceData:",
-              // serviceGrp.iconURL ? getGroupIconURL(serviceGrp.iconURL) : "";
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
-              // );
-              console.log("IconURL", IconURL);
 
-              // return Icons.map((item, index) => {
-              //   if (item.name === serviceGrp.iconURL) {
               return (
                 <Tab
                   onClick={() => {
@@ -128,8 +120,6 @@ function ServiceGroup(props) {
                   key={index}
                 ></Tab>
               );
-              //   }
-              // });
             })
           )}
         </Tabs>
