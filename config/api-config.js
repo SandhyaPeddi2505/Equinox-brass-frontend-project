@@ -22,7 +22,6 @@ export function getApiBaseEndPoint() {
   } else {
     return process.env.API_BASE_ENDPOINT;
   }
-  return process.env.API_BASE_ENDPOINT;
 }
 
 export function getServiceLocalTestPath() {
