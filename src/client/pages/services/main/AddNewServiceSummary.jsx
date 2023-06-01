@@ -51,14 +51,6 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
           </Typography>
         </Grid>
         <Grid item xs={12}>
-          <Typography
-            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-            gutterBottom
-          >
-            {summary?.instructions}
-          </Typography>
-        </Grid>
-        <Grid item xs={12}>
           <Divider sx={{ mt: 2, mb: 2 }}></Divider>
         </Grid>
         <Grid item xs={12} container spacing={2}>
@@ -141,6 +133,20 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
               id="demo-radio-buttons-group-label"
               sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
             >
+              {locales[language].INSTRUCTIONS}
+            </FormLabel>
+            <Typography
+            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
+            gutterBottom
+          >
+            {summary?.instructions}
+          </Typography>
+          </Item>
+          <Item>
+            <FormLabel
+              id="demo-radio-buttons-group-label"
+              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            >
               {locales[language].ADDONS}
             </FormLabel>
             <Typography
@@ -149,6 +155,24 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
             >
               {selectedAdOns?.join()}
             </Typography>
+          </Item>
+       
+         
+        </Grid>
+        <Grid>
+        <Item>
+            <FormLabel
+              id="demo-radio-buttons-group-label"
+              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            >
+              {locales[language].DESCRIPTION}
+            </FormLabel>
+            <Typography
+            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
+            gutterBottom
+          >
+            {summary?.description}
+          </Typography>
           </Item>
           <Item>
             <FormLabel
