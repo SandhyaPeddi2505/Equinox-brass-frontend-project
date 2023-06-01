@@ -87,6 +87,12 @@ Resources:
               Value: !Ref EnvironmentParameter
             - Name: EQUINOX_API_URL
               Value: '{{resolve:ssm:/core/equinox-api-url}}'
+            - Name: APP_ENV
+              Value: !Ref EnvironmentParameter  
+            - Name: ELASTIC_APM_ENDPOINT
+              Value: '{{resolve:ssm:/ops/elastic/apm_endpoint}}'
+            - Name: APP_NAME
+              Value: !Ref AppName
             # DOUBLECHECK PARAMETERS REQUIRED TO USE APM.  APP_NAME, ELASTIC_APM_ENDPOINT, APP_ENV where all required instead of the above in user-access
           Secrets:
             - Name: ELASTIC_APM_SECRET_TOKEN
