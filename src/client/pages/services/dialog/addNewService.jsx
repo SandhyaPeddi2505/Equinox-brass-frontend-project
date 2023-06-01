@@ -108,7 +108,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       complementoryEventTypeIds: data?.complementoryEventTypeIds
     };
 
-    if (payLoad.duration + payLoad.prepTime + payLoad.cleanupTime < 30) {
+    const totalServiceTime = payLoad.duration + payLoad.prepTime + payLoad.cleanupTime;
+
+    if (totalServiceTime < 30) {
       dispatch(
         showSnackBar({
           open: true,
