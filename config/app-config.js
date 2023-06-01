@@ -316,7 +316,7 @@ module.exports = {
     TIME_PATTERN: "HHmmss"
   },
   SERVICE_TYPES: {
-    ADDONS: "ADDON",
+    ADDONS: "ADDONS",
     REGULAR: "REGULAR"
   }
 };

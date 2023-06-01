@@ -27,8 +27,6 @@ const EditUser = (props) => {
   const [isLoading, setLoading] = React.useState(false);
   const handleDelete = () => {};
   const handleClose = () => {
-    reset();
-    setCurrentStep(0);
     props.onClose();
   };
   const getUser = () => {

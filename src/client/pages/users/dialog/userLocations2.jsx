@@ -122,17 +122,12 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
-    const rolesModified = [];
-    obj?.roles?.map((r) => {
-      const role = { key: r.id, value: r.name };
-      rolesModified.push(role);
+    setCurrentLocation(obj);
+    const loc = assignedLoc.filter((l) => {
+      if (isSetupNewLocation.id === obj.id) {
+        return l;
+      }
     });
-    const currentLoc = {
-      id: obj.id,
-      name: obj.name,
-      roles: rolesModified
-    };
-    setCurrentLocation(currentLoc);
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 

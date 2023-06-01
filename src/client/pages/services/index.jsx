@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { REDUX_KEYS } from "@config/app-config";
+import { fetchLocationTax } from "@redux/slices/locationDefultSlice";
 import ServiceGroup from "./main/serviceGroup";
 import ServicesList from "./main/ServicesList";
 import ServiceMeta from "./main/ServiceMeta";
@@ -18,7 +19,6 @@ const Services = (props) => {
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedGroupName, setSelectedGroupName] = useState();
-  const [selectedServiceData, setSelectedServiceData] = useState();
   const [selectedService, setSelectedService] = useState();
   const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +38,7 @@ const Services = (props) => {
       .catch((err) => {
         console.log(err);
       });
+    dispatch(fetchLocationTax());
     setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
     setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
   }, [refreshServiceGroup]);
@@ -126,15 +127,12 @@ const Services = (props) => {
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
             selectedGroupId={selectedGroupId}
-            setSelectedGroupName={setSelectedGroupName}
-            updatedServiceData={selectedServiceData}
           />
           <ServiceMeta
             selectedService={selectedService}
             selectedGroupId={selectedGroupId}
             serviceGroupData={serviceGroup}
             selectedGroupName={selectedGroupName}
-            setSelectedServiceData={setSelectedServiceData}
           ></ServiceMeta>
         </Box>
       ) : null}
