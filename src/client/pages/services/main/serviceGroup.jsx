@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Icons from "@assets/images/icons";
-import { get } from "lodash";
+import { get, find as _find } from "lodash";
 import { locales } from "@translations";
 import EditServiceGroupDialog from "../dialog/editServiceGroup";
 import ServiceGroupDialog from "../dialog/addNewServiceGroup";
@@ -40,7 +40,7 @@ function ServiceGroup(props) {
   };
 
   const getGroupData = (grpName, id) => {
-    getSelectedGroupName(grpName)
+    getSelectedGroupName(grpName);
     getSelectedGroupId(id);
     setSelectedGroupId(id);
     getName(grpName);
@@ -50,6 +50,12 @@ function ServiceGroup(props) {
   const openEditDialog = (service) => {
     setEditData(service);
     setEditOpen(true);
+  };
+
+  const getGroupIconURL = (groupIconName = "na") => {
+    console.log("🖖 ~ file: serviceGroup.jsx:56 ~ getGroupIconURL ~ groupIconName:", groupIconName);
+    const icn = _find(Icons, { name: groupIconName.toLowerCase() });
+    return icn ? icn.url : "";
   };
 
   return (
@@ -83,40 +89,47 @@ function ServiceGroup(props) {
             </Typography>
           ) : (
             serviceData?.length &&
-            serviceData?.map((serviceGrp) => {
-              return Icons.map((item, index) => {
-                if (item.name === serviceGrp.iconURL) {
-                  return (
-                    <Tab
-                      onClick={() => {
-                        getGroupData(serviceGrp.serviceGroupName, serviceGrp.serviceGroupId);
-                      }}
-                      sx={
-                        selectedGroupId === serviceGrp.serviceGroupId
-                          ? ServiceStyles().activeServiceGroup
-                          : ServiceStyles().deactiveServiceGroup
-                      }
-                      icon={
-                        <Box sx={{ display: "flex" }}>
-                          <img src={item.url} alt="no-icon" />
-                          <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
-                            {serviceGrp.serviceGroupName}
-                          </Typography>
-                          {serviceGrp.serviceGroupId === selectedGroupId ? (
-                            <EditOutlinedIcon
-                              sx={{ height: "16px", width: "16px" }}
-                              onClick={() => {
-                                openEditDialog(serviceGrp);
-                              }}
-                            />
-                          ) : null}
-                        </Box>
-                      }
-                      key={index}
-                    ></Tab>
-                  );
-                }
-              });
+            serviceData?.map((serviceGrp, index) => {
+              // console.log(
+              //   "🖖 ~ file: serviceGroup.jsx:92 ~ serviceData?.map ~ serviceData:",
+              // serviceGrp.iconURL ? getGroupIconURL(serviceGrp.iconURL) : "";
+              const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
+              // );
+              console.log("IconURL", IconURL);
+
+              // return Icons.map((item, index) => {
+              //   if (item.name === serviceGrp.iconURL) {
+              return (
+                <Tab
+                  onClick={() => {
+                    getGroupData(serviceGrp.serviceGroupName, serviceGrp.serviceGroupId);
+                  }}
+                  sx={
+                    selectedGroupId === serviceGrp.serviceGroupId
+                      ? ServiceStyles().activeServiceGroup
+                      : ServiceStyles().deactiveServiceGroup
+                  }
+                  icon={
+                    <Box sx={{ display: "flex" }}>
+                      {IconURL && <img src={IconURL} alt="" />}
+                      <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
+                        {serviceGrp.serviceGroupName}
+                      </Typography>
+                      {serviceGrp.serviceGroupId === selectedGroupId ? (
+                        <EditOutlinedIcon
+                          sx={{ height: "16px", width: "16px" }}
+                          onClick={() => {
+                            openEditDialog(serviceGrp);
+                          }}
+                        />
+                      ) : null}
+                    </Box>
+                  }
+                  key={index}
+                ></Tab>
+              );
+              //   }
+              // });
             })
           )}
         </Tabs>

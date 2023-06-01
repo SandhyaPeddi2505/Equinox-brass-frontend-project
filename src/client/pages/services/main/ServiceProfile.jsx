@@ -21,6 +21,7 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
+  console.log("🖖 ~ file: ServiceProfile.jsx:24 ~ Profile:", Profile);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -129,6 +130,7 @@ const ServiceProfile = ({
     obj.prepTime = parseInt(obj.prepTime);
 
     obj.isPricingByLocation = selectedPricingByLoc;
+    console.log("🖖 ~ file: ServiceProfile.jsx:132 ~ onSubmit ~ obj:", obj);
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
