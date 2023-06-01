@@ -88,7 +88,7 @@ echo "[ Building image with '${IMAGE_VERSION}' tag ]"
 # build the docker image and push to an image repository
 echo "[ Building Container with '${IMAGE_REPO_NAME}' tag ]"
 # Any build steps require for java should be add here & update the docker build command as reuiqred
-docker build ${DOCKER_BUILD_ARGS} --build-arg "SSH_PRIVATE_KEY_BASE64=${SSH_PRIVATE_KEY_BASE64}" -f "$DOCKERFILE" -t "${IMAGE_REPO_NAME}" .
+docker build ${DOCKER_BUILD_ARGS} --build-arg "SSH_PRIVATE_KEY_BASE64=${SSH_PRIVATE_KEY_BASE64}" --build-arg "ENV=${ENV}" -f "$DOCKERFILE" -t "${IMAGE_REPO_NAME}" .
 
 # Do not deploy pull requests if var is set and not false
 if [ -n "${TRAVIS_PULL_REQUEST}" ] && [ "${TRAVIS_PULL_REQUEST}" != "false" ]; then
