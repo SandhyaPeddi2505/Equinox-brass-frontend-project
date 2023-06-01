@@ -110,11 +110,12 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
 
     const totalServiceTime = payLoad.duration + payLoad.prepTime + payLoad.cleanupTime;
 
+    console.log(totalServiceTime);
     if (totalServiceTime < 30) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: "less",
           type: "error"
         })
       );
@@ -189,7 +190,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 1,
-      caption: locales[language].ADD.concat("-", locales[language].ONS),
+      caption: locales[language].ADD_ONS,
       renderComponent: (
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
