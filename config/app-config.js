@@ -306,5 +306,17 @@ module.exports = {
     CODE_401: 401,
     CODE_500: 500
   },
+  CLIENT_HISTORY: {
+    SERVICE_PACKAGES: "Service packages",
+    SERVICE: "Sevice",
+    PRODUCT: "Product"
+  },
+  TIME_FORMAT: {
+    TIME: "hh:mm A",
+    TIME_PATTERN: "HHmmss"
+  },
+  SERVICE_TYPES: {
+    ADDONS: "ADDONS",
+    REGULAR: "REGULAR"
+  }
 };
-

@@ -90,3 +90,11 @@
   padding-left: 0;
   padding-right: 0;
 }
+.MuiTab-textColorPrimary {
+  &.Mui-selected {
+    color: #8c71df;
+  }
+}
+.MuiTabs-indicator {
+  background-color: #8c71df;
+}

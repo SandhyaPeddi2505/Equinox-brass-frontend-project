@@ -111,7 +111,7 @@ const ClientTable = (props) => {
   }); // coming from API
   const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
   const [searchedValue, setsearchedValue] = useState("");
-  const [isLoading, setIsLoading] = useState(true); // loading of data
+  const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
   const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
 
   useEffect(() => {

@@ -23,7 +23,7 @@ const AddLocationPreference = ({
     if (formEditMode) {
       setPreferredLocationName(formSelected.location);
     }
-  }, [formEditMode]);
+  }, [formEditMode, formSelected?.location]);
 
   return (
     <>
@@ -35,23 +35,23 @@ const AddLocationPreference = ({
         <Autocomplete
           id="disabled-options-demo"
           freeSolo
-          value={{ locationName: preferredLocationName }}
+          value={{ name: preferredLocationName }}
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
-          getOptionLabel={(option) => option.locationName}
+          getOptionLabel={(option) => option.name}
           onChange={(e, v) => {
             if (v) {
               setFormSelected((prevData) => ({
                 ...prevData,
                 locationID: v.id,
-                location: v.locationName
+                location: v.name
               }));
-              setPreferredLocationName(v.locationName);
+              setPreferredLocationName(v.name);
             }
           }}
           renderOption={(props, option) => (
             <li {...props} key={option.id} style={{ backgroundColor: "#FFF" }}>
-              {option.locationName}
+              {option.name}
             </li>
           )}
           renderInput={(params) => (

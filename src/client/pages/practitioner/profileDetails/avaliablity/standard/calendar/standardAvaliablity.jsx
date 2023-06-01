@@ -344,6 +344,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         open={isDeleteOpen}
         onClose={handleDialogDeleteOpen}
         btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
         onSave={() => handleDelete()}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

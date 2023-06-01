@@ -29,8 +29,14 @@ const UserStyles = () => {
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
-    marginLeft: "22px",
     marginTop: "12px",
+    marginBottom: "12px",
+    marginLeft: "22px"
+  };
+  const locationHeaderAdd = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    marginTop: "28px",
     marginBottom: "12px"
   };
   const locationDetailTitle = {
@@ -209,11 +215,16 @@ const UserStyles = () => {
   const locationListPaper = { height: "100%", maxHeight: "100vh", backgroundColor };
   const checkBoxStyleLocation = {
     color: "#D0D1D6",
+    paddingTop: "0px !important",
     "&.Mui-checked": {
       color: "#D0D1D6"
+    },
+    ".MuiTouchRipple-root": {
+      paddingTop: "0px !important"
     }
   };
   return {
+    locationHeaderAdd,
     locationHeader,
     locationDetailTitle,
     checkBoxStyleLocation,
