@@ -27,20 +27,22 @@ const Services = (props) => {
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
-  useEffect(() => {
-    // Component Load fetch data
+  const setDataForGroupDetails = () => {
     dispatch(getServiceGroups())
       .unwrap()
       .then((resp) => {
         setServiceGroup(resp);
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
-      .catch((err) => {
-        console.log(err);
-      });
+      .catch((err) => console.log(err));
     dispatch(fetchLocationTax());
     setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
     setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
+  };
+
+  useEffect(() => {
+    // Component Load fetch data
+    setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
   useEffect(() => {
@@ -68,12 +70,18 @@ const Services = (props) => {
     setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
   }, [selectedGroupId]);
 
+  const [listData, setListData] = useState();
+
   useEffect(() => {
+    console.log("🖖 ~ file: index.jsx:77 ~ useEffect ~ serviceGroup:", serviceGroup);
     if (serviceGroup?.data?.length) {
       setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
       setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+      // serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+      setListData(serviceGroup.data[0].services);
     }
-  }, [serviceGroup && serviceGroup?.data?.length]);
+  }, [serviceGroup]);
+// }, [serviceGroup && serviceGroup?.data?.length]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -92,12 +100,29 @@ const Services = (props) => {
     setSelectedGroupName(groupName);
   };
 
-  const getAllServicesByGroupId = (getAllServicesByGroupId) => {
-    return (
+  const [refreshList, setRefreshList] = useState(false);
+
+  useEffect(() => {
+    if(refreshList) setDataForGroupDetails();
+
+    setRefreshList(false);
+    // getAllServicesByGroupId();
+    console.log("refresh list now", refreshList);
+  }, [refreshList]);
+
+  useEffect(() => {
+    console.log("🖖 ~ file: index.jsx:108 ~ Services ~ listData:",refreshList, listData);
+  }, [listData]);
+
+  const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
+    const listDt =
       serviceGroup &&
       serviceGroup?.data?.length &&
-      serviceGroup?.data?.find((item) => item.serviceGroupId === getAllServicesByGroupId)?.services
-    );
+      serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
+    setListData(listDt);
+    console.log("🖖 ~ file: index.jsx:119 ~ called function getAllServicesByGroupId:", listData);
+    return listDt;
   };
 
   const demo = (data) => {
@@ -122,7 +147,8 @@ const Services = (props) => {
       {serviceGroup && serviceGroup.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
-            servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            // servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            servicesListData={listData}
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
@@ -133,6 +159,7 @@ const Services = (props) => {
             selectedGroupId={selectedGroupId}
             serviceGroupData={serviceGroup}
             selectedGroupName={selectedGroupName}
+            setRefreshList={setRefreshList}
           ></ServiceMeta>
         </Box>
       ) : null}

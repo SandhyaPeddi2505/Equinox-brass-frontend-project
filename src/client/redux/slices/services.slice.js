@@ -6,7 +6,8 @@ import { SERVICES } from "@config/api-config";
 const initialState = {
   addOnsData: { loading: false, success: "", data: [], error: "" },
   compleData: { loading: false, success: "", data: [], error: "" },
-  setData: { loading: false, success: "", data: [], error: "" }
+  setData: { loading: false, success: "", data: [], error: "" },
+  formEditState:false
 };
 
 // SERVICE MANAGEMENT: ADD_ON, COMPLEMENTORY SERVICES
@@ -15,6 +16,9 @@ export const services = createSlice({
   name: REDUX_KEYS.SERVICES,
   initialState,
   reducers: {
+    setCommonFormEditState: (state, action) => {
+      state.formEditState = action.payload;
+    },
     setServicesData: (state, action) => {
       state.setData.data = action.payload;
     }
@@ -108,5 +112,5 @@ export const compleServicesData = createAsyncThunk("compleServicesData", (data) 
   });
 });
 
-export const { setServicesData } = services.actions;
+export const { setServicesData, setCommonFormEditState } = services.actions;
 export default services.reducer;

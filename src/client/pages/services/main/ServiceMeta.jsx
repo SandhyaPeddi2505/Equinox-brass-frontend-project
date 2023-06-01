@@ -15,7 +15,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
@@ -23,7 +23,7 @@ import { locales } from "@translations";
 import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName }) => {
+const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName, setRefreshList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -42,6 +42,13 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
     dispatch(getServiceDetailsById(selectedService?.serviceId));
     setEditModeOn(false);
   }, [selectedService?.serviceId, selectedGroupId]);
+
+
+  // useEffect(() => {
+  //   // setRefreshList(true)
+  //   console.log("🖖 ~ file: ServiceMeta.jsx:51 called from meta ~ useEffect ~ setRefreshList:");
+    
+  // }, [editModeOn]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -195,7 +202,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
-                EditModeAttr={{ state: editModeOn, fn: setEditModeOn }}
+                EditModeAttr={{ state: editModeOn, fn: setEditModeOn, listFn: setRefreshList }}
                 selectedGroupId={selectedGroupId}
                 selectedGroupName={selectedGroupName}
                 serviceGroupData={serviceGroupData?.data}
