@@ -18,6 +18,7 @@ const Services = (props) => {
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedGroupName, setSelectedGroupName] = useState();
+  const [selectedServiceData, setSelectedServiceData] = useState();
   const [selectedService, setSelectedService] = useState();
   const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
@@ -125,12 +126,15 @@ const Services = (props) => {
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
             selectedGroupId={selectedGroupId}
+            setSelectedGroupName={setSelectedGroupName}
+            updatedServiceData={selectedServiceData}
           />
           <ServiceMeta
             selectedService={selectedService}
             selectedGroupId={selectedGroupId}
             serviceGroupData={serviceGroup}
             selectedGroupName={selectedGroupName}
+            setSelectedServiceData={setSelectedServiceData}
           ></ServiceMeta>
         </Box>
       ) : null}
