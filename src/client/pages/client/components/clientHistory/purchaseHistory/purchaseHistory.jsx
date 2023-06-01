@@ -8,6 +8,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { purchaseHistoryList } from "@redux/slices/client/clientHistory.slice";
 import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
+import { useParams } from "react-router-dom";
 
 export default function PurchaseHistory() {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -20,14 +21,16 @@ export default function PurchaseHistory() {
     locales[language].QUANTITY,
     locales[language].TYPE
   ];
+  const { clientId } = useParams();
 
   const dispatch = useDispatch();
-  const servicePackage = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]);
+  const servicePackage = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data;
+
   const [filteredList, setFilteredList] = useState(servicePackage);
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(purchaseHistoryList());
+    dispatch(purchaseHistoryList(clientId));
   }, []);
 
   const purchaseHistorySearch = (event) => {

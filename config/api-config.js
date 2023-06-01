@@ -3,9 +3,24 @@ export function getServicePath() {
   return process.env.API_ENDPOINT;
 }
 
+// Client side API switching:
+const { location: { origin } } = window;
+export const isLocalhost = origin.indexOf('localhost') > -1;
+const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
+const isStag = origin.indexOf('stag-') > -1;
+export const isProd = !isQA && !isStag && !isLocalhost;
+
 export function getApiBaseEndPoint() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
-  return process.env.API_BASE_ENDPOINT;
+  if (isQA) {
+    return process.env.API_BASE_ENDPOINT;
+  } else if (isStag) {
+    return process.env.API_STAG_BASE_ENDPOINT;
+  } else if (isProd) {
+    return process.env.API_PROD_BASE_ENDPOINT;
+  } else {
+    return process.env.API_BASE_ENDPOINT;
+  }
 }
 
 export function getServiceLocalTestPath() {
@@ -328,12 +343,10 @@ export const TECHNICIANS = {
 
 export const CLIENT_HISTORY = {
   appointmentHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/appointmentHistory/?name_like=${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/appointmentHistory`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_history/${data}`;
   },
   purchaseHistoryList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/purchaseHistory/${data}`;
-    else return `${BASE_URI_LOCAL_TEST}/purchaseHistory`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/purchase_history/${data}`;
   }
 };
 

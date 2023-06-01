@@ -133,6 +133,11 @@ const ServiceStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.header.groupText
   };
+  const errorMessage = {
+    color: (theme) => theme.palette.error.main,
+    fontWight: "400",
+    fontSize: "0.75rem"
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -153,7 +158,8 @@ const ServiceStyles = () => {
     profileContent,
     listHeaderBox,
     serviceSummaryLabel,
-    serviceSummaryLabelInfo
+    serviceSummaryLabelInfo,
+    errorMessage
   };
 };
 

@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
+import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { addServicesData } from "@redux/slices/services.slice";
@@ -47,7 +48,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       name: "",
       serviceGroupId: "",
       description: "",
-      serviceType: "regular",
+      serviceType: false,
       basePrice: null,
       serviceCode: "",
       isPricingByLocation: null,
@@ -90,14 +91,14 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       isActive: 1,
       createdBy,
       modifiedBy: null,
-      eventServiceType: data?.serviceType || "REGULAR",
-      remarks: "Good",
+      eventServiceType: data?.serviceType ? SERVICE_TYPES.ADDONS : SERVICE_TYPES.REGULAR,
+      remarks: "",
       instructions: data?.instructions || "",
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
       eventCode: "MT",
-      prepTime: data?.prepTime || 0,
+      prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
       minClient: 1,
@@ -191,13 +192,11 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
             <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-              Create Add ons for `{currentFormValues?.name}`
+              Create Add ons for '{currentFormValues?.name}'
             </Typography>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
-              currentDataID={3}
-              selectedDataIDs={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
             />
           </Box>
@@ -206,19 +205,16 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 2,
-      caption: locales[language].COMPLIMENTRY.concat(" ", locales[language].SERVICE),
+      caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Complimentary Service for `{currentFormValues?.name}`
+            Create Complimentary Service for '{currentFormValues?.name}'
           </Typography>
           <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
             type="REGULAR"
-            currentDataID={3}
-            selectedDataIDs={selectedComplList}
-            editable={false}
             setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>

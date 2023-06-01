@@ -29,6 +29,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
+import { uniqBy as _uniqBy } from "lodash";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
@@ -48,7 +49,6 @@ const filterRoles = (assignedRoles, allRoles) => {
 };
 
 const userLocations2 = (props) => {
-  console.log(props?.assignedLocations);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -114,9 +114,7 @@ const userLocations2 = (props) => {
         setLocation(locationsArray);
         if (assignedLoc.length > 0) {
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
-          console.log(assignedLoc[0]);
           setRoles(rolesArray);
-          filterLocations();
           setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
         } else {
           setAssignedLoc([locationsArray[0]]);
@@ -127,12 +125,17 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
-    setCurrentLocation(obj);
-    const loc = assignedLoc.filter((l) => {
-      if (isSetupNewLocation.id === obj.id) {
-        return l;
-      }
+    const rolesModified = [];
+    obj?.roles?.map((r) => {
+      const role = { key: r.id, value: r.name };
+      rolesModified.push(role);
     });
+    const currentLoc = {
+      id: obj.id,
+      name: obj.name,
+      roles: rolesModified
+    };
+    setCurrentLocation(currentLoc);
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 
@@ -174,7 +177,6 @@ const userLocations2 = (props) => {
     setCurrentLocation(current);
     setAssignedLoc(assignedLoc);
   };
-  console.log(currentLocation, assignedLoc);
   const rolesArray = (data) => {
     const newRole = [];
     data?.map((d) => {
@@ -194,7 +196,8 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
-    setSelectedRoles((ob) => [...obj]);
+    const ad = _uniqBy(obj, "key");
+    setSelectedRoles((ob) => [...ad]);
   };
   const filterLocations = () => {
     const filteredList = [];
@@ -206,7 +209,6 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    props.setIsLoading(true);
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -438,8 +440,7 @@ const userLocations2 = (props) => {
                   <Box
                     sx={{
                       display: "flex",
-                      marginTop: "24px",
-                      marginBottom: "12px"
+                      marginTop: "24px"
                     }}
                   >
                     <Typography
@@ -449,7 +450,7 @@ const userLocations2 = (props) => {
                         fontSize: "13px"
                       }}
                     >
-                      Selected Location{" "}
+                      Location Name{" "}
                     </Typography>
                     <Typography
                       sx={{
@@ -500,7 +501,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />
@@ -519,7 +521,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />

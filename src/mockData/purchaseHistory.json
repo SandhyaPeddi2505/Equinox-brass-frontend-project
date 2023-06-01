@@ -1,27 +1,27 @@
- [
-   {
-     "items": "Leg Care",
-     "date": "03/21/2023",
-     "location": "Dallas",
-     "totalAmount": "250",
-     "quantity": 2,
-     "type": "servicePackage",
-     "services": [
-       {
-         "serviceName": "Nail Care",
-         "addOns": "Nail Paint",
-         "duration": "25m",
-         "totalDuration": "50m",
-         "availdFald": false
-       },
-       {
-         "serviceName": "Foot Care",
-         "addOns": "Foot Msg",
-         "duration": "25m",
-         "totalDuration": "50m",
-         "availdFald": true
-       },
-       {
+[
+  {
+    "items": "Leg Care",
+    "date": "03/21/2023",
+    "location": "Dallas",
+    "totalAmount": "250",
+    "quantity": 2,
+    "type": "servicePackage",
+    "services": [
+      {
+        "serviceName": "Nail Care",
+        "addOns": "Nail Paint",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": false
+      },
+      {
+        "serviceName": "Foot Care",
+        "addOns": "Foot Msg",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": true
+      },
+      {
         "serviceName": "Knee Care",
         "addOns": "Knee Msg",
         "duration": "25m",
@@ -35,17 +35,17 @@
         "totalDuration": "50m",
         "availdFald": true
       }
-     ],
-     "paymentDetails": {
-       "servicePackageName": "LEG CARE",
-       "price": "250", 
-       "extraDiscount": "15",
-       "gratuity": "15",
-       "tax": "3",
-       "grandTotal": "500"
-     }
-   },
-   {
+    ],
+    "paymentDetails": {
+      "servicePackageName": "LEG CARE",
+      "price": "250",
+      "extraDiscount": "15",
+      "gratuity": "15",
+      "tax": "3",
+      "grandTotal": "500"
+    }
+  },
+  {
     "items": "Hand Care",
     "date": "03/21/2023",
     "location": "Dallas",
@@ -68,19 +68,19 @@
         "availdFald": true
       },
       {
-       "serviceName": "Hand Joint Care",
-       "addOns": "Hand Joint Msg",
-       "duration": "25m",
-       "totalDuration": "50m",
-       "availdFald": true
-     },
-     {
-       "serviceName": "Biceps Care",
-       "addOns": "Biceps Msg",
-       "duration": "25m",
-       "totalDuration": "50m",
-       "availdFald": true
-     }
+        "serviceName": "Hand Joint Care",
+        "addOns": "Hand Joint Msg",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": true
+      },
+      {
+        "serviceName": "Biceps Care",
+        "addOns": "Biceps Msg",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": true
+      }
     ],
     "paymentDetails": {
       "servicePackageName": "HAND CARE",
@@ -91,47 +91,44 @@
       "grandTotal": "500"
     }
   },
-   {
-     "items": "Face Scrub",
-     "date": "03/21/2023",
-     "location": "Dallas",
-     "totalAmount": "250",
-     "quantity": 2,
-     "type": "product",
-     "product": 
-       {
-         "invoiceId": "03TFEQX",
-         "purchasedOn": "03/21/2023",
-         "sku": "12EXSD234",
-         "address": "Dallas, USA",
-         "payment": "Visa-5644"
-       }
-     ,
-     "paymentDetails": {
-       "products": "Face Wash",
-       "quantity": 4,
-       "unitPrice": "50",
-       "netPrice": "200",
-       "extraDiscount": "5",
-       "tax": "3",
-       "grandTotal": "192"
-     }
-   },
-   {
+  {
+    "items": "Face Scrub",
+    "date": "03/21/2023",
+    "location": "Dallas",
+    "totalAmount": "250",
+    "quantity": 2,
+    "type": "product",
+    "product": {
+      "invoiceId": "03TFEQX",
+      "purchasedOn": "03/21/2023",
+      "sku": "12EXSD234",
+      "address": "Dallas, USA",
+      "payment": "Visa-5644"
+    },
+    "paymentDetails": {
+      "products": "Face Wash",
+      "quantity": 4,
+      "unitPrice": "50",
+      "netPrice": "200",
+      "extraDiscount": "5",
+      "tax": "3",
+      "grandTotal": "192"
+    }
+  },
+  {
     "items": "Water",
     "date": "03/21/2023",
     "location": "Dallas",
     "totalAmount": "250",
     "quantity": 2,
     "type": "product",
-    "product": 
-      {
-        "invoiceId": "03TFEQX",
-        "purchasedOn": "03/21/2023",
-        "sku": "12EXSD234",
-        "address": "Dallas, USA",
-        "payment": "Visa-5644"
-      },
+    "product": {
+      "invoiceId": "03TFEQX",
+      "purchasedOn": "03/21/2023",
+      "sku": "12EXSD234",
+      "address": "Dallas, USA",
+      "payment": "Visa-5644"
+    },
     "paymentDetails": {
       "products": "Water Bottle",
       "quantity": 4,
@@ -149,22 +146,22 @@
     "totalAmount": "250",
     "quantity": 2,
     "type": "service",
-    "service":[
+    "service": [
       {
-      "serviceName": "Nail",
-      "addOns": "Nail Cut",
-      "duration": "25m",
-      "totalDuration": "50m",
-      "availdFald": false
-    },
-    {
-      "serviceName": "Nail P",
-      "addOns": "Nail Paint",
-      "duration": "25m",
-      "totalDuration": "50m",
-      "availdFald": true
-    }
-  ],      
+        "serviceName": "Nail",
+        "addOns": "Nail Cut",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": false
+      },
+      {
+        "serviceName": "Nail P",
+        "addOns": "Nail Paint",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": true
+      }
+    ],
     "paymentDetails": {
       "serviceName": "HAND CARE",
       "price": "250",
@@ -175,36 +172,35 @@
     }
   },
   {
-   "items": "Leg Care",
-   "date": "03/21/2023",
-   "location": "Dallas",
-   "totalAmount": "250",
-   "quantity": 2,
-   "type": "service", 
-   "service":[
-    {
-    "serviceName": "Knee Care",
-    "addOns": "Knee Msg",
-    "duration": "25m",
-    "totalDuration": "50m",
-    "availdFald": false
-  },
-  {
-    "serviceName": "Thigh Care",
-    "addOns": "Thai Msg",
-    "duration": "25m",
-    "totalDuration": "50m",
-    "availdFald": true
-  }
-], 
-   "paymentDetails": {
-    "serviceName": "LEG CARE",
+    "items": "Leg Care",
+    "date": "03/21/2023",
+    "location": "Dallas",
+    "totalAmount": "250",
+    "quantity": 2,
+    "type": "service",
+    "service": [
+      {
+        "serviceName": "Knee Care",
+        "addOns": "Knee Msg",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": false
+      },
+      {
+        "serviceName": "Thigh Care",
+        "addOns": "Thai Msg",
+        "duration": "25m",
+        "totalDuration": "50m",
+        "availdFald": true
+      }
+    ],
+    "paymentDetails": {
+      "serviceName": "LEG CARE",
       "price": "250",
       "extraDiscount": "15",
       "gratuity": "15",
       "tax": "3",
       "grandTotal": "500"
-   }
- }
- ]
-    
+    }
+  }
+]

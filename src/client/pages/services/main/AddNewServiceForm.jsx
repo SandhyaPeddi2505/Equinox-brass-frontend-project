@@ -33,7 +33,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
                 name="serviceType"
                 control={control}
                 render={({ field: props }) => (
-                  <Checkbox {...props} checked={props.value} onChange={(e) => props.onChange(e.target.checked)} />
+                  <Checkbox {...props} onChange={(e) => props.onChange(e.target.checked)} />
                 )}
               />
             }
@@ -41,7 +41,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
           />
         </FormGroup>
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <Controller
               name="serviceGroupId"
               control={control}
@@ -69,40 +69,30 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               )}
             />
             {errors.serviceGroupId && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].GROUP_REQUIRE}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].GROUP_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("name", { required: true })}
             />
-            {errors.name && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].NAME_REQUIRE}
-              </Typography>
-            )}
+            {errors.name && <Typography sx={ServiceStyles().errorMessage}>{locales[language].NAME_REQUIRE}</Typography>}
           </Grid>
-          <Grid item lg={12}>
+          <Grid item lg={12} mb={2}>
             <TextField
               label={locales[language].DESCRIPTION}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("description", { required: true })}
             />
             {errors.description && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].DESCRIPTION_REQUIRE}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DESCRIPTION_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].BASE_PRICE}
               InputProps={{
@@ -114,16 +104,13 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               }}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("basePrice", { required: true, min: 0 })}
             />
             {errors.basePrice && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].BASEPRICE_REQUIRE}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].PREPARATION_TIME}
               InputProps={{
@@ -135,16 +122,13 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               }}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("preparationTime", { required: true, min: 0 })}
             />
             {errors.preparationTime && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].PREPARATION_REQUIRE}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].PREPARATION_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].DURATION}
               InputProps={{
@@ -156,16 +140,13 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               }}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("duration", { required: true, min: 0 })}
             />
             {errors.duration && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].DURATION_REQUIRE}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].CLEANUP_TIME}
               InputProps={{
@@ -177,21 +158,17 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               }}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("cleanUpTime", { required: true, min: 0 })}
             />
             {errors.cleanUpTime && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].CLEANUP_TIME_REQUIRED}
-              </Typography>
+              <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
             )}
           </Grid>
-          <Grid item lg={12}>
+          <Grid item lg={12} mb={2}>
             <TextField
               label={locales[language].INSTRUCTIONS}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
               {...register("instructions", { required: true })}
             />
             {errors.instructions && (
