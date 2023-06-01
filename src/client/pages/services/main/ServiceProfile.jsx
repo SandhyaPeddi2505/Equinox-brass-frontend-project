@@ -27,7 +27,6 @@ const ServiceProfile = ({
   const [groupId, setGroupId] = useState(selectedGroupId);
   const [selectedServiceType, setSelectedServiceType] = useState();
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
-  const [addOnsVal, setAddOnsVal] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -67,68 +66,19 @@ const ServiceProfile = ({
     color: theme.palette.text.secondary
   }));
 
-  const profileData = [
-    {
-      id: "serviceGroup",
-      key: locales[language].SERVICE_GROUP_NAME,
-      value: selectedGroupName || "NA"
-    },
-    { id: "basePrice", key: locales[language].BEST_PRICE, value: Profile?.basePrice },
-    { id: "eventCode", key: locales[language].SERVICE_CODE, value: Profile?.eventCode },
-    { id: "duration", key: locales[language].DURATION, value: Profile?.duration },
-    { id: "prepTime", key: locales[language].PREPARATION_TIME, value: Profile?.prepTime },
-    { id: "cleanupTime", key: locales[language].CLEAN_UP_TIME, value: Profile?.cleanupTime },
-    {
-      id: "pricingByLocation",
-      key: locales[language].PRICING_BY_LOCATION
-    },
-    { id: "serviceType", key: locales[language].SERVICE_TYPE }
-  ];
-
-  const renderItem = (editMode, { id, key, value }) => {
-    const renderItemById = (id) => {
-      switch (id) {
-        case "serviceGroup":
-          return groupDropdown1();
-        case "serviceType":
-          return (
-            <FormControlLabel
-              fullWidth
-              control={<Checkbox checked={value} onChange={() => handleChecked(1)} />}
-              label={locales[language].ADDON_SERVICES}
-            />
-          );
-        case "pricingByLocation":
-          return (
-            <FormControlLabel
-              fullWidth
-              control={<Checkbox checked={value} onChange={() => handleChecked(2)} />}
-              label={locales[language].PRICING_BY_LOCATION}
-            />
-          );
-        default:
-          return <TextField {...register(id)} id={id} label={key} variant="outlined" fullWidth defaultValue={value} />;
-      }
-    };
-
-    return editMode ? (
-      <Item>{renderItemById(id)}</Item>
-    ) : (
-      <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-        <Typography sx={ServiceStyles().profileTitle}>{key}</Typography>
-        <Typography sx={ServiceStyles().profileContent}>{value}</Typography>
-      </Item>
-    );
-  };
-
   const onSubmit = (obj) => {
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
-
     obj.isPricingByLocation = selectedPricingByLoc;
+
+    // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
+    if (ServiceType !== obj.eventServiceType) {
+      obj.addOnEventTypeIds = [];
+      obj.complementoryEventTypeIds = [];
+    }
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -157,43 +107,6 @@ const ServiceProfile = ({
         setLoading(false);
         EditModeAttr.fn(false);
       });
-  };
-
-  const groupDropdown1 = () => {
-    const handleChange = (event) => {
-      setGroupId(event.target.value);
-    };
-
-    return (
-      <Controller
-        name="serviceGroupId"
-        control={control}
-        render={({ field: { onChange, value } }) => (
-          <FormControl sx={{ width: "100%" }}>
-            <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>
-            <Select
-              labelId="serviceGroupId-helper-label"
-              value={groupId}
-              label={locales[language].SERVICE_GROUP}
-              onChange={(e) => {
-                setGroupId(e.target.value);
-              }}
-            >
-              <MenuItem value={0}>
-                <em>None</em>
-              </MenuItem>
-              {serviceGroupData?.map((item, idx) => {
-                return (
-                  <MenuItem key={idx} value={item?.serviceGroupId}>
-                    {item?.serviceGroupName}
-                  </MenuItem>
-                );
-              })}
-            </Select>
-          </FormControl>
-        )}
-      />
-    );
   };
 
   const priceByLocDropdown = () => {
