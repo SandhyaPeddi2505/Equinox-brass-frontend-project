@@ -52,7 +52,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
         </Grid>
         <Grid item xs={12}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }} gutterBottom>
-            {summary?.description} <Chip label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR} />
+            {summary?.description} 
           </Typography>
         </Grid>
         <Grid item xs={12}>
