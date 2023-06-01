@@ -27,6 +27,7 @@ export default function AddNewUserDialog(props) {
   const [userData, setUserData] = React.useState({});
   const handleClose = () => {
     reset();
+    setCurrentStep(0);
     props.onClose();
   };
   const {
