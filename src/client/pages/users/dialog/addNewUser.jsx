@@ -1,20 +1,20 @@
 import * as React from "react";
 
-import { Box, Dialog, Typography, Container } from "@mui/material";
+import { Box, Container, Dialog, Typography } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 
+import ServiceStyles from "../cssConstants";
 import Stepper from "./../commonComponents/stepper";
-import UserLocations from "./userLocations";
+import UserHeaderInfo from "./userHeaderInfo";
 import UserLoc from "./userLocations2";
+import UserLocations from "./userLocations";
 import UserStyles from "./userStyleConstants";
 import { createUser } from "@redux/slices/users";
-import ServiceStyles from "../cssConstants";
 import { errorMessage } from "@config/app-config";
+import isLoading from "lodash";
 import { locales } from "@translations";
-import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useTheme } from "@mui/material/styles";
-import UserHeaderInfo from "./userHeaderInfo";
-import isLoading from "lodash";
 
 const AddNewUserForm = React.lazy(() => import("./../forms/addNewUserForm"));
 export default function AddNewUserDialog(props) {

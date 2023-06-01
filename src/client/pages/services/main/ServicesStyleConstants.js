@@ -122,6 +122,17 @@ const ServiceStyles = () => {
     color: "#44455D",
     marginBottom: "8px"
   };
+  const serviceSummaryLabel = {
+    fontWeight: "700",
+    fontSize: "13px",
+    marginTop: "6px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const serviceSummaryLabelInfo = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -140,7 +151,9 @@ const ServiceStyles = () => {
     serviceGroupTab,
     profileTitle,
     profileContent,
-    listHeaderBox
+    listHeaderBox,
+    serviceSummaryLabel,
+    serviceSummaryLabelInfo
   };
 };
 
