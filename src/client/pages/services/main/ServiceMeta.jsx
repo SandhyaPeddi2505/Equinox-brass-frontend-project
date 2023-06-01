@@ -23,13 +23,7 @@ import { locales } from "@translations";
 import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const ServiceMeta = ({
-  selectedService,
-  selectedGroupId,
-  serviceGroupData,
-  selectedGroupName,
-  setSelectedServiceData
-}) => {
+const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -201,7 +195,7 @@ const ServiceMeta = ({
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
-                EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
+                EditModeAttr={{ state: editModeOn, fn: setEditModeOn }}
                 selectedGroupId={selectedGroupId}
                 selectedGroupName={selectedGroupName}
                 serviceGroupData={serviceGroupData?.data}
@@ -210,7 +204,7 @@ const ServiceMeta = ({
               />
             </TabPanel>
             <TabPanel value={2}>
-              <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+              <Table locationDetailsData={locationDetailsData} />
             </TabPanel>
             <TabPanel value={3}>
               <GroupwiseCheckBoxes

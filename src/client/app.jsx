@@ -17,6 +17,7 @@ import SnackBarAlerts from "@components/snackBarAlerts";
 
 // import routes
 import BrassRoutes from "./routes";
+import { fetchEventDeteailsThunk, fetchResourceDeteailsThunk } from "@redux/slices/calendarSlice";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -31,6 +32,8 @@ const App = () => {
   const prefersDarkMode = useMediaQuery(`(prefers-color-scheme: light)`);
 
   useEffect(() => {
+    dispatch(fetchEventDeteailsThunk());
+    dispatch(fetchResourceDeteailsThunk());
     dispatch(darkModeAction(theme("LIGHT")));
   }, [prefersDarkMode, dispatch]);
 

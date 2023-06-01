@@ -23,7 +23,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
 import { showSnackBar } from "@redux/slices/global";
-import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { editLocationDetails, editLocationRowDetails } from "@redux/slices/locationDefultSlice";
 import { locationDefault, REGEX } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
@@ -70,7 +70,7 @@ const LocationGridTable = (props) => {
   const dispatch = useDispatch();
   const [isDefault, setIsDefault] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const { locationDetailsData, selectedService } = props;
+  const { locationDetailsData } = props;
   const [editCheck, setEditCheck] = useState(false);
   const [rowDetails, setRowDetails] = useState();
   const [price, setPrice] = React.useState("");
@@ -84,9 +84,9 @@ const LocationGridTable = (props) => {
   };
 
   useEffect(() => {
-    dispatch(fetchLocationDetails(selectedService?.serviceId))
     myConstant();
   }, []);
+
   const AvailabilityDrop = [
     { key: "1", label: locationDefault.AVAILABLE, value: true },
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
@@ -199,305 +199,305 @@ const LocationGridTable = (props) => {
   };
   const columnsData = isDefault
     ? [
-      {
-        field: "locationName",
-        headerName: locales[language].LOCATION,
-        width: 130
-      },
-      {
-        field: "inStock",
-        headerName: " ",
-        sortable: false,
-        renderHeader: () => (
-          <Box>
-            {isDefault ? (
-              <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} />
-            ) : (
-              ""
-            )}
-            {locales[language].AVAILABILITY}
-          </Box>
-        ),
-        width: 135,
-        sortable: false,
-        renderCell: (params) => {
-          const availableData = params.row.inStock;
-          return (
+        {
+          field: "locationName",
+          headerName: locales[language].LOCATION,
+          width: 130
+        },
+        {
+          field: "inStock",
+          headerName: " ",
+          sortable: false,
+          renderHeader: () => (
             <Box>
-              {editCheck && params.row.id === rowDetails?.id ? (
-                <Box>
-                  <FormControl variant="standard" sx={ServiceStyles().serviceAvailablityData}>
-                    <InputLabel id="demo-simple-select-standard-label"> {locales[language].AVAILABILITY}</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-standard-label"
-                      id="demo-simple-select-standard"
-                      onChange={handleAvailabilityChange}
-                      label={locales[language].AVAILABILITY}
-                      defaultValue={availableData}
-                      sx={ServiceStyles().serviceAvailablitySelect}
-                    >
-                      {AvailabilityDrop &&
-                        AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().availabilityDrop}>
-                            {option.label}
-                          </MenuItem>
-                        ))}
-                    </Select>
-                  </FormControl>
-                </Box>
+              {isDefault ? (
+                <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} />
               ) : (
-                <>
-                  <Chip
-                    label={availableData === true ? locationDefault.AVAILABLE : locationDefault.UNAVAILABLE}
-                    sx={{
-                      height: "20px",
-                      width: "100px",
-                      backgroundColor: (theme) =>
-                        availableData === true
-                          ? theme.palette.success.contrastText
-                          : theme.palette.error.contrastText,
-                      color: (theme) =>
-                        availableData === true ? theme.palette.success.main : theme.palette.error.main,
-                      border: 1,
-                      borderColor: (theme) =>
-                        availableData === true ? theme.palette.success.main : theme.palette.error.main
-                    }}
-                  ></Chip>
-                </>
+                ""
               )}
+              {locales[language].AVAILABILITY}
             </Box>
-          );
-        }
-      },
-      {
-        field: "taxGroupId",
-        headerName: locales[language].TAX_GROUP,
-        width: 100,
+          ),
+          width: 135,
+          sortable: false,
+          renderCell: (params) => {
+            const availableData = params.row.inStock;
+            return (
+              <Box>
+                {editCheck && params.row.id === rowDetails?.id ? (
+                  <Box>
+                    <FormControl variant="standard" sx={ServiceStyles().serviceAvailablityData}>
+                      <InputLabel id="demo-simple-select-standard-label"> {locales[language].AVAILABILITY}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        onChange={handleAvailabilityChange}
+                        label={locales[language].AVAILABILITY}
+                        defaultValue={availableData}
+                        sx={ServiceStyles().serviceAvailablitySelect}
+                      >
+                        {AvailabilityDrop &&
+                          AvailabilityDrop.map((option) => (
+                            <MenuItem key={option.key} value={option.value} sx={ServiceStyles().availabilityDrop}>
+                              {option.label}
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
+                ) : (
+                  <>
+                    <Chip
+                      label={availableData === true ? locationDefault.AVAILABLE : locationDefault.UNAVAILABLE}
+                      sx={{
+                        height: "20px",
+                        width: "100px",
+                        backgroundColor: (theme) =>
+                          availableData === true
+                            ? theme.palette.success.contrastText
+                            : theme.palette.error.contrastText,
+                        color: (theme) =>
+                          availableData === true ? theme.palette.success.main : theme.palette.error.main,
+                        border: 1,
+                        borderColor: (theme) =>
+                          availableData === true ? theme.palette.success.main : theme.palette.error.main
+                      }}
+                    ></Chip>
+                  </>
+                )}
+              </Box>
+            );
+          }
+        },
+        {
+          field: "taxGroupId",
+          headerName: locales[language].TAX_GROUP,
+          width: 100,
 
-        renderCell: (params) => {
-          return (
-            <>
-              {params.row.id === rowDetails?.id && editCheck ? (
-                <Box>
-                  <FormControl variant="standard" sx={ServiceStyles().taxGroupIdStyle}>
-                    <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-standard-label"
-                      id="demo-simple-select-standard"
-                      onChange={handleTaxChange}
-                      label={locales[language].SELECT_TAXES}
-                      defaultValue={selectedTaxId}
-                      sx={ServiceStyles().serviceAvailablitySelect}
-                    >
-                      {locationTaxData &&
-                        locationTaxData.map((option) => (
-                          <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle}>
-                            {option.name}
-                          </MenuItem>
-                        ))}
-                    </Select>
-                  </FormControl>
-                </Box>
-              ) : (
-                <Box>{locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name}</Box>
-              )}
-            </>
-          );
-        }
-      },
-      {
-        field: "basePrice",
-        headerName: locales[language].PRICE,
-        width: 100,
+          renderCell: (params) => {
+            return (
+              <>
+                {params.row.id === rowDetails?.id && editCheck ? (
+                  <Box>
+                    <FormControl variant="standard" sx={ServiceStyles().taxGroupIdStyle}>
+                      <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        onChange={handleTaxChange}
+                        label={locales[language].SELECT_TAXES}
+                        defaultValue={selectedTaxId}
+                        sx={ServiceStyles().serviceAvailablitySelect}
+                      >
+                        {locationTaxData &&
+                          locationTaxData.map((option) => (
+                            <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle}>
+                              {option.name}
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
+                ) : (
+                  <Box>{locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name}</Box>
+                )}
+              </>
+            );
+          }
+        },
+        {
+          field: "basePrice",
+          headerName: locales[language].PRICE,
+          width: 100,
 
-        renderCell: (params) => {
-          return (
-            <Box>
-              {params.row.id == rowDetails?.id && editCheck ? (
-                <Box>
-                  <FilledInput
-                    sx={ServiceStyles().priceStyle}
-                    startAdornment={<AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>}
-                    onChange={(e) => handlePriceChange(e)}
-                    InputProps={{ inputProps: { min: 0 } }}
-                    label={locales[language].PRICE}
-                    variant="outlined"
-                    type="text"
-                    value={textPrice}
-                  />
-                </Box>
-              ) : (
-                <Typography sx={ServiceStyles().priceStyleTypography}>
-                  <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
-                  {params.row.basePrice}
-                </Typography>
-              )}
-            </Box>
-          );
-        }
-      },
-      {
-        field: "actions",
-        headerName: locales[language].ACTIONS,
-        width: 100,
-        renderCell: (params) => {
-          return (
-            <Box>
-              {params.row.id === rowDetails?.id && editCheck ? (
-                <Box>
-                  <IconButton className="iconButton doneIcon" onClick={() => onEditDone(params.row)}>
-                    <DoneIcon index={params.row} />
+          renderCell: (params) => {
+            return (
+              <Box>
+                {params.row.id == rowDetails?.id && editCheck ? (
+                  <Box>
+                    <FilledInput
+                      sx={ServiceStyles().priceStyle}
+                      startAdornment={<AttachMoneyIcon sx={ServiceStyles().StyleTypographyDoller}></AttachMoneyIcon>}
+                      onChange={(e) => handlePriceChange(e)}
+                      InputProps={{ inputProps: { min: 0 } }}
+                      label={locales[language].PRICE}
+                      variant="outlined"
+                      type="text"
+                      value={textPrice}
+                    />
+                  </Box>
+                ) : (
+                  <Typography sx={ServiceStyles().priceStyleTypography}>
+                    <AttachMoneyIcon sx={ServiceStyles().priceStyleTypographyDoller} />
+                    {params.row.basePrice}
+                  </Typography>
+                )}
+              </Box>
+            );
+          }
+        },
+        {
+          field: "actions",
+          headerName: locales[language].ACTIONS,
+          width: 100,
+          renderCell: (params) => {
+            return (
+              <Box>
+                {params.row.id === rowDetails?.id && editCheck ? (
+                  <Box>
+                    <IconButton className="iconButton doneIcon" onClick={() => onEditDone(params.row)}>
+                      <DoneIcon index={params.row} />
+                    </IconButton>
+                    <IconButton className="iconButton cancelIcon" onClick={() => onEditClose()}>
+                      <CloseIcon index={params.row} />
+                    </IconButton>
+                  </Box>
+                ) : (
+                  <IconButton>
+                    <MatEdit index={params.row} />
                   </IconButton>
-                  <IconButton className="iconButton cancelIcon" onClick={() => onEditClose()}>
-                    <CloseIcon index={params.row} />
-                  </IconButton>
-                </Box>
-              ) : (
-                <IconButton>
-                  <MatEdit index={params.row} />
-                </IconButton>
-              )}
-            </Box>
-          );
+                )}
+              </Box>
+            );
+          }
         }
-      }
-    ]
+      ]
     : [
-      {
-        field: "locationName",
-        headerName: locales[language].LOCATION_DEFAULT,
-        headerAlign: "left",
-        minWidth: 150,
-        flex: 1,
-        align: "left"
-      },
-      {
-        field: "inStock",
-        headerName: " ",
-        headerAlign: "left",
-        minWidth: 150,
-        flex: 1,
-        align: "left",
-        renderHeader: () => (
-          <Box>
-            {isDefault ? <Checkbox checked={isChecked} onChange={onSelectAllHandler} /> : ""}
-            {locales[language].AVAILABILITY}
-          </Box>
-        ),
-        width: 160,
-
-        renderCell: (params) => {
-          const availableData = params.row.inStock;
-          return (
+        {
+          field: "locationName",
+          headerName: locales[language].LOCATION_DEFAULT,
+          headerAlign: "left",
+          minWidth: 150,
+          flex: 1,
+          align: "left"
+        },
+        {
+          field: "inStock",
+          headerName: " ",
+          headerAlign: "left",
+          minWidth: 150,
+          flex: 1,
+          align: "left",
+          renderHeader: () => (
             <Box>
-              {editCheck && params.row.id === rowDetails?.id ? (
-                <Box>
-                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
-                    <InputLabel id="demo-simple-select-standard-label">{locales[language].AVAILABILITY}</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-standard-label"
-                      id="demo-simple-select-standard"
-                      onChange={handleAvailabilityChange}
-                      label={locales[language].AVAILABILITY}
-                    >
-                      {AvailabilityDrop &&
-                        AvailabilityDrop.map((option) => (
-                          <MenuItem key={option.key} value={option.value} sx={ServiceStyles().locationTaxDataStyle}>
-                            {option.label}
-                          </MenuItem>
-                        ))}
-                    </Select>
-                  </FormControl>
-                </Box>
-              ) : (
-                <>
-                  <Chip
-                    label={availableData === true ? locationDefault.AVAILABLE : locationDefault.UNAVAILABLE}
-                    sx={{
-                      height: "20px",
-                      width: "100px",
-                      backgroundColor: (theme) =>
-                        availableData === true
-                          ? theme.palette.success.contrastText
-                          : theme.palette.error.contrastText,
-                      color: (theme) =>
-                        availableData === true ? theme.palette.success.main : theme.palette.error.main,
-                      border: 1,
-                      borderColor: (theme) =>
-                        availableData === true ? theme.palette.success.main : theme.palette.error.main
-                    }}
-                  ></Chip>
-                </>
-              )}
+              {isDefault ? <Checkbox checked={isChecked} onChange={onSelectAllHandler} /> : ""}
+              {locales[language].AVAILABILITY}
             </Box>
-          );
-        }
-      },
-      {
-        field: "taxGroupId",
-        headerName: locales[language].TAX_GROUP,
-        width: 150,
+          ),
+          width: 160,
 
-        renderCell: (params) => {
-          return (
-            <>
-              {params.row.id === rowDetails?.id && editCheck ? (
-                <Box>
-                  <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
-                    <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
-                    <Select
-                      labelId="demo-simple-select-standard-label"
-                      id="demo-simple-select-standard"
-                      value={taxes}
-                      onChange={handleTaxChange}
-                      label={locales[language].SELECT_TAXES}
-                    >
-                      {locationTaxData &&
-                        locationTaxData.map((option) => (
-                          <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%", fontSize: "12px" }}>
-                            {option.name}
-                          </MenuItem>
-                        ))}
-                    </Select>
-                  </FormControl>
-                </Box>
-              ) : (
-                <Box>{locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name}</Box>
-              )}
-            </>
-          );
-        }
-      },
-      {
-        field: "basePrice",
-        headerName: locales[language].PRICE,
-        width: 100,
+          renderCell: (params) => {
+            const availableData = params.row.inStock;
+            return (
+              <Box>
+                {editCheck && params.row.id === rowDetails?.id ? (
+                  <Box>
+                    <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
+                      <InputLabel id="demo-simple-select-standard-label">{locales[language].AVAILABILITY}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        onChange={handleAvailabilityChange}
+                        label={locales[language].AVAILABILITY}
+                      >
+                        {AvailabilityDrop &&
+                          AvailabilityDrop.map((option) => (
+                            <MenuItem key={option.key} value={option.value} sx={ServiceStyles().locationTaxDataStyle}>
+                              {option.label}
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
+                ) : (
+                  <>
+                    <Chip
+                      label={availableData === true ? locationDefault.AVAILABLE : locationDefault.UNAVAILABLE}
+                      sx={{
+                        height: "20px",
+                        width: "100px",
+                        backgroundColor: (theme) =>
+                          availableData === true
+                            ? theme.palette.success.contrastText
+                            : theme.palette.error.contrastText,
+                        color: (theme) =>
+                          availableData === true ? theme.palette.success.main : theme.palette.error.main,
+                        border: 1,
+                        borderColor: (theme) =>
+                          availableData === true ? theme.palette.success.main : theme.palette.error.main
+                      }}
+                    ></Chip>
+                  </>
+                )}
+              </Box>
+            );
+          }
+        },
+        {
+          field: "taxGroupId",
+          headerName: locales[language].TAX_GROUP,
+          width: 150,
 
-        renderCell: (params) => {
-          return (
-            <>
-              {params.row.id === rowDetails?.id && editCheck ? (
-                <>
-                  <TextField
-                    onChange={(e) => handlePriceChange(e)}
-                    id="outlined-basic"
-                    label="Price"
-                    size="small"
-                    variant="outlined"
-                    type="tel"
-                  />
-                </>
-              ) : (
-                <Box>
-                  <AttachMoneyIcon size="inherit" sx={{ fontSize: "inherit" }}></AttachMoneyIcon>
-                  {params.row.basePrice}
-                </Box>
-              )}
-            </>
-          );
+          renderCell: (params) => {
+            return (
+              <>
+                {params.row.id === rowDetails?.id && editCheck ? (
+                  <Box>
+                    <FormControl variant="standard" sx={ServiceStyles().stdAvailablityData}>
+                      <InputLabel id="demo-simple-select-standard-label">{locales[language].SELECT_TAXES}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        value={taxes}
+                        onChange={handleTaxChange}
+                        label={locales[language].SELECT_TAXES}
+                      >
+                        {locationTaxData &&
+                          locationTaxData.map((option) => (
+                            <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%", fontSize: "12px" }}>
+                              {option.name}
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
+                ) : (
+                  <Box>{locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name}</Box>
+                )}
+              </>
+            );
+          }
+        },
+        {
+          field: "basePrice",
+          headerName: locales[language].PRICE,
+          width: 100,
+
+          renderCell: (params) => {
+            return (
+              <>
+                {params.row.id === rowDetails?.id && editCheck ? (
+                  <>
+                    <TextField
+                      onChange={(e) => handlePriceChange(e)}
+                      id="outlined-basic"
+                      label="Price"
+                      size="small"
+                      variant="outlined"
+                      type="tel"
+                    />
+                  </>
+                ) : (
+                  <Box>
+                    <AttachMoneyIcon size="inherit" sx={{ fontSize: "inherit" }}></AttachMoneyIcon>
+                    {params.row.basePrice}
+                  </Box>
+                )}
+              </>
+            );
+          }
         }
-      }
-    ];
+      ];
 
   const MatEdit = ({ index }) => {
     const handleEditClick = () => {
