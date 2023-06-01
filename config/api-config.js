@@ -4,10 +4,12 @@ export function getServicePath() {
 }
 
 // Client side API switching:
-const { location: { origin } } = window;
-export const isLocalhost = origin.indexOf('localhost') > -1;
-const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
-const isStag = origin.indexOf('stag-') > -1;
+const {
+  location: { origin }
+} = window;
+export const isLocalhost = origin.indexOf("localhost") > -1;
+const isQA = origin.indexOf("qa-") > -1 || origin.indexOf("int-") > -1 || origin.indexOf("test-") > -1;
+const isStag = origin.indexOf("stag-") > -1;
 export const isProd = !isQA && !isStag && !isLocalhost;
 
 export function getApiBaseEndPoint() {
@@ -294,13 +296,13 @@ export const MASTER = {
   }
 };
 export const CLIENTLISTDETAILS = {
-  fetchClientList: (data) => {
-    if (data) return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${data}/1/10`; // search
+  fetchClientList: (paginationData) => {
+    if (paginationData)
+      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`; // Search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
-  fetchPageClientList: (currentPage, search, pageSize) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/clientListing/find/${search}/${currentPage}//${pageSize}`;
-    else return `${BASE_URI_LOCAL_TEST}/clientListing`;
+  fetchPageClientList: (paginationData) => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;
   }
 };
 
@@ -337,7 +339,7 @@ export const TECHNICIANS = {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
   updateTechnicianDetailsServices: (id) => {
-         return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
   }
 };
 
@@ -367,7 +369,7 @@ export const CLIENT = {
   // NOTE: can remove this and use locations api directly later.
   prefLocations: () => `${BASE_URI_LOCAL_TEST}/clientPreferences/prefLocations`,
   getClientsData: (id) => {
-    return  `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`; ;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/${id}`;
   },
   updateClientData: () => {
     return `${API_BASE_ENDPOINT}client-manager-service/client-service/update`;
