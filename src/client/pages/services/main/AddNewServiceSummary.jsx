@@ -51,6 +51,11 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
           </Typography>
         </Grid>
         <Grid item xs={12}>
+          <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }} gutterBottom>
+            {summary?.description} <Chip label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR} />
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
           <Divider sx={{ mt: 2, mb: 2 }}></Divider>
         </Grid>
         <Grid item xs={12} container spacing={2}>
@@ -127,68 +132,54 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
             </Typography>
           </Item>
         </Grid>
-        <Grid>
-          <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
-              {locales[language].INSTRUCTIONS}
-            </FormLabel>
-            <Typography
+
+        <Item>
+          <FormLabel
+            id="demo-radio-buttons-group-label"
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+          >
+            {locales[language].INSTRUCTIONS}
+          </FormLabel>
+          <Typography
             sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
             gutterBottom
           >
             {summary?.instructions}
           </Typography>
-          </Item>
-          <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
-              {locales[language].ADDONS}
-            </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
-              {selectedAdOns?.join()}
-            </Typography>
-          </Item>
-       
-         
-        </Grid>
-        <Grid>
+        </Item>
+
+
         <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
-              {locales[language].DESCRIPTION}
-            </FormLabel>
-            <Typography
+          <FormLabel
+            id="demo-radio-buttons-group-label"
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+          >
+            {locales[language].ADDONS}
+          </FormLabel>
+          <Typography
             sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
             gutterBottom
           >
-            {summary?.description}
+            {selectedAdOns?.join()}
           </Typography>
-          </Item>
-          <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
-              {locales[language].COMPLIMENTARY}
-            </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
-              {selectedComple?.join()}
-            </Typography>
-          </Item>
-        </Grid>
+        </Item>
+
+        <Item>
+          <FormLabel
+            id="demo-radio-buttons-group-label"
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+          >
+            {locales[language].COMPLIMENTARY}
+          </FormLabel>
+          <Typography
+            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
+            gutterBottom
+          >
+            {selectedComple?.join()}
+          </Typography>
+        </Item>
+
+
       </Grid>
     </Box>
   );
