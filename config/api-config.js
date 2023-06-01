@@ -5,20 +5,21 @@ export function getServicePath() {
 
 export function getApiBaseEndPoint() {
   // Client side API switching:
-  const { location: { origin } } = window;
-  const isLocalhost = origin.indexOf('localhost') > -1;
-  const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
-  const isStag = origin.indexOf('stag-') > -1;
-  const isProd = !isQA && !isStag && !isLocalhost;
-  if (isQA) {
-    return process.env.API_BASE_ENDPOINT;
-  } else if (isStag) {
-    return process.env.API_STAG_BASE_ENDPOINT;
-  } else if (isProd) {
-    return process.env.API_PROD_BASE_ENDPOINT;
-  } else {
-    return process.env.API_BASE_ENDPOINT;
-  }
+  // const { location: { origin } } = window;
+  // const isLocalhost = origin.indexOf('localhost') > -1;
+  // const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
+  // const isStag = origin.indexOf('stag-') > -1;
+  // const isProd = !isQA && !isStag && !isLocalhost;
+  // if (isQA) {
+  //   return process.env.API_BASE_ENDPOINT;
+  // } else if (isStag) {
+  //   return process.env.API_STAG_BASE_ENDPOINT;
+  // } else if (isProd) {
+  //   return process.env.API_PROD_BASE_ENDPOINT;
+  // } else {
+  //   return process.env.API_BASE_ENDPOINT;
+  // }
+  return process.env.API_BASE_ENDPOINT;
 }
 
 export function getServiceLocalTestPath() {
