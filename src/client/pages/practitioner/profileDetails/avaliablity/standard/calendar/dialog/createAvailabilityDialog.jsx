@@ -1,7 +1,7 @@
 import React, { lazy, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Box, Grid, Button, Checkbox, Autocomplete, TextField, InputLabel, CircularProgress } from "@mui/material";
-import { recursiveOptions, dayOfWeek, successMessage } from "@config/app-config";
+import { recursiveOptions, dayOfWeek, successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
@@ -148,7 +148,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     let avalabilities = map(daysCheckBoxesData, (daysData) => {
       if (daysData.isChecked) {
         return {
-          activeFromDate: moment(daysData.date).format("YYYY-MM-DD"),
+          activeFromDate: moment(daysData.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
           dayOfWeek: daysData.name,
           timeSlots
         };
@@ -168,6 +168,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
         }
       ],
     };
+
     dispatch(createAvailability(payload))
       .unwrap()
       .then((resp) => {
