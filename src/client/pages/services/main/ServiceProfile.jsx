@@ -49,7 +49,11 @@ const ServiceProfile = ({
       isActive: true,
       orgClientId: Profile?.orgClientId,
       eventServiceType: selectedServiceType,
-
+      displayName: Profile?.displayName,
+      maxClient: Profile?.maxClient,
+      minClient: Profile?.minClient,
+      createdBy: Profile?.createdBy,
+      modifiedBy: getCachedUser().username,
       basePrice: Profile?.basePrice,
       eventCode: Profile?.eventCode,
       duration: Profile?.duration,
