@@ -139,30 +139,34 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
       setLoading(false);
       return;
     }
-    const timeSlot = map(inputList, (timeSlot) => {
+    const timeSlots = map(inputList, (timeSlot) => {
       return {
-        start: timeSlot.startTime,
-        end: timeSlot.endTime
+        startTime: timeSlot.startTime,
+        endTime: timeSlot.endTime
       };
     });
-    let availability = map(daysCheckBoxesData, (daysData) => {
+    let avalabilities = map(daysCheckBoxesData, (daysData) => {
       if (daysData.isChecked) {
         return {
-          date: daysData.date,
-          day: daysData.name,
-          timeSlot
+          activeFromDate: moment(daysData.date).format("YYYY-MM-DD"),
+          dayOfWeek: daysData.name,
+          timeSlots
         };
       }
     });
-    availability = filter(availability, function (param) {
+    avalabilities = filter(avalabilities, function (param) {
       return param !== undefined;
     });
+
     const payload = {
-      id: 1,
-      locationId,
-      employeeId,
-      locationName: "Dallas Market Place",
-      availability
+      empWorkingHours: [
+        {
+          id: employeeId,
+          employeeId,
+          locationId,
+          avalabilities
+        }
+      ],
     };
     dispatch(createAvailability(payload))
       .unwrap()
