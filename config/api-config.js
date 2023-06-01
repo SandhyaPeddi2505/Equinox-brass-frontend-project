@@ -6,10 +6,9 @@ export function getServicePath() {
 export function getApiBaseEndPoint() {
   // Client side API switching:
   if (window && window.location && window.location.origin)
-    const { location: { origin } } = window;
-    const isLocalhost = origin.indexOf('localhost') > -1;
-    const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
-    const isStag = origin.indexOf('stag-') > -1;
+    const isLocalhost = window.location.origin.indexOf('localhost') > -1;
+    const isQA = window.location.origin.indexOf('develop') > -1;
+    const isStag = window.location.origin.indexOf('staging') > -1;
     const isProd = !isQA && !isStag && !isLocalhost;
     if (isQA) {
       return process.env.API_BASE_ENDPOINT;
