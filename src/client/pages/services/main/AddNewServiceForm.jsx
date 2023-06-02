@@ -37,7 +37,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
                 )}
               />
             }
-            label={locales[language].ADDONS}
+            label={locales[language].ADDONSERVICE}
           />
         </FormGroup>
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
