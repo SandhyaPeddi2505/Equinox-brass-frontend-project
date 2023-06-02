@@ -34,9 +34,8 @@ function Stepper({
   }, []);
 
   useEffect(() => {
-    setCurrentStep(currentStep)
-  }, [currentStep])
-  
+    setCurrentStep(currentStep);
+  }, [currentStep]);
 
   useEffect(() => {}, [completedStep, open]);
 
@@ -99,7 +98,7 @@ function Stepper({
           </Grid>
           <Grid item md={9}>
             <Box sx={CommonStyleConstants().stepperStepsColumn}>
-              {isFunction && (
+              {isFunction && currentStep !== 1 && (
                 <Box sx={CommonStyleConstants().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />

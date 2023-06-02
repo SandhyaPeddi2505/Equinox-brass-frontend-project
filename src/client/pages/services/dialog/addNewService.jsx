@@ -1,19 +1,20 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { Dialog, Container, Typography, Divider, Box } from "@mui/material";
+import { Box, Container, Dialog, Divider, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
 import AddNewServiceForm from "@pages/services/main/AddNewServiceForm";
 import AddNewServiceSummary from "@pages/services/main/AddNewServiceSummary";
-import Stepper from "@components/stepper";
-import ServiceStyles from "../ServicesStyleConstants";
 import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
-import { createServiceDetails } from "@redux/slices/serviceDetails";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
-import { addServicesData } from "@redux/slices/services.slice";
-import { locales } from "@translations";
-import { getCachedUser } from "@config/msal-auth";
 import { SERVICE_TYPES } from "@config/app-config";
+import ServiceStyles from "../ServicesStyleConstants";
+import Stepper from "@components/stepper";
+import { addServicesData } from "@redux/slices/services.slice";
+import { createServiceDetails } from "@redux/slices/serviceDetails";
+import { getCachedUser } from "@config/msal-auth";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
 
 const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const formRef = useRef();
@@ -107,6 +108,19 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       complementoryEventTypeIds: data?.complementoryEventTypeIds
     };
 
+    const totalServiceTime =
+      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
+    if (totalServiceTime < 30) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: "less",
+          type: "error"
+        })
+      );
+      return;
+    }
+
     setLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
@@ -160,7 +174,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: locales[language].DETAILS,
+      caption: locales[language].CREATE_SERVICE,
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <AddNewServiceForm
@@ -175,14 +189,13 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 1,
-      caption: locales[language].ADDONS,
+      caption: locales[language].ADD.concat("-", locales[language].ONS),
       renderComponent: (
         <>
           <Box sx={{ margin: "0 32px 0 56px" }}>
             <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
               Create Add ons for '{currentFormValues?.name}'
             </Typography>
-            <Divider sx={{ mt: 4, mb: 4 }}></Divider>
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
@@ -194,7 +207,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
     },
     {
       stepCount: 2,
-      caption: locales[language].COMPLIMENTARY,
+      caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
       renderComponent: (
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
