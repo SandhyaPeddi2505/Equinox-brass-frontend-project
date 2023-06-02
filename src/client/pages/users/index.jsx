@@ -1,15 +1,13 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Checkbox, TextField } from "@mui/material";
-import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
+import { Box, Checkbox, TextField, Button } from "@mui/material";
+import { KeyboardArrowDown, Search, Tune, DisabledByDefaultRounded } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Button } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { DisabledByDefaultRounded } from "@mui/icons-material";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
@@ -393,7 +391,8 @@ const Users = () => {
       />
       <ConfirmDialog
         open={isDeleteOpen}
-        btnTxt="yes"
+        btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
         onClose={closeDialog}
         onSave={() => deleteUserRecord(rowRecord.userId)}
       >

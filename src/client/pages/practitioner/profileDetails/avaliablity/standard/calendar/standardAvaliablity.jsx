@@ -176,14 +176,16 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
     }
   };
   const handleDelete = (prefID) => {
-    const payload = {
-      userId: 1,
+    const queryParams = {
+      userId: employeeId,
       locationId: selectedLocationId,
-      startTime,
-      endTime,
       slotDate
     };
-    dispatch(deleteAvailability(payload))
+    const body = {
+      startTime : startTime,
+      endTime : endTime
+    };
+    dispatch(deleteAvailability(queryParams, body))
       .then((resp) => {
         dispatch(
           showSnackBar({
@@ -325,7 +327,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         isOpen={isOpen}
         onClose={handleDialogCreateOpen}
         locationId={selectedLocationId}
-        employeeId={1}
+        employeeId={employeeId}
         selectedDay={selectedDay}
       />
       <UpdateAvailabilityDialog
@@ -333,7 +335,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
-        employeeId={1}
+        employeeId={employeeId}
         slotStartTime={startTime}
         slotEndTime={endTime}
         slotDate={slotDate}
@@ -342,6 +344,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         open={isDeleteOpen}
         onClose={handleDialogDeleteOpen}
         btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
         onSave={() => handleDelete()}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

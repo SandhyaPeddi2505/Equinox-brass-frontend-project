@@ -203,6 +203,7 @@ const PractitionerEdit = () => {
               </Box>
 
               <Box sx={styleData.textfieldBox}>
+                <Typography sx={styleData.listTypography}>Add New Location</Typography>
                 <TextField
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}
@@ -307,7 +308,7 @@ const PractitionerEdit = () => {
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity locationId={1} employeeId={1} />
+                    <StandardAvaliablity locationId={selectedLocation} employeeId={employeeId} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

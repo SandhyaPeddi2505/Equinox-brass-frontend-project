@@ -6,6 +6,8 @@ import ClientStyles from "../../../ClientStyleConstants";
 import { Button, Divider } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import moment from "moment";
+import { TIME_FORMAT } from "@config/app-config";
 
 const AppointmentDetailsComponent = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -28,7 +30,10 @@ const AppointmentDetailsComponent = (props) => {
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].TIME}</Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.time}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>
+                          {moment(data.startTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)} -
+                          {moment(data.endTime, TIME_FORMAT.TIME_PATTERN).format(TIME_FORMAT.TIME)}
+                        </Typography>
                       </Grid>
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].DURATION}</Typography>
@@ -36,7 +41,9 @@ const AppointmentDetailsComponent = (props) => {
                       </Grid>
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].PRACTITIONER}</Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.practitioner}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>
+                          {data.firstName} {data.lastName}
+                        </Typography>
                       </Grid>
                     </Grid>
                     <Divider

@@ -27,11 +27,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
-import SelectUnselectChips from "@components/selectUnselectChips";
+import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import { locales } from "@translations";
 import { createUser, updateUser } from "@redux/slices/users";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { successMessage } from "@config/app-config";
+import { uniqBy as _uniqBy } from "lodash";
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
   if (allRoles.length > 0) {
@@ -45,7 +46,6 @@ const filterRoles = (assignedRoles, allRoles) => {
 };
 
 const userLocations2 = (props) => {
-  console.log(props?.assignedLocations);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -111,9 +111,7 @@ const userLocations2 = (props) => {
         setLocation(locationsArray);
         if (assignedLoc.length > 0) {
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
-          console.log(assignedLoc[0]);
           setRoles(rolesArray);
-          filterLocations();
           setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
         } else {
           setAssignedLoc([locationsArray[0]]);
@@ -124,12 +122,17 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
-    setCurrentLocation(obj);
-    const loc = assignedLoc.filter((l) => {
-      if (isSetupNewLocation.id === obj.id) {
-        return l;
-      }
+    const rolesModified = [];
+    obj?.roles?.map((r) => {
+      const role = { key: r.id, value: r.name };
+      rolesModified.push(role);
     });
+    const currentLoc = {
+      id: obj.id,
+      name: obj.name,
+      roles: rolesModified
+    };
+    setCurrentLocation(currentLoc);
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 
@@ -171,7 +174,6 @@ const userLocations2 = (props) => {
     setCurrentLocation(current);
     setAssignedLoc(assignedLoc);
   };
-  console.log(currentLocation, assignedLoc);
   const rolesArray = (data) => {
     const newRole = [];
     data?.map((d) => {
@@ -191,7 +193,8 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
-    setSelectedRoles((ob) => [...obj]);
+    const ad = _uniqBy(obj, "key");
+    setSelectedRoles((ob) => [...ad]);
   };
   const filterLocations = () => {
     const filteredList = [];
@@ -203,7 +206,6 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    props.setIsLoading(true);
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -432,8 +434,8 @@ const userLocations2 = (props) => {
                 </Select>
                 {newlySelctedLocation && (
                   <Box sx={{ display: "flex" }}>
-                    <Typography sx={UserStyles().locationHeader}>Selected Location: </Typography>
-                    <Typography>{newlySelctedLocation.name} </Typography>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>Location Name </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
                   </Box>
                 )}
                 <SelectUnselectChips
@@ -473,7 +475,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />
@@ -492,7 +495,8 @@ const userLocations2 = (props) => {
                             ".MuiFormControlLabel-label": {
                               color: "#D0D1D6",
                               fontWeight: "400",
-                              fontSize: "14px"
+                              fontSize: "14px",
+                              marginBottom: "8px"
                             }
                           }}
                         />
@@ -518,8 +522,20 @@ const userLocations2 = (props) => {
               </>
             )}
             {formChipsState && (
-              <Box>
-                <Button type="submit" onClick={() => saveChanges()}>
+              <Box sx={{ textAlign: "end" }}>
+                <Button
+                  type="submit"
+                  onClick={() => saveChanges()}
+                  sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    padding: "8px 28px",
+                    textTransform: "capitalize",
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
                   {locales[language].ADD_LOCATION}
                 </Button>
               </Box>

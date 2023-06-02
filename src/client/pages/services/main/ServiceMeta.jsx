@@ -23,7 +23,13 @@ import { locales } from "@translations";
 import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 
-const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selectedGroupName }) => {
+const ServiceMeta = ({
+  selectedService,
+  selectedGroupId,
+  serviceGroupData,
+  selectedGroupName,
+  setSelectedServiceData
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -112,7 +118,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].COMPLIMENTRY.concat(
+            message: locales[language].COMPLIMENTARY.concat(
               " ",
               locales[language].SERVICES,
               " ",
@@ -188,14 +194,14 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
                 <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
                 <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
                 <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />
-                <Tab label={locales[language].COMPLIMENTRY} value={4} sx={ServiceStyles().tabStyle} />
+                <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
               </TabList>
             </Box>
             <TabPanel value={1}>
               <ServiceProfile
                 Profile={serviceDetails}
                 ServiceType={serviceDetails?.eventServiceType}
-                EditModeAttr={{ state: editModeOn, fn: setEditModeOn }}
+                EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
                 selectedGroupId={selectedGroupId}
                 selectedGroupName={selectedGroupName}
                 serviceGroupData={serviceGroupData?.data}
@@ -204,7 +210,7 @@ const ServiceMeta = ({ selectedService, selectedGroupId, serviceGroupData, selec
               />
             </TabPanel>
             <TabPanel value={2}>
-              <Table locationDetailsData={locationDetailsData} />
+              <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
             </TabPanel>
             <TabPanel value={3}>
               <GroupwiseCheckBoxes

@@ -19,6 +19,7 @@ import {
 } from "@mui/material";
 import { MenuRounded } from "@mui/icons-material";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
@@ -33,10 +34,8 @@ import { triggerLogout } from "@config/msal-auth";
 // import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
 
-// import images
-import theme from "../../../theme.js";
-
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const theme = useTheme();
   const dispatch = useDispatch();
   const { name } = user;
 
@@ -92,7 +91,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   if (IsHidden) {
     return null;
   }
-
   return (
     <AppBar
       position="relative"
@@ -163,7 +161,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             />
           )}
         />
-        <Box ml={"auto"} sx={{ display: "flex", alignItems: "left" }}>
+        <Box ml={"auto"} sx={{ display: theme.translationSupport ? "flex" : "none", alignItems: "left" }}>
           <TranslateIcon onClick={handleOpenLanguageMenu} sx={{ p: 0 }} />
           <Menu
             sx={{ mt: "45px" }}

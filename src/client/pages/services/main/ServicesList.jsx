@@ -21,17 +21,26 @@ import { locales } from "@translations";
 import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
-function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService }) {
-
-
+function ServicesList({
+  servicesListData,
+  openAddNewService,
+  setSelectedService,
+  selectedService,
+  selectedGroupId,
+  updatedServiceData
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
-  const [values, setValues] = React.useState({
-    searchService: ""
-  });
+  const [searchService, setSearchService] = useState("");
+
+  useEffect(() => {
+    setSearchService("");
+    setServiceAutoCompleteList(servicesListData);
+  }, [selectedGroupId]);
 
   const handleChange = (prop) => (event) => {
+    setSearchService(event?.target?.value);
     const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
       return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
     });
@@ -40,6 +49,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
+    return () => {
+      setServiceAutoCompleteList([]);
+    };
   }, []);
 
   return (
@@ -48,7 +60,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
         <List>
           <Box sx={ServiceStyles().listHeaderBox}>
             <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
-            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{servicesListData?.length || "0"}</Typography>
+            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>
+              {(serviceAutoCompleteList || servicesListData)?.length || "0"}
+            </Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
@@ -56,6 +70,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
               label={locales[language].SEARCH_SERVICES}
               variant="outlined"
               fullWidth
+              value={searchService}
               onChange={handleChange()}
               endAdornment={<InputAdornment position="end"></InputAdornment>}
             />
@@ -80,7 +95,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
                 disableFocusRipple
                 sx={ServiceStyles().listItemButton}
               >
-                {service.serviceName}{" "}
+                {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
               </ListItemButton>
             </ListItem>
           ))}
