@@ -36,10 +36,10 @@ export default function UserEditDialog(props) {
         fullWidth
         maxWidth="lg"
         open={props?.open}
-        onClose={props.onClose}
+        onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <UserHeaderInfo data={props?.data}></UserHeaderInfo>
+        <UserHeaderInfo data={props?.data} onClose={handleClose}></UserHeaderInfo>
         <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
         <UserLocations
           handleClose={handleClose}

@@ -273,7 +273,7 @@ const userLocations2 = (props) => {
       user: {
         externalId: userData?.employeeId || 0,
         firstName: userData?.firstName || "",
-        lastName: userData?.firstName || "",
+        lastName: userData?.lastName || "",
         applicationId: 1,
         email: userData?.email || "",
         phoneNumber: userData?.mobileNo,
