@@ -61,6 +61,25 @@ module.exports = {
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }
   ],
+  TaxGroup: [
+    {
+      "id": 1,
+      "name": "CA Tax"
+    },
+    {
+      "id": 2,
+      "name": "DC TAX"
+    },
+    {
+      "id": 3,
+      "name": "No Tax"
+    },
+    {
+      "id": 4,
+      "name": "NY Sales Tax"
+
+    }
+  ],
   sampleCrudRoutes: {
     root: "/sample-crud/",
     mainPage: "/sample-crud/main-list",
