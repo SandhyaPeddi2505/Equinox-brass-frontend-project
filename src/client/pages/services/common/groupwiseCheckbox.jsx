@@ -178,7 +178,10 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
   const [showGroupServices, setShowGroupServices] = useState([]);
 
-  (function () {
+  useEffect(() => {
+    const serviceIDsAry = [];
+    const groupIDsAry = [];
+
     checkBoxDataList?.map((list) => {
       if (list?.services.length) {
         list.services.map(({ serviceId, eventServiceType, complementoryEventTypeIds }) => {
@@ -191,16 +194,15 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
             type === locales[language].ALL.toUpperCase() ||
             (type == eventServiceType && currentDataID !== serviceId && !parentMapped)
           ) {
-            if (!showGroupServices.includes(`G${list.serviceGroupId}`))
-              setShowGroupServices((prevD) => [...prevD, `G${list.serviceGroupId}`]);
+            if (!groupIDsAry.includes(`G${list.serviceGroupId}`)) serviceIDsAry.push(`G${list.serviceGroupId}`);
 
-            if (!showGroupServices.includes(`S${serviceId}`))
-              setShowGroupServices((prevD) => [...prevD, `S${serviceId}`]);
+            if (!serviceIDsAry.includes(`S${serviceId}`)) serviceIDsAry.push(`S${serviceId}`);
           }
         });
       }
     });
-  })();
+    setShowGroupServices([...serviceIDsAry, groupIDsAry]);
+  }, [currentDataID]);
 
   const renderGroupwisecheckbox = () => {
     if (!isEmpty(checkBoxDataList)) {
@@ -213,7 +215,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                 <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                 {services?.map(
                   ({ serviceId, serviceName, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
-                    
                     if (showGroupServices.includes(`S${serviceId}`)) {
                       return (
                         <FormControlLabel

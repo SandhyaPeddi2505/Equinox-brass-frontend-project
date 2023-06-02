@@ -105,7 +105,7 @@ function ServiceGroup(props) {
                     <Box sx={{ display: "flex" }}>
                       {IconURL && <img src={IconURL} alt="" />}
                       <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
-                        {serviceGrp.serviceGroupName.toLowerCase()}
+                        {serviceGrp.serviceGroupName}
                       </Typography>
                       {serviceGrp.serviceGroupId === selectedGroupId ? (
                         <EditOutlinedIcon

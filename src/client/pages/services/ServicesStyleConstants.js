@@ -125,8 +125,7 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.primary.main,
     borderRadius: "4px",
     marginRight: "8px",
-    bgcolor: (theme) => theme.palette.button.active,
-    textTransform: "capitalize"
+    bgcolor: (theme) => theme.palette.button.active
   };
 
   const deactiveServiceGroup = {
@@ -135,8 +134,7 @@ const ServiceStyles = () => {
     borderColor: (theme) => theme.palette.button.active,
     borderRadius: "4px",
     marginRight: "8px",
-    bgcolor: (theme) => theme.palette.button.contrastText,
-    textTransform: "capitalize"
+    bgcolor: (theme) => theme.palette.button.contrastText
   };
 
   const serviceGroupAddButton = {
