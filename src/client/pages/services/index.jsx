@@ -24,9 +24,14 @@ const Services = (props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
   const [selectedServiceGroup, setSelectedServiceGroup] = useState({});
+  const [refreshParent, setRefreshParent] = useState(false);
+  const [refreshKey, setRefreshKey] = useState()
+  const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0)
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
+  useEffect(() => {
+  }, [refreshKey])
   useEffect(() => {
     // Component Load fetch data
     dispatch(getServiceGroups())
@@ -55,6 +60,13 @@ const Services = (props) => {
   }, [isOpen]);
 
   useEffect(() => {
+    setRefreshKey(Math.random())
+    return () => {
+      setRefreshParent(false)
+    }
+  }, [refreshParent])
+  
+  useEffect(() => {
     if (selectedService) {
       dispatch(getServiceDetailsById(selectedService?.serviceId));
     }
@@ -65,6 +77,7 @@ const Services = (props) => {
   useEffect(() => {
     const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
     setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
+    setNewlyAddedServiceId(0)
   }, [selectedGroupId]);
 
   useEffect(() => {
@@ -91,11 +104,11 @@ const Services = (props) => {
     setSelectedGroupName(groupName);
   };
 
-  const getAllServicesByGroupId = (getAllServicesByGroupId) => {
+  const getAllServicesByGroupId = (groupId) => {
     return (
-      serviceGroup &&
-      serviceGroup?.data?.length &&
-      serviceGroup?.data?.find((item) => item.serviceGroupId === getAllServicesByGroupId)?.services
+      serviceGroupData &&
+      serviceGroupData?.data?.length &&
+      serviceGroupData?.data?.find((item) => item.serviceGroupId === groupId)?.services
     );
   };
 
@@ -121,13 +134,15 @@ const Services = (props) => {
       {serviceGroup && serviceGroup.data?.length ? (
         <Box sx={serciceManagerStyle().serviceManagerMidSection}>
           <ServicesList
+            key={refreshKey}
             servicesListData={getAllServicesByGroupId(selectedGroupId)}
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
-            selectedGroupId={selectedGroupId}
             setSelectedGroupName={setSelectedGroupName}
             updatedServiceData={selectedServiceData}
+            setRefreshServiceGroup={setRefreshServiceGroup}
+            newlyAddedServiceId={newlyAddedServiceId}
           />
           <ServiceMeta
             selectedService={selectedService}
@@ -142,6 +157,8 @@ const Services = (props) => {
         open={isOpen}
         handleClose={handleClose}
         serviceGroup={serviceGroup?.data}
+        setRefreshParent={setRefreshParent}
+        setNewlyAddedServiceId={setNewlyAddedServiceId}
       ></AddNewServiceDialog>
     </>
   );
