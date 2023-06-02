@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Chip, Paper, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
-import { REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import ServiceProfile from "./ServiceProfile";
 import ServiceStyles from "../ServicesStyleConstants";
 import Box from "@mui/material/Box";
@@ -141,6 +141,8 @@ const ServiceMeta = ({
       });
   };
 
+  const isRegular = serviceDetails?.eventServiceType === SERVICE_TYPES.REGULAR;
+
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
@@ -193,8 +195,8 @@ const ServiceMeta = ({
               <TabList onChange={handleChange}>
                 <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
                 <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
-                <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />
-                <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
+                {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
+                {isRegular && <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />}
               </TabList>
             </Box>
             <TabPanel value={1}>
@@ -212,7 +214,7 @@ const ServiceMeta = ({
             <TabPanel value={2}>
               <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
             </TabPanel>
-            <TabPanel value={3}>
+            {isRegular && <TabPanel value={3}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveAddOnsData}
                 type="ADDON"
@@ -220,8 +222,8 @@ const ServiceMeta = ({
                 selectedDataIDs={serviceDetails?.addOnEventTypeIds}
                 editable={true}
               />
-            </TabPanel>
-            <TabPanel value={4}>
+            </TabPanel>}
+            {isRegular && <TabPanel value={4}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveCompleData}
                 type="REGULAR"
@@ -229,7 +231,7 @@ const ServiceMeta = ({
                 selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
                 editable={true}
               />
-            </TabPanel>
+            </TabPanel>}
           </TabContext>
         </Box>
       </Paper>
