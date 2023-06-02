@@ -1,7 +1,7 @@
 import React, { lazy, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Box, Grid, Button, Checkbox, Autocomplete, TextField, InputLabel, CircularProgress } from "@mui/material";
-import { recursiveOptions, dayOfWeek, successMessage } from "@config/app-config";
+import { recursiveOptions, dayOfWeek, successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
@@ -139,31 +139,36 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
       setLoading(false);
       return;
     }
-    const timeSlot = map(inputList, (timeSlot) => {
+    const timeSlots = map(inputList, (timeSlot) => {
       return {
-        start: timeSlot.startTime,
-        end: timeSlot.endTime
+        startTime: timeSlot.startTime,
+        endTime: timeSlot.endTime
       };
     });
-    let availability = map(daysCheckBoxesData, (daysData) => {
+    let avalabilities = map(daysCheckBoxesData, (daysData) => {
       if (daysData.isChecked) {
         return {
-          date: daysData.date,
-          day: daysData.name,
-          timeSlot
+          activeFromDate: moment(daysData.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+          dayOfWeek: daysData.name,
+          timeSlots
         };
       }
     });
-    availability = filter(availability, function (param) {
+    avalabilities = filter(avalabilities, function (param) {
       return param !== undefined;
     });
+
     const payload = {
-      id: 1,
-      locationId,
-      employeeId,
-      locationName: "Dallas Market Place",
-      availability
+      empWorkingHours: [
+        {
+          id: employeeId,
+          employeeId,
+          locationId,
+          avalabilities
+        }
+      ],
     };
+
     dispatch(createAvailability(payload))
       .unwrap()
       .then((resp) => {

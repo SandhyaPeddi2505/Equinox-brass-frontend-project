@@ -65,7 +65,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
             sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
             gutterBottom
           >
-            {summary?.instructions}
+            {summary?.description}
           </Typography>
         </Grid>
         <Grid item xs={12}>
@@ -114,24 +114,33 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
             </Typography>
           </Item>
         </Grid>
-        <Grid>
-          <Item>
-            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
-              {locales[language].ADDONS}
-            </FormLabel>
-            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-              {selectedAdOns?.join()}
-            </Typography>
-          </Item>
-          <Item>
-            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
-              {locales[language].COMPLIMENTRY}
-            </FormLabel>
-            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-              {selectedComple?.join()}
-            </Typography>
-          </Item>
-        </Grid>
+
+        <Item>
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+            {locales[language].INSTRUCTIONS}
+          </FormLabel>
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+            {summary?.instructions}
+          </Typography>
+        </Item>
+
+        <Item>
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+            {locales[language].ADDONS}
+          </FormLabel>
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+            {selectedAdOns?.join()}
+          </Typography>
+        </Item>
+
+        <Item>
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+            {locales[language].COMPLIMENTARY}
+          </FormLabel>
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+            {selectedComple?.join()}
+          </Typography>
+        </Item>
       </Grid>
     </Box>
   );

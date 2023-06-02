@@ -21,6 +21,7 @@ ENV DOMAIN brass
 ARG GIT_BRANCH
 ARG GIT_COMMIT
 ARG BUILD_DISPLAY_NAME
+ARG ENV
 
 # ------------------
 # Environment variables not defined below are set on the task definition in ECS by Terraform
@@ -35,7 +36,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 COPY package.json package-lock.json /usr/src/app/
 RUN npm install --no-optional
 COPY . ./ 
-RUN npm run build
+RUN npm run build:${ENV}
 
 EXPOSE 8080:8080
 

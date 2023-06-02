@@ -77,7 +77,8 @@ const ServiceProfile = ({
     obj.basePrice = parseInt(obj.basePrice);
     obj.prepTime = parseInt(obj.prepTime);
     obj.isPricingByLocation = selectedPricingByLoc;
-
+    obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
+    obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
     if (ServiceType !== obj.eventServiceType) {
       obj.addOnEventTypeIds = [];
@@ -98,6 +99,7 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
+        EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       })
       .catch((err) => {
         dispatch(
@@ -110,6 +112,7 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
+        EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       });
   };
 
@@ -351,7 +354,9 @@ const ServiceProfile = ({
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.basePrice || "NA"}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>
+                    {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
+                  </Typography>
                 </Item>
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>

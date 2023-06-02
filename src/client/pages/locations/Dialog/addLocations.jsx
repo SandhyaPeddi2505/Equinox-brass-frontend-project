@@ -13,7 +13,9 @@ import {
   Select,
   Typography,
   Divider,
-  CircularProgress
+  CircularProgress,
+  TextField,
+  FormHelperText
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
@@ -189,56 +191,107 @@ const AddLocation = ({ isOpen, onClose }) => {
               >
                 <Grid container spacing={4} sx={{ marginBottom: "40px" }}>
                   <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      id="name"
-                      label={locales[language].LOCATION}
-                      variant="outlined"
-                      fullWidth
-                      sx={{ mb: 2 }}
+                    <Controller
+                      name="name"
                       control={control}
+                      rules={{
+                        required: locales[language].LOCATIONREQ,
+                        minLength: { value: 3, message: locales[language].MINLOCATIONPATTERN },
+                        maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].LOCATION}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.name}
+                          helperText={errors.name ? errors.name.message : null}
+                          sx={{ mb: 2 }}
+                        />
+                      )}
+                    />
+                  </Grid>
+
+                  <Grid item lg={6}>
+                    <Controller
+                      name="locationCode"
+                      control={control}
+                      rules={{
+                        required: locales[language].LOCATIONCODE,
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].LOCATION_CODE}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.locationCode}
+                          helperText={errors.locationCode ? errors.locationCode.message : null}
+                          sx={{ mb: 2 }}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      id="locationCode"
-                      label={locales[language].LOCATION_CODE}
-                      variant="outlined"
-                      fullWidth
-                      sx={{ mb: 2 }}
+                    <Controller
+                      name="addressLine1"
                       control={control}
+                      rules={{
+                        required: locales[language].ADDRESS1,
+                        minLength: { value: 3, message: locales[language].MINADDRESS1PATTERN },
+                        maxLength: { value: 50, message: locales[language].MAXADDRESS1PATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].ADDRESS_LINE1}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.addressLine1}
+                          helperText={errors.addressLine1 ? errors.addressLine1.message : null}
+                          sx={{ mb: 2 }}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      id="addressLine1"
-                      label={locales[language].ADDRESS_LINE1}
-                      variant="outlined"
-                      fullWidth
-                      sx={{ mb: 2 }}
+                    <Controller
+                      name="addressLine2"
                       control={control}
-                    />
-                  </Grid>
-                  <Grid item lg={6}>
-                    <TextFieldInput
-                      isRequired
-                      id="addressLine2"
-                      label={locales[language].ADDRESS_LINE2}
-                      variant="outlined"
-                      fullWidth
-                      sx={{ mb: 2 }}
-                      control={control}
+                      rules={{
+                        required: locales[language].ADDRESS2,
+                        minLength: { value: 3, message: locales[language].MINADDRESS2PATTERN },
+                        maxLength: { value: 50, message: locales[language].MAXADDRESS2PATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].ADDRESS_LINE2}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.addressLine2}
+                          helperText={errors.addressLine2 ? errors.addressLine2.message : null}
+                          sx={{ mb: 2 }}
+                        />
+                      )}
                     />
                   </Grid>
                   <Grid item lg={3}>
                     <Controller
                       name="countryId"
                       control={control}
-                      rules={{ required: "Country Required" }}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControl fullWidth>
+                      rules={{ required: locales[language].COUNTRYREQUIRED }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormControl fullWidth error={Boolean(error)}>
                           <InputLabel id="demo-simple-select-label">{locales[language].COUNTRY}</InputLabel>
                           <Select
                             value={value}
@@ -255,6 +308,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                               </MenuItem>
                             ))}
                           </Select>
+                          {error && <FormHelperText>{error.message}</FormHelperText>}
                         </FormControl>
                       )}
                       defaultValue=""
@@ -264,9 +318,9 @@ const AddLocation = ({ isOpen, onClose }) => {
                     <Controller
                       name="stateId"
                       control={control}
-                      rules={{ required: "State Required" }}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControl fullWidth>
+                      rules={{ required: locales[language].STATEREQUIRED }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormControl fullWidth error={Boolean(error)}>
                           <InputLabel id="demo-simple-select-label">{locales[language].STATE}</InputLabel>
                           <Select
                             value={value}
@@ -283,6 +337,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                               </MenuItem>
                             ))}
                           </Select>
+                          {error && <FormHelperText>{error.message}</FormHelperText>}
                         </FormControl>
                       )}
                       defaultValue=""
@@ -292,9 +347,9 @@ const AddLocation = ({ isOpen, onClose }) => {
                     <Controller
                       name="cityId"
                       control={control}
-                      rules={{ required: "City Required" }}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControl fullWidth>
+                      rules={{ required: locales[language].CITYREQUIRED }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <FormControl fullWidth error={Boolean(error)}>
                           <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
                           <Select
                             value={value}
@@ -311,6 +366,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                               </MenuItem>
                             ))}
                           </Select>
+                          {error && <FormHelperText>{error.message}</FormHelperText>}
                         </FormControl>
                       )}
                       defaultValue=""
@@ -325,7 +381,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       fullWidth
                       sx={{ mb: 2 }}
                       control={control}
-                      pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                      pattern={{ value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
                       helperText={errors.phone ? errors.phone.message : null}
                     />
@@ -384,7 +440,7 @@ const AddLocation = ({ isOpen, onClose }) => {
           </Box>
         </Paper>
       </Dialog>
-    </div>
+    </div >
   );
 };
 

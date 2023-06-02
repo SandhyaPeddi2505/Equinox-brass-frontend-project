@@ -63,19 +63,24 @@ const UpdateAvailabilityDialog = ({
       return;
     }
     const payload = {
-      userId: 1,
-      locationId: 1,
-      date: slotDate,
-      avalibaility: {
-        currentSlot: {
-          start: slotStartTime,
-          end: slotEndTime
-        },
-        updatedSlot: {
-          start: startTime,
-          end: endTime
+      empWorkingHours: [
+        {
+          employeeId: employeeId,
+          locationId: locationId,
+          avalabilities: [
+            {
+              currentSlot: {
+                startTime: slotStartTime,
+                endTime: slotEndTime
+              },
+              updatedSlot: {
+                startTime: startTime,
+                endTime: endTime
+              }
+            }
+          ]
         }
-      }
+      ]
     };
     dispatch(updateAvailability(payload))
       .unwrap()
