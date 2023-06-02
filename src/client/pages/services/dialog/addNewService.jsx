@@ -114,7 +114,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup }) => {
       dispatch(
         showSnackBar({
           open: true,
-          message: "less",
+          message: locales[language].TOTAL_SERVICE_TIME,
           type: "error"
         })
       );

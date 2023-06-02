@@ -129,7 +129,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const onSubmit = (data) => {
     setSubmitInProgress(true);
     data.notes = muiInput;
-    data.basePrice = 0;
+    data.basePrice = 1;
     data.modifiedBy = createdBy;
     data.isActive = true;
 

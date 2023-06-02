@@ -128,7 +128,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
     data.notes = muiInput;
     data.createdBy = createdBy;
-    data.basePrice = 0;
+    data.basePrice = 1;
     data.isActive = true;
 
     dispatch(createLocation(data))
