@@ -365,16 +365,6 @@ const Users = () => {
           >
             {locales[language].SHOW_INACTIVE_USERS}
           </Button>
-          <Button
-            flex={1}
-            id="basic-button"
-            size="medium"
-            aria-haspopup="true"
-            sx={CommonStyleConstants().filterButton}
-          >
-            <Tune sx={UserStyles().tuneIcon} /> {locales[language].FILTER}
-            <KeyboardArrowDown sx={UserStyles().KeyboardArrowDown} />
-          </Button>
         </Box>
       </Box>
 
