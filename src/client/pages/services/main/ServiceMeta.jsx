@@ -42,7 +42,7 @@ const ServiceMeta = ({
   const serviceDetails = serviceDetailsData.data;
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
-
+  
   useEffect(() => {
     dispatch(fetchLocationDetails(selectedService?.serviceId));
     dispatch(getServiceDetailsById(selectedService?.serviceId));
@@ -211,9 +211,9 @@ const ServiceMeta = ({
                 selectedServiceId={selectedService?.serviceId}
               />
             </TabPanel>
-            <TabPanel value={2}>
+            {locationDetailsData && <TabPanel value={2}>
               <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-            </TabPanel>
+            </TabPanel>}
             {isRegular && <TabPanel value={3}>
               <GroupwiseCheckBoxes
                 saveCheckBoxData={saveAddOnsData}
