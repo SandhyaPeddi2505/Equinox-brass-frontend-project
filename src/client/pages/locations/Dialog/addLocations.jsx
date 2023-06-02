@@ -33,11 +33,13 @@ import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../locationsStyles";
+import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const createdBy = getCachedUser().username;
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -125,8 +127,8 @@ const AddLocation = ({ isOpen, onClose }) => {
     setLoading(true);
 
     data.notes = muiInput;
-    data.createdBy = "user";
-    data.basePrice = 1;
+    data.createdBy = createdBy;
+    data.basePrice = 0;
     data.isActive = true;
 
     dispatch(createLocation(data))
@@ -220,7 +222,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       name="locationCode"
                       control={control}
                       rules={{
-                        required: locales[language].LOCATIONCODE,
+                        required: locales[language].LOCATIONCODE
                       }}
                       defaultValue=""
                       render={({ field }) => (
@@ -440,7 +442,7 @@ const AddLocation = ({ isOpen, onClose }) => {
           </Box>
         </Paper>
       </Dialog>
-    </div >
+    </div>
   );
 };
 
