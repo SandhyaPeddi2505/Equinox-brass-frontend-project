@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem, Checkbox } from "@mui/material";
+import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { experimentalStyled as styled } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";

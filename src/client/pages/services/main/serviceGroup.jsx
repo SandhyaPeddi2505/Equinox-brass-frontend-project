@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Icons from "@assets/images/icons";
@@ -105,7 +105,7 @@ function ServiceGroup(props) {
                     <Box sx={{ display: "flex" }}>
                       {IconURL && <img src={IconURL} alt="" />}
                       <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
-                        {serviceGrp.serviceGroupName}
+                        {serviceGrp.serviceGroupName.toLowerCase()}
                       </Typography>
                       {serviceGrp.serviceGroupId === selectedGroupId ? (
                         <EditOutlinedIcon

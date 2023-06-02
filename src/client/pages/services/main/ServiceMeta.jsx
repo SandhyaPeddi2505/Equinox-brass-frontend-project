@@ -147,7 +147,7 @@ const ServiceMeta = ({
         <Box sx={ServiceStyles().listItemParentBox}>
           <Typography sx={{ fontWeight: "bold" }}>
             {serviceDetails?.name}
-            <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
+            <Chip label={serviceDetails?.eventServiceType.toLowerCase()} sx={{ ml: 1, textTransform: "capitalize" }} />
           </Typography>
           <Box display="flex" justifyContent="flex-end" width="69px">
             {editModeOn ? (
