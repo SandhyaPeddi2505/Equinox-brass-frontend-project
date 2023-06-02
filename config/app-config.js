@@ -13,8 +13,8 @@ module.exports = {
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
-    ALTERPHONE_NUMBER: /^([+]\d{2}[ ])?\d{10}$/
+    /^\d{0,16}$/,
+    ALTERPHONE_NUMBER: /^\d{0,16}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
