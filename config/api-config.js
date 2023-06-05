@@ -1,3 +1,5 @@
+import { deleteServiceDetails } from "../src/client/redux/slices/serviceDetails";
+
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
@@ -324,6 +326,10 @@ export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+
+  deleteServiceDetails: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   }
 };
 

@@ -203,7 +203,6 @@ const PractitionerEdit = () => {
               </Box>
 
               <Box sx={styleData.textfieldBox}>
-                <Typography sx={styleData.listTypography}>Add New Location</Typography>
                 <TextField
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}

@@ -23,7 +23,7 @@ const UserHeaderInfo = ({ data, newUser = false, onClose }) => {
             <Typography sx={UserStyles().userHeaderContent}>
               Phone
               <span style={UserStyles().userHeaderDataLabel}>{` ${
-                data?.mobileNumber || errorMessage.notAvailable
+                data?.phoneNumber || errorMessage.notAvailable
               }`}</span>
               <img src={UsersEditIcon} fontSize="inherit" style={{ marginLeft: "7px" }} />
             </Typography>

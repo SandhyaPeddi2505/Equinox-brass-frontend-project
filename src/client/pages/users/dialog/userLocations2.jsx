@@ -16,7 +16,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { lazy, useEffect, useState } from "react";
 import { createUser, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -30,11 +30,14 @@ import Select from "@mui/material/Select";
 import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
 import { uniqBy as _uniqBy } from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { successMessage } from "@config/app-config";
+
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
@@ -80,6 +83,9 @@ const userLocations2 = (props) => {
   const [newlySelctedLocation, setNewLocation] = useState(null);
   const [selectedRoles, setSelectedRoles] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [deleteID, setDeleteID] = useState(false);
+
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -125,9 +131,10 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    console.log(obj);
     const rolesModified = [];
     obj?.roles?.map((r) => {
-      const role = { key: r.id, value: r.name };
+      const role = { key: r.id || r.key, value: r.name || r.value };
       rolesModified.push(role);
     });
     const currentLoc = {
@@ -164,9 +171,22 @@ const userLocations2 = (props) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
     } else {
-      return <img src={DeleteBlueAction} onClick={() => handleDeleteLocation(id)} />;
+      return (
+        <img
+          src={DeleteBlueAction}
+          onClick={() => {
+            setIsDeleteOpen(true);
+            setDeleteID(id);
+          }}
+        />
+      );
     }
   };
+
+  const handleAlertDeleteOpen = () => {
+    setIsDeleteOpen(!isDeleteOpen);
+  };
+
   const handleDeleteLocation = (id) => {
     const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === id);
     if (isAssignedLoc) {
@@ -176,6 +196,8 @@ const userLocations2 = (props) => {
     const current = assignedLoc.length > 0 ? assignedLoc[0] : null;
     setCurrentLocation(current);
     setAssignedLoc(assignedLoc);
+    setIsDeleteOpen(false);
+    setDeleteID(0);
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -286,13 +308,13 @@ const userLocations2 = (props) => {
       payload.user.userId = userData.userId;
       payload.user.accessLocked = props?.assignedLocations?.accessLocked;
       payload.modifiedBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
@@ -553,6 +575,17 @@ const userLocations2 = (props) => {
           </Box>
         </Grid>
       </Grid>
+      <ConfirmDialog
+        open={isDeleteOpen}
+        onClose={handleAlertDeleteOpen}
+        btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
+        onSave={() => handleDeleteLocation(deleteID)}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
     </DialogContent>
   );
 };

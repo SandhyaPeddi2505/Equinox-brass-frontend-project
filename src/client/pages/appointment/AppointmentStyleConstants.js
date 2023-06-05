@@ -137,6 +137,58 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
+  const locationRadioInfo = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#A1A2AE",
+    paddingTop: "9px"
+  };
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start",
+    marginTop: "28px"
+  };
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const profileDetailsImageStyle = {
+    width: "16px",
+    marginRight: "6px",
+    verticalAlign: "middle"
+  };
+  const visaIconStyle = {
+    marginRight: "8px",
+    verticalAlign: "sub"
+  };
+  const newAppointmentBox = { margin: "60px" };
+  const dividerStyle = { margin: "18px 0" };
+  const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
+  const widthFull = { width: "100%" };
+  const selectLocationPaper = { p: 2, marginTop: "42px", width: "536px" };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const userHeaderSubContent = {
+    color: "rgba(35, 36, 41, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const linkStyle = {
+    textDecoration: "none",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#8C71DF"
+  };
+  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const userDialogContainerWidth = {
+    maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
+    backgroundColor: "#fff"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -164,7 +216,22 @@ const AppointmentStyles = () => {
     calendarnotesSubtitle,
     badgeCircle,
     dateTimeText,
-    dividerText
+    locationRadioInfo,
+    dividerText,
+    userDialogContainerWidth,
+    userHeaderBoxContent,
+    userHeaderSubContent,
+    profileImageStyle,
+    profileDetailsImageStyle,
+    visaIconStyle,
+    newAppointmentBox,
+    dividerStyle,
+    flexSpaceBetween,
+    widthFull,
+    selectLocationPaper,
+    profileTypography,
+    userHeaderContent,
+    linkStyle
   };
 };
 export default AppointmentStyles;
