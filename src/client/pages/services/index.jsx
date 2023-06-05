@@ -222,7 +222,7 @@ const Services = (props) => {
               <CheckCircleIcon sx={{color: '#5DCFB3', fontSize: 60}}></CheckCircleIcon>
             </Grid>
             <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
-              <h2>Awesome!</h2>
+              <h2>{locales[language].AWESOME}</h2>
             </Grid>
             <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
               <h3>{locales[language].SERVICE_CREATED}</h3>

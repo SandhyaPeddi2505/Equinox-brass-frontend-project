@@ -280,5 +280,6 @@
   "SERVICE_DETAILS_DELETE": "Service Details Deleted Successfully",
   "LOADING_DATA": "loading data",
   "SERVICES_NOT_FOUND": "Services data not found.",
-  "OKAY": "Okay"
+  "OKAY": "Okay",
+  "AWESOME": "Awesome!"
 }
