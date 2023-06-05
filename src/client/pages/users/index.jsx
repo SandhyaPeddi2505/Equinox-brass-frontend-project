@@ -348,7 +348,7 @@ const Users = () => {
           flex={5}
           size="small"
           sx={UserStyles().subHeaderTextField}
-          label="Search employee ID, Name, email, etc."
+          label="Search Name, email, etc."
           onChange={searchValue}
           InputProps={{
             endAdornment: (
