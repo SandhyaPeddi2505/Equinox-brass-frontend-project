@@ -11,6 +11,7 @@ import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import "./index.scss";
+import { showSnackBar } from "@redux/slices/global";
 
 const Services = (props) => {
   const dispatch = useDispatch();
@@ -25,13 +26,13 @@ const Services = (props) => {
   const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
   const [selectedServiceGroup, setSelectedServiceGroup] = useState({});
   const [refreshParent, setRefreshParent] = useState(false);
-  const [refreshKey, setRefreshKey] = useState()
-  const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0)
+  const [refreshKey, setRefreshKey] = useState();
+  const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
+  const [statusDel, setStatusDel] = useState(false);
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
-  useEffect(() => {
-  }, [refreshKey])
+  useEffect(() => {}, [refreshKey]);
   useEffect(() => {
     // Component Load fetch data
     dispatch(getServiceGroups())
@@ -41,7 +42,13 @@ const Services = (props) => {
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
-        console.log(err);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
       });
     setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
     setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
@@ -60,12 +67,12 @@ const Services = (props) => {
   }, [isOpen]);
 
   useEffect(() => {
-    setRefreshKey(Math.random())
+    setRefreshKey(Math.random());
     return () => {
-      setRefreshParent(false)
-    }
-  }, [refreshParent])
-  
+      setRefreshParent(false);
+    };
+  }, [refreshParent]);
+
   useEffect(() => {
     if (selectedService) {
       dispatch(getServiceDetailsById(selectedService?.serviceId));
@@ -77,7 +84,7 @@ const Services = (props) => {
   useEffect(() => {
     const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
     setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
-    setNewlyAddedServiceId(0)
+    setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
   useEffect(() => {
@@ -120,6 +127,31 @@ const Services = (props) => {
     });
   };
 
+  useEffect(() => {
+    if (statusDel === true) {
+      dispatch(getServiceGroups())
+        .unwrap()
+        .then((resp) => {
+          resp.map((data) => {
+            if (data.serviceGroupId === selectedGroupId) {
+              setServiceGroup(data);
+              setSelectedServiceGroup(data?.services);
+            }
+          });
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+      setStatusDel(false);
+    }
+  }, [statusDel]);
+
   return (
     <>
       {serviceGroup && serviceGroup?.data && (
@@ -150,6 +182,7 @@ const Services = (props) => {
             serviceGroupData={serviceGroup}
             selectedGroupName={selectedGroupName}
             setSelectedServiceData={setSelectedServiceData}
+            setstatus={setStatusDel}
           ></ServiceMeta>
         </Box>
       ) : null}
