@@ -60,22 +60,22 @@ const NewAppointmentDetails = ({
           renderInput={(params) => <TextField {...params} size="small" label="Search by Name or Email" />}
         />
 
-        <Box sx={ClientStyles().userHeaderBoxContent}>
+        <Box sx={AppointmentStyles().userHeaderBoxContent}>
           <Box>
-            <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+            <img src={dialogUserImg} alt="logo-icon" style={AppointmentStyles().profileImageStyle} />
           </Box>
           <Box>
-            <Typography sx={ClientStyles().profileTypography}>
+            <Typography sx={AppointmentStyles().profileTypography}>
               Allen Brewer
               <br />
               <Box sx={{ display: "flex", mt: 1 }}>
-                <Typography sx={ClientStyles().userHeaderContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} /> Member ID -{" "}
+                <Typography sx={AppointmentStyles().userHeaderContent}>
+                  <img src={dialogUserImg} alt="logo-icon" style={AppointmentStyles().profileImageStyle} /> Member ID -{" "}
                   <span style={{ color: "rgba(35, 36, 41, 1)" }}>01 3763</span>
                 </Typography>
-                <Typography sx={ClientStyles().userHeaderContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} /> Client Type -{" "}
-                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>Member</span>
+                <Typography sx={AppointmentStyles().userHeaderContent}>
+                  <img src={dialogUserImg} alt="logo-icon" style={AppointmentStyles().profileImageStyle} /> Client Type
+                  - <span style={{ color: "rgba(35, 36, 41, 1)" }}>Member</span>
                 </Typography>
               </Box>
             </Typography>

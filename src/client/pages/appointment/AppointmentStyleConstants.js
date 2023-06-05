@@ -143,6 +143,21 @@ const AppointmentStyles = () => {
     color: "#A1A2AE",
     paddingTop: "9px"
   };
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start"
+  };
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const profileTypography = { fontWeight: "700", fontSize: "14px" };
   const userDialogContainerWidth = {
     maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
     backgroundColor: "#fff"
@@ -176,7 +191,11 @@ const AppointmentStyles = () => {
     dateTimeText,
     locationRadioInfo,
     dividerText,
-    userDialogContainerWidth
+    userDialogContainerWidth,
+    userHeaderBoxContent,
+    profileImageStyle,
+    profileTypography,
+    userHeaderContent
   };
 };
 export default AppointmentStyles;
