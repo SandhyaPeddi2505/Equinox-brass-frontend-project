@@ -33,6 +33,7 @@ import { createUser, updateUser } from "@redux/slices/users";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { successMessage } from "@config/app-config";
 import { uniqBy as _uniqBy } from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
   if (allRoles.length > 0) {
@@ -283,13 +284,13 @@ const userLocations2 = (props) => {
       payload.user.userId = userData.userId;
       payload.user.accessLocked = props?.assignedLocations?.accessLocked;
       payload.modifiedBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
