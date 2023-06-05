@@ -258,5 +258,8 @@
   "REORDER_BUTTON":"Réorganiser",
   "REBOOK_BUTTON":"Rebook",
   "ADD_AS_HOME_LOCATION":"Sélectionner comme emplacement d'origine",
-  "ASSIGN_ROLES": "Attribuer des rôles"
+  "ASSIGN_ROLES": "Attribuer des rôles",
+  "SELECT_LOCATION": "Sélectionnez l'emplacement",
+  "LOCATION_NAME":"Nom de la localisation",
+  "SEARCH_USERS": "Rechercher Nom, e-mail, etc."
 }

@@ -276,5 +276,8 @@
   "REORDER_BUTTON":"Reorder",
   "REBOOK_BUTTON":"Rebook",
   "ADD_AS_HOME_LOCATION":"Select as Home Location",
-  "ASSIGN_ROLES": "Assign Roles"
+  "ASSIGN_ROLES": "Assign Roles",
+  "SELECT_LOCATION": "Select Location",
+  "LOCATION_NAME": "Location Name",
+  "SEARCH_USERS": "Search Name, email, etc."
 }

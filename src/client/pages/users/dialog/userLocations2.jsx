@@ -419,10 +419,9 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <InputLabel htmlFor="location">Select location</InputLabel>
+                <InputLabel htmlFor="location">{locales[language].SELECT_LOCATION}</InputLabel>
                 <Select
-                  
-                  label="Select location"
+                  label={locales[language].SELECT_LOCATION}
                   inputProps={{
                     name: "location",
                     id: "location",
@@ -436,7 +435,9 @@ const userLocations2 = (props) => {
                 </Select>
                 {newlySelctedLocation && (
                   <Box sx={{ display: "flex" }}>
-                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>Location Name </Typography>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                      {locales[language].LOCATION_NAME}{" "}
+                    </Typography>
                     <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
                   </Box>
                 )}
@@ -458,7 +459,9 @@ const userLocations2 = (props) => {
                   <>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Box sx={{ display: "flex" }}>
-                        <Typography sx={UserStyles().locationDetailTitle}>Location Name </Typography>
+                        <Typography sx={UserStyles().locationDetailTitle}>
+                          {locales[language].LOCATION_NAME}{" "}
+                        </Typography>
                         <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
                       </Box>
 
@@ -505,7 +508,7 @@ const userLocations2 = (props) => {
                       )}
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
-                      <Typography sx={UserStyles().locationDetailTitle}>Address</Typography>
+                      <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
                       <Typography>{currentLocation?.address}</Typography>
                     </Box>
                     <SelectUnselectChips
@@ -525,20 +528,8 @@ const userLocations2 = (props) => {
             )}
             {formChipsState && (
               <Box sx={{ textAlign: "end" }}>
-                <Button
-                  type="submit"
-                  onClick={() => saveChanges()}
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    padding: "8px 28px",
-                    textTransform: "capitalize",
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                >
-                  {locales[language].ADD_LOCATION}
+                <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
+                  {locales[language].ADD}
                 </Button>
               </Box>
             )}
@@ -554,7 +545,7 @@ const userLocations2 = (props) => {
               </Button>
             )}
             <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-              {locales[language].PROCEED}
+              {locales[language].SAVE}
             </Button>
           </Box>
         </Grid>
