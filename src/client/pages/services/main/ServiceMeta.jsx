@@ -225,9 +225,11 @@ const ServiceMeta = ({
                     selectedServiceId={selectedService?.serviceId}
                   />
                 </TabPanel>
-                <TabPanel value={2}>
-                  <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-                </TabPanel>
+                {locationDetailsData && (
+                  <TabPanel value={2}>
+                    <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+                  </TabPanel>
+                )}
                 {isRegular && (
                   <TabPanel value={3}>
                     <GroupwiseCheckBoxes
