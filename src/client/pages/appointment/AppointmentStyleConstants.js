@@ -168,6 +168,12 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px"
   };
+  const linkStyle = {
+    textDecoration: "none",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#8C71DF"
+  };
   const profileTypography = { fontWeight: "700", fontSize: "14px" };
   const userDialogContainerWidth = {
     maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
@@ -208,7 +214,8 @@ const AppointmentStyles = () => {
     profileImageStyle,
     profileDetailsImageStyle,
     profileTypography,
-    userHeaderContent
+    userHeaderContent,
+    linkStyle
   };
 };
 export default AppointmentStyles;

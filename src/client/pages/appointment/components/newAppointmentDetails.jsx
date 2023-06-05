@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Autocomplete, Typography, TextField, Box, Grid, Divider, Tab, Tabs } from "@mui/material";
+import { Autocomplete, Typography, TextField, Box, Grid, Divider, Tab, Tabs, Link } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
@@ -103,8 +103,8 @@ const NewAppointmentDetails = ({
           <Grid item lg={3}>
             <Typography sx={AppointmentStyles().userHeaderContent}>Card details</Typography>
             <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              <img src={visaIcon} />
-              XXXX XXXX XXXX 3675
+              <img src={visaIcon} style={{ marginRight: "8px", verticalAlign: "sub" }} />
+              XXXX XXXX XXXX 3675 <Link sx={AppointmentStyles().linkStyle}>+3</Link>
             </Typography>
           </Grid>
         </Grid>
