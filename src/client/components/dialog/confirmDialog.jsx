@@ -19,18 +19,20 @@ const ConfirmDialog = ({
   variant,
   color,
   customFooter,
+  showCancel,
+  buttonAlign,
   ...rest
 }) => (
   <Dialog open={open} title={title} titleAlign={titleAlign} onClose={onClose} {...rest}>
     {children}
-    <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 4 }}>
+    <Box sx={{ display: "flex", justifyContent: buttonAlign === "center" ? "center" : "flex-end", mt: 4 }}>
       {customFooter ? (
         customFooter()
       ) : (
         <>
-          <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
+          {!showCancel ? <></> : <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
             {btnCancelTxt || "Cancel"}
-          </Button>
+          </Button>}
           <Button
             disableElevation
             type="submit"
