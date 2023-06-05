@@ -36,7 +36,7 @@ const Services = (props) => {
   const [refreshKey, setRefreshKey] = useState();
   const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
   const [statusDel, setStatusDel] = useState(false);
-  const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(true);
+  const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
