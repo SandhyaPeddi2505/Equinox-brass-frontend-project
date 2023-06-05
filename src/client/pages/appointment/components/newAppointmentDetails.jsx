@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-
-import { Autocomplete, Typography, TextField, Box, Grid, Divider } from "@mui/material";
+import { useSelector, useDispatch } from "react-redux";
+import { Autocomplete, Typography, TextField, Box, Grid, Divider, Tab, Tabs } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import TabPanel from "@mui/lab/TabPanel";
+import TabContext from "@mui/lab/TabContext";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
 import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import visaIcon from "@assets/images/svg/visa.svg";
-
+import AppointmentHistoryTable from "@pages/client/components/clientHistory/appointmentHistory/appointmentHistoryTable.jsx";
+import { useParams } from "react-router-dom";
 const NewAppointmentDetails = ({
   locations,
   setFormSelected,
@@ -22,8 +25,18 @@ const NewAppointmentDetails = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const [activeTab, setActiveTab] = useState("1");
   const [preferredLocationName, setPreferredLocationName] = useState("");
+  const { clientId } = useParams();
+  const handleChange = (event, newValue) => {
+    setActiveTab(newValue);
+  };
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(appointmentHistoryList(clientId));
+  }, []);
 
   useEffect(() => {
     if (formEditMode) {
@@ -43,16 +56,7 @@ const NewAppointmentDetails = ({
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.locationName}
-          onChange={(e, v) => {
-            if (v) {
-              setFormSelected((prevData) => ({
-                ...prevData,
-                locationID: v.id,
-                location: v.locationName
-              }));
-              setPreferredLocationName(v.locationName);
-            }
-          }}
+          // onChange={appointmentHistorySearch}
           renderOption={(props, option) => (
             <li {...props} key={option.id}>
               {option.locationName}
@@ -104,6 +108,16 @@ const NewAppointmentDetails = ({
             </Typography>
           </Grid>
         </Grid>
+        <TabContext value={activeTab}>
+          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <Tabs value={activeTab} onChange={handleChange}>
+              <Tab label="Appointment History" value="1" />
+              <Tab label="Service Packages" value="2" />
+            </Tabs>
+          </Box>
+          <TabPanel value="1">Appointment History Table</TabPanel>
+          <TabPanel value="2">Service Packages Table</TabPanel>
+        </TabContext>
       </Box>
     </>
   );
