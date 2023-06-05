@@ -368,6 +368,7 @@ const ClientStyles = () => {
     fontWeight: "400"
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px" };
+
   const profileChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.success.vividCyan,
@@ -415,6 +416,9 @@ const ClientStyles = () => {
     alignItems: "center",
     textTransform: "capitalize",
     marginRight: "8px"
+  };
+  const filterListBg = {
+    backgroundColor: (theme) => theme.palette.button.backgroundFilterList
   };
   const roleListNewNote = {
     display: "flex",
@@ -563,6 +567,10 @@ const ClientStyles = () => {
       bgcolor: (theme) => theme.palette.button.main
     }
   };
+  const notesBorder = {
+    borderBottom: "1px solid #EDEDED",
+    width: "100%"
+  };
 
   return {
     clientPaper,
@@ -655,7 +663,9 @@ const ClientStyles = () => {
     radioButtonStyle,
     doneSuccessModuleButton,
     operationDialogMsg,
-    notesSaveButton
+    notesSaveButton,
+    notesBorder,
+    filterListBg
   };
 };
 
