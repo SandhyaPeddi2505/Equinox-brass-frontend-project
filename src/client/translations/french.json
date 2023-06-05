@@ -176,7 +176,7 @@
   "PURCHASE_HISTORY": "Historique d'achat",
   "TIME": "Temps",
   "DURATION": "Durée",
-  "TOTAL_SERVICE_TIME": "Total time of Duration, Preparation and Cleanup must be greater then 30 min",
+  "TOTAL_SERVICE_TIME": "La durée totale de la durée, de la préparation et du nettoyage doit être supérieure à 30 min",
   "PRACTITIONER": "Praticienne/Praticien",
   "INVOICE_ID": "Numéro de facture",
   "PURCHASED_ON": "Acheté le",

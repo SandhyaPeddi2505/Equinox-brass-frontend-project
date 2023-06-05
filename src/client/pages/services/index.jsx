@@ -11,6 +11,7 @@ import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import "./index.scss";
+import { showSnackBar } from "@redux/slices/global";
 
 const Services = (props) => {
   const dispatch = useDispatch();
@@ -41,7 +42,13 @@ const Services = (props) => {
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
-        console.log(err);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
       });
     setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
     setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
@@ -133,7 +140,13 @@ const Services = (props) => {
           });
         })
         .catch((err) => {
-          console.log(err);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
         });
       setStatusDel(false);
     }
