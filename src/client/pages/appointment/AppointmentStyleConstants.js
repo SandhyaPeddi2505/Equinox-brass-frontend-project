@@ -163,6 +163,9 @@ const AppointmentStyles = () => {
   };
   const newAppointmentBox = { margin: "60px" };
   const dividerStyle = { margin: "18px 0" };
+  const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
+  const widthFull = { width: "100%" };
+  const selectLocationPaper = { p: 2, marginTop: "42px", width: "536px" };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
@@ -223,6 +226,9 @@ const AppointmentStyles = () => {
     visaIconStyle,
     newAppointmentBox,
     dividerStyle,
+    flexSpaceBetween,
+    widthFull,
+    selectLocationPaper,
     profileTypography,
     userHeaderContent,
     linkStyle

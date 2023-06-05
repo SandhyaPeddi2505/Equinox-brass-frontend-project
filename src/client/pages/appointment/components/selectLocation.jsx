@@ -41,7 +41,7 @@ const SelectLocation = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>Select Location</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>Please select location to continue</Typography>
         <Autocomplete
@@ -68,14 +68,14 @@ const SelectLocation = ({
           )}
           renderInput={(params) => <TextField {...params} size="small" label="Search Location" />}
         />
-        <Paper variant="outlined" elevation={0} sx={{ p: 2, marginTop: "42px", width: "536px" }}>
-          <FormControl sx={{ width: "100%" }}>
+        <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
+          <FormControl sx={AppointmentStyles().widthFull}>
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="female"
               name="radio-buttons-group"
             >
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
                 <FormControlLabel
                   value="female"
                   control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
@@ -85,14 +85,14 @@ const SelectLocation = ({
               </Box>
             </RadioGroup>
           </FormControl>
-          <Divider sx={{ margin: "18px 0" }} />
-          <FormControl sx={{ width: "100%" }}>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="female"
               name="radio-buttons-group"
             >
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
                 <FormControlLabel
                   value="male"
                   control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
@@ -102,14 +102,14 @@ const SelectLocation = ({
               </Box>
             </RadioGroup>
           </FormControl>
-          <Divider sx={{ margin: "18px 0" }} />
-          <FormControl sx={{ width: "100%" }}>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="female"
               name="radio-buttons-group"
             >
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
                 <FormControlLabel
                   value="other"
                   control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
@@ -119,14 +119,14 @@ const SelectLocation = ({
               </Box>
             </RadioGroup>
           </FormControl>
-          <Divider sx={{ margin: "18px 0" }} />
-          <FormControl sx={{ width: "100%" }}>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
               defaultValue="female"
               name="radio-buttons-group"
             >
-              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
                 <FormControlLabel
                   value="other"
                   control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
