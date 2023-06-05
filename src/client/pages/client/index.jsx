@@ -17,20 +17,20 @@ const Client = (props) => {
   const dialogHandleClose = () => {
     setIsLoading(true);
     dispatch(fetchClientList())
-    .unwrap()
-    .then((resp) => {
-      setIsLoading(false);
-        })
-    .catch((err) => {
-      dispatch(
-        closeSnackBar({
-          open: true,
-          message: err,
-          type: "error"
-        })
-      );
-      setIsLoading(false);
-    });
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
     setClientDialogopen(!clientDialogopen);
   };
 
@@ -39,7 +39,7 @@ const Client = (props) => {
       setClientDialogopen(true);
     };
     const btnAttr = {
-      title: "Add New Client",
+      title: "Add new client",
       onClickMethod,
       isVisible: true
     };
@@ -49,7 +49,7 @@ const Client = (props) => {
 
   return (
     <>
-      <ClientTable isLoading={isLoading}/>
+      <ClientTable isLoading={isLoading} />
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );

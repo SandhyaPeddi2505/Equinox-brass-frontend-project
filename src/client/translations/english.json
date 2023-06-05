@@ -235,7 +235,7 @@
   "EDIT": "Edit",
   "DELETE": "Delete",
   "CLIENT_NAME": "Client Name",
-  "LAST_VISITED": "LAST VISITED",
+  "LAST_VISIT": "Last Visit",
   "SEARCH_CLIENT": "Search Client",
   "LOCATIONREQ": "Location is required",
   "MINLOCATIONPATTERN": "Location must be at least 3 characters",
