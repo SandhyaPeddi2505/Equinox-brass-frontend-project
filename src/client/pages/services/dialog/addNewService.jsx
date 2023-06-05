@@ -16,7 +16,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
-const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent, setNewlyAddedServiceId }) => {
+const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent, setNewlyAddedServiceId, setRecodeAddedSuccessfully, setNewRecordDetails }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -126,6 +126,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
       .unwrap()
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
+        setNewRecordDetails(resp?.data);
         dispatch(
           showSnackBar({
             open: true,
@@ -138,6 +139,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         setLoading(false);
         setRefreshParent(true)
         handleClose();
+        setRecodeAddedSuccessfully(true)
       })
       .catch((err) => {
         dispatch(

@@ -151,9 +151,12 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const [checkedItems, setCheckedItems] = useState([]);
 
   useEffect(() => {
-    if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
+    setInitCheckedItems();
   }, [selectedDataIDs]);
 
+  const setInitCheckedItems = () => {
+    if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
+  };
   const handleFilterItemChecked = (chkID) => {
     setEditState(true);
 
@@ -338,7 +341,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
                 type="button"
                 onClick={() => {
                   setEditState(false);
-                  setCheckedItems([]);
+                  setInitCheckedItems();
                 }}
               >
                 {locales[language].CANCEL}

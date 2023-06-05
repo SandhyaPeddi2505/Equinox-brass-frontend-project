@@ -280,5 +280,9 @@
   "SELECT_LOCATION": "Select Location",
   "LOCATION_NAME": "Location Name",
   "SEARCH_USERS": "Search Name, email, etc.",
-  "SERVICE_DETAILS_DELETE": "Service Details Deleted Successfully"
+  "SERVICE_DETAILS_DELETE": "Service Details Deleted Successfully",
+  "LOADING_DATA": "loading data",
+  "SERVICES_NOT_FOUND": "Services data not found.",
+  "OKAY": "Okay",
+  "AWESOME": "Awesome!"
 }
