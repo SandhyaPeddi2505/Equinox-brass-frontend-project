@@ -139,7 +139,7 @@ const EditUser = (props) => {
           <UserLocations
             assignedLocations={getUser() || []}
             getUsersList={props.getUsersList}
-            userData={userData}
+            userData={getUser()}
             module="editUser"
             handleClose={handleClose}
             back={back}
