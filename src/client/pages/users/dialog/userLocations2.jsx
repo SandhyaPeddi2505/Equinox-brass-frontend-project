@@ -1,39 +1,42 @@
-import React, { useEffect, useState, lazy } from "react";
+import "./detailsDialog.scss";
+
 import {
   Box,
   Button,
+  Checkbox,
+  Chip,
   DialogContent,
+  Fade,
   Grid,
-  ListItemIcon,
   List,
   ListItem,
   ListItemButton,
+  ListItemIcon,
   Paper,
   TextField,
-  Typography,
-  Chip,
-  Fade,
-  Checkbox
+  Typography
 } from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { createUser, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
+
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
-import UserStyles from "./userStyleConstants";
-import "./detailsDialog.scss";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import { getUserRolesData } from "@redux/slices/userRoleData";
-import { locationsList } from "@redux/slices/locations.slice";
-import { showSnackBar } from "@redux/slices/global";
 import SelectUnselectChips from "../commonComponents/selectUnselectChips";
-import { locales } from "@translations";
-import { createUser, updateUser } from "@redux/slices/users";
-import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
-import { successMessage } from "@config/app-config";
+import UserStyles from "./userStyleConstants";
 import { uniqBy as _uniqBy } from "lodash";
 import { getCachedUser } from "@config/msal-auth";
+import { getUserRolesData } from "@redux/slices/userRoleData";
+import { locales } from "@translations";
+import { locationsList } from "@redux/slices/locations.slice";
+import { showSnackBar } from "@redux/slices/global";
+import { successMessage } from "@config/app-config";
+
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const filterRoles = (assignedRoles, allRoles) => {
@@ -396,7 +399,7 @@ const userLocations2 = (props) => {
             </List>
             {assignedLoc?.map((obj) => {
               return (
-                <List>
+                <List sx={UserStyles().userLocationList}>
                   <ListItem
                     sx={{ padding: "0px" }}
                     onClick={() => {
@@ -479,7 +482,7 @@ const userLocations2 = (props) => {
               <>
                 {currentLocation && assignedLoc.length > 0 && (
                   <>
-                    <Box sx={UserStyles().locationsMetaData}>
+                    <Box sx={{ display: "flex", marginBottom: "12px", justifyContent: "space-between" }}>
                       <Box sx={{ display: "flex" }}>
                         <Typography sx={UserStyles().locationDetailTitle}>
                           {locales[language].LOCATION_NAME}{" "}
@@ -531,7 +534,7 @@ const userLocations2 = (props) => {
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography>{currentLocation?.address}</Typography>
+                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address}</Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
@@ -549,7 +552,7 @@ const userLocations2 = (props) => {
               </>
             )}
             {formChipsState && (
-              <Box sx={{ textAlign: "end" }}>
+              <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}
                 </Button>
