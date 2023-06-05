@@ -278,8 +278,8 @@ const userLocations2 = (props) => {
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
-          roleId: ro.key,
-          roleName: ro.value,
+          roleId: ro.key || ro.id,
+          roleName: ro.value || ro.name,
           roleDescription: "string",
           accessDetails: [],
           applicationId: 1
