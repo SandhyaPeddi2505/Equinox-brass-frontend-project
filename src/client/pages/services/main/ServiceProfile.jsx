@@ -20,6 +20,7 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 

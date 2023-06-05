@@ -36,6 +36,8 @@ const ServiceMeta = ({
   const formRef = useRef();
   const [activeTab, setActiveTab] = useState(1);
   const [editModeOn, setEditModeOn] = useState(false);
+  // USED THIS STATE TO CHECK IF CURRENT GROUP HAS SERVICES DATA OR NOT
+  const [hasServicesData, setHasServicesData] = useState(true);
   const dispatch = useDispatch();
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -45,12 +47,17 @@ const ServiceMeta = ({
 
   useEffect(() => {
     dispatch(fetchLocationDetails(selectedService?.serviceId));
-    dispatch(getServiceDetailsById(selectedService?.serviceId));
+    dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
+      if (!resp.payload) setHasServicesData(false);
+    });
+
     setEditModeOn(false);
   }, [selectedService?.serviceId, selectedGroupId]);
 
-  const handleChange = (event, newValue) => {
+  const handleTabChange = (event, newValue) => {
     setActiveTab(newValue);
+    // WHEN TAB IS CHANGED, IF FORM IN EDIT MODE, CHANGE IT
+    setEditModeOn(false);
   };
 
   const saveAddOnsData = (addOnIds) => {
@@ -146,94 +153,113 @@ const ServiceMeta = ({
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
-        <Box sx={ServiceStyles().listItemParentBox}>
-          <Typography sx={{ fontWeight: "bold" }}>
-            {serviceDetails?.name}
-            <Chip label={serviceDetails?.eventServiceType.toLowerCase()} sx={{ ml: 1, textTransform: "capitalize" }} />
-          </Typography>
-          <Box display="flex" justifyContent="flex-end" width="69px">
-            {editModeOn ? (
-              <>
-                <IconButton
-                  edge="start"
-                  color="inherit"
-                  onClick={() => formRef.current.requestSubmit()}
-                  className="iconButton doneIcon"
-                  aria-label="save"
-                >
-                  <DoneIcon />
-                </IconButton>
-                <IconButton
-                  edge="start"
-                  color="inherit"
-                  onClick={() => setEditModeOn(false)}
-                  className="iconButton cancelIcon"
-                  aria-label="cancel"
-                >
-                  <CloseIcon />
-                </IconButton>
-              </>
-            ) : (
-              <IconButton
-                edge="start"
-                color="inherit"
-                onClick={() => setEditModeOn(true)}
-                className="iconButton"
-                aria-label="edit"
-              >
-                <img src={EditAction} />
-              </IconButton>
-            )}
-          </Box>
-        </Box>
-        <Box sx={ServiceStyles().listItemParentBox}>
-          <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
-        </Box>
-        <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
-          <TabContext value={activeTab}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-              <TabList onChange={handleChange}>
-                <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
-                {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
-                {isRegular && <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />}
-              </TabList>
+        {serviceDetails?.eventServiceType && selectedService?.serviceId ? (
+          <>
+            <Box sx={ServiceStyles().listItemParentBox}>
+              <Typography sx={{ fontWeight: "bold" }}>
+                {serviceDetails?.name}
+                <Chip
+                  label={serviceDetails?.eventServiceType.toLowerCase()}
+                  sx={{ ml: 1, textTransform: "capitalize" }}
+                />
+              </Typography>
+              <Box display="flex" justifyContent="flex-end" width="69px">
+                {editModeOn ? (
+                  <>
+                    <IconButton
+                      edge="start"
+                      color="inherit"
+                      onClick={() => formRef.current.requestSubmit()}
+                      className="iconButton doneIcon"
+                      aria-label="save"
+                    >
+                      <DoneIcon />
+                    </IconButton>
+                    <IconButton
+                      edge="start"
+                      color="inherit"
+                      onClick={() => setEditModeOn(false)}
+                      className="iconButton cancelIcon"
+                      aria-label="cancel"
+                    >
+                      <CloseIcon />
+                    </IconButton>
+                  </>
+                ) : (
+                  <IconButton
+                    edge="start"
+                    color="inherit"
+                    onClick={() => setEditModeOn(true)}
+                    className="iconButton"
+                    aria-label="edit"
+                  >
+                    <img src={EditAction} />
+                  </IconButton>
+                )}
+              </Box>
             </Box>
-            <TabPanel value={1}>
-              <ServiceProfile
-                Profile={serviceDetails}
-                ServiceType={serviceDetails?.eventServiceType}
-                EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
-                selectedGroupId={selectedGroupId}
-                selectedGroupName={selectedGroupName}
-                serviceGroupData={serviceGroupData?.data}
-                formRef={formRef}
-                selectedServiceId={selectedService?.serviceId}
-              />
-            </TabPanel>
-            <TabPanel value={2}>
-              <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-            </TabPanel>
-            {isRegular && <TabPanel value={3}>
-              <GroupwiseCheckBoxes
-                saveCheckBoxData={saveAddOnsData}
-                type="ADDON"
-                currentDataID={selectedService?.serviceId}
-                selectedDataIDs={serviceDetails?.addOnEventTypeIds}
-                editable={true}
-              />
-            </TabPanel>}
-            {isRegular && <TabPanel value={4}>
-              <GroupwiseCheckBoxes
-                saveCheckBoxData={saveCompleData}
-                type="REGULAR"
-                currentDataID={selectedService?.serviceId}
-                selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
-                editable={true}
-              />
-            </TabPanel>}
-          </TabContext>
-        </Box>
+            <Box sx={ServiceStyles().listItemParentBox}>
+              <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
+            </Box>
+            <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
+              <TabContext value={activeTab}>
+                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                  <TabList onChange={handleTabChange}>
+                    <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
+                    <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
+                    {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
+                    {isRegular && (
+                      <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
+                    )}
+                  </TabList>
+                </Box>
+                <TabPanel value={1}>
+                  <ServiceProfile
+                    Profile={serviceDetails}
+                    ServiceType={serviceDetails?.eventServiceType}
+                    EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
+                    selectedGroupId={selectedGroupId}
+                    selectedGroupName={selectedGroupName}
+                    serviceGroupData={serviceGroupData?.data}
+                    formRef={formRef}
+                    selectedServiceId={selectedService?.serviceId}
+                  />
+                </TabPanel>
+                <TabPanel value={2}>
+                  <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+                </TabPanel>
+                {isRegular && (
+                  <TabPanel value={3}>
+                    <GroupwiseCheckBoxes
+                      saveCheckBoxData={saveAddOnsData}
+                      type="ADDON"
+                      currentDataID={selectedService?.serviceId}
+                      selectedDataIDs={serviceDetails?.addOnEventTypeIds}
+                      editable={true}
+                    />
+                  </TabPanel>
+                )}
+                {isRegular && (
+                  <TabPanel value={4}>
+                    <GroupwiseCheckBoxes
+                      saveCheckBoxData={saveCompleData}
+                      type="REGULAR"
+                      currentDataID={selectedService?.serviceId}
+                      selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
+                      editable={true}
+                    />
+                  </TabPanel>
+                )}
+              </TabContext>
+            </Box>
+          </>
+        ) : (
+          <Box>
+            <Typography variant="h5" mt="25px" align="center">
+              {hasServicesData ? "loading data." : "Services data not found."}
+            </Typography>
+          </Box>
+        )}
       </Paper>
     </Box>
   );
