@@ -1,41 +1,38 @@
-import "./detailsDialog.scss";
-
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
-  Checkbox,
-  Chip,
   DialogContent,
-  Fade,
   Grid,
+  ListItemIcon,
   List,
   ListItem,
   ListItemButton,
-  ListItemIcon,
   Paper,
   TextField,
-  Typography
+  Typography,
+  Chip,
+  Fade,
+  Checkbox
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { createUser, updateUser } from "@redux/slices/users";
-import { useDispatch, useSelector } from "react-redux";
-
-import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
-import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import UserStyles from "./userStyleConstants";
+import "./detailsDialog.scss";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
-import SelectUnselectChips from "@components/selectUnselectChips";
-import UserStyles from "./userStyleConstants";
-import { uniqBy as _uniqBy } from "lodash";
+import { useDispatch, useSelector } from "react-redux";
 import { getUserRolesData } from "@redux/slices/userRoleData";
-import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
+import SelectUnselectChips from "../commonComponents/selectUnselectChips";
+import { locales } from "@translations";
+import { createUser, updateUser } from "@redux/slices/users";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import { successMessage } from "@config/app-config";
-
+import { uniqBy as _uniqBy } from "lodash";
 const filterRoles = (assignedRoles, allRoles) => {
   const filteredList = [];
   if (allRoles.length > 0) {
@@ -422,8 +419,9 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <InputLabel>Select location</InputLabel>
+                <InputLabel htmlFor="location">Select location</InputLabel>
                 <Select
+                  
                   label="Select location"
                   inputProps={{
                     name: "location",
@@ -437,31 +435,9 @@ const userLocations2 = (props) => {
                   })}
                 </Select>
                 {newlySelctedLocation && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      marginTop: "24px"
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        color: "rgba(0, 0, 0, 0.3)",
-                        fontWeight: "500",
-                        fontSize: "13px"
-                      }}
-                    >
-                      Location Name{" "}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        color: (theme) => theme.palette.header.titleColor,
-                        fontWeight: "700",
-                        fontSize: "14px",
-                        marginLeft: "12px"
-                      }}
-                    >
-                      {newlySelctedLocation.name}{" "}
-                    </Typography>
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>Location Name </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
                   </Box>
                 )}
                 <SelectUnselectChips
@@ -549,8 +525,20 @@ const userLocations2 = (props) => {
             )}
             {formChipsState && (
               <Box sx={{ textAlign: "end" }}>
-                <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
-                  {locales[language].SAVE}
+                <Button
+                  type="submit"
+                  onClick={() => saveChanges()}
+                  sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    padding: "8px 28px",
+                    textTransform: "capitalize",
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
+                  {locales[language].ADD_LOCATION}
                 </Button>
               </Box>
             )}
