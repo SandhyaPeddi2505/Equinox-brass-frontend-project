@@ -154,7 +154,8 @@ const AppointmentStyles = () => {
   };
   const profileDetailsImageStyle = {
     width: "16px",
-    marginRight: "6px"
+    marginRight: "6px",
+    verticalAlign: "middle"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
