@@ -122,7 +122,7 @@ export const updateServiceDetails = createAsyncThunk("updateServiceDetails", (da
 });
 
 export const deleteServiceDetails = createAsyncThunk("deleteServiceDetails", (id) => {
-  return apiCall({ url: SERVICEDETAILS.deleteServiceGroup(id), method: "DELETE" }).then((response) => {
+  return apiCall({ url: SERVICEDETAILS.deleteServiceDetails(id), method: "DELETE" }).then((response) => {
     return response;
   });
 });
