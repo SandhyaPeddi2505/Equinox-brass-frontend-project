@@ -1,5 +1,4 @@
-import { Box } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, lazy } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { getServiceDetailsById } from "@redux/slices/serviceDetails";
@@ -9,12 +8,20 @@ import ServicesList from "./main/ServicesList";
 import ServiceMeta from "./main/ServiceMeta";
 import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
+import { Box } from "@mui/material";
+import Grid from '@mui/material/Grid';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
-import "./index.scss";
 import { showSnackBar } from "@redux/slices/global";
+import { locales } from "@translations";
+import "./index.scss";
+
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const Services = (props) => {
   const dispatch = useDispatch();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
@@ -29,6 +36,8 @@ const Services = (props) => {
   const [refreshKey, setRefreshKey] = useState();
   const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
   const [statusDel, setStatusDel] = useState(false);
+  const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(true);
+  const [newRecordDetails, setNewRecordDetails] = useState();
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
 
@@ -127,6 +136,10 @@ const Services = (props) => {
     });
   };
 
+  const handleInfoPopupModalClose = () => {
+    setRecodeAddedSuccessfully(false)
+  }
+
   useEffect(() => {
     if (statusDel === true) {
       dispatch(getServiceGroups())
@@ -192,7 +205,40 @@ const Services = (props) => {
         serviceGroup={serviceGroup?.data}
         setRefreshParent={setRefreshParent}
         setNewlyAddedServiceId={setNewlyAddedServiceId}
+        setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+        setNewRecordDetails={setNewRecordDetails}
       ></AddNewServiceDialog>
+      <ConfirmDialog
+        open={recodeAddedSuccessfully}
+        onClose={handleInfoPopupModalClose}
+        btnTxt={locales[language].OKAY}
+        showCancel={false}
+        onSave={() => setRecodeAddedSuccessfully(false)}
+        buttonAlign="center"
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+              <CheckCircleIcon sx={{color: '#5DCFB3', fontSize: 60}}></CheckCircleIcon>
+            </Grid>
+            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+              <h2>Awesome!</h2>
+            </Grid>
+            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+              <h3>{locales[language].SERVICE_CREATED}</h3>
+            </Grid>
+            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+              <h4>{newRecordDetails?.displayName}</h4>
+            </Grid>
+            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+              <h4>
+                {newRecordDetails?.addOnEventTypeIds?.length > 0 ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + ' ' + locales[language].ADDONS} ` : ''}
+                {newRecordDetails?.complementoryEventTypeIds?.length > 0 ? ` + ${newRecordDetails?.complementoryEventTypeIds?.length + ' ' + locales[language].COMPLIMENTARY}` : ''}
+              </h4>
+            </Grid>            
+          </Grid>
+        </Box>
+      </ConfirmDialog>
     </>
   );
 };
