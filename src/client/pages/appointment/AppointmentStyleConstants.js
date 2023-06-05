@@ -157,6 +157,12 @@ const AppointmentStyles = () => {
     marginRight: "6px",
     verticalAlign: "middle"
   };
+  const visaIconStyle = {
+    marginRight: "8px",
+    verticalAlign: "sub"
+  };
+  const newAppointmentBox = { margin: "60px" };
+  const dividerStyle = { margin: "18px 0" };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
@@ -214,6 +220,9 @@ const AppointmentStyles = () => {
     userHeaderSubContent,
     profileImageStyle,
     profileDetailsImageStyle,
+    visaIconStyle,
+    newAppointmentBox,
+    dividerStyle,
     profileTypography,
     userHeaderContent,
     linkStyle

@@ -46,7 +46,7 @@ const NewAppointmentDetails = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>New Appointment</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>Please select or add customer to continue</Typography>
         <Autocomplete
@@ -56,7 +56,6 @@ const NewAppointmentDetails = ({
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option.locationName}
-          // onChange={appointmentHistorySearch}
           renderOption={(props, option) => (
             <li {...props} key={option.id}>
               {option.locationName}
@@ -76,17 +75,17 @@ const NewAppointmentDetails = ({
               <Box sx={{ display: "flex", mt: 1 }}>
                 <Typography sx={AppointmentStyles().userHeaderContent}>
                   <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Member
-                  ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>01 3763</span>
+                  ID - <span style={AppointmentStyles().userHeaderSubContent}>01 3763</span>
                 </Typography>
                 <Typography sx={AppointmentStyles().userHeaderContent}>
                   <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                  Client Type - <span style={{ color: "rgba(35, 36, 41, 1)" }}>Member</span>
+                  Client Type - <span style={AppointmentStyles().userHeaderSubContent}>Member</span>
                 </Typography>
               </Box>
             </Typography>
           </Box>
         </Box>
-        <Divider sx={{ margin: "18px 0" }} />
+        <Divider sx={AppointmentStyles().dividerStyle} />
         <Grid container spacing={2}>
           <Grid item lg={3}>
             <Typography sx={AppointmentStyles().userHeaderContent}>Phone</Typography>
@@ -103,7 +102,7 @@ const NewAppointmentDetails = ({
           <Grid item lg={3}>
             <Typography sx={AppointmentStyles().userHeaderContent}>Card details</Typography>
             <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              <img src={visaIcon} style={{ marginRight: "8px", verticalAlign: "sub" }} />
+              <img src={visaIcon} style={AppointmentStyles().visaIconStyle} />
               XXXX XXXX XXXX 3675 <Link sx={AppointmentStyles().linkStyle}>+3</Link>
             </Typography>
           </Grid>
