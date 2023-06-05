@@ -298,7 +298,7 @@ const ServiceMeta = ({
           ) : (
             <Box>
               <Typography variant="h5" mt="25px" align="center">
-                {hasServicesData ? "loading data." : "Services data not found."}
+                {hasServicesData ? locales[language].LOADING_DATA : locales[language].SERVICES_NOT_FOUND}
               </Typography>
             </Box>
           )}

@@ -258,5 +258,7 @@
   "REBOOK_BUTTON": "Rebook",
   "ADD_AS_HOME_LOCATION": "Sélectionner comme emplacement d'origine",
   "ASSIGN_ROLES": "Attribuer des rôles",
-  "SERVICE_DETAILS_DELETE": "Détails du service supprimés avec succès"
+  "SERVICE_DETAILS_DELETE": "Détails du service supprimés avec succès",
+  "LOADING_DATA": "chargement des données",
+  "SERVICES_NOT_FOUND": "Données de services introuvables."
 }
