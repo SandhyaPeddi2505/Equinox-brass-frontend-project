@@ -50,26 +50,14 @@ const Notes = () => {
             "aria-labelledby": "filter-button"
           }}
         >
-          <MenuItem
-            sx={{
-              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-            }}
-          >
-            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>All Notes</Box>
+          <MenuItem sx={ClientStyles().filterListBg}>
+            <Box sx={ClientStyles().notesBorder}>All Notes</Box>
           </MenuItem>
-          <MenuItem
-            sx={{
-              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-            }}
-          >
-            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>SOAP Notes</Box>
+          <MenuItem sx={ClientStyles().filterListBg}>
+            <Box sx={ClientStyles().notesBorder}>SOAP Notes</Box>
           </MenuItem>
-          <MenuItem
-            sx={{
-              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-            }}
-          >
-            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>General Notes</Box>
+          <MenuItem sx={ClientStyles().filterListBg}>
+            <Box sx={ClientStyles().notesBorder}>General Notes</Box>
           </MenuItem>
         </Menu>
 
@@ -87,19 +75,11 @@ const Notes = () => {
             "aria-labelledby": "add-notes-button"
           }}
         >
-          <MenuItem
-            sx={{
-              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-            }}
-          >
-            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>SOAP Notes</Box>
+          <MenuItem sx={ClientStyles().filterListBg}>
+            <Box sx={ClientStyles().notesBorder}>SOAP Notes</Box>
           </MenuItem>
-          <MenuItem
-            sx={{
-              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-            }}
-          >
-            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>General Notes</Box>
+          <MenuItem sx={ClientStyles().filterListBg}>
+            <Box sx={ClientStyles().notesBorder}>General Notes</Box>
           </MenuItem>
         </Menu>
       </Box>
