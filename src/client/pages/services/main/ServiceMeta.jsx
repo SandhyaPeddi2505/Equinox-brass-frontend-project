@@ -154,6 +154,7 @@ const ServiceMeta = ({
       });
   };
 
+  const isRegular = serviceDetails?.eventServiceType?.toUpperCase() === SERVICE_TYPES.REGULAR;
   const handleDelete = (id) => {
     dispatch(deleteServiceDetails(id))
       .unwrap()
@@ -241,8 +242,8 @@ const ServiceMeta = ({
                 <TabList onChange={handleChange}>
                   <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
                   <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
-                  <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />
-                  <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
+                  {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
+                  {isRegular && <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />}
                 </TabList>
               </Box>
               <TabPanel value={1}>
@@ -260,7 +261,7 @@ const ServiceMeta = ({
               <TabPanel value={2}>
                 <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
               </TabPanel>
-              <TabPanel value={3}>
+              {isRegular && <TabPanel value={3}>
                 <GroupwiseCheckBoxes
                   saveCheckBoxData={saveAddOnsData}
                   type={SERVICE_TYPES.ADDONS}
@@ -268,8 +269,8 @@ const ServiceMeta = ({
                   selectedDataIDs={serviceDetails?.addOnEventTypeIds}
                   editable={true}
                 />
-              </TabPanel>
-              <TabPanel value={4}>
+              </TabPanel>}
+              {isRegular && <TabPanel value={4}>
                 <GroupwiseCheckBoxes
                   saveCheckBoxData={saveCompleData}
                   type={SERVICE_TYPES.REGULAR}
@@ -277,7 +278,7 @@ const ServiceMeta = ({
                   selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
                   editable={true}
                 />
-              </TabPanel>
+              </TabPanel>}
             </TabContext>
           </Box>
         </Paper>
