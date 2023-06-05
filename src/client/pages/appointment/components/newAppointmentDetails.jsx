@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 
-import { Autocomplete, Typography, TextField, Box, Button } from "@mui/material";
+import { Autocomplete, Typography, TextField, Box, Button, Divider } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import dialogUserImg from "@assets/images/user-img.png";
-import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
+import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 
 const NewAppointmentDetails = ({
   locations,
@@ -70,16 +70,17 @@ const NewAppointmentDetails = ({
               <br />
               <Box sx={{ display: "flex", mt: 1 }}>
                 <Typography sx={AppointmentStyles().userHeaderContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={AppointmentStyles().profileImageStyle} /> Member ID -{" "}
-                  <span style={{ color: "rgba(35, 36, 41, 1)" }}>01 3763</span>
+                  <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Member
+                  ID - <span style={{ color: "rgba(35, 36, 41, 1)" }}>01 3763</span>
                 </Typography>
                 <Typography sx={AppointmentStyles().userHeaderContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={AppointmentStyles().profileImageStyle} /> Client Type
-                  - <span style={{ color: "rgba(35, 36, 41, 1)" }}>Member</span>
+                  <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
+                  Client Type - <span style={{ color: "rgba(35, 36, 41, 1)" }}>Member</span>
                 </Typography>
               </Box>
             </Typography>
           </Box>
+          <Divider />
         </Box>
       </Box>
     </>

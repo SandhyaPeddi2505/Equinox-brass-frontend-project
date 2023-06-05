@@ -151,6 +151,10 @@ const AppointmentStyles = () => {
     width: "65px",
     marginRight: "12px"
   };
+  const profileDetailsImageStyle = {
+    width: "16px",
+    marginRight: "6px"
+  };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
@@ -194,6 +198,7 @@ const AppointmentStyles = () => {
     userDialogContainerWidth,
     userHeaderBoxContent,
     profileImageStyle,
+    profileDetailsImageStyle,
     profileTypography,
     userHeaderContent
   };
