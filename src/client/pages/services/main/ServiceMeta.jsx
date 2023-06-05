@@ -141,7 +141,7 @@ const ServiceMeta = ({
       });
   };
 
-  const isRegular = serviceDetails?.eventServiceType === SERVICE_TYPES.REGULAR;
+  const isRegular = serviceDetails?.eventServiceType?.toUpperCase() === SERVICE_TYPES.REGULAR;
 
   return (
     <Box sx={ServiceStyles().parentBoxMeta}>
