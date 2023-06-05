@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 
-import { Autocomplete, Typography, TextField, Box, Button, Divider } from "@mui/material";
+import { Autocomplete, Typography, TextField, Box, Grid, Divider } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
@@ -10,6 +10,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
 import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
+import visaIcon from "@assets/images/svg/visa.svg";
 
 const NewAppointmentDetails = ({
   locations,
@@ -80,8 +81,29 @@ const NewAppointmentDetails = ({
               </Box>
             </Typography>
           </Box>
-          <Divider />
         </Box>
+        <Divider sx={{ margin: "18px 0" }} />
+        <Grid container spacing={2}>
+          <Grid item lg={3}>
+            <Typography sx={AppointmentStyles().userHeaderContent}>Phone</Typography>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>+1 716 553 1234</Typography>
+          </Grid>
+          <Grid item lg={3}>
+            <Typography sx={AppointmentStyles().userHeaderContent}>Email</Typography>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>alien12@xyz.com</Typography>
+          </Grid>
+          <Grid item lg={3}>
+            <Typography sx={AppointmentStyles().userHeaderContent}>Birthday</Typography>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>01/24/1998</Typography>
+          </Grid>
+          <Grid item lg={3}>
+            <Typography sx={AppointmentStyles().userHeaderContent}>Card details</Typography>
+            <Typography sx={AppointmentStyles().userHeaderSubContent}>
+              <img src={visaIcon} />
+              XXXX XXXX XXXX 3675
+            </Typography>
+          </Grid>
+        </Grid>
       </Box>
     </>
   );

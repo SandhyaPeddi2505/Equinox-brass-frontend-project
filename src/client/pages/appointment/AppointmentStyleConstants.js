@@ -145,7 +145,8 @@ const AppointmentStyles = () => {
   };
   const userHeaderBoxContent = {
     display: "flex",
-    justifyContent: "start"
+    justifyContent: "start",
+    marginTop: "28px"
   };
   const profileImageStyle = {
     width: "65px",
@@ -157,6 +158,12 @@ const AppointmentStyles = () => {
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const userHeaderSubContent = {
+    color: "rgba(35, 36, 41, 1)",
     paddingRight: "8px",
     fontWeight: "400",
     fontSize: "12px"
@@ -197,6 +204,7 @@ const AppointmentStyles = () => {
     dividerText,
     userDialogContainerWidth,
     userHeaderBoxContent,
+    userHeaderSubContent,
     profileImageStyle,
     profileDetailsImageStyle,
     profileTypography,
