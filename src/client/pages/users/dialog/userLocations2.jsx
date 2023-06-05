@@ -16,7 +16,7 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState, lazy } from "react";
+import React, { lazy, useEffect, useState } from "react";
 import { createUser, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -27,14 +27,16 @@ import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import SelectUnselectChips from "@components/selectUnselectChips";
+import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
 import { uniqBy as _uniqBy } from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { successMessage } from "@config/app-config";
+
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const filterRoles = (assignedRoles, allRoles) => {
@@ -83,7 +85,7 @@ const userLocations2 = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deleteID, setDeleteID] = useState(false);
-  
+
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -129,9 +131,10 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    console.log(obj);
     const rolesModified = [];
     obj?.roles?.map((r) => {
-      const role = { key: r.id, value: r.name };
+      const role = { key: r.id || r.key, value: r.name || r.value };
       rolesModified.push(role);
     });
     const currentLoc = {
@@ -168,10 +171,15 @@ const userLocations2 = (props) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
     } else {
-      return <img src={DeleteBlueAction} onClick={() => {
-        setIsDeleteOpen(true)
-        setDeleteID(id)
-      }} />;
+      return (
+        <img
+          src={DeleteBlueAction}
+          onClick={() => {
+            setIsDeleteOpen(true);
+            setDeleteID(id);
+          }}
+        />
+      );
     }
   };
 
@@ -188,8 +196,8 @@ const userLocations2 = (props) => {
     const current = assignedLoc.length > 0 ? assignedLoc[0] : null;
     setCurrentLocation(current);
     setAssignedLoc(assignedLoc);
-    setIsDeleteOpen(false)
-    setDeleteID(0)
+    setIsDeleteOpen(false);
+    setDeleteID(0);
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -259,7 +267,7 @@ const userLocations2 = (props) => {
   };
   const saveUser = () => {
     setIsLoading(true);
-    const { userData, getUsersList } = props;
+    const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
     assignedLoc.map((loc) => {
       const userLoc = {};
@@ -270,8 +278,8 @@ const userLocations2 = (props) => {
       const userRoles = [];
       loc?.roles?.map((ro) => {
         const rolesPayload = {
-          roleId: ro.key,
-          roleName: ro.value,
+          roleId: ro.key || ro.id,
+          roleName: ro.value || ro.name,
           roleDescription: "string",
           accessDetails: [],
           applicationId: 1
@@ -297,16 +305,16 @@ const userLocations2 = (props) => {
       asyncRequest: true
     };
     if (props.module === "editUser" || props.module === "details") {
-      payload.user.userId = userData.userId;
+      payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.assignedLocations?.accessLocked;
       payload.modifiedBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
     if (props.module === "addUser") {
       payload.createdBy = {
-        userId: "string",
+        userId: getCachedUser().username,
         role: "MEMBER"
       };
     }
@@ -391,7 +399,7 @@ const userLocations2 = (props) => {
             </List>
             {assignedLoc?.map((obj) => {
               return (
-                <List>
+                <List sx={UserStyles().userLocationList}>
                   <ListItem
                     sx={{ padding: "0px" }}
                     onClick={() => {
@@ -436,9 +444,9 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <InputLabel>Select location</InputLabel>
+                <InputLabel htmlFor="location">{locales[language].SELECT_LOCATION}</InputLabel>
                 <Select
-                  label="Select location"
+                  label={locales[language].SELECT_LOCATION}
                   inputProps={{
                     name: "location",
                     id: "location",
@@ -451,31 +459,11 @@ const userLocations2 = (props) => {
                   })}
                 </Select>
                 {newlySelctedLocation && (
-                  <Box
-                    sx={{
-                      display: "flex",
-                      marginTop: "24px"
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        color: "rgba(0, 0, 0, 0.3)",
-                        fontWeight: "500",
-                        fontSize: "13px"
-                      }}
-                    >
-                      Location Name{" "}
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                      {locales[language].LOCATION_NAME}{" "}
                     </Typography>
-                    <Typography
-                      sx={{
-                        color: (theme) => theme.palette.header.titleColor,
-                        fontWeight: "700",
-                        fontSize: "14px",
-                        marginLeft: "12px"
-                      }}
-                    >
-                      {newlySelctedLocation.name}{" "}
-                    </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
                   </Box>
                 )}
                 <SelectUnselectChips
@@ -494,9 +482,11 @@ const userLocations2 = (props) => {
               <>
                 {currentLocation && assignedLoc.length > 0 && (
                   <>
-                    <Box sx={UserStyles().locationsMetaData}>
+                    <Box sx={{ display: "flex", marginBottom: "12px", justifyContent: "space-between" }}>
                       <Box sx={{ display: "flex" }}>
-                        <Typography sx={UserStyles().locationDetailTitle}>Location Name </Typography>
+                        <Typography sx={UserStyles().locationDetailTitle}>
+                          {locales[language].LOCATION_NAME}{" "}
+                        </Typography>
                         <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
                       </Box>
 
@@ -543,8 +533,8 @@ const userLocations2 = (props) => {
                       )}
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
-                      <Typography sx={UserStyles().locationDetailTitle}>Address</Typography>
-                      <Typography>{currentLocation?.address}</Typography>
+                      <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
+                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address}</Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
@@ -562,9 +552,9 @@ const userLocations2 = (props) => {
               </>
             )}
             {formChipsState && (
-              <Box sx={{ textAlign: "end" }}>
+              <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
-                  {locales[language].SAVE}
+                  {locales[language].ADD}
                 </Button>
               </Box>
             )}
@@ -580,7 +570,7 @@ const userLocations2 = (props) => {
               </Button>
             )}
             <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-              {locales[language].PROCEED}
+              {locales[language].SAVE}
             </Button>
           </Box>
         </Grid>
