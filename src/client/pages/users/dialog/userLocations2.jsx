@@ -82,7 +82,7 @@ const userLocations2 = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deleteID, setDeleteID] = useState(false);
-  
+
   useEffect(() => {
     dispatch(getUserRolesData())
       .unwrap()
@@ -128,9 +128,10 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
+    console.log(obj);
     const rolesModified = [];
     obj?.roles?.map((r) => {
-      const role = { key: r.id, value: r.name };
+      const role = { key: r.id || r.key, value: r.name || r.value };
       rolesModified.push(role);
     });
     const currentLoc = {
@@ -167,10 +168,15 @@ const userLocations2 = (props) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
     } else {
-      return <img src={DeleteBlueAction} onClick={() => {
-        setIsDeleteOpen(true)
-        setDeleteID(id)
-      }} />;
+      return (
+        <img
+          src={DeleteBlueAction}
+          onClick={() => {
+            setIsDeleteOpen(true);
+            setDeleteID(id);
+          }}
+        />
+      );
     }
   };
 
@@ -187,8 +193,8 @@ const userLocations2 = (props) => {
     const current = assignedLoc.length > 0 ? assignedLoc[0] : null;
     setCurrentLocation(current);
     setAssignedLoc(assignedLoc);
-    setIsDeleteOpen(false)
-    setDeleteID(0)
+    setIsDeleteOpen(false);
+    setDeleteID(0);
   };
   const rolesArray = (data) => {
     const newRole = [];
