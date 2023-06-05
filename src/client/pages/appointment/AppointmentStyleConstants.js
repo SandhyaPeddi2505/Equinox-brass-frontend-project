@@ -137,6 +137,16 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
+  const locationRadioInfo = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#A1A2AE",
+    paddingTop: "9px"
+  };
+  const userDialogContainerWidth = {
+    maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
+    backgroundColor: "#fff"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -164,7 +174,9 @@ const AppointmentStyles = () => {
     calendarnotesSubtitle,
     badgeCircle,
     dateTimeText,
-    dividerText
+    locationRadioInfo,
+    dividerText,
+    userDialogContainerWidth
   };
 };
 export default AppointmentStyles;

@@ -1,10 +1,23 @@
-import { Box, Button, Grid, List, ListItem, ListItemButton, Paper, Typography, Chip } from "@mui/material";
+import {
+  Box,
+  Button,
+  Grid,
+  List,
+  ListItem,
+  ListItemButton,
+  Paper,
+  Typography,
+  Chip,
+  Menu,
+  MenuItem
+} from "@mui/material";
 import React, { lazy, useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
 import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import JEditor from "@components/RichEditor/JEditor";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
@@ -19,13 +32,76 @@ const Notes = () => {
   return (
     <>
       <Box sx={ClientStyles().noteButtonSection}>
-        <Button flex={1} id="basic-button" size="medium" aria-haspopup="true" sx={ClientStyles().filterButton}>
-          <Tune sx={ClientStyles().tuneIcon} /> Filter
-          <KeyboardArrowDown sx={ClientStyles().KeyboardArrowDown} />
+        <Button
+          id="filter-button"
+          size="medium"
+          aria-controls=""
+          aria-haspopup="true"
+          aria-expanded=""
+          sx={ClientStyles().filterButton}
+        >
+          <Tune sx={{ color: (theme) => theme.palette.button.main }} /> Filter
+          <KeyboardArrowDownIcon sx={ClientStyles().KeyboardArrowDown} />
         </Button>
-        <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
+
+        <Menu
+          id="basic-menu"
+          MenuListProps={{
+            "aria-labelledby": "filter-button"
+          }}
+        >
+          <MenuItem
+            sx={{
+              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+            }}
+          >
+            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>All Notes</Box>
+          </MenuItem>
+          <MenuItem
+            sx={{
+              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+            }}
+          >
+            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>SOAP Notes</Box>
+          </MenuItem>
+          <MenuItem
+            sx={{
+              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+            }}
+          >
+            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>General Notes</Box>
+          </MenuItem>
+        </Menu>
+
+        <Button
+          id="add-notes-button"
+          autoFocus
+          sx={CommonStyleConstants().saveChangesButton}
+          onClick={() => handleDialogOpen()}
+        >
           + Add Notes
         </Button>
+        <Menu
+          id="add-notes-menu"
+          MenuListProps={{
+            "aria-labelledby": "add-notes-button"
+          }}
+        >
+          <MenuItem
+            sx={{
+              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+            }}
+          >
+            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>SOAP Notes</Box>
+          </MenuItem>
+          <MenuItem
+            sx={{
+              backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+            }}
+          >
+            <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>General Notes</Box>
+          </MenuItem>
+        </Menu>
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
