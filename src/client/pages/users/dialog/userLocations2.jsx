@@ -267,7 +267,7 @@ const userLocations2 = (props) => {
   };
   const saveUser = () => {
     setIsLoading(true);
-    const { userData, getUsersList } = props;
+    const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
     assignedLoc.map((loc) => {
       const userLoc = {};
@@ -305,7 +305,7 @@ const userLocations2 = (props) => {
       asyncRequest: true
     };
     if (props.module === "editUser" || props.module === "details") {
-      payload.user.userId = userData.userId;
+      payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.assignedLocations?.accessLocked;
       payload.modifiedBy = {
         userId: getCachedUser().username,
