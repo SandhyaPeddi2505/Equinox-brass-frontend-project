@@ -13,7 +13,7 @@ const ServiceStyles = () => {
       minHeight: "80vh",
       maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
       minWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
-      left: { xl: "113px", lg: "113px", md: "113px", sm: "113px" },
+      left: { xl: "74px", lg: "74px", md: "74px", sm: "74px" },
       backgroundColor: (theme) => theme.palette.background.default
     }
   };

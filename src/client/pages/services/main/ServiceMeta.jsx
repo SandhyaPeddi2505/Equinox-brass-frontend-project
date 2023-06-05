@@ -35,7 +35,6 @@ const ServiceMeta = ({
   setSelectedServiceData,
   setstatus
 }) => {
-  console.log("🖖 ~ file: ServiceMeta.jsx:38 ~ selectedService:", selectedService);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isOpen, setIsOpen] = useState(false);
