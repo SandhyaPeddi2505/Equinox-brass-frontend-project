@@ -30,7 +30,8 @@ const GroupwiseCheckbox = ({
   type,
   currentDataID,
   editable,
-  setSelectedAddOnsList
+  setSelectedAddOnsList,
+  addOnComplCheckedItems
 }) => {
   const dispatch = useDispatch();
 
@@ -149,7 +150,7 @@ const GroupwiseCheckbox = ({
     });
   };
 
-  const [checkedItems, setCheckedItems] = useState([]);
+  const [checkedItems, setCheckedItems] = useState(addOnComplCheckedItems);
 
   useEffect(() => {
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
