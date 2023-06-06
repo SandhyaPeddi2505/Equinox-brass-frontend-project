@@ -1,4 +1,4 @@
-import { REGEX, genders} from "@config/app-config";
+import { REGEX, genders } from "@config/app-config";
 import {
   Box,
   Button,
@@ -283,7 +283,7 @@ function SimpleDialog(props) {
                       render={({ field: { onChange, value }, fieldState: { errors } }) => (
                         <TextField
                           id="outlined-select-currency"
-                          sx={{ minWidth: "100%", mt: 2 }}
+                          sx={ClientStyles().dropdownInputStyle}
                           onChange={(value) => {
                             handleLocationChange(value);
                           }}
@@ -314,7 +314,7 @@ function SimpleDialog(props) {
                         <TextField
                           {...field}
                           id="outlined-select-currency"
-                          sx={{ minWidth: "100%", mt: 2 }}
+                          sx={ClientStyles().dropdownInputStyle}
                           select
                           error={!!errors.Gender}
                           label={locales[language].GENDER}
@@ -339,7 +339,7 @@ function SimpleDialog(props) {
                         <LocalizationProvider dateAdapter={AdapterDateFns}>
                           <DatePicker
                             label={locales[language].DOB}
-                            sx={ClientStyles().datepickerStyle}
+                            sx={ClientStyles().dropdownInputStyle}
                             maxDate={new Date()}
                             onChange={(event) => {
                               onChange(event);
@@ -383,7 +383,7 @@ function SimpleDialog(props) {
                         <TextField
                           {...field}
                           id="outlined-select-currency"
-                          sx={{ minWidth: "100%", mt: 2 }}
+                          sx={ClientStyles().dropdownInputStyle}
                           select
                           onChange={(value) => {
                             handleCountryChange(value);
@@ -411,7 +411,7 @@ function SimpleDialog(props) {
                         <TextField
                           {...field}
                           id="outlined-select-currency"
-                          sx={{ minWidth: "100%", mt: 2 }}
+                          sx={ClientStyles().dropdownInputStyle}
                           select
                           label={locales[language].STATE}
                           onChange={(value) => {
@@ -439,7 +439,7 @@ function SimpleDialog(props) {
                         <TextField
                           {...field}
                           id="outlined-select-currency"
-                          sx={{ minWidth: "100%", mt: 2 }}
+                          sx={ClientStyles().dropdownInputStyle}
                           select
                           label={locales[language].CITY}
                           onChange={(value) => {
