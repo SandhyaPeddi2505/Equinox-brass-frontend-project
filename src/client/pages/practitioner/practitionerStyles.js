@@ -57,15 +57,13 @@ export const styleData = {
     marginBottom: "6px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.secondary.main,
-    cursor: "default"
+    color: (theme) => theme.palette.secondary.main
   },
   profileData: {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.dark.main,
-    cursor: "default"
+    color: (theme) => theme.palette.dark.main
   },
   checkBoxLabel: {
     fontWeight: "400",
