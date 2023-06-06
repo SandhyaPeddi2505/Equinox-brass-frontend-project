@@ -343,6 +343,9 @@ export const TECHNICIANS = {
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
+  updateTechnicianData: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
+  },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
   }
