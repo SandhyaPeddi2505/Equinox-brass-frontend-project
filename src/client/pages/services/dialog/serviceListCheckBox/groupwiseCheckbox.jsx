@@ -150,7 +150,6 @@ const GroupwiseCheckbox = ({
     });
   };
 
-  // const [checkedItems, setCheckedItems] = useState([]);
   const [checkedItems, setCheckedItems] = useState(addOnComplCheckedItems);
 
   useEffect(() => {
