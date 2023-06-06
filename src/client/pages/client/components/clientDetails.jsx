@@ -20,7 +20,6 @@ import { useParams } from "react-router-dom";
 
 const Client = (props) => {
   const { clientId } = useParams();
-  console.log(clientId);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
