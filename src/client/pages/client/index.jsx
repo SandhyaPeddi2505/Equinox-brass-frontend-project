@@ -39,7 +39,7 @@ const Client = (props) => {
       setClientDialogopen(true);
     };
     const btnAttr = {
-      title: "Add new client",
+      title: "Add New Client",
       onClickMethod,
       isVisible: true
     };

@@ -199,7 +199,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               onClick={headerBtnAttr?.onClickMethod}
               sx={{
                 padding: "8px 28px",
-                textTransform: "none",
+                textTransform: "capitalize",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 display: headerBtnAttr?.isVisible ? "block" : "none",
