@@ -166,7 +166,10 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={3}>
         <Grid item lg={4}>
-          <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
+          <Box
+            sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
+            onClick={openEmployeeDetails}
+          >
             <Box
               sx={{
                 display: "flex",
@@ -177,7 +180,7 @@ const PractitionerEdit = () => {
               }}
             >
               <List>
-                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
