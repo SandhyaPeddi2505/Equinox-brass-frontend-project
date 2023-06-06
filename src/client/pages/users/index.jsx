@@ -170,7 +170,7 @@ const Users = () => {
       field: "userLocationRoles",
       headerName: locales[language].LOCATIONS,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 160,
       flex: 1,
       align: "left",
       renderCell: (params) => {

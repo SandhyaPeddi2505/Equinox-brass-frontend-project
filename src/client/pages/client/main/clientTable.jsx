@@ -172,7 +172,7 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/:${row.row.clientId}`);
+    navigate(`/client/details/${row.row.clientId}`);
   };
 
   const navigate = useNavigate();
