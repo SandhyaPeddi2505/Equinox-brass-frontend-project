@@ -166,10 +166,21 @@ const PractitionerEdit = () => {
     <>
       <Grid container spacing={3}>
         <Grid item lg={4}>
-          <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
+          <Box
+            sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
+            onClick={openEmployeeDetails}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                gap: "0.5rem",
+                marginLeft: "20px",
+                marginBottom: "5px",
+                marginTop: "7px"
+              }}
+            >
               <List>
-                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
+                <ListItem sx={{ paddingLeft: "0px" }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -180,7 +191,7 @@ const PractitionerEdit = () => {
                     )}
                   </ListItemAvatar>
                   <Box sx={{ marginLeft: "5px" }}>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: "default" }}>{`${
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
                       technicianDetails?.firstName || "--"
                     } ${technicianDetails?.lastName || "--"}`}</Typography>
 

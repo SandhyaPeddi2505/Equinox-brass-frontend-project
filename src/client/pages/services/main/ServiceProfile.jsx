@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from "react";
+import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import { experimentalStyled as styled } from "@mui/material/styles";
-import { useForm, Controller } from "react-hook-form";
-import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
+
 import ServiceStyles from "./ServicesStyleConstants";
-import { getCachedUser } from "@config/msal-auth.js";
 import TextFieldInput from "@components/textField";
+import { getCachedUser } from "@config/msal-auth.js";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { experimentalStyled as styled } from "@mui/material/styles";
 
 const ServiceProfile = ({
   Profile,
@@ -132,7 +133,7 @@ const ServiceProfile = ({
             <Select
               labelId="serviceGroupId-helper-label"
               value={selectedPricingByLoc}
-              label={locales[language].SERVICE_TYPE}
+              label={locales[language].PRICING_BY_LOCATION}
               onChange={(e) => {
                 setSelectedPricingByLoc(e.target.value);
               }}

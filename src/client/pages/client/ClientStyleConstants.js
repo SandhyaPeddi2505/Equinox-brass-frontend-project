@@ -571,7 +571,19 @@ const ClientStyles = () => {
     borderBottom: "1px solid #EDEDED",
     width: "100%"
   };
-
+  const profileSuccessDone = {
+    marginTop: "20px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const profileSuccessMsg = {
+    marginTop: "15px",
+    marginBottom: "40px",
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -665,7 +677,9 @@ const ClientStyles = () => {
     operationDialogMsg,
     notesSaveButton,
     notesBorder,
-    filterListBg
+    filterListBg,
+    profileSuccessDone,
+    profileSuccessMsg
   };
 };
 
