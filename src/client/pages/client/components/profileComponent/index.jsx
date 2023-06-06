@@ -21,6 +21,7 @@ import moment from "moment";
 import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
@@ -40,6 +41,7 @@ export default function profile() {
   const [editProfileImage, setEditProfile] = useState(false);
   const [deleteProfileImage, setDeleteProfile] = useState(false);
   const [updatedProfileImage, setProfileImage] = useState(null);
+  const [locations, setLocations] = useState(null);
   const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
@@ -61,6 +63,10 @@ export default function profile() {
           );
         });
     }
+    dispatch(locationsList()).then((resp) => {
+      console.log(resp?.payload?.data);
+      setLocations(resp?.payload?.data);
+    });
   }, []);
 
   const formValues = {
@@ -97,9 +103,9 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+    const myBirthDate = data.dob && moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 
-    const myBirthDateTime = `${myBirthDate}T06:23:26.083+00:00`
+    const myBirthDateTime = data.dob ? `${myBirthDate}T06:23:26.083+00:00` : null;
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -109,7 +115,7 @@ export default function profile() {
       middleName: null,
       email: data?.email,
       gender: data?.gender,
-      createdBy: createdBy?createdBy:'',
+      createdBy: createdBy ? createdBy : "",
       createdOn: null,
       modifiedBy: null,
       modifiedOn: null,
@@ -129,8 +135,8 @@ export default function profile() {
       city: data?.city,
       state: data?.state,
       country: data?.country,
-      zip: data?.zip
-    }
+      zip: data?.zipCode
+    };
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
@@ -142,6 +148,7 @@ export default function profile() {
         dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
+        setEditOpen();
         dispatch(
           showSnackBar({
             open: true,
@@ -151,7 +158,7 @@ export default function profile() {
         );
       });
   };
-  const onError = (data) => { };
+  const onError = (data) => {};
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };
@@ -255,17 +262,24 @@ export default function profile() {
                 rules={{
                   required: errorMessage.Required
                 }}
-                defaultValue=""
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].DEFAULT_LOCATION}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
+                    id="outlined-select-currency"
+                    sx={{ minWidth: "100%", mt: 2 }}
+                    select
                     error={!!errors.defaultLocation}
+                    label={locales[language].DEFAULT_LOCATION}
+                    value={String(field?.value)}
                     helperText={errors.defaultLocation ? errors.defaultLocation.message : null}
-                  />
+                  >
+                    {locations &&
+                      locations.map((option) => (
+                        <MenuItem key={option.id} value={option.name} sx={{ minWidth: "100%" }}>
+                          {option.name}
+                        </MenuItem>
+                      ))}
+                  </TextField>
                 )}
               />
             </Grid>
@@ -281,7 +295,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].ALTERPHONE_NUMBER}
+                    label={locales[language].PHONE_NUMBER}
                     variant="outlined"
                     fullWidth
                     margin="normal"
