@@ -175,7 +175,6 @@ const Users = () => {
       align: "left",
       renderCell: (params) => {
         const locations = params?.row?.userLocationRoles || [];
-        console.log(locations);
         return (
           <>
             {locations?.length > 0 ? (
