@@ -107,7 +107,6 @@ export default function EditServiceGroupDialog(props) {
     seteditopen(!open);
     reset();
     setImgValue(undefined);
-    setRefreshServiceGroup((state) => !state);
   };
 
   const onSubmit = (data) => {
@@ -321,6 +320,7 @@ export default function EditServiceGroupDialog(props) {
         onClose={handleClickClose}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDelete(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

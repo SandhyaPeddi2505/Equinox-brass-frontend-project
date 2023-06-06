@@ -194,6 +194,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => deleteAvaiablityRecord(rowRecord)}
       >
         <Box component="div" sx={styleData.deleteBox}>

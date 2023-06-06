@@ -39,7 +39,9 @@ const SelectUnselectText = ({
   useEffect(() => {
     if (selChips?.length && chips?.length) {
       const filteredChips = chips.filter((chip) => chip.selected);
-
+      setSelectedData([...selChips, ...filteredChips]);
+    } else if (selChips?.length === 0) {
+      const filteredChips = chips.filter((chip) => chip.selected);
       setSelectedData([...selChips, ...filteredChips]);
     }
   }, [selChips]);
