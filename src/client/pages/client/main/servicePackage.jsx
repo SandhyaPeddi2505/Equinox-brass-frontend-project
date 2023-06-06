@@ -6,19 +6,23 @@ import InputAdornment from "@mui/material/InputAdornment";
 import ClientDataTable from "../table";
 import { useSelector, useDispatch } from "react-redux";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import { useParams } from "react-router-dom";
 
 const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
 
 export default function ServicePackage() {
   const dispatch = useDispatch();
-  const servicePackage = useSelector((state) => state.servicePackage.data.servicePackages);
+  const servicePackage = useSelector((state) => state.servicePackage.data.data);
   const [service, setServicePackages] = useState([]);
+  const { clientId } = useParams();
 
   useEffect(() => {
     return () => {
-      dispatch(getServicePackageGroups());
+      dispatch(getServicePackageGroups(clientId));
     };
   }, []);
+
+  console.log("✅ servicePackage    ", servicePackage);
 
   const servicePackageSearch = (e) => {
     const packages = [];
