@@ -12,7 +12,7 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "700",
-    cursor: 'default'
+    cursor: "default"
   },
   dayoffPaper: {
     backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
@@ -58,14 +58,14 @@ export const styleData = {
     fontSize: "12px",
     fontWeight: "400",
     color: (theme) => theme.palette.secondary.main,
-    cursor: 'default'
+    cursor: "default"
   },
   profileData: {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
     color: (theme) => theme.palette.dark.main,
-    cursor: 'default'
+    cursor: "default"
   },
   checkBoxLabel: {
     fontWeight: "400",
@@ -104,16 +104,18 @@ export const styleData = {
     border: "1px solid",
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px",
-    marginBottom: "26px"
+    marginBottom: "26px",
+    cursor: "pointer"
   },
-  profileTabBoxSelected:{
+  profileTabBoxSelected: {
     backgroundColor: (theme) => theme.palette.primary.lightPurple,
     boxSizing: "border-box",
     height: "103px",
     border: "1px solid",
     borderColor: (theme) => theme.palette.primary.lightPurple,
     borderRadius: "8px",
-    marginBottom: "26px"
+    marginBottom: "26px",
+    cursor: "pointer"
   },
   startTime: {
     width: "140px",
@@ -180,7 +182,7 @@ export const styleData = {
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px"
   },
-  text_no_cursor:{
-    cursor: 'default'
+  text_no_cursor: {
+    cursor: "default"
   }
 };
