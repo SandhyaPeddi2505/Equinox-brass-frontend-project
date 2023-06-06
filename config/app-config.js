@@ -111,7 +111,8 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
-    YEAR_DATE_FORMAT: "YYYY-MM-DD"
+    YEAR_DATE_FORMAT: "YYYY-MM-DD",
+    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
