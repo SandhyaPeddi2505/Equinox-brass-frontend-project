@@ -51,11 +51,13 @@ const ServiceMeta = ({
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    dispatch(fetchLocationDetails(selectedService?.serviceId));
-    dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
-      if (!resp.payload) setHasServicesData(false);
-      else setHasServicesData(true);
-    });
+    if(selectedService&&selectedService?.serviceId){
+      dispatch(fetchLocationDetails(selectedService?.serviceId));
+      dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
+        if (!resp.payload) setHasServicesData(false);
+        else setHasServicesData(true);
+      });
+    }
     setEditModeOn(false);
   }, [selectedService?.serviceId, selectedGroupId]);
 
@@ -248,7 +250,7 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                      <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
+                     {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
                       {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
                       {isRegular && (
                         <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
@@ -267,9 +269,9 @@ const ServiceMeta = ({
                       selectedServiceId={selectedService?.serviceId}
                     />
                   </TabPanel>
-                  <TabPanel value={2}>
+                  { locationDetailsData &&<TabPanel value={2}>
                     <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-                  </TabPanel>
+                  </TabPanel>}
                   {isRegular && (
                     <TabPanel value={3}>
                       <GroupwiseCheckBoxes
