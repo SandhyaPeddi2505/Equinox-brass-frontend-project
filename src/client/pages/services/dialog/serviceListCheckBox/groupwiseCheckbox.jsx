@@ -18,12 +18,11 @@ import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, serviceConstant } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import { serviceConstant } from "@config/app-config";
 
 const GroupwiseCheckbox = ({
   selectedDataIDs,
@@ -31,8 +30,10 @@ const GroupwiseCheckbox = ({
   type,
   currentDataID,
   editable,
-  setSelectedAddOnsList
+  setSelectedAddOnsList,
+  addOnComplCheckedItems
 }) => {
+  console.log("🖖 ~ file: groupwiseCheckbox.jsx:36 ~ addOnComplCheckedItems:", addOnComplCheckedItems);
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -150,13 +151,19 @@ const GroupwiseCheckbox = ({
     });
   };
 
-  const [checkedItems, setCheckedItems] = useState([]);
+  // const [checkedItems, setCheckedItems] = useState([]);
+  const [checkedItems, setCheckedItems] = useState(addOnComplCheckedItems);
 
   useEffect(() => {
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
   }, [selectedDataIDs]);
 
+  useEffect(() => {
+    console.log("checkedItems", checkedItems);
+  }, [checkedItems]);
+
   const handleFilterItemChecked = (chkID) => {
+    console.log("🖖 ~ file: groupwiseCheckbox.jsx:160 ~ handleFilterItemChecked ~ chkID:", chkID, checkedItems);
     setEditState(true);
 
     if (!checkedItems.includes(chkID)) {
