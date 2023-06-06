@@ -67,9 +67,14 @@ const ClientStyles = () => {
     postition: "absolute"
   };
 
-  const datepickerStyle = {
+  const dropdownInputStyle = {
     width: "100%",
-    mt: 2
+    mt: 2,
+    ".MuiInputLabel-root": {
+      color: "#A1A2AE",
+      fontWeight: "400",
+      fontSize: "12px"
+    }
   };
   const parentBoxList = {
     width: "30%",
@@ -447,7 +452,14 @@ const ClientStyles = () => {
   const profileData = { fontWeight: "400" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
-  const dialogTextField = { width: "100%" };
+  const dialogTextField = {
+    width: "100%",
+    ".MuiInputLabel-root": {
+      color: "#A1A2AE",
+      fontWeight: "400",
+      fontSize: "12px"
+    }
+  };
   const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
   const preferencesDataLabel = {
@@ -633,7 +645,7 @@ const ClientStyles = () => {
     dialogTextField,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
-    datepickerStyle,
+    dropdownInputStyle,
     addNote,
     profileDataTitle,
     profileDataLabel,
