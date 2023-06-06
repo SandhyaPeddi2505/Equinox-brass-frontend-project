@@ -24,7 +24,7 @@ import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
 import { showSnackBar } from "@redux/slices/global";
 import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { locationDefault, REGEX, TaxGroup } from "@config/app-config";
+import { locationDefault, REGEX, TaxGroup, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
@@ -79,7 +79,7 @@ const LocationGridTable = (props) => {
   const [price, setPrice] = React.useState("");
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
-  const [defaultLocations, setDefaultLocations] = useState(locationDetailsData?locationDetailsData:locationDetailsRecord?locationDetailsRecord:'');
+  const [defaultLocations, setDefaultLocations] = useState(locationDetailsData ? locationDetailsData : locationDetailsRecord ? locationDetailsRecord : '');
   const [textPrice, setTextPrice] = useState();
   const [selectedTaxId, setSelectedTaxId] = useState();
   const myConstant = () => {
@@ -100,7 +100,7 @@ const LocationGridTable = (props) => {
 
   const onEditDone = (details) => {
     const createdBy = getCachedUser().username;
-    const createdOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
+    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
         return {
@@ -191,7 +191,7 @@ const LocationGridTable = (props) => {
   };
 
   const onSelectAllHandler = () => {
-    const createdOn = moment().format("YYYY-MM-DDTHH:mm:ss.sss[Z]");
+    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const createdBy = getCachedUser().username;
     const chekAllAvailability = _.map(defaultLocations, (locationData) => {
       return {
@@ -654,9 +654,9 @@ const LocationGridTable = (props) => {
             hideFooter={hideFooter}
             disableRowSelectionOnClick
           /> :
-          <Typography variant="h5" mt="25px" align="center">
-            {locales[language].DATA_NOT_FOUND}
-          </Typography>}
+            <Typography variant="h5" mt="25px" align="center">
+              {locales[language].DATA_NOT_FOUND}
+            </Typography>}
         </Box>
       )}
     </>
