@@ -13,7 +13,7 @@ import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
+import Backdrop from "@components/loader";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -35,7 +35,8 @@ const Users = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
-  const getUsersList = (loading) => {
+  const getUsersList = (loading, loadData) => {
+    if (loading) setIsLoading(true);
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
@@ -58,7 +59,7 @@ const Users = () => {
   };
 
   useEffect(() => {
-    getUsersList();
+    getUsersList(true, true);
     const onClickMethod = () => {
       setOpenCreate(!openCreate);
     };
@@ -341,6 +342,7 @@ const Users = () => {
   const setShowInactive = () => {
     setShow(!showInactiveUsers);
   };
+  console.log("isLoading", isLoading);
   return (
     <>
       <Box sx={UserStyles().subHeaderBox}>
@@ -368,8 +370,10 @@ const Users = () => {
         </Box>
       </Box>
 
-      {!isLoading && (
+      {!isLoading ? (
         <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
+      ) : (
+        <Backdrop open={isLoading} />
       )}
       <AddNewUserDialog
         data={rowRecord}
