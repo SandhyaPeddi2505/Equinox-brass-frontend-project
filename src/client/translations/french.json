@@ -216,7 +216,7 @@
   "EDIT": "Modifier",
   "DELETE": "Supprimer",
   "CLIENT_NAME": "Nom du client",
-  "LAST_VISITED": "DERNIÈRE_VISITE",
+  "LAST_VISIT": "Derniere visite",
   "SEARCH_CLIENT": "Rechercher un client",
   "LOCATIONREQ": "L'emplacement est requis",
   "MINLOCATIONPATTERN": "L'emplacement doit comporter au moins 3 caractères",
