@@ -33,7 +33,6 @@ const GroupwiseCheckbox = ({
   setSelectedAddOnsList,
   addOnComplCheckedItems
 }) => {
-  console.log("🖖 ~ file: groupwiseCheckbox.jsx:36 ~ addOnComplCheckedItems:", addOnComplCheckedItems);
   const dispatch = useDispatch();
 
   // LOCALIZATION
