@@ -12,7 +12,7 @@ import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn }) => {
   const [groupId, setGroupId] = useState(0);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -32,8 +32,12 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               <Controller
                 name="serviceType"
                 control={control}
+                value={isAddOn}
                 render={({ field: props }) => (
-                  <Checkbox {...props} onChange={(e) => props.onChange(e.target.checked)} />
+                  <Checkbox {...props} onChange={(e) => {
+                    props.onChange(e.target.checked)
+                    setIsAddOn(e.target.checked)
+                  }} />
                 )}
               />
             }

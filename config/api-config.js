@@ -1,5 +1,3 @@
-import { deleteServiceDetails } from "../src/client/redux/slices/serviceDetails";
-
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
@@ -361,8 +359,8 @@ export const CLIENT_HISTORY = {
 };
 
 export const SERVICE_PACKAGE = {
-  getServicePackage: () => {
-    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  getServicePackage: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-packages/getAll/${data}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS

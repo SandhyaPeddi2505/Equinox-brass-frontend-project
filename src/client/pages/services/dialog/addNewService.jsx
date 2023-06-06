@@ -16,7 +16,15 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
-const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent, setNewlyAddedServiceId, setRecodeAddedSuccessfully, setNewRecordDetails }) => {
+const AddNewServiceDialog = ({
+  open,
+  handleClose,
+  serviceGroup,
+  setRefreshParent,
+  setNewlyAddedServiceId,
+  setRecodeAddedSuccessfully,
+  setNewRecordDetails
+}) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -25,6 +33,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
   const [currentStep, setCurrentStep] = useState(1);
+  const [isAddOn, setIsAddOn] = useState(false);
 
   useEffect(() => {
     setValue("addOnEventTypeIds", selectedAddOnsList);
@@ -34,6 +43,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
     setValue("complementoryEventTypeIds", selectedComplList);
   }, [selectedComplList.length]);
 
+  useEffect(() => { }, [isAddOn])
+
   const {
     register,
     handleSubmit,
@@ -42,7 +53,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
     formState: { errors },
     getValues,
     setValue,
-    watch
+    watch,
+    trigger,
+    clearErrors
   } = useForm({
     defaultValues: {
       name: "",
@@ -71,11 +84,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
     return true;
   };
 
-  useEffect(() => {}, [currentStep]);
-
   useEffect(() => {
-    errors.error = "Initial Load";
-  }, []);
+    clearErrors();
+  }, [currentStep]);
 
   const currentFormValues = watch();
 
@@ -137,9 +148,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         dispatch(getServiceGroups());
         reset();
         setLoading(false);
-        setRefreshParent(true)
+        setRefreshParent(true);
         handleClose();
-        setRecodeAddedSuccessfully(true)
+        setRecodeAddedSuccessfully(true);
       })
       .catch((err) => {
         dispatch(
@@ -150,7 +161,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
           })
         );
         dispatch(getServiceGroups());
-        setRefreshParent(false)
+        setRefreshParent(false);
         setLoading(false);
       });
   };
@@ -171,77 +182,95 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
     dispatch(addServicesData(data));
   };
 
-  const onSubmitCallBack = (proceed) => {
-    formRef.current.requestSubmit();
-    isEmpty(errors) && typeof proceed === "function" && proceed();
+  const step_0 = {
+    stepCount: 0,
+    caption: locales[language].CREATE_SERVICE,
+    renderComponent: (
+      <Box sx={{ margin: "0 32px 0 56px" }}>
+        <AddNewServiceForm
+          serviceGroup={serviceGroup}
+          setLoading={setLoading}
+          control={control}
+          errors={errors}
+          register={register}
+          isAddOn={isAddOn}
+          setIsAddOn={setIsAddOn}
+        />
+      </Box>
+    )
   };
 
-  const stepDefinations = [
-    {
-      stepCount: 0,
-      caption: locales[language].CREATE_SERVICE,
-      renderComponent: (
-        <Box sx={{ margin: "0 32px 0 56px" }}>
-          <AddNewServiceForm
-            serviceGroup={serviceGroup}
-            setLoading={setLoading}
-            control={control}
-            errors={errors}
-            register={register}
-          />
-        </Box>
-      )
-    },
-    {
-      stepCount: 1,
-      caption: locales[language].ADD.concat("-", locales[language].ONS),
-      renderComponent: (
-        <>
-          <Box sx={{ margin: "0 32px 0 56px" }}>
-            <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-              Create Add ons for '{currentFormValues?.name}'
-            </Typography>
-            <GroupwiseCheckbox
-              saveCheckBoxData={saveAddOnsData}
-              type="ADDON"
-              setSelectedAddOnsList={setSelectedAddOnsList}
-            />
-          </Box>
-        </>
-      )
-    },
-    {
-      stepCount: 2,
-      caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
-      renderComponent: (
+  const step_1 = {
+    stepCount: 1,
+    caption: locales[language].ADD.concat("-", locales[language].ONS),
+    renderComponent: (
+      <>
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Complimentary Service for '{currentFormValues?.name}'
+            Create Add ons for '{currentFormValues?.name}'
           </Typography>
-          <Divider sx={{ mt: 4, mb: 4 }}></Divider>
           <GroupwiseCheckbox
-            saveCheckBoxData={saveComplData}
-            type="REGULAR"
-            setSelectedAddOnsList={setSelectedComplList}
+            saveCheckBoxData={saveAddOnsData}
+            type={SERVICE_TYPES.ADDONS}
+            setSelectedAddOnsList={setSelectedAddOnsList}
           />
         </Box>
-      )
-    },
-    {
-      stepCount: 3,
-      caption: locales[language].SERVICE_DETAILS_SUMMARY,
-      renderComponent: (
-        <Box sx={{ margin: "0 32px 0 56px" }}>
-          <AddNewServiceSummary
-            getValues={getValues}
-            selectedAddOnsList={selectedAddOnsList}
-            selectedComplList={selectedComplList}
-          />
-        </Box>
-      )
-    }
-  ];
+      </>
+    )
+  }
+
+  const step_2 = {
+    stepCount: 2,
+    caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
+    renderComponent: (
+      <Box sx={{ margin: "0 32px 0 56px" }}>
+        <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
+          Create Complimentary Service for '{currentFormValues?.name}'
+        </Typography>
+        <Divider sx={{ mt: 4, mb: 4 }}></Divider>
+        <GroupwiseCheckbox
+          saveCheckBoxData={saveComplData}
+          type={SERVICE_TYPES.REGULAR}
+          setSelectedAddOnsList={setSelectedComplList}
+        />
+      </Box>
+    )
+  }
+
+  const step_3 = {
+    stepCount: 3,
+    caption: locales[language].SERVICE_DETAILS_SUMMARY,
+    renderComponent: (
+      <Box sx={{ margin: "0 32px 0 56px" }}>
+        <AddNewServiceSummary
+          getValues={getValues}
+          selectedAddOnsList={selectedAddOnsList}
+          selectedComplList={selectedComplList}
+        />
+      </Box>
+    )
+  }
+
+  const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
+  async function validateFields(proceed) {
+    const fieldsToBeValidated = ["serviceGroupId","name","description","basePrice","preparationTime","duration","cleanUpTime","instructions"]
+    const result = await trigger(fieldsToBeValidated);
+    if(result) {
+      console.log(currentStep, maxStepsCount);
+      if(currentStep < maxStepsCount) {
+        typeof proceed === "function" && proceed()
+      }
+      else {
+        formRef.current.requestSubmit();
+      }
+    }
+  }
+
+  const onSubmitCallBack = (proceed) => {
+    validateFields(proceed);
+  };
+
   return (
     <>
       <Dialog
@@ -253,7 +282,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
-          <form onSubmit={currentStep === maxStepsCount ? handleSubmit(onSubmit) : handleSubmit(void 0)} ref={formRef}>
+          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
               handleClose={handleClose}

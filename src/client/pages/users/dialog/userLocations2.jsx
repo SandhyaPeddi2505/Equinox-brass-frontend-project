@@ -580,6 +580,7 @@ const userLocations2 = (props) => {
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDeleteLocation(deleteID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
