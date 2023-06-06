@@ -22,8 +22,6 @@ export default function ServicePackage() {
     };
   }, []);
 
-  console.log("✅ servicePackage    ", servicePackage);
-
   const servicePackageSearch = (e) => {
     const packages = [];
     servicePackage?.map((packageData) => {
