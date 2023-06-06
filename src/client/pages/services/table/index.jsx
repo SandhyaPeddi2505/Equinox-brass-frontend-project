@@ -621,7 +621,7 @@ const LocationGridTable = (props) => {
     <>
       {locationDetailsRecord && (
         <Box component="div" sx={{ height: 400, width: "100%" }}>
-          <DataGrid
+          {defaultLocations ? <DataGrid
             rows={defaultLocations}
             columns={columnsData}
             pageSize={9}
@@ -642,7 +642,10 @@ const LocationGridTable = (props) => {
             }}
             hideFooter={hideFooter}
             disableRowSelectionOnClick
-          />
+          /> :
+          <Typography variant="h5" mt="25px" align="center">
+            {locales[language].DATA_NOT_FOUND}
+          </Typography>}
         </Box>
       )}
     </>

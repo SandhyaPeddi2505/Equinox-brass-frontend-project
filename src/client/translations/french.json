@@ -265,5 +265,6 @@
   "LOADING_DATA": "chargement des données",
   "SERVICES_NOT_FOUND": "Données de services introuvables.",
   "OKAY": "d'accord",
-  "AWESOME": "Génial!"
+  "AWESOME": "Génial!",
+  "DATA_NOT_FOUND": "Aucun enregistrement disponible"
 }

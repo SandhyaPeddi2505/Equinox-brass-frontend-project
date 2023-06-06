@@ -284,5 +284,6 @@
   "LOADING_DATA": "loading data",
   "SERVICES_NOT_FOUND": "Services data not found.",
   "OKAY": "Okay",
-  "AWESOME": "Awesome!"
+  "AWESOME": "Awesome!",
+  "DATA_NOT_FOUND": "No records available"
 }
