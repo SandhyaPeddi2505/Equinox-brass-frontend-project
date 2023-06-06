@@ -15,6 +15,7 @@ import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import "./index.scss";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -40,6 +41,7 @@ const Services = (props) => {
   const [newRecordDetails, setNewRecordDetails] = useState();
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
+  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {}, [refreshKey]);
   useEffect(() => {
@@ -85,6 +87,9 @@ const Services = (props) => {
   useEffect(() => {
     if (selectedService) {
       dispatch(getServiceDetailsById(selectedService?.serviceId));
+    }
+    if(selectedService&&selectedService?.serviceId){
+      dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
   }, [selectedService]);
 
