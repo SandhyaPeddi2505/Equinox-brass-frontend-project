@@ -157,12 +157,7 @@ const GroupwiseCheckbox = ({
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
   }, [selectedDataIDs]);
 
-  useEffect(() => {
-    console.log("checkedItems", checkedItems);
-  }, [checkedItems]);
-
   const handleFilterItemChecked = (chkID) => {
-    console.log("🖖 ~ file: groupwiseCheckbox.jsx:160 ~ handleFilterItemChecked ~ chkID:", chkID, checkedItems);
     setEditState(true);
 
     if (!checkedItems.includes(chkID)) {
