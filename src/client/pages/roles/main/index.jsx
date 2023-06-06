@@ -155,6 +155,20 @@ const Roles = () => {
     const userId = getCachedUser().username;
     const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : rolesData[0].roleId;
     setLoading(true);
+
+    if (selectedPermissions.length === 0) {
+      console.log("inside if statement");
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION,
+          type: "error"
+        })
+      );
+      setLoading(false);
+      return;
+    }
+
     const accessIds = selectedPermissions.map(({ key: accessId, value: accessName }) => ({
       accessId,
       accessName,
