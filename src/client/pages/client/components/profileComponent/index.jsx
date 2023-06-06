@@ -102,9 +102,8 @@ export default function profile() {
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = data.dob && moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.DATE_TIME_FORMAT) : null;
 
-    const myBirthDateTime = data.dob ? `${myBirthDate}T06:23:26.083+00:00` : null;
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -127,7 +126,7 @@ export default function profile() {
       phoneNumberType: null,
       status: null,
       defaultLocation: data?.defaultLocation,
-      birthDate: myBirthDateTime,
+      birthDate: myBirthDate,
       membershipData: null,
       cardOnFile: [],
       addressLine1: data?.addressLine1,
