@@ -157,7 +157,6 @@ const Roles = () => {
     setLoading(true);
 
     if (selectedPermissions.length === 0) {
-      console.log("inside if statement");
       dispatch(
         showSnackBar({
           open: true,
