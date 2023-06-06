@@ -58,8 +58,14 @@ export default function AddNewUserDialog(props) {
     proceed();
   };
 
-  const userDetails = getValues();
+  const proceed = () => {
+    setCompletedStep(currentStep);
+    setCurrentStep(currentStep + 1);
+  };
 
+  const back = () => {
+    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
+  };
   const stepDefinations = [
     {
       stepCount: 0,
@@ -115,15 +121,6 @@ export default function AddNewUserDialog(props) {
       )
     }
   ];
-
-  const proceed = () => {
-    setCompletedStep(currentStep);
-    setCurrentStep(currentStep + 1);
-  };
-
-  const back = () => {
-    setCurrentStep(currentStep > 0 ? currentStep - 1 : 0);
-  };
 
   return (
     <Dialog

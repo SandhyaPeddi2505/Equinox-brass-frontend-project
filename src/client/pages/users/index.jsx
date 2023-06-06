@@ -348,7 +348,7 @@ const Users = () => {
           flex={5}
           size="small"
           sx={UserStyles().subHeaderTextField}
-          label="Search employee ID, Name, email, etc."
+          label={locales[language].SEARCH_USERS}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
@@ -364,16 +364,6 @@ const Users = () => {
             onClick={setShowInactive}
           >
             {locales[language].SHOW_INACTIVE_USERS}
-          </Button>
-          <Button
-            flex={1}
-            id="basic-button"
-            size="medium"
-            aria-haspopup="true"
-            sx={CommonStyleConstants().filterButton}
-          >
-            <Tune sx={UserStyles().tuneIcon} /> {locales[language].FILTER}
-            <KeyboardArrowDown sx={UserStyles().KeyboardArrowDown} />
           </Button>
         </Box>
       </Box>

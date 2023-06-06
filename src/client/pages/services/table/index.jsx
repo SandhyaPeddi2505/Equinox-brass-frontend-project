@@ -24,7 +24,7 @@ import _ from "lodash";
 import { useTheme } from "@mui/material/styles";
 import { showSnackBar } from "@redux/slices/global";
 import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { locationDefault, REGEX } from "@config/app-config";
+import { locationDefault, REGEX,TaxGroup } from "@config/app-config";
 import { locales } from "@translations";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
@@ -50,7 +50,7 @@ const defaultProps = {
   columns: [],
   rows: [],
   id: "id",
-  paginationModel: { page: 0, pageSize: 5 },
+  paginationModel: { page: 0, pageSize: 10 },
   rowsPerPageOptions: [5, 10, 25, 50, 75, 100],
   height: 372,
   autoHeight: false,
@@ -68,6 +68,7 @@ const LocationGridTable = (props) => {
   const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
+  const locationDetailsRecord = useSelector((state) => state.locationDefultReducer.LocationListing);
   const [isDefault, setIsDefault] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const { locationDetailsData, selectedService } = props;
@@ -84,14 +85,17 @@ const LocationGridTable = (props) => {
   };
 
   useEffect(() => {
-    dispatch(fetchLocationDetails(selectedService?.serviceId))
+    // dispatch(fetchLocationDetails(selectedService?.serviceId));
     myConstant();
   }, []);
   const AvailabilityDrop = [
     { key: "1", label: locationDefault.AVAILABLE, value: true },
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
   ];
-  const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
+
+  // const locationTaxData = useSelector((state) => state.locationDefultReducer.taxListing.data.TaxGroup);
+  const locationTaxData = TaxGroup;
+
   const onEditDone = (details) => {
     const editLocationArray = _.map(defaultLocations, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
@@ -100,7 +104,7 @@ const LocationGridTable = (props) => {
           inStock: availability !== "" ? availability : locationDetails.inStock,
           taxGroupId: taxes || locationDetails.taxGroupId,
           basePrice: price || locationDetails.basePrice,
-          eventTypeId: locationDetails.eventTypeId
+          eventTypeId: selectedService?.serviceId
         };
       }
       return locationDetails;
@@ -109,7 +113,7 @@ const LocationGridTable = (props) => {
     const singleEditRow = [
       {
         id: details.id,
-        eventTypeId: details.eventTypeId,
+        eventTypeId: selectedService?.serviceId,
         locationId: details.locationId,
         locationName: details.locationName,
         inStock: (availability && availability) || details.inStock,
@@ -123,9 +127,23 @@ const LocationGridTable = (props) => {
     setDefaultLocations(editLocationArray);
 
     setEditCheck(false);
-    dispatch(editLocationRowDetails(singleEditRow))
+    dispatch(editLocationRowDetails(editLocationArray))
       .unwrap()
       .then((resp) => {
+        dispatch(fetchLocationDetails(selectedService?.serviceId))
+        .unwrap()
+        .then((newresp) => {
+          setDefaultLocations(newresp)
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].LOCATION_ERROR_MESSAGE,
+              type: "error"
+            })
+          );
+        });
         dispatch(
           showSnackBar({
             open: true,
@@ -138,6 +156,20 @@ const LocationGridTable = (props) => {
         setAvailability("");
       })
       .catch((err) => {
+        dispatch(fetchLocationDetails(selectedService?.serviceId))
+        .unwrap()
+        .then((newresp) => {
+          setDefaultLocations(newresp)
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].LOCATION_ERROR_MESSAGE,
+              type: "error"
+            })
+          );
+        });
         dispatch(
           showSnackBar({
             open: true,
@@ -155,7 +187,8 @@ const LocationGridTable = (props) => {
     const chekAllAvailability = _.map(defaultLocations, (locationData) => {
       return {
         ...locationData,
-        eventTypeId: locationData.eventTypeId,
+        taxGroupId:1,
+        eventTypeId: selectedService?.serviceId,
         inStock: !isChecked
       };
     });
@@ -166,6 +199,20 @@ const LocationGridTable = (props) => {
     dispatch(editLocationDetails(chekAllAvailability))
       .unwrap()
       .then((resp) => {
+        dispatch(fetchLocationDetails(selectedService?.serviceId))
+        .unwrap()
+        .then((newresp) => {
+          setDefaultLocations(newresp)
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].LOCATION_ERROR_MESSAGE,
+              type: "error"
+            })
+          );
+        });
         dispatch(
           showSnackBar({
             open: true,
@@ -175,7 +222,21 @@ const LocationGridTable = (props) => {
         );
       })
       .catch((err) => {
-        dispatch(
+        dispatch(fetchLocationDetails(selectedService?.serviceId))
+        .unwrap()
+        .then((newresp) => {
+          setDefaultLocations(newresp)
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: locales[language].LOCATION_ERROR_MESSAGE,
+              type: "error"
+            })
+          );
+        });
+          dispatch(
           showSnackBar({
             open: true,
             message: locales[language].LOCATION_ERROR_MESSAGE,
@@ -186,7 +247,7 @@ const LocationGridTable = (props) => {
   };
   const handlePriceChange = (event) => {
     const regex = REGEX.NUMERICVALUE;
-    if (regex.test(event.target.value)) {
+    if (regex.test(event.target.value) ||event.target.value==="") {
       setPrice(event.target.value);
       setTextPrice(event.target.value);
     }
@@ -249,6 +310,7 @@ const LocationGridTable = (props) => {
                 <>
                   <Chip
                     label={availableData === true ? locationDefault.AVAILABLE : locationDefault.UNAVAILABLE}
+                   
                     sx={{
                       height: "20px",
                       width: "100px",
@@ -290,7 +352,7 @@ const LocationGridTable = (props) => {
                       sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {locationTaxData &&
-                        locationTaxData.map((option) => (
+                        locationTaxData?.map((option) => (
                           <MenuItem key={option.id} value={option.id} sx={ServiceStyles().locationTaxDataStyle}>
                             {option.name}
                           </MenuItem>
@@ -557,9 +619,9 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      {defaultLocations && (
+      {locationDetailsRecord && (
         <Box component="div" sx={{ height: 400, width: "100%" }}>
-          <DataGrid
+          {defaultLocations ? <DataGrid
             rows={defaultLocations}
             columns={columnsData}
             pageSize={9}
@@ -580,7 +642,10 @@ const LocationGridTable = (props) => {
             }}
             hideFooter={hideFooter}
             disableRowSelectionOnClick
-          />
+          /> :
+          <Typography variant="h5" mt="25px" align="center">
+            {locales[language].DATA_NOT_FOUND}
+          </Typography>}
         </Box>
       )}
     </>

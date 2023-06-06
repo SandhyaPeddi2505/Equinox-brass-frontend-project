@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem, Checkbox } from "@mui/material";
+import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { experimentalStyled as styled } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
@@ -21,11 +20,12 @@ const ServiceProfile = ({
   serviceGroupData,
   selectedServiceId
 }) => {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const [groupId, setGroupId] = useState(selectedGroupId);
-  const [selectedServiceType, setSelectedServiceType] = useState();
+  const [eventServiceType, setEventServiceType] = useState(Profile?.eventServiceType);
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -35,7 +35,7 @@ const ServiceProfile = ({
       setGroupId(selectedGroupId);
     }
 
-    setSelectedServiceType(ServiceType?.toUpperCase());
+    setEventServiceType(ServiceType?.toUpperCase());
 
     if (Profile?.isPricingByLocation !== undefined) setSelectedPricingByLoc(Profile?.isPricingByLocation);
   }, [selectedGroupId, ServiceType, Profile]);
@@ -47,7 +47,7 @@ const ServiceProfile = ({
       description: Profile?.description,
       isActive: true,
       orgClientId: Profile?.orgClientId,
-      eventServiceType: selectedServiceType,
+      eventServiceType: Profile?.eventServiceType,
       displayName: Profile?.displayName,
       maxClient: Profile?.maxClient,
       minClient: Profile?.minClient,
@@ -79,6 +79,7 @@ const ServiceProfile = ({
     obj.isPricingByLocation = selectedPricingByLoc;
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
+    obj.eventServiceType = eventServiceType;
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
     if (ServiceType !== obj.eventServiceType) {
       obj.addOnEventTypeIds = [];
@@ -169,11 +170,9 @@ const ServiceProfile = ({
             <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
             <Select
               labelId="serviceGroupId-helper-label"
-              value={selectedServiceType}
+              value={eventServiceType}
               label={locales[language].SERVICE_CODE}
-              onChange={(e) => {
-                setSelectedServiceType(e.target.value);
-              }}
+              onChange={(e) => setEventServiceType(e.target.value)}
             >
               <MenuItem value={0}>
                 <em>None</em>

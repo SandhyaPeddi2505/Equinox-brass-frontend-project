@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { Dialog } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import NewAppointmentDetails from "@pages/appointment/components/newAppointmentDetails.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import SelectPractitioner from "../components/selectPractitioner";
@@ -45,7 +46,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     {
       stepCount: 0,
       caption: "Search Customer",
-      renderComponent: <NewAppointment />
+      renderComponent: <NewAppointmentDetails />
     },
     {
       stepCount: 1,
