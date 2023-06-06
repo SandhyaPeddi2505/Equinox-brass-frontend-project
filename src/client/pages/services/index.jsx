@@ -9,8 +9,8 @@ import ServiceMeta from "./main/ServiceMeta";
 import AddNewServiceDialog from "./dialog/addNewService";
 import serciceManagerStyle from "./ServicesStyleConstants";
 import { Box } from "@mui/material";
-import Grid from '@mui/material/Grid';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import Grid from "@mui/material/Grid";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
@@ -40,10 +40,8 @@ const Services = (props) => {
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
 
-  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).addOnsData.data;
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
-  useEffect(() => {}, [refreshKey]);
   useEffect(() => {
     // Component Load fetch data
     dispatch(getServiceGroups())
@@ -88,7 +86,7 @@ const Services = (props) => {
     if (selectedService) {
       dispatch(getServiceDetailsById(selectedService?.serviceId));
     }
-    if(selectedService&&selectedService?.serviceId){
+    if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
   }, [selectedService]);
@@ -142,8 +140,8 @@ const Services = (props) => {
   };
 
   const handleInfoPopupModalClose = () => {
-    setRecodeAddedSuccessfully(false)
-  }
+    setRecodeAddedSuccessfully(false);
+  };
 
   useEffect(() => {
     if (statusDel === true) {
@@ -224,7 +222,7 @@ const Services = (props) => {
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           <Grid container spacing={2}>
             <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
-              <CheckCircleIcon sx={{color: '#5DCFB3', fontSize: 60}}></CheckCircleIcon>
+              <CheckCircleIcon sx={{ color: "#5DCFB3", fontSize: 60 }}></CheckCircleIcon>
             </Grid>
             <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
               <h2>{locales[language].AWESOME}</h2>
@@ -237,10 +235,14 @@ const Services = (props) => {
             </Grid>
             <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
               <h4>
-                {newRecordDetails?.addOnEventTypeIds?.length > 0 ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + ' ' + locales[language].ADDONS} ` : ''}
-                {newRecordDetails?.complementoryEventTypeIds?.length > 0 ? ` + ${newRecordDetails?.complementoryEventTypeIds?.length + ' ' + locales[language].COMPLIMENTARY}` : ''}
+                {newRecordDetails?.addOnEventTypeIds?.length > 0
+                  ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + " " + locales[language].ADDONS} `
+                  : ""}
+                {newRecordDetails?.complementoryEventTypeIds?.length > 0
+                  ? ` + ${newRecordDetails?.complementoryEventTypeIds?.length + " " + locales[language].COMPLIMENTARY}`
+                  : ""}
               </h4>
-            </Grid>            
+            </Grid>
           </Grid>
         </Box>
       </ConfirmDialog>
