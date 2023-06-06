@@ -1,24 +1,20 @@
-import { REGEX, genders} from "@config/app-config";
 import {
   Box,
   Button,
   Dialog,
-  DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
   Divider,
-  FormControl,
   Grid,
-  InputLabel,
   MenuItem,
-  Paper,
   TextField,
   Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { REGEX, genders } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { closeSnackBar, showSnackBar } from "@redux/slices/global";
+import { closeSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -331,8 +327,8 @@ function SimpleDialog(props) {
                       render={({ field: { onChange, value }, fieldState: { error } }) => (
                         <LocalizationProvider dateAdapter={AdapterDateFns}>
                           <DatePicker
-                            label={locales[language].DOB}
-                            sx={ClientStyles().datepickerStyle}
+                            label={locales[language].BIRTH_DATE}
+                            sx={ClientStyles().dropdownInputStyle}
                             maxDate={new Date()}
                             onChange={(event) => {
                               onChange(event);
@@ -356,7 +352,7 @@ function SimpleDialog(props) {
                       render={({ field }) => (
                         <TextField
                           {...field}
-                          label={locales[language].ADDRESS}
+                          label={locales[language].PERSONAL_ADDRESS}
                           variant="outlined"
                           fullWidth
                           margin="normal"
@@ -545,7 +541,7 @@ function SimpleDialog(props) {
                           variant="outlined"
                           margin="normal"
                           fullWidth
-                          label={locales[language].EMAIL}
+                          label={locales[language].EMAIL_ID}
                           autoComplete="email"
                           autoFocus
                           onChange={(e) => {
@@ -573,7 +569,7 @@ function SimpleDialog(props) {
                           variant="outlined"
                           margin="normal"
                           fullWidth
-                          label={locales[language].ALTERNATE_EMAIL}
+                          label={locales[language].ALTERNATE_EMAIL_ID}
                           autoComplete="email"
                           autoFocus
                           onChange={(e) => {
