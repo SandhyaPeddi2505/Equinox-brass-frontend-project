@@ -203,7 +203,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
           </Typography>
           <GroupwiseCheckbox
             saveCheckBoxData={saveAddOnsData}
-            type="ADDON"
+            type={SERVICE_TYPES.ADDONS}
             setSelectedAddOnsList={setSelectedAddOnsList}
           />
         </Box>
@@ -222,7 +222,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         <Divider sx={{ mt: 4, mb: 4 }}></Divider>
         <GroupwiseCheckbox
           saveCheckBoxData={saveComplData}
-          type="REGULAR"
+          type={SERVICE_TYPES.REGULAR}
           setSelectedAddOnsList={setSelectedComplList}
         />
       </Box>
@@ -234,7 +234,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
       <Box sx={{ margin: "0 32px 0 56px" }}>
-        GGGG
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}
@@ -258,8 +257,6 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         formRef.current.requestSubmit();
       }
     }
-    console.log("🚀 ~ file: addNewService.jsx:198 ~ result:", result)
-    // const result = await trigger("lastName", { shouldFocus: true }); allowed to focus input
   }
 
   const onSubmitCallBack = (proceed) => {
