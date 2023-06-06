@@ -64,7 +64,6 @@ export default function profile() {
         });
     }
     dispatch(locationsList()).then((resp) => {
-      console.log(resp?.payload?.data);
       setLocations(resp?.payload?.data);
     });
   }, []);
