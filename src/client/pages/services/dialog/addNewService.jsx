@@ -16,7 +16,15 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
-const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent, setNewlyAddedServiceId, setRecodeAddedSuccessfully, setNewRecordDetails }) => {
+const AddNewServiceDialog = ({
+  open,
+  handleClose,
+  serviceGroup,
+  setRefreshParent,
+  setNewlyAddedServiceId,
+  setRecodeAddedSuccessfully,
+  setNewRecordDetails
+}) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -137,9 +145,9 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         dispatch(getServiceGroups());
         reset();
         setLoading(false);
-        setRefreshParent(true)
+        setRefreshParent(true);
         handleClose();
-        setRecodeAddedSuccessfully(true)
+        setRecodeAddedSuccessfully(true);
       })
       .catch((err) => {
         dispatch(
@@ -150,7 +158,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
           })
         );
         dispatch(getServiceGroups());
-        setRefreshParent(false)
+        setRefreshParent(false);
         setLoading(false);
       });
   };
@@ -204,6 +212,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
             <GroupwiseCheckbox
               saveCheckBoxData={saveAddOnsData}
               type="ADDON"
+              addOnComplCheckedItems={selectedAddOnsList}
+              checkedItems={selectedAddOnsList}
               setSelectedAddOnsList={setSelectedAddOnsList}
             />
           </Box>
@@ -222,6 +232,7 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
           <GroupwiseCheckbox
             saveCheckBoxData={saveComplData}
             type="REGULAR"
+            addOnComplCheckedItems={selectedComplList}
             setSelectedAddOnsList={setSelectedComplList}
           />
         </Box>
@@ -234,8 +245,8 @@ const AddNewServiceDialog = ({ open, handleClose, serviceGroup, setRefreshParent
         <Box sx={{ margin: "0 32px 0 56px" }}>
           <AddNewServiceSummary
             getValues={getValues}
-            selectedAddOnsList={selectedAddOnsList}
             selectedComplList={selectedComplList}
+            selectedAddOnsList={selectedAddOnsList}
           />
         </Box>
       )
