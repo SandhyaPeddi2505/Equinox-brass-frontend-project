@@ -28,7 +28,7 @@ const AddNewServiceDialog = ({
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const dispatch = new useDispatch();
+  const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
@@ -42,8 +42,6 @@ const AddNewServiceDialog = ({
   useEffect(() => {
     setValue("complementoryEventTypeIds", selectedComplList);
   }, [selectedComplList.length]);
-
-  useEffect(() => { }, [isAddOn])
 
   const {
     register,
@@ -74,15 +72,6 @@ const AddNewServiceDialog = ({
       complementaryServices: null
     }
   });
-
-  const isEmpty = (obj) => {
-    for (const prop in obj) {
-      if (Object.hasOwn(obj, prop)) {
-        return false;
-      }
-    }
-    return true;
-  };
 
   useEffect(() => {
     clearErrors();
@@ -138,13 +127,6 @@ const AddNewServiceDialog = ({
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: locales[language].SERVICE_CREATED,
-            type: "success"
-          })
-        );
         dispatch(getServiceGroups());
         reset();
         setLoading(false);
@@ -213,11 +195,13 @@ const AddNewServiceDialog = ({
             saveCheckBoxData={saveAddOnsData}
             type={SERVICE_TYPES.ADDONS}
             setSelectedAddOnsList={setSelectedAddOnsList}
+            addOnComplCheckedItems={selectedAddOnsList}
+            checkedItems={selectedAddOnsList}
           />
         </Box>
       </>
     )
-  }
+  };
 
   const step_2 = {
     stepCount: 2,
@@ -231,11 +215,12 @@ const AddNewServiceDialog = ({
         <GroupwiseCheckbox
           saveCheckBoxData={saveComplData}
           type={SERVICE_TYPES.REGULAR}
+          addOnComplCheckedItems={selectedComplList}
           setSelectedAddOnsList={setSelectedComplList}
         />
       </Box>
     )
-  }
+  };
 
   const step_3 = {
     stepCount: 3,
@@ -249,19 +234,27 @@ const AddNewServiceDialog = ({
         />
       </Box>
     )
-  }
+  };
 
   const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["serviceGroupId","name","description","basePrice","preparationTime","duration","cleanUpTime","instructions"]
+    const fieldsToBeValidated = [
+      "serviceGroupId",
+      "name",
+      "description",
+      "basePrice",
+      "preparationTime",
+      "duration",
+      "cleanUpTime",
+      "instructions"
+    ];
     const result = await trigger(fieldsToBeValidated);
-    if(result) {
+    if (result) {
       console.log(currentStep, maxStepsCount);
-      if(currentStep < maxStepsCount) {
-        typeof proceed === "function" && proceed()
-      }
-      else {
+      if (currentStep < maxStepsCount) {
+        typeof proceed === "function" && proceed();
+      } else {
         formRef.current.requestSubmit();
       }
     }

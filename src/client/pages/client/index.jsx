@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { addNewClient, fetchClientList } from "@redux/slices/addNewClient";
-
+import { fetchClientList } from "@redux/slices/addNewClient";
+import { closeSnackBar } from "@redux/slices/global";
 import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
