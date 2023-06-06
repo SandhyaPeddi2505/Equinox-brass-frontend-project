@@ -1,5 +1,3 @@
-import { deleteServiceDetails } from "../src/client/redux/slices/serviceDetails";
-
 export function getServicePath() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
   return process.env.API_ENDPOINT;
