@@ -66,16 +66,16 @@ const AllRoutes = () => {
 
   return (
     <BrowserRouter>
-      <Backdrop open={inProgress !== InteractionStatus.None}>
+      {/* <Backdrop open={inProgress !== InteractionStatus.None}>
         <CircularProgress />
-      </Backdrop>
+      </Backdrop> */}
       <BaseLayout>
         <Suspense
-          fallback={
-            <Backdrop open>
-              <CircularProgress />
-            </Backdrop>
-          }
+          // fallback={
+          //   <Backdrop open>
+          //     <CircularProgress />
+          //   </Backdrop>
+          // }
         >
           <Routes>
             <Route index path={paths.rootPath} element={<Login />} />
