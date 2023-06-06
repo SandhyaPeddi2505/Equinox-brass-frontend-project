@@ -183,13 +183,6 @@ function SimpleDialog(props) {
     dispatch(addNewClient(AddNewClientObj))
       .unwrap()
       .then((resp) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: "Record Added Successfully!",
-            type: "success"
-          })
-        );
         setOpenSuccessDialog(true);
         handleClose();
       })
@@ -512,7 +505,6 @@ function SimpleDialog(props) {
                       name="alternatePhone"
                       control={control}
                       rules={{
-                        required: locales[language].ALTERNATEPHONENUMBER,
                         pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                       }}
                       defaultValue=""
@@ -573,7 +565,6 @@ function SimpleDialog(props) {
                       name="alternateEmail"
                       control={control}
                       rules={{
-                        required: locales[language].ALTERNETEMAIL,
                         pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
                       }}
                       defaultValue=""
