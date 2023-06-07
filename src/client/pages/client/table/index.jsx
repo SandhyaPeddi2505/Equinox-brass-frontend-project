@@ -14,6 +14,9 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
+import { TIME_FORMAT } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -26,10 +29,24 @@ function Row(props) {
           {row.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.startDate}
+          {row.startDate ? (
+            <>
+              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+            </>
+          ) : (
+            "--"
+          )}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.endDate}
+          {row.validTill ? (
+            <>
+              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+            </>
+          ) : (
+            "--"
+          )}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}

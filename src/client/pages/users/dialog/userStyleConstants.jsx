@@ -29,8 +29,14 @@ const UserStyles = () => {
   const locationHeader = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
-    marginLeft: "22px",
     marginTop: "12px",
+    marginBottom: "12px",
+    marginLeft: "22px"
+  };
+  const locationHeaderAdd = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    marginTop: "28px",
     marginBottom: "12px"
   };
   const locationDetailTitle = {
@@ -72,20 +78,24 @@ const UserStyles = () => {
     borderWidth: "1px",
     width: "100%",
     textTransform: "Capitalize",
-    marginTop: "40px",
+    marginTop: "120px",
+
     padding: "8px 12px"
   };
 
   const userDialogPaper = {
     padding: "24px",
-    height: "100%",
+    paddingBottom: "0px",
+
+    maxHeight: "100vh",
+    overflowY: "auto",
     backgroundColor
   };
 
   const locationsMetaData = {
     display: "flex",
     marginBottom: "12px",
-    justifyContent: "space-between"
+    justifyContent: "normal"
   };
 
   const userDetailsHeader = {
@@ -206,14 +216,30 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
-  const locationListPaper = { height: "100%", maxHeight: "100vh", backgroundColor };
+  const locationListPaper = { maxHeight: "100vh", overflowY: "auto", backgroundColor };
   const checkBoxStyleLocation = {
     color: "#D0D1D6",
+    paddingTop: "0px !important",
     "&.Mui-checked": {
       color: "#D0D1D6"
+    },
+    ".MuiTouchRipple-root": {
+      paddingTop: "0px !important"
     }
   };
+  const userLocationList = {
+    bgcolor: (theme) => theme.palette.background.default,
+    paddingTop: "0px",
+    paddingBottom: "0px"
+  };
+  const userAddress = {
+    marginLeft: "50px",
+    fontWeight: "500",
+    fontSize: "13px",
+    color: (theme) => theme.palette.info.greyText
+  };
   return {
+    locationHeaderAdd,
     locationHeader,
     locationDetailTitle,
     checkBoxStyleLocation,
@@ -253,7 +279,9 @@ const UserStyles = () => {
     addLocationTitle,
     addLocationTextfield,
     locationList,
-    locationListPaper
+    locationListPaper,
+    userLocationList,
+    userAddress
   };
 };
 

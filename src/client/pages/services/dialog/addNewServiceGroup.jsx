@@ -61,7 +61,6 @@ export default function ServiceGroupDialog(props) {
     setImgValue(undefined);
     setIconName(undefined);
     setMessage(false);
-    setRefreshServiceGroup((state) => !state);
   };
 
   const iconSelectMessage = () => {
@@ -101,6 +100,7 @@ export default function ServiceGroupDialog(props) {
         reset();
         setImgValue(undefined);
         setLoading(false);
+        setRefreshServiceGroup((state) => !state);
         handleClose();
       })
       .catch((err) => {

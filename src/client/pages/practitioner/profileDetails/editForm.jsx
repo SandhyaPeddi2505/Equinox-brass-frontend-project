@@ -9,7 +9,8 @@ import MenuItem from "@mui/material/MenuItem";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
-import { updateTechnicianDetails } from "@redux/slices/technicianSlice";
+import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
+import { getCachedUser } from "@config/msal-auth.js";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -71,10 +72,10 @@ const details = (props) => {
       createdOn: technicianDetails?.createdOn,
       modifiedOn: technicianDetails?.modifiedOn,
       createdBy: technicianDetails?.createdBy,
-      modifiedBy: technicianDetails?.modifiedBy
+      modifiedBy: getCachedUser().username
     };
 
-    dispatch(updateTechnicianDetails(payload))
+    dispatch(updateTechnicianDetailsData(payload))
       .unwrap()
       .then((response) => {
         props.handleEdit();

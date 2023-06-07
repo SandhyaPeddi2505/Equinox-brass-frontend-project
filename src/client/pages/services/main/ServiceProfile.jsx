@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Typography, Grid, TextField, FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import { experimentalStyled as styled } from "@mui/material/styles";
-import { useForm, Controller } from "react-hook-form";
-import { updateServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
 import ServiceStyles from "./ServicesStyleConstants";
-import { getCachedUser } from "@config/msal-auth.js";
 import TextFieldInput from "@components/textField";
+import { getCachedUser } from "@config/msal-auth.js";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { experimentalStyled as styled } from "@mui/material/styles";
 
 const ServiceProfile = ({
   Profile,
@@ -24,7 +24,7 @@ const ServiceProfile = ({
   const { language } = globalReducer;
 
   const [groupId, setGroupId] = useState(selectedGroupId);
-  const [selectedServiceType, setSelectedServiceType] = useState();
+  const [eventServiceType, setEventServiceType] = useState(Profile?.eventServiceType);
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
@@ -34,7 +34,7 @@ const ServiceProfile = ({
       setGroupId(selectedGroupId);
     }
 
-    setSelectedServiceType(ServiceType?.toUpperCase());
+    setEventServiceType(ServiceType?.toUpperCase());
 
     if (Profile?.isPricingByLocation !== undefined) setSelectedPricingByLoc(Profile?.isPricingByLocation);
   }, [selectedGroupId, ServiceType, Profile]);
@@ -46,8 +46,12 @@ const ServiceProfile = ({
       description: Profile?.description,
       isActive: true,
       orgClientId: Profile?.orgClientId,
-      eventServiceType: selectedServiceType,
-
+      eventServiceType: Profile?.eventServiceType,
+      displayName: Profile?.displayName,
+      maxClient: Profile?.maxClient,
+      minClient: Profile?.minClient,
+      createdBy: Profile?.createdBy,
+      modifiedBy: getCachedUser().username,
       basePrice: Profile?.basePrice,
       eventCode: Profile?.eventCode,
       duration: Profile?.duration,
@@ -69,12 +73,17 @@ const ServiceProfile = ({
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
+    obj.basePrice = parseInt(obj.basePrice);
+    obj.prepTime = parseInt(obj.prepTime);
     obj.isPricingByLocation = selectedPricingByLoc;
-    
-    EditModeAttr.listFn(true);
-    console.log("🖖 ~ file: ServiceProfile.jsx:73 ~ onSubmit ~ obj:", obj);
-// return;
-    
+    obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
+    obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
+    obj.eventServiceType = eventServiceType;
+    // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
+    if (ServiceType !== obj.eventServiceType) {
+      obj.addOnEventTypeIds = [];
+      obj.complementoryEventTypeIds = [];
+    }
 
     setLoading(true);
     dispatch(updateServiceDetails(obj))
@@ -90,6 +99,7 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
+        EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       })
       .catch((err) => {
         dispatch(
@@ -102,6 +112,7 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
+        EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       });
   };
 
@@ -121,7 +132,7 @@ const ServiceProfile = ({
             <Select
               labelId="serviceGroupId-helper-label"
               value={selectedPricingByLoc}
-              label={locales[language].SERVICE_TYPE}
+              label={locales[language].PRICING_BY_LOCATION}
               onChange={(e) => {
                 setSelectedPricingByLoc(e.target.value);
               }}
@@ -158,11 +169,9 @@ const ServiceProfile = ({
             <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
             <Select
               labelId="serviceGroupId-helper-label"
-              value={selectedServiceType}
+              value={eventServiceType}
               label={locales[language].SERVICE_CODE}
-              onChange={(e) => {
-                setSelectedServiceType(e.target.value);
-              }}
+              onChange={(e) => setEventServiceType(e.target.value)}
             >
               <MenuItem value={0}>
                 <em>None</em>
@@ -343,7 +352,9 @@ const ServiceProfile = ({
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.basePrice || "NA"}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>
+                    {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
+                  </Typography>
                 </Item>
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>

@@ -21,21 +21,28 @@ import { locales } from "@translations";
 import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
-function ServicesList({ servicesListData, openAddNewService, setSelectedService, selectedService, selectedGroupId }) {
-
-
+function ServicesList({
+  servicesListData,
+  openAddNewService,
+  setSelectedService,
+  selectedService,
+  selectedGroupId,
+  updatedServiceData,
+  setRefreshServiceGroup,
+  newlyAddedServiceId
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
   const [searchService, setSearchService] = useState("");
 
   useEffect(() => {
-    setSearchService("")
-    setServiceAutoCompleteList(servicesListData)
-  }, [selectedGroupId])
+    setSearchService("");
+    setServiceAutoCompleteList(servicesListData);
+  }, [selectedGroupId]);
 
   const handleChange = (prop) => (event) => {
-    setSearchService(event?.target?.value)
+    setSearchService(event?.target?.value);
     const filteredServiceList = servicesListData?.filter(({ serviceName }) => {
       return serviceName?.toLowerCase()?.includes(event?.target?.value?.toLowerCase());
     });
@@ -44,8 +51,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
+    setRefreshServiceGroup(false);
     return () => {
-      setServiceAutoCompleteList([])
+      setServiceAutoCompleteList([]);
     };
   }, []);
 
@@ -55,7 +63,9 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
         <List>
           <Box sx={ServiceStyles().listHeaderBox}>
             <Typography sx={ServiceStyles().listHeaderTypograph}>{locales[language].SERVICES}</Typography>
-            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>{(serviceAutoCompleteList || servicesListData)?.length || "0"}</Typography>
+            <Typography sx={ServiceStyles().serviceListHeaderCountBadge}>
+              {(serviceAutoCompleteList || servicesListData)?.length || "0"}
+            </Typography>
           </Box>
           <Box sx={ServiceStyles().listItemParentBox}>
             <TextField
@@ -73,8 +83,12 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
           {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
             <ListItem
               sx={
-                selectedService?.serviceId === service.serviceId ||
-                (selectedService?.serviceId === undefined && index === 0)
+                newlyAddedServiceId > 0
+                  ? newlyAddedServiceId === service.serviceId
+                    ? ServiceStyles().selectedServiceListItemButton
+                    : ServiceStyles().serviceListItem
+                  : selectedService?.serviceId === service.serviceId ||
+                    (selectedService?.serviceId === undefined && index === 0)
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }
@@ -88,7 +102,7 @@ function ServicesList({ servicesListData, openAddNewService, setSelectedService,
                 disableFocusRipple
                 sx={ServiceStyles().listItemButton}
               >
-                {service.serviceName}{" "}
+                {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
               </ListItemButton>
             </ListItem>
           ))}

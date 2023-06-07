@@ -171,8 +171,8 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
               color="primary"
               variant="dot"
               anchorOrigin={{
-                vertical: "center",
-                horizontal: "center"
+                vertical: "middle",
+                horizontal: "right"
               }}
               sx={{ marginRight: "12px" }}
             ></Badge>

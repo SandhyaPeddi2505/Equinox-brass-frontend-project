@@ -17,6 +17,7 @@ import UserHeaderInfo from "./userHeaderInfo";
 
 const EditUserForms = React.lazy(() => import("./../forms/editUserForm"));
 const EditUser = (props) => {
+  const { data } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [completedStep, setCompletedStep] = React.useState(0);
@@ -27,6 +28,8 @@ const EditUser = (props) => {
   const [isLoading, setLoading] = React.useState(false);
   const handleDelete = () => {};
   const handleClose = () => {
+    reset();
+    setCurrentStep(0);
     props.onClose();
   };
   const getUser = () => {
@@ -48,20 +51,20 @@ const EditUser = (props) => {
     formState: { errors }
   } = useForm({
     defaultValues: {
-      firstName: props?.data?.firstName,
-      lastName: props?.data?.lastName,
-      employeeId: props?.data?.externalId,
-      email: props?.data?.email,
-      mobileNo: props?.data?.mobileNo,
-      gender: props?.data?.gender
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      employeeId: data?.externalId,
+      email: data?.email,
+      mobileNo: data?.phoneNumber,
+      gender: data?.gender
     },
     values: {
-      firstName: props?.data?.firstName,
-      lastName: props?.data?.lastName,
-      employeeId: props?.data?.externalId,
-      email: props?.data?.email,
-      mobileNo: props?.data?.mobileNo,
-      gender: props?.data?.gender
+      firstName: data?.firstName,
+      lastName: data?.lastName,
+      employeeId: data?.externalId,
+      email: data?.email,
+      mobileNo: data?.phoneNumber,
+      gender: data?.gender
     }
   });
   const onError = () => {};
@@ -74,7 +77,7 @@ const EditUser = (props) => {
       lastName: data?.lastName,
       mobileNo: data?.mobileNo,
       gender: data?.gender,
-      userId: props?.data?.userId
+      userId: data?.userId
     };
     setUserData(payload);
     props.getUsersList();
@@ -137,6 +140,7 @@ const EditUser = (props) => {
             assignedLocations={getUser() || []}
             getUsersList={props.getUsersList}
             userData={userData}
+            userVals={getUser()}
             module="editUser"
             handleClose={handleClose}
             back={back}

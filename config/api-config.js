@@ -3,8 +3,24 @@ export function getServicePath() {
   return process.env.API_ENDPOINT;
 }
 
+// Client side API switching:
+// const { location: { origin } } = window;
+// export const isLocalhost = origin.indexOf('localhost') > -1;
+// const isQA = origin.indexOf('qa-') > -1 || origin.indexOf('int-') > -1 || origin.indexOf('test-') > -1;
+// const isStag = origin.indexOf('stag-') > -1;
+// export const isProd = !isQA && !isStag && !isLocalhost;
+
 export function getApiBaseEndPoint() {
   // #TODO: Handle ENV switching (QA, STAG, PROD)
+  // if (isQA) {
+  //   return process.env.API_BASE_ENDPOINT;
+  // } else if (isStag) {
+  //   return process.env.API_STAG_BASE_ENDPOINT;
+  // } else if (isProd) {
+  //   return process.env.API_PROD_BASE_ENDPOINT;
+  // } else {
+  //   return process.env.API_BASE_ENDPOINT;
+  // }
   return process.env.API_BASE_ENDPOINT;
 }
 
@@ -308,6 +324,10 @@ export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+
+  deleteServiceDetails: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   }
 };
 
@@ -320,6 +340,9 @@ export const TECHNICIANS = {
   },
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
+  },
+  updateTechnicianData: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
   },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
@@ -336,8 +359,8 @@ export const CLIENT_HISTORY = {
 };
 
 export const SERVICE_PACKAGE = {
-  getServicePackage: () => {
-    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  getServicePackage: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-packages/getAll/${data}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS
