@@ -383,3 +383,15 @@ export const CLIENT = {
   deletePreferences: (data) =>
     `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${data.locationId}/${data.clientId}`
 };
+
+// CLIENT NOTES PAGE WITH TABS
+export const NOTES = {
+  
+  getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getSharingOption`,
+  getNoteType: () =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getNoteType`,
+  getNotesByClientId: (client_id) => `${BASE_URI_LOCAL_TEST}client-manager-service/client-notes-service/notes/${client_id})`,
+
+  createNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes`,
+  updateNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes`,
+  deleteNote: (note_id) =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${note_id}`
+};
