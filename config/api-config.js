@@ -324,6 +324,10 @@ export const SERVICEDETAILS = {
   getServiceDetails: (data) => {
     if (data) return `${BASE_URI_LOCAL_TEST}/serviceDetails/?name_like=${data}`;
     else return `${BASE_URI_LOCAL_TEST}/serviceDetails`;
+  },
+
+  deleteServiceDetails: (id) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/${id}`;
   }
 };
 
@@ -336,6 +340,9 @@ export const TECHNICIANS = {
   },
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
+  },
+  updateTechnicianData: (id) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
   },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
@@ -352,8 +359,8 @@ export const CLIENT_HISTORY = {
 };
 
 export const SERVICE_PACKAGE = {
-  getServicePackage: () => {
-    return `${BASE_URI_LOCAL_TEST}/servicePackages`;
+  getServicePackage: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-packages/getAll/${data}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS

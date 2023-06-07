@@ -13,8 +13,8 @@ module.exports = {
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /[0](\d{9})|([0](\d{2})( |-|)((\d{3}))( |-|)(\d{4}))|[0](\d{2})( |-|)(\d{7})|(\+|00|09)(\d{2}|\d{3})( |-|)(\d{2})( |-|)((\d{3}))( |-|)(\d{4})/,
-    ALTERPHONE_NUMBER: /^([+]\d{2}[ ])?\d{10}$/
+    /^\d{0,16}$/,
+    ALTERPHONE_NUMBER: /^\d{0,16}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -61,6 +61,25 @@ module.exports = {
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }
   ],
+  TaxGroup: [
+    {
+      "id": 1,
+      "name": "CA Tax"
+    },
+    {
+      "id": 2,
+      "name": "DC TAX"
+    },
+    {
+      "id": 3,
+      "name": "No Tax"
+    },
+    {
+      "id": 4,
+      "name": "NY Sales Tax"
+
+    }
+  ],
   sampleCrudRoutes: {
     root: "/sample-crud/",
     mainPage: "/sample-crud/main-list",
@@ -92,7 +111,8 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
-    YEAR_DATE_FORMAT: "YYYY-MM-DD"
+    YEAR_DATE_FORMAT: "YYYY-MM-DD",
+    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

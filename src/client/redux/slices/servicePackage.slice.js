@@ -51,8 +51,6 @@ export const servicePackgeDetails = createSlice({
 
 export const getServicePackageGroups = createAsyncThunk("getServicePackages", (data) => {
   return apiCall({ url: SERVICE_PACKAGE.getServicePackage(data), method: "GET", data }).then((response) => {
-    console.log("✅ response  from api   ", response);
-
     return response;
   });
 });
