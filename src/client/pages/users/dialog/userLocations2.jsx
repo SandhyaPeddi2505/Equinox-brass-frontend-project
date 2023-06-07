@@ -391,7 +391,7 @@ const userLocations2 = (props) => {
   };
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
-      <Grid container spacing={2}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>

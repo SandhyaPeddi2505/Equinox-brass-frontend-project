@@ -200,7 +200,10 @@ function SimpleDialog(props) {
   return (
     <>
       <Dialog fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          style={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
+        >
           <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
             <Box sx={ClientStyles().dialogTitle}>
               <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>

@@ -7,7 +7,7 @@ import ServiceGroup from "./main/serviceGroup";
 import ServicesList from "./main/ServicesList";
 import ServiceMeta from "./main/ServiceMeta";
 import AddNewServiceDialog from "./dialog/addNewService";
-import serciceManagerStyle from "./ServicesStyleConstants";
+import serviceManagerStyle from "./ServicesStyleConstants";
 import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -180,7 +180,7 @@ const Services = (props) => {
         />
       )}
       {serviceGroup && serviceGroup.data?.length ? (
-        <Box sx={serciceManagerStyle().serviceManagerMidSection}>
+        <Box sx={serviceManagerStyle().serviceManagerMidSection}>
           <ServicesList
             key={refreshKey}
             servicesListData={getAllServicesByGroupId(selectedGroupId)}
@@ -221,19 +221,19 @@ const Services = (props) => {
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <CheckCircleIcon sx={{ color: "#5DCFB3", fontSize: 60 }}></CheckCircleIcon>
             </Grid>
-            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <h2>{locales[language].AWESOME}</h2>
             </Grid>
-            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <h3>{locales[language].SERVICE_CREATED}</h3>
             </Grid>
-            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <h4>{newRecordDetails?.displayName}</h4>
             </Grid>
-            <Grid item xs={12} sx={serciceManagerStyle().centerAlign}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <h4>
                 {newRecordDetails?.addOnEventTypeIds?.length > 0
                   ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + " " + locales[language].ADDONS} `
