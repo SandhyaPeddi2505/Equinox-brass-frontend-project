@@ -31,7 +31,7 @@ import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-
+import "../../practitioner/index.scss";
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -311,13 +311,14 @@ const PractitionerEdit = () => {
                   </Box>
                   <TabPanel value={tab} index={0}>
                     <PractitionerServices
+                      sx={{ padding: "0" }}
                       technicianDetails={technicianDetails}
                       selectedLocation={selectedLocation}
                       getTechniciansData={getTechniciansData}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity locationId={selectedLocation} employeeId={employeeId} />
+                    <StandardAvaliablity sx={{ padding: "0" }} locationId={selectedLocation} employeeId={employeeId} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}
