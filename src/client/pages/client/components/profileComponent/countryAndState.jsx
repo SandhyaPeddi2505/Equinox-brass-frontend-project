@@ -13,11 +13,11 @@ function countryAndState(props) {
   const [selectedState, setSelectedState] = useState(null);
   const { control, errors } = props;
   const localData = JSON.parse(localStorage.getItem("app_meta"));
-  const countries = localData.data;
+  const countries = localData?.data;
   const getStateAndCities = () => {
     const data = {};
     const country =
-      localData.data &&
+    countries &&
       Object.values(countries).filter((c) => {
         if (c.id === personalDetails.countryId) {
           return c;
