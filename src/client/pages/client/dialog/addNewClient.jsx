@@ -47,7 +47,7 @@ function SimpleDialog(props) {
   const [listCities, setListCities] = useState("");
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
-  const [citiesId, setcitiesId] = useState("");
+  const [cityId, setcitiesId] = useState("");
   const [location, setLocation] = useState();
   const [alterEmail, setAlterEmail] = useState("");
   const [email, setEmail] = useState("");
@@ -168,7 +168,7 @@ function SimpleDialog(props) {
       defaultLocation: location,
       birthDate: data.birthDate,
       addressLine1: data.Address,
-      citiesId,
+      cityId,
       countryId,
       stateId,
       zip: data.Zip,
@@ -443,7 +443,7 @@ function SimpleDialog(props) {
                     )}
                   />
                   <Box sx={ClientStyles().errorMessage}>
-                    {!citiesId && addClicked ? locales[language].CITYREQUIRED : ""}
+                    {!cityId && addClicked ? locales[language].CITYREQUIRED : ""}
                   </Box>
                 </Grid>
                 <Grid item lg={3}>
