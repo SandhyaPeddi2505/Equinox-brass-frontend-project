@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { DATE_CONFIG } from "@config/app-config";
 import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
@@ -32,6 +33,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
   const [isOpen, setOpen] = useState(false);
+  const [workingHoursId, setWorkingHoursId] = useState("");
   const [isUpdateOpen, setUpdateOpen] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
@@ -67,13 +69,16 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   }, []);
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    const currentLocationDetails = find(standardAvaliabilityRecords, { locationId });
-    const locationName = currentLocationDetails.locationName;
-    const scheduledData = map(currentLocationDetails.availability, (availability, key) => {
-      const availabilityDate = availability.date;
+    // console.log("Locatio ID", standardAvaliabilityRecords);
+    const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
+    setWorkingHoursId(currentLocationDetails.id);
+
+    const locationName = currentLocationDetails.locationName ? currentLocationDetails.locationName : "";
+    const scheduledData = map(currentLocationDetails.avalabilities, (availability, key) => {
+      const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
       return map(availability.timeSlots, (timeSlots, key) => {
-        const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-        const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+        const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+        const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
         return {
           id: 0,
           title: locationName,
@@ -87,14 +92,16 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
-    const scheduledData = map(standardAvaliabilityRecords, (record, key) => {
-      const locationName = record.locationName;
+    // console.log("Standard Availability Records ---", standardAvaliabilityRecords);
+    const scheduledData = map(standardAvaliabilityRecords.empWorkingHours, (record, key) => {
+      const locationName = record.locationName ? record.locationName : ""; // temporary purpose
       const locationId = record.locationId;
-      return map(record.availability, (availability, key) => {
-        const availabilityDate = availability.date;
+      setWorkingHoursId(record.id);
+      return map(record.avalabilities, (availability, key) => {
+        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);;
         return map(availability.timeSlots, (timeSlots, key) => {
-          const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-          const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+          const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
           return {
             id: 0,
             title: locationName,
@@ -233,7 +240,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       style
     };
   };
-
+  // console.log(eventDetails, "Event Details");
   return (
     <>
       <Box
@@ -329,12 +336,14 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         locationId={selectedLocationId}
         employeeId={employeeId}
         selectedDay={selectedDay}
+        locationName={locationName}
       />
       <UpdateAvailabilityDialog
         isOpen={isUpdateOpen}
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
+        workingHoursId={workingHoursId}
         employeeId={employeeId}
         slotStartTime={startTime}
         slotEndTime={endTime}

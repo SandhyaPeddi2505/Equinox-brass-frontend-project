@@ -192,13 +192,13 @@ export const STANDARDAVAILABILITY = {
     else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
   },
   create: () => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
   update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
-  delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
+  delete: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standard?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
   }
 };
 
