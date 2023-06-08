@@ -52,7 +52,7 @@ export default function profile() {
       dispatch(masterList())
         .unwrap()
         .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
         .catch((err) => {
           dispatch(
