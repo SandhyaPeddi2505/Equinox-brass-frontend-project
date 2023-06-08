@@ -25,7 +25,7 @@ const AddNewServiceDialog = ({
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
   setNewRecordDetails,
-  isAddOn, 
+  isAddOn,
   setIsAddOn
 }) => {
   const formRef = useRef();
@@ -37,16 +37,22 @@ const AddNewServiceDialog = ({
   const [selectedComplList, setSelectedComplList] = useState([]);
   const [currentStep, setCurrentStep] = useState(1);
   const [groupId, setGroupId] = useState(0);
-  const [groupName, setGroupName] = useState("")
+  const [groupName, setGroupName] = useState("");
 
   useEffect(() => {
-    setIsAddOn(isAddOn)
-    setSelectedAddOnsList([])
-    setSelectedComplList([])
-    setGroupName("")
-    setGroupId(0)
-  }, [])
-  
+    setIsAddOn(isAddOn);
+    setSelectedAddOnsList([]);
+    setSelectedComplList([]);
+    setGroupName("");
+    setGroupId(0);
+  }, []);
+
+  // WHEN ADD ON SERVICES CHECKBOX SELECTED, REMOVE ALL CURRENTLY SELECTED ADD/COMPL SERVICES IDS
+  useEffect(() => {
+    setSelectedAddOnsList([]);
+    setSelectedComplList([]);
+  }, [isAddOn]);
+
   useEffect(() => {
     setValue("addOnEventTypeIds", selectedAddOnsList);
   }, [selectedAddOnsList.length]);
@@ -145,8 +151,8 @@ const AddNewServiceDialog = ({
         setRefreshParent(true);
         handleClose();
         setRecodeAddedSuccessfully(true);
-        setGroupId(0)
-        setGroupName("")
+        setGroupId(0);
+        setGroupName("");
       })
       .catch((err) => {
         dispatch(
@@ -179,10 +185,9 @@ const AddNewServiceDialog = ({
   };
 
   useEffect(() => {
-    const selecttedGroup = _find(serviceGroup, {serviceGroupId : groupId})
-    setGroupName(selecttedGroup?.serviceGroupName)
-  }, [groupId])
-  
+    const selecttedGroup = _find(serviceGroup, { serviceGroupId: groupId });
+    setGroupName(selecttedGroup?.serviceGroupName);
+  }, [groupId]);
 
   const step_0 = {
     stepCount: 0,
@@ -255,7 +260,6 @@ const AddNewServiceDialog = ({
           selectedComplList={selectedComplList}
           isAddOn={isAddOn}
           groupName={groupName}
-          
         />
       </Box>
     )
