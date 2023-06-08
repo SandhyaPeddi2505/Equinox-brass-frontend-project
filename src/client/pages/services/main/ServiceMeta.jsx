@@ -11,7 +11,8 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
+
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
@@ -94,6 +95,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -134,6 +137,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
