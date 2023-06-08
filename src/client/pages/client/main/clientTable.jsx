@@ -72,7 +72,7 @@ const ClientTable = (props) => {
     },
     {
       field: "lastVisited",
-      headerName: locales[language].LAST_VISITED,
+      headerName: locales[language].LAST_VISIT,
       headerAlign: "left",
       minWidth: 250,
       flex: 1,
@@ -172,7 +172,7 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/:${row.row.clientId}`);
+    navigate(`/client/details/${row.row.clientId}`);
   };
 
   const navigate = useNavigate();
@@ -278,7 +278,7 @@ const ClientTable = (props) => {
     <>
       <TextField
         size="small"
-        sx={{ mb: 2, ml: 5, width: "299px" }}
+        sx={{ mb: 2, width: "299px" }}
         label={locales[language].SEARCH_CLIENT}
         onChange={searchValue}
         InputProps={{
@@ -297,7 +297,7 @@ const ClientTable = (props) => {
             loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
             rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}
             paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api

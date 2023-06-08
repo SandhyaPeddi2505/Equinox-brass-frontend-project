@@ -1,7 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 
-import { Autocomplete, Typography, TextField, Box, Button } from "@mui/material";
+import {
+  Autocomplete,
+  Typography,
+  TextField,
+  Box,
+  Divider,
+  Paper,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup
+} from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
@@ -29,7 +41,7 @@ const SelectLocation = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>Select Location</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>Please select location to continue</Typography>
         <Autocomplete
@@ -56,6 +68,75 @@ const SelectLocation = ({
           )}
           renderInput={(params) => <TextField {...params} size="small" label="Search Location" />}
         />
+        <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
+          <FormControl sx={AppointmentStyles().widthFull}>
+            <RadioGroup
+              aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="female"
+              name="radio-buttons-group"
+            >
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
+                <FormControlLabel
+                  value="female"
+                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                  label="Dallas Market Place"
+                />
+                <Typography sx={AppointmentStyles().locationRadioInfo}>Default Location</Typography>
+              </Box>
+            </RadioGroup>
+          </FormControl>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
+            <RadioGroup
+              aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="female"
+              name="radio-buttons-group"
+            >
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
+                <FormControlLabel
+                  value="male"
+                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                  label="Bond Street"
+                />
+                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
+              </Box>
+            </RadioGroup>
+          </FormControl>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
+            <RadioGroup
+              aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="female"
+              name="radio-buttons-group"
+            >
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
+                <FormControlLabel
+                  value="other"
+                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                  label="Princeton"
+                />
+                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
+              </Box>
+            </RadioGroup>
+          </FormControl>
+          <Divider sx={AppointmentStyles().dividerStyle} />
+          <FormControl sx={AppointmentStyles().widthFull}>
+            <RadioGroup
+              aria-labelledby="demo-radio-buttons-group-label"
+              defaultValue="female"
+              name="radio-buttons-group"
+            >
+              <Box sx={AppointmentStyles().flexSpaceBetween}>
+                <FormControlLabel
+                  value="other"
+                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                  label="Other"
+                />
+                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
+              </Box>
+            </RadioGroup>
+          </FormControl>
+        </Paper>
       </Box>
     </>
   );

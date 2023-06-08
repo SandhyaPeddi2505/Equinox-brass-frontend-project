@@ -8,7 +8,8 @@ const ServiceStyles = () => {
     backgroundColor,
     height: "100%",
     maxHeight: "100vh",
-    overflowY: "auto"
+    overflowY: "auto",
+    borderRadius: "8px"
   };
   const profileTitle = {
     fontWeight: "400",
@@ -22,12 +23,7 @@ const ServiceStyles = () => {
   };
   const parentBoxList = {
     width: "30%",
-    marginRight: "24px"
-  };
-
-  const parentBoxMeta = {
-    width: "70%",
-    marginRight: "24px"
+    marginRight: "32px"
   };
 
   const listItemParentBox = {
@@ -122,6 +118,17 @@ const ServiceStyles = () => {
     color: "#44455D",
     marginBottom: "8px"
   };
+  const serviceSummaryLabel = {
+    fontWeight: "700",
+    fontSize: "13px",
+    marginTop: "6px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const serviceSummaryLabelInfo = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
   const errorMessage = {
     color: (theme) => theme.palette.error.main,
     fontWight: "400",
@@ -139,13 +146,14 @@ const ServiceStyles = () => {
     listItemButton,
     addServiceButton,
     parentBoxList,
-    parentBoxMeta,
     selectedServiceListItemButton,
     tabStyle,
     serviceGroupTab,
     profileTitle,
     profileContent,
     listHeaderBox,
+    serviceSummaryLabel,
+    serviceSummaryLabelInfo,
     errorMessage
   };
 };

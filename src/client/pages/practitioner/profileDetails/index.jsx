@@ -31,7 +31,7 @@ import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-
+import "../../practitioner/index.scss";
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -164,12 +164,22 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return (
     <>
-      <Grid container spacing={3}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
-          <Box sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}>
-            <Box sx={{ display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" }}>
-              <List>
-                <ListItem sx={{ paddingLeft: "0px" }} onClick={openEmployeeDetails}>
+          <Box
+            sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
+            onClick={openEmployeeDetails}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: "0.5rem",
+                margin: "7px 18px"
+              }}
+            >
+              <List sx={{ pt: "0px" }}>
+                <ListItem sx={{ paddingLeft: "0px" }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>
@@ -179,8 +189,8 @@ const PractitionerEdit = () => {
                       </Avatar>
                     )}
                   </ListItemAvatar>
-                  <Box sx={{ marginLeft: "5px" }}>
-                    <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: "default" }}>{`${
+                  <Box sx={{ marginLeft: "5px", paddingTop: "12px" }}>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
                       technicianDetails?.firstName || "--"
                     } ${technicianDetails?.lastName || "--"}`}</Typography>
 
@@ -203,7 +213,6 @@ const PractitionerEdit = () => {
               </Box>
 
               <Box sx={styleData.textfieldBox}>
-                <Typography sx={styleData.listTypography}>Add New Location</Typography>
                 <TextField
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}
@@ -302,13 +311,14 @@ const PractitionerEdit = () => {
                   </Box>
                   <TabPanel value={tab} index={0}>
                     <PractitionerServices
+                      sx={{ padding: "0" }}
                       technicianDetails={technicianDetails}
                       selectedLocation={selectedLocation}
                       getTechniciansData={getTechniciansData}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity locationId={selectedLocation} employeeId={employeeId} />
+                    <StandardAvaliablity sx={{ padding: "0" }} locationId={selectedLocation} employeeId={employeeId} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

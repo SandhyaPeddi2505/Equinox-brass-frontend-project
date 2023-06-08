@@ -108,7 +108,11 @@ export default function UserEditDialog(props) {
                 <Grid item lg={4}>
                   <Paper
                     variant="outlined"
-                    sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, height: "100%" }}
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.primary.contrastText,
+                      height: "100%",
+                      borderRadius: "8px"
+                    }}
                   >
                     <List>
                       <Typography
@@ -187,7 +191,8 @@ export default function UserEditDialog(props) {
                     sx={{
                       padding: "24px",
                       height: "100%",
-                      backgroundColor: (theme) => theme.palette.primary.contrastText
+                      backgroundColor: (theme) => theme.palette.primary.contrastText,
+                      borderRadius: "8px"
                     }}
                   >
                     <TextField

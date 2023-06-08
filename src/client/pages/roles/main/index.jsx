@@ -155,6 +155,19 @@ const Roles = () => {
     const userId = getCachedUser().username;
     const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : rolesData[0].roleId;
     setLoading(true);
+
+    if (selectedPermissions.length === 0) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].TO_CREATE_ATLEAST_ONE_PERMISSION,
+          type: "error"
+        })
+      );
+      setLoading(false);
+      return;
+    }
+
     const accessIds = selectedPermissions.map(({ key: accessId, value: accessName }) => ({
       accessId,
       accessName,
@@ -230,7 +243,7 @@ const Roles = () => {
 
   return (
     <>
-      <Grid container spacing={3}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
@@ -399,6 +412,7 @@ const Roles = () => {
         onClose={handleClickClose}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDelete(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

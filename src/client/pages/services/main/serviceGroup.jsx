@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
-import { useSelector, useDispatch } from "react-redux";
+import { Box, Button, Typography, Tab } from "@mui/material";
+import { useSelector } from "react-redux";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
 import Icons from "@assets/images/icons";
 import { get, find as _find } from "lodash";
 import { locales } from "@translations";
@@ -12,11 +11,10 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo, getSelectedGroupName } = props;
+  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo, getSelectedGroupName, setSelectedGroupId, selectedGroupId } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
-  const [selectedGroupId, setSelectedGroupId] = useState();
   const [name, setGrpName] = useState({});
 
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -34,6 +32,10 @@ function ServiceGroup(props) {
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
   }, []);
+
+  useEffect(() => {
+    !selectedGroupId && setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
+  }, [selectedGroupId])
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -137,6 +139,7 @@ function ServiceGroup(props) {
         seteditopen={setEditOpen}
         editdata={editData}
         setRefreshServiceGroup={setRefreshServiceGroup}
+        setSelectedGroupId={setSelectedGroupId}
       ></EditServiceGroupDialog>
     </>
   );

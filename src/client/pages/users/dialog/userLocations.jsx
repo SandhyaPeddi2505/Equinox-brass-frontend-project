@@ -1,3 +1,5 @@
+import "./detailsDialog.scss";
+
 import {
   Box,
   Button,
@@ -11,26 +13,26 @@ import {
   TextField,
   Typography
 } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
+import { getRoles, setRoles } from "@redux/slices/usersRoles.slice";
+import { getRolesLocation, setLocation, updateUser, userList } from "@redux/slices/users.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { useForm, Controller } from "react-hook-form";
 
 import Autocomplete from "@mui/material/Autocomplete";
+import FormControl from "@mui/material/FormControl";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select from "@mui/material/Select";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { REDUX_KEYS } from "@config/app-config";
-import { updateUser, userList, getRolesLocation, setLocation } from "@redux/slices/users.slice";
-import { locationsList } from "@redux/slices/locations.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-// import SelectUnselectText from "../../../components/selectUnselectChips";
+import Select from "@mui/material/Select";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import "./detailsDialog.scss";
-import { getRoles, setRoles } from "@redux/slices/usersRoles.slice";
+import { locales } from "@translations";
+import { locationsList } from "@redux/slices/locations.slice";
+import { showSnackBar } from "@redux/slices/global";
+
+// import SelectUnselectText from "../../../components/selectUnselectChips";
 
 const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onClose, addNewUser }) => {
   const [currentLocation, setCurrentLocation] = useState({});
@@ -172,7 +174,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
 
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>

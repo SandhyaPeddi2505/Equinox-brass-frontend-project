@@ -12,7 +12,7 @@ export const styleData = {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "700",
-    cursor: 'default'
+    cursor: "default"
   },
   dayoffPaper: {
     backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
@@ -57,15 +57,13 @@ export const styleData = {
     marginBottom: "6px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.secondary.main,
-    cursor: 'default'
+    color: (theme) => theme.palette.secondary.main
   },
   profileData: {
     marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "400",
-    color: (theme) => theme.palette.dark.main,
-    cursor: 'default'
+    color: (theme) => theme.palette.dark.main
   },
   checkBoxLabel: {
     fontWeight: "400",
@@ -104,16 +102,18 @@ export const styleData = {
     border: "1px solid",
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px",
-    marginBottom: "26px"
+    marginBottom: "26px",
+    cursor: "pointer"
   },
-  profileTabBoxSelected:{
+  profileTabBoxSelected: {
     backgroundColor: (theme) => theme.palette.primary.lightPurple,
     boxSizing: "border-box",
     height: "103px",
     border: "1px solid",
     borderColor: (theme) => theme.palette.primary.lightPurple,
     borderRadius: "8px",
-    marginBottom: "26px"
+    marginBottom: "26px",
+    cursor: "pointer"
   },
   startTime: {
     width: "140px",
@@ -152,7 +152,7 @@ export const styleData = {
       right: "19px"
     }
   },
-  arrowIcon: { marginLeft: "30px", marginTop: "30px", color: (theme) => theme.palette.button.main },
+  arrowIcon: { marginTop: "34px", color: (theme) => theme.palette.button.main },
   profileBox: { display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" },
   listHeaderBox: {
     display: "flex",
@@ -180,7 +180,7 @@ export const styleData = {
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px"
   },
-  text_no_cursor:{
-    cursor: 'default'
+  text_no_cursor: {
+    cursor: "default"
   }
 };

@@ -97,11 +97,15 @@ export default function AssignNewRole(props) {
                 <Typography>Gender Male</Typography>
                 <Typography>Date of Birth 15 Sep 1997</Typography>
               </Box>
-              <Grid container spacing={2}>
+              <Grid container spacing={4}>
                 <Grid item lg={4}>
                   <Paper
                     variant="outlined"
-                    sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, height: "100%" }}
+                    sx={{
+                      backgroundColor: (theme) => theme.palette.primary.contrastText,
+                      height: "100%",
+                      borderRadius: "8px"
+                    }}
                   >
                     <List>
                       <Typography
@@ -169,7 +173,8 @@ export default function AssignNewRole(props) {
                     sx={{
                       padding: "24px",
                       height: "100%",
-                      backgroundColor: (theme) => theme.palette.primary.contrastText
+                      backgroundColor: (theme) => theme.palette.primary.contrastText,
+                      borderRadius: "8px"
                     }}
                   >
                     <Box sx={{ display: "flex", marginBottom: "12px" }}>

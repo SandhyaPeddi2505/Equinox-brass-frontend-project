@@ -27,7 +27,7 @@ const DataDetailsComponent = (props) => {
                       <Chip
                         label={locales[language].SERVICE_BALANCE}
                         sx={
-                          data.serviceBalance === true
+                          data.isServiceAvailed === true
                             ? ClientStyles().serviceBalanceChip
                             : ClientStyles().serviceAvailedChip
                         }
@@ -36,7 +36,11 @@ const DataDetailsComponent = (props) => {
                     <Grid container spacing={2} sx={{ mt: 1 }}>
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>{locales[language].ADD_ONS}</Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.addOns}</Typography>
+                        {data?.addOns?.map((data) => {
+                          return (
+                            <Typography sx={ClientStyles().collapseTableBodyData}>{data.addOnEventTypeName}</Typography>
+                          );
+                        })}
                       </Grid>
                       <Grid item lg={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>
@@ -87,7 +91,7 @@ const DataDetailsComponent = (props) => {
                         </Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
-                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.discount}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.discount}%</Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().collapseTablePurchaseText}>
@@ -95,13 +99,13 @@ const DataDetailsComponent = (props) => {
                         </Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
-                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.gratuity}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.gratuity}%</Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                         <Typography sx={ClientStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
-                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.tax}</Typography>
+                        <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.tax}%</Typography>
                       </Grid>
                       <Grid item lg={12} sx={{ paddingLeft: "0" }}>
                         <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e", mr: 2 }}></Divider>
@@ -112,7 +116,9 @@ const DataDetailsComponent = (props) => {
                         </Typography>
                       </Grid>
                       <Grid item lg={6} sx={{ paddingLeft: "0" }}>
-                        <Typography sx={ClientStyles().collapseTablePurchaseTotal}>$269.00</Typography>
+                        <Typography sx={ClientStyles().collapseTablePurchaseTotal}>
+                          ${servicepackage.paymentDetails.grandTotal}
+                        </Typography>
                       </Grid>
                     </Grid>
                   </>
