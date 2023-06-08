@@ -71,7 +71,6 @@ const ServiceProfile = ({
   }));
 
   const onSubmit = (obj) => {
-    // EditModeAttr.listFn(true);
 
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
@@ -104,7 +103,6 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
-        // EditModeAttr.listFn(true);
         EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       })
       .catch((err) => {

@@ -31,7 +31,6 @@ function ServicesList({
   setRefreshServiceGroup,
   newlyAddedServiceId
 }) {
-  console.log("🖖 ~ file: ServicesList.jsx:34 ~ servicesListData:", servicesListData);
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;

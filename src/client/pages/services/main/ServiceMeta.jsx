@@ -26,7 +26,6 @@ const ServiceMeta = ({
   selectedGroupId,
   serviceGroupData,
   selectedGroupName,
-  setRefreshList,
   setSelectedServiceData,
   setstatus
 }) => {
@@ -55,12 +54,6 @@ const ServiceMeta = ({
     }
     setEditModeOn(false);
   }, [selectedService?.serviceId, selectedGroupId]);
-
-  // useEffect(() => {
-  //   // setRefreshList(true)
-  //   console.log("🖖 ~ file: ServiceMeta.jsx:51 called from meta ~ useEffect ~ setRefreshList:");
-
-  // }, [editModeOn]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -269,7 +262,6 @@ const ServiceMeta = ({
                       EditModeAttr={{
                         state: editModeOn,
                         fn: setEditModeOn,
-                        listFn: setRefreshList,
                         setSelectedServiceData
                       }}
                       selectedGroupId={selectedGroupId}

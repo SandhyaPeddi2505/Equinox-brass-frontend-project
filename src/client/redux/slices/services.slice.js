@@ -11,13 +11,12 @@ const initialState = {
 };
 
 // SERVICE MANAGEMENT: ADD_ON, COMPLEMENTORY SERVICES
-
 export const services = createSlice({
   name: REDUX_KEYS.SERVICES,
   initialState,
   reducers: {
+    // USED FOR: WHEN SERVICE UPDATED
     setServiceCurrentState: (state, action) => {
-      console.log("🖖 ~ file: services.slice.js:21 ~ action.payload:", action.payload);
       state.serviceCurrentState = action.payload;
     },
     setServicesData: (state, action) => {
