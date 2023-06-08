@@ -81,9 +81,6 @@ const Services = (props) => {
   }, [refreshParent]);
 
   useEffect(() => {
-    // if (selectedService) {
-    //   // dispatch(getServiceDetailsById(selectedService?.serviceId));
-    // }
     if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
