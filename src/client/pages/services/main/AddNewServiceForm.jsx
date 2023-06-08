@@ -34,10 +34,13 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                 control={control}
                 value={isAddOn}
                 render={({ field: props }) => (
-                  <Checkbox {...props} onChange={(e) => {
-                    props.onChange(e.target.checked)
-                    setIsAddOn(e.target.checked)
-                  }} />
+                  <Checkbox
+                    {...props}
+                    onChange={(e) => {
+                      props.onChange(e.target.checked);
+                      setIsAddOn(e.target.checked);
+                    }}
+                  />
                 )}
               />
             }
@@ -92,9 +95,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               fullWidth
               {...register("description", { required: true })}
             />
-            {errors.description && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DESCRIPTION_REQUIRE}</Typography>
-            )}
           </Grid>
           <Grid item lg={6} mb={2}>
             <TextField
@@ -175,11 +175,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               fullWidth
               {...register("instructions", { required: true })}
             />
-            {errors.instructions && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].INSTRUCTION_REQUIRED}
-              </Typography>
-            )}
           </Grid>
         </Grid>
       </Box>

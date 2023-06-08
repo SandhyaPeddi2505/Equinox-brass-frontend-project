@@ -358,8 +358,6 @@ function SimpleDialog(props) {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.Address}
-                        helperText={errors.Address ? errors.Address.message : null}
                         sx={ClientStyles().dialogTextField}
                       />
                     )}
@@ -389,9 +387,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!countryId && addClicked ? locales[language].COUNTRYREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -417,9 +412,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!stateId && addClicked ? locales[language].STATEREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -445,9 +437,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!cityId && addClicked ? locales[language].CITYREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -465,8 +454,6 @@ function SimpleDialog(props) {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.Zip}
-                        helperText={errors.Zip ? errors.Zip.message : null}
                         sx={ClientStyles().dialogTextField}
                       />
                     )}
