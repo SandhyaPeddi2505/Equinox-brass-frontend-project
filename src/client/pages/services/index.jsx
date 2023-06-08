@@ -176,6 +176,8 @@ const Services = (props) => {
           getSelectedGroupId={getSelectedGroupId}
           getSelectedGroupName={getSelectedGroupName}
           setRefreshServiceGroup={setRefreshServiceGroup}
+          setSelectedGroupId={setSelectedGroupId}
+          selectedGroupId={selectedGroupId}
           demo={demo}
         />
       )}

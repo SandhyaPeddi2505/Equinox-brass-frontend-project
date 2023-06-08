@@ -35,7 +35,7 @@ import moment from "moment";
 
 export default function EditServiceGroupDialog(props) {
   const dispatch = useDispatch();
-  const { open, seteditopen, editdata, setRefreshServiceGroup } = props;
+  const { open, seteditopen, editdata, setRefreshServiceGroup, setSelectedGroupId } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
       name: "",
@@ -64,6 +64,8 @@ export default function EditServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
+        setSelectedGroupId(0)
+        setRefreshServiceGroup((state) => !state);
         handleClickClose();
         handleClose();
       })
