@@ -7,7 +7,8 @@ const RolesStyles = () => {
   const rolesPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
-    maxHeight: "500px"
+    maxHeight: "500px",
+    borderRadius: "8px"
   };
 
   const rolesBox = {
@@ -33,7 +34,8 @@ const RolesStyles = () => {
     padding: "24px",
     maxHeight: "500px",
     overflowY: "auto",
-    backgroundColor: (theme) => theme.palette.primary.contrastText
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    borderRadius: "8px"
   };
 
   const badgeStyle = {

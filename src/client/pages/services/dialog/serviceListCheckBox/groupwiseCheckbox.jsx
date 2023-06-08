@@ -18,12 +18,11 @@ import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, serviceConstant } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import { serviceConstant } from "@config/app-config";
 
 const GroupwiseCheckbox = ({
   selectedDataIDs,
@@ -31,7 +30,8 @@ const GroupwiseCheckbox = ({
   type,
   currentDataID,
   editable,
-  setSelectedAddOnsList
+  setSelectedAddOnsList,
+  addOnComplCheckedItems
 }) => {
   const dispatch = useDispatch();
 
@@ -150,7 +150,7 @@ const GroupwiseCheckbox = ({
     });
   };
 
-  const [checkedItems, setCheckedItems] = useState([]);
+  const [checkedItems, setCheckedItems] = useState(addOnComplCheckedItems);
 
   useEffect(() => {
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
@@ -173,6 +173,77 @@ const GroupwiseCheckbox = ({
   // SAVE CHANGES CLICKED
   const handleSave = () => {
     saveCheckBoxData(checkedItems, checkBoxDataListInit);
+  };
+
+  const [showGroupServices, setShowGroupServices] = useState([]);
+
+  useEffect(() => {
+    const serviceIDsAry = [];
+    const groupIDsAry = [];
+
+    checkBoxDataList?.map((list) => {
+      if (list?.services.length) {
+        list.services?.map(({ serviceId, eventServiceType, complementoryEventTypeIds }) => {
+          const parentMapped =
+            type === locales[language].REGULAR.toUpperCase() &&
+            complementoryEventTypeIds?.length &&
+            complementoryEventTypeIds.includes(currentDataID);
+
+          if (
+            type === serviceConstant.all ||
+            (type === eventServiceType && currentDataID !== serviceId && !parentMapped)
+          ) {
+            if (!groupIDsAry.includes(`G${list.serviceGroupId}`)) serviceIDsAry.push(`G${list.serviceGroupId}`);
+
+            if (!serviceIDsAry.includes(`S${serviceId}`)) serviceIDsAry.push(`S${serviceId}`);
+          }
+        });
+      }
+    });
+    setShowGroupServices([...serviceIDsAry, groupIDsAry]);
+  }, []);
+
+  const renderGroupwisecheckbox = () => {
+    if (!isEmpty(checkBoxDataList)) {
+      return checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }) => {
+        return (
+          !isEmpty(services) &&
+          showGroupServices.includes(`G${serviceGroupId}`) && (
+            <Grid item md={6} key={serviceGroupId}>
+              <FormGroup>
+                <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
+                {services?.map(
+                  ({ serviceId, serviceName, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
+                    if (showGroupServices.includes(`S${serviceId}`)) {
+                      return (
+                        <FormControlLabel
+                          key={serviceId}
+                          sx={{ checkBoxLabel }}
+                          control={
+                            <Checkbox
+                              sx={CommonStyleConstants().groupwiseCheckbox}
+                              onChange={() => handleFilterItemChecked(serviceId)}
+                              checked={checkedItems.includes(serviceId)}
+                            />
+                          }
+                          label={serviceName}
+                        />
+                      );
+                    }
+                  }
+                )}
+              </FormGroup>
+            </Grid>
+          )
+        );
+      });
+    } else {
+      return (
+        <Grid item md={12} alignItems="center">
+          {locales[language].NO_DATA}
+        </Grid>
+      );
+    }
   };
 
   return (
@@ -219,25 +290,27 @@ const GroupwiseCheckbox = ({
             {!isEmpty(checkBoxDataListInit) &&
               checkBoxDataListInit?.map(({ serviceGroupId, serviceGroupName }) => {
                 return (
-                  <MenuItem
-                    sx={{
-                      backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-                    }}
-                    key={serviceGroupId}
-                    onClick={() => showHideFilterCheckBoxClick(serviceGroupId)}
-                  >
-                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                      <Checkbox
-                        sx={{
-                          borderRadius: 0,
-                          color: "#E4E4E4",
-                          "&.Mui-checked": { color: "#8C71DF" }
-                        }}
-                        checked={selectedCheckBoxIDs.includes(serviceGroupId)}
-                      />
-                      {serviceGroupName}
-                    </Box>
-                  </MenuItem>
+                  showGroupServices.includes(`G${serviceGroupId}`) && (
+                    <MenuItem
+                      sx={{
+                        backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+                      }}
+                      key={serviceGroupId}
+                      onClick={() => showHideFilterCheckBoxClick(serviceGroupId)}
+                    >
+                      <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                        <Checkbox
+                          sx={{
+                            borderRadius: 0,
+                            color: "#E4E4E4",
+                            "&.Mui-checked": { color: "#8C71DF" }
+                          }}
+                          checked={selectedCheckBoxIDs.includes(serviceGroupId)}
+                        />
+                        {serviceGroupName}
+                      </Box>
+                    </MenuItem>
+                  )
                 );
               })}
           </Menu>
@@ -245,55 +318,7 @@ const GroupwiseCheckbox = ({
 
         <Box position="relative">
           <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
-            {!isEmpty(checkBoxDataList) ? (
-              checkBoxDataList?.map(({ serviceGroupId, serviceGroupName, services }) => {
-                return (
-                  !isEmpty(services) && (
-                    <Grid item md={6} key={serviceGroupId}>
-                      <FormGroup>
-                        <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
-                        {services?.map(
-                          ({
-                            serviceId,
-                            serviceName,
-                            eventServiceType,
-                            addOnEventTypeIds,
-                            complementoryEventTypeIds
-                          }) => {
-                            const parentMapped =
-                              type === "regular" &&
-                              complementoryEventTypeIds?.length &&
-                              complementoryEventTypeIds.includes(currentDataID);
-
-                            return (
-                              (type === serviceConstant.all ||
-                                (type === eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
-                                <FormControlLabel
-                                  key={serviceId}
-                                  sx={{ checkBoxLabel }}
-                                  control={
-                                    <Checkbox
-                                      sx={CommonStyleConstants().groupwiseCheckbox}
-                                      onChange={() => handleFilterItemChecked(serviceId)}
-                                      checked={checkedItems.includes(serviceId)}
-                                    />
-                                  }
-                                  label={serviceName}
-                                />
-                              )
-                            );
-                          }
-                        )}
-                      </FormGroup>
-                    </Grid>
-                  )
-                );
-              })
-            ) : (
-              <Grid item md={12} alignItems="center">
-                {locales[language].NO_DATA}
-              </Grid>
-            )}
+            {renderGroupwisecheckbox()}
           </Grid>
 
           {editable && editState && (

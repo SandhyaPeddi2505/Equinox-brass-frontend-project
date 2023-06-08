@@ -20,7 +20,6 @@ import { useParams } from "react-router-dom";
 
 const Client = (props) => {
   const { clientId } = useParams();
-  const clientID = clientId?.split(":")[1];
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -29,7 +28,7 @@ const Client = (props) => {
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
 
   useEffect(() => {
-    dispatch(getClientDetails(clientID));
+    dispatch(getClientDetails(clientId));
   }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);

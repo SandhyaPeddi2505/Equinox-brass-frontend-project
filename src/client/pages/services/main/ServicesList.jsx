@@ -29,7 +29,8 @@ function ServicesList({
   selectedGroupId,
   updatedServiceData,
   setRefreshServiceGroup,
-  newlyAddedServiceId
+  newlyAddedServiceId,
+  setNewlyAddedServiceId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
@@ -54,6 +55,7 @@ function ServicesList({
     setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
+      newlyAddedServiceId && setNewlyAddedServiceId(0)
     };
   }, []);
 

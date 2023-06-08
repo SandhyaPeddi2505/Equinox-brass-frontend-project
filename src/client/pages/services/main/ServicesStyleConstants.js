@@ -8,7 +8,8 @@ const ServiceStyles = () => {
     backgroundColor,
     height: "100%",
     maxHeight: "100vh",
-    overflowY: "auto"
+    overflowY: "auto",
+    borderRadius: "8px"
   };
   const profileTitle = {
     fontWeight: "400",
@@ -22,12 +23,7 @@ const ServiceStyles = () => {
   };
   const parentBoxList = {
     width: "30%",
-    marginRight: "24px"
-  };
-
-  const parentBoxMeta = {
-    width: "70%",
-    marginRight: "24px"
+    marginRight: "32px"
   };
 
   const listItemParentBox = {
@@ -150,7 +146,6 @@ const ServiceStyles = () => {
     listItemButton,
     addServiceButton,
     parentBoxList,
-    parentBoxMeta,
     selectedServiceListItemButton,
     tabStyle,
     serviceGroupTab,

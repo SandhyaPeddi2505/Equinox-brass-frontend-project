@@ -86,8 +86,8 @@ function Stepper({
   };
 
   const renderSelectedStepComponent = (currentStep) => {
-    return stepDefinations.map((item) => {
-      return item?.stepCount == currentStep ? item.renderComponent : undefined;
+    return stepDefinations.map((item, index) => {
+      return index == currentStep ? item.renderComponent : undefined;
     });
   };
 

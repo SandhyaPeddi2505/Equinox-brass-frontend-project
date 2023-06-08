@@ -1,21 +1,17 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Chip, Paper, Typography } from "@mui/material";
+import { Box, Chip, Paper, Typography, Tab, IconButton } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import ServiceProfile from "./ServiceProfile";
 import ServiceStyles from "../ServicesStyleConstants";
-import Box from "@mui/material/Box";
-import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import IconButton from "@mui/material/IconButton";
-import EditIcon from "@mui/icons-material/Edit";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
-import { getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
@@ -24,8 +20,6 @@ import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import ConfirmDialog from "@components/dialog/confirmDialog";
-import { deleteServiceDetails } from "@redux/slices/serviceDetails";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const ServiceMeta = ({
   selectedService,
@@ -51,11 +45,13 @@ const ServiceMeta = ({
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    dispatch(fetchLocationDetails(selectedService?.serviceId));
-    dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
-      if (!resp.payload) setHasServicesData(false);
-      else setHasServicesData(true);
-    });
+    if (selectedService && selectedService?.serviceId) {
+      dispatch(fetchLocationDetails(selectedService?.serviceId));
+      dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
+        if (!resp.payload) setHasServicesData(false);
+        else setHasServicesData(true);
+      });
+    }
     setEditModeOn(false);
   }, [selectedService?.serviceId, selectedGroupId]);
 
@@ -197,47 +193,51 @@ const ServiceMeta = ({
                   <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
                 </Typography>
                 <Box display="flex" justifyContent="flex-end" width="69px">
-                  {editModeOn ? (
-                    <>
+                  {activeTab === 1 &&
+                    (editModeOn ? (
+                      <>
+                        <IconButton
+                          edge="start"
+                          color="inherit"
+                          onClick={() => formRef.current.requestSubmit()}
+                          className="iconButton doneIcon"
+                          aria-label="save"
+                        >
+                          <DoneIcon />
+                        </IconButton>
+                        <IconButton
+                          edge="start"
+                          color="inherit"
+                          onClick={() => setEditModeOn(false)}
+                          className="iconButton cancelIcon"
+                          aria-label="cancel"
+                        >
+                          <CloseIcon />
+                        </IconButton>
+                      </>
+                    ) : (
                       <IconButton
                         edge="start"
                         color="inherit"
-                        onClick={() => formRef.current.requestSubmit()}
-                        className="iconButton doneIcon"
-                        aria-label="save"
+                        onClick={() => setEditModeOn(true)}
+                        className="iconButton"
+                        aria-label="edit"
                       >
-                        <DoneIcon />
+                        <img src={EditAction} />
                       </IconButton>
-                      <IconButton
-                        edge="start"
-                        color="inherit"
-                        onClick={() => setEditModeOn(false)}
-                        className="iconButton cancelIcon"
-                        aria-label="cancel"
-                      >
-                        <CloseIcon />
-                      </IconButton>
-                    </>
-                  ) : (
+                    ))}
+
+                  {!editModeOn && (
                     <IconButton
                       edge="start"
                       color="inherit"
-                      onClick={() => setEditModeOn(true)}
+                      onClick={() => deleteService()}
                       className="iconButton"
-                      aria-label="edit"
+                      aria-label="delete"
                     >
-                      <img src={EditAction} />
+                      <img src={DeleteAction} />
                     </IconButton>
                   )}
-                  <IconButton
-                    edge="start"
-                    color="inherit"
-                    onClick={() => deleteService()}
-                    className="iconButton"
-                    aria-label="delete"
-                  >
-                    <img src={DeleteAction} />
-                  </IconButton>
                 </Box>
               </Box>
               <Box sx={ServiceStyles().listItemParentBox}>
@@ -248,7 +248,7 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                      <Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />
+                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
                       {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
                       {isRegular && (
                         <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
@@ -259,7 +259,11 @@ const ServiceMeta = ({
                     <ServiceProfile
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
-                      EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
+                      EditModeAttr={{
+                        state: editModeOn,
+                        fn: setEditModeOn,
+                        setSelectedServiceData
+                      }}
                       selectedGroupId={selectedGroupId}
                       selectedGroupName={selectedGroupName}
                       serviceGroupData={serviceGroupData?.data}
@@ -267,9 +271,11 @@ const ServiceMeta = ({
                       selectedServiceId={selectedService?.serviceId}
                     />
                   </TabPanel>
-                  <TabPanel value={2}>
-                    <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-                  </TabPanel>
+                  {locationDetailsData && (
+                    <TabPanel value={2}>
+                      <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+                    </TabPanel>
+                  )}
                   {isRegular && (
                     <TabPanel value={3}>
                       <GroupwiseCheckBoxes
@@ -309,6 +315,7 @@ const ServiceMeta = ({
         onClose={handleClickClose}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDelete(serviceDetails?.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

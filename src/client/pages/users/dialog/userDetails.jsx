@@ -48,6 +48,7 @@ export default function UserEditDialog(props) {
           assignedLocations={getUser() || {}}
           setIsLoading={props.setIsLoading}
           userData={getUser() || {}}
+          userVals={getUser() || {}}
         ></UserLocations>
       </Dialog>
     </div>
