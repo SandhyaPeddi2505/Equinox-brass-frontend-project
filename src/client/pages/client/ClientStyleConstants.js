@@ -37,14 +37,13 @@ const ClientStyles = () => {
   };
   const clientPaper = {
     backgroundColor,
-    height: "100%",
-    maxHeight: "100vh",
     overflowY: "auto",
     padding: (theme) => theme.spacing(3, 3),
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    postition: "absolute"
+    postition: "absolute",
+    borderRadius: "8px"
   };
 
   const noteButtonSection = {
@@ -372,7 +371,7 @@ const ClientStyles = () => {
     mb: 1,
     fontWeight: "400"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
 
   const profileChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
@@ -450,7 +449,7 @@ const ClientStyles = () => {
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogBox = { ml: 5, mr: 5, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
     width: "100%",

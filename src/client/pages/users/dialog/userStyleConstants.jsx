@@ -89,7 +89,8 @@ const UserStyles = () => {
 
     maxHeight: "100vh",
     overflowY: "auto",
-    backgroundColor
+    backgroundColor,
+    borderRadius: "8px"
   };
 
   const locationsMetaData = {
@@ -216,7 +217,7 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
-  const locationListPaper = { maxHeight: "100vh", overflowY: "auto", backgroundColor };
+  const locationListPaper = { maxHeight: "100vh", overflowY: "auto", backgroundColor, borderRadius: "8px" };
   const checkBoxStyleLocation = {
     color: "#D0D1D6",
     paddingTop: "0px !important",
