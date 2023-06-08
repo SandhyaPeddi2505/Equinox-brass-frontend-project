@@ -71,7 +71,6 @@ const ServiceProfile = ({
   }));
 
   const onSubmit = (obj) => {
-
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
