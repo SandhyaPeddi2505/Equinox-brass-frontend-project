@@ -5,7 +5,7 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
-import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
@@ -31,6 +31,14 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const renderMemberStatus = (status) => {
+    if (status === MEMBERSHIP_TYPE.member)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>;
+    if (status === MEMBERSHIP_TYPE.nonMember)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>;
+  };
   const columnsData = [
     {
       field: "clientId",
@@ -86,17 +94,7 @@ const ClientTable = (props) => {
       flex: 1,
       align: "left",
       renderCell: (params) => {
-        return (
-          <Box>
-            {params.row.status === "Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>
-            ) : params.row.status === "Non Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>
-            ) : (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>
-            )}
-          </Box>
-        );
+        return <Box>{renderMemberStatus(params.row.status)}</Box>;
       }
     }
   ];
