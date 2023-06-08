@@ -243,7 +243,7 @@ const Roles = () => {
 
   return (
     <>
-      <Grid container spacing={3}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
