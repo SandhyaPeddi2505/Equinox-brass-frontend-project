@@ -15,6 +15,7 @@ import userRolesDataReducers from "@redux/slices/userRoleData";
 import userRolePermissionReducers from "@redux/slices/userPermissions";
 import EventTypeReducers from "@redux/slices/eventTypeSlice";
 import locationDefultReducers from "@redux/slices/locationDefultSlice";
+import notesReducers from "@redux/slices/notesSlice";
 import calendarReducers from "@redux/slices/calendarSlice";
 import locationsSlice from "@redux/slices/locations.slice";
 import masterSlice from "@redux/slices/master.slice";
@@ -53,7 +54,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
   addNewClientReducer: addNewClientSlice,
-  locationDefultReducer: locationDefultReducers,
+  notesReducer: notesReducers,
   techniciansSliceReducer: techniciansSlice,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
   [REDUX_KEYS.CUSTOM_AVAIABLITY]: customAvaiablitySlice,

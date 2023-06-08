@@ -13,6 +13,7 @@ import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
+import { fetchSharingOptionsListing,fetchGetNoteType,fetchAllnotes } from "@redux/slices/notesSlice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -26,9 +27,15 @@ const Client = (props) => {
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-
+  const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
+  const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
+  const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
   useEffect(() => {
     dispatch(getClientDetails(clientId));
+    dispatch(getClientDetails(clientId));
+    dispatch(fetchSharingOptionsListing());
+    dispatch(fetchGetNoteType());
+    dispatch(fetchAllnotes(clientId));
   }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -105,7 +112,7 @@ const Client = (props) => {
               </TabPanel>
               <TabPanel value="5">Intake Form</TabPanel>
               <TabPanel value="6">
-                <Notes />
+                <Notes clientId={clientId} sharingOptions={sharingOptions} noteTypes={noteTypes} notesList={notesList}/>
               </TabPanel>
             </TabContext>
           </Box>

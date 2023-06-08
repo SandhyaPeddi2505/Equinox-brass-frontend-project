@@ -61,6 +61,17 @@ module.exports = {
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }
   ],
+  FilterAllTypes: [
+    {"id": 0,
+      "name": "All Notes"
+    },
+    { "id": 1,
+      "name": "SOAP Notes"
+    },
+    {"id": 2,
+      "name": "General Notes"
+    }
+  ],
   TaxGroup: [
     {
       "id": 1,
