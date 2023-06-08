@@ -54,7 +54,6 @@ const ServiceMeta = ({
       setHasServicesData(false);
     }
     setEditModeOn(false);
-    // }, [selectedService?.serviceId, selectedGroupId]);
   }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
