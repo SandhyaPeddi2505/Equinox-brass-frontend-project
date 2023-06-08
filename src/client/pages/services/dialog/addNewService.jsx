@@ -251,7 +251,6 @@ const AddNewServiceDialog = ({
     ];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
-      console.log(currentStep, maxStepsCount);
       if (currentStep < maxStepsCount) {
         typeof proceed === "function" && proceed();
       } else {
