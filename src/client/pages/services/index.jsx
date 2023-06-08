@@ -49,7 +49,16 @@ const Services = (props) => {
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });  
+    
   };
 
   useEffect(() => {
