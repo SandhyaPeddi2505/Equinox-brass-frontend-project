@@ -152,7 +152,7 @@ export const styleData = {
       right: "19px"
     }
   },
-  arrowIcon: { marginLeft: "30px", marginTop: "30px", color: (theme) => theme.palette.button.main },
+  arrowIcon: { marginTop: "34px", color: (theme) => theme.palette.button.main },
   profileBox: { display: "flex", gap: "0.5rem", marginLeft: "20px", marginBottom: "5px", marginTop: "7px" },
   listHeaderBox: {
     display: "flex",
