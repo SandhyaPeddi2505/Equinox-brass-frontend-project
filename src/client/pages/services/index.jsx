@@ -191,6 +191,7 @@ const Services = (props) => {
             updatedServiceData={selectedServiceData}
             setRefreshServiceGroup={setRefreshServiceGroup}
             newlyAddedServiceId={newlyAddedServiceId}
+            selectedGroupId={selectedGroupId}
           />
           <ServiceMeta
             selectedService={selectedService}
