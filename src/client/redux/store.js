@@ -54,6 +54,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.USER_PERMISSIONS]: userRolePermissionReducers,
   eventTypeReducer: EventTypeReducers,
   addNewClientReducer: addNewClientSlice,
+  locationDefultReducer: locationDefultReducers,
   notesReducer: notesReducers,
   techniciansSliceReducer: techniciansSlice,
   [REDUX_KEYS.SERVICE_DETAILS]: serviceDetails,
