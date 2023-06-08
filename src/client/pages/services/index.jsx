@@ -148,10 +148,12 @@ const Services = (props) => {
       dispatch(getServiceGroups())
         .unwrap()
         .then((resp) => {
-          resp.map((data) => {
-            if (data.serviceGroupId === selectedGroupId) {
-              setServiceGroup(data);
-              setSelectedServiceGroup(data?.services);
+          resp?.data?.map((serviceGroup) => {
+            if (serviceGroup.serviceGroupId === selectedGroupId) {
+              if(serviceGroup?.services?.length) {
+                setSelectedServiceGroup(serviceGroup?.services);
+                setSelectedService(serviceGroup?.services[0])
+              }
             }
           });
         })
@@ -192,6 +194,7 @@ const Services = (props) => {
             setRefreshServiceGroup={setRefreshServiceGroup}
             newlyAddedServiceId={newlyAddedServiceId}
             selectedGroupId={selectedGroupId}
+            setNewlyAddedServiceId={setNewlyAddedServiceId}
           />
           <ServiceMeta
             selectedService={selectedService}
