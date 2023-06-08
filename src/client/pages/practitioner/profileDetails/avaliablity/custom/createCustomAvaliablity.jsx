@@ -271,7 +271,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
         </Grid>
         <Grid item xl={6} lg={6}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
-            <DateCalendarNotes locationId={1} employeeId={1} />
+            <DateCalendarNotes locationId={locationId} employeeId={employeeId} />
           </Paper>
         </Grid>
       </Grid>
