@@ -64,7 +64,7 @@ const details = (props) => {
       isActive: technicianDetails?.isActive,
       activeFromDate: technicianDetails?.activeFromDate,
       activeToDate: technicianDetails?.activeFromDate,
-      joiningDate: technicianDetails?.joiningDate,
+      joiningDate: data?.joiningDate || technicianDetails?.joiningDate,
       alternateEmail: data?.alternateEmail,
       license: data?.license,
       employeeRole: data?.employeeRole,

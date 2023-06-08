@@ -42,6 +42,7 @@ export default function profile() {
   const [deleteProfileImage, setDeleteProfile] = useState(false);
   const [updatedProfileImage, setProfileImage] = useState(null);
   const [locations, setLocations] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
@@ -84,9 +85,9 @@ export default function profile() {
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     addressLine1: personalDetails.addressLine1,
-    city: personalDetails.city,
-    state: personalDetails.state,
-    country: personalDetails.country,
+    city: personalDetails.cityId,
+    state: personalDetails.stateId,
+    country: personalDetails.countryId,
     zipCode: personalDetails.zip
   };
   const {
@@ -99,11 +100,11 @@ export default function profile() {
     values: formValues
   });
   const onSubmit = (data) => {
+    setIsLoading(true);
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.DATE_TIME_FORMAT) : null;
-
+    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT) : null;
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -130,9 +131,9 @@ export default function profile() {
       membershipData: null,
       cardOnFile: [],
       addressLine1: data?.addressLine1,
-      city: data?.city,
-      state: data?.state,
-      country: data?.country,
+      cityId: data?.city,
+      stateId: data?.state,
+      countryId: data?.country,
       zip: data?.zipCode
     };
     payload.personalDetails = data;
@@ -142,10 +143,12 @@ export default function profile() {
     dispatch(updateClientDetails(updatePayload))
       .unwrap()
       .then((response) => {
+        setIsLoading(false);
         setShowModal(!showModal);
         dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
+        setIsLoading(false);
         setEditOpen();
         dispatch(
           showSnackBar({
@@ -467,6 +470,7 @@ export default function profile() {
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
+              disabled={isLoading}
               sx={{
                 color: (theme) => theme.palette.button.main,
                 bgackgroundColor: (theme) => theme.palette.button.contrastText,
@@ -480,7 +484,7 @@ export default function profile() {
             >
               {locales[language].CANCEL}
             </Button>
-            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
+            <Button disabled={isLoading} sx={CommonStyleConstants().saveChangesButton} type="submit">
               {locales[language].SAVE}
             </Button>
           </Box>
