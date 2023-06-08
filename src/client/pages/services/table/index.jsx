@@ -95,6 +95,7 @@ const LocationGridTable = (props) => {
     dispatch(fetchLocationDetails(selectedService?.serviceId));
     myConstant();
   }, []);
+
   const AvailabilityDrop = [
     { key: "1", label: locationDefault.AVAILABLE, value: true },
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
@@ -142,18 +143,6 @@ const LocationGridTable = (props) => {
       .unwrap()
       .then((resp) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
-          .unwrap()
-          .then((newresp) => {
-          })
-          .catch((err) => {
-            dispatch(
-              showSnackBar({
-                open: true,
-                message: locales[language].LOCATION_ERROR_MESSAGE,
-                type: "error"
-              })
-            );
-          });
         dispatch(
           showSnackBar({
             open: true,
@@ -167,18 +156,6 @@ const LocationGridTable = (props) => {
       })
       .catch((err) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
-          .unwrap()
-          .then((newresp) => {
-          })
-          .catch((err) => {
-            dispatch(
-              showSnackBar({
-                open: true,
-                message: locales[language].LOCATION_ERROR_MESSAGE,
-                type: "error"
-              })
-            );
-          });
         dispatch(
           showSnackBar({
             open: true,
