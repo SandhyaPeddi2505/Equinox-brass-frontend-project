@@ -39,6 +39,7 @@ const Services = (props) => {
   const [statusDel, setStatusDel] = useState(false);
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
+  const [isAddOn, setIsAddOn] = useState(false);
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
@@ -73,6 +74,7 @@ const Services = (props) => {
 
   useEffect(() => {
     // Update on isOpen Change
+    setIsAddOn(false)
   }, [isOpen]);
 
   useEffect(() => {
@@ -216,6 +218,8 @@ const Services = (props) => {
         setNewlyAddedServiceId={setNewlyAddedServiceId}
         setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
         setNewRecordDetails={setNewRecordDetails}
+        isAddOn={isAddOn}
+        setIsAddOn={setIsAddOn}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}
