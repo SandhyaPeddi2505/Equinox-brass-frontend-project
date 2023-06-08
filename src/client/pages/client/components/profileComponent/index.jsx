@@ -114,7 +114,7 @@ export default function profile() {
       middleName: null,
       email: data?.email,
       gender: data?.gender,
-      createdBy: createdBy ? createdBy : "",
+      createdBy: createdBy || "",
       createdOn: null,
       modifiedBy: null,
       modifiedOn: null,
@@ -296,7 +296,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].PHONE_NUMBER}
+                    label={locales[language].PHONE}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -318,7 +318,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].ALTERNATE_PHONE}
+                    label={locales[language].ALTERNATE_PHONE_NO}
                     variant="outlined"
                     fullWidth
                     margin="normal"
