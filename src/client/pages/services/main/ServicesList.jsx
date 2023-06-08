@@ -40,7 +40,7 @@ function ServicesList({
   useEffect(() => {
     setSearchService("");
     setServiceAutoCompleteList(servicesListData);
-  }, [selectedGroupId]);
+  }, [servicesListData, selectedGroupId]);
 
   const handleChange = (prop) => (event) => {
     setSearchService(event?.target?.value);
@@ -55,7 +55,7 @@ function ServicesList({
     setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
-      newlyAddedServiceId && setNewlyAddedServiceId(0)
+      newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
 

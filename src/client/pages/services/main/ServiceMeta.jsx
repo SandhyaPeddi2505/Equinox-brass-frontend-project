@@ -41,7 +41,6 @@ const ServiceMeta = ({
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
-
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
@@ -51,9 +50,12 @@ const ServiceMeta = ({
         if (!resp.payload) setHasServicesData(false);
         else setHasServicesData(true);
       });
+    } else {
+      setHasServicesData(false);
     }
     setEditModeOn(false);
-  }, [selectedService?.serviceId, selectedGroupId]);
+    // }, [selectedService?.serviceId, selectedGroupId]);
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -68,11 +70,6 @@ const ServiceMeta = ({
   };
 
   const saveAddOnsData = (addOnIds) => {
-    // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(addOnIds)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
     const data = {
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
@@ -111,11 +108,6 @@ const ServiceMeta = ({
   };
 
   const saveCompleData = (compleIDs) => {
-    if (!size(compleIDs)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
-
     const data = {
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
