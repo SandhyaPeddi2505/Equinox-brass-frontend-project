@@ -16,6 +16,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import "./index.scss";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { find as _find } from "lodash";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -23,6 +24,7 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
   const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
@@ -40,27 +42,28 @@ const Services = (props) => {
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
 
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
-
-  useEffect(() => {
-    // Component Load fetch data
-    dispatch(getServiceGroups())
+  const setDataForGroupDetails = (groupID = "") => {
+    dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
-        setServiceGroup(resp);
+        setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-    setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
-    setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });  
+    
+  };
+
+  useEffect(() => {
+    // Component Load fetch data
+    setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
   useEffect(() => {
@@ -70,10 +73,6 @@ const Services = (props) => {
         dispatch(setServicesData(resp.data));
       });
   }, []);
-
-  useEffect(() => {
-    // Update on isOpen Change
-  }, [isOpen]);
 
   useEffect(() => {
     setRefreshKey(Math.random());
@@ -99,12 +98,21 @@ const Services = (props) => {
     setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
+  const [listData, setListData] = useState();
+
   useEffect(() => {
-    if (serviceGroup?.data?.length) {
-      setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
-      setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+    if (serviceGroup?.data) {
+      if (serviceCurrentState.state === "profile.updated") {
+        const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
+        setListData(serviceGrpObj.services);
+        setSelectedService(serviceGrpObj.services?.[0]);
+      } else {
+        setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
+        setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+        setListData(serviceGroup.data[0].services);
+      }
     }
-  }, [serviceGroup && serviceGroup?.data?.length]);
+  }, [serviceGroup]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -123,12 +131,19 @@ const Services = (props) => {
     setSelectedGroupName(groupName);
   };
 
-  const getAllServicesByGroupId = (groupId) => {
-    return (
-      serviceGroupData &&
-      serviceGroupData?.data?.length &&
-      serviceGroupData?.data?.find((item) => item.serviceGroupId === groupId)?.services
-    );
+  // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
+  useEffect(() => {
+    if (serviceCurrentState.state === "profile.updated") setDataForGroupDetails();
+  }, [serviceCurrentState]);
+
+  const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
+    const listDt =
+      serviceGroup &&
+      serviceGroup?.data?.length &&
+      serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
+    setListData(listDt);
+    return listDt;
   };
 
   const demo = (data) => {
@@ -186,8 +201,7 @@ const Services = (props) => {
       {serviceGroup && serviceGroup.data?.length ? (
         <Box sx={serviceManagerStyle().serviceManagerMidSection}>
           <ServicesList
-            key={refreshKey}
-            servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            servicesListData={listData}
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}

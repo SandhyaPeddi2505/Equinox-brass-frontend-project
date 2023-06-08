@@ -266,8 +266,8 @@ export const EVENTTYPEEAPI = {
 };
 
 export const SERVICEGROUP = {
-  getServiceGroup: (data) => {
-    return `${API_BASE_ENDPOINT}event-service/service-group/`;
+  getServiceGroup: (data = "") => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/${data}`;
   },
   createServiceGroup: () => {
     return `${API_BASE_ENDPOINT}event-service/service-group/save`;
