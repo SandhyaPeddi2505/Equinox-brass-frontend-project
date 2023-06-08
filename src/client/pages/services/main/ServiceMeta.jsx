@@ -11,7 +11,7 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
@@ -45,7 +45,7 @@ const ServiceMeta = ({
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    if(selectedService&&selectedService?.serviceId){
+    if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
       dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
         if (!resp.payload) setHasServicesData(false);
@@ -248,7 +248,7 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                     {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
+                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
                       {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
                       {isRegular && (
                         <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
@@ -259,7 +259,11 @@ const ServiceMeta = ({
                     <ServiceProfile
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
-                      EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
+                      EditModeAttr={{
+                        state: editModeOn,
+                        fn: setEditModeOn,
+                        setSelectedServiceData
+                      }}
                       selectedGroupId={selectedGroupId}
                       selectedGroupName={selectedGroupName}
                       serviceGroupData={serviceGroupData?.data}
@@ -267,9 +271,11 @@ const ServiceMeta = ({
                       selectedServiceId={selectedService?.serviceId}
                     />
                   </TabPanel>
-                  { locationDetailsData &&<TabPanel value={2}>
-                    <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-                  </TabPanel>}
+                  {locationDetailsData && (
+                    <TabPanel value={2}>
+                      <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+                    </TabPanel>
+                  )}
                   {isRegular && (
                     <TabPanel value={3}>
                       <GroupwiseCheckBoxes
