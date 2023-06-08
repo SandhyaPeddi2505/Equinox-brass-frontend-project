@@ -15,6 +15,7 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import { find as _find } from "lodash";
 
 const AddNewServiceDialog = ({
   open,
@@ -23,7 +24,9 @@ const AddNewServiceDialog = ({
   setRefreshParent,
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
-  setNewRecordDetails
+  setNewRecordDetails,
+  isAddOn, 
+  setIsAddOn
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -33,8 +36,17 @@ const AddNewServiceDialog = ({
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
   const [currentStep, setCurrentStep] = useState(1);
-  const [isAddOn, setIsAddOn] = useState(false);
+  const [groupId, setGroupId] = useState(0);
+  const [groupName, setGroupName] = useState("")
 
+  useEffect(() => {
+    setIsAddOn(isAddOn)
+    setSelectedAddOnsList([])
+    setSelectedComplList([])
+    setGroupName("")
+    setGroupId(0)
+  }, [])
+  
   useEffect(() => {
     setValue("addOnEventTypeIds", selectedAddOnsList);
   }, [selectedAddOnsList.length]);
@@ -104,8 +116,8 @@ const AddNewServiceDialog = ({
       minClient: 1,
       maxClient: 1,
       isPricingByLocation: true,
-      addOnEventTypeIds: data?.addOnEventTypeIds,
-      complementoryEventTypeIds: data?.complementoryEventTypeIds
+      addOnEventTypeIds: isAddOn ? [] : data?.addOnEventTypeIds,
+      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
     const totalServiceTime =
@@ -133,6 +145,8 @@ const AddNewServiceDialog = ({
         setRefreshParent(true);
         handleClose();
         setRecodeAddedSuccessfully(true);
+        setGroupId(0)
+        setGroupName("")
       })
       .catch((err) => {
         dispatch(
@@ -164,6 +178,12 @@ const AddNewServiceDialog = ({
     dispatch(addServicesData(data));
   };
 
+  useEffect(() => {
+    const selecttedGroup = _find(serviceGroup, {serviceGroupId : groupId})
+    setGroupName(selecttedGroup?.serviceGroupName)
+  }, [groupId])
+  
+
   const step_0 = {
     stepCount: 0,
     caption: locales[language].CREATE_SERVICE,
@@ -177,6 +197,8 @@ const AddNewServiceDialog = ({
           register={register}
           isAddOn={isAddOn}
           setIsAddOn={setIsAddOn}
+          groupId={groupId}
+          setGroupId={setGroupId}
         />
       </Box>
     )
@@ -231,6 +253,9 @@ const AddNewServiceDialog = ({
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}
           selectedComplList={selectedComplList}
+          isAddOn={isAddOn}
+          groupName={groupName}
+          
         />
       </Box>
     )
