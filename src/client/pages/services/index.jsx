@@ -16,6 +16,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import "./index.scss";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { find as _find } from "lodash";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -23,6 +24,7 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
   const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
@@ -42,17 +44,19 @@ const Services = (props) => {
 
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
-  const setDataForGroupDetails = () => {
-    dispatch(getServiceGroups())
+  const setDataForGroupDetails = (groupID = "") => {
+    dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
-        setServiceGroup(resp);
+        setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => console.log(err));
     // dispatch(fetchLocationTax());
-    setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
-    setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
+
+    // NOTE: NOT REQUIRED, CODE IS REPETATIVE
+    // setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
+    // setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
   };
 
   useEffect(() => {
@@ -99,12 +103,16 @@ const Services = (props) => {
   const [listData, setListData] = useState();
 
   useEffect(() => {
-    console.log("🖖 ~ file: index.jsx:77 ~ useEffect ~ serviceGroup:", serviceGroup);
-    if (serviceGroup?.data?.length) {
-      setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
-      setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
-      // serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
-      setListData(serviceGroup.data[0].services);
+    if (serviceGroup?.data) {
+      if (serviceCurrentState.state === "profile.updated") {
+        const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
+        setListData(serviceGrpObj.services);
+        setSelectedService(serviceGrpObj.services?.[0]);
+      } else {
+        setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
+        setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+        setListData(serviceGroup.data[0].services);
+      }
     }
   }, [serviceGroup]);
   // }, [serviceGroup && serviceGroup?.data?.length]);
@@ -137,8 +145,16 @@ const Services = (props) => {
   }, [refreshList]);
 
   useEffect(() => {
-    console.log("🖖 ~ file: index.jsx:108 ~ Services ~ listData:", refreshList, listData);
-  }, [listData]);
+    console.log("serviceCurrentState", serviceCurrentState);
+    if (serviceCurrentState.state === "profile.updated") {
+      console.log("inside serviceCurrentState");
+      // getAllServicesByGroupId();
+      // setDataForGroupDetails(serviceCurrentState.data.groupId);
+      setDataForGroupDetails();
+    }
+  }, [serviceCurrentState]);
+
+  useEffect(() => {}, [listData]);
 
   const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
     const listDt =
@@ -147,7 +163,6 @@ const Services = (props) => {
       serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
 
     setListData(listDt);
-    console.log("🖖 ~ file: index.jsx:119 ~ called function getAllServicesByGroupId:", listData);
     return listDt;
   };
 
@@ -199,30 +214,30 @@ const Services = (props) => {
           demo={demo}
         />
       )}
-      {serviceGroup && serviceGroup.data?.length ? (
-        <Box sx={serciceManagerStyle().serviceManagerMidSection}>
-          <ServicesList
-            // servicesListData={getAllServicesByGroupId(selectedGroupId)}
-            servicesListData={listData}
-            openAddNewService={setIsOpen}
-            setSelectedService={handleSelectedService}
-            selectedService={selectedService}
-            setSelectedGroupName={setSelectedGroupName}
-            updatedServiceData={selectedServiceData}
-            setRefreshServiceGroup={setRefreshServiceGroup}
-            newlyAddedServiceId={newlyAddedServiceId}
-          />
-          <ServiceMeta
-            selectedService={selectedService}
-            selectedGroupId={selectedGroupId}
-            serviceGroupData={serviceGroup}
-            selectedGroupName={selectedGroupName}
-            setRefreshList={setRefreshList}
-            setSelectedServiceData={setSelectedServiceData}
-            setstatus={setStatusDel}
-          ></ServiceMeta>
-        </Box>
-      ) : null}
+      {/* {serviceGroup && serviceGroup.data?.length ? ( */}
+      <Box sx={serciceManagerStyle().serviceManagerMidSection}>
+        <ServicesList
+          // servicesListData={getAllServicesByGroupId(selectedGroupId)}
+          servicesListData={listData}
+          openAddNewService={setIsOpen}
+          setSelectedService={handleSelectedService}
+          selectedService={selectedService}
+          setSelectedGroupName={setSelectedGroupName}
+          updatedServiceData={selectedServiceData}
+          setRefreshServiceGroup={setRefreshServiceGroup}
+          newlyAddedServiceId={newlyAddedServiceId}
+        />
+        <ServiceMeta
+          selectedService={selectedService}
+          selectedGroupId={selectedGroupId}
+          serviceGroupData={serviceGroup}
+          selectedGroupName={selectedGroupName}
+          setRefreshList={setRefreshList}
+          setSelectedServiceData={setSelectedServiceData}
+          setstatus={setStatusDel}
+        ></ServiceMeta>
+      </Box>
+      {/* ) : null} */}
       <AddNewServiceDialog
         open={isOpen}
         handleClose={handleClose}

@@ -2,6 +2,7 @@ import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typogr
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
+import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
@@ -70,6 +71,8 @@ const ServiceProfile = ({
   }));
 
   const onSubmit = (obj) => {
+    // EditModeAttr.listFn(true);
+
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
@@ -89,6 +92,8 @@ const ServiceProfile = ({
     dispatch(updateServiceDetails(obj))
       .unwrap()
       .then((resp) => {
+        dispatch(setServiceCurrentState({ state: "profile.updated", data: { groupId } }));
+
         dispatch(
           showSnackBar({
             open: true,
@@ -99,6 +104,7 @@ const ServiceProfile = ({
         dispatch(getServiceDetailsById(selectedServiceId));
         setLoading(false);
         EditModeAttr.fn(false);
+        // EditModeAttr.listFn(true);
         EditModeAttr.setSelectedServiceData({ id: obj.id, name: obj.name });
       })
       .catch((err) => {
