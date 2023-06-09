@@ -21,7 +21,11 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
-const Notes = () => {
+const Notes = (props) => {
+  const {clientID,sharingOptions,noteTypes,notesList}=props;
+  console.log('popup option',sharingOptions);
+  console.log('add note type',noteTypes);
+  console.log('all notes',notesList);
   const onEditorChange = () => {};
   const save = (data) => {};
   const [isNoteOpen, setIsNoteOpen] = useState(false);
@@ -85,6 +89,7 @@ const Notes = () => {
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
+          {/* Side List of Notes */}
           <Paper variant="outlined" sx={ClientStyles().notesPaper}>
             <List sx={ClientStyles().roleListNewNote}>
               <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
@@ -124,13 +129,14 @@ const Notes = () => {
                 <ListItemButton sx={ClientStyles().listButtonStyle}>
                   <Box>
                     <Typography sx={ClientStyles().notesListTitle}>Recent Surgeries</Typography>
-                    <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
+                    <Typography sx={ClientStyles().notesTimeDate}>22/04/2023 I 11:00 AM </Typography>
                   </Box>
                 </ListItemButton>
               </ListItem>
             </List>
           </Paper>
         </Grid>
+        {/* Text Editor */}
         <Grid item lg={8}>
           {/* <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}> */}
           <JEditor value={""} onChange={() => onEditorChange} sx={{ height: "100vh" }}>

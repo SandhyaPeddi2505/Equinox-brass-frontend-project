@@ -12,7 +12,7 @@ const initialState = {
 };
 
 export const fetchSharingOptionsListing = createAsyncThunk("notesSlice/fetchSharingOptionsListing", () => {
-  return apiCall({ url: NOTES.getSharingOption(), method: "GET" }).then((response) => {
+  // return apiCall({ url: NOTES.getSharingOption(), method: "GET" }).then((response) => {
     return {
       "status": "Success",
       "data": [
@@ -36,10 +36,10 @@ export const fetchSharingOptionsListing = createAsyncThunk("notesSlice/fetchShar
       "count": 4
     };
   });
-});
+// });
 
 export const fetchGetNoteType = createAsyncThunk("notesSlice/fetchGetNoteType", () => {
-  return apiCall({ url: NOTES.getNoteType(), method: "GET" }).then((response) => {
+  // return apiCall({ url: NOTES.getNoteType(), method: "GET" }).then((response) => {
     return {
       "status": "Success",
       "data": [
@@ -63,9 +63,9 @@ export const fetchGetNoteType = createAsyncThunk("notesSlice/fetchGetNoteType", 
       "count": 2
     };
   });
-});
+// });
 export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (client_id) => {
-  return apiCall({ url: NOTES.getNotesByClientId(client_id), method: "GET" }).then((response) => {
+  // return apiCall({ url: NOTES.getNotesByClientId(client_id), method: "GET" }).then((response) => {
     return {
       "status": "Success",
       "data": [
@@ -99,7 +99,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
       "count": 1
     };
   });
-});
+// });
 
 export const CreateNote = createAsyncThunk("notesSlice/CreateNote", (payload) => {
   return apiCall({ url: NOTES.createNote(payload), method: "POST", data: payload }).then((response) => {
@@ -153,6 +153,20 @@ export const notesSlice = createSlice({
     builder.addCase(fetchGetNoteType.rejected, (state, action) => {
       state.NoteTypeListing.loading = false;
       state.NoteTypeListing.error = action.error.message;
+    });
+    builder.addCase(fetchAllnotes.pending, (state) => {
+      state.NotesListing.loading = true;
+      state.NotesListing.data = [];
+      state.NotesListing.error = "";
+    });
+    builder.addCase(fetchAllnotes.fulfilled, (state, action) => {
+      state.NotesListing.loading = false;
+      state.NotesListing.data = action.payload;
+      state.NotesListing.error = "";
+    });
+    builder.addCase(fetchAllnotes.rejected, (state, action) => {
+      state.NotesListing.loading = false;
+      state.NotesListing.error = action.error.message;
     });
     builder.addCase(CreateNote.pending, (state) => {
       state.CreateNoteListing.loading = true;
