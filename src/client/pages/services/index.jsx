@@ -108,7 +108,7 @@ const Services = (props) => {
 
   useEffect(() => {
     if (serviceGroup?.data) {
-      // if (serviceCurrentState.state === "profile.updated") {
+      
       if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
         setListData(serviceGrpObj.services);
@@ -140,7 +140,6 @@ const Services = (props) => {
 
   // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
   useEffect(() => {
-    // if (serviceCurrentState.state === "profile.updated")
     if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
       setDataForGroupDetails();
     }
