@@ -63,7 +63,8 @@ const Users = () => {
       setOpenCreate(!openCreate);
     };
     const btnAttr = {
-      title: "Add New User",
+      title: locales[language].ADD_NEW_USER,
+      pageHeader: locales[language].USERS,
       onClickMethod,
       isVisible: true
     };
