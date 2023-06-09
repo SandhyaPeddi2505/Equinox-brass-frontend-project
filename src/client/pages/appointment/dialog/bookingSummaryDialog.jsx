@@ -107,7 +107,9 @@ const BookingSummaryDialog = () => {
 
               <Grid item lg={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Typography sx={AppointmentStyles().bookingSummaryTitle}>Booking Summary</Typography>
+                  <Typography sx={AppointmentStyles().bookingSummaryTitle}>
+                    {locales[language].BOOKING_SUMMARY}
+                  </Typography>
                   <Button onClick={handleClose} sx={AppointmentStyles().summaryClose}>
                     <Close />
                   </Button>
@@ -124,8 +126,10 @@ const BookingSummaryDialog = () => {
                             paddingBottom: 1
                           }}
                         >
-                          <Typography sx={AppointmentStyles().summarySubTitle}>Description</Typography>
-                          <Typography sx={AppointmentStyles().summarySubTitle}>Rate</Typography>
+                          <Typography sx={AppointmentStyles().summarySubTitle}>
+                            {locales[language].DESCRIPTION}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
                         </Box>
                         <Box
                           sx={{
@@ -168,7 +172,9 @@ const BookingSummaryDialog = () => {
                               justifyContent: "space-between"
                             }}
                           >
-                            <Typography sx={AppointmentStyles().descriptionLabel}>Gratuity</Typography>
+                            <Typography sx={AppointmentStyles().descriptionLabel}>
+                              {locales[language].GRATUITY}
+                            </Typography>
                             <Box sx={{ display: "flex", gap: "12px" }}>
                               <Typography>(20%) $94.00</Typography>
 
