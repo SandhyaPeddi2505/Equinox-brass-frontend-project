@@ -155,6 +155,8 @@ const ServiceMeta = ({
     dispatch(deleteServiceDetails(id))
       .unwrap()
       .then((resp) => {
+        setstatus(true);
+        dispatch(setServiceCurrentState({ state: "service.deleted", data: {} }));
         dispatch(
           showSnackBar({
             open: true,
@@ -162,7 +164,7 @@ const ServiceMeta = ({
             type: "success"
           })
         );
-        setstatus(true);
+
         handleClickClose();
       })
       .catch((err) => {
