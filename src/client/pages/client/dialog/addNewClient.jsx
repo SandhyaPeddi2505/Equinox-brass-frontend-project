@@ -347,9 +347,6 @@ function SimpleDialog(props) {
                   <Controller
                     name="Address"
                     control={control}
-                    rules={{
-                      required: locales[language].ADDRESSREQUIRED
-                    }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
