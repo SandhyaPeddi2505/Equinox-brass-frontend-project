@@ -8,6 +8,7 @@ import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
+import { find as _find } from "lodash";
 import { addServicesData } from "@redux/slices/services.slice";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getCachedUser } from "@config/msal-auth";
@@ -15,7 +16,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import { find as _find } from "lodash";
 
 const AddNewServiceDialog = ({
   open,
@@ -126,13 +126,24 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    const totalServiceTime =
-      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    if (totalServiceTime < 30) {
+    // const totalServiceTime =
+    //   parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
+    // if (totalServiceTime < 30) {
+    //   dispatch(
+    //     showSnackBar({
+    //       open: true,
+    //       message: locales[language].TOTAL_SERVICE_TIME,
+    //       type: "error"
+    //     })
+    //   );
+    //   return;
+    // }
+
+    if (parseFloat(payLoad.duration) > 0) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: "the min duration should be greater than 0",
           type: "error"
         })
       );
