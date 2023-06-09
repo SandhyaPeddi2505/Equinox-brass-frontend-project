@@ -1,13 +1,12 @@
 import { Box, Chip, Divider, FormLabel, Grid, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React from "react";
+import { useSelector } from "react-redux";
 
 import ServiceStyles from "./ServicesStyleConstants";
-import dialogStyle from "../ServicesStyleConstants";
 import { locales } from "@translations";
 import { experimentalStyled as styled } from "@mui/material/styles";
 
-const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList, isAddOn, groupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
 
@@ -85,7 +84,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
               {locales[language].SERVICE_GROUP}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-              {summary?.name}
+              {groupName}
             </Typography>
           </Item>
 
@@ -124,23 +123,23 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
           </Typography>
         </Item>
 
-        <Item>
+        {!isAddOn && <Item>
           <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
             {locales[language].ADDONS}
           </FormLabel>
           <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
             {selectedAdOns?.join()}
           </Typography>
-        </Item>
+        </Item>}
 
-        <Item>
+        {!isAddOn && <Item>
           <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
             {locales[language].COMPLIMENTARY}
           </FormLabel>
           <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
             {selectedComple?.join()}
           </Typography>
-        </Item>
+        </Item>}
       </Grid>
     </Box>
   );

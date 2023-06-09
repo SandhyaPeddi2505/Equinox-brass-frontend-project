@@ -4,32 +4,40 @@ import { useDispatch, useSelector } from "react-redux";
 import ClientHistory from "./../main/history";
 import ServicePackage from "./../main/servicePackage";
 import ClientStyles from "./../ClientStyleConstants";
-import GroupwiseCheckBoxes from "@components/groupwiseCheckboxes";
 import Profile from "./profileComponent/index";
 import Notes from "./../main/notes";
-import { REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, MEMBERSHIP_TYPE } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
-import addOnsData from "@utils/services.json";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useParams } from "react-router-dom";
-
+import { emitter } from "@utils/emitter";
 const Client = (props) => {
   const { clientId } = useParams();
-  const clientID = clientId?.split(":")[1];
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-
   useEffect(() => {
-    dispatch(getClientDetails(clientID));
+    const onClickMethod = () => {
+      setClientDialogopen(true);
+    };
+    const btnAttr = {
+      pageHeader: "Client",
+      onClickMethod,
+      isVisible: false
+    };
+
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
+  useEffect(() => {
+    dispatch(getClientDetails(clientId));
   }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -43,6 +51,7 @@ const Client = (props) => {
     dispatch(addServicesData(data));
   };
   const personalDetails = detailsData;
+
   return (
     <>
       <Box sx={ClientStyles().tabPanelPaper}>
@@ -56,21 +65,21 @@ const Client = (props) => {
                 <Box sx={{ display: "flex", mt: 1 }}>
                   <Typography sx={ClientStyles().userHeaderContent}>
                     {locales[language].CLIENT_ID} -{" "}
-                    <span style={{ color: "rgba(35, 36, 41, 1)" }}>{personalDetails?.clientId}</span>
+                    <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>{personalDetails?.clientId}</span>
                   </Typography>
 
                   <Typography sx={ClientStyles().userHeaderContent}>
-                    {personalDetails?.status?.toLowerCase() === "member" && (
+                    {personalDetails?.status === MEMBERSHIP_TYPE.member && (
                       <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                     )}
-                    {personalDetails?.status?.toLowerCase() === "non-member" && (
+                    {personalDetails?.status === MEMBERSHIP_TYPE.nonMember && (
                       <Chip
                         label={locales[language].NON_MEMBER}
                         size="small"
                         sx={ClientStyles().profileChipNonMember}
                       ></Chip>
                     )}
-                    {personalDetails?.status?.toLowerCase() === "expired" && (
+                    {(personalDetails?.status === MEMBERSHIP_TYPE.expired || personalDetails?.status === null) && (
                       <Chip
                         label={locales[language].EXPIRED}
                         size="small"

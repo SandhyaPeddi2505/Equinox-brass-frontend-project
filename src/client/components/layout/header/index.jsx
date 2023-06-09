@@ -121,7 +121,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             mr={2}
             component="span"
             sx={{
-              display: { xs: "none", md: "block", fontWeight: 600 },
+              display: { xs: "none", md: "block" },
+              fontWeight: 700,
+              fontSize: "18px",
               color: (theme) => theme.palette.header.contrastText
             }}
           >
@@ -131,14 +133,13 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             <Box>
               <img src={LocationPin} style={{ height: "14px", width: "12px", marginRight: "8px" }} />
               <Typography
-                mr={1}
                 variant="body2"
-                sx={{ color: (theme) => theme.palette.secondary.main }}
+                sx={{ color: (theme) => theme.palette.secondary.main, fontWeight: "400", fontSize: "15px" }}
                 component={"span"}
               >
                 Dallas Market Place
               </Typography>
-              <IconButton edge="start" sx={{ ml: 1 }}>
+              <IconButton edge="start" sx={{ ml: 1, p: 0, color: "#ACACAC" }}>
                 <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Box>

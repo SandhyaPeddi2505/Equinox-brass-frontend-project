@@ -1,10 +1,8 @@
 import { Box, Button, Dialog, DialogTitle, Divider, Paper, Radio, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React from "react";
 
 import ClientStyles from "../ClientStyleConstants";
 import { Close } from "@mui/icons-material";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import PropTypes from "prop-types";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 

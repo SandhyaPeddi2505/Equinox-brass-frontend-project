@@ -100,6 +100,24 @@ export const technicians = createSlice({
       state.error = ""; // action.error.message;
       state.updateTechnicianData = [];
     });
+    builder.addCase(updateTechnicianDetailsData.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(updateTechnicianDetailsData.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(updateTechnicianDetailsData.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
 });
 
@@ -114,6 +132,13 @@ export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id
 export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails", (data) => {
   const id = data.employeeId;
   return apiCall({ url: `${TECHNICIANS.updateTechnicianDetailsServices(id)}`, method: "PUT", data }).then(
+    (response) => response
+  );
+});
+
+export const updateTechnicianDetailsData = createAsyncThunk("updateTechnicianDetailsData", (data) => {
+  const id = data.employeeId;
+  return apiCall({ url: `${TECHNICIANS.updateTechnicianData(id)}`, method: "PUT", data }).then(
     (response) => response
   );
 });

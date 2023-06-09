@@ -391,7 +391,7 @@ const userLocations2 = (props) => {
   };
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
-      <Grid container spacing={2}>
+      <Grid container spacing={3}>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
@@ -580,6 +580,7 @@ const userLocations2 = (props) => {
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDeleteLocation(deleteID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

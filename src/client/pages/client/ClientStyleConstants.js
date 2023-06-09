@@ -37,14 +37,13 @@ const ClientStyles = () => {
   };
   const clientPaper = {
     backgroundColor,
-    height: "100%",
-    maxHeight: "100vh",
     overflowY: "auto",
     padding: (theme) => theme.spacing(3, 3),
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    postition: "absolute"
+    postition: "absolute",
+    borderRadius: "8px"
   };
 
   const noteButtonSection = {
@@ -67,9 +66,14 @@ const ClientStyles = () => {
     postition: "absolute"
   };
 
-  const datepickerStyle = {
+  const dropdownInputStyle = {
     width: "100%",
-    mt: 2
+    mt: 2,
+    ".MuiInputLabel-root": {
+      color: "#A1A2AE",
+      fontWeight: "400",
+      fontSize: "12px"
+    }
   };
   const parentBoxList = {
     width: "30%",
@@ -367,7 +371,7 @@ const ClientStyles = () => {
     mb: 1,
     fontWeight: "400"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
 
   const profileChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
@@ -445,9 +449,16 @@ const ClientStyles = () => {
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogBox = { ml: 5, mr: 5, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
-  const dialogTextField = { width: "100%" };
+  const dialogTextField = {
+    width: "100%",
+    ".MuiInputLabel-root": {
+      color: "#A1A2AE",
+      fontWeight: "400",
+      fontSize: "12px"
+    }
+  };
   const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
   const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
   const preferencesDataLabel = {
@@ -571,7 +582,19 @@ const ClientStyles = () => {
     borderBottom: "1px solid #EDEDED",
     width: "100%"
   };
-
+  const profileSuccessDone = {
+    marginTop: "20px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const profileSuccessMsg = {
+    marginTop: "15px",
+    marginBottom: "40px",
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -621,7 +644,7 @@ const ClientStyles = () => {
     dialogTextField,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
-    datepickerStyle,
+    dropdownInputStyle,
     addNote,
     profileDataTitle,
     profileDataLabel,
@@ -665,7 +688,9 @@ const ClientStyles = () => {
     operationDialogMsg,
     notesSaveButton,
     notesBorder,
-    filterListBg
+    filterListBg,
+    profileSuccessDone,
+    profileSuccessMsg
   };
 };
 

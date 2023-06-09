@@ -170,7 +170,7 @@ const Users = () => {
       field: "userLocationRoles",
       headerName: locales[language].LOCATIONS,
       headerAlign: "left",
-      minWidth: 150,
+      minWidth: 160,
       flex: 1,
       align: "left",
       renderCell: (params) => {
@@ -384,6 +384,7 @@ const Users = () => {
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
         onClose={closeDialog}
+        showCancel={true}
         onSave={() => deleteUserRecord(rowRecord.userId)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

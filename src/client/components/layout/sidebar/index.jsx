@@ -40,7 +40,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "User"
+    label: "User",
+    route: "/users"
   },
   {
     icon: (
@@ -49,7 +50,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "Roles"
+    label: "Roles",
+    route: "/roles/main"
   },
   {
     icon: (
@@ -58,7 +60,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "Locations"
+    label: "Locations",
+    route: "/locations"
   },
   {
     icon: (
@@ -67,7 +70,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "Clients"
+    label: "Clients",
+    route: "/client"
   },
   {
     icon: (
@@ -76,7 +80,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "Inventory"
+    label: "Inventory",
+    route: "/users"
   },
   {
     icon: (
@@ -85,7 +90,8 @@ const data = [
         <Divider orientation="vertical" />
       </>
     ),
-    label: "Practitioner"
+    label: "Practitioner",
+    route: "/practitioner"
   }
 ];
 const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) => {
@@ -212,7 +218,11 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               </ListItemButton>
               {open &&
                 data.map((item) => (
-                  <ListItemButton key={item.label} sx={{ py: 0, minHeight: 32, color: "#737485" }}>
+                  <ListItemButton
+                    key={item.label}
+                    sx={{ py: 0, minHeight: 32, color: "#737485" }}
+                    onClick={() => handleNavigate(item.route)}
+                  >
                     <ListItemIcon sx={{ color: "inherit", minWidth: "32px" }}>{item.icon}</ListItemIcon>
                     <ListItemText
                       primary={item.label}
@@ -226,6 +236,15 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         <Toolbar />
       </>
     );
+  };
+
+  const handleNavigate = (link, target) => {
+    if (toggleSidebar) handleDrawerToggle();
+    if (target === "_blank" || link.includes("http")) {
+      window.open(link);
+    } else {
+      navigate(link);
+    }
   };
 
   return (
