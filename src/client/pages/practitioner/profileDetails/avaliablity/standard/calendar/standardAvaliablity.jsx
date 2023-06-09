@@ -187,8 +187,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       slotDate
     };
     const body = {
-      startTime : startTime,
-      endTime : endTime
+      startTime: startTime,
+      endTime: endTime
     };
     dispatch(deleteAvailability(queryParams, body))
       .then((resp) => {
@@ -351,6 +351,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleDialogDeleteOpen}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => handleDelete()}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>

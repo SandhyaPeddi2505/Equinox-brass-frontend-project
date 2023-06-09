@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { experimentalStyled as styled } from "@mui/material/styles";
-import { Box, Typography, Grid, Chip, Divider, FormLabel } from "@mui/material";
-import { locales } from "@translations";
-import dialogStyle from "../ServicesStyleConstants";
+import { Box, Chip, Divider, FormLabel, Grid, Typography } from "@mui/material";
+import React from "react";
+import { useSelector } from "react-redux";
 
-const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
+import ServiceStyles from "./ServicesStyleConstants";
+import { locales } from "@translations";
+import { experimentalStyled as styled } from "@mui/material/styles";
+
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList, isAddOn, groupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
 
@@ -46,13 +47,24 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
     <Box>
       <Grid container spacing={2}>
         <Grid item xs={12}>
-          <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }} gutterBottom>
+          <Typography
+            sx={{
+              fontWeight: "700",
+              fontSize: "14px",
+              color: (theme) => theme.palette.header.titleColor,
+              marginBottom: "8px"
+            }}
+            gutterBottom
+          >
             {summary?.name} <Chip label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR} />
           </Typography>
         </Grid>
         <Grid item xs={12}>
-          <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }} gutterBottom>
-            {summary?.description} 
+          <Typography
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            gutterBottom
+          >
+            {summary?.description}
           </Typography>
         </Grid>
         <Grid item xs={12}>
@@ -60,126 +72,74 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
         </Grid>
         <Grid item xs={12} container spacing={2}>
           <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].BASE_PRICE}
             </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               $ {summary?.basePrice}
             </Typography>
           </Item>
           <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].SERVICE_GROUP}
             </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
-              {summary?.name}
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {groupName}
             </Typography>
           </Item>
 
           <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].DURATION}
             </FormLabel>
-            <Typography
-              variant="body1"
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
+            <Typography variant="body1" sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               {summary?.duration} Min
             </Typography>
           </Item>
           <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].PREPARATION_TIME}
             </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               {summary?.preparationTime} Min
             </Typography>
           </Item>
           <Item>
-            <FormLabel
-              id="demo-radio-buttons-group-label"
-              sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-            >
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
               {locales[language].CLEANUP_TIME}
             </FormLabel>
-            <Typography
-              sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-              gutterBottom
-            >
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
               {summary?.cleanUpTime} Min
             </Typography>
           </Item>
         </Grid>
 
         <Item>
-          <FormLabel
-            id="demo-radio-buttons-group-label"
-            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-          >
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
             {locales[language].INSTRUCTIONS}
           </FormLabel>
-          <Typography
-            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-            gutterBottom
-          >
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
             {summary?.instructions}
           </Typography>
         </Item>
 
-
-        <Item>
-          <FormLabel
-            id="demo-radio-buttons-group-label"
-            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-          >
+        {!isAddOn && <Item>
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
             {locales[language].ADDONS}
           </FormLabel>
-          <Typography
-            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-            gutterBottom
-          >
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
             {selectedAdOns?.join()}
           </Typography>
-        </Item>
+        </Item>}
 
-        <Item>
-          <FormLabel
-            id="demo-radio-buttons-group-label"
-            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
-          >
+        {!isAddOn && <Item>
+          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
             {locales[language].COMPLIMENTARY}
           </FormLabel>
-          <Typography
-            sx={{ fontWeight: "700", fontSize: "13px", color: (theme) => theme.palette.header.groupText }}
-            gutterBottom
-          >
+          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
             {selectedComple?.join()}
           </Typography>
-        </Item>
-
-
+        </Item>}
       </Grid>
     </Box>
   );

@@ -1,18 +1,18 @@
+import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { Typography, TextField, Grid, Box, InputLabel, Select, MenuItem, FormControl, Divider } from "@mui/material";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
+
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
 import { Controller } from "react-hook-form";
-import { locales } from "@translations";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
 import InputAdornment from "@mui/material/InputAdornment";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import ServiceStyles from "./ServicesStyleConstants";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
-  const [groupId, setGroupId] = useState(0);
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -31,12 +31,20 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               <Controller
                 name="serviceType"
                 control={control}
+                value={isAddOn}
                 render={({ field: props }) => (
-                  <Checkbox {...props} onChange={(e) => props.onChange(e.target.checked)} />
+                  <Checkbox
+                    {...props}
+                    onChange={(e) => {
+                      props.onChange(e.target.checked);
+                      setIsAddOn(e.target.checked);
+                    }}
+                    checked={isAddOn}
+                  />
                 )}
               />
             }
-            label={locales[language].ADDONS}
+            label={locales[language].ADDONSERVICE}
           />
         </FormGroup>
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
@@ -61,7 +69,11 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
                       <em>None</em>
                     </MenuItem>
                     {serviceGroup?.map((item) => {
-                      return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
+                      return (
+                        <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId == groupId}>
+                          {item?.serviceGroupName}
+                        </MenuItem>
+                      );
                     })}
                   </Select>
                 </FormControl>
@@ -85,18 +97,15 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               label={locales[language].DESCRIPTION}
               variant="outlined"
               fullWidth
-              {...register("description", { required: true })}
+              {...register("description")}
             />
-            {errors.description && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DESCRIPTION_REQUIRE}</Typography>
-            )}
           </Grid>
           <Grid item lg={6} mb={2}>
             <TextField
               label={locales[language].BASE_PRICE}
               InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
+                endAdornment: (
+                  <InputAdornment position="end">
                     <AttachMoneyIcon />
                   </InputAdornment>
                 )
@@ -168,13 +177,8 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register }) => {
               label={locales[language].INSTRUCTIONS}
               variant="outlined"
               fullWidth
-              {...register("instructions", { required: true })}
+              {...register("instructions")}
             />
-            {errors.instructions && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].INSTRUCTION_REQUIRED}
-              </Typography>
-            )}
           </Grid>
         </Grid>
       </Box>

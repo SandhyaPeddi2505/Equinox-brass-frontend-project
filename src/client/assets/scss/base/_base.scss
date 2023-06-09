@@ -6,7 +6,7 @@
 
 ::-webkit-scrollbar {
   width: 8px;
-  // height: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -18,7 +18,8 @@
   -webkit-border-radius: 8px;
   border-radius: 8px;
   border: none !important;
-  background-color: #c1c1c1;
+  background-color: #e6e6e6;
+  height: 8px;
 }
 
 input:-webkit-autofill,

@@ -5,7 +5,7 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
-import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
@@ -31,6 +31,14 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const renderMemberStatus = (status) => {
+    if (status === MEMBERSHIP_TYPE.member)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>;
+    if (status === MEMBERSHIP_TYPE.nonMember)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>;
+  };
   const columnsData = [
     {
       field: "clientId",
@@ -72,7 +80,7 @@ const ClientTable = (props) => {
     },
     {
       field: "lastVisited",
-      headerName: locales[language].LAST_VISITED,
+      headerName: locales[language].LAST_VISIT,
       headerAlign: "left",
       minWidth: 250,
       flex: 1,
@@ -86,17 +94,7 @@ const ClientTable = (props) => {
       flex: 1,
       align: "left",
       renderCell: (params) => {
-        return (
-          <Box>
-            {params.row.status === "Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>
-            ) : params.row.status === "Non Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>
-            ) : (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>
-            )}
-          </Box>
-        );
+        return <Box>{renderMemberStatus(params.row.status)}</Box>;
       }
     }
   ];
@@ -172,7 +170,7 @@ const ClientTable = (props) => {
   };
 
   const handleRowClick = (row) => {
-    navigate(`/client/details/:${row.row.clientId}`);
+    navigate(`/client/details/${row.row.clientId}`);
   };
 
   const navigate = useNavigate();
@@ -278,7 +276,7 @@ const ClientTable = (props) => {
     <>
       <TextField
         size="small"
-        sx={{ mb: 2, ml: 5, width: "299px" }}
+        sx={{ mb: 2, width: "299px" }}
         label={locales[language].SEARCH_CLIENT}
         onChange={searchValue}
         InputProps={{
@@ -297,7 +295,7 @@ const ClientTable = (props) => {
             loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
             rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0" }}
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}
             paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api

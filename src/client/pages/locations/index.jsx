@@ -31,7 +31,12 @@ const Locations = () => {
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     const onClickMethod = handleDialogCreateOpen;
-    const btnAttr = { title: locales[language].ADD_NEW_LOCATION, onClickMethod, isVisible: true };
+    const btnAttr = {
+      title: locales[language].ADD_NEW_LOCATION,
+      pageHeader: locales[language].LOCATIONS_LIST,
+      onClickMethod,
+      isVisible: true
+    };
     emitter.setHeaderButtonAttr(btnAttr);
   }, [language]);
 
@@ -219,10 +224,11 @@ const Locations = () => {
         onClose={handleAlertDeleteOpen}
         btnTxt={locales[language].YES}
         btnCancelTxt={locales[language].NO}
+        showCancel={true}
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].LOCATION)}?
         </Box>
       </ConfirmDialog>
     </>

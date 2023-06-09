@@ -33,11 +33,13 @@ import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../locationsStyles";
+import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const createdBy = getCachedUser().username;
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -125,7 +127,7 @@ const AddLocation = ({ isOpen, onClose }) => {
     setLoading(true);
 
     data.notes = muiInput;
-    data.createdBy = "user";
+    data.createdBy = createdBy;
     data.basePrice = 1;
     data.isActive = true;
 
@@ -196,7 +198,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       control={control}
                       rules={{
                         required: locales[language].LOCATIONREQ,
-                        minLength: { value: 3, message: locales[language].MINLOCATIONPATTERN },
+                        minLength: { value: 2, message: locales[language].MINLOCATIONPATTERN },
                         maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
                       }}
                       defaultValue=""
@@ -220,7 +222,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       name="locationCode"
                       control={control}
                       rules={{
-                        required: locales[language].LOCATIONCODE,
+                        required: locales[language].LOCATIONCODE
                       }}
                       defaultValue=""
                       render={({ field }) => (
@@ -266,7 +268,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                       name="addressLine2"
                       control={control}
                       rules={{
-                        required: locales[language].ADDRESS2,
                         minLength: { value: 3, message: locales[language].MINADDRESS2PATTERN },
                         maxLength: { value: 50, message: locales[language].MAXADDRESS2PATTERN }
                       }}
@@ -278,8 +279,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                           variant="outlined"
                           fullWidth
                           margin="normal"
-                          error={!!errors.addressLine2}
-                          helperText={errors.addressLine2 ? errors.addressLine2.message : null}
                           sx={{ mb: 2 }}
                         />
                       )}
@@ -440,7 +439,7 @@ const AddLocation = ({ isOpen, onClose }) => {
           </Box>
         </Paper>
       </Dialog>
-    </div >
+    </div>
   );
 };
 

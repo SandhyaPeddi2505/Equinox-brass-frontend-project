@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { addNewClient, fetchClientList } from "@redux/slices/addNewClient";
-
+import { fetchClientList } from "@redux/slices/addNewClient";
+import { closeSnackBar } from "@redux/slices/global";
 import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { locales } from "@translations";
 
 const Client = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // loading of data
   const dispatch = useDispatch();
@@ -17,20 +20,20 @@ const Client = (props) => {
   const dialogHandleClose = () => {
     setIsLoading(true);
     dispatch(fetchClientList())
-    .unwrap()
-    .then((resp) => {
-      setIsLoading(false);
-        })
-    .catch((err) => {
-      dispatch(
-        closeSnackBar({
-          open: true,
-          message: err,
-          type: "error"
-        })
-      );
-      setIsLoading(false);
-    });
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
     setClientDialogopen(!clientDialogopen);
   };
 
@@ -39,7 +42,8 @@ const Client = (props) => {
       setClientDialogopen(true);
     };
     const btnAttr = {
-      title: "Add New Client",
+      title: locales[language].ADD_NEW_CLIENT,
+      pageHeader: locales[language].CLIENTS_LIST,
       onClickMethod,
       isVisible: true
     };
@@ -49,7 +53,7 @@ const Client = (props) => {
 
   return (
     <>
-      <ClientTable isLoading={isLoading}/>
+      <ClientTable isLoading={isLoading} />
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
   );

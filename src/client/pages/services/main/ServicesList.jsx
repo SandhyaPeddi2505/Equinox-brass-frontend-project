@@ -1,11 +1,7 @@
 import {
-  Autocomplete,
-  Badge,
   Box,
   Button,
-  IconButton,
   InputAdornment,
-  Link,
   List,
   ListItem,
   ListItemButton,
@@ -15,10 +11,8 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
-import SearchIcon from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
 function ServicesList({
@@ -27,7 +21,10 @@ function ServicesList({
   setSelectedService,
   selectedService,
   selectedGroupId,
-  updatedServiceData
+  updatedServiceData,
+  setRefreshServiceGroup,
+  newlyAddedServiceId,
+  setNewlyAddedServiceId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
@@ -37,7 +34,7 @@ function ServicesList({
   useEffect(() => {
     setSearchService("");
     setServiceAutoCompleteList(servicesListData);
-  }, [selectedGroupId]);
+  }, [servicesListData, selectedGroupId]);
 
   const handleChange = (prop) => (event) => {
     setSearchService(event?.target?.value);
@@ -49,8 +46,10 @@ function ServicesList({
 
   useEffect(() => {
     setServiceAutoCompleteList(servicesListData);
+    setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
+      newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
 
@@ -80,8 +79,12 @@ function ServicesList({
           {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
             <ListItem
               sx={
-                selectedService?.serviceId === service.serviceId ||
-                (selectedService?.serviceId === undefined && index === 0)
+                newlyAddedServiceId > 0
+                  ? newlyAddedServiceId === service.serviceId
+                    ? ServiceStyles().selectedServiceListItemButton
+                    : ServiceStyles().serviceListItem
+                  : selectedService?.serviceId === service.serviceId ||
+                    (selectedService?.serviceId === undefined && index === 0)
                   ? ServiceStyles().selectedServiceListItemButton
                   : ServiceStyles().serviceListItem
               }

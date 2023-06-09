@@ -28,11 +28,13 @@ import TextFieldInput from "@components/textField";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
+import { getCachedUser } from "@config/msal-auth";
 
 const EditLocation = ({ isOpen, onClose, data }) => {
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const createdBy = getCachedUser().username;
 
   const dispatch = useDispatch();
 
@@ -127,10 +129,10 @@ const EditLocation = ({ isOpen, onClose, data }) => {
   const onSubmit = (data) => {
     setSubmitInProgress(true);
     data.notes = muiInput;
-    data.basePrice = 10;
-    data.modifiedBy = "user";
+    data.basePrice = 1;
+    data.modifiedBy = createdBy;
     data.isActive = true;
-  
+
     dispatch(updateLocation(data))
       .unwrap()
       .then((resp) => {

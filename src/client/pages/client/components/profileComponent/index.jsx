@@ -21,6 +21,7 @@ import moment from "moment";
 import { useParams } from "react-router-dom";
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
@@ -40,6 +41,8 @@ export default function profile() {
   const [editProfileImage, setEditProfile] = useState(false);
   const [deleteProfileImage, setDeleteProfile] = useState(false);
   const [updatedProfileImage, setProfileImage] = useState(null);
+  const [locations, setLocations] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
@@ -49,7 +52,7 @@ export default function profile() {
       dispatch(masterList())
         .unwrap()
         .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
         .catch((err) => {
           dispatch(
@@ -61,6 +64,9 @@ export default function profile() {
           );
         });
     }
+    dispatch(locationsList()).then((resp) => {
+      setLocations(resp?.payload?.data);
+    });
   }, []);
 
   const formValues = {
@@ -79,9 +85,9 @@ export default function profile() {
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     addressLine1: personalDetails.addressLine1,
-    city: personalDetails.city,
-    state: personalDetails.state,
-    country: personalDetails.country,
+    city: personalDetails.cityId,
+    state: personalDetails.stateId,
+    country: personalDetails.countryId,
     zipCode: personalDetails.zip
   };
   const {
@@ -94,12 +100,11 @@ export default function profile() {
     values: formValues
   });
   const onSubmit = (data) => {
+    setIsLoading(true);
     const payload = {};
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
-    const myBirthDate = moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-
-    const myBirthDateTime = `${myBirthDate}T06:23:26.083+00:00`
+    const myBirthDate = data.dob ? moment(data.dob).format(DATE_CONFIG.YEAR_DATE_FORMAT) : null;
 
     const updatePayload = {
       clientId: data?.clientId,
@@ -109,7 +114,7 @@ export default function profile() {
       middleName: null,
       email: data?.email,
       gender: data?.gender,
-      createdBy: createdBy?createdBy:'',
+      createdBy: createdBy || "",
       createdOn: null,
       modifiedBy: null,
       modifiedOn: null,
@@ -122,15 +127,15 @@ export default function profile() {
       phoneNumberType: null,
       status: null,
       defaultLocation: data?.defaultLocation,
-      birthDate: myBirthDateTime,
+      birthDate: myBirthDate,
       membershipData: null,
       cardOnFile: [],
       addressLine1: data?.addressLine1,
-      city: data?.city,
-      state: data?.state,
-      country: data?.country,
-      zip: data?.zip
-    }
+      cityId: data?.city,
+      stateId: data?.state,
+      countryId: data?.country,
+      zip: data?.zipCode
+    };
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
     payload.cardOnFile = detailsData.cardOnFile;
@@ -138,10 +143,13 @@ export default function profile() {
     dispatch(updateClientDetails(updatePayload))
       .unwrap()
       .then((response) => {
+        setIsLoading(false);
         setShowModal(!showModal);
         dispatch(getClientDetails(clientID));
       })
       .catch((err) => {
+        setIsLoading(false);
+        setEditOpen();
         dispatch(
           showSnackBar({
             open: true,
@@ -151,7 +159,7 @@ export default function profile() {
         );
       });
   };
-  const onError = (data) => { };
+  const onError = (data) => {};
   const setEditOpen = () => {
     setEnableEdit(!enableEdit);
   };
@@ -255,17 +263,24 @@ export default function profile() {
                 rules={{
                   required: errorMessage.Required
                 }}
-                defaultValue=""
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].DEFAULT_LOCATION}
-                    variant="outlined"
-                    fullWidth
-                    margin="normal"
+                    id="outlined-select-currency"
+                    sx={{ minWidth: "100%", mt: 2 }}
+                    select
                     error={!!errors.defaultLocation}
+                    label={locales[language].DEFAULT_LOCATION}
+                    value={String(field?.value)}
                     helperText={errors.defaultLocation ? errors.defaultLocation.message : null}
-                  />
+                  >
+                    {locations &&
+                      locations.map((option) => (
+                        <MenuItem key={option.id} value={option.name} sx={{ minWidth: "100%" }}>
+                          {option.name}
+                        </MenuItem>
+                      ))}
+                  </TextField>
                 )}
               />
             </Grid>
@@ -281,7 +296,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].ALTERPHONE_NUMBER}
+                    label={locales[language].PHONE}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -303,7 +318,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].ALTERNATE_PHONE}
+                    label={locales[language].ALTERNATE_PHONE_NO}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -455,6 +470,7 @@ export default function profile() {
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>
             <Button
+              disabled={isLoading}
               sx={{
                 color: (theme) => theme.palette.button.main,
                 bgackgroundColor: (theme) => theme.palette.button.contrastText,
@@ -468,7 +484,7 @@ export default function profile() {
             >
               {locales[language].CANCEL}
             </Button>
-            <Button sx={CommonStyleConstants().saveChangesButton} type="submit">
+            <Button disabled={isLoading} sx={CommonStyleConstants().saveChangesButton} type="submit">
               {locales[language].SAVE}
             </Button>
           </Box>
