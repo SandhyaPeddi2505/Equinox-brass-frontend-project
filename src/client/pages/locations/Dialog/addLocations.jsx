@@ -268,7 +268,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                       name="addressLine2"
                       control={control}
                       rules={{
-                        required: locales[language].ADDRESS2,
                         minLength: { value: 3, message: locales[language].MINADDRESS2PATTERN },
                         maxLength: { value: 50, message: locales[language].MAXADDRESS2PATTERN }
                       }}
@@ -280,8 +279,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                           variant="outlined"
                           fullWidth
                           margin="normal"
-                          error={!!errors.addressLine2}
-                          helperText={errors.addressLine2 ? errors.addressLine2.message : null}
                           sx={{ mb: 2 }}
                         />
                       )}
