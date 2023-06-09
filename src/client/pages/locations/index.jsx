@@ -228,7 +228,7 @@ const Locations = () => {
         onSave={() => deleteLocationRecord(locationRowRecord.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].LOCATION)}?
         </Box>
       </ConfirmDialog>
     </>
