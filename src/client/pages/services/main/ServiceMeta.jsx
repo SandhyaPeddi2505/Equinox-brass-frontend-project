@@ -314,7 +314,7 @@ const ServiceMeta = ({
         onSave={() => handleDelete(serviceDetails?.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].SERVICE)}?
         </Box>
       </ConfirmDialog>
     </>
