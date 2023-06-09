@@ -126,24 +126,13 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    // const totalServiceTime =
-    //   parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    // if (totalServiceTime < 30) {
-    //   dispatch(
-    //     showSnackBar({
-    //       open: true,
-    //       message: locales[language].TOTAL_SERVICE_TIME,
-    //       type: "error"
-    //     })
-    //   );
-    //   return;
-    // }
-
-    if (parseFloat(payLoad.duration) > 0) {
+    const totalServiceTime =
+      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
+    if (totalServiceTime < 30) {
       dispatch(
         showSnackBar({
           open: true,
-          message: "the min duration should be greater than 0",
+          message: locales[language].TOTAL_SERVICE_TIME,
           type: "error"
         })
       );
