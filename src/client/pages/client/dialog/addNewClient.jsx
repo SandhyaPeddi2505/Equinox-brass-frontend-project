@@ -47,7 +47,7 @@ function SimpleDialog(props) {
   const [listCities, setListCities] = useState("");
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
-  const [citiesId, setcitiesId] = useState("");
+  const [cityId, setcitiesId] = useState("");
   const [location, setLocation] = useState();
   const [alterEmail, setAlterEmail] = useState("");
   const [email, setEmail] = useState("");
@@ -166,9 +166,9 @@ function SimpleDialog(props) {
       phoneNo: data.phone,
       alternatePhone: data.alternatePhone,
       defaultLocation: location,
-      dateOfBirth: data.birthDate,
-      address: data.Address,
-      citiesId,
+      birthDate: data.birthDate,
+      addressLine1: data.Address,
+      cityId,
       countryId,
       stateId,
       zip: data.Zip,
@@ -200,7 +200,10 @@ function SimpleDialog(props) {
   return (
     <>
       <Dialog fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          style={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
+        >
           <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
             <Box sx={ClientStyles().dialogTitle}>
               <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
@@ -344,9 +347,6 @@ function SimpleDialog(props) {
                   <Controller
                     name="Address"
                     control={control}
-                    rules={{
-                      required: locales[language].ADDRESSREQUIRED
-                    }}
                     defaultValue=""
                     render={({ field }) => (
                       <TextField
@@ -355,8 +355,6 @@ function SimpleDialog(props) {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.Address}
-                        helperText={errors.Address ? errors.Address.message : null}
                         sx={ClientStyles().dialogTextField}
                       />
                     )}
@@ -386,9 +384,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!countryId && addClicked ? locales[language].COUNTRYREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -414,9 +409,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!stateId && addClicked ? locales[language].STATEREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -442,9 +434,6 @@ function SimpleDialog(props) {
                       </TextField>
                     )}
                   />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!citiesId && addClicked ? locales[language].CITYREQUIRED : ""}
-                  </Box>
                 </Grid>
                 <Grid item lg={3}>
                   <Controller
@@ -462,8 +451,6 @@ function SimpleDialog(props) {
                         variant="outlined"
                         fullWidth
                         margin="normal"
-                        error={!!errors.Zip}
-                        helperText={errors.Zip ? errors.Zip.message : null}
                         sx={ClientStyles().dialogTextField}
                       />
                     )}

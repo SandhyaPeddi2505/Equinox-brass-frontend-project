@@ -11,12 +11,12 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
+
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
-import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import ConfirmDialog from "@components/dialog/confirmDialog";
@@ -41,19 +41,20 @@ const ServiceMeta = ({
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
-
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
-    if(selectedService&&selectedService?.serviceId){
+    if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
       dispatch(getServiceDetailsById(selectedService?.serviceId)).then((resp) => {
         if (!resp.payload) setHasServicesData(false);
         else setHasServicesData(true);
       });
+    } else {
+      setHasServicesData(false);
     }
     setEditModeOn(false);
-  }, [selectedService?.serviceId, selectedGroupId]);
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -68,11 +69,6 @@ const ServiceMeta = ({
   };
 
   const saveAddOnsData = (addOnIds) => {
-    // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(addOnIds)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
     const data = {
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
@@ -98,6 +94,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -111,11 +109,6 @@ const ServiceMeta = ({
   };
 
   const saveCompleData = (compleIDs) => {
-    if (!size(compleIDs)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
-
     const data = {
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
@@ -143,6 +136,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -160,6 +155,8 @@ const ServiceMeta = ({
     dispatch(deleteServiceDetails(id))
       .unwrap()
       .then((resp) => {
+        setstatus(true);
+        dispatch(setServiceCurrentState({ state: "service.deleted", data: {} }));
         dispatch(
           showSnackBar({
             open: true,
@@ -167,7 +164,7 @@ const ServiceMeta = ({
             type: "success"
           })
         );
-        setstatus(true);
+
         handleClickClose();
       })
       .catch((err) => {
@@ -248,7 +245,7 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                     {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
+                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
                       {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
                       {isRegular && (
                         <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
@@ -259,7 +256,11 @@ const ServiceMeta = ({
                     <ServiceProfile
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
-                      EditModeAttr={{ state: editModeOn, fn: setEditModeOn, setSelectedServiceData }}
+                      EditModeAttr={{
+                        state: editModeOn,
+                        fn: setEditModeOn,
+                        setSelectedServiceData
+                      }}
                       selectedGroupId={selectedGroupId}
                       selectedGroupName={selectedGroupName}
                       serviceGroupData={serviceGroupData?.data}
@@ -267,9 +268,11 @@ const ServiceMeta = ({
                       selectedServiceId={selectedService?.serviceId}
                     />
                   </TabPanel>
-                  { locationDetailsData &&<TabPanel value={2}>
-                    <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
-                  </TabPanel>}
+                  {locationDetailsData && (
+                    <TabPanel value={2}>
+                      <Table selectedService={selectedService} locationDetailsData={locationDetailsData} />
+                    </TabPanel>
+                  )}
                   {isRegular && (
                     <TabPanel value={3}>
                       <GroupwiseCheckBoxes
@@ -313,7 +316,7 @@ const ServiceMeta = ({
         onSave={() => handleDelete(serviceDetails?.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].SERVICE)}?
         </Box>
       </ConfirmDialog>
     </>

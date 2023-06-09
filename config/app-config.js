@@ -12,9 +12,8 @@ module.exports = {
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
-    PHONE_NUMBER:
-    /^\d{0,16}$/,
-    ALTERPHONE_NUMBER: /^\d{0,16}$/
+    PHONE_NUMBER: /^[\d()+\-]{1,16}$/,
+    ALTERPHONE_NUMBER: /^[\d()+\-]{1,16}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -63,21 +62,20 @@ module.exports = {
   ],
   TaxGroup: [
     {
-      "id": 1,
-      "name": "CA Tax"
+      id: 1,
+      name: "CA Tax"
     },
     {
-      "id": 2,
-      "name": "DC TAX"
+      id: 2,
+      name: "DC TAX"
     },
     {
-      "id": 3,
-      "name": "No Tax"
+      id: 3,
+      name: "No Tax"
     },
     {
-      "id": 4,
-      "name": "NY Sales Tax"
-
+      id: 4,
+      name: "NY Sales Tax"
     }
   ],
   sampleCrudRoutes: {
@@ -140,10 +138,8 @@ module.exports = {
     CLIENT_HISTORY: "clientHistorySlice",
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
-    MASTER: "masterSlice",
     CLIENT_PREFERENCE: "clientPreference",
-    USERS_ROLES: "usersRolesSlice",
-    CLIENT_PREFERENCE: "clientPreference"
+    USERS_ROLES: "usersRolesSlice"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -211,6 +207,11 @@ module.exports = {
     barcodeId: "Barcode ID",
     memberId: "Member ID",
     email: "Username/Email"
+  },
+  MEMBERSHIP_TYPE: {
+    member: "Member",
+    nonMember: "Non Member",
+    expired: "Expired"
   },
   EVENT_TYPE_VALIDATION: {
     name: "Name is required",

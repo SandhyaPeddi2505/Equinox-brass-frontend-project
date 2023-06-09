@@ -71,25 +71,31 @@ const LocationGridTable = (props) => {
   const theme = useTheme();
   const dispatch = useDispatch();
   const locationDetailsRecord = useSelector((state) => state.locationDefultReducer.LocationListing.data);
+  const isloaded = useSelector((state) => state.locationDefultReducer.LocationListing.loading);
   const [isDefault, setIsDefault] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const { locationDetailsData, selectedService } = props;
   const [editCheck, setEditCheck] = useState(false);
   const [rowDetails, setRowDetails] = useState();
-  const [price, setPrice] = React.useState("");
+  const [price, setPrice] = useState("");
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
-  const [defaultLocations, setDefaultLocations] = useState(locationDetailsData ? locationDetailsData : locationDetailsRecord ? locationDetailsRecord : '');
+
+  const [defaultLocations, setDefaultLocations] = useState(() => {
+    const initialState = locationDetailsData ? locationDetailsData : locationDetailsRecord ? locationDetailsRecord : ''
+    return locationDetailsRecord;
+  });
   const [textPrice, setTextPrice] = useState();
   const [selectedTaxId, setSelectedTaxId] = useState();
   const myConstant = () => {
     setIsDefault(theme.palette.isLocationDefault);
   };
-
+  
   useEffect(() => {
     dispatch(fetchLocationDetails(selectedService?.serviceId));
     myConstant();
-  }, [defaultLocations]);
+  }, []);
+
   const AvailabilityDrop = [
     { key: "1", label: locationDefault.AVAILABLE, value: true },
     { key: "2", label: locationDefault.UNAVAILABLE, value: false }
@@ -101,7 +107,7 @@ const LocationGridTable = (props) => {
   const onEditDone = (details) => {
     const createdBy = getCachedUser().username;
     const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
-    const editLocationArray = _.map(defaultLocations, (locationDetails) => {
+    const editLocationArray = _.map(locationDetailsRecord, (locationDetails) => {
       if (locationDetails.locationId === rowDetails.locationId) {
         return {
           ...locationDetails,
@@ -131,26 +137,12 @@ const LocationGridTable = (props) => {
         createdBy
       }
     ];
-    setDefaultLocations(editLocationArray);
 
     setEditCheck(false);
     dispatch(editLocationRowDetails(singleEditRow))
       .unwrap()
       .then((resp) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
-          .unwrap()
-          .then((newresp) => {
-            setDefaultLocations(newresp)
-          })
-          .catch((err) => {
-            dispatch(
-              showSnackBar({
-                open: true,
-                message: locales[language].LOCATION_ERROR_MESSAGE,
-                type: "error"
-              })
-            );
-          });
         dispatch(
           showSnackBar({
             open: true,
@@ -164,19 +156,6 @@ const LocationGridTable = (props) => {
       })
       .catch((err) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
-          .unwrap()
-          .then((newresp) => {
-            setDefaultLocations(newresp)
-          })
-          .catch((err) => {
-            dispatch(
-              showSnackBar({
-                open: true,
-                message: locales[language].LOCATION_ERROR_MESSAGE,
-                type: "error"
-              })
-            );
-          });
         dispatch(
           showSnackBar({
             open: true,
@@ -193,7 +172,7 @@ const LocationGridTable = (props) => {
   const onSelectAllHandler = () => {
     const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const createdBy = getCachedUser().username;
-    const chekAllAvailability = _.map(defaultLocations, (locationData) => {
+    const chekAllAvailability = _.map(locationDetailsRecord, (locationData) => {
       return {
         ...locationData,
         eventTypeId: selectedService?.serviceId,
@@ -206,14 +185,12 @@ const LocationGridTable = (props) => {
 
     setEditCheck(false);
     setIsChecked(!isChecked);
-    setDefaultLocations(chekAllAvailability);
     dispatch(editLocationDetails(chekAllAvailability))
       .unwrap()
       .then((resp) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
           .unwrap()
           .then((newresp) => {
-            setDefaultLocations(newresp)
           })
           .catch((err) => {
             dispatch(
@@ -236,7 +213,6 @@ const LocationGridTable = (props) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
           .unwrap()
           .then((newresp) => {
-            setDefaultLocations(newresp)
           })
           .catch((err) => {
             dispatch(
@@ -305,7 +281,7 @@ const LocationGridTable = (props) => {
                       id="demo-simple-select-standard"
                       onChange={handleAvailabilityChange}
                       label={locales[language].AVAILABILITY}
-                      defaultValue={availableData}
+                      defaultValue={availableData ? availableData : false}
                       sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {AvailabilityDrop &&
@@ -359,7 +335,7 @@ const LocationGridTable = (props) => {
                       id="demo-simple-select-standard"
                       onChange={handleTaxChange}
                       label={locales[language].SELECT_TAXES}
-                      defaultValue={selectedTaxId}
+                      defaultValue={selectedTaxId ? selectedTaxId : 1}
                       sx={ServiceStyles().serviceAvailablitySelect}
                     >
                       {locationTaxData &&
@@ -630,35 +606,37 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      {locationDetailsRecord && (
-        <Box component="div" sx={{ height: 400, width: "100%" }}>
-          {defaultLocations ? <DataGrid
-            rows={defaultLocations}
-            columns={columnsData}
-            pageSize={9}
-            rowsPerPageOptions={[10]}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "none", borderTop: "none" }}
-            getRowId={(row) => row[id]}
-            onPaginationModelChange={(model) => setPageSize(model)}
-            pageSizeOptions={rowsPerPageOptions}
-            paginationModel={pageSize}
-            autoHeight={autoHeight}
-            initialState={{
-              sorting: {
-                sortModel: [{ field: sortColumn, sort: sortBy }]
-              }
-            }}
-            slots={{
-              toolbar: Toolbar
-            }}
-            hideFooter={hideFooter}
-            disableRowSelectionOnClick
-          /> :
-            <Typography variant="h5" mt="25px" align="center">
-              {locales[language].DATA_NOT_FOUND}
-            </Typography>}
-        </Box>
-      )}
+      <Box component="div" sx={{ height: 400, width: "100%" }}>
+        {locationDetailsRecord ? <DataGrid
+          rows={locationDetailsRecord}
+          loading={isloaded}
+          columns={columnsData}
+          pageSize={9}
+          rowsPerPageOptions={[10]}
+          sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", borderBottom: "none", borderTop: "none" }}
+          getRowId={(row) => row[id]}
+          onPaginationModelChange={(model) => setPageSize(model)}
+          pageSizeOptions={rowsPerPageOptions}
+          paginationModel={pageSize}
+          autoHeight={autoHeight}
+          initialState={{
+            sorting: {
+              sortModel: [{ field: sortColumn, sort: sortBy }]
+            }
+          }}
+          slots={{
+            toolbar: Toolbar
+          }}
+          hideFooter={hideFooter}
+          disableRowSelectionOnClick
+        /> :
+          <Typography variant="h5" mt="25px" align="center">
+            {locales[language].DATA_NOT_FOUND}
+          </Typography>}
+      </Box>
+
+
+
     </>
   );
 };

@@ -30,7 +30,8 @@ const ServiceStyles = () => {
     padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
+    borderRadius: "8px"
   };
 
   const parentBoxList = {

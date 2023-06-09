@@ -133,7 +133,7 @@ export default function ServiceGroupDialog(props) {
               </DialogTitle>
               <CloseIcon
                 onClick={handleClose}
-                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0" }}
+                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0", cursor: "pointer" }}
               ></CloseIcon>
             </Box>
             <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />

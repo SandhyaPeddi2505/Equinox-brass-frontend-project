@@ -104,42 +104,9 @@ export default function SampleDialog(props) {
             {imageUrl && type === CONSTANTS.EDIT && <img src={imageUrl} alt="Uploaded Image" height="300" />}
             {type === CONSTANTS.DELETE && (
               <>
-                {/* <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-                  <Typography>{locales[language].PROFILE_DELETE_CONFIRMATION}</Typography>
-                </Grid>
-                <Button
-                  autoFocus
-                  onClick={deleteImage}
-                  sx={{
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    "&:hover": {
-                      bgcolor: (theme) => theme.palette.button.main
-                    }
-                  }}
-                >
-                  {locales[language].YES}
-                </Button> */}
-                {/* <Dialog maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
-                  <DialogContent>
-                    <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}> */}
                 <img src={exclaimationIcon} height="70" style={{ marginTop: "20px", marginBottom: "20px" }} />
-                {/* <Typography
-                        variant="h6"
-                        sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
-                      >
-                        {locales[language].ARE_YOU_SURE}
-                      </Typography> */}
+
                 <Typography>{locales[language].PROFILE_DELETE_CONFIRMATION}</Typography>
-                {/* <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
-                        {locales[language].DELETE_PREF_LOC}
-                        <Typography
-                          variant="subtitle1"
-                          sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}
-                        >
-                          {confirmDeleteData?.locationName}
-                        </Typography>
-                      </Typography> */}
 
                 <Button
                   // onClick={() => setConfirmDeleteData(null)}
@@ -180,24 +147,6 @@ export default function SampleDialog(props) {
             )}
           </DialogContentText>
         </DialogContent>
-        {/* <DialogActions sx={{ display: "flex", justifyContent: "space-around" }}> */}
-        {/* {type === CONSTANTS.EDIT && (
-            <Button
-              autoFocus
-              onClick={handleClose}
-              sx={{
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
-              {locales[language].DONE}
-            </Button>
-          )} */}
-        {/* </DialogActions> */}
-        {/* </Paper> */}
       </Dialog>
     </div>
   );
