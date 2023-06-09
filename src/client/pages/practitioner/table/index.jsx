@@ -39,8 +39,8 @@ const defaultProps = {
   filters: false,
   title: "",
   toggleTitle: true,
-  hideFooter: true,
-  hideFooterPagination: true,
+  hideFooter: false,
+  hideFooterPagination: false,
   emptyData: "No Data Found",
   hiddenColumnData: {},
   rowClickAction: () => {}
@@ -108,7 +108,8 @@ const PractitionerGridTable = (props) => {
           initialState={{
             sorting: {
               sortModel: [{ field: sortColumn, sort: sortBy }]
-            }
+            },
+            pagination: { paginationModel: { pageSize: 5 } }
           }}
           slots={{
             toolbar: Toolbar

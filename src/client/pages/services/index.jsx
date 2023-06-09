@@ -15,6 +15,7 @@ import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import "./index.scss";
+import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { find as _find } from "lodash";
 
@@ -57,7 +58,13 @@ const Services = (props) => {
         );
       });
   };
-
+  useEffect(() => {
+    const btnAttr = {
+      pageHeader: locales[language].SERVICES,
+      isVisible: false
+    };
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
   useEffect(() => {
     // Component Load fetch data
     setDataForGroupDetails();
