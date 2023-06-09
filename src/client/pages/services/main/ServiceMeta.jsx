@@ -17,7 +17,6 @@ import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
-import { size } from "lodash";
 import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import ConfirmDialog from "@components/dialog/confirmDialog";

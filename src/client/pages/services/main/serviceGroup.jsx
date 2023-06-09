@@ -15,7 +15,6 @@ function ServiceGroup(props) {
     serviceData,
     getSelectedGroupId,
     setRefreshServiceGroup,
-    demo,
     getSelectedGroupName,
     setSelectedGroupId,
     selectedGroupId
@@ -23,19 +22,10 @@ function ServiceGroup(props) {
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
-  const [name, setGrpName] = useState({});
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const count = serviceData?.length;
-
-  const getName = (n) => {
-    serviceData.map((data) => {
-      if (data.serviceGroupName === n) {
-        setGrpName(data);
-      }
-    });
-  };
 
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
@@ -53,8 +43,6 @@ function ServiceGroup(props) {
     getSelectedGroupName(grpName);
     getSelectedGroupId(id);
     setSelectedGroupId(id);
-    getName(grpName);
-    demo(id);
   };
 
   const openEditDialog = (service) => {

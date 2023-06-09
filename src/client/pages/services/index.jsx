@@ -25,7 +25,6 @@ const Services = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
-  const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedGroupName, setSelectedGroupName] = useState();
@@ -34,7 +33,6 @@ const Services = (props) => {
   const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
   const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
-  const [selectedServiceGroup, setSelectedServiceGroup] = useState({});
   const [refreshParent, setRefreshParent] = useState(false);
   const [refreshKey, setRefreshKey] = useState();
   const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
@@ -48,7 +46,6 @@ const Services = (props) => {
       .unwrap()
       .then((resp) => {
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
-        setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
         dispatch(
@@ -76,7 +73,7 @@ const Services = (props) => {
 
   useEffect(() => {
     // Update on isOpen Change
-    setIsAddOn(false)
+    setIsAddOn(false);
   }, [isOpen]);
 
   useEffect(() => {
@@ -148,14 +145,6 @@ const Services = (props) => {
     return listDt;
   };
 
-  const demo = (data) => {
-    serviceGroup.data?.map((item) => {
-      if (item.serviceGroupId === data) {
-        setSelectedServiceGroup(item);
-      }
-    });
-  };
-
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
   };
@@ -168,7 +157,6 @@ const Services = (props) => {
           resp?.data?.map((serviceGroup) => {
             if (serviceGroup.serviceGroupId === selectedGroupId) {
               if (serviceGroup?.services?.length) {
-                setSelectedServiceGroup(serviceGroup?.services);
                 setSelectedService(serviceGroup?.services[0]);
               }
             }
@@ -197,7 +185,6 @@ const Services = (props) => {
           setRefreshServiceGroup={setRefreshServiceGroup}
           setSelectedGroupId={setSelectedGroupId}
           selectedGroupId={selectedGroupId}
-          demo={demo}
         />
       )}
       {serviceGroup && serviceGroup.data?.length ? (
