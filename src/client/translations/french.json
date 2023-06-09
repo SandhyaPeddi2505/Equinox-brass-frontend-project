@@ -223,7 +223,7 @@
   "LAST_VISIT": "Derniere visite",
   "SEARCH_CLIENT": "Rechercher un client",
   "LOCATIONREQ": "L'emplacement est requis",
-  "MINLOCATIONPATTERN": "L'emplacement doit comporter au moins 3 caractères",
+  "MINLOCATIONPATTERN": "L'emplacement doit comporter au moins 2 caractères",
   "MAXLOCATIONPATTERN": "L'emplacement ne doit pas dépasser 15 caractères",
   "ADDRESS1": "La ligne d'adresse 1 est obligatoire",
   "MINADDRESS1PATTERN": "La ligne d'adresse 1 doit comporter au moins 3 caractères",

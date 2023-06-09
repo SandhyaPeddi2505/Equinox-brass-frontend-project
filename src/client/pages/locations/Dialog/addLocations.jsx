@@ -198,7 +198,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       control={control}
                       rules={{
                         required: locales[language].LOCATIONREQ,
-                        minLength: { value: 3, message: locales[language].MINLOCATIONPATTERN },
+                        minLength: { value: 2, message: locales[language].MINLOCATIONPATTERN },
                         maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
                       }}
                       defaultValue=""
