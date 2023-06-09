@@ -176,9 +176,6 @@ const ServiceProfile = ({
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
             >
-              <MenuItem value={0}>
-                <em>None</em>
-              </MenuItem>
               {serviceTypeData?.map((item, idx) => {
                 return (
                   <MenuItem key={idx} value={item?.id}>

@@ -33,10 +33,14 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                 control={control}
                 value={isAddOn}
                 render={({ field: props }) => (
-                  <Checkbox {...props} onChange={(e) => {
-                    props.onChange(e.target.checked)
-                    setIsAddOn(e.target.checked)
-                  }} checked={isAddOn}/>
+                  <Checkbox
+                    {...props}
+                    onChange={(e) => {
+                      props.onChange(e.target.checked);
+                      setIsAddOn(e.target.checked);
+                    }}
+                    checked={isAddOn}
+                  />
                 )}
               />
             }
@@ -65,7 +69,11 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       <em>None</em>
                     </MenuItem>
                     {serviceGroup?.map((item) => {
-                      return <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId==groupId}>{item?.serviceGroupName}</MenuItem>;
+                      return (
+                        <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId == groupId}>
+                          {item?.serviceGroupName}
+                        </MenuItem>
+                      );
                     })}
                   </Select>
                 </FormControl>
@@ -89,11 +97,8 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].DESCRIPTION}
               variant="outlined"
               fullWidth
-              {...register("description", { required: true })}
+              {...register("description")}
             />
-            {errors.description && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DESCRIPTION_REQUIRE}</Typography>
-            )}
           </Grid>
           <Grid item lg={6} mb={2}>
             <TextField
@@ -172,13 +177,8 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].INSTRUCTIONS}
               variant="outlined"
               fullWidth
-              {...register("instructions", { required: true })}
+              {...register("instructions")}
             />
-            {errors.instructions && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].INSTRUCTION_REQUIRED}
-              </Typography>
-            )}
           </Grid>
         </Grid>
       </Box>
