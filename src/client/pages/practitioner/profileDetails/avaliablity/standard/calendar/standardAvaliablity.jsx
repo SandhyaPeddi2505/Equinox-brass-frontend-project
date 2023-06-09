@@ -69,7 +69,6 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   }, []);
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    // console.log("Locatio ID", standardAvaliabilityRecords);
     const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
     setWorkingHoursId(currentLocationDetails.id);
 
@@ -92,7 +91,6 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
-    // console.log("Standard Availability Records ---", standardAvaliabilityRecords);
     const scheduledData = map(standardAvaliabilityRecords.empWorkingHours, (record, key) => {
       const locationName = record.locationName ? record.locationName : ""; // temporary purpose
       const locationId = record.locationId;
@@ -336,7 +334,6 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         locationId={selectedLocationId}
         employeeId={employeeId}
         selectedDay={selectedDay}
-        locationName={locationName}
       />
       <UpdateAvailabilityDialog
         isOpen={isUpdateOpen}

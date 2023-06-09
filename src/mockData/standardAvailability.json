@@ -5,8 +5,8 @@
       {
           "id": 1,
           "employeeId": 1,
-          "locationId": 1,
-          "locationName": "Dallas",
+          "locationId": 6,
+          "locationName": "Anthem",
           "avalabilities": [
               {
                   "activeFromDate": "2023-05-11T00:00:00.000+00:00",
@@ -153,6 +153,44 @@
                   ]
               }
           ]
-      }
+      },
+      {
+        "id": 2,
+        "employeeId": 1,
+        "locationId": 1,
+        "locationName": "Dallas",
+        "avalabilities": [
+            {
+                "activeFromDate": "2023-05-07T00:00:00.000+00:00",
+                "dayOfWeek": "Sunday",
+                "timeSlots": [
+                    {
+                        "id": null,
+                        "note": null,
+                        "startTime": "01:00:00",
+                        "endTime": "01:30:00"
+                    },
+                    {
+                        "id": null,
+                        "note": null,
+                        "startTime": "02:00:00",
+                        "endTime": "02:30:00"
+                    }
+                ]
+            },
+            {
+                "activeFromDate": "2023-05-08T00:00:00.000+00:00",
+                "dayOfWeek": "Monday",
+                "timeSlots": [
+                    {
+                        "id": null,
+                        "note": null,
+                        "startTime": "04:00:00",
+                        "endTime": "04:30:00"
+                    }
+                ]
+            }          
+        ]
+    }
   ]
 }

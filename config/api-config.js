@@ -188,8 +188,9 @@ export const CUSTOMAVAIABLITY = {
 
 export const STANDARDAVAILABILITY = {
   standardAvailabilityList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvailability?employeeId=${data.employeeId}`;
-    else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+    if (data) {
+      return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standard/employee/${data.employeeId}`;
+    }
   },
   create: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
