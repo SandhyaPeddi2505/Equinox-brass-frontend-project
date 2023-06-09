@@ -93,7 +93,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].DESCRIPTION}
               variant="outlined"
               fullWidth
-              {...register("description", { required: true })}
+              {...register("description")}
             />
           </Grid>
           <Grid item lg={6} mb={2}>
@@ -173,7 +173,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].INSTRUCTIONS}
               variant="outlined"
               fullWidth
-              {...register("instructions", { required: true })}
+              {...register("instructions")}
             />
           </Grid>
         </Grid>
