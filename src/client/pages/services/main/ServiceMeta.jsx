@@ -11,7 +11,8 @@ import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
+
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
 import { showSnackBar } from "@redux/slices/global";
@@ -41,7 +42,6 @@ const ServiceMeta = ({
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
-
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
@@ -51,9 +51,11 @@ const ServiceMeta = ({
         if (!resp.payload) setHasServicesData(false);
         else setHasServicesData(true);
       });
+    } else {
+      setHasServicesData(false);
     }
     setEditModeOn(false);
-  }, [selectedService?.serviceId, selectedGroupId]);
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -68,11 +70,6 @@ const ServiceMeta = ({
   };
 
   const saveAddOnsData = (addOnIds) => {
-    // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(addOnIds)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
     const data = {
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
@@ -98,6 +95,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -111,11 +110,6 @@ const ServiceMeta = ({
   };
 
   const saveCompleData = (compleIDs) => {
-    if (!size(compleIDs)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
-
     const data = {
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
@@ -143,6 +137,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
