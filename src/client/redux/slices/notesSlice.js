@@ -71,30 +71,69 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
       "data": [
         {
           "id": 1,
-          "note": "Medical Notes",
-          "description": "Simple Note for creating the Note",
+          "note": "<strong>Medical Notes</strong>",
+          "description": "Medical Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 2,
           "isActive": true,
           "clientId": 1,
           "type": 1,
-          "createdOn": "2023-06-05T07:08:39.725+00:00",
+          "createdOn": "2023-06-11T07:45:44.121+00:00",
           "modifiedOn": "2023-06-05T07:06:02.899+00:00",
           "createdBy": "1",
           "modifiedBy": "1"
         },
         {
           "id": 2,
-          "note": "General Notes",
-          "description": "Simple Note for creating the Note",
+          "note": "<strong>General Notes</strong>",
+          "description": "Simple General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 1,
           "isActive": true,
           "clientId": 1,
           "type": 2,
-          "createdOn": "2023-06-05T07:08:39.725+00:00",
+          "createdOn": "2023-06-22T07:08:39.725+00:00",
           "modifiedOn": "2023-06-05T07:06:02.899+00:00",
           "createdBy": "1",
           "modifiedBy": "1"
-        }
+        },
+        {
+          "id": 3,
+          "note": "<strong>Client Notes</strong>",
+          "description": "Client Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
+          "sharingWith": 2,
+          "isActive": true,
+          "clientId": 1,
+          "type": 1,
+          "createdOn": "2023-05-18T07:45:44.121+00:00",
+          "modifiedOn": "2023-06-05T07:06:02.899+00:00",
+          "createdBy": "1",
+          "modifiedBy": "1"
+        },
+        {
+          "id": 4,
+          "note": "<strong>4th Notes</strong>",
+          "description": "4thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
+          "sharingWith": 1,
+          "isActive": true,
+          "clientId": 1,
+          "type": 2,
+          "createdOn": "2023-06-010T07:08:39.725+00:00",
+          "modifiedOn": "2023-06-05T07:06:02.899+00:00",
+          "createdBy": "1",
+          "modifiedBy": "1"
+        },
+        {
+          "id": 5,
+          "note": "<strong>5th Notes</strong>",
+          "description": "5thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
+          "sharingWith": 1,
+          "isActive": true,
+          "clientId": 1,
+          "type": 2,
+          "createdOn": "2023-06-009T07:08:39.725+00:00",
+          "modifiedOn": "2023-06-05T07:06:02.899+00:00",
+          "createdBy": "1",
+          "modifiedBy": "1"
+        },
       ],
       "count": 1
     };
