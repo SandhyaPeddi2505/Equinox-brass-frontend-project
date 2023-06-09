@@ -41,6 +41,7 @@ const Services = (props) => {
   const [statusDel, setStatusDel] = useState(false);
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
+  const [isAddOn, setIsAddOn] = useState(false);
 
   const setDataForGroupDetails = (groupID = "") => {
     dispatch(getServiceGroups(groupID))
@@ -50,15 +51,14 @@ const Services = (props) => {
         setSelectedServiceGroup(resp?.data[0]?.services);
       })
       .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });  
-    
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   useEffect(() => {
@@ -75,6 +75,11 @@ const Services = (props) => {
   }, []);
 
   useEffect(() => {
+    // Update on isOpen Change
+    setIsAddOn(false)
+  }, [isOpen]);
+
+  useEffect(() => {
     setRefreshKey(Math.random());
     return () => {
       setRefreshParent(false);
@@ -82,9 +87,6 @@ const Services = (props) => {
   }, [refreshParent]);
 
   useEffect(() => {
-    if (selectedService) {
-      dispatch(getServiceDetailsById(selectedService?.serviceId));
-    }
     if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
@@ -165,9 +167,9 @@ const Services = (props) => {
         .then((resp) => {
           resp?.data?.map((serviceGroup) => {
             if (serviceGroup.serviceGroupId === selectedGroupId) {
-              if(serviceGroup?.services?.length) {
+              if (serviceGroup?.services?.length) {
                 setSelectedServiceGroup(serviceGroup?.services);
-                setSelectedService(serviceGroup?.services[0])
+                setSelectedService(serviceGroup?.services[0]);
               }
             }
           });
@@ -230,6 +232,8 @@ const Services = (props) => {
         setNewlyAddedServiceId={setNewlyAddedServiceId}
         setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
         setNewRecordDetails={setNewRecordDetails}
+        isAddOn={isAddOn}
+        setIsAddOn={setIsAddOn}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

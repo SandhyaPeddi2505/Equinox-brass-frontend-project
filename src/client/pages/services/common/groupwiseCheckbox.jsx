@@ -32,6 +32,8 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
+  const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
+
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
@@ -173,11 +175,15 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const handleSave = () => {
     saveCheckBoxData(checkedItems, checkBoxDataListInit);
     setSubmitInProgress(true);
-    setTimeout(() => {
+  };
+
+  // WHEN SERVICE MAPPING POST IS COMPLETE IN serviceMeta COMPOENENT THEN STOP THIS LOADER AND CHANGE FORM EDIT STATE
+  useEffect(() => {
+    if (serviceCurrentState.state === "service.mapped") {
       setSubmitInProgress(false);
       setEditState(false);
-    }, 5000);
-  };
+    }
+  }, [serviceCurrentState]);
 
   const [showGroupServices, setShowGroupServices] = useState([]);
 

@@ -40,6 +40,7 @@ const Client = (props) => {
     };
     const btnAttr = {
       title: "Add New Client",
+      pageHeader: "Client's List",
       onClickMethod,
       isVisible: true
     };

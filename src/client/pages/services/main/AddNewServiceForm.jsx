@@ -12,8 +12,7 @@ import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn }) => {
-  const [groupId, setGroupId] = useState(0);
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -37,7 +36,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                   <Checkbox {...props} onChange={(e) => {
                     props.onChange(e.target.checked)
                     setIsAddOn(e.target.checked)
-                  }} />
+                  }} checked={isAddOn}/>
                 )}
               />
             }
@@ -66,7 +65,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       <em>None</em>
                     </MenuItem>
                     {serviceGroup?.map((item) => {
-                      return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
+                      return <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId==groupId}>{item?.serviceGroupName}</MenuItem>;
                     })}
                   </Select>
                 </FormControl>
