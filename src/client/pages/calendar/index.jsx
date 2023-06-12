@@ -19,8 +19,8 @@ const events = [
     clientType: "Member",
     clientName: "Hannah Busing",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 9, 0, 0),
-    end: new Date(2023, 5, 11, 10, 0, 0),
+    start: new Date(2023, 5, 12, 9, 0, 0),
+    end: new Date(2023, 5, 12, 10, 0, 0),
     resourceId: 1,
     color: "blue"
   },
@@ -32,8 +32,8 @@ const events = [
     trainerPref: "Male",
     clientType: "Non-Member",
     services: ["Bodywork 50 min"],
-    start: new Date(2023, 5, 11, 14, 0, 0),
-    end: new Date(2023, 5, 11, 16, 30, 0),
+    start: new Date(2023, 5, 12, 14, 0, 0),
+    end: new Date(2023, 5, 12, 16, 30, 0),
     resourceId: 2,
     color: "red"
   },
@@ -45,8 +45,8 @@ const events = [
     trainerPref: "Male",
     clientType: "Member",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 8, 30, 0),
-    end: new Date(2023, 5, 11, 12, 30, 0),
+    start: new Date(2023, 5, 12, 8, 30, 0),
+    end: new Date(2023, 5, 12, 12, 30, 0),
     resourceId: 3,
     color: "blue"
   },
@@ -58,8 +58,8 @@ const events = [
     trainerPref: "Female",
     clientType: "Non-Member",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 23, 0, 0),
-    end: new Date(2023, 5, 11, 23, 59, 0),
+    start: new Date(2023, 5, 12, 23, 0, 0),
+    end: new Date(2023, 5, 12, 23, 59, 0),
     resourceId: 1
   },
   {
@@ -70,8 +70,8 @@ const events = [
     trainerPref: "Female",
     clientType: "Member",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 7, 0, 0),
-    end: new Date(2023, 5, 11, 10, 30, 0),
+    start: new Date(2023, 5, 12, 7, 0, 0),
+    end: new Date(2023, 5, 12, 10, 30, 0),
     resourceId: 4
   },
   {
@@ -81,8 +81,8 @@ const events = [
     trainerPref: "Female",
     clientType: "Member",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 23, 59, 0),
-    end: new Date(2023, 5, 11, 13, 0, 0),
+    start: new Date(2023, 5, 12, 23, 59, 0),
+    end: new Date(2023, 5, 12, 13, 0, 0),
     resourceId: 1
   },
   {
@@ -93,8 +93,8 @@ const events = [
     trainerPref: "Female",
     clientType: "Member",
     services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 11, 23, 50, 0),
-    end: new Date(2023, 5, 11, 13, 0, 0),
+    start: new Date(2023, 5, 12, 23, 50, 0),
+    end: new Date(2023, 5, 12, 13, 0, 0),
     resourceId: 2
   }
 ];
