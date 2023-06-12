@@ -321,6 +321,8 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    error={!!errors.alternatePhone}
+                    helperText={errors.alternatePhone ? errors.alternatePhone.message : null}
                   />
                 )}
               />
@@ -362,6 +364,8 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    error={!!errors.alternateEmail}
+                    helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
                   />
                 )}
               />
