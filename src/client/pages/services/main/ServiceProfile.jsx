@@ -169,7 +169,7 @@ const ServiceProfile = ({
         control={control}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
-            <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
+            <InputLabel>{locales[language].SERVICE_TYPE}</InputLabel>
             <Select
               labelId="serviceGroupId-helper-label"
               value={eventServiceType}

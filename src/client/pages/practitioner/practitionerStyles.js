@@ -21,7 +21,7 @@ export const styleData = {
     marginBottom: "28px"
   },
   calendarBaseStyle: {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   },
@@ -48,7 +48,7 @@ export const styleData = {
     color: (theme) => theme.palette.info.darkBlue
   },
   customAvaiablityTitles: {
-    color: "#232429",
+    color: (theme) => theme.palette.header.main,
     marginBottom: "24px",
     fontWeight: "700",
     fontSize: "14px"
@@ -130,7 +130,7 @@ export const styleData = {
     }
   },
   paperForDateCalender: {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   },

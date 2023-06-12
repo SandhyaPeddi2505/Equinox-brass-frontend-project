@@ -115,13 +115,13 @@ const CommonStyleConstants = () => {
 
   const chipAssignButton = {
     height: "26px",
-    fontSize: "12px",
     fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.main,
     mr: 1,
     mb: 1,
     border: 1,
     borderColor: (theme) => theme.palette.chip.main,
-    color: (theme) => theme.palette.chip.contrastText,
     bgcolor: (theme) => theme.palette.primary.contrastText,
     "&:hover": {
       backgroundColor: (theme) => theme.palette.primary.contrastText

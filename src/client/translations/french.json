@@ -30,6 +30,7 @@
   "NO_DATA": "Pas de données",
   "ROLES": "Les rôles",
   "ROLE": "Rôle",
+  "RATE":"Taux",
   "NAME": "nom",
   "DESCRIPTION": "Description",
   "ADD_NEW_ROLE": "Ajouter un nouveau rôle",
@@ -277,5 +278,6 @@
   "SERVICES_NOT_FOUND": "Données de services introuvables.",
   "OKAY": "d'accord",
   "AWESOME": "Génial!",
-  "DATA_NOT_FOUND": "Aucun enregistrement disponible"
+  "DATA_NOT_FOUND": "Aucun enregistrement disponible",
+  "BOOKING_SUMMARY":"Résumé de la réservation"
 }
