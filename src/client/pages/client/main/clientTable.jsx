@@ -101,7 +101,7 @@ const ClientTable = (props) => {
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
   const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing.data.count);
+  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing?.data.count);
   const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
   const [paginationModelData, setPaginationModel] = useState({
     page: clientDetailsList?.currentPageNumber,
