@@ -2,8 +2,8 @@ import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typogr
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
+import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
-
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
 import { getCachedUser } from "@config/msal-auth.js";
@@ -90,6 +90,8 @@ const ServiceProfile = ({
     dispatch(updateServiceDetails(obj))
       .unwrap()
       .then((resp) => {
+        dispatch(setServiceCurrentState({ state: "profile.updated", data: { groupId } }));
+
         dispatch(
           showSnackBar({
             open: true,
@@ -174,9 +176,6 @@ const ServiceProfile = ({
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
             >
-              <MenuItem value={0}>
-                <em>None</em>
-              </MenuItem>
               {serviceTypeData?.map((item, idx) => {
                 return (
                   <MenuItem key={idx} value={item?.id}>

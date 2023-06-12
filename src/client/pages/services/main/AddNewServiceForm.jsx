@@ -12,8 +12,7 @@ import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn }) => {
-  const [groupId, setGroupId] = useState(0);
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -34,10 +33,14 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                 control={control}
                 value={isAddOn}
                 render={({ field: props }) => (
-                  <Checkbox {...props} onChange={(e) => {
-                    props.onChange(e.target.checked)
-                    setIsAddOn(e.target.checked)
-                  }} />
+                  <Checkbox
+                    {...props}
+                    onChange={(e) => {
+                      props.onChange(e.target.checked);
+                      setIsAddOn(e.target.checked);
+                    }}
+                    checked={isAddOn}
+                  />
                 )}
               />
             }
@@ -66,7 +69,11 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       <em>None</em>
                     </MenuItem>
                     {serviceGroup?.map((item) => {
-                      return <MenuItem value={item?.serviceGroupId}>{item?.serviceGroupName}</MenuItem>;
+                      return (
+                        <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId == groupId}>
+                          {item?.serviceGroupName}
+                        </MenuItem>
+                      );
                     })}
                   </Select>
                 </FormControl>
@@ -90,11 +97,8 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].DESCRIPTION}
               variant="outlined"
               fullWidth
-              {...register("description", { required: true })}
+              {...register("description")}
             />
-            {errors.description && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DESCRIPTION_REQUIRE}</Typography>
-            )}
           </Grid>
           <Grid item lg={6} mb={2}>
             <TextField
@@ -173,13 +177,8 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               label={locales[language].INSTRUCTIONS}
               variant="outlined"
               fullWidth
-              {...register("instructions", { required: true })}
+              {...register("instructions")}
             />
-            {errors.instructions && (
-              <Typography sx={{ color: (theme) => theme.palette.error.main }}>
-                {locales[language].INSTRUCTION_REQUIRED}
-              </Typography>
-            )}
           </Grid>
         </Grid>
       </Box>

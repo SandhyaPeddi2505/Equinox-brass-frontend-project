@@ -15,7 +15,9 @@ import { setServicesData, getServicesData } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import "./index.scss";
+import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { find as _find } from "lodash";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -23,7 +25,7 @@ const Services = (props) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const serviceGroupData = useSelector((state) => state[REDUX_KEYS.SERVICE_GROUP].data);
+  const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [selectedGroupName, setSelectedGroupName] = useState();
@@ -32,23 +34,19 @@ const Services = (props) => {
   const [serviceGroup, setServiceGroup] = useState();
   const [isOpen, setIsOpen] = useState(false);
   const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
-  const [selectedServiceGroup, setSelectedServiceGroup] = useState({});
   const [refreshParent, setRefreshParent] = useState(false);
   const [refreshKey, setRefreshKey] = useState();
   const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
   const [statusDel, setStatusDel] = useState(false);
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
+  const [isAddOn, setIsAddOn] = useState(false);
 
-  const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
-
-  useEffect(() => {
-    // Component Load fetch data
-    dispatch(getServiceGroups())
+  const setDataForGroupDetails = (groupID = "") => {
+    dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
-        setServiceGroup(resp);
-        setSelectedServiceGroup(resp?.data[0]?.services);
+        setServiceGroup(groupID ? { data: [resp.data] } : resp);
       })
       .catch((err) => {
         dispatch(
@@ -59,8 +57,17 @@ const Services = (props) => {
           })
         );
       });
-    setSelectedGroupId(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupId);
-    setSelectedGroupName(serviceGroup && serviceGroup?.data.length && serviceGroup.data[0].serviceGroupName);
+  };
+  useEffect(() => {
+    const btnAttr = {
+      pageHeader: locales[language].SERVICES,
+      isVisible: false
+    };
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
+  useEffect(() => {
+    // Component Load fetch data
+    setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
   useEffect(() => {
@@ -73,6 +80,7 @@ const Services = (props) => {
 
   useEffect(() => {
     // Update on isOpen Change
+    setIsAddOn(false);
   }, [isOpen]);
 
   useEffect(() => {
@@ -83,9 +91,6 @@ const Services = (props) => {
   }, [refreshParent]);
 
   useEffect(() => {
-    if (selectedService) {
-      dispatch(getServiceDetailsById(selectedService?.serviceId));
-    }
     if (selectedService && selectedService?.serviceId) {
       dispatch(fetchLocationDetails(selectedService?.serviceId));
     }
@@ -99,12 +104,22 @@ const Services = (props) => {
     setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
+  const [listData, setListData] = useState();
+
   useEffect(() => {
-    if (serviceGroup?.data?.length) {
-      setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
-      setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+    if (serviceGroup?.data) {
+      
+      if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+        const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
+        setListData(serviceGrpObj.services);
+        setSelectedService(serviceGrpObj.services?.[0]);
+      } else {
+        setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
+        setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+        setListData(serviceGroup.data[0].services);
+      }
     }
-  }, [serviceGroup && serviceGroup?.data?.length]);
+  }, [serviceGroup]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -123,20 +138,21 @@ const Services = (props) => {
     setSelectedGroupName(groupName);
   };
 
-  const getAllServicesByGroupId = (groupId) => {
-    return (
-      serviceGroupData &&
-      serviceGroupData?.data?.length &&
-      serviceGroupData?.data?.find((item) => item.serviceGroupId === groupId)?.services
-    );
-  };
+  // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
+  useEffect(() => {
+    if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+      setDataForGroupDetails();
+    }
+  }, [serviceCurrentState]);
 
-  const demo = (data) => {
-    serviceGroup.data?.map((item) => {
-      if (item.serviceGroupId === data) {
-        setSelectedServiceGroup(item);
-      }
-    });
+  const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
+    const listDt =
+      serviceGroup &&
+      serviceGroup?.data?.length &&
+      serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
+    setListData(listDt);
+    return listDt;
   };
 
   const handleInfoPopupModalClose = () => {
@@ -148,10 +164,11 @@ const Services = (props) => {
       dispatch(getServiceGroups())
         .unwrap()
         .then((resp) => {
-          resp.map((data) => {
-            if (data.serviceGroupId === selectedGroupId) {
-              setServiceGroup(data);
-              setSelectedServiceGroup(data?.services);
+          resp?.data?.map((serviceGroup) => {
+            if (serviceGroup.serviceGroupId === selectedGroupId) {
+              if (serviceGroup?.services?.length) {
+                setSelectedService(serviceGroup?.services[0]);
+              }
             }
           });
         })
@@ -176,14 +193,14 @@ const Services = (props) => {
           getSelectedGroupId={getSelectedGroupId}
           getSelectedGroupName={getSelectedGroupName}
           setRefreshServiceGroup={setRefreshServiceGroup}
-          demo={demo}
+          setSelectedGroupId={setSelectedGroupId}
+          selectedGroupId={selectedGroupId}
         />
       )}
       {serviceGroup && serviceGroup.data?.length ? (
         <Box sx={serviceManagerStyle().serviceManagerMidSection}>
           <ServicesList
-            key={refreshKey}
-            servicesListData={getAllServicesByGroupId(selectedGroupId)}
+            servicesListData={listData}
             openAddNewService={setIsOpen}
             setSelectedService={handleSelectedService}
             selectedService={selectedService}
@@ -192,6 +209,7 @@ const Services = (props) => {
             setRefreshServiceGroup={setRefreshServiceGroup}
             newlyAddedServiceId={newlyAddedServiceId}
             selectedGroupId={selectedGroupId}
+            setNewlyAddedServiceId={setNewlyAddedServiceId}
           />
           <ServiceMeta
             selectedService={selectedService}
@@ -211,6 +229,8 @@ const Services = (props) => {
         setNewlyAddedServiceId={setNewlyAddedServiceId}
         setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
         setNewRecordDetails={setNewRecordDetails}
+        isAddOn={isAddOn}
+        setIsAddOn={setIsAddOn}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}
