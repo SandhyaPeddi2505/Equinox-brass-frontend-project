@@ -24,17 +24,24 @@ import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 
 const Notes = (props) => {
-  const { clientID, sharingOptions, noteTypes, notesList } = props;
+  const { clientId, sharingOptions, noteTypes, notesList } = props;
   const [allNotes, setAllNotes] = useState(notesList);
   const [filteredList, setFilteredList] = useState(notesList[0]);
   const [selectedList, setSelectedList] = useState(notesList[0]);
   const [editClick, setEditClick] = useState(false);
+  const mycomboData= `${selectedList.note} ${selectedList.description}`;
+  const [editorContent, setEditorContent] = useState(mycomboData);
+  const MAX_CHARACTERS = 1000; // Set the maximum character limit
 
   console.log('popup option', sharingOptions);
   console.log('add note type', noteTypes);
   console.log('all notes', allNotes);
   console.log('filteredList', filteredList);
-  const onEditorChange = () => { };
+  console.log('mycomboData', mycomboData);
+
+  const onEditorChange = (e) => {
+    console.log('e',e);
+   };
   const save = (data) => { };
   const [isNoteOpen, setIsNoteOpen] = useState(false);
   const myTheme = createTheme({});
@@ -43,7 +50,16 @@ const Notes = (props) => {
   };
 
   const handleSelectedItem =(data)=>{
+    console.log('data',data);
+    setEditClick(false)
     setSelectedList(data)
+  }
+  const onEditHandler =(data)=>{
+    const mycomboData= `${data.description}`
+    setEditorContent(mycomboData)
+    console.log('data',data);
+    console.log('mycomboData',mycomboData);
+    setEditClick(true)
   }
   return (
     <>
@@ -131,8 +147,8 @@ const Notes = (props) => {
 
           {
             editClick? 
-            <JEditor value={""} onChange={() => onEditorChange} sx={{ height: "100vh" }}>
-              <Box sx={ClientStyles().notesView}>
+            <JEditor value={editorContent} onChange={(e) => onEditorChange(e)} sx={{ height: "100vh" }}>
+              {/* <Box sx={ClientStyles().notesView}>
                 <Typography sx={ClientStyles().notesListTitle}>Medical Notes</Typography>
                 <Typography sx={ClientStyles().notesTimeDate}>05/04/2023 I 11:00 AM </Typography>
               </Box>
@@ -143,14 +159,12 @@ const Notes = (props) => {
                 consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
                 minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
                 irure dolor in reprehenderit in voluptate
-              </Box>
+              </Box> */}
             </JEditor>: 
             <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
+              <Button onClick={()=>onEditHandler(selectedList)}>Edit</Button>
                <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} />
-               <Typography  >
-                {selectedList.description}
-               </Typography>
-              
+               <Typography dangerouslySetInnerHTML={{ __html: selectedList.description}}/ >
            </Paper>
           }
         
