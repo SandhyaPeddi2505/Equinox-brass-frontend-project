@@ -312,11 +312,6 @@ const CalenderView = () => {
   const CustomEvent = ({ event }) => {
     return (
       <div>
-        <Tooltip>
-          <div>
-            {getEventServicesFormatted(event.services)}
-          </div>
-        </Tooltip>
         <Typography
           component="span"
           sx={{
