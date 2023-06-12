@@ -30,6 +30,7 @@ import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
+import moment from "moment/moment";
 
 function SimpleDialog(props) {
   const {
@@ -331,7 +332,7 @@ function SimpleDialog(props) {
                         <DatePicker
                           label={locales[language].BIRTH_DATE}
                           sx={ClientStyles().dropdownInputStyle}
-                          maxDate={new Date()}
+                          maxDate={moment().subtract(18, "years")._d}
                           onChange={(event) => {
                             onChange(event);
                           }}
