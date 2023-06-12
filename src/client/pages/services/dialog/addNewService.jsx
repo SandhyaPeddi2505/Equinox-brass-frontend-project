@@ -253,7 +253,7 @@ const AddNewServiceDialog = ({
     stepCount: 3,
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "70vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}
@@ -299,7 +299,6 @@ const AddNewServiceDialog = ({
         loading={isLoading}
         maxWidth={ServiceStyles().dialogBoxMaxWidth}
         onClose={handleClose}
-        PaperProps={ServiceStyles().dialogBoxPaperProps}
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
