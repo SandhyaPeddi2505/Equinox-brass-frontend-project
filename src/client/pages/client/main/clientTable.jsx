@@ -1,3 +1,4 @@
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { lazy, useEffect, useState } from "react";
@@ -5,7 +6,6 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
@@ -101,7 +101,7 @@ const ClientTable = (props) => {
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
   const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-
+  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing?.data.count);
   const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
   const [paginationModelData, setPaginationModel] = useState({
     page: clientDetailsList?.currentPageNumber,
@@ -294,7 +294,7 @@ const ClientTable = (props) => {
             columns={columnsData}
             loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
-            rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
+            rowCount={clientDetailsListCount} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}

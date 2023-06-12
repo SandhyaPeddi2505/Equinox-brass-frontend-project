@@ -20,10 +20,10 @@ import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import HomeAction from "@assets/images/svg/homeIcon.svg";
+import { find as _find } from "lodash";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { find as _find } from "lodash";
 
 export default function Preferences() {
   const dispatch = useDispatch();
@@ -144,13 +144,14 @@ export default function Preferences() {
                           onClick={() => {
                             handleEditPreferences(preference.locationId);
                           }}
-                          style={{ marginRight: "16px" }}
+                          style={{ marginRight: "16px", cursor: "pointer" }}
                         />
                         <img
                           src={DeleteAction}
                           onClick={() =>
                             setConfirmDeleteData({ id: preference.locationId, locationName: preference.locationName })
                           }
+                          style={{ cursor: "pointer" }}
                         />
                       </Box>
                     </Box>
