@@ -84,6 +84,7 @@ function countryAndState(props) {
               }}
               value={value}
               error={!!errors.country}
+              label={locales[language].COUNTRY}
             >
               {countries &&
                 Object.values(countries).map((option) => (

@@ -18,6 +18,7 @@ import AppointmentDetailsComponent from "@pages/client/components/clientHistory/
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import { TIME_FORMAT } from "@config/app-config";
+import TablePagination from "@mui/material/TablePagination";
 
 function Row(props) {
   const { row } = props;
@@ -91,6 +92,17 @@ Row.propTypes = {
 
 export default function AppointmentHistoryTable(props) {
   const { cell, appointmentHistoryData } = props;
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
 
   return (
     <Box>
@@ -111,12 +123,21 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.map((row, index) => (
+            {appointmentHistoryData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
               <Row key={index} row={row} />
             ))}
           </TableBody>
         </Table>
       </TableContainer>
+      <TablePagination
+        rowsPerPageOptions={[5, 10, 25, 50, 75, 100]}
+        component="div"
+        count={appointmentHistoryData?.length}
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+      />
     </Box>
   );
 }
