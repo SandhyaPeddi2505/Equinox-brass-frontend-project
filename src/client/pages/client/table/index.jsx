@@ -17,6 +17,7 @@ import TableRow from "@mui/material/TableRow";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import { TIME_FORMAT } from "@config/app-config";
+import TablePagination from "@mui/material/TablePagination";
 
 function Row(props) {
   const { row } = props;
@@ -94,6 +95,17 @@ Row.propTypes = {
 
 export default function ClientDataTable(props) {
   const { cell, servicepackage } = props;
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
   return (
     <Box>
       <TableContainer>
@@ -110,12 +122,21 @@ export default function ClientDataTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {servicepackage?.map((row, index) => (
+            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
               <Row key={index} row={row} />
             ))}
           </TableBody>
         </Table>
       </TableContainer>
+      <TablePagination
+        rowsPerPageOptions={[5, 10, 25, 50, 75, 100]}
+        component="div"
+        count={servicepackage?.length}
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+      />
     </Box>
   );
 }
