@@ -112,7 +112,7 @@ const AppointmentStyles = () => {
   };
   const tableHead = { fontWeight: "700", fontSize: "12px", color: (theme) => theme.palette.header.titleColor };
   const paperForDateCalender = {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   };

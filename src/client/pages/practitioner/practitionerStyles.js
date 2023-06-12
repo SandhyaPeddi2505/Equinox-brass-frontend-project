@@ -21,7 +21,7 @@ export const styleData = {
     marginBottom: "28px"
   },
   calendarBaseStyle: {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   },
@@ -130,7 +130,7 @@ export const styleData = {
     }
   },
   paperForDateCalender: {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   },

@@ -273,7 +273,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             padding: "8px 28px",
             textTransform: "capitalize",
             border: 1,
-            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : theme.palette.chip.main), // change all location button color on toggle
             color: (theme) => theme.palette.button.main
           }}
           onClick={() => handleSlotVisibility(allLocationRecords)}
