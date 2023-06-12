@@ -424,9 +424,6 @@ export default function profile() {
               <Controller
                 name="addressLine1"
                 control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -435,8 +432,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.addressLine1}
-                    helperText={errors.addressLine1 ? errors.addressLine1.message : null}
                   />
                 )}
               />
@@ -446,9 +441,6 @@ export default function profile() {
               <Controller
                 name="zipCode"
                 control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -457,8 +449,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.zipCode}
-                    helperText={errors.zipCode ? errors.zipCode.message : null}
                   />
                 )}
               />
