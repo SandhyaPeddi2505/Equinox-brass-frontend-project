@@ -6,7 +6,7 @@ import ServicePackage from "./../main/servicePackage";
 import ClientStyles from "./../ClientStyleConstants";
 import Profile from "./profileComponent/index";
 import Notes from "./../main/notes";
-import { REDUX_KEYS, MEMBERSHIP_TYPE } from "@config/app-config";
+import { MEMBERSHIP_TYPE } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
@@ -23,7 +23,6 @@ const Client = (props) => {
   const [activeTab, setActiveTab] = useState("1");
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   useEffect(() => {
     const onClickMethod = () => {
       setClientDialogopen(true);
@@ -105,7 +104,7 @@ const Client = (props) => {
                 <Profile />
               </TabPanel>
               <TabPanel value="2">
-                <ClientPreferences />
+                <ClientPreferences currentClientId={detailsData?.clientId} />
               </TabPanel>
               <TabPanel value="3">
                 <ClientHistory />

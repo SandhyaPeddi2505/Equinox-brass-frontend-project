@@ -1,15 +1,4 @@
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogContentText,
-  Divider,
-  Grid,
-  IconButton,
-  Paper,
-  Typography
-} from "@mui/material";
+import { Box, Button, Dialog, DialogContent, DialogContentText, Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { deletePreference, getPreferences } from "@redux/slices/client/preferences.slice";
 import { useDispatch, useSelector } from "react-redux";
@@ -25,7 +14,8 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { find as _find } from "lodash";
 
-export default function Preferences() {
+export default function Preferences(props) {
+  const { currentClientId } = props;
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -55,8 +45,8 @@ export default function Preferences() {
   };
 
   useEffect(() => {
-    if (refreshList) {
-      dispatch(getPreferences())
+    if (refreshList && currentClientId) {
+      dispatch(getPreferences(currentClientId))
         .unwrap()
         .then((resp) => {
           setPreferencesList(resp.data);
@@ -64,18 +54,18 @@ export default function Preferences() {
 
       setRefreshList(false);
     }
-  }, [refreshList]);
+  }, [refreshList, currentClientId]);
 
   // DELETE PREFERENCE BY PREF ID
   const handleDelete = (pref) => {
     setConfirmDeleteData(null);
     pref.locationId = pref.id;
-    pref.clientId = 1;
-    setRefreshList(true);
+    pref.clientId = currentClientId;
 
     dispatch(deletePreference(pref))
       .then((resp) => {
-        setRefreshList(false);
+        setRefreshList(true);
+        // setRefreshList(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -90,7 +80,7 @@ export default function Preferences() {
         );
       })
       .catch((err) => {
-        setRefreshList(false);
+        // setRefreshList(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -125,7 +115,7 @@ export default function Preferences() {
         </Button>
       </Box>
       <Grid container spacing={3}>
-        {preferencesList.length ? (
+        {preferencesList?.length ? (
           preferencesList?.map((preference) => {
             return (
               <Grid item lg={4} key={preference.locationId}>
@@ -176,6 +166,7 @@ export default function Preferences() {
         open={prefDialogState}
         handleClose={handlePrefDialog}
         formEditMode={formEditMode}
+        currentClientId={currentClientId}
         clientPrefData={clientPrefData}
         setRefreshList={setRefreshList}
       />

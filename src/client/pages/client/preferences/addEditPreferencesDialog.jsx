@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import { Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, Typography } from "@mui/material";
+import { Button, Container, Dialog, DialogContent, DialogContentText, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { addPreference, editPreference, getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { masterLocationList } from "@redux/slices/master.slice";
@@ -8,18 +8,16 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AddLocationPreference from "@pages/client/preferences/locationPreferenceTab";
 import ClientStyles from "../ClientStyleConstants";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import SelectPractitionerPreference from "@pages/client/preferences/practitionersPreferenceTab";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-import dialogStyle from "../ClientStyleConstants";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { current } from "@reduxjs/toolkit";
 import { getCachedUser } from "@config/msal-auth";
 
-const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, setRefreshList }) => {
+const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, clientPrefData, setRefreshList }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -98,7 +96,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, set
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].PLEASE.concat(" ", locales[language].SELECT) + msgStr,
+          message: locales[language].PLEASE.concat(" ", locales[language].SELECT, " ") + msgStr,
           type: "error"
         })
       );
@@ -106,15 +104,14 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, set
     }
 
     setLoading(true);
-
     formSelected.createdBy = getCachedUser().username;
     const postPayload = formSelected?.practitioners.map((item) => {
       return {
         groupId: item.groupID,
-        pracitioner: item.practitionerID,
+        pracitioner: item.practitionerID || "ANY",
         locationId: formSelected?.locationID ? formSelected?.locationID : clientPrefData?.locationID,
-        clientId: 1,
-        isActive: true,
+        clientId: currentClientId,
+        isActive: !!item.practitionerID,
         createdBy: formSelected.createdBy,
         clientPreferenceId: item.clientPreferenceId
       };
@@ -178,8 +175,8 @@ const AddNewPreference = ({ open, handleClose, formEditMode, clientPrefData, set
       <Dialog
         open={open}
         loading={isLoading}
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
+        maxWidth={ClientStyles().dialogBoxMaxWidth}
+        PaperProps={ClientStyles().dialogBoxPaperProps}
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
