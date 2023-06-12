@@ -188,17 +188,18 @@ export const CUSTOMAVAIABLITY = {
 
 export const STANDARDAVAILABILITY = {
   standardAvailabilityList: (data) => {
-    if (data) return `${BASE_URI_LOCAL_TEST}/standardAvailability?employeeId=${data.employeeId}`;
-    else return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+    if (data) {
+      return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standard/employee/${data.employeeId}`;
+    }
   },
   create: () => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
   update: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standardAvailability`;
   },
-  delete: (id) => {
-    return `${BASE_URI_LOCAL_TEST}/standardAvailability/${id}`;
+  delete: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/standard?day=${data.slotDate}&employeeId=${data.userId}&locationId=${data.locationId}`;
   }
 };
 

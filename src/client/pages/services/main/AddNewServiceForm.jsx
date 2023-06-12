@@ -40,6 +40,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       setIsAddOn(e.target.checked);
                     }}
                     checked={isAddOn}
+                    sx={ServiceStyles().checkBoxStyle}
                   />
                 )}
               />

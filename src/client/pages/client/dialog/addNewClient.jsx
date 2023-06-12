@@ -14,7 +14,6 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, genders } from "@config/app-config";
 import React, { useEffect, useState } from "react";
-import { closeSnackBar } from "@redux/slices/global";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -26,6 +25,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import PropTypes from "prop-types";
 import { addNewClient } from "@redux/slices/addNewClient";
+import { closeSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
@@ -201,397 +201,396 @@ function SimpleDialog(props) {
   return (
     <>
       <Dialog fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          style={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}
-        >
-          <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
-            <Box sx={ClientStyles().dialogTitle}>
-              <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
-                Add New Client
-              </DialogTitle>
-              <Close sx={ClientStyles().addNewCloseButton} onClick={handleClose}></Close>
-            </Box>
-            <Box>
-              <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-            </Box>
+        <Box sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
+              <Box sx={ClientStyles().dialogTitle}>
+                <DialogTitle id="customized-dialog-title" sx={ClientStyles().addNotesTitle}>
+                  Add New Client
+                </DialogTitle>
+                <Close sx={ClientStyles().addNewCloseButton} onClick={handleClose}></Close>
+              </Box>
+              <Box>
+                <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+              </Box>
 
-            <Box sx={ClientStyles().dialogBox}>
-              <Grid container spacing={2}>
-                <Grid item lg={6}>
-                  <Controller
-                    name="first_name"
-                    control={control}
-                    rules={{
-                      required: locales[language].FIRSTNAME,
-                      pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
-                      minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
-                      maxLength: { value: 20, message: locales[language].MAXFIRSTNAMEPATTERN }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label={locales[language].FIRSTNAMELABLE}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.first_name}
-                        helperText={errors.first_name ? errors.first_name.message : null}
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={6}>
-                  <Controller
-                    name="last_name"
-                    control={control}
-                    rules={{
-                      required: locales[language].LASTNAME,
-                      pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
-                      minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
-                      maxLength: { value: 20, message: locales[language].MAXLASTNAMEPATTERN }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label={locales[language].LAST_NAME}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.last_name}
-                        helperText={errors.last_name ? errors.last_name.message : null}
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={6}>
-                  <Controller
-                    name="default_location"
-                    control={control}
-                    render={({ field: { onChange, value }, fieldState: { errors } }) => (
-                      <TextField
-                        id="outlined-select-currency"
-                        sx={ClientStyles().dropdownInputStyle}
-                        onChange={(value) => {
-                          handleLocationChange(value);
-                        }}
-                        select
-                        label={locales[language].DEFAULT_LOCATION}
-                      >
-                        {locations &&
-                          locations?.map((option) => (
-                            <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
-                              {option.name}
-                            </MenuItem>
-                          ))}
-                      </TextField>
-                    )}
-                  />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
-                  </Box>
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="Gender"
-                    control={control}
-                    rules={{
-                      required: locales[language].GENDERREQUIRED
-                    }}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        id="outlined-select-currency"
-                        sx={ClientStyles().dropdownInputStyle}
-                        select
-                        error={!!errors.Gender}
-                        label={locales[language].GENDER}
-                        helperText={errors.Gender ? errors.Gender.message : null}
-                      >
-                        {genders &&
-                          genders.map((option) => (
-                            <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
-                              {option.label}
-                            </MenuItem>
-                          ))}
-                      </TextField>
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name={"birthDate"}
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <DatePicker
-                          label={locales[language].BIRTH_DATE}
-                          sx={ClientStyles().dropdownInputStyle}
-                          maxDate={moment().subtract(18, "years")._d}
-                          onChange={(event) => {
-                            onChange(event);
-                          }}
-                          inputProps={{ min: 0, style: { textAlign: "center" } }}
-                          renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
+              <Box sx={ClientStyles().dialogBox}>
+                <Grid container spacing={2}>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="first_name"
+                      control={control}
+                      rules={{
+                        required: locales[language].FIRSTNAME,
+                        pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
+                        minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
+                        maxLength: { value: 20, message: locales[language].MAXFIRSTNAMEPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].FIRSTNAMELABLE}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.first_name}
+                          helperText={errors.first_name ? errors.first_name.message : null}
+                          sx={ClientStyles().dialogTextField}
                         />
-                        <Box sx={ClientStyles().errorMessage}>{errors.birthDate && locales[language].BIRTHDATE}</Box>
-                      </LocalizationProvider>
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={12}>
-                  <Controller
-                    name="Address"
-                    control={control}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label={locales[language].PERSONAL_ADDRESS}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="country"
-                    control={control}
-                    sx={ClientStyles().dialogTextField}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        id="outlined-select-currency"
-                        sx={ClientStyles().dropdownInputStyle}
-                        select
-                        onChange={(value) => {
-                          handleCountryChange(value);
-                        }}
-                        label={locales[language].COUNTRY}
-                      >
-                        {Object.values(items.countries).map((country) => (
-                          <MenuItem key={country.id} value={country.id}>
-                            {country.name}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="state"
-                    control={control}
-                    sx={ClientStyles().dialogTextField}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        id="outlined-select-currency"
-                        sx={ClientStyles().dropdownInputStyle}
-                        select
-                        label={locales[language].STATE}
-                        onChange={(value) => {
-                          handleStateChange(value);
-                        }}
-                      >
-                        {Object.values(listStates).map((state) => (
-                          <MenuItem key={state.id} value={state.id}>
-                            {state.name}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="city"
-                    control={control}
-                    sx={ClientStyles().dialogTextField}
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        id="outlined-select-currency"
-                        sx={ClientStyles().dropdownInputStyle}
-                        select
-                        label={locales[language].CITY}
-                        onChange={(value) => {
-                          handleCityChange(value);
-                        }}
-                      >
-                        {Object.values(listCities).map((city) => (
-                          <MenuItem key={city.id} value={city.id}>
-                            {city.name}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="Zip"
-                    control={control}
-                    rules={{
-                      required: locales[language].ZIPREQUIRED,
-                      maxLength: { value: 15, message: locales[language].MAXZIPPATTERN }
-                    }}
-                    defaultValue=""
-                    render={({ field }) => (
-                      <TextField
-                        {...field}
-                        label={locales[language].ZIP}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="phone"
-                    control={control}
-                    rules={{
-                      required: locales[language].PHONENUMBER,
-                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
-                    }}
-                    defaultValue=""
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <TextField
-                        label={locales[language].PHONE_NUMBER}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        onChange={(e) => {
-                          onChange(e);
-                          handlePhoneChange(e);
-                        }}
-                        error={!!errors.phone}
-                        helperText={errors.phone ? errors.phone.message : null}
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={3}>
-                  <Controller
-                    name="alternatePhone"
-                    control={control}
-                    rules={{
-                      pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
-                    }}
-                    defaultValue=""
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <TextField
-                        label={locales[language].ALTERNATE_PHONE}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        onChange={(e) => {
-                          onChange(e);
-                          handleAlterPhoneChange(e);
-                        }}
-                        error={!!errors.alternatePhone}
-                        helperText={
-                          errors.alternatePhone ? (
-                            errors.alternatePhone.message
-                          ) : toggltPhone ? (
-                            <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEPHONE}</Box>
-                          ) : null
-                        }
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={6}>
-                  <Controller
-                    name="email"
-                    control={control}
-                    rules={{
-                      required: locales[language].EMAILREQUIRED,
-                      pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
-                    }}
-                    defaultValue=""
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <TextField
-                        variant="outlined"
-                        margin="normal"
-                        fullWidth
-                        label={locales[language].EMAIL_ID}
-                        autoComplete="email"
-                        autoFocus
-                        onChange={(e) => {
-                          onChange(e);
-                          handleEmailChange(e);
-                        }}
-                        value={value}
-                        error={!!errors.email}
-                        helperText={errors.email ? errors.email.message : null}
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
-                <Grid item lg={6}>
-                  <Controller
-                    name="alternateEmail"
-                    control={control}
-                    rules={{
-                      pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
-                    }}
-                    defaultValue=""
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <TextField
-                        variant="outlined"
-                        margin="normal"
-                        fullWidth
-                        label={locales[language].ALTERNATE_EMAIL_ID}
-                        autoComplete="email"
-                        autoFocus
-                        onChange={(e) => {
-                          onChange(e);
-                          handleAlterEmailChange(e);
-                        }}
-                        value={value}
-                        error={!!errors.alternateEmail}
-                        helperText={
-                          errors.alternateEmail ? (
-                            errors.alternateEmail.message
-                          ) : toggltEmail ? (
-                            <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEEMAIL}</Box>
-                          ) : null
-                        }
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
-                </Grid>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="last_name"
+                      control={control}
+                      rules={{
+                        required: locales[language].LASTNAME,
+                        pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
+                        minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
+                        maxLength: { value: 20, message: locales[language].MAXLASTNAMEPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].LAST_NAME}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.last_name}
+                          helperText={errors.last_name ? errors.last_name.message : null}
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="default_location"
+                      control={control}
+                      render={({ field: { onChange, value }, fieldState: { errors } }) => (
+                        <TextField
+                          id="outlined-select-currency"
+                          sx={ClientStyles().dropdownInputStyle}
+                          onChange={(value) => {
+                            handleLocationChange(value);
+                          }}
+                          select
+                          label={locales[language].DEFAULT_LOCATION}
+                        >
+                          {locations &&
+                            locations?.map((option) => (
+                              <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
+                                {option.name}
+                              </MenuItem>
+                            ))}
+                        </TextField>
+                      )}
+                    />
+                    <Box sx={ClientStyles().errorMessage}>
+                      {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
+                    </Box>
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="Gender"
+                      control={control}
+                      rules={{
+                        required: locales[language].GENDERREQUIRED
+                      }}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          id="outlined-select-currency"
+                          sx={ClientStyles().dropdownInputStyle}
+                          select
+                          error={!!errors.Gender}
+                          label={locales[language].GENDER}
+                          helperText={errors.Gender ? errors.Gender.message : null}
+                        >
+                          {genders &&
+                            genders.map((option) => (
+                              <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                                {option.label}
+                              </MenuItem>
+                            ))}
+                        </TextField>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name={"birthDate"}
+                      control={control}
+                      rules={{ required: true }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <LocalizationProvider dateAdapter={AdapterDateFns}>
+                          <DatePicker
+                            label={locales[language].BIRTH_DATE}
+                            sx={ClientStyles().dropdownInputStyle}
+                            maxDate={new Date()}
+                            onChange={(event) => {
+                              onChange(event);
+                            }}
+                            inputProps={{ min: 0, style: { textAlign: "center" } }}
+                            renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
+                          />
+                          <Box sx={ClientStyles().errorMessage}>{errors.birthDate && locales[language].BIRTHDATE}</Box>
+                        </LocalizationProvider>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={12}>
+                    <Controller
+                      name="Address"
+                      control={control}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].PERSONAL_ADDRESS}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="country"
+                      control={control}
+                      sx={ClientStyles().dialogTextField}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          id="outlined-select-currency"
+                          sx={ClientStyles().dropdownInputStyle}
+                          select
+                          onChange={(value) => {
+                            handleCountryChange(value);
+                          }}
+                          label={locales[language].COUNTRY}
+                        >
+                          {Object.values(items.countries).map((country) => (
+                            <MenuItem key={country.id} value={country.id}>
+                              {country.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="state"
+                      control={control}
+                      sx={ClientStyles().dialogTextField}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          id="outlined-select-currency"
+                          sx={ClientStyles().dropdownInputStyle}
+                          select
+                          label={locales[language].STATE}
+                          onChange={(value) => {
+                            handleStateChange(value);
+                          }}
+                        >
+                          {Object.values(listStates).map((state) => (
+                            <MenuItem key={state.id} value={state.id}>
+                              {state.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="city"
+                      control={control}
+                      sx={ClientStyles().dialogTextField}
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          id="outlined-select-currency"
+                          sx={ClientStyles().dropdownInputStyle}
+                          select
+                          label={locales[language].CITY}
+                          onChange={(value) => {
+                            handleCityChange(value);
+                          }}
+                        >
+                          {Object.values(listCities).map((city) => (
+                            <MenuItem key={city.id} value={city.id}>
+                              {city.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="Zip"
+                      control={control}
+                      rules={{
+                        required: locales[language].ZIPREQUIRED,
+                        maxLength: { value: 15, message: locales[language].MAXZIPPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field }) => (
+                        <TextField
+                          {...field}
+                          label={locales[language].ZIP}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="phone"
+                      control={control}
+                      rules={{
+                        required: locales[language].PHONENUMBER,
+                        pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                      }}
+                      defaultValue=""
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          label={locales[language].PHONE_NUMBER}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          onChange={(e) => {
+                            onChange(e);
+                            handlePhoneChange(e);
+                          }}
+                          error={!!errors.phone}
+                          helperText={errors.phone ? errors.phone.message : null}
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={3}>
+                    <Controller
+                      name="alternatePhone"
+                      control={control}
+                      rules={{
+                        pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                      }}
+                      defaultValue=""
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          label={locales[language].ALTERNATE_PHONE}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          onChange={(e) => {
+                            onChange(e);
+                            handleAlterPhoneChange(e);
+                          }}
+                          error={!!errors.alternatePhone}
+                          helperText={
+                            errors.alternatePhone ? (
+                              errors.alternatePhone.message
+                            ) : toggltPhone ? (
+                              <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEPHONE}</Box>
+                            ) : null
+                          }
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="email"
+                      control={control}
+                      rules={{
+                        required: locales[language].EMAILREQUIRED,
+                        pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          variant="outlined"
+                          margin="normal"
+                          fullWidth
+                          label={locales[language].EMAIL_ID}
+                          autoComplete="email"
+                          autoFocus
+                          onChange={(e) => {
+                            onChange(e);
+                            handleEmailChange(e);
+                          }}
+                          value={value}
+                          error={!!errors.email}
+                          helperText={errors.email ? errors.email.message : null}
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="alternateEmail"
+                      control={control}
+                      rules={{
+                        pattern: { value: REGEX.EMAILVALID, message: locales[language].EMAILPATTERN }
+                      }}
+                      defaultValue=""
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          variant="outlined"
+                          margin="normal"
+                          fullWidth
+                          label={locales[language].ALTERNATE_EMAIL_ID}
+                          autoComplete="email"
+                          autoFocus
+                          onChange={(e) => {
+                            onChange(e);
+                            handleAlterEmailChange(e);
+                          }}
+                          value={value}
+                          error={!!errors.alternateEmail}
+                          helperText={
+                            errors.alternateEmail ? (
+                              errors.alternateEmail.message
+                            ) : toggltEmail ? (
+                              <Box sx={ClientStyles().errorMessage}>{locales[language].ALTERNATESAMEEMAIL}</Box>
+                            ) : null
+                          }
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
 
-                <Grid item lg={6} sx={{ textAlign: "end", marginTop: "18px" }}>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    onClick={() => setaddClicked(true)}
-                    sx={CommonStyleConstants().saveChangesButton}
-                  >
-                    Add New Client
-                  </Button>
+                  <Grid item lg={6} sx={{ textAlign: "end", marginTop: "18px" }}>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      onClick={() => setaddClicked(true)}
+                      sx={CommonStyleConstants().saveChangesButton}
+                    >
+                      Add New Client
+                    </Button>
+                  </Grid>
                 </Grid>
-              </Grid>
+              </Box>
             </Box>
-          </Box>
-        </form>
+          </form>
+        </Box>
       </Dialog>
 
       <Dialog open={openSuccessDialog} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
