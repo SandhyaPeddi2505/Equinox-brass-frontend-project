@@ -59,10 +59,12 @@ export const selectChipsTmp = "/select-chips-tmp";
 export const selectChipsTmpPage = "/select-chips-tmp/page";
 //  APPOINTMENT
 export const appointment = "/appointment";
+
 // ROLES
 export const roles = "/roles";
 export const rolesMain = `${roles}/main`;
-
+//  APPOINTMENT DETAILS CALENDAR
+export const appointmentDetails = "/appointment-details";
 //  SERVICES
 export const services = "/services";
 // export const servicesMain = `${services}/main`;

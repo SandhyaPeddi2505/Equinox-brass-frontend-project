@@ -14,7 +14,7 @@ const ServiceStyles = () => {
   const profileTitle = {
     fontWeight: "400",
     fontSize: "12px",
-    color: "#84858F"
+    color: (theme) => theme.palette.secondary.grey
   };
   const profileContent = {
     fontWeight: "600",
