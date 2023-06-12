@@ -6,7 +6,6 @@ const ServiceStyles = () => {
 
   const servicePaper = {
     backgroundColor,
-    height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
     borderRadius: "8px"
@@ -88,7 +87,7 @@ const ServiceStyles = () => {
     color,
     borderWidth: "1px",
     width: "88%",
-
+    marginBottom: "24px",
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
     marginLeft: "24px",
@@ -134,6 +133,14 @@ const ServiceStyles = () => {
     fontWight: "400",
     fontSize: "0.75rem"
   };
+
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    },
+    "&:hover": { backgroundColor: "transparent" }
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -154,7 +161,8 @@ const ServiceStyles = () => {
     listHeaderBox,
     serviceSummaryLabel,
     serviceSummaryLabelInfo,
-    errorMessage
+    errorMessage,
+    checkBoxStyle
   };
 };
 
