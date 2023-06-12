@@ -311,7 +311,6 @@ export default function profile() {
                 name="alternatePhone"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
                   pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
@@ -322,8 +321,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.alternatePhone}
-                    helperText={errors.alternatePhone ? errors.alternatePhone.message : null}
                   />
                 )}
               />
@@ -355,7 +352,6 @@ export default function profile() {
                 name="alternateEmail"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
                   pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
@@ -366,8 +362,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.alternateEmail}
-                    helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
                   />
                 )}
               />
