@@ -190,7 +190,7 @@ export default function ServiceGroupDialog(props) {
                       backgroundColor: "#fff",
                       fontWeight: "400",
                       fontSize: "12px",
-                      color: "#232429",
+                      color: (theme) => theme.palette.header.main,
                       paddingBottom: "10px"
                     }}
                   >

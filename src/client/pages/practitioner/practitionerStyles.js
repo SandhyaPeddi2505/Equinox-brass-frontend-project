@@ -48,7 +48,7 @@ export const styleData = {
     color: (theme) => theme.palette.info.darkBlue
   },
   customAvaiablityTitles: {
-    color: "#232429",
+    color: (theme) => theme.palette.header.main,
     marginBottom: "24px",
     fontWeight: "700",
     fontSize: "14px"

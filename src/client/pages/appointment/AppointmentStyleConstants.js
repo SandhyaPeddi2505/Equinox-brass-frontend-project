@@ -18,7 +18,7 @@ const AppointmentStyles = () => {
     marginBottom: "24px",
     fontWeight: "400",
     fontSize: "12px",
-    color: "#232429"
+    color: (theme) => theme.palette.header.main
   };
   const customerServiceContent = {
     fontWeight: "500",
@@ -135,7 +135,7 @@ const AppointmentStyles = () => {
   const dividerText = {
     fontWeight: "400",
     fontSize: "12px",
-    color: "#84858F"
+    color: (theme) => theme.palette.secondary.grey
   };
   const locationRadioInfo = {
     fontWeight: "400",

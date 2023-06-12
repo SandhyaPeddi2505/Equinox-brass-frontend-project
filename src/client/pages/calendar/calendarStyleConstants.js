@@ -41,13 +41,14 @@ const CalendarStyles = () => {
     maxHeight: "100vh",
     overflowY: "auto",
     padding: (theme) => theme.spacing(3, 3),
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
     postition: "absolute",
     borderRadius: "8px"
   };
-
+  const paymentSummaryText = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
+  };
   const noteButtonSection = {
     textAlign: "end"
   };
@@ -98,11 +99,6 @@ const CalendarStyles = () => {
     color,
     fontWeight: "400",
     paddingLeft: "12px"
-  };
-
-  const serviceListHeaderCountBadge = {
-    color,
-    marginRight: "12px"
   };
 
   const serviceAutoComplete = {
@@ -582,10 +578,10 @@ const CalendarStyles = () => {
   };
 
   return {
+    paymentSummaryText,
     clientPaper,
     listItemParentBox,
     listHeaderTypograph,
-    serviceListHeaderCountBadge,
     serviceList,
     serviceAutoComplete,
     collapseTableTitle,

@@ -264,18 +264,26 @@ const AppointmentDetails = (props) => {
         </Grid>
         <Grid item lg={4}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
-            <Typography sx={CalendarStyles().collapseTableBody}>PAYMENT SUMMARY</Typography>
+            <Typography sx={CalendarStyles().paymentSummaryText}>PAYMENT SUMMARY</Typography>
             <Typography sx={CalendarStyles().collapseTableBody}>
               Order ID <span>JK50B0129</span>
             </Typography>
-
+            <Divider sx={{ mt: 2, mb: 2 }}></Divider>
             <Grid container spacing={2}>
               <Grid item lg={6} sx={{ paddingLeft: "0" }}>
-                <Typography sx={CalendarStyles().collapseTablePurchaseBold}>Service Package Name</Typography>
+                <Typography sx={CalendarStyles().collapseTablePurchaseBold}>BODY SCRUB</Typography>
               </Grid>
               <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>Price</Typography>
+                <Typography sx={CalendarStyles().tableBody}>$38.00</Typography>
               </Grid>
+              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "start" }}>
+                <Typography sx={CalendarStyles().collapseTableBody}>
+                  Calendula Deep Cleansing Foaming Face Wash
+                </Typography>
+              </Grid>
+            </Grid>
+            <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+            <Grid container spacing={2}>
               <Grid item lg={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>
                   {locales[language].EXTRA_DISCOUNT}
