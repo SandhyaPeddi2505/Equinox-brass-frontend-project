@@ -166,7 +166,7 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
           locationId,
           avalabilities
         }
-      ],
+      ]
     };
 
     dispatch(createAvailability(payload))
