@@ -14,7 +14,7 @@ export default function preferences() {
           Add Preference
         </Button>
       </Box>
-      <Grid container spacing={2}>
+      <Grid container spacing={4}>
         <Grid item lg={4}>
           <Box sx={ClientStyles().parentBoxMeta}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>

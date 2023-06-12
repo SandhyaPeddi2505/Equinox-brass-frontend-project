@@ -9,6 +9,7 @@ import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
+import { emitter } from "@utils/emitter";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
@@ -20,6 +21,11 @@ const index = () => {
   const [searchedValue, setsearchedValue] = useState("");
   const dispatch = useDispatch();
   useEffect(() => {
+    const btnAttr = {
+      pageHeader: locales[language].PRACTITIONERS_LIST,
+      isVisible: false
+    };
+    emitter.setHeaderButtonAttr(btnAttr);
     dispatch(getAllTechnicians())
       .unwrap()
       .then((response) => {

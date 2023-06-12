@@ -1,11 +1,7 @@
 import {
-  Autocomplete,
-  Badge,
   Box,
   Button,
-  IconButton,
   InputAdornment,
-  Link,
   List,
   ListItem,
   ListItemButton,
@@ -15,10 +11,8 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
-import SearchIcon from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import { spacing } from "@mui/system";
 import { useSelector } from "react-redux";
 
 function ServicesList({

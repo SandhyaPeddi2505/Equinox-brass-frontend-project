@@ -124,7 +124,7 @@ export default function Preferences() {
           {locales[language].ADD_PREF}
         </Button>
       </Box>
-      <Grid container spacing={2}>
+      <Grid container spacing={3}>
         {preferencesList.length ? (
           preferencesList?.map((preference) => {
             return (

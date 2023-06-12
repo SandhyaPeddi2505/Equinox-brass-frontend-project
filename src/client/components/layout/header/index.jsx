@@ -130,8 +130,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
             <br></br>
 
-            <Box>
-              <img src={LocationPin} style={{ height: "14px", width: "12px", marginRight: "8px" }} />
+            <Box sx={{ mt: 1 }}>
+              <img
+                src={LocationPin}
+                style={{ height: "18px", width: "14px", marginRight: "8px", verticalAlign: "middle" }}
+              />
               <Typography
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.main, fontWeight: "400", fontSize: "15px" }}
@@ -139,7 +142,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               >
                 Dallas Market Place
               </Typography>
-              <IconButton edge="start" sx={{ ml: 1, p: 0, color: "#ACACAC" }}>
+              <IconButton edge="start" sx={{ marginLeft: "4px", p: 0, color: "#ACACAC" }}>
                 <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Box>
