@@ -1,6 +1,6 @@
 import "./react-big-calendar.css";
 
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Box, Tooltip, Typography, Badge } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { useCallback, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,6 +9,9 @@ import InputLabel from "@mui/material/InputLabel";
 import PropTypes from "prop-types";
 import moment from "moment";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
+// import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
 
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -119,14 +122,11 @@ const CalenderView = () => {
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
-      position: "absolute",
-      width: "215px",
-      height: "91px",
-      left: "227px",
-      top: "153px",
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
       borderRadius: "4px",
       border: "none",
+      margin: "3px",
+      padding: "0px 6px 4px 8px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -255,19 +255,30 @@ const CalenderView = () => {
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={{ display: "flex" }}>
-        <Box
+        <Badge
+          badgeContent={4}
           sx={{
-            width: "35px",
-            height: "35px",
-            background: "#F5F6FA",
-            color: "#8C71DF",
-            borderRadius: "18px",
-            lineHeight: "34px",
-            marginLeft: "14px"
+            "& .MuiBadge-badge": {
+              color: "#fff",
+              backgroundColor: "#16D5A5"
+            }
           }}
         >
-          {getInitials(`${resource.trainerFirstName} ${resource.trainerLastName}`)}
-        </Box>
+          <Box
+            sx={{
+              width: "35px",
+              height: "35px",
+              background: "#F5F6FA",
+              color: "#8C71DF",
+              borderRadius: "18px",
+              lineHeight: "34px",
+              marginLeft: "14px"
+            }}
+          >
+            {getInitials(`${resource.trainerFirstName} ${resource.trainerLastName}`)}
+          </Box>
+        </Badge>
+
         <Box sx={{ marginLeft: "14px" }}>
           <Typography
             component="div"
@@ -275,13 +286,8 @@ const CalenderView = () => {
               width: "36px",
               height: "16px",
               marginTop: "3px",
-              fontFamily: "Poppins",
-              fontStyle: "normal",
               fontWeight: 700,
               fontSize: "12px",
-              lineHeight: "16px",
-              display: "flex",
-              alignItems: "center",
               color: "#2C2E48"
             }}
           >
@@ -292,13 +298,8 @@ const CalenderView = () => {
               width: "12px",
               height: "16px",
               marginTop: "3px",
-              fontFamily: "Poppins",
-              fontStyle: "normal",
               fontWeight: 400,
               fontSize: "12px",
-              lineHeight: "16px",
-              display: "flex",
-              alignItems: "center",
               color: "#A1A2AE"
             }}
           >
@@ -311,120 +312,87 @@ const CalenderView = () => {
 
   const CustomEvent = ({ event }) => {
     return (
-      <div>
-        <Typography
-          component="span"
-          sx={{
-            position: "absolute",
-            width: "98px",
-            height: "8px",
-            left: "13px",
-            top: "13px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: 600,
-            fontSize: "12px",
-            lineHeight: "18px",
-            textIndent: 0, // Adjust this value based on the desired leading
-            textTransform: "uppercase",
-            display: "flex",
-            alignItems: "center",
-            letterSpacing: "-0.03em",
-            // display: 'inline',
-            color: getTrainerPrefColors(event.trainerPref).secondaryColor
-          }}
-        >
-          {event.clientName}
-        </Typography>
-        <Typography
-          component="span"
-          sx={{
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "flex-start",
-            padding: "4px 9px",
-            gap: "10px",
-            position: "absolute",
-            left: "155px",
-            top: "8px",
-            background: "rgba(255, 255, 255, 0.5)",
-            border: "0.6px solid #FFFFFF",
-            borderRadius: "55px",
-            height: "20px",
-            color: "#737485",
-            fontSize: "10px",
-            fontWeight: "600",
-            lineHeight: "12px",
-            textTransform: "uppercase"
-          }}
-        >
-          {event.trainerPref}
-        </Typography>
-        <Typography
-          component="span"
-          sx={{
-            position: "absolute",
-            width: "75px",
-            height: "7px",
-            left: "13px",
-            top: "32px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: 400,
-            fontSize: "10px",
-            lineHeight: "18px",
-            textIndent: 0, // Adjust this value based on the desired leading
-            display: "flex",
-            alignItems: "center",
-            letterSpacing: "-0.03em",
-            color: "#737485"
-          }}
-        >
-          {event.clientType}
-        </Typography>
-        <Typography
-          component="span"
-          sx={{
-            position: "absolute",
-            width: "183px",
-            height: "9px",
-            left: "13px",
-            top: "50px",
-            fontStyle: "normal",
-            fontWeight: 400,
-            fontSize: "12px",
-            lineHeight: "16px",
-            textIndent: 0, // Adjust this value based on the desired leading
-            display: "flex",
-            alignItems: "center",
-            color: "#232429"
-          }}
-        >
-          {getEventServicesFormatted(event.services)}
-        </Typography>
-        <Typography
-          component="span"
-          sx={{
-            position: "absolute",
-            width: "170px",
-            height: "9px",
-            left: "13px",
-            top: "70px",
-            fontStyle: "normal",
-            fontWeight: 400,
-            fontSize: "12px",
-            lineHeight: "18px",
-            textIndent: 0, // Adjust this value based on the desired leading
-            display: "flex",
-            alignItems: "center",
-            letterSpacing: "-0.03em",
-            color: "#44455D"
-          }}
-        >
-          {getTimeDurationFormatted(event.start, event.end)}
-        </Typography>
-      </div>
+      <>
+        <Box component="div">
+          <Box sx={{ textAlign: "end" }}>
+            <img src={flagIconRed} />
+          </Box>
+
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography
+              component="span"
+              sx={{
+                fontWeight: 600,
+                fontSize: "12px",
+                lineHeight: "18px",
+                textIndent: 0, // Adjust this value based on the desired leading
+                color: getTrainerPrefColors(event.trainerPref).secondaryColor
+              }}
+            >
+              {event.clientName}
+            </Typography>
+            <Typography
+              component="span"
+              sx={{
+                padding: "4px 9px",
+                background: "rgba(255, 255, 255, 0.5)",
+                border: "0.6px solid #FFFFFF",
+                borderRadius: "55px",
+                height: "20px",
+                color: "#737485",
+                fontSize: "10px",
+                fontWeight: "600",
+                lineHeight: "12px",
+                textTransform: "uppercase"
+              }}
+            >
+              {event.trainerPref}
+            </Typography>
+          </Box>
+
+          <Typography
+            component="span"
+            sx={{
+              fontStyle: "normal",
+              fontWeight: 400,
+              fontSize: "10px",
+              lineHeight: "18px",
+              textIndent: 0, // Adjust this value based on the desired leading
+              color: "#737485",
+              marginTop: "8px"
+            }}
+          >
+            {event.clientType}
+          </Typography>
+          <Typography
+            sx={{
+              fontWeight: 400,
+              fontSize: "12px",
+              lineHeight: "16px",
+              textIndent: 0, // Adjust this value based on the desired leading
+              color: "#232429",
+              marginTop: "8px"
+            }}
+          >
+            {getEventServicesFormatted(event.services)}
+          </Typography>
+          <Typography
+            sx={{
+              fontWeight: 400,
+              fontSize: "12px",
+              lineHeight: "18px",
+              textIndent: 0, // Adjust this value based on the desired leading
+              color: "#44455D",
+              marginTop: "8px"
+            }}
+          >
+            {getTimeDurationFormatted(event.start, event.end)}
+          </Typography>
+        </Box>
+        <Box sx={{ textAlign: "end", marginTop: "8px" }}>
+          <img src={shuffleIcon} />
+        </Box>
+      </>
     );
   };
 
@@ -444,7 +412,7 @@ const CalenderView = () => {
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
           endAccessor="end"
-          toolbar={true}
+          toolbar={false}
           formats={formats}
           scrollToTime={new Date()}
           selectable
