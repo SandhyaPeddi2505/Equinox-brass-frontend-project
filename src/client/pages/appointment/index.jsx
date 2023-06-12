@@ -4,18 +4,13 @@ import { Box, Button } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
-import AttachMoneyIcon from "@mui/icons-material/Search";
+import BookingSummaryDialog from "./dialog/bookingSummaryDialog";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-import ConfirmDialog from "@components/dialog/confirmDialog";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import EditIcon from "@mui/icons-material/Edit";
-import InputAdornment from "@mui/material/InputAdornment";
-import { useForm } from "react-hook-form";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 const Appointment = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
+
   const handleDialogOpen = () => {
     setAppointmentOpen(!isAppointmentOpen);
   };
@@ -25,6 +20,9 @@ const Appointment = () => {
         Add Appointment
       </Button>
       <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} />
+      <br />
+      <br />
+      <BookingSummaryDialog />
     </>
   );
 };
