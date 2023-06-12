@@ -80,6 +80,7 @@ const LocationGridTable = (props) => {
   const [price, setPrice] = useState("");
   const [taxes, setSelectedTaxes] = useState("");
   const [availability, setAvailability] = useState("");
+  const [isDisabled, setIsDisabled] = useState(false);
 
   const [defaultLocations, setDefaultLocations] = useState(() => {
     const initialState = locationDetailsData ? locationDetailsData : locationDetailsRecord ? locationDetailsRecord : ''
@@ -170,6 +171,7 @@ const LocationGridTable = (props) => {
   };
 
   const onSelectAllHandler = () => {
+    setIsDisabled(true)
     const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const createdBy = getCachedUser().username;
     const chekAllAvailability = _.map(locationDetailsRecord, (locationData) => {
@@ -208,6 +210,7 @@ const LocationGridTable = (props) => {
             type: "success"
           })
         );
+        setIsDisabled(false)
       })
       .catch((err) => {
         dispatch(fetchLocationDetails(selectedService?.serviceId))
@@ -230,6 +233,7 @@ const LocationGridTable = (props) => {
             type: "error"
           })
         );
+        setIsDisabled(false)
       });
   };
   const handlePriceChange = (event) => {
@@ -259,7 +263,7 @@ const LocationGridTable = (props) => {
         renderHeader: () => (
           <Box>
             {isDefault ? (
-              <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} />
+              <Checkbox sx={ServiceStyles().checkBoxMeta} checked={isChecked} onChange={onSelectAllHandler} disabled={isDisabled}/>
             ) : (
               ""
             )}
