@@ -70,10 +70,10 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
     const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
-    setWorkingHoursId(currentLocationDetails.id);
+    setWorkingHoursId(currentLocationDetails?.id);
 
-    const locationName = currentLocationDetails.locationName ? currentLocationDetails.locationName : "";
-    const scheduledData = map(currentLocationDetails.avalabilities, (availability, key) => {
+    const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
+    const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
       const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
       return map(availability.timeSlots, (timeSlots, key) => {
         const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
@@ -238,7 +238,6 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       style
     };
   };
-  // console.log(eventDetails, "Event Details");
   return (
     <>
       <Box
