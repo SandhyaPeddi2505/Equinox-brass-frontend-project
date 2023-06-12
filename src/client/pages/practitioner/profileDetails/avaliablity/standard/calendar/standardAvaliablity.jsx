@@ -182,8 +182,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       slotDate
     };
     const body = {
-      startTime: startTime,
-      endTime: endTime
+      startTime,
+      endTime
     };
     dispatch(deleteAvailability(queryParams, body))
       .then((resp) => {
@@ -249,11 +249,18 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             justifyContent: "space-between"
           }}
         >
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429", marginRight: "8px" }}>
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => theme.palette.header.main,
+              marginRight: "8px"
+            }}
+          >
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
             Current Location
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429" }}>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.main }}>
             {" "}
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
             Different Location
@@ -262,11 +269,11 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         <Button
           type="submit"
           sx={{
-            bgackgroundColor: "#F5F6FA",
+            backgroundColor: (theme) => theme.palette.background.backgroundFilter,
             padding: "8px 28px",
             textTransform: "capitalize",
             border: 1,
-            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : theme.palette.chip.main), // change all location button color on toggle
             color: (theme) => theme.palette.button.main
           }}
           onClick={() => handleSlotVisibility(allLocationRecords)}
@@ -306,7 +313,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => theme.palette.header.main
+          }}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
@@ -316,7 +329,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => theme.palette.header.main
+          }}
           onClick={() => handleDialogDeleteOpen()}
         >
           <img src={DeleteAction} style={{ marginRight: "8px" }} />
