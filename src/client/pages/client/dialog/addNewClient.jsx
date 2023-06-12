@@ -330,7 +330,7 @@ function SimpleDialog(props) {
                           <DatePicker
                             label={locales[language].BIRTH_DATE}
                             sx={ClientStyles().dropdownInputStyle}
-                            maxDate={new Date()}
+                            maxDate={moment().subtract(18, "years")._d}
                             onChange={(event) => {
                               onChange(event);
                             }}
