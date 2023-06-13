@@ -218,6 +218,7 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
+    console.log(obj);
     const ad = _uniqBy(obj, "key");
     setSelectedRoles((ob) => [...ad]);
   };
@@ -560,18 +561,16 @@ const userLocations2 = (props) => {
             )}
           </Paper>
           <Box sx={UserStyles().dialogActions}>
-            {props.module !== "details" ? (
-              <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                {locales[language].CANCEL}
-              </Button>
-            ) : (
-              <Button autoFocus disabled={isLoading} onClick={props.handleClose} sx={UserStyles().cancelButton}>
-                {locales[language].CANCEL}
-              </Button>
+            {props.module !== "details" && (
+              <>
+                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                  {locales[language].CANCEL}
+                </Button>
+                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                  {locales[language].SAVE}
+                </Button>
+              </>
             )}
-            <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-              {locales[language].SAVE}
-            </Button>
           </Box>
         </Grid>
       </Grid>
