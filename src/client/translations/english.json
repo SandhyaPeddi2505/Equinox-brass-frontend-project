@@ -127,7 +127,7 @@
   "BASE_PRICE": "Base Price",
   "PREPARATION_TIME": "Preparation Time",
   "DURATION": "Duration",
-  "TOTAL_SERVICE_TIME": "Total time of Duration, Preparation and Cleanup must be greater then 30 min",
+  "DURATION_TIME": "Duration must be greater than or Equal to 15 min",
   "CLEANUP_TIME": "Cleanup Time",
   "INSTRUCTIONS": "Instructions",
   "BEST_PRICE": "Best Price",

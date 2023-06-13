@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
-import { Grid, Box, Button, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
+import { Grid, Box, Button, TextField, Typography, IconButton, InputAdornment, Link } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -41,9 +41,9 @@ export default function profile() {
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "0px" }}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
-        <IconButton color="secondary" aria-label="edit">
+        <Link color="secondary" aria-label="edit">
           <EditOutlinedIcon />
-        </IconButton>
+        </Link>
       </Box>
     </>
   );
