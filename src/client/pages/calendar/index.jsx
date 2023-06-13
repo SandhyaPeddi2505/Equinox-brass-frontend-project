@@ -1,6 +1,10 @@
 import "./react-big-calendar.css";
 
-import { Box, Tooltip, Typography, Badge } from "@mui/material";
+import { Box, Tooltip, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import SearchIcon from "@mui/icons-material/Search";
+import TuneIcon from "@mui/icons-material/Tune";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { useCallback, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,6 +13,10 @@ import InputLabel from "@mui/material/InputLabel";
 import PropTypes from "prop-types";
 import moment from "moment";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
 // import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
@@ -389,7 +397,7 @@ const CalenderView = () => {
             {getTimeDurationFormatted(event.start, event.end)}
           </Typography>
         </Box>
-        <Box sx={{ textAlign: "end", marginTop: "8px" }}>
+        <Box sx={{ textAlign: "end", marginTop: "16px" }}>
           <img src={shuffleIcon} />
         </Box>
       </>
@@ -398,6 +406,101 @@ const CalenderView = () => {
 
   return (
     <>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "14px" }}>
+        <Typography
+          sx={{
+            fontWeight: "700",
+            fontSize: "18px",
+            lineHeight: "22px",
+            textTransform: "capitalize",
+            color: "#E56D8D"
+          }}
+        >
+          30 Appointments Today
+        </Typography>
+        <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
+          <img src={leftArrowPurple} style={{ marginRight: "8px", marginTop: "8px" }} />
+          <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
+          10 April <span style={{ color: "#84858F" }}>2023</span>
+          <img src={rightArrowPurple} style={{ marginLeft: "8px", marginTop: "8px" }} />
+        </Box>
+        <Box sx={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
+          <Button
+            id="basic-button"
+            size="medium"
+            aria-controls=""
+            aria-haspopup="true"
+            aria-expanded=""
+            sx={CommonStyleConstants().filterButton}
+          >
+            <img src={sortIconBlue} style={{ color: (theme) => theme.palette.button.main }} /> Sort By{" "}
+            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl=""
+            open=""
+            onClose=""
+            MenuListProps={{
+              "aria-labelledby": "basic-button"
+            }}
+          >
+            <MenuItem
+              sx={{
+                backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+              }}
+            >
+              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                <Checkbox
+                  sx={{
+                    borderRadius: 0,
+                    color: "#E4E4E4",
+                    "&.Mui-checked": { color: "#8C71DF" }
+                  }}
+                />
+                Name
+              </Box>
+            </MenuItem>
+          </Menu>
+          <Button
+            id="basic-button"
+            size="medium"
+            aria-controls=""
+            aria-haspopup="true"
+            aria-expanded=""
+            sx={CommonStyleConstants().filterButton}
+          >
+            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> Filter
+            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl=""
+            open=""
+            onClose=""
+            MenuListProps={{
+              "aria-labelledby": "basic-button"
+            }}
+          >
+            <MenuItem
+              sx={{
+                backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+              }}
+            >
+              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                <Checkbox
+                  sx={{
+                    borderRadius: 0,
+                    color: "#E4E4E4",
+                    "&.Mui-checked": { color: "#8C71DF" }
+                  }}
+                />
+                Name
+              </Box>
+            </MenuItem>
+          </Menu>
+        </Box>
+      </Box>
       <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
         <DragAndDropCalendar
           defaultDate={defaultDate}
