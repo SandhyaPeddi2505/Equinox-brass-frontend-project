@@ -216,7 +216,7 @@
   "PROFILE_EDIT_NOTE": "Les modifications seront reflétées lors de l'enregistrement des détails !",
   "CLIENT_ID": "Client Id",
   "CLIENT": "Client",
-  "CLIENTS_LIST" : "Liste des clients",
+  "CLIENTS_LIST": "Liste des clients",
   "ADD_NEW_CLIENT": "Ajouter un nouveau client",
   "MEMBER": "MEMBRE",
   "NON_MEMBER": "NON MEMBRE",
@@ -277,5 +277,10 @@
   "SERVICES_NOT_FOUND": "Données de services introuvables.",
   "OKAY": "d'accord",
   "AWESOME": "Génial!",
-  "DATA_NOT_FOUND": "Aucun enregistrement disponible"
+  "DATA_NOT_FOUND": "Aucun enregistrement disponible",
+  "SEARCH_CUSTOMER": "Recherche par nom ou par e-mail",
+  "CARD_DETAILS": "Détails de la carte",
+  "SERVICE_PACKAGE_NAME": "Nom du package de service",
+  "VALID_TILL": "Valable jusqu’au",
+  "SERVICE_NAME": "Nom du service"
 }
