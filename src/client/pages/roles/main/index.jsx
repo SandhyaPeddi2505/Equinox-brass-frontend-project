@@ -33,6 +33,7 @@ import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import Backdrop from "@components/loader";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -61,16 +62,23 @@ const Roles = () => {
   const [formChipsState, setFormChipsState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const [isLoading, setLoading] = useState(false);
+  const [isDataLoading, setIsLoading] = useState(false);
   const [count, setCount] = useState(0);
   //  DELETE DIALOGUE
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState(0);
 
   useEffect(() => {
-    return () => {
-      dispatch(getUserPermissions());
-      dispatch(getUserRolesData());
-    };
+    setIsLoading(true);
+    dispatch(getUserPermissions());
+    dispatch(getUserRolesData())
+      .unwrap()
+      .then((response) => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -241,7 +249,7 @@ const Roles = () => {
     setRolesCompleteList(filteredRolesData || rolesData);
   };
 
-  return (
+  return !isDataLoading ? (
     <>
       <Grid container spacing={4}>
         <Grid item lg={4}>
@@ -420,6 +428,8 @@ const Roles = () => {
         </Box>
       </ConfirmDialog>
     </>
+  ) : (
+    <Backdrop open={isDataLoading} />
   );
 };
 

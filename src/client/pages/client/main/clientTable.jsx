@@ -162,7 +162,7 @@ const ClientTable = (props) => {
   const dispatch = useDispatch();
 
   const clientTableList = () => {
-    if (filteredList?.data.length > 0) {
+    if (filteredList?.data?.length > 0) {
       return filteredList.data;
     } else if (searchedValue !== "" && filteredList?.data.length < 1) {
       return [];
@@ -294,7 +294,7 @@ const ClientTable = (props) => {
           <DataGrid
             rows={clientTableList()}
             columns={columnsData}
-            loading={isLoading}
+            // loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
             rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}

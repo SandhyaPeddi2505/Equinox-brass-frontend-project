@@ -5,13 +5,23 @@ import AddNewClient from "@pages/client/dialog/addNewClient";
 import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
 import { useDispatch } from "react-redux";
+import Backdrop from "@components/loader";
 
 const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // loading of data
+
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(fetchClientList());
+    setIsLoading(true);
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((response) => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   const dialogHandleClose = () => {
@@ -47,11 +57,13 @@ const Client = (props) => {
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
 
-  return (
+  return !isLoading ? (
     <>
       <ClientTable isLoading={isLoading} />
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 export default Client;
