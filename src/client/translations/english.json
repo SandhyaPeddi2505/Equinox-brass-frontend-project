@@ -296,5 +296,8 @@
   "OKAY": "Okay",
   "AWESOME": "Awesome!",
   "DATA_NOT_FOUND": "No records available",
+  "BOOKING_SUMMARY": "Booking Summary",
+  "CURRENT_LOCATION": "Current Location",
+  "DIFFERENT_LOCATION": "Different Location"
   "BOOKING_SUMMARY": "Booking Summary"
 }
