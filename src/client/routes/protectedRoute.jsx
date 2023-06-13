@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { useNavigate, Outlet } from "react-router-dom";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { InteractionStatus } from "@azure/msal-browser";
-
+import PermissionProvider from "../context/navigationMenus";
 // import route paths
 import { rootPath } from "./routePaths";
 
@@ -23,7 +23,11 @@ const ProtectedRoute = (props) => {
     }
   }, [isAuthenticated, navigate, inProgress, accounts]);
 
-  return <Outlet />;
+  return (
+    <PermissionProvider>
+      <Outlet />
+    </PermissionProvider>
+  );
 };
 
 export default ProtectedRoute;
