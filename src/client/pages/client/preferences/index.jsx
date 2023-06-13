@@ -45,6 +45,13 @@ export default function Preferences(props) {
   };
 
   useEffect(() => {
+    return () => {
+      setPreferencesList([])
+    }
+  }, [])
+  
+
+  useEffect(() => {
     if (refreshList && currentClientId) {
       dispatch(getPreferences(currentClientId))
         .unwrap()
