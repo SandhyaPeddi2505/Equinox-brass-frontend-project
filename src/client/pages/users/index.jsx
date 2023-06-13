@@ -43,7 +43,10 @@ const Users = () => {
         setUserList(manageUsersData(response.users));
         manageUsersData(response.users);
         if (loading) setIsLoading(false);
-      });
+      })
+      .catch(()=>{
+        if (loading) setIsLoading(false);
+      })
   };
 
   const manageUsersData = (users) => {
