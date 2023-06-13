@@ -131,7 +131,6 @@ const userLocations2 = (props) => {
       });
   }, []);
   const selectCurrentLocation = (obj) => {
-    console.log(obj);
     const rolesModified = [];
     obj?.roles?.map((r) => {
       const role = { key: r.id || r.key, value: r.name || r.value };
