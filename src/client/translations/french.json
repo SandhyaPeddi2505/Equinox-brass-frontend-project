@@ -53,6 +53,7 @@
   "LOCATION_CREATED": "Emplacement créé avec succès !",
   "LOCATION_UPDATED": "Emplacement mis à jour avec succès !",
   "LOCATION_DELETED": "Emplacement supprimé avec succès!",
+  "NEW_CLIENT_CREATED":"Nouveau client ajouté avec succès !",
   "CREATE_LOCATION": "Créer un Emplacement",
   "SAVE_LOCATION": "Enregistrer l'emplacement",
   "VIEW_LOCATION": "Afficher les détails de l'emplacement",

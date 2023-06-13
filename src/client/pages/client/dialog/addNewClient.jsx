@@ -601,7 +601,7 @@ const AddNewClient = (props) => {
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />
             <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-              {"New Client Added Successfully!"}
+              {locales[language].NEW_CLIENT_CREATED}
             </Typography>
             <Button autoFocus onClick={() => setOpenSuccessDialog(false)} sx={CommonStyleConstants().saveChangesButton}>
               Okay
