@@ -40,6 +40,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       setIsAddOn(e.target.checked);
                     }}
                     checked={isAddOn}
+                    sx={ServiceStyles().checkBoxStyle}
                   />
                 )}
               />
@@ -65,9 +66,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       handleChange(value);
                     }}
                   >
-                    <MenuItem value={0}>
-                      <em>None</em>
-                    </MenuItem>
                     {serviceGroup?.map((item) => {
                       return (
                         <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId == groupId}>

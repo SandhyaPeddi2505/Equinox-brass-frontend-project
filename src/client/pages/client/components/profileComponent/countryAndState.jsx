@@ -73,9 +73,6 @@ function countryAndState(props) {
         <Controller
           name="country"
           control={control}
-          rules={{
-            required: errorMessage.Required
-          }}
           render={({ field: { onChange, value } }) => (
             <TextField
               id="outlined-select-currency"
@@ -88,7 +85,6 @@ function countryAndState(props) {
               value={value}
               error={!!errors.country}
               label={locales[language].COUNTRY}
-              helperText={errors.country ? errors.country.message : null}
             >
               {countries &&
                 Object.values(countries).map((option) => (
@@ -104,9 +100,6 @@ function countryAndState(props) {
         <Controller
           name="state"
           control={control}
-          rules={{
-            required: errorMessage.Required
-          }}
           render={({ field: { onChange, value } }) => (
             <TextField
               id="outlined-select-currency"
@@ -117,9 +110,7 @@ function countryAndState(props) {
                 handleStateChange(value);
               }}
               value={value}
-              error={!!errors.state}
               label={locales[language].STATE}
-              helperText={errors.state ? errors.state.message : null}
             >
               {countryData &&
                 countryData?.states &&
@@ -136,9 +127,6 @@ function countryAndState(props) {
         <Controller
           name="city"
           control={control}
-          rules={{
-            required: errorMessage.Required
-          }}
           render={({ field: { onChange, value } }) => (
             <TextField
               id="outlined-select-currency"
@@ -148,9 +136,7 @@ function countryAndState(props) {
                 onChange(value);
               }}
               value={value}
-              error={!!errors.city}
               label={locales[language].CITY}
-              helperText={errors.city ? errors.city.message : null}
             >
               {stateData &&
                 stateData.cities &&

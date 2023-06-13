@@ -2,12 +2,14 @@ import React, { lazy, useState, useEffect, useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CommonStyleConstants from "../../../../../../../components/CommonStyleConstants";
 import { Box, Grid, Button, Autocomplete, TextField, CircularProgress, Divider } from "@mui/material";
-import { successMessage } from "@config/app-config";
+import { successMessage, DATE_CONFIG } from "@config/app-config";
 import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
 import { getDurationBetweenTime } from "@utils/date";
+import moment from "moment";
+
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
 
@@ -20,7 +22,8 @@ const UpdateAvailabilityDialog = ({
   employeeId,
   slotStartTime,
   slotEndTime,
-  slotDate
+  slotDate,
+  workingHoursId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -65,10 +68,12 @@ const UpdateAvailabilityDialog = ({
     const payload = {
       empWorkingHours: [
         {
+          workingHoursId: workingHoursId,
           employeeId: employeeId,
           locationId: locationId,
           avalabilities: [
             {
+              dayOfWeek: moment(slotDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
               currentSlot: {
                 startTime: slotStartTime,
                 endTime: slotEndTime
