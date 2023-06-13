@@ -29,6 +29,8 @@ const Client = (props) => {
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+
+  console.log('notesList',notesList)
   useEffect(() => {
     const onClickMethod = () => {
       setClientDialogopen(true);
@@ -42,7 +44,6 @@ const Client = (props) => {
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
   useEffect(() => {
-    dispatch(getClientDetails(clientId));
     dispatch(getClientDetails(clientId));
     dispatch(fetchSharingOptionsListing());
     dispatch(fetchGetNoteType());

@@ -11,7 +11,7 @@ const JEditor = ({ value, onChange }) => {
       fillEmptyParagraph: true,
     },
     readonly: false, // all options from https://xdsoft.net/jodit/doc/,
-    placeholder: "Enter Notes",
+    placeholder: "Enter Your Notes",
     enter: "DIV",
     cleanHTML: {
       fillEmptyParagraph: false,

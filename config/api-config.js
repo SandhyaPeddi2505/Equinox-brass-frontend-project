@@ -390,9 +390,10 @@ export const NOTES = {
   
   getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getSharingOption`,
   getNoteType: () =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getNoteType`,
-  getNotesByClientId: (client_id) => `${BASE_URI_LOCAL_TEST}client-manager-service/client-notes-service/notes/${client_id})`,
+  // getNotesByClientId: (client_id) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${client_id})`,
+  getNotesByClientId: (client_id) => `https://hypergate.develop.spa.equinox.com/client-manager-service/client-notes-service/notes/1`,
 
-  createNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes`,
-  updateNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes`,
+  createNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
+  updateNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
   deleteNote: (note_id) =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${note_id}`
 };

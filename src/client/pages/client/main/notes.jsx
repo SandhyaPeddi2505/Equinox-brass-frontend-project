@@ -12,7 +12,7 @@ import {
   MenuItem,
   TextField
 } from "@mui/material";
-import React, { lazy, useState } from "react";
+import React, { lazy, useState, useEffect } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
@@ -23,25 +23,37 @@ import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT, FilterAllTypes } from "@config/app-config";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
+import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote, DeleteNote, UpdateNote } from "@redux/slices/notesSlice";	
+import { closeSnackBar } from "@redux/slices/global";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
+const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
 const Notes = (props) => {
   const createdBy = getCachedUser().username;
-  const { clientId, sharingOptions, noteTypes, notesList } = props;
+  const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+
+  const { clientId, sharingOptions, noteTypes,  } = props;
 
   const [allNotes, setAllNotes] = useState(notesList);
-  const [selectedList, setSelectedList] = useState(notesList[0]);//---------
+  const [selectedList, setSelectedList] = useState(notesList?.[0]);//---------
   const [editClick, setEditClick] = useState(false);
   const [editDescreption, setEditDescreption] = useState(selectedList.description);
   const [editNoteTitle, setEditNoteTitle] = useState(selectedList.note);
   const [optionDialog, setOptionDialog] = useState(false);
+  const [deletePopupOpen, setDeletePopupOpen] = useState(false);
   const [anchor, setAnchor] = useState(false);
-
+  const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const FilterDropDownData = FilterAllTypes;
+
+  useEffect(() => {
+    dispatch(fetchSharingOptionsListing());
+    dispatch(fetchGetNoteType());
+    dispatch(fetchAllnotes(1));
+  }, []);
 
   // console.log('popup option', sharingOptions);
   // console.log('add note type', noteTypes);
@@ -109,9 +121,75 @@ const Notes = (props) => {
     console.log('data', data);
     setEditClick(true)
   }
+
+  const closeDeleteDialog = () => {
+    setDeletePopupOpen(false)
+  }
+  const onDeleteDialogYesClick = () => {
+    const removeList = notesList;
+    const updatedDataDelete = _.filter(removeList, ({ id }) => id !== selectedList.id)
+
+
+    setAllNotes(updatedDataDelete);
+    setSelectedList(updatedDataDelete[0]);
+
+    dispatch(DeleteNote(selectedList.id))
+      .unwrap()
+      .then((resp) => {
+        handleClose();
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: "Notes deleted successfully",
+            type: "success"
+          })
+        );
+        dispatch(fetchAllnotes(1));
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+      closeDeleteDialog()
+  }
   const onDeleteHandler = (data) => {
-    console.log('data', data);
-    setEditClick(false)
+
+    const removeList = notesList;
+    // const updatedDataDelete = _.filter(removeList, ({ id }) => id !== data.id)
+
+
+    // setAllNotes(updatedDataDelete);
+    // setSelectedList(updatedDataDelete[0]);
+
+    // dispatch(DeleteNote(data.id))
+    //   .unwrap()
+    //   .then((resp) => {
+    //     handleClose();
+    //     dispatch(
+    //       closeSnackBar({
+    //         open: true,
+    //         message: "Notes deleted successfully",
+    //         type: "success"
+    //       })
+    //     );
+    //     dispatch(fetchAllnotes(1));
+    //   })
+    //   .catch((err) => {
+    //     dispatch(
+    //       closeSnackBar({
+    //         open: true,
+    //         message: err.message,
+    //         type: "error"
+    //       })
+    //     );
+    //   });
+
+    setDeletePopupOpen(true)
   }
   const handleNoteChanger = (e) => {
     setEditNoteTitle(e.target.value);
@@ -260,6 +338,7 @@ const Notes = (props) => {
         </Grid>
       </Grid>
       <AddNotes isOpen={optionDialog} onClose={handleDialogOpen} />
+      <DeleteNotes deletePopupOpen={deletePopupOpen} closeDeleteDialog={closeDeleteDialog} selectedList={selectedList} onDeleteDialogYesClick={onDeleteDialogYesClick} />
     </>
   );
 };
