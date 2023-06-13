@@ -55,6 +55,7 @@
   "LOCATION_CREATED": "Location Created Successfully!",
   "LOCATION_UPDATED": "Location Updated Successfully!",
   "LOCATION_DELETED": "Location Deleted Successfully!",
+  "NEW_CLIENT_CREATED": "New Client Added Successfully!",
   "CREATE_LOCATION": "Create Location",
   "SAVE_LOCATION": "Save Location",
   "VIEW_LOCATION": "View Location Details",
@@ -119,6 +120,7 @@
   "ADD": "Add",
   "ONS": "Ons",
   "ALL": "All",
+  "RATE": "Rate",
   "COMPLIMENTARY": "Complimentary",
   "CREATE_SERVICE": "Create Service",
   "ADDON_SERVICES": "Add on services",
@@ -126,7 +128,7 @@
   "BASE_PRICE": "Base Price",
   "PREPARATION_TIME": "Preparation Time",
   "DURATION": "Duration",
-  "TOTAL_SERVICE_TIME": "Total time of Duration, Preparation and Cleanup must be greater then 30 min",
+  "DURATION_TIME": "Duration must be greater than or Equal to 15 min",
   "CLEANUP_TIME": "Cleanup Time",
   "INSTRUCTIONS": "Instructions",
   "BEST_PRICE": "Best Price",
@@ -289,7 +291,6 @@
   "SELECT_LOCATION": "Select Location",
   "LOCATION_NAME": "Location Name",
   "SEARCH_USERS": "Search Name, email, etc.",
-  "SERVICE_DETAILS_DELETE": "Service Details Deleted Successfully",
   "LOADING_DATA": "loading data",
   "SERVICES_NOT_FOUND": "Services data not found.",
   "OKAY": "Okay",
@@ -300,5 +301,6 @@
   "SERVICE_PACKAGE_NAME": "Service Package Name",
   "VALID_TILL": "Valid till",
   "SERVICE_NAME": "Service Name",
-  "NEW_APPOINTMENT": "+ New Appointment"
+  "NEW_APPOINTMENT": "+ New Appointment",
+  "BOOKING_SUMMARY": "Booking Summary"
 }

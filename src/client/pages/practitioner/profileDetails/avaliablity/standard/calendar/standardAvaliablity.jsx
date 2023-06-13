@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { DATE_CONFIG } from "@config/app-config";
 import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
@@ -32,6 +33,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
   const [isOpen, setOpen] = useState(false);
+  const [workingHoursId, setWorkingHoursId] = useState("");
   const [isUpdateOpen, setUpdateOpen] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
@@ -67,13 +69,15 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   }, []);
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    const currentLocationDetails = find(standardAvaliabilityRecords, { locationId });
-    const locationName = currentLocationDetails.locationName;
-    const scheduledData = map(currentLocationDetails.availability, (availability, key) => {
-      const availabilityDate = availability.date;
+    const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
+    setWorkingHoursId(currentLocationDetails.id);
+
+    const locationName = currentLocationDetails.locationName ? currentLocationDetails.locationName : "";
+    const scheduledData = map(currentLocationDetails.avalabilities, (availability, key) => {
+      const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
       return map(availability.timeSlots, (timeSlots, key) => {
-        const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-        const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+        const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+        const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
         return {
           id: 0,
           title: locationName,
@@ -87,14 +91,15 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
-    const scheduledData = map(standardAvaliabilityRecords, (record, key) => {
-      const locationName = record.locationName;
+    const scheduledData = map(standardAvaliabilityRecords.empWorkingHours, (record, key) => {
+      const locationName = record.locationName ? record.locationName : ""; // temporary purpose
       const locationId = record.locationId;
-      return map(record.availability, (availability, key) => {
-        const availabilityDate = availability.date;
+      setWorkingHoursId(record.id);
+      return map(record.avalabilities, (availability, key) => {
+        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);;
         return map(availability.timeSlots, (timeSlots, key) => {
-          const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-          const dateWitEndTime = availabilityDate + " " + timeSlots.end;
+          const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
           return {
             id: 0,
             title: locationName,
@@ -182,8 +187,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       slotDate
     };
     const body = {
-      startTime: startTime,
-      endTime: endTime
+      startTime,
+      endTime
     };
     dispatch(deleteAvailability(queryParams, body))
       .then((resp) => {
@@ -233,7 +238,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       style
     };
   };
-
+  // console.log(eventDetails, "Event Details");
   return (
     <>
       <Box
@@ -249,11 +254,18 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             justifyContent: "space-between"
           }}
         >
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429", marginRight: "8px" }}>
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => theme.palette.header.main,
+              marginRight: "8px"
+            }}
+          >
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
             Current Location
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429" }}>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.main }}>
             {" "}
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
             Different Location
@@ -262,11 +274,11 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         <Button
           type="submit"
           sx={{
-            bgackgroundColor: "#F5F6FA",
+            backgroundColor: (theme) => theme.palette.background.backgroundFilter,
             padding: "8px 28px",
             textTransform: "capitalize",
             border: 1,
-            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : theme.palette.chip.main), // change all location button color on toggle
             color: (theme) => theme.palette.button.main
           }}
           onClick={() => handleSlotVisibility(allLocationRecords)}
@@ -306,7 +318,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => theme.palette.header.main
+          }}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
@@ -316,7 +334,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => theme.palette.header.main
+          }}
           onClick={() => handleDialogDeleteOpen()}
         >
           <img src={DeleteAction} style={{ marginRight: "8px" }} />
@@ -335,6 +359,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
+        workingHoursId={workingHoursId}
         employeeId={employeeId}
         slotStartTime={startTime}
         slotEndTime={endTime}

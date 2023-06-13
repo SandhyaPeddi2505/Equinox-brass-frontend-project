@@ -18,11 +18,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import RolesStyles from "../main/rolesStyleConstants";
 import SelectUnselectChips from "@components/selectUnselectChips";
 import TextFieldInput from "@components/textField";
+import { getCachedUser } from "@config/msal-auth";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import { getCachedUser } from "@config/msal-auth";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -50,7 +50,7 @@ export default function AddNewRoleDialog(props) {
   const handleSelectPermission = (dt) => {
     setSelectedRoles((pdt) => [...dt]);
   };
-  
+
   const onSubmit = (data) => {
     const userId = getCachedUser().username;
     const accessIds = selectedRoles.map(({ key: accessId, value: accessName }) => ({
@@ -118,10 +118,10 @@ export default function AddNewRoleDialog(props) {
         aria-labelledby="responsive-dialog-title"
         sx={RolesStyles().dialogSize}
       >
-        <Paper variant="outlined" sx={RolesStyles().backgroundColor}>
+        <Paper variant="outlined" sx={RolesStyles().dialogBackground}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Box sx={RolesStyles().dialogBorder}>
-              <DialogTitle id="responsive-dialog-title" sx={RolesStyles().backgroundColor}>
+              <DialogTitle id="responsive-dialog-title" sx={RolesStyles().dialogBackground}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", marginLeft: "4px", marginRight: "1px" }}>
                   <Typography component="span" sx={RolesStyles().dialogTitle}>
                     {locales[language].ADD_NEW_ROLE}

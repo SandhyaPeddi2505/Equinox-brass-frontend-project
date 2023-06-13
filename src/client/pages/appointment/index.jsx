@@ -7,6 +7,8 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import DropdownMenu from "../../components/dropdownMenu";
 import { locales } from "@translations";
+import BookingSummaryDialog from "./dialog/bookingSummaryDialog";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 
@@ -67,6 +69,9 @@ const Appointment = () => {
       {isAppointmentOpen && (
         <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} selectedService={selectedService} />
       )}
+      <br />
+      <br />
+      <BookingSummaryDialog />
     </>
   );
 };
