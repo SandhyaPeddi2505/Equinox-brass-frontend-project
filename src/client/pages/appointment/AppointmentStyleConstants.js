@@ -18,7 +18,7 @@ const AppointmentStyles = () => {
     marginBottom: "24px",
     fontWeight: "400",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.main
+    color: (theme) => theme.palette.header.groupText
   };
   const customerServiceContent = {
     fontWeight: "500",

@@ -96,7 +96,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       const locationId = record.locationId;
       setWorkingHoursId(record.id);
       return map(record.avalabilities, (availability, key) => {
-        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);;
+        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
         return map(availability.timeSlots, (timeSlots, key) => {
           const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
           const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
@@ -258,14 +258,14 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             sx={{
               fontWeight: "400",
               fontSize: "12px",
-              color: (theme) => theme.palette.header.main,
+              color: (theme) => theme.palette.header.groupText,
               marginRight: "8px"
             }}
           >
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
             Current Location
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.main }}>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
             {" "}
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
             Different Location
@@ -323,7 +323,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             textTransform: "capitalize",
             fontWeight: "600",
             fontSize: "11px",
-            color: (theme) => theme.palette.header.main
+            color: (theme) => theme.palette.header.groupText
           }}
           onClick={() => {
             handleDialogUpdateOpen();
@@ -339,7 +339,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             textTransform: "capitalize",
             fontWeight: "600",
             fontSize: "11px",
-            color: (theme) => theme.palette.header.main
+            color: (theme) => theme.palette.header.groupText
           }}
           onClick={() => handleDialogDeleteOpen()}
         >
