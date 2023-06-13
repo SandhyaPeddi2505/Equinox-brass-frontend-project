@@ -126,13 +126,11 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    const totalServiceTime =
-      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    if (totalServiceTime < 30) {
+    if (parseFloat(payLoad.duration) < 15) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: locales[language].DURATION_TIME,
           type: "error"
         })
       );
@@ -158,6 +156,7 @@ const AddNewServiceDialog = ({
         dispatch(
           showSnackBar({
             open: true,
+            message: err,
             message: err.message,
             type: "error"
           })
