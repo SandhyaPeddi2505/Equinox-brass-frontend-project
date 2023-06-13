@@ -2,6 +2,7 @@ import "./react-big-calendar.css";
 
 import { Box, Tooltip, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
+import CalendarStyles from "./calendarStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
@@ -294,7 +295,7 @@ const CalenderView = () => {
               width: "36px",
               height: "16px",
               marginTop: "3px",
-              fontWeight: 700,
+              fontWeight: "700",
               fontSize: "12px",
               color: "#2C2E48"
             }}
@@ -306,7 +307,7 @@ const CalenderView = () => {
               width: "12px",
               height: "16px",
               marginTop: "3px",
-              fontWeight: 400,
+              fontWeight: "400",
               fontSize: "12px",
               color: "#A1A2AE"
             }}
@@ -330,7 +331,7 @@ const CalenderView = () => {
             <Typography
               component="span"
               sx={{
-                fontWeight: 600,
+                fontWeight: "600",
                 fontSize: "12px",
                 lineHeight: "18px",
                 textIndent: 0, // Adjust this value based on the desired leading
@@ -361,8 +362,7 @@ const CalenderView = () => {
           <Typography
             component="span"
             sx={{
-              fontStyle: "normal",
-              fontWeight: 400,
+              fontWeight: "400",
               fontSize: "10px",
               lineHeight: "18px",
               textIndent: 0, // Adjust this value based on the desired leading
@@ -374,7 +374,7 @@ const CalenderView = () => {
           </Typography>
           <Typography
             sx={{
-              fontWeight: 400,
+              fontWeight: "400",
               fontSize: "12px",
               lineHeight: "16px",
               textIndent: 0, // Adjust this value based on the desired leading
@@ -386,7 +386,7 @@ const CalenderView = () => {
           </Typography>
           <Typography
             sx={{
-              fontWeight: 400,
+              fontWeight: "400",
               fontSize: "12px",
               lineHeight: "18px",
               textIndent: 0, // Adjust this value based on the desired leading
@@ -433,8 +433,8 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <img src={sortIconBlue} style={{ color: (theme) => theme.palette.button.main }} /> Sort By{" "}
-            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> Sort By{" "}
+            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
             id="basic-menu"
@@ -445,11 +445,7 @@ const CalenderView = () => {
               "aria-labelledby": "basic-button"
             }}
           >
-            <MenuItem
-              sx={{
-                backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-              }}
-            >
+            <MenuItem sx={CalendarStyles().filterListBg}>
               <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
                 <Checkbox
                   sx={{
@@ -470,8 +466,8 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> Filter
-            <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+            <TuneIcon sx={CalendarStyles().tuneIcon} /> Filter
+            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
             id="basic-menu"
@@ -482,11 +478,7 @@ const CalenderView = () => {
               "aria-labelledby": "basic-button"
             }}
           >
-            <MenuItem
-              sx={{
-                backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-              }}
-            >
+            <MenuItem sx={CalendarStyles().filterListBg}>
               <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
                 <Checkbox
                   sx={{
