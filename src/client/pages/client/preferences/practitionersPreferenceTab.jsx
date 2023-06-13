@@ -81,13 +81,18 @@ const SelectPractitionerPreference = ({
 
   const [currentGroupData, setCurrentGroupData] = useState();
 
+  useEffect(() => {
+    return () => {
+      setCurrentGroupData(null)
+    }
+  }, [])
+  
+
   const handleSetCurrentGroupData = (groupID) => {
     const cgd = _find(groupwisePractitioners, { id: groupID });
     setCurrentGroupData(cgd);
     setCurrentGroupID(groupID);
   };
-
-  useEffect(() => {}, [currentGroupData]);
 
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
