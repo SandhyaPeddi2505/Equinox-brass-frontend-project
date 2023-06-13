@@ -161,7 +161,12 @@ const ServiceMeta = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_DETAILS_DELETE,
+            message: locales[language].SERVICE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
