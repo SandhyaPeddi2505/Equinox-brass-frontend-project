@@ -94,9 +94,6 @@ const SelectPractitionerPreference = ({
     setCurrentGroupID(groupID);
   };
 
-  useEffect(() => {
-  }, [currentGroupData]);
-
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
 
