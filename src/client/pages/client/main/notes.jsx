@@ -25,29 +25,29 @@ import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 import { useDispatch, useSelector } from "react-redux";
-
+import _ from "lodash";
 const Notes = (props) => {
   const createdBy = getCachedUser().username;
   const { clientId, sharingOptions, noteTypes, notesList } = props;
+
   const [allNotes, setAllNotes] = useState(notesList);
-  const [filteredList, setFilteredList] = useState(notesList[0]);
-  const [selectedList, setSelectedList] = useState(notesList[0]);
+  const [selectedList, setSelectedList] = useState(notesList[0]);//---------
   const [editClick, setEditClick] = useState(false);
-  const [editDescreption, setEditDescreption] = useState();
-  const [editNoteTitle, setEditNoteTitle] = useState();
-  const [editorContent, setEditorContent] = useState(setSelectedList.description);
+  const [editDescreption, setEditDescreption] = useState(selectedList.description);
+  const [editNoteTitle, setEditNoteTitle] = useState(selectedList.note);
   const [optionDialog, setOptionDialog] = useState(false);
   const [anchor, setAnchor] = useState(false);
-  const MAX_CHARACTERS = 1000; // Set the maximum character limit
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
   const FilterDropDownData = FilterAllTypes;
 
   // console.log('popup option', sharingOptions);
   // console.log('add note type', noteTypes);
   // console.log('all notes', allNotes);
   // console.log('filteredList', filteredList);
-  console.log('FilterDropDownData', FilterDropDownData);
+  // console.log('FilterDropDownData', FilterDropDownData);
 
   const onEditorChange = (e) => {
     setEditDescreption(e)
@@ -57,7 +57,6 @@ const Notes = (props) => {
   const onSaveHandler = () => {
     const modifiedOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     console.log('selectedList', selectedList);
-
     const updateNotes = {
       id: selectedList.id,
       note: editNoteTitle ? editNoteTitle : selectedList.note,
@@ -70,7 +69,27 @@ const Notes = (props) => {
       modifiedOn,
       modifiedBy: createdBy ? createdBy : "",
     }
-    console.log('updateNotes', updateNotes);
+
+    const updatedArray = {
+      ...selectedList,
+      note: editNoteTitle ? editNoteTitle : selectedList.note,
+      description: editDescreption ? editDescreption : selectedList.description
+    }
+    setSelectedList(updatedArray);
+    //lodash with setSelectedList
+    const notesArray = _.map(allNotes, (noteDetails) => {
+      if (noteDetails.id === selectedList.id) {
+        return {
+          ...noteDetails,
+          note: editNoteTitle ? editNoteTitle : selectedList.note,
+          description: editDescreption ? editDescreption : selectedList.description
+        };
+      }
+      return noteDetails;
+    });
+    console.log('notesArray',notesArray);
+    setAllNotes(notesArray)
+    console.log('updatedArray', updatedArray);
     setEditClick(false)
   };
 
@@ -85,8 +104,8 @@ const Notes = (props) => {
     setSelectedList(data)
   }
   const onEditHandler = (data) => {
-    setEditorContent(data.description)
     setSelectedList(data)
+    setEditNoteTitle(data.note)
     console.log('data', data);
     setEditClick(true)
   }
@@ -94,10 +113,29 @@ const Notes = (props) => {
     console.log('data', data);
     setEditClick(false)
   }
+  const handleNoteChanger = (e) => {
+    setEditNoteTitle(e.target.value);
+    console.log('e', e);
+
+  }
 
   //Filter handler
   const selectedFilterHandler = (data) => {
     console.log('data', data);
+    if (data.id == 0) {
+      const list = _.filter(notesList);
+      setAllNotes(list);
+      setEditClick(false);
+      setSelectedList(list[0]);
+      console.log('list', list);
+    }
+    else {
+      const list = _.filter(notesList, item => item.type === data.id);
+      setAllNotes(list);
+      console.log('list', list);
+      setEditClick(false);
+      setSelectedList(list[0]);
+    }
     setAnchor(false)
   }
 
@@ -135,7 +173,7 @@ const Notes = (props) => {
           {FilterDropDownData &&
             FilterDropDownData?.map((option) => (
               <MenuItem key={option.name} value={option.name} sx={ClientStyles().filterListBg}
-                onClick={() => selectedFilterHandler(option.name)}>
+                onClick={() => selectedFilterHandler(option)}>
                 <Box sx={ClientStyles().notesBorder}>{option.name}</Box>
               </MenuItem>
             ))}
@@ -201,9 +239,11 @@ const Notes = (props) => {
                   label="Name"
                   variant="outlined"
                   placeholder="Note Title"
-                  value={'shruti'}
+                  value={editNoteTitle}
+                  onChange={(e) => { handleNoteChanger(e) }}
                 />
-                <JEditor value={editorContent} onChange={(e) => onEditorChange(e)} sx={{ height: "100vh" }}>
+
+                <JEditor value={selectedList.description} onChange={(e) => onEditorChange(e)} sx={{ height: "100vh" }}>
 
                 </JEditor>
                 <Button onClick={() => onSaveHandler()}>Save</Button>
@@ -211,7 +251,8 @@ const Notes = (props) => {
               <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
                 <Button onClick={() => onEditHandler(selectedList)}>Edit</Button>
                 <Button onClick={() => onDeleteHandler(selectedList)}>Delete</Button>
-                <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} />
+                {/* <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} /> */}
+                <Typography sx={ClientStyles().notesListTitle}>{selectedList.note}</Typography>
                 <Typography dangerouslySetInnerHTML={{ __html: selectedList.description }} />
               </Paper>
           }

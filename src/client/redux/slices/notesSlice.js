@@ -71,7 +71,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
       "data": [
         {
           "id": 1,
-          "note": "<strong>Medical Notes</strong>",
+          "note": "Medical Notes",
           "description": "Medical Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 2,
           "isActive": true,
@@ -84,7 +84,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
         },
         {
           "id": 2,
-          "note": "<strong>General Notes</strong>",
+          "note": "General Notes",
           "description": "Simple General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 1,
           "isActive": true,
@@ -97,7 +97,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
         },
         {
           "id": 3,
-          "note": "<strong>Client Notes</strong>",
+          "note": "Client Notes",
           "description": "Client Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 2,
           "isActive": true,
@@ -110,7 +110,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
         },
         {
           "id": 4,
-          "note": "<strong>4th Notes</strong>",
+          "note": "4th Notes",
           "description": "4thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 1,
           "isActive": true,
@@ -123,7 +123,7 @@ export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (clien
         },
         {
           "id": 5,
-          "note": "<strong>5th Notes</strong>",
+          "note": "5th Notes",
           "description": "5thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
           "sharingWith": 1,
           "isActive": true,
