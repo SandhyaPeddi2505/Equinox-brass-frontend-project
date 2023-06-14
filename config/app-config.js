@@ -135,6 +135,7 @@ module.exports = {
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     STANDARD_AVAILABILITY: "standardAvailability",
+    UNIVERSAL_CALENDAR: "universalCalendar",
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",
