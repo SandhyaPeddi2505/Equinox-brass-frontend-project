@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 
 import {
   Autocomplete,
@@ -19,6 +19,7 @@ import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const SelectLocation = ({
   locations,
@@ -30,7 +31,8 @@ const SelectLocation = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const dispatch = useDispatch();
+  const [locationData, setLocationData] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
 
   useEffect(() => {
@@ -39,6 +41,12 @@ const SelectLocation = ({
     }
   }, [formEditMode]);
 
+  useEffect(() => {
+    dispatch(locationsList()).then((resp) => {
+      setLocationData(resp?.payload?.data);
+    });
+  }, []);
+  console.log(locations, "location data");
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>

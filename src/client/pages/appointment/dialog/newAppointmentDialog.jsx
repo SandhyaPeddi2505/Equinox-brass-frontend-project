@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Dialog } from "@mui/material";
@@ -21,9 +21,22 @@ import { useForm } from "react-hook-form";
 
 const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
   const formRef = useRef();
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isLoading, setLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
 
-  const { handleSubmit, reset } = useForm({
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+    getValues,
+    setValue,
+    watch,
+    trigger,
+    clearErrors
+  } = useForm({
     defaultValues: {
       name: "",
       serviceGroupId: "",
@@ -42,11 +55,19 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     }
   });
 
+  useEffect(() => {
+    clearErrors();
+  }, [currentStep]);
+
+  const onSubmit = (data) => {
+    console.log(data);
+  };
+
   const stepDefinations = [
     {
       stepCount: 0,
       caption: "Search Customer",
-      renderComponent: <NewAppointmentDetails />
+      renderComponent: <NewAppointment getValues={getValues} control={control} errors={errors} register={register} />
     },
     {
       stepCount: 1,
@@ -69,6 +90,23 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
       renderComponent: <SelectDateTime />
     }
   ];
+  const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
+
+  async function validateFields(proceed) {
+    const fieldsToBeValidated = ["firstName", "lastName"];
+    const result = await trigger(fieldsToBeValidated);
+    if (result) {
+      if (currentStep < maxStepsCount) {
+        typeof proceed === "function" && proceed();
+      } else {
+        formRef.current.requestSubmit();
+      }
+    }
+  }
+
+  const onSubmitCallBack = (proceed) => {
+    validateFields(proceed);
+  };
 
   return (
     <>
@@ -78,8 +116,18 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
         fullWidth
         open={isOpen}
         onClose={onClose}
+        loading={isLoading}
       >
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} />
+        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            showBackButton={true}
+            submitButtonCallBack={onSubmitCallBack}
+            setCurrentStepInParent={setCurrentStep}
+            loading={isLoading}
+          />
+        </form>
       </Dialog>
     </>
   );
