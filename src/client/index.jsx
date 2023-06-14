@@ -22,11 +22,9 @@ import "@assets/scss/_index.scss";
 
 const root = ReactDOM.createRoot(document.getElementById("app-root"));
 root.render(
-  <React.StrictMode>
-    <MsalProvider instance={instance}>
-      <ReduxProvider store={store}>
-        <App />
-      </ReduxProvider>
-    </MsalProvider>
-  </React.StrictMode>
+  <MsalProvider instance={instance}>
+    <ReduxProvider store={store}>
+      <App />
+    </ReduxProvider>
+  </MsalProvider>
 );

@@ -65,7 +65,6 @@ const Locations = lazy(() => import("@pages/locations"));
 const AllRoutes = () => {
   const isAuthenticated = useIsAuthenticated();
   const { inProgress } = useMsal();
-
   return (
     <BrowserRouter>
       <Backdrop open={inProgress !== InteractionStatus.None}>
