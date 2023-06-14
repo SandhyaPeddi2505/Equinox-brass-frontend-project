@@ -195,24 +195,51 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
 
         <Box component="div">
           {headerBtnAttr && (
-            <Button
-              disableElevation
-              type="submit"
-              variant="contained"
-              size="large"
-              onClick={headerBtnAttr?.onClickMethod}
-              sx={{
-                padding: "8px 28px",
-                textTransform: "capitalize",
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                display: headerBtnAttr?.isVisible ? "block" : "none",
-                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                marginRight: { lg: "0", md: "4px", sm: "4px" }
-              }}
-            >
-              + {headerBtnAttr?.title}
-            </Button>
+            <>
+              <Button
+                disableElevation
+                type="submit"
+                variant="contained"
+                size="large"
+                onClick={headerBtnAttr?.onClickMethod}
+                id={headerBtnAttr?.id}
+                aria-controls={headerBtnAttr?.ariaControls}
+                aria-haspopup={headerBtnAttr?.ariaHaspopup}
+                aria-expanded={headerBtnAttr?.ariaExpanded}
+                sx={{
+                  padding: "8px 28px",
+                  textTransform: "capitalize",
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "0", md: "4px", sm: "4px" }
+                }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+              <Menu
+                id="basic-menu"
+                anchorEl={headerBtnAttr.anchorEl}
+                open={headerBtnAttr.open}
+                onClose={headerBtnAttr.handleClose}
+                MenuListProps={{
+                  "aria-labelledby": "basic-button"
+                }}
+              >
+                {headerBtnAttr.options?.map((option) => (
+                  <MenuItem
+                    key={option.id}
+                    onClick={() => {
+                      headerBtnAttr.menuItemClick(option);
+                    }}
+                  >
+                    {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </>
           )}
         </Box>
       </Toolbar>

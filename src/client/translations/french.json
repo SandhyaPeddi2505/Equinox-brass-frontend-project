@@ -284,6 +284,6 @@
   "SERVICE_PACKAGE_NAME": "Nom du package de service",
   "VALID_TILL": "Valable jusqu’au",
   "SERVICE_NAME": "Nom du service",
-  "NEW_APPOINTMENT": "+ Nouvelle nomination",
+  "NEW_APPOINTMENT": "Nouvelle nomination",
   "BOOKING_SUMMARY": "Résumé de la réservation"
 }
