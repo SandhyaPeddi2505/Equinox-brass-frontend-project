@@ -31,12 +31,12 @@ const DeleteNote = ({ deletePopupOpen, selectedList,closeDeleteDialog,onDeleteDi
                             variant="h6"
                             sx={{ marginBottom: "16px", fontWeight: "200", marginTop: " 20px", color: "#242424" }}
                         >
-                            {`You want to delete your ${selectedList.type == 1 ? 'Soap' : 'General'} note`}
+                            {`You want to delete your ${selectedList?.type == 1 ? 'Soap' : 'General'} note`}
                         </Typography>
                         <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
                             Name:
                             <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
-                                {selectedList.note}
+                                {selectedList?.note}
                             </Typography>
                         </Typography>
                         <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>

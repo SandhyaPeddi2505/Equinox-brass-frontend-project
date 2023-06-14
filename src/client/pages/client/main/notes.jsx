@@ -23,59 +23,80 @@ import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT, FilterAllTypes } from "@config/app-config";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
-import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote, DeleteNote, UpdateNote } from "@redux/slices/notesSlice";	
+import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote, DeleteNote, UpdateNote } from "@redux/slices/notesSlice";
 import { closeSnackBar } from "@redux/slices/global";
+import { Controller, useForm } from "react-hook-form";
+// import JoditEditorWithValidation from '@pages/client/richText/JoditEditorWithValidation';
+import JoditEditor from 'jodit-react';
+
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
+const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
-const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
 const Notes = (props) => {
-  const createdBy = getCachedUser().username;
-  const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    register
+  } = useForm();
 
-  const { clientId, sharingOptions, noteTypes,  } = props;
+  // const { handleSubmit, register, errors, control, reset } = useForm();
+
+  const dispatch = useDispatch();
+  const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+  const createdBy = getCachedUser().username;
+  const { clientId, sharingOptions, noteTypes } = props;
+
+  useEffect(() => {
+    dispatch(fetchSharingOptionsListing());
+    dispatch(fetchGetNoteType());
+    dispatch(fetchAllnotes(clientId));
+  }, []);
 
   const [allNotes, setAllNotes] = useState(notesList);
   const [selectedList, setSelectedList] = useState(notesList?.[0]);//---------
   const [editClick, setEditClick] = useState(false);
   const [editDescreption, setEditDescreption] = useState(selectedList?.description);
-  const [editNoteTitle, setEditNoteTitle] = useState(selectedList.note);
-  const [optionDialog, setOptionDialog] = useState(false);
-  const [deletePopupOpen, setDeletePopupOpen] = useState(false);
-  const [deletePopupSuccessOpen, setDeletePopupSuccessOpen] = useState(false);
+  const [addDescreption, setAddDescreption] = useState();
+  const [editNoteTitle, setEditNoteTitle] = useState(selectedList?.note);
+  const [addNoteTitle, setAddNoteTitle] = useState();
+  const [toggleNoteTitle, setToggleNoteTitle] = useState(false);
+  const [optionSharingDialog, setOptionSharingDialog] = useState(false);
   const [anchor, setAnchor] = useState(false);
+  const [newAnchor, setNewAnchor] = useState(false);
+  const [selectedTypeId, setSelectedType] = useState();
+  const [addNewClientClick, setAddNewClientClick] = useState(false);
+  const [addNotesObj, setAddNoteObj] = useState();
+  const [deletePopupOpen, setDeletePopupOpen] = useState(false);
   const [deleteNoteTypeId, setDeleteNoteTypeId] = useState();
-  const dispatch = useDispatch();
+  const [deletePopupSuccessOpen, setDeletePopupSuccessOpen] = useState(false);
+  const [listenEditor, setListenEditor] = useState(false);
+  const [cleanEditor, setcleanEditor] = useState();
   const globalReducer = useSelector((state) => state.globalReducer);
+
   const { language } = globalReducer;
 
   const FilterDropDownData = FilterAllTypes;
 
-  useEffect(() => {
-    dispatch(fetchSharingOptionsListing());
-    dispatch(fetchGetNoteType());
-    dispatch(fetchAllnotes(1));
-  }, []);
-
-  // console.log('popup option', sharingOptions);
-  // console.log('add note type', noteTypes);
-  // console.log('all notes', allNotes);
-  // console.log('filteredList', filteredList);
-  // console.log('FilterDropDownData', FilterDropDownData);
-
   const onEditorChange = (e) => {
     setEditDescreption(e)
   };
-  console.log('editDescreption', editDescreption);
+  const onEditorDiscriptionChange = (e) => {
+    setAddDescreption(e);
+    const cleanedContent = e.replace(/<\/?[^>]+(>|$)/g, "");
+    setcleanEditor(cleanedContent);
+    setListenEditor(false)
+  };
 
-  const onSaveHandler = () => {
+  const onEditSaveHandler = () => {
     const modifiedOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
-    console.log('selectedList', selectedList);
     const updateNotes = {
       id: selectedList.id,
       note: editNoteTitle ? editNoteTitle : selectedList.note,
-      description: editDescreption,
+      description: editDescreption?editDescreption:selectedList.editDescreption,
       sharingWith: selectedList.sharingWith,
       isActive: true,
       clientId: selectedList.clientId,
@@ -91,7 +112,6 @@ const Notes = (props) => {
       description: editDescreption ? editDescreption : selectedList.description
     }
     setSelectedList(updatedArray);
-    //lodash with setSelectedList
     const notesArray = _.map(allNotes, (noteDetails) => {
       if (noteDetails.id === selectedList.id) {
         return {
@@ -102,26 +122,118 @@ const Notes = (props) => {
       }
       return noteDetails;
     });
-    console.log('notesArray',notesArray);
+
+    dispatch(UpdateNote(updateNotes))
+      .unwrap()
+      .then((resp) => {
+        handleClose();
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: "Notes added successfully",
+            type: "success"
+          })
+        );
+        setAddNoteTitle('');
+        dispatch(fetchAllnotes(clientId));
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
     setAllNotes(notesArray)
-    console.log('updatedArray', updatedArray);
     setEditClick(false)
   };
 
-  const myTheme = createTheme({});
-  const handleDialogOpen = () => {
-    setOptionDialog(!optionDialog);
+  const onEditCancleHandler = () => {
+    setEditClick(false)
+  }
+  const onAddHandler = () => {
+
+    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
+    const addNotes = {
+      note: addNoteTitle ? addNoteTitle : '',
+      description: addDescreption ? addDescreption : '',
+      sharingWith: 1,
+      isActive: true,
+      clientId: clientId,
+      type: selectedTypeId,
+      createdOn,
+      createdBy,
+    }
+    setAddNoteObj(addNotes)
+    // toggleNoteTitle ?
+    //   dispatch(CreateNote(addNotes))
+    //     .unwrap()
+    //     .then((resp) => {
+    //       dispatch(
+    //         closeSnackBar({
+    //           open: true,
+    //           message: "Notes added successfully",
+    //           type: "success"
+    //         })
+    //       );
+    //       setAddNoteTitle('');
+    //       setAddNewClientClick(false);
+    //       setEditClick(false);
+    //       dispatch(fetchAllnotes(clientId))
+    //       .unwrap()
+    //       .then((resp)=>{
+    //         allNotes? setAllNotes(allNotes=>[...allNotes,...resp.data]):setAllNotes(resp.data);
+    //         setSelectedList(resp.data[0]);
+    //       }).catch((err) => {
+    //         dispatch(
+    //           closeSnackBar({
+    //             open: true,
+    //             message: err.message,
+    //             type: "error"
+    //           })
+    //         );
+    //       })
+    //       setSelectedType("");
+    //       setAddDescreption('')
+    //     })
+    //     .catch((err) => {
+    //       dispatch(
+    //         closeSnackBar({
+    //           open: true,
+    //           message: err.message,
+    //           type: "error"
+    //         })
+    //       );
+    //     }) : " "
+
+    addNoteTitle && cleanEditor ? setOptionSharingDialog(true) : setOptionSharingDialog(false)
+    cleanEditor ? setListenEditor(false) : setListenEditor(true)
+  };
+
+  const handleDialogSharingDialog = () => {
+    setOptionSharingDialog(false)
+  }
+  const onAddCancleHandler = () => {
+    setAddNoteTitle('');
+    setAddDescreption('');
+    setAddNewClientClick(false);
+    setEditClick(false);
+  }
+  const handleDialogOpen = (e) => {
+    setNewAnchor(e.currentTarget);
+    setToggleNoteTitle(false);
+    reset();
   };
 
   const handleSelectedItem = (data) => {
-    console.log('data', data);
-    setEditClick(false)
+    setEditClick(false);
     setSelectedList(data)
   }
   const onEditHandler = (data) => {
     setSelectedList(data)
     setEditNoteTitle(data.note)
-    console.log('data', data);
     setEditClick(true)
   }
 
@@ -139,13 +251,13 @@ const Notes = (props) => {
 
 
     setAllNotes(updatedDataDelete);
-  
+
 
     dispatch(DeleteNote(selectedList.id))
       .unwrap()
       .then((resp) => {
         handleClose();
-        dispatch(fetchAllnotes(1));
+        dispatch(fetchAllnotes(clientId));
         setDeletePopupSuccessOpen(true);
         setSelectedList(updatedDataDelete[0]);
       })
@@ -158,11 +270,11 @@ const Notes = (props) => {
           })
         );
       });
-      closeDeleteDialog()
+    closeDeleteDialog()
   }
   const onDeleteHandler = (data) => {
 
-    const removeList = notesList;
+    // const removeList = notesList;
     // const updatedDataDelete = _.filter(removeList, ({ id }) => id !== data.id)
 
 
@@ -180,7 +292,7 @@ const Notes = (props) => {
     //         type: "success"
     //       })
     //     );
-    //     dispatch(fetchAllnotes(1));
+    //     dispatch(fetchAllnotes(clientId));
     //   })
     //   .catch((err) => {
     //     dispatch(
@@ -196,37 +308,105 @@ const Notes = (props) => {
   }
   const handleNoteChanger = (e) => {
     setEditNoteTitle(e.target.value);
-    console.log('e', e);
 
+  }
+  const handleAddNoteChanger = (e) => {
+    setAddNoteTitle(e.target.value);
+    setToggleNoteTitle(true);
   }
 
   //Filter handler
   const selectedFilterHandler = (data) => {
-    console.log('data', data);
     if (data.id == 0) {
       const list = _.filter(notesList);
       setAllNotes(list);
       setEditClick(false);
       setSelectedList(list[0]);
-      console.log('list', list);
     }
     else {
       const list = _.filter(notesList, item => item.type === data.id);
       setAllNotes(list);
-      console.log('list', list);
       setEditClick(false);
       setSelectedList(list[0]);
     }
-    setAnchor(false)
+    setAnchor(false);
+    setAddNewClientClick(false);
+  }
+  const handleSelectedType = (data) => {
+    setAddNewClientClick(true)
+    setSelectedType(data.id);
+    setNewAnchor(false);
+    // setEditClick(false);
   }
 
   // ON FILTER BUTTON CLICK
   const showHideFilter = (e) => {
     setAnchor(e.currentTarget);
   };
-  // FILTER BUTTON CLOSE
+
+  const onSubmit = (data) => {
+    reset();
+    console.log(data);
+  };
+  const SaveSharingWith = (data) => {
+    handleDialogSharingDialog()
+    const noteAdding = addNotesObj
+    noteAdding.sharingWith = data
+    setAddNoteObj(noteAdding)
+
+    console.log('noteAdding', noteAdding);
+    dispatch(CreateNote(noteAdding))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: "Notes added successfully",
+            type: "success"
+          })
+        );
+        setAddNoteTitle('');
+        setAddNewClientClick(false);
+        setEditClick(false);
+        let newUpdatedNotes = allNotes;
+
+        dispatch(fetchAllnotes(clientId))
+
+          .unwrap()
+          .then((resp) => {
+            console.log('newUpdatedNotes', newUpdatedNotes);
+            notesList?.length ? setAllNotes(resp.data)
+              : setAllNotes(resp.data);
+            setSelectedList(resp.data[0]);
+          }).catch((err) => {
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
+        setSelectedType("");
+        setAddDescreption('')
+        handleDialogSharingDialog()
+      })
+      .catch((err) => {
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      })
+
+  };
+  // this is for drop down BUTTON CLOSE
   const handleClose = () => setAnchor(false);
+  const newhandleClose = () => setNewAnchor(false);
   const filterVisibleState = Boolean(anchor);
+  const newFilterVisibleState = Boolean(newAnchor);
   return (
     <>
       <Box sx={ClientStyles().noteButtonSection}>
@@ -263,31 +443,37 @@ const Notes = (props) => {
         <Button
           id="add-notes-button"
           autoFocus
+          aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+          aria-haspopup="true"
+          aria-expanded={newFilterVisibleState ? "true" : undefined}
           sx={CommonStyleConstants().saveChangesButton}
-          onClick={() => handleDialogOpen()}
+          onClick={(e) => handleDialogOpen(e)}
         >
           + Add Notes
         </Button>
         <Menu
           id="add-notes-menu"
+          anchorEl={newAnchor}
+          open={newFilterVisibleState}
+          onClose={newhandleClose}
           MenuListProps={{
             "aria-labelledby": "add-notes-button"
           }}
         >
-          <MenuItem sx={ClientStyles().filterListBg}>
-            <Box sx={ClientStyles().notesBorder}>SOAP Notes</Box>
-          </MenuItem>
-          <MenuItem sx={ClientStyles().filterListBg}>
-            <Box sx={ClientStyles().notesBorder}>General Notes</Box>
-          </MenuItem>
+          {noteTypes &&
+            noteTypes?.map((option) => (
+              <MenuItem key={option.noteTypeName} value={option.noteTypeName} sx={ClientStyles().filterListBg}
+                onClick={() => handleSelectedType(option)}>
+                <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+              </MenuItem>
+            ))}
         </Menu>
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
           {/* Side List of Notes */}
-          <Paper variant="outlined" sx={ClientStyles().notesPaper}>
-            {allNotes.map((data) => (
-              // <List sx={ClientStyles().roleListNewNote}>
+          {notesList?.length ? <Paper variant="outlined" sx={ClientStyles().notesPaper}>
+            {allNotes?.map((data) => (
               <List sx={String(data.id) === String(selectedList.id) ? ClientStyles().roleListNewNote : ClientStyles().rolesList}>
                 <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
                   <ListItemButton onClick={() => handleSelectedItem(data)} sx={ClientStyles().listButtonStyle}>
@@ -307,42 +493,92 @@ const Notes = (props) => {
                 </ListItem>
               </List>
             ))}
-          </Paper>
+          </Paper> : ''}
         </Grid>
         {/* Text Editor */}
         <Grid item lg={8}>
-
           {
-            editClick ?
-              <>
-                <TextField
-                  id="name"
-                  label="Name"
-                  variant="outlined"
-                  placeholder="Note Title"
-                  value={editNoteTitle}
-                  onChange={(e) => { handleNoteChanger(e) }}
-                />
+            addNewClientClick ?
+              <Box>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                  <Grid item lg={6}>
+                    <Controller
+                      name="note"
+                      control={control}
+                      rules={{
+                        required: 'Note Title is Required',
+                      }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          label={"Note Title"}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.note}
+                          value={value}
+                          helperText={errors.note ? errors.note.message : null}
+                          placeholder="Please enter note title"
+                          onChange={(e) => {
+                            onChange(e);
+                            handleAddNoteChanger(e);
+                          }}
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Controller
+                    name="editorContent"
+                    control={control}
+                    rules={{
+                      required: 'This field is required',
+                    }}
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <>
+                        <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
+                        {listenEditor ? error?.message : ''}
+                      </>
+                    )}
+                  />
+                  <Button type="submit" onClick={() => onAddHandler()}>Add Note</Button>
+                  <Button onClick={() => onAddCancleHandler()}>Cancle</Button>
+                </form>
+              </Box>
+              : <Box>
+                {
+                  editClick ?
+                    <>         
+                      <TextField
+                        id="note"
+                        label={"Note Title"}
+                        variant="outlined"
+                        placeholder="Please enter note title"
+                        value={editNoteTitle}
+                        onChange={(e) => { handleNoteChanger(e) }}
+                      />
+                      <JEditor value={selectedList.description} onChange={(e) => onEditorChange(e)} sx={{ height: "100vh" }}>
+                      </JEditor>
+                      <Button type="submit" onClick={() => onEditSaveHandler()}>Save</Button>
+                      <Button onClick={() => onEditCancleHandler()}>Cancle</Button>
+                    </> : notesList?.length ? <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
+                      <Button onClick={() => onEditHandler(selectedList)}>Edit</Button>
+                      <Button onClick={() => onDeleteHandler(selectedList)}>Delete</Button>
+                      <Box> {moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                        {moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                      </Box>
+                      {/* <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} /> */}
+                      <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
+                      <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
+                    </Paper> : "Note data is not available"
 
-                <JEditor value={selectedList.description} onChange={(e) => onEditorChange(e)} sx={{ height: "100vh" }}>
-
-                </JEditor>
-                <Button onClick={() => onSaveHandler()}>Save</Button>
-              </> :
-              <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
-                <Button onClick={() => onEditHandler(selectedList)}>Edit</Button>
-                <Button onClick={() => onDeleteHandler(selectedList)}>Delete</Button>
-                {/* <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} /> */}
-                <Typography sx={ClientStyles().notesListTitle}>{selectedList.note}</Typography>
-                <Typography dangerouslySetInnerHTML={{ __html: selectedList.description }} />
-              </Paper>
+                }
+              </Box>
           }
-
         </Grid>
       </Grid>
-      <AddNotes isOpen={optionDialog} onClose={handleDialogOpen} />
+      <AddNotes isOpen={optionSharingDialog} onClose={handleDialogSharingDialog} sharingOptions={sharingOptions} SaveSharingWith={SaveSharingWith} />
       <DeleteNotes deletePopupOpen={deletePopupOpen} closeDeleteDialog={closeDeleteDialog} selectedList={selectedList} onDeleteDialogYesClick={onDeleteDialogYesClick} />
-      <DeleteSuccess deletePopupSuccessOpen={deletePopupSuccessOpen} selectedList={selectedList}  closeDeleteSuccessDialog={closeDeleteSuccessDialog} deleteNoteTypeId={deleteNoteTypeId}/>
+      <DeleteSuccess deletePopupSuccessOpen={deletePopupSuccessOpen} selectedList={selectedList} closeDeleteSuccessDialog={closeDeleteSuccessDialog} deleteNoteTypeId={deleteNoteTypeId} />
     </>
   );
 };
