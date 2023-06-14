@@ -1,23 +1,23 @@
 import * as React from "react";
-
-import Box from "@mui/material/Box";
+import {
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Collapse,
+  TablePagination,
+  IconButton
+} from "@mui/material";
 import ClientStyles from "../ClientStyleConstants";
-import Collapse from "@mui/material/Collapse";
 import DataDetailsComponent from "../components/dataDetailsComponent";
-import IconButton from "@mui/material/IconButton";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { TIME_FORMAT } from "@config/app-config";
-import TablePagination from "@mui/material/TablePagination";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -32,8 +32,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.startDate).format(TIME_FORMAT.TIME)}
             </>
           ) : (
             "--"
@@ -42,8 +41,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.validTill ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.validTill).format(TIME_FORMAT.TIME)}
             </>
           ) : (
             "--"
