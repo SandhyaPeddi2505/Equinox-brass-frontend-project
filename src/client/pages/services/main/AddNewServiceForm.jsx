@@ -1,6 +1,5 @@
 import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
-import React, { useState } from "react";
-
+import React from "react";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
@@ -53,6 +52,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
             <Controller
               name="serviceGroupId"
               control={control}
+              defaultValue={groupId}
               rules={{ required: "Group Required" }}
               render={({ field: { onChange, value } }) => (
                 <FormControl sx={{ width: "100%" }}>
@@ -68,7 +68,11 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                   >
                     {serviceGroup?.map((item) => {
                       return (
-                        <MenuItem value={item?.serviceGroupId} selected={item?.serviceGroupId == groupId}>
+                        <MenuItem
+                          key={item?.serviceGroupId}
+                          value={item?.serviceGroupId}
+                          selected={item?.serviceGroupId == groupId}
+                        >
                           {item?.serviceGroupName}
                         </MenuItem>
                       );
