@@ -73,7 +73,7 @@ const UpdateAvailabilityDialog = ({
           locationId: locationId,
           avalabilities: [
             {
-              dayOfWeek: moment(slotDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+              dayOfWeek: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT),
               currentSlot: {
                 startTime: slotStartTime,
                 endTime: slotEndTime
@@ -93,7 +93,7 @@ const UpdateAvailabilityDialog = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.avaliablityCreated,
+            message: successMessage.availabilityUpdated,
             type: "success"
           })
         );
