@@ -58,8 +58,8 @@ const NewAppointmentDetails = ({ customerId }) => {
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs value={activeTab} onChange={handleChange}>
-                  <Tab label="Appointment History" value="1" />
-                  <Tab label="Service Packages" value="2" />
+                  <Tab label={locales[language].APPOINTMENT_HISTORY} value="1" />
+                  <Tab label={locales[language].SERVICE_PACKAGES} value="2" />
                 </Tabs>
               </Box>
               <TabPanel value="1">

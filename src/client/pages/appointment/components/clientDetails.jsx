@@ -36,12 +36,13 @@ const ClientDetails = ({ detailsData }) => {
             <br />
             <Box sx={{ display: "flex", mt: 1 }}>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Member
-                ID - <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.id}</span>
+                <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
+                {locales[language].MEMBER_ID}-{" "}
+                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.id}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Client
-                Type -{" "}
+                <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
+                {locales[language].CLIENT_TYPE}-{" "}
                 <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.clientType}</span>
               </Typography>
             </Box>

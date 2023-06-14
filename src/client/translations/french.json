@@ -287,5 +287,10 @@
   "NEW_APPOINTMENT": "Nouvelle nomination",
   "BOOKING_SUMMARY": "Résumé de la réservation",
   "CURRENT_LOCATION": "Localisation actuelle",
-  "DIFFERENT_LOCATION": "Emplacement différent"
+  "DIFFERENT_LOCATION": "Emplacement différent",
+  "CLIENT_TYPE": "Cliente Type",
+  "MEMBER_ID": "Numéro d’identification du membre",
+  "SCHEDULE_APPOINTMENT": "Si le client n’est pas membre, cliquez sur le bouton ci-dessous pour planifier un rendez-vous pour le client invité.",
+  "_ADD_NEW": "+ Ajouter un nouveau",
+  "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer"
 }

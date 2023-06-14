@@ -304,5 +304,10 @@
   "NEW_APPOINTMENT": "New Appointment",
   "BOOKING_SUMMARY": "Booking Summary",
   "CURRENT_LOCATION": "Current Location",
-  "DIFFERENT_LOCATION": "Different Location"
+  "DIFFERENT_LOCATION": "Different Location",
+  "CLIENT_TYPE": "Client Type",
+  "MEMBER_ID": "Member ID",
+  "SCHEDULE_APPOINTMENT": "If the customer is not a member, click the button below to schedule an appointment for the guest customer.",
+  "_ADD_NEW": "+ Add New",
+  "SELECT_OR_ADD_CUSTOMER": "Please select or add customer to continue"
 }

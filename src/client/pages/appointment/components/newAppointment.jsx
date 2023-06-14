@@ -61,8 +61,8 @@ const NewAppointment = ({}) => {
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>New Appointment</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>Please select or add customer to continue</Typography>
+        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
+        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
         <Autocomplete
           id="disabled-options-demo"
           freeSolo
@@ -88,9 +88,9 @@ const NewAppointment = ({}) => {
           <>
             <img src={customerServices} />
             <Typography sx={AppointmentStyles().customerServiceContent} mb={2}>
-              If the customer is not a member, click the button below to schedule an appointment for the guest customer.
+              {locales[language].SCHEDULE_APPOINTMENT}
             </Typography>
-            <Button sx={CommonStyleConstants().borderBlueButtons}>+ Add New</Button>
+            <Button sx={CommonStyleConstants().borderBlueButtons}>{locales[language]._ADD_NEW}</Button>
           </>
         )}
       </Box>
