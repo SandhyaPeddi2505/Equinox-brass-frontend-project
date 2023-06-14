@@ -218,27 +218,29 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               >
                 + {headerBtnAttr?.title}
               </Button>
-              <Menu
-                id="basic-menu"
-                anchorEl={headerBtnAttr.anchorEl}
-                open={headerBtnAttr.open}
-                onClose={headerBtnAttr.handleClose}
-                MenuListProps={{
-                  "aria-labelledby": "basic-button"
-                }}
-              >
-                {headerBtnAttr.options?.map((option) => (
-                  <MenuItem
-                    key={option.id}
-                    onClick={() => {
-                      headerBtnAttr.menuItemClick(option);
-                    }}
-                  >
-                    {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </Menu>
+              {headerBtnAttr.showMenu && (
+                <Menu
+                  id="basic-menu"
+                  anchorEl={headerBtnAttr.anchorEl}
+                  open={headerBtnAttr.open}
+                  onClose={headerBtnAttr.handleClose}
+                  MenuListProps={{
+                    "aria-labelledby": "basic-button"
+                  }}
+                >
+                  {headerBtnAttr.options?.map((option) => (
+                    <MenuItem
+                      key={option.id}
+                      onClick={() => {
+                        headerBtnAttr.menuItemClick(option);
+                      }}
+                    >
+                      {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              )}
             </>
           )}
         </Box>

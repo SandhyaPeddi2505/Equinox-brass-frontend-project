@@ -72,6 +72,7 @@ const NewAppointment = ({}) => {
             setCustomerId(event.target.value);
           }}
           options={customers}
+          noOptionsText={"No Data"}
           sx={{ width: 540, marginRight: "12px" }}
           getOptionLabel={(option) => option?.name}
           renderOption={(props, option) => (

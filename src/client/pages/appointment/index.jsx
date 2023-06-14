@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
-import BookingSummaryDialog from "./dialog/bookingSummaryDialog";
 import { emitter } from "@utils/emitter";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
@@ -38,18 +37,20 @@ const Appointment = () => {
   // SETTING UP HEADER BUTTON
   useEffect(() => {
     emitter.setHeaderButtonAttr({
-      id: "basic-button",
-      title: locales[language].NEW_APPOINTMENT,
-      onClickMethod: handleClick,
-      isVisible: true,
+      anchorEl,
       ariaControls: anchorEl ? "basic-menu" : undefined,
       ariaHaspopup: "true",
       ariaExpanded: anchorEl ? "true" : undefined,
-      options: serviceGroups,
+      id: "basic-button",
+      isVisible: true,
       handleClose: handleClose,
+      onClickMethod: handleClick,
       menuItemClick: handleDialogOpen,
-      anchorEl,
-      open
+      open,
+      options: serviceGroups,
+      pageHeader: "Scheduler",
+      showMenu: true,
+      title: locales[language].NEW_APPOINTMENT
     });
   }, [language, serviceGroups, open, anchorEl]);
 
@@ -88,9 +89,6 @@ const Appointment = () => {
       {isAppointmentOpen && (
         <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} selectedService={selectedService} />
       )}
-      <br />
-      <br />
-      <BookingSummaryDialog />
     </>
   );
 };
