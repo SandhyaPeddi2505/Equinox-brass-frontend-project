@@ -202,6 +202,11 @@ export const STANDARDAVAILABILITY = {
   }
 };
 
+export const UNIVERSAL_CALENDAR = {
+  getResourcesList: () => {
+    return `${BASE_URI_LOCAL_TEST}/calendarResources`;
+  }
+};
 export const PERMISSIONS = {
   getPermissionsData: () => `${API_BASE_ENDPOINT}user-access-service/v1/users/access?applicationId=1`
 };

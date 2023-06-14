@@ -1,0 +1,51 @@
+[
+  {
+    "resourceId": 1,
+    "trainerFirstName": "Alley",
+    "trainerLastName": "Johnson",
+    "resourceSkill": "LE",
+    "gender": "Female"
+  },
+  {
+    "resourceId": 2,
+    "trainerFirstName": "Kristen",
+    "trainerLastName": "Williams",
+    "resourceSkill": "LNT",
+    "gender": "Male"
+  },
+  {
+    "resourceId": 3,
+    "trainerFirstName": "John",
+    "trainerLastName": "Davis",
+    "resourceSkill": "D",
+    "gender": "Male"
+  },
+  {
+    "resourceId": 4,
+    "trainerFirstName": "Maria",
+    "trainerLastName": "Anderson",
+    "resourceSkill": "LE",
+    "gender": "Female"
+  },
+  {
+    "resourceId": 5,
+    "trainerFirstName": "Lee",
+    "trainerLastName": "Taylor",
+    "resourceSkill": "LE",
+    "gender": "Female"
+  },
+  {
+    "resourceId": 6,
+    "trainerFirstName": "Tara",
+    "trainerLastName": "Raynold",
+    "resourceSkill": "LE",
+    "gender": "Female"
+  },
+  {
+    "resourceId": 7,
+    "trainerFirstName": "Joseph",
+    "trainerLastName": "Raynold",
+    "resourceSkill": "LE",
+    "gender": "Non-Binary"
+  }
+]
