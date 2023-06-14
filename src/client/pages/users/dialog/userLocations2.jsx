@@ -63,6 +63,7 @@ const userLocations2 = (props) => {
       location.id = d.locationId;
       location.name = d.locationName;
       location.address = d?.address;
+      location.isDefault = d?.isDefault;
       const roles = [];
       d?.roles?.map((r) => {
         const rol = {};
@@ -140,7 +141,8 @@ const userLocations2 = (props) => {
     const currentLoc = {
       id: obj.id,
       name: obj.name,
-      roles: rolesModified
+      roles: rolesModified,
+      isDefault: obj.isDefault
     };
     setCurrentLocation(currentLoc);
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
@@ -232,7 +234,7 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    setShowSaveCancel(true)
+    setShowSaveCancel(true);
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -267,6 +269,8 @@ const userLocations2 = (props) => {
     }
     if (formChipsState) setFormChipsState(false);
   };
+
+  useEffect(() => {}, [currentLocation]);
   const saveUser = () => {
     setIsLoading(true);
     const { userData, getUsersList, userVals } = props;
@@ -362,7 +366,7 @@ const userLocations2 = (props) => {
               type: "success"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -375,7 +379,7 @@ const userLocations2 = (props) => {
               type: "error"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         });
     }
   };
@@ -491,7 +495,10 @@ const userLocations2 = (props) => {
                         <Typography sx={UserStyles().locationDetailTitle}>
                           {locales[language].LOCATION_NAME}{" "}
                         </Typography>
-                        <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                        <Typography sx={UserStyles().locationDetailData}>
+                          {currentLocation?.isDefault ? "true----" : "false---"}
+                          {currentLocation?.name}
+                        </Typography>
                       </Box>
 
                       {currentLocation?.isDefault && (
@@ -573,14 +580,18 @@ const userLocations2 = (props) => {
                   {locales[language].SAVE}
                 </Button>
               </>
-            ): showSaveCancel && <>
-                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
-                </Button>
-                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                  {locales[language].SAVE}
-                </Button>
-              </>}
+            ) : (
+              showSaveCancel && (
+                <>
+                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                    {locales[language].SAVE}
+                  </Button>
+                </>
+              )
+            )}
           </Box>
         </Grid>
       </Grid>
