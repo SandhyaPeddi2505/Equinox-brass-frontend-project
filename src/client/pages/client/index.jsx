@@ -13,10 +13,6 @@ const Client = (props) => {
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // loading of data
   const dispatch = useDispatch();
-  useEffect(() => {
-    dispatch(fetchClientList());
-  }, []);
-
   const dialogHandleClose = () => {
     setIsLoading(true);
     dispatch(fetchClientList())
