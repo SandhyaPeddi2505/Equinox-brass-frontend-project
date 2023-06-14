@@ -281,5 +281,7 @@
   "DATA_NOT_FOUND": "Aucun enregistrement disponible",
   "BOOKING_SUMMARY":"Résumé de la réservation",
   "CURRENT_LOCATION": "Localisation actuelle",
-  "DIFFERENT_LOCATION": "Emplacement différent"
+  "DIFFERENT_LOCATION": "Emplacement différent",
+  "CUSTOM_AVAILABILITY_CREATED": "Votre disponibilité personnalisée a été créée avec succès",
+  "CUSTOM_AVAILABILITY_UPDATED": "Votre disponibilité personnalisée a été mise à jour avec succès"
 }
