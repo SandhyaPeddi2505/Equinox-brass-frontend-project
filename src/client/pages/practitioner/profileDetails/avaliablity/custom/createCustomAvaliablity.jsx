@@ -294,16 +294,38 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />
-            <Typography sx={{ marginBottom: "16px" }}>
+            <Typography
+              sx={{
+                marginTop: "28px",
+                marginBottom: "28px",
+                fontWeight: "600",
+                fontSize: "18px",
+                color: "#232429"
+              }}
+            >
               <b>{locales[language].DONE} !</b>
             </Typography>
-            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+            <Typography sx={{ marginBottom: "24px", fontWeight: "400", fontSize: "14px", color: "#84858F" }}>
               {locales[language].CUSTOM_AVAILABILITY_CREATED}
             </Typography>
-            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+            <Typography
+              sx={{
+                marginBottom: "16px",
+                fontWeight: "600",
+                fontSize: "14px",
+                color: "#232429"
+              }}
+            >
               {selectedStartDate} - {selectedEndDate}
             </Typography>
-            <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+            <Typography
+              sx={{
+                marginBottom: "16px",
+                fontWeight: "600",
+                fontSize: "14px",
+                color: "#232429"
+              }}
+            >
               {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
             </Typography>
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>
