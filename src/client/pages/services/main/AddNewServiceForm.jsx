@@ -71,7 +71,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                         <MenuItem
                           key={item?.serviceGroupId}
                           value={item?.serviceGroupId}
-                          selected={item?.serviceGroupId == groupId}
+                          selected={item?.serviceGroupId === groupId}
                         >
                           {item?.serviceGroupName}
                         </MenuItem>
