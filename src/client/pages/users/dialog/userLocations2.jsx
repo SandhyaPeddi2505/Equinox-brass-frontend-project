@@ -63,7 +63,6 @@ const userLocations2 = (props) => {
       location.id = d.locationId;
       location.name = d.locationName;
       location.address = d?.address;
-      location.isDefault = d?.isDefault;
       const roles = [];
       d?.roles?.map((r) => {
         const rol = {};
@@ -141,8 +140,7 @@ const userLocations2 = (props) => {
     const currentLoc = {
       id: obj.id,
       name: obj.name,
-      roles: rolesModified,
-      isDefault: obj.isDefault
+      roles: rolesModified
     };
     setCurrentLocation(currentLoc);
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
@@ -269,8 +267,6 @@ const userLocations2 = (props) => {
     }
     if (formChipsState) setFormChipsState(false);
   };
-
-  useEffect(() => {}, [currentLocation]);
   const saveUser = () => {
     setIsLoading(true);
     const { userData, getUsersList, userVals } = props;
@@ -495,10 +491,7 @@ const userLocations2 = (props) => {
                         <Typography sx={UserStyles().locationDetailTitle}>
                           {locales[language].LOCATION_NAME}{" "}
                         </Typography>
-                        <Typography sx={UserStyles().locationDetailData}>
-                          {currentLocation?.isDefault ? "true----" : "false---"}
-                          {currentLocation?.name}
-                        </Typography>
+                        <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
                       </Box>
 
                       {currentLocation?.isDefault && (
