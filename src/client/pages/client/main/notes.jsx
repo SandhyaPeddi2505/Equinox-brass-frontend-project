@@ -26,6 +26,7 @@ import { locales } from "@translations";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote, DeleteNote, UpdateNote } from "@redux/slices/notesSlice";	
 import { closeSnackBar } from "@redux/slices/global";
 const AddNotes = lazy(() => import("../dialog/addNotes"));
+const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
@@ -38,11 +39,13 @@ const Notes = (props) => {
   const [allNotes, setAllNotes] = useState(notesList);
   const [selectedList, setSelectedList] = useState(notesList?.[0]);//---------
   const [editClick, setEditClick] = useState(false);
-  const [editDescreption, setEditDescreption] = useState(selectedList.description);
+  const [editDescreption, setEditDescreption] = useState(selectedList?.description);
   const [editNoteTitle, setEditNoteTitle] = useState(selectedList.note);
   const [optionDialog, setOptionDialog] = useState(false);
   const [deletePopupOpen, setDeletePopupOpen] = useState(false);
+  const [deletePopupSuccessOpen, setDeletePopupSuccessOpen] = useState(false);
   const [anchor, setAnchor] = useState(false);
+  const [deleteNoteTypeId, setDeleteNoteTypeId] = useState();
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -125,26 +128,26 @@ const Notes = (props) => {
   const closeDeleteDialog = () => {
     setDeletePopupOpen(false)
   }
+  const closeDeleteSuccessDialog = () => {
+    setDeletePopupSuccessOpen(false);
+    setDeleteNoteTypeId();
+  }
   const onDeleteDialogYesClick = () => {
+    setDeleteNoteTypeId(selectedList.type)
     const removeList = notesList;
     const updatedDataDelete = _.filter(removeList, ({ id }) => id !== selectedList.id)
 
 
     setAllNotes(updatedDataDelete);
-    setSelectedList(updatedDataDelete[0]);
+  
 
     dispatch(DeleteNote(selectedList.id))
       .unwrap()
       .then((resp) => {
         handleClose();
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: "Notes deleted successfully",
-            type: "success"
-          })
-        );
         dispatch(fetchAllnotes(1));
+        setDeletePopupSuccessOpen(true);
+        setSelectedList(updatedDataDelete[0]);
       })
       .catch((err) => {
         dispatch(
@@ -339,6 +342,7 @@ const Notes = (props) => {
       </Grid>
       <AddNotes isOpen={optionDialog} onClose={handleDialogOpen} />
       <DeleteNotes deletePopupOpen={deletePopupOpen} closeDeleteDialog={closeDeleteDialog} selectedList={selectedList} onDeleteDialogYesClick={onDeleteDialogYesClick} />
+      <DeleteSuccess deletePopupSuccessOpen={deletePopupSuccessOpen} selectedList={selectedList}  closeDeleteSuccessDialog={closeDeleteSuccessDialog} deleteNoteTypeId={deleteNoteTypeId}/>
     </>
   );
 };
