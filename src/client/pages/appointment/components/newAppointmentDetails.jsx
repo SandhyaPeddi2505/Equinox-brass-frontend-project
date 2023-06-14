@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
 import { find as _find } from "lodash";
@@ -34,7 +34,12 @@ const NewAppointmentDetails = ({ customerId }) => {
     locales[language].STATUS
   ];
 
+  const isFirstRun = useRef(true);
   useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
     if (customerId) {
       dispatch(getClientDetails(customerId));
       dispatch(appointmentHistoryList(customerId));

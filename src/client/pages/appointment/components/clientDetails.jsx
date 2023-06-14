@@ -11,6 +11,7 @@ import { getDateTime } from "../../../utils/date";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
+
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,11 +37,12 @@ const ClientDetails = ({ detailsData }) => {
             <Box sx={{ display: "flex", mt: 1 }}>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Member
-                ID - <span style={AppointmentStyles().userHeaderSubContent}>01 3763</span>
+                ID - <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.id}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} /> Client
-                Type - <span style={AppointmentStyles().userHeaderSubContent}>Member</span>
+                Type -{" "}
+                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.clientType}</span>
               </Typography>
             </Box>
           </Typography>
@@ -66,7 +68,13 @@ const ClientDetails = ({ detailsData }) => {
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
             <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              <img src={cardImages[detailsData.cardOnFile[0].cardType]} style={AppointmentStyles().visaIconStyle} />
+              {cardImages[detailsData.cardOnFile[0].cardType] && (
+                <img
+                  src={cardImages[detailsData.cardOnFile[0].cardType]}
+                  style={AppointmentStyles().visaIconStyle}
+                  alt="card-icon"
+                />
+              )}
               XXXX XXXX XXXX {detailsData.cardOnFile[0].cardNumber}
               <Link sx={AppointmentStyles().linkStyle}>
                 <CardsMenu

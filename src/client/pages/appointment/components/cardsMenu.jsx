@@ -41,17 +41,24 @@ const HoverMenu = (props) => {
           }}
         >
           {options?.length
-            ? options.map((option) => (
-                <MenuItem
-                  key={option}
-                  onClick={() => {
-                    handleMenuItem(option);
-                  }}
-                >
-                  <img src={cardImages[option.cardType]} style={AppointmentStyles().visaIconStyle} />
-                  XXXX XXXX XXXX {option.cardNumber}
-                </MenuItem>
-              ))
+            ? options.map((option, index) => {
+                if (index === 0) {
+                  return;
+                }
+                return (
+                  <MenuItem
+                    key={option}
+                    onClick={() => {
+                      handleMenuItem(option);
+                    }}
+                  >
+                    {cardImages[option.cardType] && (
+                      <img src={cardImages[option.cardType]} style={AppointmentStyles().visaIconStyle} />
+                    )}{" "}
+                    XXXX XXXX XXXX {option.cardNumber}
+                  </MenuItem>
+                );
+              })
             : null}
         </Menu>
       </div>
