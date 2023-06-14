@@ -17,9 +17,12 @@ import {
 } from "@mui/material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
+import ServiceStyles from "@pages/client/ClientStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 
 function createData(servicePackages, expirationDate, quantity) {
   return {
@@ -49,15 +52,27 @@ function createData(servicePackages, expirationDate, quantity) {
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   return (
     <React.Fragment>
       <TableRow
         sx={{ "& > *": { borderBottom: "unset", backgroundColor: (theme) => theme.palette.primary.contrastText } }}
       >
-        <TableCell align="left">{row.servicePackages}</TableCell>
-        <TableCell align="left">{row.expirationDate}</TableCell>
-        <TableCell align="left">
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.servicePackages}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.expirationDate}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.location}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
+          {row.totalAmount}
+        </TableCell>
+        <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)} sx={{ marginLeft: "15px" }}>
             {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
@@ -72,9 +87,9 @@ function Row(props) {
                 <TableHead>
                   <TableRow>
                     <TableCell align="left" sx={{ padding: "16px" }}>
-                      Service Name
+                      {locales[language].SERVICE_NAME}
                     </TableCell>
-                    <TableCell align="left">Total Duration</TableCell>
+                    <TableCell align="left">{locales[language].TOTAL_DURATION}</TableCell>
                     <TableCell align="right"></TableCell>
                   </TableRow>
                 </TableHead>
@@ -125,25 +140,33 @@ const rows = [
   createData("THE GREY Stimulating Shampoo", " 02 / 26 / 2023", "02")
 ];
 
-export default function ServicePackages() {
+export default function ServicePackages({ servicePackagesData }) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   return (
     <TableContainer sx={AppointmentStyles().tableBody}>
       <Table aria-label="collapsible table">
         <TableHead>
           <TableRow>
-            <TableCell align="left" sx={AppointmentStyles().tableHead}>
-              Service Package
+            <TableCell align="left" sx={ServiceStyles().tableHead}>
+              {locales[language].SERVICE_PACKAGE_NAME}
             </TableCell>
-            <TableCell align="left" sx={AppointmentStyles().tableHead}>
-              Expiration Date
+            <TableCell align="left" sx={ServiceStyles().tableHead}>
+              {locales[language].VALID_TILL}
             </TableCell>
-            <TableCell align="left" sx={AppointmentStyles().tableHead}>
-              Quantity
+            <TableCell align="left" sx={ServiceStyles().tableHead}>
+              {locales[language].LOCATION}
+            </TableCell>
+            <TableCell align="left" sx={ServiceStyles().tableHead}>
+              {locales[language].TOTAL_AMOUNT}
+            </TableCell>
+            <TableCell align="left" sx={ServiceStyles().tableHead}>
+              {locales[language].QUANTITY}
             </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
+          {servicePackagesData.map((row) => (
             <Row key={row.name} row={row} />
           ))}
         </TableBody>
