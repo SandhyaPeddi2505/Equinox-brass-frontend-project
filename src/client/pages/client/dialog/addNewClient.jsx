@@ -464,7 +464,7 @@ const AddNewClient = (props) => {
                         control={control}
                         rules={{
                           required: locales[language].PHONENUMBER,
-                          pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                          pattern: { value: REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                         }}
                         defaultValue=""
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
@@ -489,7 +489,7 @@ const AddNewClient = (props) => {
                         name="alternatePhone"
                         control={control}
                         rules={{
-                          pattern: { value: REGEX.ALTERPHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
+                          pattern: { value: REGEX.PHONE_NUMBER, message: locales[language].VALIDPHONENUMBER }
                         }}
                         defaultValue=""
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
