@@ -194,7 +194,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
         </Box>
 
         <Box component="div">
-          {headerBtnAttr && (
+          {headerBtnAttr && headerBtnAttr?.title && (
             <Button
               disableElevation
               type="submit"

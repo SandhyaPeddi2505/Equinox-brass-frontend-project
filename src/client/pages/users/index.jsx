@@ -64,7 +64,7 @@ const Users = () => {
     };
     const btnAttr = {
       title: locales[language].ADD_NEW_USER,
-      pageHeader: locales[language].USERS,
+      pageHeader: locales[language].USERS_LIST,
       onClickMethod,
       isVisible: true
     };
