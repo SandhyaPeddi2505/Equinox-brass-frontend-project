@@ -8,6 +8,7 @@ import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
+import { find as _find } from "lodash";
 import { addServicesData } from "@redux/slices/services.slice";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getCachedUser } from "@config/msal-auth";
@@ -15,7 +16,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import { find as _find } from "lodash";
 
 const AddNewServiceDialog = ({
   open,
@@ -126,13 +126,11 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    const totalServiceTime =
-      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    if (totalServiceTime < 30) {
+    if (parseFloat(payLoad.duration) < 15) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: locales[language].DURATION_TIME,
           type: "error"
         })
       );
@@ -158,6 +156,7 @@ const AddNewServiceDialog = ({
         dispatch(
           showSnackBar({
             open: true,
+            message: err,
             message: err.message,
             type: "error"
           })
@@ -253,7 +252,7 @@ const AddNewServiceDialog = ({
     stepCount: 3,
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "70vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}
@@ -299,7 +298,6 @@ const AddNewServiceDialog = ({
         loading={isLoading}
         maxWidth={ServiceStyles().dialogBoxMaxWidth}
         onClose={handleClose}
-        PaperProps={ServiceStyles().dialogBoxPaperProps}
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>

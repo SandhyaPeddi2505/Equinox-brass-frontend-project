@@ -449,7 +449,7 @@ const ClientStyles = () => {
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogBox = { ml: 3, mr: 3, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
     width: "100%",
@@ -504,7 +504,7 @@ const ClientStyles = () => {
   };
   const notesDialogBox = { width: "520px", margin: "auto" };
 
-  const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 };
+  const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
 
   const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
   const notesDevider = { marginLeft: "24px", marginRight: "24px" };

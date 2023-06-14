@@ -127,6 +127,7 @@ const RolesStyles = () => {
       backgroundColor: "transparent"
     }
   };
+  const dialogBackground = { backgroundColor: (theme) => theme.palette.primary.contrastText };
   return {
     backgroundColor,
     rolesPaper,
@@ -153,7 +154,8 @@ const RolesStyles = () => {
     addRoleButton,
     deleteLocationIcon,
     subTitleDesc,
-    listStyle
+    listStyle,
+    dialogBackground
   };
 };
 
