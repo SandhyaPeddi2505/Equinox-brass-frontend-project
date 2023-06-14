@@ -292,5 +292,8 @@
   "MEMBER_ID": "Numéro d’identification du membre",
   "SCHEDULE_APPOINTMENT": "Si le client n’est pas membre, cliquez sur le bouton ci-dessous pour planifier un rendez-vous pour le client invité.",
   "_ADD_NEW": "+ Ajouter un nouveau",
-  "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer"
+  "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer",
+  "COMPLETED": "Terminé",
+  "NO_SHOW": "Pas de présentation",
+  "CANECLED": "Annulé"
 }

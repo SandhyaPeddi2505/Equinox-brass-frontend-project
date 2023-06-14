@@ -13,9 +13,11 @@ import ClientStyles from "../../client/ClientStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import { TIME_FORMAT } from "@config/app-config";
-
+import { locales } from "@translations";
 function Row(props) {
   const { row } = props;
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
 
   return (
     <React.Fragment>
@@ -41,11 +43,11 @@ function Row(props) {
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.status === "Completed" ? (
-            <Chip label="COMPLETED" sx={ClientStyles().memberChip}></Chip>
+            <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
           ) : row.status === "No Show" ? (
-            <Chip label="NO SHOW" sx={ClientStyles().nonMemberChip}></Chip>
+            <Chip label={locales[language].NO_SHOW} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-            <Chip label="CANCELED" sx={ClientStyles().expiredChip}></Chip>
+            <Chip label={locales[language].CANCELED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
       </TableRow>

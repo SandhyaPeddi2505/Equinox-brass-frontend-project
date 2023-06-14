@@ -309,5 +309,8 @@
   "MEMBER_ID": "Member ID",
   "SCHEDULE_APPOINTMENT": "If the customer is not a member, click the button below to schedule an appointment for the guest customer.",
   "_ADD_NEW": "+ Add New",
-  "SELECT_OR_ADD_CUSTOMER": "Please select or add customer to continue"
+  "SELECT_OR_ADD_CUSTOMER": "Please select or add customer to continue",
+  "COMPLETED": "COMPLETED",
+  "NO_SHOW": "NO SHOW",
+  "CANECLED": "CANCELED"
 }
