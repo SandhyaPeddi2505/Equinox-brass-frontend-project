@@ -112,8 +112,9 @@ export const updateAvailability = createAsyncThunk("updateAvailability", (data) 
   });
 });
 
-export const deleteAvailability = createAsyncThunk("deleteAvailability", (data, body) => {
-  return apiCall({ url: STANDARDAVAILABILITY.delete(data), method: "DELETE", body }).then((response) => {
+export const deleteAvailability = createAsyncThunk("deleteAvailability", (req) => {
+  const data = req.body;
+  return apiCall({ url: STANDARDAVAILABILITY.delete(req.queryParams), method: "DELETE", data }).then((response) => {
     return response;
   });
 });
