@@ -85,6 +85,7 @@ const userLocations2 = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deleteID, setDeleteID] = useState(false);
+  const [showSaveCancel, setShowSaveCancel] = useState(false);
 
   useEffect(() => {
     dispatch(getUserRolesData())
@@ -197,6 +198,7 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
+    saveUser();
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -217,7 +219,6 @@ const userLocations2 = (props) => {
     return newRole;
   };
   const handleSelectRoles = (obj) => {
-    console.log(obj);
     const ad = _uniqBy(obj, "key");
     setSelectedRoles((ob) => [...ad]);
   };
@@ -231,6 +232,7 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
+    setShowSaveCancel(true)
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -360,6 +362,7 @@ const userLocations2 = (props) => {
               type: "success"
             })
           );
+          setShowSaveCancel(false)
         })
         .catch((err) => {
           setIsLoading(false);
@@ -372,6 +375,7 @@ const userLocations2 = (props) => {
               type: "error"
             })
           );
+          setShowSaveCancel(false)
         });
     }
   };
@@ -560,7 +564,7 @@ const userLocations2 = (props) => {
             )}
           </Paper>
           <Box sx={UserStyles().dialogActions}>
-            {props.module !== "details" && (
+            {props.module !== "details" ? (
               <>
                 <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
                   {locales[language].CANCEL}
@@ -569,7 +573,14 @@ const userLocations2 = (props) => {
                   {locales[language].SAVE}
                 </Button>
               </>
-            )}
+            ): showSaveCancel && <>
+                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                  {locales[language].CANCEL}
+                </Button>
+                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                  {locales[language].SAVE}
+                </Button>
+              </>}
           </Box>
         </Grid>
       </Grid>

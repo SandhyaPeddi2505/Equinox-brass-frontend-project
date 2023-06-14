@@ -208,7 +208,6 @@ const ServiceProfile = ({
             <Grid md={8} p={0}>
               <Item>
                 <TextFieldInput
-                  isRequired
                   id="description"
                   label={locales[language].DESCRIPTION}
                   variant="outlined"
@@ -324,7 +323,6 @@ const ServiceProfile = ({
             <Grid xs={12} sm={12} md={12} p={0}>
               <Item>
                 <TextField
-                  isRequired
                   {...register("instructions")}
                   id="instructions"
                   label="Instructions"
