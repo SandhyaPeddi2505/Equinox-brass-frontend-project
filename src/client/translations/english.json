@@ -302,5 +302,7 @@
   "VALID_TILL": "Valid till",
   "SERVICE_NAME": "Service Name",
   "NEW_APPOINTMENT": "New Appointment",
-  "BOOKING_SUMMARY": "Booking Summary"
+  "BOOKING_SUMMARY": "Booking Summary",
+  "CURRENT_LOCATION": "Current Location",
+  "DIFFERENT_LOCATION": "Different Location"
 }
