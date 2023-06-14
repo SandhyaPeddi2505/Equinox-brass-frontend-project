@@ -33,7 +33,7 @@ const ServiceMeta = ({
   const { language } = globalReducer;
   const [isOpen, setIsOpen] = useState(false);
   const formRef = useRef();
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState();
   const [editModeOn, setEditModeOn] = useState(false);
   // USED THIS STATE TO CHECK IF CURRENT GROUP HAS SERVICES DATA OR NOT
   const [hasServicesData, setHasServicesData] = useState();
@@ -54,6 +54,7 @@ const ServiceMeta = ({
       setHasServicesData(false);
     }
     setEditModeOn(false);
+    setActiveTab(1);
   }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
@@ -160,7 +161,12 @@ const ServiceMeta = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_DETAILS_DELETE,
+            message: locales[language].SERVICE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );

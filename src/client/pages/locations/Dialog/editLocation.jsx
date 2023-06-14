@@ -229,7 +229,6 @@ const EditLocation = ({ isOpen, onClose, data }) => {
                   </Grid>
                   <Grid item lg={6}>
                     <TextFieldInput
-                      isRequired
                       id="addressLine2"
                       label={locales[language].ADDRESS_LINE2}
                       variant="outlined"

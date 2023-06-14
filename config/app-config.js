@@ -44,7 +44,8 @@ module.exports = {
     avaiablityCreated: "Avaiablity Created Successfully",
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
-    avaliablityCreated: "Avaliablity Created Successfully"
+    avaliablityCreated: "Availbility Created Successfully",
+    availabilityUpdated: "Availbility Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -109,7 +110,8 @@ module.exports = {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
-    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]"
+    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
+    DATE_DAY_FORMAT: "dddd"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
