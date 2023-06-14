@@ -198,6 +198,7 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
+    saveUser();
   };
   const rolesArray = (data) => {
     const newRole = [];
