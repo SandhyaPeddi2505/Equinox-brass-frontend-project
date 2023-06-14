@@ -380,7 +380,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       fullWidth
                       sx={{ mb: 2 }}
                       control={control}
-                      pattern={{ value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                      pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
                       helperText={errors.phone ? errors.phone.message : null}
                     />
