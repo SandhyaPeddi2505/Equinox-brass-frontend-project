@@ -108,18 +108,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       }}
     >
       <Toolbar disableGutters pr={0} sx={{ paddingRight: "0", justifyContent: "space-between" }}>
-        <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          edge="start"
-          onClick={handleDrawerToggle}
-          sx={{ mr: 1, ml: 1, display: { md: "none" } }}
-        >
-          <MenuRounded />
-        </IconButton>
-        <Box ml={"16px"} sx={{ display: "flex" }}>
+        <Box sx={{ display: "flex", marginLeft: { sm: "0", md: "8px", lg: "16px" } }}>
           <Typography
-            mr={2}
             component="span"
             sx={{
               display: { xs: "block", md: "block" },
@@ -134,20 +124,26 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             <Box sx={{ mt: 1 }}>
               <img
                 src={LocationPin}
-                style={{ height: "18px", width: "14px", marginRight: "8px", verticalAlign: "middle" }}
+                style={{
+                  height: "18px",
+                  width: "14px",
+                  marginRight: "8px",
+                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
+                  verticalAlign: "middle"
+                }}
               />
               <Typography
                 variant="body2"
                 sx={{
                   color: (theme) => theme.palette.secondary.main,
                   fontWeight: "400",
-                  fontSize: { sm: "8px", md: "12px", lg: "15px" }
+                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
                 }}
                 component={"span"}
               >
                 Dallas Market Place
               </Typography>
-              <IconButton edge="start" sx={{ marginLeft: "4px", p: 0, color: "#ACACAC" }}>
+              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
                 <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Box>
@@ -158,6 +154,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             freeSolo
             id="free-solo-2-demo"
             sx={{
+              border: { sm: "none", md: "none", lg: "inherit" },
               maxWidth: { lg: "40px", md: "20px", sm: "20px" },
               maxHeight: { lg: "40px", md: "20px", sm: "20px" },
               ".MuiOutlinedInput-root": { padding: "0" }
@@ -206,8 +203,29 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               ))}
             </Menu>
           </Box>
-
-          <Box component="div">
+          <Box sx={{ display: { sm: "block", md: "block", lg: "none" } }}>
+            {headerBtnAttr && (
+              <Button
+                disableElevation
+                type="submit"
+                variant="contained"
+                onClick={headerBtnAttr?.onClickMethod}
+                sx={{
+                  minWidth: "32px",
+                  padding: "4px",
+                  textTransform: "capitalize",
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "0", md: "4px", sm: "4px" }
+                }}
+              >
+                +
+              </Button>
+            )}
+          </Box>
+          <Box sx={{ display: { sm: "none !important", md: "none", lg: "block !important" } }}>
             {headerBtnAttr && (
               <Button
                 disableElevation
@@ -229,6 +247,15 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
           </Box>
         </Box>
+        <IconButton
+          color="inherit"
+          aria-label="open drawer"
+          edge="end"
+          onClick={handleDrawerToggle}
+          sx={{ mr: 1, ml: 1, display: { md: "none" } }}
+        >
+          <MenuRounded />
+        </IconButton>
       </Toolbar>
     </AppBar>
   );
