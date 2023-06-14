@@ -7,10 +7,11 @@ import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
 import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import VISA from "@assets/images/svg/visa.svg";
 import MASTER from "@assets/images/svg/Mastercard.svg";
-import { getDateTime } from "../../../utils/date";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -37,13 +38,13 @@ const ClientDetails = ({ detailsData }) => {
             <Box sx={{ display: "flex", mt: 1 }}>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].MEMBER_ID}-{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.id}</span>
+                {locales[language].MEMBER_ID} -{" "}
+                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].CLIENT_TYPE}-{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.membershipData?.clientType}</span>
+                {locales[language].CLIENT_TYPE} -{" "}
+                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.status}</span>
               </Typography>
             </Box>
           </Typography>
@@ -62,7 +63,7 @@ const ClientDetails = ({ detailsData }) => {
         <Grid item lg={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTH_DATE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
-            {getDateTime(detailsData?.birthDate, false)}{" "}
+            {moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT)}{" "}
           </Typography>
         </Grid>
         <Grid item lg={3}>
