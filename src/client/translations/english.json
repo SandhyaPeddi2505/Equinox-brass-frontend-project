@@ -321,5 +321,7 @@
   "NOTE_DATA":"Note data is not available",
   "SOAP":"SOAP",
   "GENERAL":"GENERAL",
-  "NOTE_ADDED_SUCCESS":"Notes added successfully"
+  "NOTE_ADDED_SUCCESS":"Notes added successfully",
+  "NOTE_TITLE":"Note Title is Required",
+  "NOTE_ENTER":"Please enter note title"
 }

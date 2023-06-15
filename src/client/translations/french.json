@@ -304,5 +304,7 @@
   "NOTE_DATA":"Note data is not available",
   "SOAP":"SAVON",
   "GENERAL":"GÉNÉRAL",
-  "NOTE_ADDED_SUCCESS":"Notes ajoutées avec succès"
+  "NOTE_ADDED_SUCCESS":"Notes ajoutées avec succès",
+  "NOTE_TITLE":"Le titre de la remarque est obligatoire",
+  "NOTE_ENTER":"Veuillez entrer le titre de la note"
 }

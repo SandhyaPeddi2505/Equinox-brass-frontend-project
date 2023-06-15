@@ -27,6 +27,8 @@ import { closeSnackBar } from "@redux/slices/global";
 import { Controller, useForm } from "react-hook-form";
 import JoditEditor from 'jodit-react';
 import { REGEX } from "@config/app-config";
+import EditAction from "@assets/images/svg/editAction.svg";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -87,6 +89,7 @@ const Notes = (props) => {
     setListenEditor(false)
   };
 
+  console.log('selectedList',selectedList);
   const onEditSaveHandler = () => {
     const modifiedOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const updateNotes = {
@@ -104,6 +107,8 @@ const Notes = (props) => {
 
     const updatedArray = {
       ...selectedList,
+      modifiedOn,
+      modifiedBy: createdBy ? createdBy : "",
       note: editNoteTitle ? editNoteTitle : selectedList.note,
       description: editDescreption ? editDescreption : selectedList.description
     }
@@ -112,6 +117,8 @@ const Notes = (props) => {
       if (noteDetails.id === selectedList.id) {
         return {
           ...noteDetails,
+          modifiedOn,
+          modifiedBy: createdBy ? createdBy : "",
           note: editNoteTitle ? editNoteTitle : selectedList.note,
           description: editDescreption ? editDescreption : selectedList.description
         };
@@ -397,7 +404,7 @@ const Notes = (props) => {
                     <Box>
 
                       <Typography sx={ClientStyles().notesListTitle} dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }} />
-                      <Typography sx={ClientStyles().notesTimeDate}>{moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I {moment(data.createdOn).format(TIME_FORMAT.TIME)} </Typography>
+                      <Typography sx={ClientStyles().notesTimeDate}>{data?.modifiedOn? moment(data.modifiedOn).format(DATE_CONFIG.DATE_FORMAT):moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I { data?.modifiedOn ? moment(data.modifiedOn).format(TIME_FORMAT.TIME): moment(data.createdOn).format(TIME_FORMAT.TIME)} </Typography>
                     </Box>
                     {
                       data.type == '1' ?
@@ -421,7 +428,7 @@ const Notes = (props) => {
                       name="note"
                       control={control}
                       rules={{
-                        required: 'Note Title is Required',
+                        required:locales[language].NOTE_TITLE,
                       }}
                       render={({ field: { onChange, value }, fieldState: { error } }) => (
                         <TextField
@@ -432,7 +439,7 @@ const Notes = (props) => {
                           error={!!errors.note}
                           value={value}
                           helperText={errors.note ? errors.note.message : null}
-                          placeholder="Please enter note title"
+                          placeholder={locales[language].NOTE_ENTER}
                           onChange={(e) => {
                             onChange(e);
                             handleAddNoteChanger(e);
@@ -467,7 +474,7 @@ const Notes = (props) => {
                         id="note"
                         label={"Note Title"}
                         variant="outlined"
-                        placeholder="Please enter note title"
+                        placeholder={locales[language].NOTE_ENTER}
                         value={editNoteTitle}
                         onChange={(e) => { handleNoteChanger(e) }}
                       />
@@ -476,10 +483,12 @@ const Notes = (props) => {
                       <Button type="submit" onClick={() => onEditSaveHandler()}>Save</Button>
                       <Button onClick={() => onEditCancleHandler()}>Cancle</Button>
                     </> : notesList?.length ? <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
-                      <Button onClick={() => onEditHandler(selectedList)}>Edit</Button>
-                      <Button onClick={() => onDeleteHandler(selectedList)}>Delete</Button>
-                      <Box> {moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-                        {moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                     <Box sx={{display:"flex", justifyContent:"end"}}>
+                     <img style={{marginRight:"8px"}} src={EditAction}  onClick={() => onEditHandler(selectedList)}/>
+                      <img src={DeleteAction} onClick={() => onDeleteHandler(selectedList)}/>
+                     </Box>
+                      <Box> { selectedList?.modifiedOn ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT):moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} |
+                        { selectedList?.modifiedOn ?moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME):moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
                       </Box>
                       <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
