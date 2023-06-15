@@ -30,7 +30,6 @@ const Client = (props) => {
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
 
-  console.log('notesList',notesList)
   useEffect(() => {
     const onClickMethod = () => {
       setClientDialogopen(true);

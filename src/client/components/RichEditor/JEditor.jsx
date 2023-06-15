@@ -1,17 +1,22 @@
 import "./index.scss"
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-
+import { useDispatch, useSelector } from "react-redux";
 import JoditEditor from "jodit-react";
+import { locales } from "@translations";
 
 const JEditor = ({ value, onChange }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+
+  const { language } = globalReducer;
+
   const editorRef = useRef(value);
   const config = {
     cleanHTML: {
       fillEmptyParagraph: true,
     },
     readonly: false, // all options from https://xdsoft.net/jodit/doc/,
-    placeholder: "Enter Your Notes",
+    placeholder: locales[language].NOTES_ENTER,
     enter: "DIV",
     cleanHTML: {
       fillEmptyParagraph: false,

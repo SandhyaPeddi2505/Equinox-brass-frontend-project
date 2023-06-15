@@ -297,5 +297,12 @@
   "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer",
   "COMPLETED": "Terminé",
   "NO_SHOW": "Pas de présentation",
-  "CANECLED": "Annulé"
+  "CANECLED": "Annulé",
+  "NOTES_ENTER":"Entrez vos notes",
+  "NOTES_DELETE":"La note a été supprimée avec succès",
+  "SUCCESS":"Succès",
+  "NOTE_DATA":"Note data is not available",
+  "SOAP":"SAVON",
+  "GENERAL":"GÉNÉRAL",
+  "NOTE_ADDED_SUCCESS":"Notes ajoutées avec succès"
 }

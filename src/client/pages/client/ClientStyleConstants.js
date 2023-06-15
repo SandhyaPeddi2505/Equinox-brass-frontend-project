@@ -582,6 +582,26 @@ const ClientStyles = () => {
     borderBottom: "1px solid #EDEDED",
     width: "100%"
   };
+  const deleteOkayBtn = {
+    width: "150px",
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const deleteOkayNo = {
+    border: "1px solid",
+    marginRight: "20px",
+    width: "150px",
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    textTransform: "capitalize",
+    "&:hover": {
+      borderColor: (theme) => theme.palette.button.main
+    }
+  };
   const profileSuccessDone = {
     marginTop: "20px",
     fontWeight: "600",
@@ -595,6 +615,26 @@ const ClientStyles = () => {
     fontSize: "14px",
     color: (theme) => theme.palette.secondary.grey
   };
+  const deleteAreYouSureMesg = { marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" };
+  const deleteYouwantToMesg = { marginBottom: "16px", fontWeight: "200", marginTop: " 20px", color: "#242424" };
+  const deletetitletyle = { fontWeight: "bold", display: "inline-block", marginLeft: "5px" };
+  const DeleteDialogYesClickBtn = {  width: "150px",
+  bgcolor: (theme) => theme.palette.button.main,
+  color: (theme) => theme.palette.button.contrastText,
+  textTransform: "capitalize",
+  "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+  } }
+  const DeleteSuccesNote = { marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
+
+  fontSize: "14px",
+
+  color: "#84858F" }
+  const DeleteSuccesOkayNote = {marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
+
+  fontSize: "19px",
+
+  color: "#232429" }
   return {
     clientPaper,
     listItemParentBox,
@@ -688,9 +728,17 @@ const ClientStyles = () => {
     operationDialogMsg,
     notesSaveButton,
     notesBorder,
+    deleteOkayBtn,
     filterListBg,
     profileSuccessDone,
-    profileSuccessMsg
+    profileSuccessMsg,
+    deleteAreYouSureMesg,
+    deleteYouwantToMesg,
+    deletetitletyle,
+    deleteOkayNo,
+    DeleteDialogYesClickBtn,
+    DeleteSuccesNote,
+    DeleteSuccesOkayNote
   };
 };
 

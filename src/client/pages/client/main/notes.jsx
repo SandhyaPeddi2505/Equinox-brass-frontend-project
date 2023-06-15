@@ -26,6 +26,7 @@ import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote
 import { closeSnackBar } from "@redux/slices/global";
 import { Controller, useForm } from "react-hook-form";
 import JoditEditor from 'jodit-react';
+import { REGEX } from "@config/app-config";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -81,7 +82,7 @@ const Notes = (props) => {
   };
   const onEditorDiscriptionChange = (e) => {
     setAddDescreption(e);
-    const cleanedContent = e.replace(/<\/?[^>]+(>|$)/g, "");
+    const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     setcleanEditor(cleanedContent);
     setListenEditor(false)
   };
@@ -125,7 +126,7 @@ const Notes = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: "Notes added successfully",
+            message: locales[language].NOTE_ADDED_SUCCESS,
             type: "success"
           })
         );
@@ -279,7 +280,7 @@ const Notes = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: "Notes added successfully",
+            message: locales[language].NOTE_ADDED_SUCCESS,
             type: "success"
           })
         );
@@ -400,9 +401,9 @@ const Notes = (props) => {
                     </Box>
                     {
                       data.type == '1' ?
-                        <Chip label="SOAP" size="small" sx={ClientStyles().blueChip}></Chip>
+                        <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
                         :
-                        <Chip label="GENERAL" size="small" sx={ClientStyles().profileChipNonMember}></Chip>
+                        <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().profileChipNonMember}></Chip>
                     }
                   </ListItemButton>
                 </ListItem>
@@ -482,7 +483,7 @@ const Notes = (props) => {
                       </Box>
                       <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
-                    </Paper> : "Note data is not available"
+                    </Paper> : locales[language].NOTE_DATA
 
                 }
               </Box>

@@ -23,63 +23,45 @@ const DeleteNote = ({ deletePopupOpen, selectedList,closeDeleteDialog,onDeleteDi
                         <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
                         <Typography
                             variant="h6"
-                            sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
+                            sx={ClientStyles().deleteAreYouSureMesg}
                         >
                             {locales[language].ARE_YOU_SURE}
                         </Typography>
                         <Typography
                             variant="h6"
-                            sx={{ marginBottom: "16px", fontWeight: "200", marginTop: " 20px", color: "#242424" }}
+                            sx={ClientStyles().deleteAreYouSureMesg}
                         >
                             {`You want to delete your ${selectedList?.type == 1 ? 'Soap' : 'General'} note`}
                         </Typography>
                         <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
                             Name:
-                            <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                            <Typography variant="subtitle1" sx={ClientStyles().deletetitletyle}>
                                 {selectedList?.note}
                             </Typography>
                         </Typography>
                         <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
                             Date:
-                            <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                            <Typography variant="subtitle1"  sx={ClientStyles().deletetitletyle}>
                                 {moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}
                             </Typography>
                         </Typography>
                         <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
                             Time:
-                            <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                            <Typography variant="subtitle1"  sx={ClientStyles().deletetitletyle}>
                                 {moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
                             </Typography>
                         </Typography>
 
                         <Button
                             onClick={closeDeleteDialog}
-                            sx={{
-                                border: "1px solid",
-                                marginRight: "20px",
-                                width: "150px",
-                                borderColor: (theme) => theme.palette.button.main,
-                                color: (theme) => theme.palette.button.main,
-                                textTransform: "capitalize",
-                                "&:hover": {
-                                    borderColor: (theme) => theme.palette.button.main
-                                }
-                            }}
+                            sx={ClientStyles().deleteOkayNo}
                         >
                             {locales[language].NO}
                         </Button>
                         <Button
                             autoFocus
                             onClick={onDeleteDialogYesClick}
-                            sx={{
-                                width: "150px",
-                                bgcolor: (theme) => theme.palette.button.main,
-                                color: (theme) => theme.palette.button.contrastText,
-                                textTransform: "capitalize",
-                                "&:hover": {
-                                    bgcolor: (theme) => theme.palette.button.main
-                                }
-                            }}
+                            sx={ClientStyles().DeleteDialogYesClickBtn}
                         >
                             {locales[language].YES}
                         </Button>

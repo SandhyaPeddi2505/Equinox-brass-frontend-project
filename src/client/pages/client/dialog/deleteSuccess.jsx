@@ -10,8 +10,7 @@ import successIcon from "@assets/images/svg/success-tick-icon.svg";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import moment from "moment";
 
-const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, deleteNoteTypeId }) => {
-    console.log('deleteNoteTypeId',deleteNoteTypeId);
+const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, deleteNoteTypeId, action }) => {
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
 
@@ -23,41 +22,21 @@ const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, delet
                         <img src={successIcon} height="70" style={{ marginTop: "20px" }} />
                         <Typography
                             variant="h6"
-                            sx={{
-                                marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
-
-                                fontSize: "19px",
-
-                                color: "#232429"
-                            }}
+                            sx={ClientStyles().DeleteSuccesOkayNote}
                         >
-                            {"Success"}
+                            {locales[language].SUCCESS}
                         </Typography>
                         <Typography
                             variant="h6"
-                            sx={{
-                                marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
-
-                                fontSize: "14px",
-
-                                color: "#84858F"
-                            }}
+                            sx={ClientStyles().DeleteSuccesNote}
                         >
-                            {`Your ${deleteNoteTypeId == 1 ? 'Soap' : 'General'} Note had been deleted successfully !`}
+                            {`Your ${deleteNoteTypeId == 1 ? 'Soap' : 'General'} ${locales[language].NOTES_DELETE} deleted successfully!`}
                         </Typography>
                         <Button
                             onClick={closeDeleteSuccessDialog}
-                            sx={{
-                                width: "150px",
-                                bgcolor: (theme) => theme.palette.button.main,
-                                color: (theme) => theme.palette.button.contrastText,
-                                textTransform: "capitalize",
-                                "&:hover": {
-                                    bgcolor: (theme) => theme.palette.button.main
-                                }
-                            }}
+                            sx={ClientStyles().deleteOkayBtn}
                         >
-                            {"Okay"}
+                            {locales[language].OKAY}
                         </Button>
                     </DialogContentText>
                 </DialogContent>

@@ -314,5 +314,12 @@
   "SELECT_OR_ADD_CUSTOMER": "Please select or add customer to continue",
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
-  "CANECLED": "CANCELED"
+  "CANECLED": "CANCELED",
+  "NOTES_ENTER":"Enter Your Notes",
+  "NOTES_DELETE":"Note had been",
+  "SUCCESS":"Success",
+  "NOTE_DATA":"Note data is not available",
+  "SOAP":"SOAP",
+  "GENERAL":"GENERAL",
+  "NOTE_ADDED_SUCCESS":"Notes added successfully"
 }
