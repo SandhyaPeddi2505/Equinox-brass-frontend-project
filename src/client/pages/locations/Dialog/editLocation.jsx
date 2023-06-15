@@ -30,7 +30,7 @@ import { styleData } from "../locationsStyles";
 import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
 
-const EditLocation = ({ isOpen, onClose, data }) => {
+const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) => {
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -127,6 +127,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
 
   // TO SUBMIT EDITED DATA
   const onSubmit = (data) => {
+    setIsLoading(true);
     setSubmitInProgress(true);
     data.notes = muiInput;
     data.basePrice = 1;
@@ -148,6 +149,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -162,6 +164,7 @@ const EditLocation = ({ isOpen, onClose, data }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       });
   };
 

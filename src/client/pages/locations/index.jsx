@@ -230,7 +230,13 @@ const Locations = () => {
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} />
-      <EditLocation isOpen={isEditOpen} onClose={handleDialogEditOpen} data={locationRowRecord} />
+      <EditLocation
+        isOpen={isEditOpen}
+        onClose={handleDialogEditOpen}
+        data={locationRowRecord}
+        isDataLoading={isLoading}
+        setIsLoading={setIsLoading}
+      />
       <DetailLocation isOpen={isDetailOpen} onClose={handleDialogDetailOpen} data={rowRecord} />
       <ConfirmDialog
         open={isDeleteOpen}
