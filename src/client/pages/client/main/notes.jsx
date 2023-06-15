@@ -97,9 +97,8 @@ const Notes = (props) => {
     setcleanEditor(cleanedContent);
     setListenEditor(false);
   };
-
   const onEditSaveHandler = () => {
-    const modifiedOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
+    const modifiedOn = new Date()
     const updateNotes = {
       id: selectedList.id,
       note: editNoteTitle || selectedList.note,
