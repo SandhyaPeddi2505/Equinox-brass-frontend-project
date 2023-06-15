@@ -113,6 +113,7 @@ const UserStyles = () => {
   };
 
   const userHeaderBoxContent = {
+    marginTop: "15px",
     display: "flex",
     justifyContent: "space-between"
   };
@@ -121,7 +122,12 @@ const UserStyles = () => {
     m: 2
   };
 
-  const activeCheckBox = { color: (theme) => theme.palette.primary.checkBoxColor };
+  const activeCheckBox = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: (theme) => theme.palette.primary.checkBoxColor
+    }
+  };
 
   const inActiveCheckBox = { color: (theme) => theme.palette.primary.checkBoxInActive };
 
@@ -239,6 +245,9 @@ const UserStyles = () => {
     fontSize: "13px",
     color: (theme) => theme.palette.info.greyText
   };
+  const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const tableContent = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.info.greyText };
+
   return {
     locationHeaderAdd,
     locationHeader,
@@ -282,7 +291,9 @@ const UserStyles = () => {
     locationList,
     locationListPaper,
     userLocationList,
-    userAddress
+    userAddress,
+    tableHead,
+    tableContent
   };
 };
 

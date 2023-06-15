@@ -1,3 +1,5 @@
+import "../../practitioner/index.scss";
+
 import {
   Avatar,
   Box,
@@ -31,7 +33,7 @@ import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-import "../../practitioner/index.scss";
+
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -283,6 +285,7 @@ const PractitionerEdit = () => {
                 paddingBottom: "100px",
                 height: "120%",
                 maxHeight: "100vh",
+                overflow: "auto",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,

@@ -35,7 +35,7 @@ const UserHeaderInfo = ({ data, newUser = false, onClose }) => {
           </Box>
         </Typography>
         <Button sx={UserStyles().closeButton} onClick={onClose}>
-          <Close/>
+          <Close />
         </Button>
       </Box>
     </DialogTitle>

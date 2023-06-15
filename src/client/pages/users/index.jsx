@@ -1,8 +1,8 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Checkbox, TextField, Button } from "@mui/material";
-import { KeyboardArrowDown, Search, Tune, DisabledByDefaultRounded } from "@mui/icons-material";
+import { Box, Button, Checkbox, TextField } from "@mui/material";
+import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
@@ -137,7 +137,8 @@ const Users = () => {
   const columns = [
     {
       field: "userId",
-      headerName: locales[language].USER_ID,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].USER_ID}</Box>,
+      // headerName: locales[language].USER_ID,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -145,7 +146,8 @@ const Users = () => {
     },
     {
       field: "firstName",
-      headerName: locales[language].FIRST_NAME,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].FIRST_NAME}</Box>,
+      // headerName: locales[language].FIRST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -153,7 +155,8 @@ const Users = () => {
     },
     {
       field: "lastName",
-      headerName: locales[language].LAST_NAME,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LAST_NAME}</Box>,
+      // headerName: locales[language].LAST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -161,7 +164,8 @@ const Users = () => {
     },
     {
       field: "email",
-      headerName: locales[language].EMAIL,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].EMAIL}</Box>,
+      // headerName: locales[language].EMAIL,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -169,7 +173,8 @@ const Users = () => {
     },
     {
       field: "userLocationRoles",
-      headerName: locales[language].LOCATIONS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LOCATIONS}</Box>,
+      // headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 160,
       flex: 1,
@@ -199,7 +204,9 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: locales[language].STATUS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].STATUS}</Box>,
+
+      // headerName: locales[language].STATUS,
       width: 100,
       headerAlign: "left",
       align: "left",
@@ -231,7 +238,9 @@ const Users = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: locales[language].ACTIONS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].ACTIONS}</Box>,
+
+      // headerName: locales[language].ACTIONS,
 
       renderCell: (params) => {
         return (

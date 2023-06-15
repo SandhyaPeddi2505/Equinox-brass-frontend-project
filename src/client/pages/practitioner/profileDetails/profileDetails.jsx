@@ -1,9 +1,12 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Grid, Paper, Typography } from "@mui/material";
 import React, { lazy, useCallback, useState } from "react";
-import { useSelector } from "react-redux";
-import { styleData } from "../practitionerStyles";
+
+import PersonalInfoIcon from "@assets/images/svg/personal-Info-Icon.svg";
+import ProfessionalInfoIcon from "@assets/images/svg/professional-Info-Icon.svg";
 import { locales } from "@translations";
+import { styleData } from "../practitionerStyles";
+import { useSelector } from "react-redux";
+
 const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
 
@@ -35,12 +38,12 @@ const ProfileDetails = (props) => {
           borderRadius: "8px"
         }}
       >
-        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
+        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen} />
         {!isEditOpen && (
           <Grid container spacing={2}>
             <Grid item lg={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <AssignmentIndOutlined />
+                <img src={PersonalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PERSONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
@@ -65,8 +68,8 @@ const ProfileDetails = (props) => {
               <Typography sx={styleData.profileData}>{profileData?.alternateEmail || "--"}</Typography>
             </Grid>
             <Grid item lg={12}>
-              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <BusinessCenterOutlined />
+              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "8px" }}>
+                <img src={ProfessionalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>
               </Box>
             </Grid>

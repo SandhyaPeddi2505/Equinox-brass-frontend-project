@@ -563,7 +563,7 @@ const userLocations2 = (props) => {
             {props.module !== "details" && (
               <>
                 <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
+                  {locales[language].BACK}
                 </Button>
                 <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
                   {locales[language].SAVE}

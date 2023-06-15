@@ -368,7 +368,7 @@ const Roles = () => {
             </Box>
 
             <SelectUnselectChips
-              assignedText={locales[language].ASSIGN_PERMISSIONS}
+              assignedText={locales[language].ASSIGNED_PERMISSIONS}
               selectText={locales[language].SELECT_PERMISSIONS}
               assignedData={isUndefined(selectRole) ? rolesData?.[0]?.accessDetails : selectRole?.accessDetails}
               selectData={userPermissions}
