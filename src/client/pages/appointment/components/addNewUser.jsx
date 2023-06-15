@@ -17,10 +17,10 @@ const AddNewUser = ({ control, errors, register }) => {
     <>
       <Box sx={{ margin: "60px" }}>
         <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          Add New User
+          {locales[language].ADD_NEW_USER}
         </Typography>
         <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-          Please fill the mandatory details to Add New User
+          {locales[language].MENDETORY_FIELDS}
         </Typography>
         <Grid container spacing={2}>
           <Grid item lg={6}>

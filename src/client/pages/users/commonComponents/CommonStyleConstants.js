@@ -117,7 +117,7 @@ const CommonStyleConstants = () => {
     height: "26px",
     fontWeight: "500",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.main,
+    color: (theme) => theme.palette.header.groupText,
     mr: 1,
     mb: 1,
     border: 1,

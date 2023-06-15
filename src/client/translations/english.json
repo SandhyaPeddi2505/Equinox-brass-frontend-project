@@ -292,7 +292,7 @@
   "LOCATION_NAME": "Location Name",
   "SEARCH_USERS": "Search Name, email, etc.",
   "LOADING_DATA": "loading data",
-  "SERVICES_NOT_FOUND": "Services data not found.",
+  "SERVICES_NOT_FOUND": "No service data available.",
   "OKAY": "Okay",
   "AWESOME": "Awesome!",
   "DATA_NOT_FOUND": "No records available",
@@ -305,6 +305,8 @@
   "BOOKING_SUMMARY": "Booking Summary",
   "CURRENT_LOCATION": "Current Location",
   "DIFFERENT_LOCATION": "Different Location",
+  "CUSTOM_AVAILABILITY_CREATED": "Your Custom Availability has been created successfully",
+  "CUSTOM_AVAILABILITY_UPDATED": "Your Custom Availability has been updated successfully",
   "CLIENT_TYPE": "Client Type",
   "MEMBER_ID": "Member ID",
   "SCHEDULE_APPOINTMENT": "If the customer is not a member, click the button below to schedule an appointment for the guest customer.",
@@ -313,5 +315,6 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
-  "ADD_TO_APPOINTMENTLINE": "Add to appointment line"
+  "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
+  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User"
 }

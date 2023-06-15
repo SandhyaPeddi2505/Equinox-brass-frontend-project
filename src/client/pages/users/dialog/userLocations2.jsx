@@ -232,7 +232,7 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    setShowSaveCancel(true)
+    setShowSaveCancel(true);
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -362,7 +362,7 @@ const userLocations2 = (props) => {
               type: "success"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -375,7 +375,7 @@ const userLocations2 = (props) => {
               type: "error"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         });
     }
   };
@@ -573,14 +573,18 @@ const userLocations2 = (props) => {
                   {locales[language].SAVE}
                 </Button>
               </>
-            ): showSaveCancel && <>
-                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
-                </Button>
-                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                  {locales[language].SAVE}
-                </Button>
-              </>}
+            ) : (
+              showSaveCancel && (
+                <>
+                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                    {locales[language].SAVE}
+                  </Button>
+                </>
+              )
+            )}
           </Box>
         </Grid>
       </Grid>

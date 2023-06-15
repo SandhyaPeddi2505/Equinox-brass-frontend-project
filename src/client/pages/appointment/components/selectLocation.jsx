@@ -96,7 +96,6 @@ const SelectLocation = ({
                 ))}
             </RadioGroup>
           </FormControl>
-          {/* <Divider sx={AppointmentStyles().dividerStyle} /> */}
         </Paper>
       </Box>
     </>
