@@ -323,5 +323,7 @@
   "GENERAL":"GENERAL",
   "NOTE_ADDED_SUCCESS":"Notes added successfully",
   "NOTE_TITLE":"Note Title is Required",
-  "NOTE_ENTER":"Please enter note title"
+  "NOTE_ENTER":"Please enter note title",
+  "NOTE_DESC":"Note description is required",
+  "NOTES_TITLE":"Note Title"
 }

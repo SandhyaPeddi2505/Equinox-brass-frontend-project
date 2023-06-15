@@ -63,7 +63,7 @@ const Notes = (props) => {
   }, []);
 
   const [allNotes, setAllNotes] = useState(notesList);
-  const [selectedList, setSelectedList] = useState(notesList?.[0]); // initial load
+  const [selectedList, setSelectedList] = useState(notesList?.[0]);
   const [editClick, setEditClick] = useState(false);
   const [editDescreption, setEditDescreption] = useState(selectedList?.description);
   const [addDescreption, setAddDescreption] = useState();
@@ -96,7 +96,6 @@ const Notes = (props) => {
     setListenEditor(false);
   };
 
-  console.log("selectedList", selectedList);
   const onEditSaveHandler = () => {
     const modifiedOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
     const updateNotes = {
@@ -135,30 +134,30 @@ const Notes = (props) => {
     });
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-          .unwrap()
-          .then((resp) => {
-            handleClose();
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: locales[language].NOTE_ADDED_SUCCESS,
-                type: "success"
-              })
-            );
-            setAllNotes(notesArray);
-            setEditClick(false);
-            setAddNoteTitle("");
-            dispatch(fetchAllnotes(clientId));
-          })
-          .catch((err) => {
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          })
+        .unwrap()
+        .then((resp) => {
+          handleClose();
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: locales[language].NOTE_ADDED_SUCCESS,
+              type: "success"
+            })
+          );
+          setAllNotes(notesArray);
+          setEditClick(false);
+          setAddNoteTitle("");
+          dispatch(fetchAllnotes(clientId));
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        })
       : "";
   };
 
@@ -271,7 +270,6 @@ const Notes = (props) => {
     setNewAnchor(false);
   };
 
-  // ON FILTER BUTTON CLICK
   const showHideFilter = (e) => {
     setAnchor(e.currentTarget);
   };
@@ -328,7 +326,7 @@ const Notes = (props) => {
         );
       });
   };
-  // this is for drop down BUTTON CLOSE
+
   const handleClose = () => setAnchor(false);
   const newhandleClose = () => setNewAnchor(false);
   const filterVisibleState = Boolean(anchor);
@@ -406,7 +404,6 @@ const Notes = (props) => {
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
         <Grid item lg={4}>
-          {/* Side List of Notes */}
           {notesList?.length ? (
             <Paper variant="outlined" sx={ClientStyles().notesPaper}>
               {allNotes?.map((data) => (
@@ -466,7 +463,7 @@ const Notes = (props) => {
                       }}
                       render={({ field: { onChange, value }, fieldState: { error } }) => (
                         <TextField
-                          label={"Note Title"}
+                          label={locales[language].NOTES_TITLE}
                           variant="outlined"
                           fullWidth
                           margin="normal"
@@ -488,7 +485,7 @@ const Notes = (props) => {
                   name="editorContent"
                   control={control}
                   rules={{
-                    required: "This field is required"
+                    required: locales[language].NOTE_DESC
                   }}
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <>
@@ -513,7 +510,7 @@ const Notes = (props) => {
                 <>
                   <TextField
                     id="note"
-                    label={"Note Title"}
+                    label={locales[language].NOTES_TITLE}
                     variant="outlined"
                     placeholder={locales[language].NOTE_ENTER}
                     value={editNoteTitle}
@@ -521,13 +518,13 @@ const Notes = (props) => {
                       handleNoteChanger(e);
                     }}
                   />
-                  <Box sx={ClientStyles().errorMessage}> {editNoteTitle.length ? "" : "Note Title is required"}</Box>
+                  <Box sx={ClientStyles().errorMessage}> {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}</Box>
                   <JEditor
                     value={selectedList.description}
                     onChange={(e) => onEditorChange(e)}
                     sx={{ height: "100vh" }}
                   ></JEditor>
-                  <Box> {editDescreption.length ? "" : "Note Descreption is required"}</Box>
+                  <Box> {editDescreption.length ? "" : locales[language].NOTE_DESC}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
@@ -552,17 +549,12 @@ const Notes = (props) => {
                     />
                   </Box>
                   <Box
-                    sx={{ display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" }}
+                    sx={ClientStyles().mainContent}
                   >
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                     <Box
-                      sx={{
-                        fontWeight: "500",
-                        fontSize: "12px",
-                        color: "#84858F"
-                      }}
+                      sx={ClientStyles().defaultContent}
                     >
-                      {" "}
                       {selectedList?.modifiedOn
                         ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
                         : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}

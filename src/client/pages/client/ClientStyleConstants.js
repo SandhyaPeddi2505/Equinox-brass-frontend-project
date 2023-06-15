@@ -694,6 +694,14 @@ const ClientStyles = () => {
 
     color: "#232429"
   };
+  const defaultContent = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: "#84858F"
+  };
+  const mainContent = 
+    { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
+
   return {
     clientPaper,
     listItemParentBox,
@@ -801,7 +809,9 @@ const ClientStyles = () => {
     deleteOkayNo,
     DeleteDialogYesClickBtn,
     DeleteSuccesNote,
-    DeleteSuccesOkayNote
+    DeleteSuccesOkayNote,
+    defaultContent,
+    mainContent
   };
 };
 
