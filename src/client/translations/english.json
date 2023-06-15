@@ -305,6 +305,8 @@
   "BOOKING_SUMMARY": "Booking Summary",
   "CURRENT_LOCATION": "Current Location",
   "DIFFERENT_LOCATION": "Different Location",
+  "CUSTOM_AVAILABILITY_CREATED": "Your Custom Availability has been created successfully",
+  "CUSTOM_AVAILABILITY_UPDATED": "Your Custom Availability has been updated successfully",
   "CLIENT_TYPE": "Client Type",
   "MEMBER_ID": "Member ID",
   "SCHEDULE_APPOINTMENT": "If the customer is not a member, click the button below to schedule an appointment for the guest customer.",
