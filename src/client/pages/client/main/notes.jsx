@@ -120,6 +120,7 @@ const Notes = (props) => {
       description: editDescreption || selectedList.description
     };
     setSelectedList(updatedArray);
+    editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : '';
     const notesArray = _.map(allNotes, (noteDetails) => {
       if (noteDetails.id === selectedList.id) {
         return {
@@ -132,32 +133,32 @@ const Notes = (props) => {
       }
       return noteDetails;
     });
-
-    dispatch(UpdateNote(updateNotes))
-      .unwrap()
-      .then((resp) => {
-        handleClose();
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: locales[language].NOTE_ADDED_SUCCESS,
-            type: "success"
-          })
-        );
-        setAddNoteTitle("");
-        dispatch(fetchAllnotes(clientId));
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-    setAllNotes(notesArray);
-    setEditClick(false);
+    editNoteTitle.length && editDescreption.length ?
+      dispatch(UpdateNote(updateNotes))
+        .unwrap()
+        .then((resp) => {
+          handleClose();
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: locales[language].NOTE_ADDED_SUCCESS,
+              type: "success"
+            })
+          );
+          setAllNotes(notesArray)
+          setEditClick(false)
+          setAddNoteTitle("");
+          dispatch(fetchAllnotes(clientId));
+        })
+        .catch((err) => {
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        }) : ''
   };
 
   const onEditCancleHandler = () => {
@@ -513,11 +514,13 @@ const Notes = (props) => {
                       handleNoteChanger(e);
                     }}
                   />
+                  <Box>  {editNoteTitle.length ? '' : 'Note Title is required'}</Box>
                   <JEditor
                     value={selectedList.description}
                     onChange={(e) => onEditorChange(e)}
                     sx={{ height: "100vh" }}
                   ></JEditor>
+                  <Box>  {editDescreption.length ? '' : 'Note Descreption is required'}</Box>
                   <Button type="submit" onClick={() => onEditSaveHandler()}>
                     Save
                   </Button>
