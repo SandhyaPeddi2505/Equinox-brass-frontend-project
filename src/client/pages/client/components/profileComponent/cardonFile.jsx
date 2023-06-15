@@ -73,7 +73,7 @@ function cardonFile(props) {
                 >
                   <Box>
                     <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.main }}
+                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
                       gutterBottom
                     >
                       {card.cardType}
@@ -169,7 +169,7 @@ function cardonFile(props) {
                   <FormControlLabel value={card.cardNumber} control={<Radio />} />
                   <Box>
                     <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.main }}
+                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
                       gutterBottom
                     >
                       {card.cardType}
