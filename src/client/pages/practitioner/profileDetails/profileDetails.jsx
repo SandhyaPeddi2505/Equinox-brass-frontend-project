@@ -1,15 +1,26 @@
 import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Grid, Paper, Typography } from "@mui/material";
-import React, { lazy, useCallback, useState } from "react";
+import React, { useEffect, lazy, useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { styleData } from "../practitionerStyles";
 import { locales } from "@translations";
+import { emitter } from "@utils/emitter";
 const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
 
 const ProfileDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({
+      onClickMethod: null,
+      isVisible: true,
+      pageHeader: locales[language].PRACTITIONER
+    });
+  }, [language]);
+
   const { technicianDetails, getData } = props;
   const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);
@@ -35,7 +46,7 @@ const ProfileDetails = (props) => {
           borderRadius: "8px"
         }}
       >
-        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen}/>
+        <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen} />
         {!isEditOpen && (
           <Grid container spacing={2}>
             <Grid item lg={12}>
