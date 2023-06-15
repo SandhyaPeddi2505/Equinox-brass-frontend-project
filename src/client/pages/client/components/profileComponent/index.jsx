@@ -4,24 +4,25 @@ import { Controller, useForm } from "react-hook-form";
 import React, { lazy, useEffect, useState } from "react";
 import { getClientDetails, updateClientDetails } from "@redux/slices/client/details.slice";
 import { useDispatch, useSelector } from "react-redux";
-import CommonStyleConstants from "../../../../components/CommonStyleConstants";
+
 import ClientStyles from "../../ClientStyleConstants";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
+import EditAction from "@assets/images/svg/editAction.svg";
+import EditBlueAction from "@assets/images/svg/edit-icon-blue.svg";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ImageUploadDialog from "./fileUploadDialog";
-import { masterList } from "@redux/slices/master.slice";
 import MenuItem from "@mui/material/MenuItem";
 import SuccessDialog from "./successDialog";
 import dialogUserImg from "@assets/images/user-img.png";
-import EditAction from "@assets/images/svg/editAction.svg";
-import EditBlueAction from "@assets/images/svg/edit-icon-blue.svg";
-import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
-import { locales } from "@translations";
-import moment from "moment";
-import { useParams } from "react-router-dom";
-import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
+import { masterList } from "@redux/slices/master.slice";
+import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { useParams } from "react-router-dom";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
 const MembershipData = lazy(() => import("./membershipData"));
@@ -52,7 +53,7 @@ export default function profile() {
       dispatch(masterList())
         .unwrap()
         .then((response) => {
-          localStorage.setItem("app_meta", JSON.stringify(response));
+          localStorage.setItem("app_meta", JSON.stringify({ countries: response.data }));
         })
         .catch((err) => {
           dispatch(
@@ -114,7 +115,7 @@ export default function profile() {
       middleName: null,
       email: data?.email,
       gender: data?.gender,
-      createdBy: createdBy ? createdBy : "",
+      createdBy: createdBy || "",
       createdOn: null,
       modifiedBy: null,
       modifiedOn: null,
@@ -175,7 +176,7 @@ export default function profile() {
         <>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
-            <img src={EditAction} onClick={setEditOpen} />
+            <img src={EditAction} onClick={setEditOpen} style={{ cursor: "pointer" }} />
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
@@ -296,7 +297,7 @@ export default function profile() {
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].PHONE_NUMBER}
+                    label={locales[language].PHONE}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -311,14 +312,13 @@ export default function profile() {
                 name="alternatePhone"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
                   pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
                     {...field}
-                    label={locales[language].ALTERNATE_PHONE}
+                    label={locales[language].ALTERNATE_PHONE_NO}
                     variant="outlined"
                     fullWidth
                     margin="normal"
@@ -355,7 +355,6 @@ export default function profile() {
                 name="alternateEmail"
                 control={control}
                 rules={{
-                  required: errorMessage.Required,
                   pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
                 }}
                 defaultValue=""
@@ -424,9 +423,6 @@ export default function profile() {
               <Controller
                 name="addressLine1"
                 control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -435,8 +431,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.addressLine1}
-                    helperText={errors.addressLine1 ? errors.addressLine1.message : null}
                   />
                 )}
               />
@@ -446,9 +440,6 @@ export default function profile() {
               <Controller
                 name="zipCode"
                 control={control}
-                rules={{
-                  required: errorMessage.Required
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -457,8 +448,6 @@ export default function profile() {
                     variant="outlined"
                     fullWidth
                     margin="normal"
-                    error={!!errors.zipCode}
-                    helperText={errors.zipCode ? errors.zipCode.message : null}
                   />
                 )}
               />

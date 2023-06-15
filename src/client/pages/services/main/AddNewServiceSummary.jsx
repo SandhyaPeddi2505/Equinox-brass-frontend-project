@@ -1,13 +1,12 @@
 import { Box, Chip, Divider, FormLabel, Grid, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 
+import React from "react";
 import ServiceStyles from "./ServicesStyleConstants";
-import dialogStyle from "../ServicesStyleConstants";
 import { locales } from "@translations";
 import { experimentalStyled as styled } from "@mui/material/styles";
+import { useSelector } from "react-redux";
 
-const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList }) => {
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList, isAddOn, groupName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
 
@@ -85,7 +84,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
               {locales[language].SERVICE_GROUP}
             </FormLabel>
             <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-              {summary?.name}
+              {groupName}
             </Typography>
           </Item>
 
@@ -114,33 +113,40 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
             </Typography>
           </Item>
         </Grid>
-
-        <Item>
-          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
-            {locales[language].INSTRUCTIONS}
-          </FormLabel>
-          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-            {summary?.instructions}
-          </Typography>
-        </Item>
-
-        <Item>
-          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
-            {locales[language].ADDONS}
-          </FormLabel>
-          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-            {selectedAdOns?.join()}
-          </Typography>
-        </Item>
-
-        <Item>
-          <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
-            {locales[language].COMPLIMENTARY}
-          </FormLabel>
-          <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
-            {selectedComple?.join()}
-          </Typography>
-        </Item>
+        <Grid item xs={12} container spacing={2}>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].INSTRUCTIONS}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.instructions}
+            </Typography>
+          </Item>
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          {!isAddOn && (
+            <Item>
+              <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+                {locales[language].ADDONS}
+              </FormLabel>
+              <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+                {selectedAdOns?.join()}
+              </Typography>
+            </Item>
+          )}
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          {!isAddOn && (
+            <Item>
+              <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+                {locales[language].COMPLIMENTARY}
+              </FormLabel>
+              <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+                {selectedComple?.join()}
+              </Typography>
+            </Item>
+          )}
+        </Grid>
       </Grid>
     </Box>
   );

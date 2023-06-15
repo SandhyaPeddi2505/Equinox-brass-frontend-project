@@ -18,7 +18,7 @@ const AppointmentStyles = () => {
     marginBottom: "24px",
     fontWeight: "400",
     fontSize: "12px",
-    color: "#232429"
+    color: (theme) => theme.palette.header.main
   };
   const customerServiceContent = {
     fontWeight: "500",
@@ -107,12 +107,12 @@ const AppointmentStyles = () => {
   };
   const tableBody = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
-    marginTop: "50px",
+    marginTop: "0px",
     width: "800px"
   };
   const tableHead = { fontWeight: "700", fontSize: "12px", color: (theme) => theme.palette.header.titleColor };
   const paperForDateCalender = {
-    bgcolor: "#FAFAFA",
+    bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
     width: "100%"
   };
@@ -135,7 +135,155 @@ const AppointmentStyles = () => {
   const dividerText = {
     fontWeight: "400",
     fontSize: "12px",
-    color: "#84858F"
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const profileSummaryBox = {
+    padding: "24px",
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%"
+  };
+  const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
+  const summaryDataLabel = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const bookingSummaryTitle = {
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const summaryClose = { paddingLeft: "80px", "&:hover": { backgroundColor: "transparent" } };
+  const descriptionPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const descriptionTitle = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const microdermabrasionBox = { backgroundColor: "#F9FAFD", padding: "8px" };
+  const microdermabrasionRate = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const addOnOxygen = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main };
+  const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
+  const descriptionLabel = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const gratuityCollapseBox = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const gratuityCustomBox = {
+    width: "10%",
+    paddingLeft: "5px",
+    paddingRight: "60px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const recurringCollapseBox = {
+    backgroundColor: "#F7F5FD",
+    paddingTop: "12px",
+    paddingLeft: "12px",
+    paddingRight: "12px"
+  };
+  const recurringEventDetails = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const recurringCollapseText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const paymentCardPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const summaryTotal = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const paymentCardDescription = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    textAlign: "center"
+  };
+  const addNewGiftCard = {
+    border: "1px solid",
+    padding: 1,
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "center",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const notesSummaryPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const notesTitle = {
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const notesDescription = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const summaryBackButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    mr: 2,
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const summarySelectButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
   };
   const locationRadioInfo = {
     fontWeight: "400",
@@ -216,6 +364,35 @@ const AppointmentStyles = () => {
     calendarnotesSubtitle,
     badgeCircle,
     dateTimeText,
+    dividerText,
+    profileSummaryBox,
+    profileName,
+    summarySubTitle,
+    summaryDataLabel,
+    bookingSummaryTitle,
+    summaryClose,
+    descriptionPaper,
+    descriptionTitle,
+    microdermabrasionBox,
+    microdermabrasionRate,
+    addOnOxygen,
+    rateCloseButton,
+    addMoreLink,
+    descriptionLabel,
+    gratuityCollapseBox,
+    gratuityCustomBox,
+    recurringCollapseBox,
+    recurringEventDetails,
+    recurringCollapseText,
+    summaryTotal,
+    paymentCardPaper,
+    paymentCardDescription,
+    addNewGiftCard,
+    notesSummaryPaper,
+    notesTitle,
+    notesDescription,
+    summaryBackButton,
+    summarySelectButton,
     locationRadioInfo,
     dividerText,
     userDialogContainerWidth,

@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useCallback, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { DATE_CONFIG } from "@config/app-config";
 import { Divider, Button, Box, Typography } from "@mui/material";
 import { Calendar, momentLocalizer, Views } from "react-big-calendar";
 import Popover from "@mui/material/Popover";
@@ -32,6 +33,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [eventDetails, setevent] = useState([]);
   const [state, setstate] = useState([]);
   const [isOpen, setOpen] = useState(false);
+  const [workingHoursId, setWorkingHoursId] = useState("");
   const [isUpdateOpen, setUpdateOpen] = useState(false);
   const [isDeleteOpen, setDeleteOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState("");
@@ -44,6 +46,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [endTime, setEndTime] = useState("");
   const [locationName, setLocationName] = useState("");
   const [slotDate, setSlotDate] = useState("");
+  const [updateView, setUpdateView] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -64,48 +67,52 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
           );
         });
     };
-  }, []);
+  }, [updateView]);
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    const currentLocationDetails = find(standardAvaliabilityRecords, { locationId });
-    const locationName = currentLocationDetails.locationName;
-    const scheduledData = map(currentLocationDetails.availability, (availability, key) => {
-      const availabilityDate = availability.date;
+    const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
+    const tempData = [];
+    setWorkingHoursId(currentLocationDetails?.id);
+    const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
+    const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
+      const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
       return map(availability.timeSlots, (timeSlots, key) => {
-        const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-        const dateWitEndTime = availabilityDate + " " + timeSlots.end;
-        return {
+        const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+        const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
+        tempData.push({
           id: 0,
           title: locationName,
           start: new Date(dateWitStartTime),
           end: new Date(dateWitEndTime),
           locationId
-        };
+        });
       })[0];
     });
-    return scheduledData;
+    return tempData;
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
-    const scheduledData = map(standardAvaliabilityRecords, (record, key) => {
-      const locationName = record.locationName;
+    const tempData = [];
+    const scheduledData = map(standardAvaliabilityRecords.empWorkingHours, (record, key) => {
+      const locationName = record.locationName ? record.locationName : ""; // temporary purpose
       const locationId = record.locationId;
-      return map(record.availability, (availability, key) => {
-        const availabilityDate = availability.date;
+      setWorkingHoursId(record.id);
+      return map(record.avalabilities, (availability, key) => {
+        const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
         return map(availability.timeSlots, (timeSlots, key) => {
-          const dateWitStartTime = availabilityDate + " " + timeSlots.start;
-          const dateWitEndTime = availabilityDate + " " + timeSlots.end;
-          return {
+          const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
+          tempData.push({
             id: 0,
             title: locationName,
             start: new Date(dateWitStartTime),
             end: new Date(dateWitEndTime),
             locationId
-          };
+          });
         })[0];
       });
     });
-    setevent(flatten(scheduledData));
+    setevent(flatten(tempData));
   };
   const { views, formats } = useMemo(
     () => ({
@@ -129,12 +136,17 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const defaultDate = useMemo(() => new Date(2023, 4, 7), []);
   const handleDialogCreateOpen = () => {
     setOpen(!isOpen);
+    setUpdateView(!updateView);
   };
   const handleDialogUpdateOpen = () => {
     setUpdateOpen(!isUpdateOpen);
+    setUpdateView(!updateView);
+    handleClose();
   };
   const handleDialogDeleteOpen = () => {
     setDeleteOpen(!isDeleteOpen);
+    setUpdateView(!updateView);
+    handleClose();
   };
   const onEventDrop = ({ event, start, end }) => {};
   const handleSelectSlot = useCallback(
@@ -166,7 +178,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
     [eventDetails]
   );
 
-  const handleSlotVisibility = () => {
+  const handleSlotVisibility = (data) => {
     setShowAllLocations(!showAllLocations);
     if (showAllLocations) {
       getScheduleSlotsAllLocations(allLocationRecords);
@@ -176,21 +188,23 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
     }
   };
   const handleDelete = (prefID) => {
-    const queryParams = {
-      userId: employeeId,
-      locationId: selectedLocationId,
-      slotDate
+    const data = {
+      queryParams: {
+        userId: employeeId,
+        locationId: selectedLocationId,
+        slotDate: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT)
+      },
+      body: {
+        startTime,
+        endTime
+      }
     };
-    const body = {
-      startTime: startTime,
-      endTime: endTime
-    };
-    dispatch(deleteAvailability(queryParams, body))
+    dispatch(deleteAvailability(data))
       .then((resp) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].PREFERENCE.concat(
+            message: locales[language].AVAILABILITY.concat(
               " ",
               locales[language].DELETED,
               " ",
@@ -215,7 +229,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const eventStyleGetter = (event, start, end, isSelected) => {
     let backgroundColor = "#BAAAEC";
     let color = "#232429";
-    if (event.locationId !== selectedLocationId) {
+
+    if (event.locationId !== parseInt(selectedLocationId)) {
       backgroundColor = "#F0F0F0";
       color = "rgba(132, 133, 143, 0.8)";
     }
@@ -233,7 +248,6 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       style
     };
   };
-
   return (
     <>
       <Box
@@ -249,24 +263,31 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             justifyContent: "space-between"
           }}
         >
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429", marginRight: "8px" }}>
+          <Typography
+            sx={{
+              fontWeight: "400",
+              fontSize: "12px",
+              color: (theme) => "black", //theme.palette.header.main,
+              marginRight: "8px"
+            }}
+          >
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
-            Current Location
+            {locales[language].CURRENT_LOCATION}
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: "#232429" }}>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => "black" }}>
             {" "}
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
-            Different Location
+            {locales[language].DIFFERENT_LOCATION}
           </Typography>
         </Box>
         <Button
           type="submit"
           sx={{
-            bgackgroundColor: "#F5F6FA",
+            backgroundColor: (theme) => theme.palette.background.backgroundFilter,
             padding: "8px 28px",
             textTransform: "capitalize",
             border: 1,
-            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : "#CCC"), // change all location button color on toggle
+            borderColor: (theme) => (showAllLocations ? theme.palette.button.main : theme.palette.chip.main), // change all location button color on toggle
             color: (theme) => theme.palette.button.main
           }}
           onClick={() => handleSlotVisibility(allLocationRecords)}
@@ -306,7 +327,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => "black" // theme.palette.header.main
+          }}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
@@ -316,7 +343,13 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <Button
-          sx={{ p: 2, textTransform: "capitalize", fontWeight: "600", fontSize: "11px", color: "#232429" }}
+          sx={{
+            p: 2,
+            textTransform: "capitalize",
+            fontWeight: "600",
+            fontSize: "11px",
+            color: (theme) => "black" //theme.palette.header.main
+          }}
           onClick={() => handleDialogDeleteOpen()}
         >
           <img src={DeleteAction} style={{ marginRight: "8px" }} />
@@ -335,6 +368,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
+        workingHoursId={workingHoursId}
         employeeId={employeeId}
         slotStartTime={startTime}
         slotEndTime={endTime}

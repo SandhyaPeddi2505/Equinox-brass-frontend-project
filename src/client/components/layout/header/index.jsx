@@ -130,8 +130,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
             <br></br>
 
-            <Box>
-              <img src={LocationPin} style={{ height: "14px", width: "12px", marginRight: "8px" }} />
+            <Box sx={{ mt: 1 }}>
+              <img
+                src={LocationPin}
+                style={{ height: "18px", width: "14px", marginRight: "8px", verticalAlign: "middle" }}
+              />
               <Typography
                 variant="body2"
                 sx={{ color: (theme) => theme.palette.secondary.main, fontWeight: "400", fontSize: "15px" }}
@@ -139,7 +142,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               >
                 Dallas Market Place
               </Typography>
-              <IconButton edge="start" sx={{ ml: 1, p: 0, color: "#ACACAC" }}>
+              <IconButton edge="start" sx={{ marginLeft: "4px", p: 0, color: "#ACACAC" }}>
                 <KeyboardArrowDownOutlinedIcon />
               </IconButton>
             </Box>
@@ -192,24 +195,53 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
 
         <Box component="div">
           {headerBtnAttr && (
-            <Button
-              disableElevation
-              type="submit"
-              variant="contained"
-              size="large"
-              onClick={headerBtnAttr?.onClickMethod}
-              sx={{
-                padding: "8px 28px",
-                textTransform: "capitalize",
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                display: headerBtnAttr?.isVisible ? "block" : "none",
-                marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                marginRight: { lg: "0", md: "4px", sm: "4px" }
-              }}
-            >
-              + {headerBtnAttr?.title}
-            </Button>
+            <>
+              <Button
+                disableElevation
+                type="submit"
+                variant="contained"
+                size="large"
+                onClick={headerBtnAttr?.onClickMethod}
+                id={headerBtnAttr?.id}
+                aria-controls={headerBtnAttr?.ariaControls}
+                aria-haspopup={headerBtnAttr?.ariaHaspopup}
+                aria-expanded={headerBtnAttr?.ariaExpanded}
+                sx={{
+                  padding: "8px 28px",
+                  textTransform: "capitalize",
+                  bgcolor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.contrastText,
+                  display: headerBtnAttr?.isVisible ? "block" : "none",
+                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                  marginRight: { lg: "0", md: "4px", sm: "4px" }
+                }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+              {headerBtnAttr.showMenu && (
+                <Menu
+                  id="basic-menu"
+                  anchorEl={headerBtnAttr.anchorEl}
+                  open={headerBtnAttr.open}
+                  onClose={headerBtnAttr.handleClose}
+                  MenuListProps={{
+                    "aria-labelledby": "basic-button"
+                  }}
+                >
+                  {headerBtnAttr.options?.map((option) => (
+                    <MenuItem
+                      key={option.id}
+                      onClick={() => {
+                        headerBtnAttr.menuItemClick(option);
+                      }}
+                    >
+                      {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              )}
+            </>
           )}
         </Box>
       </Toolbar>

@@ -11,23 +11,21 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
 
 function ServiceGroup(props) {
-  const { serviceData, getSelectedGroupId, setRefreshServiceGroup, demo, getSelectedGroupName, setSelectedGroupId, selectedGroupId } = props;
+  const {
+    serviceData,
+    getSelectedGroupId,
+    setRefreshServiceGroup,
+    getSelectedGroupName,
+    setSelectedGroupId,
+    selectedGroupId
+  } = props;
   const [open, setOpen] = useState(false);
   const [editDialogOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState({});
-  const [name, setGrpName] = useState({});
 
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const count = serviceData?.length;
-
-  const getName = (n) => {
-    serviceData.map((data) => {
-      if (data.serviceGroupName === n) {
-        setGrpName(data);
-      }
-    });
-  };
 
   useEffect(() => {
     setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
@@ -35,7 +33,7 @@ function ServiceGroup(props) {
 
   useEffect(() => {
     !selectedGroupId && setSelectedGroupId(get(serviceData[0], "serviceGroupId"));
-  }, [selectedGroupId])
+  }, [selectedGroupId]);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -45,8 +43,6 @@ function ServiceGroup(props) {
     getSelectedGroupName(grpName);
     getSelectedGroupId(id);
     setSelectedGroupId(id);
-    getName(grpName);
-    demo(id);
   };
 
   const openEditDialog = (service) => {

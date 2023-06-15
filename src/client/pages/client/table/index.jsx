@@ -1,22 +1,23 @@
 import * as React from "react";
-
-import Box from "@mui/material/Box";
+import {
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Collapse,
+  TablePagination,
+  IconButton
+} from "@mui/material";
 import ClientStyles from "../ClientStyleConstants";
-import Collapse from "@mui/material/Collapse";
 import DataDetailsComponent from "../components/dataDetailsComponent";
-import IconButton from "@mui/material/IconButton";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -31,8 +32,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}
             </>
           ) : (
             "--"
@@ -41,8 +41,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.validTill ? (
             <>
-              {moment(row.dateAndTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-              {moment(row.dateAndTime).format(TIME_FORMAT.TIME)}
+              {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}
             </>
           ) : (
             "--"
@@ -94,6 +93,17 @@ Row.propTypes = {
 
 export default function ClientDataTable(props) {
   const { cell, servicepackage } = props;
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
   return (
     <Box>
       <TableContainer>
@@ -110,12 +120,19 @@ export default function ClientDataTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {servicepackage?.map((row, index) => (
-              <Row key={index} row={row} />
-            ))}
+            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => <Row key={index} row={row} />)}
           </TableBody>
         </Table>
       </TableContainer>
+      <TablePagination
+        rowsPerPageOptions={[5, 10, 25, 50, 75, 100]}
+        component="div"
+        count={servicepackage?.length}
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+      />
     </Box>
   );
 }

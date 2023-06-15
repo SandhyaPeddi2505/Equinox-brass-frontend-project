@@ -1,19 +1,7 @@
-import {
-  Autocomplete,
-  Box,
-  Button,
-  FormControl,
-  InputAdornment,
-  Radio,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TextField,
-  Typography
-} from "@mui/material";
+import { Box, InputAdornment, Radio, RadioGroup, Tab, Tabs, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { find as _find, findIndex as _findIndex } from "lodash";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 import Checkbox from "@mui/material/Checkbox";
 import ClientStyles from "../ClientStyleConstants";
@@ -32,7 +20,6 @@ const SelectPractitionerPreference = ({
   formEditMode,
   preferredData
 }) => {
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
@@ -94,13 +81,18 @@ const SelectPractitionerPreference = ({
 
   const [currentGroupData, setCurrentGroupData] = useState();
 
+  useEffect(() => {
+    return () => {
+      setCurrentGroupData(null)
+    }
+  }, [])
+  
+
   const handleSetCurrentGroupData = (groupID) => {
     const cgd = _find(groupwisePractitioners, { id: groupID });
     setCurrentGroupData(cgd);
     setCurrentGroupID(groupID);
   };
-
-  useEffect(() => {}, [currentGroupData]);
 
   const [currentGroupID, setCurrentGroupID] = useState();
   // ACCORDING CURRENT GROUP ID, GET/SET GROUPWISE PRACT DATA
@@ -134,8 +126,9 @@ const SelectPractitionerPreference = ({
       }
     } else {
       const currIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
-      selectedPractitioner[currIndex].practitionerID = null;
-      setSelectedPractitioner((selPract) => selPract.map((sp, i) => {}));
+      const newSelectedPractitioner = [...selectedPractitioner];
+      newSelectedPractitioner[currIndex].practitionerID = null;
+      setSelectedPractitioner(newSelectedPractitioner);
     }
   };
 
