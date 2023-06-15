@@ -325,5 +325,6 @@
   "NOTE_TITLE":"Note Title is Required",
   "NOTE_ENTER":"Please enter note title",
   "NOTE_DESC":"Note description is required",
-  "NOTES_TITLE":"Note Title"
+  "NOTES_TITLE":"Note Title",
+  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User"
 }
