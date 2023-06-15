@@ -120,7 +120,7 @@ const Notes = (props) => {
       description: editDescreption || selectedList.description
     };
     setSelectedList(updatedArray);
-    editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : '';
+    editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
     const notesArray = _.map(allNotes, (noteDetails) => {
       if (noteDetails.id === selectedList.id) {
         return {
@@ -133,32 +133,33 @@ const Notes = (props) => {
       }
       return noteDetails;
     });
-    editNoteTitle.length && editDescreption.length ?
-      dispatch(UpdateNote(updateNotes))
-        .unwrap()
-        .then((resp) => {
-          handleClose();
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: locales[language].NOTE_ADDED_SUCCESS,
-              type: "success"
-            })
-          );
-          setAllNotes(notesArray)
-          setEditClick(false)
-          setAddNoteTitle("");
-          dispatch(fetchAllnotes(clientId));
-        })
-        .catch((err) => {
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        }) : ''
+    editNoteTitle.length && editDescreption.length
+      ? dispatch(UpdateNote(updateNotes))
+          .unwrap()
+          .then((resp) => {
+            handleClose();
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: locales[language].NOTE_ADDED_SUCCESS,
+                type: "success"
+              })
+            );
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            dispatch(fetchAllnotes(clientId));
+          })
+          .catch((err) => {
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
+      : "";
   };
 
   const onEditCancleHandler = () => {
@@ -455,31 +456,33 @@ const Notes = (props) => {
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid item lg={6}>
-                  <Controller
-                    name="note"
-                    control={control}
-                    rules={{
-                      required: locales[language].NOTE_TITLE
-                    }}
-                    render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <TextField
-                        label={"Note Title"}
-                        variant="outlined"
-                        fullWidth
-                        margin="normal"
-                        error={!!errors.note}
-                        value={value}
-                        helperText={errors.note ? errors.note.message : null}
-                        placeholder={locales[language].NOTE_ENTER}
-                        onChange={(e) => {
-                          onChange(e);
-                          handleAddNoteChanger(e);
-                        }}
-                        sx={ClientStyles().dialogTextField}
-                      />
-                    )}
-                  />
+                <Grid container>
+                  <Grid item lg={12}>
+                    <Controller
+                      name="note"
+                      control={control}
+                      rules={{
+                        required: locales[language].NOTE_TITLE
+                      }}
+                      render={({ field: { onChange, value }, fieldState: { error } }) => (
+                        <TextField
+                          label={"Note Title"}
+                          variant="outlined"
+                          fullWidth
+                          margin="normal"
+                          error={!!errors.note}
+                          value={value}
+                          helperText={errors.note ? errors.note.message : null}
+                          placeholder={locales[language].NOTE_ENTER}
+                          onChange={(e) => {
+                            onChange(e);
+                            handleAddNoteChanger(e);
+                          }}
+                          sx={ClientStyles().dialogTextField}
+                        />
+                      )}
+                    />
+                  </Grid>
                 </Grid>
                 <Controller
                   name="editorContent"
@@ -490,14 +493,18 @@ const Notes = (props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <>
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
-                      {listenEditor ? error?.message : ""}
+                      <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                     </>
                   )}
                 />
-                <Button type="submit" onClick={() => onAddHandler()}>
-                  Add Note
-                </Button>
-                <Button onClick={() => onAddCancleHandler()}>Cancle</Button>
+                <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
+                  <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
+                    Cancel
+                  </Button>
+                  <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
+                    Add Note
+                  </Button>
+                </Box>
               </form>
             </Box>
           ) : (
@@ -514,17 +521,21 @@ const Notes = (props) => {
                       handleNoteChanger(e);
                     }}
                   />
-                  <Box>  {editNoteTitle.length ? '' : 'Note Title is required'}</Box>
+                  <Box sx={ClientStyles().errorMessage}> {editNoteTitle.length ? "" : "Note Title is required"}</Box>
                   <JEditor
                     value={selectedList.description}
                     onChange={(e) => onEditorChange(e)}
                     sx={{ height: "100vh" }}
                   ></JEditor>
-                  <Box>  {editDescreption.length ? '' : 'Note Descreption is required'}</Box>
-                  <Button type="submit" onClick={() => onEditSaveHandler()}>
-                    Save
-                  </Button>
-                  <Button onClick={() => onEditCancleHandler()}>Cancle</Button>
+                  <Box> {editDescreption.length ? "" : "Note Descreption is required"}</Box>
+                  <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
+                    <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
+                      Cancel
+                    </Button>
+                    <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
+                      Save
+                    </Button>
+                  </Box>
                 </>
               ) : notesList?.length ? (
                 <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>

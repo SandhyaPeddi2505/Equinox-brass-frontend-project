@@ -588,6 +588,28 @@ const ClientStyles = () => {
       bgcolor: (theme) => theme.palette.button.main
     }
   };
+  const addNotesButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    marginBottom: "24px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const canceNotesButton = {
+    marginRight: "8px",
+    border: 1,
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    padding: "8px 28px",
+    marginBottom: "24px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
   const notesBorder = {
     borderBottom: "1px solid #EDEDED",
     width: "100%",
@@ -629,7 +651,20 @@ const ClientStyles = () => {
     fontSize: "14px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const deleteAreYouSureMesg = { marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" };
+  const areYouSureText = {
+    marginBottom: "16px",
+    fontWeight: "600",
+    fontSize: "19px",
+    marginTop: " 20px",
+    color: "#232429"
+  };
+  const deleteAreYouSureMesg = {
+    marginBottom: "16px",
+    fontWeight: "500",
+    fontSize: "14px",
+    marginTop: " 20px",
+    color: "#737485"
+  };
   const deleteYouwantToMesg = { marginBottom: "16px", fontWeight: "200", marginTop: " 20px", color: "#242424" };
   const deletetitletyle = { fontWeight: "bold", display: "inline-block", marginLeft: "5px" };
   const DeleteDialogYesClickBtn = {
@@ -730,6 +765,9 @@ const ClientStyles = () => {
     userHeaderBoxContentEdit,
     addNotesTitle,
     addNotesDesc,
+    addNotesButton,
+    canceNotesButton,
+    areYouSureText,
     notesDialogBox,
     checkBoxStyle,
     activeServiceGroup,
