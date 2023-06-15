@@ -51,6 +51,10 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
     }
   };
 
+  if (IsHidden) {
+    return null;
+  }
+
   const drawer = () => {
     return (
       <>
