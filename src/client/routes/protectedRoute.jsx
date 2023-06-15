@@ -14,7 +14,9 @@ const ProtectedRoute = (props) => {
   const isAuthenticated = useIsAuthenticated();
   const { inProgress, accounts } = useMsal();
   const navigations = useSelector((state) => state.navigationMenus?.routes);
-  const hasPermission = navigations?.includes(window.location.pathname);
+  const hasPermission = navigations?.some((nav) => {
+    if (window.location.pathname.includes(nav)) return nav;
+  });
   useEffect(() => {
     if (inProgress === InteractionStatus.None && !isAuthenticated) {
       setTimeout(() => {
@@ -29,7 +31,8 @@ const ProtectedRoute = (props) => {
     }
   }, [isAuthenticated, navigate, inProgress, accounts, navigations]);
 
-  return <PermissionProvider>{navigations.length > 0 && <Outlet />}</PermissionProvider>;
+  return <PermissionProvider>{navigations.length > 0 && hasPermission && <Outlet />}</PermissionProvider>;
+
 };
 
 export default ProtectedRoute;
