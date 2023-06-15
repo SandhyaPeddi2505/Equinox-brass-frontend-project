@@ -74,20 +74,16 @@ module.exports = {
   ],
   TaxGroup: [
     {
-      id: 1,
-      name: "CA Tax"
+      id: 1, name: "CA Tax"
     },
     {
-      id: 2,
-      name: "DC TAX"
+      id: 2, name: "DC TAX"
     },
     {
-      id: 3,
-      name: "No Tax"
+      id: 3, name: "No Tax"
     },
     {
-      id: 4,
-      name: "NY Sales Tax"
+      id: 4, name: "NY Sales Tax"
     }
   ],
   sampleCrudRoutes: {
