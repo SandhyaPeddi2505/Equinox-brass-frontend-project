@@ -13,10 +13,9 @@ import {
   TextField
 } from "@mui/material";
 import React, { lazy, useState, useEffect } from "react";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import ClientStyles from "../ClientStyleConstants";
-import { KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
+import {Tune } from "@mui/icons-material";
 import JEditor from "@components/RichEditor/JEditor";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import moment from "moment";
@@ -26,7 +25,6 @@ import { locales } from "@translations";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes, CreateNote, DeleteNote, UpdateNote } from "@redux/slices/notesSlice";
 import { closeSnackBar } from "@redux/slices/global";
 import { Controller, useForm } from "react-hook-form";
-// import JoditEditorWithValidation from '@pages/client/richText/JoditEditorWithValidation';
 import JoditEditor from 'jodit-react';
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
@@ -43,8 +41,6 @@ const Notes = (props) => {
     register
   } = useForm();
 
-  // const { handleSubmit, register, errors, control, reset } = useForm();
-
   const dispatch = useDispatch();
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
   const createdBy = getCachedUser().username;
@@ -57,13 +53,12 @@ const Notes = (props) => {
   }, []);
 
   const [allNotes, setAllNotes] = useState(notesList);
-  const [selectedList, setSelectedList] = useState(notesList?.[0]);//---------
+  const [selectedList, setSelectedList] = useState(notesList?.[0]);// initial load
   const [editClick, setEditClick] = useState(false);
   const [editDescreption, setEditDescreption] = useState(selectedList?.description);
   const [addDescreption, setAddDescreption] = useState();
   const [editNoteTitle, setEditNoteTitle] = useState(selectedList?.note);
   const [addNoteTitle, setAddNoteTitle] = useState();
-  const [toggleNoteTitle, setToggleNoteTitle] = useState(false);
   const [optionSharingDialog, setOptionSharingDialog] = useState(false);
   const [anchor, setAnchor] = useState(false);
   const [newAnchor, setNewAnchor] = useState(false);
@@ -167,47 +162,6 @@ const Notes = (props) => {
       createdBy,
     }
     setAddNoteObj(addNotes)
-    // toggleNoteTitle ?
-    //   dispatch(CreateNote(addNotes))
-    //     .unwrap()
-    //     .then((resp) => {
-    //       dispatch(
-    //         closeSnackBar({
-    //           open: true,
-    //           message: "Notes added successfully",
-    //           type: "success"
-    //         })
-    //       );
-    //       setAddNoteTitle('');
-    //       setAddNewClientClick(false);
-    //       setEditClick(false);
-    //       dispatch(fetchAllnotes(clientId))
-    //       .unwrap()
-    //       .then((resp)=>{
-    //         allNotes? setAllNotes(allNotes=>[...allNotes,...resp.data]):setAllNotes(resp.data);
-    //         setSelectedList(resp.data[0]);
-    //       }).catch((err) => {
-    //         dispatch(
-    //           closeSnackBar({
-    //             open: true,
-    //             message: err.message,
-    //             type: "error"
-    //           })
-    //         );
-    //       })
-    //       setSelectedType("");
-    //       setAddDescreption('')
-    //     })
-    //     .catch((err) => {
-    //       dispatch(
-    //         closeSnackBar({
-    //           open: true,
-    //           message: err.message,
-    //           type: "error"
-    //         })
-    //       );
-    //     }) : " "
-
     addNoteTitle && cleanEditor ? setOptionSharingDialog(true) : setOptionSharingDialog(false)
     cleanEditor ? setListenEditor(false) : setListenEditor(true)
   };
@@ -223,7 +177,6 @@ const Notes = (props) => {
   }
   const handleDialogOpen = (e) => {
     setNewAnchor(e.currentTarget);
-    setToggleNoteTitle(false);
     reset();
   };
 
@@ -273,37 +226,6 @@ const Notes = (props) => {
     closeDeleteDialog()
   }
   const onDeleteHandler = (data) => {
-
-    // const removeList = notesList;
-    // const updatedDataDelete = _.filter(removeList, ({ id }) => id !== data.id)
-
-
-    // setAllNotes(updatedDataDelete);
-    // setSelectedList(updatedDataDelete[0]);
-
-    // dispatch(DeleteNote(data.id))
-    //   .unwrap()
-    //   .then((resp) => {
-    //     handleClose();
-    //     dispatch(
-    //       closeSnackBar({
-    //         open: true,
-    //         message: "Notes deleted successfully",
-    //         type: "success"
-    //       })
-    //     );
-    //     dispatch(fetchAllnotes(clientId));
-    //   })
-    //   .catch((err) => {
-    //     dispatch(
-    //       closeSnackBar({
-    //         open: true,
-    //         message: err.message,
-    //         type: "error"
-    //       })
-    //     );
-    //   });
-
     setDeletePopupOpen(true)
   }
   const handleNoteChanger = (e) => {
@@ -312,7 +234,6 @@ const Notes = (props) => {
   }
   const handleAddNoteChanger = (e) => {
     setAddNoteTitle(e.target.value);
-    setToggleNoteTitle(true);
   }
 
   //Filter handler
@@ -336,7 +257,6 @@ const Notes = (props) => {
     setAddNewClientClick(true)
     setSelectedType(data.id);
     setNewAnchor(false);
-    // setEditClick(false);
   }
 
   // ON FILTER BUTTON CLICK
@@ -346,7 +266,6 @@ const Notes = (props) => {
 
   const onSubmit = (data) => {
     reset();
-    console.log(data);
   };
   const SaveSharingWith = (data) => {
     handleDialogSharingDialog()
@@ -354,7 +273,6 @@ const Notes = (props) => {
     noteAdding.sharingWith = data
     setAddNoteObj(noteAdding)
 
-    console.log('noteAdding', noteAdding);
     dispatch(CreateNote(noteAdding))
       .unwrap()
       .then((resp) => {
@@ -374,7 +292,6 @@ const Notes = (props) => {
 
           .unwrap()
           .then((resp) => {
-            console.log('newUpdatedNotes', newUpdatedNotes);
             notesList?.length ? setAllNotes(resp.data)
               : setAllNotes(resp.data);
             setSelectedList(resp.data[0]);
@@ -480,7 +397,6 @@ const Notes = (props) => {
                     <Box>
 
                       <Typography sx={ClientStyles().notesListTitle} dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }} />
-                      {/* <Typography sx={ClientStyles().notesListTitle}>{data.note}</Typography> */}
                       <Typography sx={ClientStyles().notesTimeDate}>{moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I {moment(data.createdOn).format(TIME_FORMAT.TIME)} </Typography>
                     </Box>
                     {
@@ -495,7 +411,6 @@ const Notes = (props) => {
             ))}
           </Paper> : ''}
         </Grid>
-        {/* Text Editor */}
         <Grid item lg={8}>
           {
             addNewClientClick ?
@@ -566,7 +481,6 @@ const Notes = (props) => {
                       <Box> {moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
                         {moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
                       </Box>
-                      {/* <Typography dangerouslySetInnerHTML={{ __html: selectedList.note }} /> */}
                       <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                       <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
                     </Paper> : "Note data is not available"

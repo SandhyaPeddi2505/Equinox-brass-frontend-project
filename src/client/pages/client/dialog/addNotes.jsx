@@ -7,9 +7,8 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { Controller, useForm } from "react-hook-form";
 
-const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith}) => {
+const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith }) => {
   const onSubmit = (data) => {
-    // Handle form submission
     SaveSharingWith(data.sharingOptions);
     reset()
   }
@@ -20,7 +19,6 @@ const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith}) => {
     reset
   } = useForm();
 
-  console.log('sharingOptions', sharingOptions);
   const globalReducer = useSelector((state) => state.globalReducer);
 
   const { language } = globalReducer;
@@ -39,42 +37,6 @@ const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith}) => {
           </Box>
           <Divider sx={ClientStyles().notesDevider}></Divider>
           <Typography sx={ClientStyles().addNotesDesc}>{locales[language].ADD_NOTE_DESC}</Typography>
-          {/* <Box sx={{ marginLeft: "10px" }}>
-            <Radio
-              onChange={handleChange}
-              label="Everyone"
-              value="end"
-              name="radio-buttons"
-              sx={ClientStyles().radioButtonStyle}
-            />
-            <br />
-            <Radio
-              onChange={handleChange}
-              value="Selected Practitioner"
-              name="radio-buttons"
-              inputProps={{ "aria-label": "A" }}
-              label="Selected Practitioner"
-              sx={ClientStyles().radioButtonStyle}
-            />
-            <br />
-            <Radio
-              onChange={handleChange}
-              value="Preferred Practitioner"
-              name="radio-buttons"
-              inputProps={{ "aria-label": "A" }}
-              label="Preferred Practitioner"
-              sx={ClientStyles().radioButtonStyle}
-            />
-            <br />
-            <Radio
-              onChange={handleChange}
-              value="All Practitioner"
-              name="radio-buttons"
-              inputProps={{ "aria-label": "A" }}
-              label="All Practitioner"
-              sx={ClientStyles().radioButtonStyle}
-            />
-          </Box> */}
           <form onSubmit={handleSubmit(onSubmit)}>
 
             <Grid item xs={8} md={6}>
@@ -90,10 +52,6 @@ const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith}) => {
                         sharingOptions?.map((option) => (
                           <FormControlLabel value={option.id} control={<Radio />} label={option.sharingWith} />
                         ))}
-                      {/* <FormControlLabel value="Everyone" control={<Radio />} label="Everyone" />
-                      <FormControlLabel value="Selected Practitioner" control={<Radio />} label="Selected Practitioner" />
-                      <FormControlLabel value="Preferred Practitioner" control={<Radio />} label="Preferred Practitioner" />
-                      <FormControlLabel value="All Practitioner" control={<Radio />} label="All Practitioner" /> */}
                     </RadioGroup>
                     {error && <Box sx={ClientStyles().errorMessage}>This field is required.</Box>}
                   </>
@@ -101,7 +59,7 @@ const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith}) => {
               />
             </Grid>
             <br />
-            <Button autoFocus  sx={ClientStyles().notesSaveButton} type="submit">
+            <Button autoFocus sx={ClientStyles().notesSaveButton} type="submit">
               Save
             </Button>
           </form>

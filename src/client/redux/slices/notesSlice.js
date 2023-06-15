@@ -14,132 +14,17 @@ const initialState = {
 export const fetchSharingOptionsListing = createAsyncThunk("notesSlice/fetchSharingOptionsListing", () => {
   return apiCall({ url: NOTES.getSharingOption(), method: "GET" }).then((response) => {
     return response;
-    // return {
-    //   "status": "Success",
-    //   "data": [
-    //     {
-    //       "id": 1,
-    //       "sharingWith": "EveryOne"
-    //     },
-    //     {
-    //       "id": 2,
-    //       "sharingWith": "SelectedPractitioner"
-    //     },
-    //     {
-    //       "id": 3,
-    //       "sharingWith": "PreferredPractitioner"
-    //     },
-    //     {
-    //       "id": 4,
-    //       "sharingWith": "ALLPractitioner"
-    //     }
-    //   ],
-    //   "count": 4
-    // };
   });
 });
 
 export const fetchGetNoteType = createAsyncThunk("notesSlice/fetchGetNoteType", () => {
   return apiCall({ url: NOTES.getNoteType(), method: "GET" }).then((response) => {
     return response;
-    // return {
-    //   "status": "Success",
-    //   "data": [
-    //     {
-    //       "id": 2,
-    //       "noteTypeName": "GENERAL Notes",
-    //       "createdOn": "2023-05-15T11:45:44.121+00:00",
-    //       "modifiedOn": null,
-    //       "createdBy": "1",
-    //       "modifiedBy": null
-    //     },
-    //     {
-    //       "id": 1,
-    //       "noteTypeName": "SOAP Notes",
-    //       "createdOn": "2023-05-15T11:45:44.121+00:00",
-    //       "modifiedOn": null,
-    //       "createdBy": "1",
-    //       "modifiedBy": null
-    //     }
-    //   ],
-    //   "count": 2
-    // };
   });
 });
 export const fetchAllnotes = createAsyncThunk("notesSlice/fetchAllnotes", (client_id) => {
   return apiCall({ url: NOTES.getNotesByClientId(client_id), method: "GET" }).then((response) => {
     return response;
-    // return {
-    //   "status": "Success",
-    //   "data": [
-    //     {
-    //       "id": 1,
-    //       "note": "Medical Notes",
-    //       "description": "Medical Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
-    //       "sharingWith": 2,
-    //       "isActive": true,
-    //       "clientId": 1,
-    //       "type": 1,
-    //       "createdOn": "2023-06-11T07:45:44.121+00:00",
-    //       "modifiedOn": "2023-06-05T07:06:02.899+00:00",
-    //       "createdBy": "1",
-    //       "modifiedBy": "1"
-    //     },
-    //     {
-    //       "id": 2,
-    //       "note": "General Notes",
-    //       "description": "Simple General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
-    //       "sharingWith": 1,
-    //       "isActive": true,
-    //       "clientId": 1,
-    //       "type": 2,
-    //       "createdOn": "2023-06-22T07:08:39.725+00:00",
-    //       "modifiedOn": "2023-06-05T07:06:02.899+00:00",
-    //       "createdBy": "1",
-    //       "modifiedBy": "1"
-    //     },
-    //     {
-    //       "id": 3,
-    //       "note": "Client Notes",
-    //       "description": "Client Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
-    //       "sharingWith": 2,
-    //       "isActive": true,
-    //       "clientId": 1,
-    //       "type": 1,
-    //       "createdOn": "2023-05-18T07:45:44.121+00:00",
-    //       "modifiedOn": "2023-06-05T07:06:02.899+00:00",
-    //       "createdBy": "1",
-    //       "modifiedBy": "1"
-    //     },
-    //     {
-    //       "id": 4,
-    //       "note": "4th Notes",
-    //       "description": "4thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
-    //       "sharingWith": 1,
-    //       "isActive": true,
-    //       "clientId": 1,
-    //       "type": 2,
-    //       "createdOn": "2023-06-010T07:08:39.725+00:00",
-    //       "modifiedOn": "2023-06-05T07:06:02.899+00:00",
-    //       "createdBy": "1",
-    //       "modifiedBy": "1"
-    //     },
-    //     {
-    //       "id": 5,
-    //       "note": "5th Notes",
-    //       "description": "5thh General Note for creating the Note Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate",
-    //       "sharingWith": 1,
-    //       "isActive": true,
-    //       "clientId": 1,
-    //       "type": 2,
-    //       "createdOn": "2023-06-009T07:08:39.725+00:00",
-    //       "modifiedOn": "2023-06-05T07:06:02.899+00:00",
-    //       "createdBy": "1",
-    //       "modifiedBy": "1"
-    //     },
-    //   ],
-    //   "count": 1
-    // };
   });
 });
 
