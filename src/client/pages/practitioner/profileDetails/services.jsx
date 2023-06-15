@@ -7,9 +7,9 @@ import { successMessage } from "@config/app-config";
 import { updateServices } from "@redux/slices/technicianSlice";
 
 const PractitionerServices = (props) => {
-  const [isLoading, setIsLoading] = useState();
+  // const [isLoading, setIsLoading] = useState();
   const dispatch = useDispatch();
-  const { technicianDetails, selectedLocation, getTechniciansData } = props;
+  const { technicianDetails, selectedLocation, getTechniciansDatay, isLoading, setIsLoading } = props;
   const getSelectedIds = () => {
     const selectedLoc = technicianDetails?.locations?.filter((loc) => {
       if (String(loc.id) === String(selectedLocation)) {
@@ -60,7 +60,7 @@ const PractitionerServices = (props) => {
     dispatch(updateServices(finalPayload))
       .unwrap()
       .then((response) => {
-        getTechniciansData();
+        getTechniciansData(true);
         setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -71,7 +71,7 @@ const PractitionerServices = (props) => {
         );
       })
       .catch((err) => {
-        getTechniciansData();
+        getTechniciansData(true);
         setIsLoading(false);
         dispatch(
           showSnackBar({

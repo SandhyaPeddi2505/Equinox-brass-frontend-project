@@ -172,7 +172,8 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   return (
     <>
       {isLoading ? (
-        <CircularProgress color="inherit" size={16} />
+        // <CircularProgress color="inherit" size={16} />
+        <Backdrop open={isLoading} />
       ) : avaiablityList ? (
         <Table
           hiddenColumnData={{

@@ -26,7 +26,7 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoading, setIsLoading }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
@@ -46,6 +46,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [slotDate, setSlotDate] = useState("");
 
   useEffect(() => {
+    setIsLoading(true);
     return () => {
       dispatch(standardAvailabilityList({ employeeId }))
         .unwrap()
@@ -53,6 +54,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
           setAllLocationsRecords(resp);
           const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
           setevent(scheduledData);
+          setIsLoading(false);
         })
         .catch((err) => {
           dispatch(
@@ -62,6 +64,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
               type: "error"
             })
           );
+          setIsLoading(false);
         });
     };
   }, []);
@@ -234,7 +237,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
     };
   };
 
-  return (
+  return !isLoading ? (
     <>
       <Box
         sx={{
@@ -353,6 +356,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         </Box>
       </ConfirmDialog>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 
