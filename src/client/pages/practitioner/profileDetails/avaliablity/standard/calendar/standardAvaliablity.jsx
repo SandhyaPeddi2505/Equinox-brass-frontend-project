@@ -20,7 +20,7 @@ import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
-
+import Backdrop from "@components/loader";
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 

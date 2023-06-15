@@ -9,7 +9,7 @@ import { updateServices } from "@redux/slices/technicianSlice";
 const PractitionerServices = (props) => {
   // const [isLoading, setIsLoading] = useState();
   const dispatch = useDispatch();
-  const { technicianDetails, selectedLocation, getTechniciansDatay, isLoading, setIsLoading } = props;
+  const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading } = props;
   const getSelectedIds = () => {
     const selectedLoc = technicianDetails?.locations?.filter((loc) => {
       if (String(loc.id) === String(selectedLocation)) {
@@ -60,6 +60,7 @@ const PractitionerServices = (props) => {
     dispatch(updateServices(finalPayload))
       .unwrap()
       .then((response) => {
+        console.log("then");
         getTechniciansData(true);
         setIsLoading(false);
         dispatch(
