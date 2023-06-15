@@ -442,7 +442,6 @@ const AddNewClient = (props) => {
                         name="Zip"
                         control={control}
                         rules={{
-                          required: locales[language].ZIPREQUIRED,
                           maxLength: { value: 15, message: locales[language].MAXZIPPATTERN }
                         }}
                         defaultValue=""

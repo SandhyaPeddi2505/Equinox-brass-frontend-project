@@ -205,24 +205,30 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           </Box>
           <Box sx={{ display: { sm: "block", md: "block", lg: "none" } }}>
             {headerBtnAttr && (
-              <Button
-                disableElevation
-                type="submit"
-                variant="contained"
-                onClick={headerBtnAttr?.onClickMethod}
-                sx={{
-                  minWidth: "32px",
-                  padding: "4px",
-                  textTransform: "capitalize",
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  display: headerBtnAttr?.isVisible ? "block" : "none",
-                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                  marginRight: { lg: "0", md: "4px", sm: "4px" }
-                }}
-              >
-                +
-              </Button>
+              <>
+                <Button
+                  disableElevation
+                  type="submit"
+                  variant="contained"
+                  onClick={headerBtnAttr?.onClickMethod}
+                  id={headerBtnAttr?.id}
+                  aria-controls={headerBtnAttr?.ariaControls}
+                  aria-haspopup={headerBtnAttr?.ariaHaspopup}
+                  aria-expanded={headerBtnAttr?.ariaExpanded}
+                  sx={{
+                    minWidth: "32px",
+                    padding: "4px",
+                    textTransform: "capitalize",
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    display: headerBtnAttr?.isVisible ? "block" : "none",
+                    marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+                    marginRight: { lg: "0", md: "4px", sm: "4px" }
+                  }}
+                >
+                  +
+                </Button>
+              </>
             )}
           </Box>
           <Box sx={{ display: { sm: "none !important", md: "none", lg: "block !important" } }}>
@@ -232,6 +238,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 type="submit"
                 variant="contained"
                 onClick={headerBtnAttr?.onClickMethod}
+                id={headerBtnAttr?.id}
+                aria-controls={headerBtnAttr?.ariaControls}
+                aria-haspopup={headerBtnAttr?.ariaHaspopup}
+                aria-expanded={headerBtnAttr?.ariaExpanded}
                 sx={{
                   padding: { lg: "8px 28px", md: "4px 8px", sm: "4px 8px" },
                   textTransform: "capitalize",
@@ -244,6 +254,29 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               >
                 + {headerBtnAttr?.title}
               </Button>
+            )}
+            {headerBtnAttr?.showMenu && (
+              <Menu
+                id="basic-menu"
+                anchorEl={headerBtnAttr.anchorEl}
+                open={headerBtnAttr.open}
+                onClose={headerBtnAttr.handleClose}
+                MenuListProps={{
+                  "aria-labelledby": "basic-button"
+                }}
+              >
+                {headerBtnAttr.options?.map((option) => (
+                  <MenuItem
+                    key={option.id}
+                    onClick={() => {
+                      headerBtnAttr.menuItemClick(option);
+                    }}
+                  >
+                    {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Menu>
             )}
           </Box>
         </Box>

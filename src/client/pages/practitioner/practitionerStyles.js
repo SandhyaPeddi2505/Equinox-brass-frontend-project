@@ -129,6 +129,19 @@ export const styleData = {
       color: (theme) => theme.palette.header.titleColor
     }
   },
+  successDialogDoneButton: {
+    marginTop: "28px",
+    marginBottom: "28px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: "#232429"
+  },
+  dialogTypographyDateTime: {
+    marginBottom: "16px",
+    fontWeight: "600",
+    fontSize: "14px",
+    color: "#232429"
+  },
   paperForDateCalender: {
     bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
