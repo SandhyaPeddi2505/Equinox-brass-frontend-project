@@ -10,7 +10,7 @@ function personalDetails(props) {
   const { personalDetails, enableEdit } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  
+
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
@@ -27,7 +27,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].PHONE_NUMBER}
+              {locales[language].PHONE}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.phoneNo}
@@ -37,7 +37,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "16px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].ALTERNATE_PHONE}
+              {locales[language].ALTERNATE_PHONE_NO}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.alternatePhone}
@@ -67,7 +67,7 @@ function personalDetails(props) {
         <Grid item lg={3}>
           <Box sx={{ marginTop: "14px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].DOB}
+              {locales[language].BIRTH_DATE}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.birthDate ? moment(personalDetails?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}

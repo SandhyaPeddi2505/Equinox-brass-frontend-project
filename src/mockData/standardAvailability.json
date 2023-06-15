@@ -1,70 +1,121 @@
-[
-  {
-    "employeeId": 1,
-    "locationId": 1,
-    "locationName": "Dallas Market Place",
-    "availability": [
-      {
-        "date": "05-07-2023",
-        "day": "sunday",
-        "timeSlots": [
-          {
-            "start": "09:00",
-            "end": "10:00"
-          },
-          {
-            "start": "15:00",
-            "end": "17:00"
-          }
-        ]
-      },
-      {
-        "date": "05-09-2023",
-        "day": "tuesday",
-        "timeSlots": [
-          {
-            "start": "10:00",
-            "end": "16:00"
-          }
-        ]
-      },
-      {
-        "date": "05-11-2023",
-        "day": "thrusday",
-        "timeSlots": [
-          {
-            "start": "13:00",
-            "end": "14:00"
-          }
-        ]
-      }
+{
+    "successFlag": true,
+    "messages": null,
+    "empWorkingHours": [
+        {
+            "id": 32,
+            "employeeId": 1,
+            "locationId": 6,
+            "locationName": "anthem row",
+            "avalabilities": [
+                {
+                    "activeFromDate": "2023-05-08T04:00:00.000+00:00",
+                    "dayOfWeek": "MONDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "01:30",
+                            "endTime": "02:30"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "00:00",
+                            "endTime": "00:30"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-09T04:00:00.000+00:00",
+                    "dayOfWeek": "TUESDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "03:00",
+                            "endTime": "03:30"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "02:00",
+                            "endTime": "02:30"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-10T04:00:00.000+00:00",
+                    "dayOfWeek": "WEDNESDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "00:30",
+                            "endTime": "01:00"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "03:30",
+                            "endTime": "04:00"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "02:30",
+                            "endTime": "03:00"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-11T04:00:00.000+00:00",
+                    "dayOfWeek": "THURSDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "01:00",
+                            "endTime": "01:30"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "08:00",
+                            "endTime": "08:30"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-12T04:00:00.000+00:00",
+                    "dayOfWeek": "FRIDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "01:30",
+                            "endTime": "02:00"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-13T04:00:00.000+00:00",
+                    "dayOfWeek": "SATURDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "00:30",
+                            "endTime": "01:00"
+                        }
+                    ]
+                },
+                {
+                    "activeFromDate": "2023-05-07T04:00:00.000+00:00",
+                    "dayOfWeek": "SUNDAY",
+                    "timeSlots": [
+                        {
+                            "note": null,
+                            "startTime": "00:00",
+                            "endTime": "00:30"
+                        },
+                        {
+                            "note": null,
+                            "startTime": "05:00",
+                            "endTime": "05:30"
+                        }
+                    ]
+                }
+            ]
+        }
     ]
-  },
-  {
-    "employeeId": 1,
-    "locationId": 2,
-    "locationName": "Princeton",
-    "availability": [
-      {
-        "date": "05-08-2023",
-        "day": "monday",
-        "timeSlots": [
-          {
-            "start": "09:00",
-            "end": "12:00"
-          }
-        ]
-      },
-      {
-        "date": "05-10-2023",
-        "day": "thrusday",
-        "timeSlots": [
-          {
-            "start": "10:00",
-            "end": "11:30"
-          }
-        ]
-      }
-    ]
-  }
-]
+}

@@ -1,25 +1,25 @@
-import React, { useEffect, useState, useRef } from "react";
-import { Box, Chip, Paper, Typography, Tab, IconButton } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
+import { Box, Chip, IconButton, Paper, Tab, Typography } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
+import React, { useEffect, useRef, useState } from "react";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
+import { deleteServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import ConfirmDialog from "@components/dialog/confirmDialog";
+import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import DoneIcon from "@mui/icons-material/Done";
+import EditAction from "@assets/images/svg/editAction.svg";
+import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
 import ServiceProfile from "./ServiceProfile";
 import ServiceStyles from "../ServicesStyleConstants";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import DoneIcon from "@mui/icons-material/Done";
-import CloseIcon from "@mui/icons-material/Close";
-import { getServiceDetailsById, deleteServiceDetails } from "@redux/slices/serviceDetails";
-import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
-import { addServicesData, setCommonFormEditState } from "@redux/slices/services.slice";
-import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import Table from "@pages/services/table";
-import { showSnackBar } from "@redux/slices/global";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { locales } from "@translations";
-import { size } from "lodash";
-import EditAction from "@assets/images/svg/editAction.svg";
-import DeleteAction from "@assets/images/svg/deleteAction.svg";
-import ConfirmDialog from "@components/dialog/confirmDialog";
+import { showSnackBar } from "@redux/slices/global";
 
 const ServiceMeta = ({
   selectedService,
@@ -33,7 +33,7 @@ const ServiceMeta = ({
   const { language } = globalReducer;
   const [isOpen, setIsOpen] = useState(false);
   const formRef = useRef();
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState();
   const [editModeOn, setEditModeOn] = useState(false);
   // USED THIS STATE TO CHECK IF CURRENT GROUP HAS SERVICES DATA OR NOT
   const [hasServicesData, setHasServicesData] = useState();
@@ -41,7 +41,6 @@ const ServiceMeta = ({
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const serviceDetails = serviceDetailsData.data;
-
   const locationDetailsData = useSelector((state) => state.locationDefultReducer.LocationListing.data);
 
   useEffect(() => {
@@ -51,9 +50,12 @@ const ServiceMeta = ({
         if (!resp.payload) setHasServicesData(false);
         else setHasServicesData(true);
       });
+    } else {
+      setHasServicesData(false);
     }
     setEditModeOn(false);
-  }, [selectedService?.serviceId, selectedGroupId]);
+    setActiveTab(1);
+  }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -68,11 +70,6 @@ const ServiceMeta = ({
   };
 
   const saveAddOnsData = (addOnIds) => {
-    // IF NO ANY SERVICE SELECTED, SHOW ALERT
-    if (!size(addOnIds)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
     const data = {
       serviceType: "ADDON",
       eventTypeId: selectedService.serviceId,
@@ -98,6 +95,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -111,11 +110,6 @@ const ServiceMeta = ({
   };
 
   const saveCompleData = (compleIDs) => {
-    if (!size(compleIDs)) {
-      dispatch(showSnackBar({ open: true, message: locales[language].ATLEAST_ONE_SERVICE, type: "error" }));
-      return;
-    }
-
     const data = {
       serviceType: "REGULAR",
       eventTypeId: selectedService.serviceId,
@@ -143,6 +137,8 @@ const ServiceMeta = ({
             type: "success"
           })
         );
+        // THIS GLOBAL STATUS USED TO STOP LOADER IN GROUPWISECHKBOX
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
       })
       .catch((err) => {
         dispatch(
@@ -160,14 +156,21 @@ const ServiceMeta = ({
     dispatch(deleteServiceDetails(id))
       .unwrap()
       .then((resp) => {
+        setstatus(true);
+        dispatch(setServiceCurrentState({ state: "service.deleted", data: {} }));
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_DETAILS_DELETE,
+            message: locales[language].SERVICE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
-        setstatus(true);
+
         handleClickClose();
       })
       .catch((err) => {
@@ -319,7 +322,7 @@ const ServiceMeta = ({
         onSave={() => handleDelete(serviceDetails?.id)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].SERVICE)}?
         </Box>
       </ConfirmDialog>
     </>

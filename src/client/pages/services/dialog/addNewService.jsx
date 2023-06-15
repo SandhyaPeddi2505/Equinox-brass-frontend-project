@@ -8,6 +8,7 @@ import GroupwiseCheckbox from "./serviceListCheckBox/groupwiseCheckbox";
 import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
+import { find as _find } from "lodash";
 import { addServicesData } from "@redux/slices/services.slice";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getCachedUser } from "@config/msal-auth";
@@ -20,10 +21,13 @@ const AddNewServiceDialog = ({
   open,
   handleClose,
   serviceGroup,
+  selectedGroupId,
   setRefreshParent,
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
-  setNewRecordDetails
+  setNewRecordDetails,
+  isAddOn,
+  setIsAddOn
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -33,7 +37,29 @@ const AddNewServiceDialog = ({
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
   const [currentStep, setCurrentStep] = useState(1);
-  const [isAddOn, setIsAddOn] = useState(false);
+  const [groupId, setGroupId] = useState();
+  const [groupName, setGroupName] = useState("");
+
+  useEffect(() => {
+    setIsAddOn(isAddOn);
+    setSelectedAddOnsList([]);
+    setSelectedComplList([]);
+    setGroupName("");
+  }, []);
+
+  useEffect(() => {
+    if (selectedGroupId) {
+      setGroupId(selectedGroupId);
+      const selecttedGroup = _find(serviceGroup, { serviceGroupId: selectedGroupId });
+      setGroupName(selecttedGroup?.serviceGroupName);
+    }
+  }, [selectedGroupId]);
+
+  // WHEN ADD ON SERVICES CHECKBOX SELECTED, REMOVE ALL CURRENTLY SELECTED ADD/COMPL SERVICES IDS
+  useEffect(() => {
+    setSelectedAddOnsList([]);
+    setSelectedComplList([]);
+  }, [isAddOn]);
 
   useEffect(() => {
     setValue("addOnEventTypeIds", selectedAddOnsList);
@@ -57,7 +83,7 @@ const AddNewServiceDialog = ({
   } = useForm({
     defaultValues: {
       name: "",
-      serviceGroupId: "",
+      serviceGroupId: groupId,
       description: "",
       serviceType: false,
       basePrice: null,
@@ -104,17 +130,15 @@ const AddNewServiceDialog = ({
       minClient: 1,
       maxClient: 1,
       isPricingByLocation: true,
-      addOnEventTypeIds: data?.addOnEventTypeIds,
-      complementoryEventTypeIds: data?.complementoryEventTypeIds
+      addOnEventTypeIds: isAddOn ? [] : data?.addOnEventTypeIds,
+      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    const totalServiceTime =
-      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    if (totalServiceTime < 30) {
+    if (parseFloat(payLoad.duration) < 15) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: locales[language].DURATION_TIME,
           type: "error"
         })
       );
@@ -133,12 +157,14 @@ const AddNewServiceDialog = ({
         setRefreshParent(true);
         handleClose();
         setRecodeAddedSuccessfully(true);
+        setGroupId(0);
+        setGroupName("");
       })
       .catch((err) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err,
             type: "error"
           })
         );
@@ -158,12 +184,6 @@ const AddNewServiceDialog = ({
     dispatch(addServicesData(data));
   };
 
-  const saveCompleData = (data) => {
-    setValue("complementaryServices", data);
-    setSelectedComplList(data);
-    dispatch(addServicesData(data));
-  };
-
   const step_0 = {
     stepCount: 0,
     caption: locales[language].CREATE_SERVICE,
@@ -177,6 +197,8 @@ const AddNewServiceDialog = ({
           register={register}
           isAddOn={isAddOn}
           setIsAddOn={setIsAddOn}
+          groupId={groupId}
+          setGroupId={setGroupId}
         />
       </Box>
     )
@@ -226,11 +248,13 @@ const AddNewServiceDialog = ({
     stepCount: 3,
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "70vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}
           selectedComplList={selectedComplList}
+          isAddOn={isAddOn}
+          groupName={groupName}
         />
       </Box>
     )
@@ -270,7 +294,6 @@ const AddNewServiceDialog = ({
         loading={isLoading}
         maxWidth={ServiceStyles().dialogBoxMaxWidth}
         onClose={handleClose}
-        PaperProps={ServiceStyles().dialogBoxPaperProps}
         fullWidth
       >
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>

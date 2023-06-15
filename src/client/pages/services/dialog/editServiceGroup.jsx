@@ -64,7 +64,7 @@ export default function EditServiceGroupDialog(props) {
           })
         );
         dispatch(getServiceGroups());
-        setSelectedGroupId(0)
+        setSelectedGroupId(0);
         setRefreshServiceGroup((state) => !state);
         handleClickClose();
         handleClose();
@@ -168,11 +168,11 @@ export default function EditServiceGroupDialog(props) {
                 }}
               >
                 {locales[language].EDIT_SERVICE_GROUP}
-                <img src={DeleteAction} onClick={oepnDeleteDialog} style={{ marginLeft: "12px" }} />
+                <img src={DeleteAction} onClick={oepnDeleteDialog} style={{ marginLeft: "12px", cursor: "pointer" }} />
               </DialogTitle>
               <CloseIcon
                 onClick={handleClose}
-                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0" }}
+                sx={{ color: (theme) => theme.palette.secondary.main, margin: "16px 20px 16px 0", cursor: "pointer" }}
               ></CloseIcon>
             </Box>
             <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
@@ -233,7 +233,7 @@ export default function EditServiceGroupDialog(props) {
                       backgroundColor: "#fff",
                       fontWeight: "400",
                       fontSize: "12px",
-                      color: "#232429",
+                      color: (theme) => theme.palette.header.main,
                       paddingBottom: "10px"
                     }}
                   >
@@ -326,7 +326,7 @@ export default function EditServiceGroupDialog(props) {
         onSave={() => handleDelete(delID)}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
-          {locales[language].DELETE_RECORD}
+          {locales[language].DELETE_THIS.concat(" ", locales[language].SERVICE_GROUP)}?
         </Box>
       </ConfirmDialog>
     </>

@@ -198,7 +198,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       control={control}
                       rules={{
                         required: locales[language].LOCATIONREQ,
-                        minLength: { value: 3, message: locales[language].MINLOCATIONPATTERN },
+                        minLength: { value: 2, message: locales[language].MINLOCATIONPATTERN },
                         maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
                       }}
                       defaultValue=""
@@ -268,7 +268,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                       name="addressLine2"
                       control={control}
                       rules={{
-                        required: locales[language].ADDRESS2,
                         minLength: { value: 3, message: locales[language].MINADDRESS2PATTERN },
                         maxLength: { value: 50, message: locales[language].MAXADDRESS2PATTERN }
                       }}
@@ -280,8 +279,6 @@ const AddLocation = ({ isOpen, onClose }) => {
                           variant="outlined"
                           fullWidth
                           margin="normal"
-                          error={!!errors.addressLine2}
-                          helperText={errors.addressLine2 ? errors.addressLine2.message : null}
                           sx={{ mb: 2 }}
                         />
                       )}
@@ -383,7 +380,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       fullWidth
                       sx={{ mb: 2 }}
                       control={control}
-                      pattern={{ value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                      pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
                       helperText={errors.phone ? errors.phone.message : null}
                     />

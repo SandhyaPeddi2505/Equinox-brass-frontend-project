@@ -2,7 +2,6 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
 import { CLIENT } from "@config/api-config";
-import { ConstructionOutlined } from "@mui/icons-material";
 
 const initialState = {
   getPreferences: { loading: false, error: "", success: "", data: [] },
@@ -117,8 +116,8 @@ export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
   return apiCall({ url: CLIENT.groupwisePractitioners(), method: "GET", data }).then((re) => re);
 });
 
-export const getPreferences = createAsyncThunk("getPreferences", (data) => {
-  return apiCall({ url: CLIENT.preferences(), method: "GET", data }).then((re) => re);
+export const getPreferences = createAsyncThunk("getPreferences", (clientID) => {
+  return apiCall({ url: CLIENT.preferences(clientID), method: "GET" }).then((re) => re);
 });
 
 export const addPreference = createAsyncThunk("addPreference", (data) => {

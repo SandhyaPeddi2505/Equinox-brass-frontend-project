@@ -71,7 +71,6 @@ const ServiceProfile = ({
   }));
 
   const onSubmit = (obj) => {
-
     obj.id = selectedServiceId;
     obj.eventGroupId = groupId;
     obj.createdBy = getCachedUser().username;
@@ -141,9 +140,6 @@ const ServiceProfile = ({
                 setSelectedPricingByLoc(e.target.value);
               }}
             >
-              <MenuItem value={0}>
-                <em>None</em>
-              </MenuItem>
               {priceByLocData?.map((item, idx) => {
                 return (
                   <MenuItem key={idx} value={item?.id}>
@@ -170,16 +166,13 @@ const ServiceProfile = ({
         control={control}
         render={({ field: { onChange, value } }) => (
           <FormControl sx={{ width: "100%" }}>
-            <InputLabel>{locales[language].SERVICE_CODE}</InputLabel>
+            <InputLabel>{locales[language].SERVICE_TYPE}</InputLabel>
             <Select
               labelId="serviceGroupId-helper-label"
               value={eventServiceType}
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
             >
-              <MenuItem value={0}>
-                <em>None</em>
-              </MenuItem>
               {serviceTypeData?.map((item, idx) => {
                 return (
                   <MenuItem key={idx} value={item?.id}>
@@ -215,7 +208,6 @@ const ServiceProfile = ({
             <Grid md={8} p={0}>
               <Item>
                 <TextFieldInput
-                  isRequired
                   id="description"
                   label={locales[language].DESCRIPTION}
                   variant="outlined"
@@ -242,9 +234,6 @@ const ServiceProfile = ({
                           setGroupId(e.target.value);
                         }}
                       >
-                        <MenuItem value={0}>
-                          <em>None</em>
-                        </MenuItem>
                         {serviceGroupData?.map((item, idx) => {
                           return (
                             <MenuItem key={idx} value={item?.serviceGroupId}>
@@ -334,7 +323,6 @@ const ServiceProfile = ({
             <Grid xs={12} sm={12} md={12} p={0}>
               <Item>
                 <TextField
-                  isRequired
                   {...register("instructions")}
                   id="instructions"
                   label="Instructions"

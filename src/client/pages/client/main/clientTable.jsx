@@ -1,3 +1,4 @@
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { lazy, useEffect, useState } from "react";
@@ -5,7 +6,6 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
-import { ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 import ClientStyles from "../ClientStyleConstants";
 import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
@@ -31,6 +31,14 @@ const defaultProps = {
 const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const renderMemberStatus = (status) => {
+    if (status === MEMBERSHIP_TYPE.member)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>;
+    if (status === MEMBERSHIP_TYPE.nonMember)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>;
+  };
   const columnsData = [
     {
       field: "clientId",
@@ -86,24 +94,14 @@ const ClientTable = (props) => {
       flex: 1,
       align: "left",
       renderCell: (params) => {
-        return (
-          <Box>
-            {params.row.status === "Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>
-            ) : params.row.status === "Non Membered" ? (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>
-            ) : (
-              <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>
-            )}
-          </Box>
-        );
+        return <Box>{renderMemberStatus(params.row.status)}</Box>;
       }
     }
   ];
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
   const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-
+  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing?.data.count);
   const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
   const [paginationModelData, setPaginationModel] = useState({
     page: clientDetailsList?.currentPageNumber,
@@ -163,8 +161,8 @@ const ClientTable = (props) => {
 
   const clientTableList = () => {
     if (filteredList?.data?.length > 0) {
-      return filteredList.data;
-    } else if (searchedValue !== "" && filteredList?.data.length < 1) {
+      return filteredList?.data;
+    } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
       return [];
     } else {
       return clientDetailsList?.filteredClient || "";
@@ -296,7 +294,7 @@ const ClientTable = (props) => {
             columns={columnsData}
             // loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
-            rowCount={clientDetailsList?.totalNoOfElements} // total no of data //api
+            rowCount={clientDetailsListCount} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
             onPaginationModelChange={(model) => onPageChange(model)}
