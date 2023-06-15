@@ -327,7 +327,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         </Grid>
 
         <Box position="relative">
-          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
+          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3} height="100vh">
             {renderGroupwisecheckbox()}
           </Grid>
 
