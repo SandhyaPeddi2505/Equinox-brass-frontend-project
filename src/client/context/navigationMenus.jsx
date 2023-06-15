@@ -13,7 +13,7 @@ const PermissionProvider = (props) => {
   useEffect(() => {
     dispatch(getUserData())
       .then(({ payload }) => {
-        dispatch(fetchNavigationMenu());
+        dispatch(fetchNavigationMenu(70));
         return payload;
       })
       .catch(() => {
@@ -22,13 +22,6 @@ const PermissionProvider = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getPermissions, userDetails]);
 
-  // const hasPermission = (list, type = "Id") => {
-  //   return list.every((item) =>
-  //     permissions?.data?.some((per) => per[`permission${type === "Id" ? "Id" : "Name"}`] === item)
-  //   );
-  // };
-
-  // eslint-disable-next-line react/jsx-no-constructed-context-values
   const contextValue = { ...rest, navigations };
   return <PermissionContext.Provider value={contextValue}>{children}</PermissionContext.Provider>;
 };

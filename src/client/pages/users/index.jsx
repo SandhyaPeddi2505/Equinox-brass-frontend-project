@@ -305,6 +305,7 @@ const Users = () => {
     setIsEdit(!isEdit);
   };
   const searchValue = (event) => {
+    console.log(event);
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
     if (searchVal === "") {
@@ -312,12 +313,21 @@ const Users = () => {
       return;
     }
     const filterBySearch = userList.filter((item) => {
+      console.log(item.userLocationRoles);
       if (item.firstName.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
       } else if (item.lastName.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
       } else if (item.email.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
+      } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
+        let matchningItem = null;
+        item.userLocationRoles.filter((loc) => {
+          if (loc.locationName.toLowerCase().includes(searchVal.toLowerCase())) {
+            matchningItem = item;
+          }
+        });
+        if (matchningItem) return matchningItem;
       }
     });
     setFilteredList(filterBySearch);

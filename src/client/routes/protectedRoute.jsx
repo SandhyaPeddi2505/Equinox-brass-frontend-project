@@ -4,6 +4,7 @@ import { useNavigate, Outlet } from "react-router-dom";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
 import { InteractionStatus } from "@azure/msal-browser";
 import PermissionProvider from "../context/navigationMenus";
+import { useSelector } from "react-redux";
 // import route paths
 import { rootPath } from "./routePaths";
 
@@ -12,7 +13,8 @@ const ProtectedRoute = (props) => {
   const navigate = useNavigate();
   const isAuthenticated = useIsAuthenticated();
   const { inProgress, accounts } = useMsal();
-
+  const navigations = useSelector((state) => state.navigationMenus?.routes);
+  const hasPermission = navigations?.includes(window.location.pathname);
   useEffect(() => {
     if (inProgress === InteractionStatus.None && !isAuthenticated) {
       setTimeout(() => {
@@ -20,14 +22,14 @@ const ProtectedRoute = (props) => {
           return navigate(rootPath, { replace: true });
         }
       }, 500);
+    } else if (navigations.length > 0 && !hasPermission) {
+      setTimeout(() => {
+        return navigate("/home", { replace: true });
+      }, 500);
     }
-  }, [isAuthenticated, navigate, inProgress, accounts]);
+  }, [isAuthenticated, navigate, inProgress, accounts, navigations]);
 
-  return (
-    <PermissionProvider>
-      <Outlet />
-    </PermissionProvider>
-  );
+  return <PermissionProvider>{navigations.length > 0 && <Outlet />}</PermissionProvider>;
 };
 
 export default ProtectedRoute;

@@ -1,18 +1,21 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { FETCH_USER_PERMISSIONS } from "@config/api-config";
+import { NAVIGATIONS } from "@config/api-config";
+import { REDUX_KEYS } from "@config/app-config";
 import { apiCall } from "@config/http-config";
+import { getRoutes } from "../utility";
 import { mockPermissionsData } from "@redux/mockData/permissions-mock";
 
 const initialState = {
   loading: false,
   data: [],
   menus: {},
+  routes: [],
   error: ""
 };
 
 // PERMISSIONS REDUCER
 export const navigations = createSlice({
-  name: "navigationMenus",
+  name: REDUX_KEYS.NAVIGATIONS,
   initialState,
   extraReducers: (builder) => {
     builder.addCase(getUserData.pending, (state) => {
@@ -21,7 +24,6 @@ export const navigations = createSlice({
       state.error = "";
     });
     builder.addCase(getUserData.fulfilled, (state, action) => {
-      console.log(action);
       state.loading = false;
       state.data = action.payload;
       state.error = "";
@@ -34,135 +36,63 @@ export const navigations = createSlice({
     builder.addCase(fetchNavigationMenu.pending, (state) => {
       state.loading = true;
       state.menus = [];
+      state.routes = [];
       state.error = "";
     });
     builder.addCase(fetchNavigationMenu.fulfilled, (state, action) => {
-      console.log(action);
       state.loading = false;
       state.menus = action.payload;
+      state.routes = getRoutes(action.payload?.menu);
       state.error = "";
     });
     builder.addCase(fetchNavigationMenu.rejected, (state, action) => {
       state.loading = false;
       state.menus = {}; // LOADING MOCK DATA FOR NOW;
+      state.routes = [];
       state.error = action.error.message;
     });
   }
 });
 
-// GET USER PERMISSIONS BASED ON USER ID
 export const fetchNavigationMenu = createAsyncThunk("navigations", (userId) => {
-  // return apiCall({ url: FETCH_USER_PERMISSIONS(userId), method: "GET" }).then((response) => response);
-  return {
-    data: [
-      {
-        menu: [
-          {
-            id: 1,
-            name: "Dashboard",
-            route: "/home",
-            hasPermission: true,
-            submenu: []
-          },
-          {
-            id: 2,
-            name: "Scheduler",
-            route: "/home",
-            hasPermission: true,
-            submenu: []
-          },
-          {
-            id: 3,
-            name: "Services",
-            route: "/home",
-            hasPermission: true,
-            submenu: []
-          },
-          {
-            id: 4,
-            name: "Admin",
-            route: "/home",
-            hasPermission: true,
-            submenu: [
-              {
-                id: 1,
-                name: "Users",
-                route: "/users",
-                hasPermission: true
-              },
-              {
-                id: 2,
-                name: "Roles",
-                route: "/roles/main",
-                hasPermission: true
-              },
-              {
-                id: 7,
-                name: "Locations",
-                route: "/locations",
-                hasPermission: true
-              },
-              {
-                id: 8,
-                name: "Clients",
-                route: "/clients",
-                hasPermission: true
-              },
-              {
-                id: 9,
-                name: "Inventory",
-                route: "/home",
-                hasPermission: true
-              },
-              {
-                id: 10,
-                name: "Practitioner",
-                route: "/practitioner",
-                hasPermission: true
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  };
+  return apiCall({ url: NAVIGATIONS.getNavigations(userId), method: "GET" }).then((response) => response);
 });
 
 export const getUserData = createAsyncThunk("userDetails", (userId) => {
-  // return apiCall({ url: FETCH_USER_PERMISSIONS(userId), method: "GET" }).then((response) => response);
-  return {
-    messages: null,
+  return apiCall({ url: NAVIGATIONS.getUserDetails(), method: "GET" }).then((response) => response);
+  // return {
+  //   messages: null,
 
-    code: "Success 200 OK",
+  //   code: "Success 200 OK",
 
-    givenName: "Pilates",
+  //   givenName: "Pilates",
 
-    surname: "tuser1est",
+  //   surname: "tuser1est",
 
-    userPrincipalName: "Pilates.tuser1est@equinox.com",
+  //   userPrincipalName: "Pilates.tuser1est@equinox.com",
 
-    businessPhones: [],
+  //   businessPhones: [],
 
-    jobTitle: "Pilates, Senior",
+  //   jobTitle: "Pilates, Senior",
 
-    companyName: "103-EQ - 92nd Street",
+  //   companyName: "103-EQ - 92nd Street",
 
-    employeeId: "111111",
+  //   employeeId: "70",
 
-    mail: "Pilates.tuser1est@equinox.com",
+  //   mail: "Pilates.tuser1est@equinox.com",
 
-    mobilePhone: null,
+  //   mobilePhone: null,
 
-    officeLocation: "park Ave",
+  //   officeLocation: "park Ave",
 
-    preferredLanguage: null,
+  //   preferredLanguage: null,
 
-    id: "8e68dac8-2ed6-4ce4-917a-41cea45cfbaf",
+  //   id: "8e68dac8-2ed6-4ce4-917a-41cea45cfbaf",
 
-    displayName: "Pilatestuser1est",
+  //   displayName: "Pilatestuser1est",
 
-    adGroup: []
-  };
+  //   adGroup: []
+  // };
 });
 
 export default navigations.reducer;
