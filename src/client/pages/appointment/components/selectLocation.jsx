@@ -19,7 +19,8 @@ import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { locationsList } from "@redux/slices/locations.slice";
+import { masterAppointmentLocations } from "@redux/slices/master.slice";
+// import { masterLocations } from "@redux/slices/master.slice";
 
 const SelectLocation = ({
   locations,
@@ -33,6 +34,7 @@ const SelectLocation = ({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [locationData, setLocationData] = useState(null);
+  // const [allLoaction, setAllLocation] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
 
   useEffect(() => {
@@ -42,11 +44,17 @@ const SelectLocation = ({
   }, [formEditMode]);
 
   useEffect(() => {
-    dispatch(locationsList()).then((resp) => {
+    dispatch(masterAppointmentLocations()).then((resp) => {
       setLocationData(resp?.payload?.data);
     });
   }, []);
+  // useEffect(() => {
+  //   dispatch(masterLocations()).then((resp) => {
+  //     setAllLocation(resp?.payload?.data);
+  //   });
+  // }, []);
   console.log(locationData, "location data");
+  // console.log(allLoaction, "All location data");
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
@@ -83,17 +91,17 @@ const SelectLocation = ({
               defaultValue="female"
               name="radio-buttons-group"
             >
-              {locationData &&
+              {/* {locationData &&
                 locationData.map((item) => (
                   <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
                     <FormControlLabel
                       value={item.id}
                       control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.addressLine1}
+                      label={item.locationName}
                     />
-                    <Typography sx={AppointmentStyles().locationRadioInfo}>{item.notes}</Typography>
+                    <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
                   </Box>
-                ))}
+                ))} */}
             </RadioGroup>
           </FormControl>
           {/* <Divider sx={AppointmentStyles().dividerStyle} /> */}

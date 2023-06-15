@@ -65,6 +65,42 @@ export const masterSlice = createSlice({
       state.error = ""; // action.error.message;
       state.locationList = [];
     });
+    builder.addCase(masterAppointmentLocations.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locationList = [];
+    });
+    builder.addCase(masterAppointmentLocations.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
+      state.error = "";
+    });
+    builder.addCase(masterAppointmentLocations.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.locationList = [];
+    });
+    // builder.addCase(masterLocations.pending, (state) => {
+    //   state.loading = true;
+    //   state.error = "";
+    //   state.success = "";
+    //   state.locationList = [];
+    // });
+    // builder.addCase(masterLocations.fulfilled, (state, action) => {
+    //   state.loading = false;
+    //   state.success = action.payload.status;
+    //   state.locationList = action.payload.data;
+    //   state.error = "";
+    // });
+    // builder.addCase(masterLocations.rejected, (state, action) => {
+    //   state.loading = false;
+    //   state.success = { IsSuccess: true };
+    //   state.error = ""; // action.error.message;
+    //   state.locationList = [];
+    // });
   }
 });
 
@@ -78,6 +114,17 @@ export const masterLocationList = createAsyncThunk("masterLocationList", (data) 
     return response;
   });
 });
+
+export const masterAppointmentLocations = createAsyncThunk("masterAppointmentLocations", (data) => {
+  return apiCall({ url: MASTER.masterAppointmentLocations(), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
+// export const masterLocations = createAsyncThunk("masterLocations", (data) => {
+//   return apiCall({ url: MASTER.masterLocations(), method: "GET", data }).then((response) => {
+//     return response;
+//   });
+// });
 
 export const { registerUser, clearRegisterUser } = masterSlice.actions;
 
