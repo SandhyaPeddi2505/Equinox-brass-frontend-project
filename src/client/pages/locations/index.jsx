@@ -9,6 +9,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
 import { styleData } from "./locationsStyles";
+import Backdrop from "@components/loader";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -25,7 +26,15 @@ const Locations = () => {
   const listData = useSelector((store) => store[REDUX_KEYS.LOCATIONS]).data;
 
   useEffect(() => {
-    dispatch(locationsList());
+    setIsLoading(true);
+    dispatch(locationsList())
+      .unwrap()
+      .then((response) => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   // SETTING UP HEADER BUTTON
@@ -49,6 +58,7 @@ const Locations = () => {
   const [filteredList, setFilteredList] = useState(listData);
   const [searchedValue, setsearchedValue] = useState("");
   const [rowRecord, setRowRecord] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDialogCreateOpen = () => {
     setOpenAddLocation(!isOpenAddLocation);
@@ -168,6 +178,7 @@ const Locations = () => {
 
   // TO DELETE ROW DATA
   const deleteLocationRecord = (id) => {
+    setIsLoading(true);
     dispatch(deleteLocation(id))
       .unwrap()
       .then((resp) => {
@@ -180,6 +191,7 @@ const Locations = () => {
         );
         dispatch(locationsList());
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -190,10 +202,11 @@ const Locations = () => {
           })
         );
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false);
       });
   };
 
-  return (
+  return !isLoading ? (
     <>
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
@@ -232,6 +245,8 @@ const Locations = () => {
         </Box>
       </ConfirmDialog>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 
