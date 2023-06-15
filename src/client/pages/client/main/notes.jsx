@@ -286,7 +286,6 @@ const Notes = (props) => {
         setAddNoteTitle('');
         setAddNewClientClick(false);
         setEditClick(false);
-        let newUpdatedNotes = allNotes;
 
         dispatch(fetchAllnotes(clientId))
 
