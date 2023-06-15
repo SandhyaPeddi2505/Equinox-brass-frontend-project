@@ -2,7 +2,6 @@
 
 import * as paths from "./routePaths";
 
-import { CircularProgress } from "@mui/material";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import React, { Suspense, lazy } from "react";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
