@@ -100,30 +100,47 @@ const ClientTable = (props) => {
   ];
 
   const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
-  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing?.data.count);
-  const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
-  const [paginationModelData, setPaginationModel] = useState({
-    page: clientDetailsList?.currentPageNumber,
-    pageSize: clientDetailsList?.pageSize
-  }); // coming from API
-  const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
+  // const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
+  // const clientDetailsListCount = useSelector(
+  //   (state) => state.addNewClientReducer.clientListing?.data?.data?.totalNoOfElements
+  // );
+  // const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
+  const [clientList, setClientList] = useState([]);
+  // const [paginationModelData, setPaginationModel] = useState({
+  //   searchData: "*",
+  //   page: clientList?.data?.currentPageNumber || 0,
+  //   pageSize: clientList?.data?.pageSize || 10
+  // }); // coming from API
+  // const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
-  const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
+  const [totalRows, setTotalRows] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
+  const [page, setPage] = useState(0);
+
+  // const [clientListCount, setClientListCount] = useState(0);
 
   useEffect(() => {
+    fetchData();
+  }, [page, pageSize]);
+
+  const fetchData = () => {
     setIsLoading(true);
-    dispatch(fetchClientList())
+    const paginationModelData = {
+      searchData: "*",
+      page,
+      pageSize
+    };
+    setClientList([]);
+    console.log("initial paginationModelData ", paginationModelData);
+    dispatch(fetchSearchClientList(paginationModelData))
       .unwrap()
       .then((resp) => {
+        console.log("initial resp ", resp);
         setsearchedValue("");
-        setCurrentPage(resp.data.currentPageNumber);
-        setPaginationModel((prev) => ({
-          ...prev,
-          page: resp.data.currentPageNumber,
-          pageSize: resp.data.pageSize
-        }));
+        setClientList(resp.data.filteredClient);
+        console.log("resp.data.totalNoOfElements ", resp.data.totalNoOfElements);
+        setTotalRows(resp.data.totalNoOfElements);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -136,7 +153,31 @@ const ClientTable = (props) => {
         );
         setIsLoading(false);
       });
-  }, []);
+  };
+  // useEffect(() => {
+  //   setIsLoading(true);
+  //   console.log("initial paginationModelData ", paginationModelData);
+  //   dispatch(fetchSearchClientList(paginationModelData))
+  //     .unwrap()
+  //     .then((resp) => {
+  //       console.log("initial resp ", resp);
+  //       setsearchedValue("");
+
+  //       setClientListCount(resp.data.totalNoOfElements);
+  //       setClientList(resp.data.filteredClient);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((err) => {
+  //       dispatch(
+  //         closeSnackBar({
+  //           open: true,
+  //           message: err,
+  //           type: "error"
+  //         })
+  //       );
+  //       setIsLoading(false);
+  //     });
+  // }, []);
   const Toolbar = () => {
     return (
       <Box
@@ -159,15 +200,17 @@ const ClientTable = (props) => {
   };
   const dispatch = useDispatch();
 
-  const clientTableList = () => {
-    if (filteredList?.data?.length > 0) {
-      return filteredList?.data;
-    } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
-      return [];
-    } else {
-      return clientDetailsList?.filteredClient || "";
-    }
-  };
+  // const clientTableList = () => {
+  //   console.log("filteredList ", filteredList);
+  //   if (filteredList?.data?.length > 0) {
+  //     return filteredList?.data;
+  //   } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
+  //     return [];
+  //   } else {
+  //     console.log("clientDetailsList ", clientDetailsList);
+  //     return clientDetailsList?.filteredClient || "";
+  //   }
+  // };
 
   const handleRowClick = (row) => {
     navigate(`/client/details/${row.row.clientId}`);
@@ -175,101 +218,90 @@ const ClientTable = (props) => {
 
   const navigate = useNavigate();
 
-  const handlePaginationChange = (event, value) => {
-    const search = searchValue || "*";
-    const currentPage = value;
-    setCurrentPage(value);
-    setIsLoading(true);
-    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-  };
-
   const onPageChange = (model) => {
-    const paginationData = {
-      searchData: searchedValue || "*",
-      pageSize: model.pageSize,
-      currentPage: model.page
-    };
-
-    setCurrentPage(model.page);
-    setIsLoading(true);
-    setPaginationModel((prev) => ({
-      ...prev,
-      pageSize: model.pageSize, // total num of data
-      page: model.page // current page
-    }));
-
-    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-    setPageSize(model.pageSize);
+    // const paginationData = {
+    //   searchData: searchedValue || "*",
+    //   pageSize: model.pageSize,
+    //   page: model.page
+    // };
+    // console.log("model ", model);
+    // setCurrentPage(model.page);
+    // dispatch(fetchSearchClientList(paginationData)) // initial API Render
+    //   .unwrap()
+    //   .then((resp) => {
+    //     console.log("RESP", resp);
+    //     console.log("paginationData", paginationData);
+    //     // setFilteredList(resp.data.filteredClient);
+    //     setClientList(resp.data.filteredClient);
+    //     setClientListCount(resp.data.totalNoOfElements);
+    //     //setCurrentPage(resp.data.currentPageNumber);
+    //     setPaginationModel((prev) => ({
+    //       ...prev,
+    //       page: resp.data.currentPageNumber,
+    //       pageSize: resp.data.pageSize
+    //     }));
+    //     setIsLoading(false);
+    //   })
+    //   .catch((err) => {
+    //     dispatch(
+    //       closeSnackBar({
+    //         open: true,
+    //         message: err,
+    //         type: "error"
+    //       })
+    //     );
+    //     setIsLoading(false);
+    //   });
+  };
+  const handlePageChange = (params) => {
+    setPage(params.page);
   };
 
+  const handlePageSizeChange = (params) => {
+    console.log("params", params);
+    setPageSize(params.pageSize);
+    setPage(0);
+  };
   const searchValue = (event) => {
     const searchVal = event.target.value;
     setsearchedValue(event.target.value);
 
-    const paginationData = {
-      searchData: searchVal || "*",
-      pageSize: pageSize || 10,
-      currentPage
-    };
-    if (searchVal.length > 0) {
-      dispatch(fetchSearchClientList(paginationData))
-        .unwrap()
-        .then((resp) => {
-          setFilteredList(resp);
-        })
-        .catch((err) =>
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err,
-              type: "error"
-            })
-          )
-        );
-    } else {
-      dispatch(fetchClientList())
-        .unwrap()
-        .then((resp) => {
-          setFilteredList(resp);
-        })
-        .catch((err) =>
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err,
-              type: "error"
-            })
-          )
-        );
-    }
+    // const paginationData = {
+    //   searchData: searchVal || "*",
+    //   pageSize: pageSize || 10,
+    //   currentPage
+    // };
+    // if (searchVal.length > 0) {
+    //   dispatch(fetchSearchClientList(paginationData))
+    //     .unwrap()
+    //     .then((resp) => {
+    //       setFilteredList(resp);
+    //     })
+    //     .catch((err) =>
+    //       dispatch(
+    //         closeSnackBar({
+    //           open: true,
+    //           message: err,
+    //           type: "error"
+    //         })
+    //       )
+    //     );
+    // } else {
+    //   dispatch(fetchClientList())
+    //     .unwrap()
+    //     .then((resp) => {
+    //       setFilteredList(resp);
+    //     })
+    //     .catch((err) =>
+    //       dispatch(
+    //         closeSnackBar({
+    //           open: true,
+    //           message: err,
+    //           type: "error"
+    //         })
+    //       )
+    //     );
+    // }
   };
 
   return (
@@ -288,17 +320,22 @@ const ClientTable = (props) => {
         }}
       />
       <Box component="div" sx={{ height: 400, width: "100%" }}>
-        {clientDetailsList && (
+        {clientList && (
           <DataGrid
-            rows={clientTableList()}
+            rows={clientList}
             columns={columnsData}
             loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
-            rowCount={clientDetailsListCount} // total no of data //api
+            // rowCount={clientListCount} // total no of data //api
+            pagination
+            pageSize={pageSize}
+            rowCount={totalRows}
+            onPaginationModelChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
-            onPaginationModelChange={(model) => onPageChange(model)}
-            paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
+            // onPaginationModelChange={(model) => onPageChange(model)}
+            // paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
             autoHeight={autoHeight}
             initialState={{
               sorting: {
