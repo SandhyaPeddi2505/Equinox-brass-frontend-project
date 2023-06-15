@@ -25,7 +25,7 @@ import successIcon from "@assets/images/svg/success-tick-icon.svg";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import moment from "moment";
 
-const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, deleteNoteTypeId, action }) => {
+const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, typeId, action }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -39,9 +39,7 @@ const DeleteSuccess = ({ deletePopupSuccessOpen, closeDeleteSuccessDialog, delet
               {locales[language].SUCCESS}
             </Typography>
             <Typography sx={ClientStyles().DeleteSuccesNote}>
-              {`Your ${deleteNoteTypeId == 1 ? "Soap" : "General"} ${
-                locales[language].NOTES_DELETE
-              } deleted successfully!`}
+            {`Your ${typeId == 1 ? 'Soap' : 'General'} ${locales[language].NOTES_DELETE} ${action} successfully!`}
             </Typography>
             <Button onClick={closeDeleteSuccessDialog} sx={ClientStyles().deleteOkayBtn}>
               {locales[language].OKAY}
