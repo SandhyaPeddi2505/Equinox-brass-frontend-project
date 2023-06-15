@@ -1,16 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import {
-  Box,
-  FormControlLabel,
-  Chip,
-  Typography,
-  Checkbox,
-  IconButton,
-  TextField,
-  FilledInput,
-  InputAdornment
-} from "@mui/material";
+import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton, TextField, FilledInput } from "@mui/material";
 import PropTypes from "prop-types";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import InputLabel from "@mui/material/InputLabel";
