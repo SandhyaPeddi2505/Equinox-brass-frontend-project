@@ -51,18 +51,17 @@ const ClientStyles = () => {
   };
   const notesPaper = {
     backgroundColor,
-    height: "100%",
-    maxHeight: "100vh",
     overflowY: "auto",
-    padding: 0,
-    postition: "absolute"
+    postition: "absolute",
+    borderRadius: "8px",
+    minHeight: "436px",
+    height: "436px"
   };
   const notesListPaper = {
     backgroundColor,
     height: "100%",
-    maxHeight: "100vh",
     overflowY: "auto",
-
+    minHeight: "436px",
     postition: "absolute"
   };
 
@@ -84,6 +83,7 @@ const ClientStyles = () => {
     width: "100%",
     marginTop: "15px"
   };
+
   const errorMessage = {
     color: (theme) => theme.palette.error.main,
     fontWight: "400",
@@ -137,10 +137,9 @@ const ClientStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
-    padding: 0,
     display: "flex",
     justifyContent: "space-between",
-    padding: "0 28px",
+    padding: "0 16px 0 28px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -393,6 +392,16 @@ const ClientStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const orangeChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.warning.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
   const profileChipExpired = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.error.main,
@@ -405,9 +414,10 @@ const ClientStyles = () => {
   };
   const notesPaperDetails = {
     backgroundColor,
-    height: "100%",
-    maxHeight: "100vh",
+    height: "436px",
+    minHeight: "436px",
     overflowY: "auto",
+    borderRadius: "8px",
     padding: (theme) => theme.spacing(2, 2),
     postition: "absolute"
   };
@@ -419,7 +429,7 @@ const ClientStyles = () => {
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize",
-    marginRight: "8px"
+    marginRight: "24px"
   };
   const filterListBg = {
     backgroundColor: (theme) => theme.palette.button.backgroundFilterList
@@ -437,14 +447,14 @@ const ClientStyles = () => {
   };
   const tuneIcon = { color: (theme) => theme.palette.button.main };
   const blueChip = {
-    backgroundColor: (theme) => theme.palette.error.contrastText,
+    backgroundColor: "transparent",
     color: "#6391FC",
     border: 1,
     borderColor: "#6391FC",
     height: "90%",
     fontWeight: "600",
     fontSize: "10px",
-    p: 0.3
+    p: "2px 12px"
   };
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
@@ -580,7 +590,11 @@ const ClientStyles = () => {
   };
   const notesBorder = {
     borderBottom: "1px solid #EDEDED",
-    width: "100%"
+    width: "100%",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#232429",
+    paddingBottom: "10px"
   };
   const deleteOkayBtn = {
     width: "150px",
@@ -618,23 +632,33 @@ const ClientStyles = () => {
   const deleteAreYouSureMesg = { marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" };
   const deleteYouwantToMesg = { marginBottom: "16px", fontWeight: "200", marginTop: " 20px", color: "#242424" };
   const deletetitletyle = { fontWeight: "bold", display: "inline-block", marginLeft: "5px" };
-  const DeleteDialogYesClickBtn = {  width: "150px",
-  bgcolor: (theme) => theme.palette.button.main,
-  color: (theme) => theme.palette.button.contrastText,
-  textTransform: "capitalize",
-  "&:hover": {
+  const DeleteDialogYesClickBtn = {
+    width: "150px",
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    textTransform: "capitalize",
+    "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
-  } }
-  const DeleteSuccesNote = { marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
+    }
+  };
+  const DeleteSuccesNote = {
+    marginBottom: "16px",
+    marginTop: " 20px",
+    fontWeight: "600",
 
-  fontSize: "14px",
+    fontSize: "14px",
 
-  color: "#84858F" }
-  const DeleteSuccesOkayNote = {marginBottom: "16px", marginTop: " 20px", fontWeight: "600",
+    color: "#84858F"
+  };
+  const DeleteSuccesOkayNote = {
+    marginBottom: "16px",
+    marginTop: " 20px",
+    fontWeight: "600",
 
-  fontSize: "19px",
+    fontSize: "19px",
 
-  color: "#232429" }
+    color: "#232429"
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -670,6 +694,7 @@ const ClientStyles = () => {
     notesPaper,
     parentBoxMeta,
     memberChip,
+    orangeChip,
     userHeaderBoxContent,
     profileImageStyle,
     userHeaderContent,
