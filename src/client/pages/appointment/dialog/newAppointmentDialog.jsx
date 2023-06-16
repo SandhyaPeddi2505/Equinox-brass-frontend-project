@@ -1,8 +1,5 @@
 import "../index.scss";
-
 import React, { useRef, useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-
 import { Dialog } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
@@ -11,21 +8,24 @@ import SelectPractitioner from "../components/selectPractitioner";
 import SelectServices from "../components/selectServices";
 import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
-import { locales } from "@translations";
-import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
 
-const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
+const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
   const [currentStep, setCurrentStep] = useState(1);
-  const [isLoading, setLoading] = useState(false);
-  const globalReducer = useSelector((state) => state.globalReducer);
+  const [selectedStates, setSelectedStates] = useState({});
+  /*-----customer tab utils-----*/
   const [customerId, setCustomerId] = useState(null);
   const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
   const [isShowBackButton, setIsShowBackButton] = useState(false);
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  /*-----services tab utils-----*/
+  const [selectedGroupId, setSelectedGroupId] = useState();
+  const [serviceSelection, setServiceSelection] = useState([]);
+  const [servicePackageSelection, setServicePackageSelection] = useState([]);
+  const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
 
   const {
     register,
@@ -53,7 +53,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
       instructions: "",
       locationDefault: null,
       addOns: null,
-      complementaryServices: null
+      complementaryServices: null,
+      customerName: ""
     }
   });
 
@@ -95,12 +96,36 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     {
       stepCount: 1,
       caption: "Select Location",
-      renderComponent: <SelectLocation />
+      renderComponent: (
+        <SelectLocation
+          selectedCustomer={selectedCustomer}
+          setSelectedStates={setSelectedStates}
+          selectedStates={selectedStates}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+        />
+      )
     },
     {
       stepCount: 2,
       caption: "Select Services",
-      renderComponent: <SelectServices />
+      renderComponent: (
+        <SelectServices
+          defaultServiceGroup={defaultServiceGroup}
+          clientId={customerId}
+          selectUserApproach={selectUserApproach}
+          selectedGroupId={selectedGroupId}
+          setSelectedGroupId={setSelectedGroupId}
+          setServiceSelection={setServiceSelection}
+          serviceSelection={serviceSelection}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          setServicePackageSelection={setServicePackageSelection}
+          servicePackageSelection={servicePackageSelection}
+        />
+      )
     },
     {
       stepCount: 3,
@@ -148,7 +173,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
         fullWidth
         open={isOpen}
         onClose={onClose}
-        loading={isLoading}
       >
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
@@ -157,7 +181,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
             showBackButton={isShowBackButton}
             submitButtonCallBack={onSubmitCallBack}
             setCurrentStepInParent={setCurrentStep}
-            loading={isLoading}
             handleStepOneBackButton={handleStepOneBackButton}
             hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
           />
