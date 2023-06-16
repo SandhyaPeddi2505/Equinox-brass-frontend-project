@@ -322,8 +322,8 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,
@@ -334,8 +334,8 @@ const userLocations2 = (props) => {
         })
         .catch((err) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,
@@ -350,8 +350,8 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,

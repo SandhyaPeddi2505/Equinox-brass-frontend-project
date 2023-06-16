@@ -29,7 +29,7 @@ export default function AddNewRoleDialog(props) {
   const { language } = globalReducer;
 
   const dispatch = useDispatch();
-  const { open, setopen } = props;
+  const { open, setopen, setIsLoading } = props;
   const [message, setMessage] = useState(false);
 
   const closeDialog = () => {
@@ -77,6 +77,7 @@ export default function AddNewRoleDialog(props) {
 
     if (selectedRoles.length === 0) return;
 
+    setIsLoading(true);
     dispatch(createUserRolesData(rolesData))
       .unwrap()
       .then((resp) => {
@@ -90,6 +91,7 @@ export default function AddNewRoleDialog(props) {
         dispatch(getUserRolesData());
         reset();
         closeDialog();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -100,6 +102,7 @@ export default function AddNewRoleDialog(props) {
           })
         );
         dispatch(getUserRolesData());
+        setIsLoading(false);
       });
   };
 

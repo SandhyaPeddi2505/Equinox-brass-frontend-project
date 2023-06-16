@@ -20,14 +20,14 @@ import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
 import AllLocationsIcon from "@assets/images/svg/all-locations-pin-icon.svg";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
-
+import Backdrop from "@components/loader";
 const localizer = momentLocalizer(moment);
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoading, setIsLoading }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
@@ -49,6 +49,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   const [updateView, setUpdateView] = useState(false);
 
   useEffect(() => {
+    setIsLoading(true);
     return () => {
       dispatch(standardAvailabilityList({ employeeId }))
         .unwrap()
@@ -56,6 +57,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
           setAllLocationsRecords(resp);
           const scheduledData = getScheduleSlotsByLocations(resp, selectedLocationId);
           setevent(scheduledData);
+          setIsLoading(false);
         })
         .catch((err) => {
           dispatch(
@@ -65,6 +67,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
               type: "error"
             })
           );
+          setIsLoading(false);
         });
     };
   }, [updateView]);
@@ -248,7 +251,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       style
     };
   };
-  return (
+
+  return !isLoading ? (
     <>
       <Box
         sx={{
@@ -387,6 +391,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         </Box>
       </ConfirmDialog>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 
