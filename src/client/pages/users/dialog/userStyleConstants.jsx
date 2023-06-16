@@ -159,7 +159,13 @@ const UserStyles = () => {
     }
   };
 
-  const subHeaderBox = { display: "flex", justifyContent: "center", gap: "27rem", alignItems: "center", mb: 4, mt: 2 };
+  const subHeaderBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    mb: 4,
+    mt: 2
+  };
 
   const subHeaderTextField = {
     width: "32%",

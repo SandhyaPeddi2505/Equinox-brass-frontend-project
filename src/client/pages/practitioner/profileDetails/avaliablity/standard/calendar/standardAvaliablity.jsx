@@ -267,14 +267,14 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             sx={{
               fontWeight: "400",
               fontSize: "12px",
-              color: (theme) => "black", //theme.palette.header.main,
+              color: (theme) => theme.palette.header.groupText,
               marginRight: "8px"
             }}
           >
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#BAAAEC" }} />
             {locales[language].CURRENT_LOCATION}
           </Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => "black" }}>
+          <Typography sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}>
             {" "}
             <FiberManualRecordRoundedIcon fontSize="15px" sx={{ mr: 1, mt: 2, color: "#F0F0F0" }} />
             {locales[language].DIFFERENT_LOCATION}
@@ -332,7 +332,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             textTransform: "capitalize",
             fontWeight: "600",
             fontSize: "11px",
-            color: (theme) => "black" // theme.palette.header.main
+            color: (theme) => theme.palette.header.groupText
           }}
           onClick={() => {
             handleDialogUpdateOpen();
@@ -348,7 +348,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
             textTransform: "capitalize",
             fontWeight: "600",
             fontSize: "11px",
-            color: (theme) => "black" //theme.palette.header.main
+            color: (theme) => theme.palette.header.groupText
           }}
           onClick={() => handleDialogDeleteOpen()}
         >

@@ -32,7 +32,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate ? (
             <>
-              {moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.startDate).format(TIME_FORMAT.TIME)}
+              {moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}
             </>
           ) : (
             "--"
@@ -41,7 +41,7 @@ function Row(props) {
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.validTill ? (
             <>
-              {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)} | {moment(row.validTill).format(TIME_FORMAT.TIME)}
+              {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}
             </>
           ) : (
             "--"
@@ -120,9 +120,7 @@ export default function ClientDataTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
-              <Row key={index} row={row} />
-            ))}
+            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => <Row key={index} row={row} />)}
           </TableBody>
         </Table>
       </TableContainer>
