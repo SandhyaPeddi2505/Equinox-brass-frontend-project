@@ -19,6 +19,9 @@ import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
+import Icons from "@assets/images/icons";
+import { find as _find } from "lodash";
+import { useSyncExternalStore } from "react";
 
 import { emitter } from "@utils/emitter";
 
@@ -82,6 +85,11 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   ];
 
   const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
+
+  const getGroupIconURL = (groupIconName = "na") => {
+    const icn = _find(Icons, { name: groupIconName.toLowerCase() });
+    return icn ? icn.url : "";
+  };
 
   if (IsHidden) {
     return null;
@@ -259,17 +267,20 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   "aria-labelledby": "basic-button"
                 }}
               >
-                {headerBtnAttr.options?.map((option) => (
-                  <MenuItem
-                    key={option.id}
-                    onClick={() => {
-                      headerBtnAttr.menuItemClick(option);
-                    }}
-                  >
-                    {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
-                    {option.label}
-                  </MenuItem>
-                ))}
+                {headerBtnAttr.options?.map((option) => {
+                  const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                  return (
+                    <MenuItem
+                      key={option.id}
+                      onClick={() => {
+                        headerBtnAttr.menuItemClick(option);
+                      }}
+                    >
+                      <img src={IconURL} aalt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                      {option.label}
+                    </MenuItem>
+                  );
+                })}
               </Menu>
             )}
           </Box>

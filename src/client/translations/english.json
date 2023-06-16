@@ -327,4 +327,6 @@
   "NOTE_DESC":"Note description is required",
   "NOTES_TITLE":"Note Title",
   "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User"
+  "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
+  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User"
 }

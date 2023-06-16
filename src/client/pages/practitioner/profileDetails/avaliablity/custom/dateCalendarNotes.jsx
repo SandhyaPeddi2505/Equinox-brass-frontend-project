@@ -1,20 +1,21 @@
+import { Box, Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import Badge from "@mui/material/Badge";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
+import { useDispatch, useSelector } from "react-redux";
+
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { PickersDay } from "@mui/x-date-pickers/PickersDay";
+import Badge from "@mui/material/Badge";
+import { DATE_CONFIG } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
-import { Paper, Typography, Divider, Grid, Box } from "@mui/material";
-import map from "lodash.map";
-import filter from "lodash.filter";
-import { useDispatch, useSelector } from "react-redux";
-import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
-import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
-import { locales } from "@translations";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import PropTypes from "prop-types";
+import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
 import dayjs from "dayjs";
-import { DATE_CONFIG } from "@config/app-config";
+import filter from "lodash.filter";
+import { locales } from "@translations";
+import map from "lodash.map";
 import { styleData } from "../../../practitionerStyles";
 
 const moment = require("moment");
@@ -110,13 +111,15 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
   };
   const handleDateClick = (newValue) => {
     setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+
     const noteRecord = filter(notesRecord, (value, key) => {
-      if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
+      if (moment(value.date).date() === moment(newValue.$d).date()) {
         if (value.timeSlots) {
           return { note: value.timeSlots.note, start: value.timeSlots.startTime, end: value.timeSlots.endTime };
         }
       }
     });
+
     if (noteRecord.length > 0) {
       setAvailableTimeSlot(noteRecord[0]?.timeSlots);
     } else {

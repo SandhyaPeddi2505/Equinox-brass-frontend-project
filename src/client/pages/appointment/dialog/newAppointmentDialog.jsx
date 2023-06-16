@@ -9,7 +9,7 @@ import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import SelectPractitioner from "../components/selectPractitioner";
 import SelectServices from "../components/selectServices";
-import Stepper from "@components/stepper";
+import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -20,6 +20,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [customerId, setCustomerId] = useState(null);
+  const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
+  const [isShowBackButton, setIsShowBackButton] = useState(false);
+  const [selectUserApproach, setSelectUserApproach] = useState(null);
+  const [customers, setCustomers] = useState([]);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   const {
     register,
@@ -55,6 +61,10 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     clearErrors();
   }, [currentStep]);
 
+  useEffect(() => {
+    setIsShowAddAppointmentLine(Boolean(customerId));
+  }, [customerId]);
+
   const onSubmit = (data) => {
     console.log(data);
   };
@@ -63,7 +73,24 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     {
       stepCount: 0,
       caption: "Search Customer",
-      renderComponent: <NewAppointment getValues={getValues} control={control} errors={errors} register={register} />
+      renderComponent: (
+        <NewAppointment
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+          customerId={customerId}
+          setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+          setCustomerId={setCustomerId}
+          setIsShowBackButton={setIsShowBackButton}
+          selectUserApproach={selectUserApproach}
+          setSelectUserApproach={setSelectUserApproach}
+          setCustomers={setCustomers}
+          customers={customers}
+          selectedCustomer={selectedCustomer}
+          setSelectedCustomer={setSelectedCustomer}
+        />
+      )
     },
     {
       stepCount: 1,
@@ -104,6 +131,15 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     validateFields(proceed);
   };
 
+  const handleStepOneBackButton = () => {
+    setIsShowAddAppointmentLine(false);
+    setCustomerId(null);
+    setSelectedCustomer(null);
+    setCustomers([]);
+    setSelectUserApproach(false);
+    setIsShowBackButton(false);
+    reset();
+  };
   return (
     <>
       <Dialog
@@ -118,10 +154,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
           <Stepper
             stepDefinations={stepDefinations}
             handleClose={handleClose}
-            showBackButton={true}
+            showBackButton={isShowBackButton}
             submitButtonCallBack={onSubmitCallBack}
             setCurrentStepInParent={setCurrentStep}
             loading={isLoading}
+            handleStepOneBackButton={handleStepOneBackButton}
+            hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
           />
         </form>
       </Dialog>
