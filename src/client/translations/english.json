@@ -316,5 +316,7 @@
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
   "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
-  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User"
+  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User",
+  "YOUR_SELECTION": "Your Selection",
+  "SELECT_TO_CONTINUE": "Please select service to continue."
 }

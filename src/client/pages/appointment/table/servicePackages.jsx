@@ -2,18 +2,17 @@ import * as React from "react";
 
 import {
   Box,
-  CheckBox,
   Chip,
+  Checkbox,
   Collapse,
+  FormControlLabel,
   IconButton,
-  Paper,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
-  Typography
+  TableRow
 } from "@mui/material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -23,55 +22,36 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
-
-function createData(servicePackages, expirationDate, quantity) {
-  return {
-    servicePackages,
-    expirationDate,
-    quantity,
-    history: [
-      {
-        serviceName: "THE ULTIMATE",
-        TotalDuration: "50 Min",
-        status: <Chip label="SERVICE BALANCE" sx={AppointmentStyles().serviceBalanceChip}></Chip>
-      },
-      {
-        serviceName: "THE ULTIMATE",
-        TotalDuration: "30 Min",
-        status: <Chip label="SERVICE BALANCE" sx={AppointmentStyles().serviceBalanceChip}></Chip>
-      },
-      {
-        serviceName: "THE ULTIMATE",
-        TotalDuration: "30 Min",
-        status: <Chip label="SERVICE AVAILED" sx={AppointmentStyles().serviceAvailedChip}></Chip>
-      }
-    ]
-  };
-}
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
+import ClientStyles from "../../client/ClientStyleConstants";
 
 function Row(props) {
-  const { row } = props;
+  const { handleServicePackage, isServicesTab, row, servicePackageSelection } = props;
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <React.Fragment>
       <TableRow
         sx={{ "& > *": { borderBottom: "unset", backgroundColor: (theme) => theme.palette.primary.contrastText } }}
       >
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.servicePackages}
+          {row.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.expirationDate}
+          {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}
         </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.location}
-        </TableCell>
-        <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.totalAmount}
-        </TableCell>
+        {!isServicesTab && (
+          <>
+            <TableCell align="left" sx={ServiceStyles().tableBody}>
+              {row.location}
+            </TableCell>
+            <TableCell align="left" sx={ServiceStyles().tableBody}>
+              {row.totalAmount}
+            </TableCell>
+          </>
+        )}
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.quantity}
           <IconButton aria-label="expand row" size="small" onClick={() => setOpen(!open)} sx={{ marginLeft: "15px" }}>
@@ -86,6 +66,7 @@ function Row(props) {
               <Table size="small" aria-label="purchases">
                 <TableHead>
                   <TableRow>
+                    {isServicesTab && <TableCell component="th" scope="row" sx={{ padding: "16px" }}></TableCell>}
                     <TableCell align="left" sx={{ padding: "16px" }}>
                       {locales[language].SERVICE_NAME}
                     </TableCell>
@@ -94,17 +75,55 @@ function Row(props) {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {row.history.map((historyRow) => (
-                    <TableRow key={historyRow.serviceName}>
-                      <TableCell component="th" scope="row" sx={{ padding: "16px" }}>
-                        {historyRow.serviceName}
-                      </TableCell>
-                      <TableCell>{historyRow.TotalDuration}</TableCell>
-                      <TableCell align="right" sx={{ paddingRight: "100px" }}>
-                        {historyRow.status}
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                  {row.services?.length
+                    ? row.services.map((service) => (
+                        <TableRow key={service.serviceName}>
+                          {isServicesTab && service.isServiceAvailed && (
+                            <TableCell component="th" scope="row" sx={{ padding: "16px" }}>
+                              <FormControlLabel
+                                control={
+                                  <Checkbox
+                                    id={service.serviceGroupId}
+                                    name={service.serviceName}
+                                    checked={
+                                      servicePackageSelection?.length &&
+                                      Boolean(
+                                        servicePackageSelection.find((e) => e.eventTypeId === service.eventTypeId)
+                                          ?.eventTypeId
+                                      )
+                                    }
+                                    sx={AppointmentStyles().checkBoxStyle}
+                                  />
+                                }
+                                name={service.serviceName}
+                                sx={AppointmentStyles().checkBoxLabel}
+                                onChange={(e) =>
+                                  handleServicePackage(e, {
+                                    ...service,
+                                    packageId: row.id,
+                                    servicePackageName: row.servicePackageName
+                                  })
+                                }
+                              />
+                            </TableCell>
+                          )}
+                          <TableCell component="th" scope="row" sx={{ padding: "16px" }}>
+                            {service.serviceName}
+                          </TableCell>
+                          <TableCell>{service.totalDuration}</TableCell>
+                          <TableCell align="right" sx={{ paddingRight: "100px" }}>
+                            <Chip
+                              label={locales[language].SERVICE_BALANCE}
+                              sx={
+                                service.isServiceAvailed === true
+                                  ? ClientStyles().serviceBalanceChip
+                                  : ClientStyles().serviceAvailedChip
+                              }
+                            ></Chip>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    : ""}
                 </TableBody>
               </Table>
             </Box>
@@ -133,14 +152,12 @@ Row.propTypes = {
   }).isRequired
 };
 
-const rows = [
-  createData("THE GREY  Exfoliating Face Scrub", " 04 / 21 / 2023", "01"),
-  createData("Master Therapist 110min Package of 4", "05 / 11 / 2023", "02"),
-  createData("Prenatal Bodywork 80min", "03 / 10 / 2023", " 01"),
-  createData("THE GREY Stimulating Shampoo", " 02 / 26 / 2023", "02")
-];
-
-export default function ServicePackages({ servicePackagesData }) {
+export default function ServicePackages({
+  handleServicePackage,
+  isServicesTab,
+  servicePackagesData,
+  servicePackageSelection
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -154,12 +171,16 @@ export default function ServicePackages({ servicePackagesData }) {
             <TableCell align="left" sx={ServiceStyles().tableHead}>
               {locales[language].VALID_TILL}
             </TableCell>
-            <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].LOCATION}
-            </TableCell>
-            <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].TOTAL_AMOUNT}
-            </TableCell>
+            {!isServicesTab && (
+              <>
+                <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  {locales[language].LOCATION}
+                </TableCell>
+                <TableCell align="left" sx={ServiceStyles().tableHead}>
+                  {locales[language].TOTAL_AMOUNT}
+                </TableCell>
+              </>
+            )}
             <TableCell align="left" sx={ServiceStyles().tableHead}>
               {locales[language].QUANTITY}
             </TableCell>
@@ -167,7 +188,13 @@ export default function ServicePackages({ servicePackagesData }) {
         </TableHead>
         <TableBody>
           {servicePackagesData.map((row) => (
-            <Row key={row.name} row={row} />
+            <Row
+              key={row.name}
+              row={row}
+              isServicesTab={isServicesTab}
+              handleServicePackage={handleServicePackage}
+              servicePackageSelection={servicePackageSelection}
+            />
           ))}
         </TableBody>
       </Table>

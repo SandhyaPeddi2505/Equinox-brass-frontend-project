@@ -1,77 +1,76 @@
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  Divider,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormLabel,
-  Grid,
-  InputAdornment,
-  Radio,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TextField,
-  Tooltip,
-  Typography
-} from "@mui/material";
-
-import AppointmentStyles from "../AppointmentStyleConstants";
-import Icons from "@assets/images/icons";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Box, Button, Divider, Grid, InputAdornment, TextField, Typography } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
-import SkinCareIcon from "@assets/images/svg/skinCareIcon.svg";
 import { locales } from "@translations";
-import { tabsClasses } from "@mui/material/Tabs";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import ServiceGroupTabs from "./serviceTabs";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import YourServiceSelection from "./yourServiceSelections";
+import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import ServicePackages from "../table/servicePackages";
 
-const SelectServices = () => {
+const SelectServices = ({
+  clientId,
+  defaultServiceGroup,
+  selectUserApproach,
+  selectedGroupId,
+  setSelectedGroupId,
+  serviceSelection,
+  setServiceSelection,
+  serviceSelectionGrouped,
+  setServiceSelectionGrouped,
+  setServicePackageSelection,
+  servicePackageSelection
+}) => {
+  const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
+  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const [serviceGroups, setServiceGroups] = useState([]);
+  const [searchParam, setSearchParam] = useState(null);
+  const [isShowServicePackages, setIsShowServicePackages] = useState(false);
 
-  const getCurrentGroupButtons = () => {
-    return (
-      <Tabs
-        value={false}
-        variant="scrollable"
-        aria-label="visible arrows tabs example"
-        sx={{
-          flexGrow: 1,
-          maxWidth: { xs: 700, sm: 700, lg: "100%" },
-          paddingTop: "0",
-          paddingBottom: "0",
-          [`& .${tabsClasses.scrollButtons}`]: {
-            color: "#FFF",
-            width: "20px",
-            height: "20px",
-            marginBottom: "13px",
-            borderRadius: "50%",
-            backgroundColor: "#8C71DF",
-            "&.Mui-disabled": { opacity: 0 }
-          }
-        }}
-      >
-        (
-        <Tab
-          icon={
-            <Box sx={AppointmentStyles().tabsButton}>
-              <img src={SkinCareIcon} alt="no-icon" style={{ marginLeft: "15px" }} />
-              <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                SkinCare
-              </Typography>
-            </Box>
-          }
-        ></Tab>
-        );
-      </Tabs>
-    );
+  useEffect(() => {
+    if (clientId) dispatch(getServicePackageGroups(clientId));
+  }, [clientId]);
+
+  useEffect(() => {
+    if (defaultServiceGroup) {
+      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    }
+  }, [defaultServiceGroup]);
+
+  useEffect(() => {
+    if (serviceGroupsData?.length) {
+      setServiceGroups(serviceGroupsData);
+    }
+  }, [serviceGroupsData]);
+
+  useEffect(() => {
+    if (serviceSelection?.length) {
+      let grouped_data = _.groupBy(serviceSelection, "serviceGroupName");
+      setServiceSelectionGrouped(grouped_data);
+    }
+  }, [serviceSelection]);
+
+  const handleServicePackage = (e, packageData) => {
+    if (e.target.checked) {
+      setServicePackageSelection((prev) => [
+        ...prev,
+        {
+          ...packageData
+        }
+      ]);
+    } else {
+      if (servicePackageSelection?.length) {
+        const index = servicePackageSelection.findIndex((e) => e.eventTypeId === packageData.eventTypeId);
+        servicePackageSelection.splice(index, 1);
+        setServicePackageSelection([...servicePackageSelection]);
+      }
+    }
   };
-
   return (
     <Box sx={{ marginLeft: "60px" }}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -90,9 +89,10 @@ const SelectServices = () => {
       <TextField
         size="small"
         fullWidth
-        placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
+        placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         sx={{ justifyContent: "end", width: "32%" }}
         label={locales[language].SEARCH}
+        onChange={(e) => setSearchParam(e.target.value)}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -101,60 +101,47 @@ const SelectServices = () => {
           )
         }}
       />
-      <Button sx={AppointmentStyles().servicePackageButton}>
-        <Typography sx={{ marginRight: "15px" }}>Service Packages </Typography>
+      <Button
+        sx={
+          isShowServicePackages
+            ? AppointmentStyles().activeServicePackageButton
+            : AppointmentStyles().servicePackageButton
+        }
+        disabled={selectUserApproach === "NEW"}
+        onClick={() => setIsShowServicePackages(!isShowServicePackages)}
+      >
+        <Typography sx={{ marginRight: "15px" }}>{locales[language].SERVICE_PACKAGES} </Typography>
         <img src={ServicePackagesIcon} />
       </Button>
-      <Grid container sx={{ marginTop: "40px" }}>
-        <Grid item lg={6}>
-          <Box sx={{ marginBottom: "24px" }}>{getCurrentGroupButtons()}</Box>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>BodyWork</Typography>
-          <FormControl>
-            <Box sx={{ display: "flex" }}>
-              <FormControlLabel
-                control={<Checkbox name="Bodywork 50 Min" sx={AppointmentStyles().checkBoxStyle} />}
-                label="Bodywork 50 Min"
-                sx={AppointmentStyles().checkBoxLabel}
-              />{" "}
-              <Tooltip
-                title="This service is part of one of your packages!"
-                arrow
-                placement="right"
-                size="lg"
-                variant="outline"
-                color=""
-              >
-                <img src={ServiceToolTipIcon} />
-              </Tooltip>
-            </Box>
-            <FormControlLabel
-              control={<Checkbox name="Bodywork 80 Min" sx={AppointmentStyles().checkBoxStyle} />}
-              label="Bodywork 80 Min"
-              sx={AppointmentStyles().checkBoxLabel}
-            />
-            <FormControlLabel
-              control={<Checkbox name="Master Therapist 110 Min" sx={AppointmentStyles().checkBoxStyle} />}
-              label="Master Therapist 110 Min"
-              sx={AppointmentStyles().checkBoxLabel}
-            />
-            <FormControlLabel
-              control={<Checkbox name="Prenatal Bodywork 50 min" sx={AppointmentStyles().checkBoxStyle} />}
-              label="Prenatal Bodywork 50 min"
-              sx={AppointmentStyles().checkBoxLabel}
-            />
-            <FormControlLabel
-              control={<Checkbox name="Prenatal Bodywork 50 min" sx={AppointmentStyles().checkBoxStyle} />}
-              label="Prenatal Bodywork 50 min"
-              sx={AppointmentStyles().checkBoxLabel}
-            />
-          </FormControl>
+      {!isShowServicePackages ? (
+        <Grid container sx={{ marginTop: "40px" }}>
+          <>
+            <Grid item lg={7}>
+              <ServiceGroupTabs
+                searchParam={searchParam}
+                serviceGroups={serviceGroups}
+                setSelectedGroupId={setSelectedGroupId}
+                selectedGroupId={selectedGroupId}
+                setServiceSelection={setServiceSelection}
+                serviceSelection={serviceSelection}
+              />
+            </Grid>
+            <Divider orientation="vertical" flexItem></Divider>
+            <YourServiceSelection serviceSelectionGrouped={serviceSelectionGrouped} />
+          </>
         </Grid>
-        <Divider orientation="vertical" flexItem></Divider>
-        <Grid item lg={4}>
-          <Typography sx={AppointmentStyles().yourSelection}>Your Selection</Typography>
-          <Typography sx={AppointmentStyles().yourSelectionDesc}>Please select service to continue.</Typography>
+      ) : (
+        <Grid container sx={{ margin: "40px 0" }}>
+          {servicePackagesData && (
+            <ServicePackages
+              handleServicePackage={handleServicePackage}
+              servicePackagesData={servicePackagesData}
+              servicePackageSelection={servicePackageSelection}
+              isServicesTab
+            />
+          )}
         </Grid>
-      </Grid>
+      )}
     </Box>
   );
 };

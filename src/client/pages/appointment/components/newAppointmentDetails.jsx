@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
-import { find as _find } from "lodash";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import TabContext from "@mui/lab/TabContext";
@@ -26,7 +25,7 @@ const NewAppointmentDetails = ({ customerId }) => {
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data.data;
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const { language } = globalReducer;
-  const cells = [
+  const AppointmentHistoryTableCells = [
     locales[language].SERVICES,
     locales[language].DATE_TIME,
     locales[language].LOCATION,
@@ -64,7 +63,10 @@ const NewAppointmentDetails = ({ customerId }) => {
               </Box>
               <TabPanel value="1">
                 {" "}
-                <AppointmentHistoryTable cell={cells} appointmentHistoryData={appointmentHistoryData} />
+                <AppointmentHistoryTable
+                  cell={AppointmentHistoryTableCells}
+                  appointmentHistoryData={appointmentHistoryData}
+                />
               </TabPanel>
               <TabPanel value="2">
                 <ServicePackagesTable servicePackagesData={servicePackagesData} />
