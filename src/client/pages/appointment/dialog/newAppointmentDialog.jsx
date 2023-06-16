@@ -98,6 +98,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       caption: "Select Location",
       renderComponent: (
         <SelectLocation
+          selectedCustomer={selectedCustomer}
           setSelectedStates={setSelectedStates}
           selectedStates={selectedStates}
           getValues={getValues}
