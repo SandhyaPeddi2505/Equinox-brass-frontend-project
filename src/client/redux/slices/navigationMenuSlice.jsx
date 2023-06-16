@@ -13,7 +13,6 @@ const initialState = {
   error: ""
 };
 
-// PERMISSIONS REDUCER
 export const navigations = createSlice({
   name: REDUX_KEYS.NAVIGATIONS,
   initialState,
