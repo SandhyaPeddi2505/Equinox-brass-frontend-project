@@ -3,7 +3,6 @@ import PropTypes from "prop-types";
 import { Backdrop, CircularProgress } from "@mui/material";
 import loaderIcon from "@assets/images/LoaderIcon.gif";
 const BackDropLoader = ({ open }) => {
-  console.log("inside");
   return (
     <Backdrop
       sx={{ color: (theme) => theme.palette.secondary.main, zIndex: (theme) => theme.zIndex.drawer + 1 }}
