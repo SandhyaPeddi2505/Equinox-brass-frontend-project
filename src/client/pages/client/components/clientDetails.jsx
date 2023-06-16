@@ -46,7 +46,7 @@ const Client = (props) => {
       .catch(() => {
         setIsLoading(false);
       });
-  }, [isLoading]);
+  }, []);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
