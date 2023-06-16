@@ -160,9 +160,9 @@ const ClientTable = (props) => {
   const dispatch = useDispatch();
 
   const clientTableList = () => {
-    if (filteredList?.data.length > 0) {
-      return filteredList.data;
-    } else if (searchedValue !== "" && filteredList?.data.length < 1) {
+    if (filteredList?.data?.length > 0) {
+      return filteredList?.data;
+    } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
       return [];
     } else {
       return clientDetailsList?.filteredClient || "";

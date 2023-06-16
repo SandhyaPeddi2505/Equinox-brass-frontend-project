@@ -1,5 +1,5 @@
 const CommonStyleConstants = () => {
-  const gridContainer = { height: "350px", overflow: "auto", mt: 2 };
+  const gridContainer = { overflow: "auto", mt: 2 };
   const checkBoxGroupName = {
     fontWeight: "700",
     alignItems: "center",
@@ -133,7 +133,7 @@ const CommonStyleConstants = () => {
     height: "26px",
     fontWeight: "500",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.main,
+    color: (theme) => theme.palette.header.groupText,
     mr: 1,
     mb: 1,
     border: 1,

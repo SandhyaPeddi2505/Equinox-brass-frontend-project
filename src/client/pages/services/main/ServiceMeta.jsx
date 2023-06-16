@@ -33,10 +33,12 @@ const ServiceMeta = ({
   const { language } = globalReducer;
   const [isOpen, setIsOpen] = useState(false);
   const formRef = useRef();
-  const [activeTab, setActiveTab] = useState(1);
+  const [activeTab, setActiveTab] = useState();
   const [editModeOn, setEditModeOn] = useState(false);
   // USED THIS STATE TO CHECK IF CURRENT GROUP HAS SERVICES DATA OR NOT
   const [hasServicesData, setHasServicesData] = useState();
+  const [updatedAddOnServiceIds, setUpdatedAddOnServiceIds] = useState([]);
+  const [updatedComplementryServiceIds, setUpdatedComplementryServiceIds] = useState([]);
   const dispatch = useDispatch();
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -54,6 +56,7 @@ const ServiceMeta = ({
       setHasServicesData(false);
     }
     setEditModeOn(false);
+    setActiveTab(1);
   }, [selectedService?.serviceId]);
 
   const handleChange = (event, newValue) => {
@@ -82,6 +85,7 @@ const ServiceMeta = ({
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
+        setUpdatedAddOnServiceIds(addOnIds)
         dispatch(
           showSnackBar({
             open: true,
@@ -122,6 +126,7 @@ const ServiceMeta = ({
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
+        setUpdatedComplementryServiceIds(compleIDs)
         dispatch(
           showSnackBar({
             open: true,
@@ -160,7 +165,12 @@ const ServiceMeta = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: locales[language].SERVICE_DETAILS_DELETE,
+            message: locales[language].SERVICE.concat(
+              " ",
+              locales[language].DELETED,
+              " ",
+              locales[language].SUCCESSFULLY
+            ),
             type: "success"
           })
         );
@@ -279,7 +289,7 @@ const ServiceMeta = ({
                         saveCheckBoxData={saveAddOnsData}
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
-                        selectedDataIDs={serviceDetails?.addOnEventTypeIds}
+                        selectedDataIDs={updatedAddOnServiceIds || serviceDetails?.addOnEventTypeIds}
                         editable={true}
                       />
                     </TabPanel>
@@ -290,7 +300,7 @@ const ServiceMeta = ({
                         saveCheckBoxData={saveCompleData}
                         type={SERVICE_TYPES.REGULAR}
                         currentDataID={selectedService?.serviceId}
-                        selectedDataIDs={serviceDetails?.complementoryEventTypeIds}
+                        selectedDataIDs={updatedComplementryServiceIds || serviceDetails?.complementoryEventTypeIds}
                         editable={true}
                       />
                     </TabPanel>

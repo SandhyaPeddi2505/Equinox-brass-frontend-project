@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 
 import {
   Autocomplete,
@@ -19,6 +19,7 @@ import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { locationsList } from "@redux/slices/locations.slice";
 
 const SelectLocation = ({
   locations,
@@ -30,7 +31,8 @@ const SelectLocation = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const dispatch = useDispatch();
+  const [locationData, setLocationData] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
 
   useEffect(() => {
@@ -39,6 +41,12 @@ const SelectLocation = ({
     }
   }, [formEditMode]);
 
+  useEffect(() => {
+    dispatch(locationsList()).then((resp) => {
+      setLocationData(resp?.payload?.data);
+    });
+  }, []);
+  console.log(locationData, "location data");
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
@@ -75,65 +83,17 @@ const SelectLocation = ({
               defaultValue="female"
               name="radio-buttons-group"
             >
-              <Box sx={AppointmentStyles().flexSpaceBetween}>
-                <FormControlLabel
-                  value="female"
-                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                  label="Dallas Market Place"
-                />
-                <Typography sx={AppointmentStyles().locationRadioInfo}>Default Location</Typography>
-              </Box>
-            </RadioGroup>
-          </FormControl>
-          <Divider sx={AppointmentStyles().dividerStyle} />
-          <FormControl sx={AppointmentStyles().widthFull}>
-            <RadioGroup
-              aria-labelledby="demo-radio-buttons-group-label"
-              defaultValue="female"
-              name="radio-buttons-group"
-            >
-              <Box sx={AppointmentStyles().flexSpaceBetween}>
-                <FormControlLabel
-                  value="male"
-                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                  label="Bond Street"
-                />
-                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
-              </Box>
-            </RadioGroup>
-          </FormControl>
-          <Divider sx={AppointmentStyles().dividerStyle} />
-          <FormControl sx={AppointmentStyles().widthFull}>
-            <RadioGroup
-              aria-labelledby="demo-radio-buttons-group-label"
-              defaultValue="female"
-              name="radio-buttons-group"
-            >
-              <Box sx={AppointmentStyles().flexSpaceBetween}>
-                <FormControlLabel
-                  value="other"
-                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                  label="Princeton"
-                />
-                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
-              </Box>
-            </RadioGroup>
-          </FormControl>
-          <Divider sx={AppointmentStyles().dividerStyle} />
-          <FormControl sx={AppointmentStyles().widthFull}>
-            <RadioGroup
-              aria-labelledby="demo-radio-buttons-group-label"
-              defaultValue="female"
-              name="radio-buttons-group"
-            >
-              <Box sx={AppointmentStyles().flexSpaceBetween}>
-                <FormControlLabel
-                  value="other"
-                  control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                  label="Other"
-                />
-                <Typography sx={AppointmentStyles().locationRadioInfo}>Frequently visited Location</Typography>
-              </Box>
+              {locationData &&
+                locationData.map((item) => (
+                  <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
+                    <FormControlLabel
+                      value={item.id}
+                      control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                      label={item.addressLine1}
+                    />
+                    <Typography sx={AppointmentStyles().locationRadioInfo}>{item.notes}</Typography>
+                  </Box>
+                ))}
             </RadioGroup>
           </FormControl>
         </Paper>

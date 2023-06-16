@@ -92,7 +92,7 @@ const SelectUnselectText = ({
                     height: "26px",
                     fontSize: "12px",
                     fontWeight: "500",
-                    color: (theme) => theme.palette.header.main,
+                    color: (theme) => theme.palette.header.groupText,
 
                     "& .MuiChip-deleteIcon": {
                       display: formChipsState ? "block" : "none"

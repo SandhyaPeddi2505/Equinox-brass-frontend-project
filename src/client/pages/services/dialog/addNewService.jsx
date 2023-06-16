@@ -21,6 +21,7 @@ const AddNewServiceDialog = ({
   open,
   handleClose,
   serviceGroup,
+  selectedGroupId,
   setRefreshParent,
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
@@ -36,7 +37,7 @@ const AddNewServiceDialog = ({
   const [selectedAddOnsList, setSelectedAddOnsList] = useState([]);
   const [selectedComplList, setSelectedComplList] = useState([]);
   const [currentStep, setCurrentStep] = useState(1);
-  const [groupId, setGroupId] = useState(0);
+  const [groupId, setGroupId] = useState();
   const [groupName, setGroupName] = useState("");
 
   useEffect(() => {
@@ -44,8 +45,15 @@ const AddNewServiceDialog = ({
     setSelectedAddOnsList([]);
     setSelectedComplList([]);
     setGroupName("");
-    setGroupId(0);
   }, []);
+
+  useEffect(() => {
+    if (selectedGroupId) {
+      setGroupId(selectedGroupId);
+      const selecttedGroup = _find(serviceGroup, { serviceGroupId: selectedGroupId });
+      setGroupName(selecttedGroup?.serviceGroupName);
+    }
+  }, [selectedGroupId]);
 
   // WHEN ADD ON SERVICES CHECKBOX SELECTED, REMOVE ALL CURRENTLY SELECTED ADD/COMPL SERVICES IDS
   useEffect(() => {
@@ -75,7 +83,7 @@ const AddNewServiceDialog = ({
   } = useForm({
     defaultValues: {
       name: "",
-      serviceGroupId: "",
+      serviceGroupId: groupId,
       description: "",
       serviceType: false,
       basePrice: null,
@@ -126,13 +134,11 @@ const AddNewServiceDialog = ({
       complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
     };
 
-    const totalServiceTime =
-      parseFloat(payLoad.duration) + parseFloat(payLoad.prepTime) + parseFloat(payLoad.cleanupTime);
-    if (totalServiceTime < 30) {
+    if (parseFloat(payLoad.duration) < 15) {
       dispatch(
         showSnackBar({
           open: true,
-          message: locales[language].TOTAL_SERVICE_TIME,
+          message: locales[language].DURATION_TIME,
           type: "error"
         })
       );
@@ -158,7 +164,7 @@ const AddNewServiceDialog = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err,
             type: "error"
           })
         );
@@ -177,17 +183,6 @@ const AddNewServiceDialog = ({
     setSelectedComplList(data);
     dispatch(addServicesData(data));
   };
-
-  const saveCompleData = (data) => {
-    setValue("complementaryServices", data);
-    setSelectedComplList(data);
-    dispatch(addServicesData(data));
-  };
-
-  useEffect(() => {
-    const selecttedGroup = _find(serviceGroup, { serviceGroupId: groupId });
-    setGroupName(selecttedGroup?.serviceGroupName);
-  }, [groupId]);
 
   const step_0 = {
     stepCount: 0,

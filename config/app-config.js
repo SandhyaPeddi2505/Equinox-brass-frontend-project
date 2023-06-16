@@ -12,8 +12,7 @@ module.exports = {
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
-    PHONE_NUMBER: /^[\d()+\-]{1,16}$/,
-    ALTERPHONE_NUMBER: /^[\d()+\-]{1,16}$/
+    PHONE_NUMBER: /^\(\d{3}\)\s?\d{3}-?\d{4}(?:\d{0,6})$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -45,7 +44,8 @@ module.exports = {
     avaiablityCreated: "Avaiablity Created Successfully",
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
-    avaliablityCreated: "Avaliablity Created Successfully"
+    avaliablityCreated: "Availbility Created Successfully",
+    availabilityUpdated: "Availbility Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -62,20 +62,16 @@ module.exports = {
   ],
   TaxGroup: [
     {
-      id: 1,
-      name: "CA Tax"
+      id: 1, name: "CA Tax"
     },
     {
-      id: 2,
-      name: "DC TAX"
+      id: 2, name: "DC TAX"
     },
     {
-      id: 3,
-      name: "No Tax"
+      id: 3, name: "No Tax"
     },
     {
-      id: 4,
-      name: "NY Sales Tax"
+      id: 4, name: "NY Sales Tax"
     }
   ],
   sampleCrudRoutes: {
@@ -110,7 +106,8 @@ module.exports = {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
-    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]"
+    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
+    DATE_DAY_FORMAT: "dddd"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

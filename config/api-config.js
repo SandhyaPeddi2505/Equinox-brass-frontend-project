@@ -293,6 +293,9 @@ export const MASTER = {
   },
   masterLocationList: () => {
     return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  masterAppointmentLocations: () => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_line/select_location/1`;
   }
 };
 export const CLIENTLISTDETAILS = {
