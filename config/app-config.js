@@ -136,7 +136,8 @@ module.exports = {
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
     CLIENT_PREFERENCE: "clientPreference",
-    USERS_ROLES: "usersRolesSlice"
+    USERS_ROLES: "usersRolesSlice",
+    NAVIGATIONS: "navigationMenus"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
