@@ -7,7 +7,6 @@ import { successMessage } from "@config/app-config";
 import { updateServices } from "@redux/slices/technicianSlice";
 
 const PractitionerServices = (props) => {
-  // const [isLoading, setIsLoading] = useState();
   const dispatch = useDispatch();
   const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading } = props;
   const getSelectedIds = () => {

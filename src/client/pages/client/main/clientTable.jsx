@@ -292,7 +292,6 @@ const ClientTable = (props) => {
           <DataGrid
             rows={clientTableList()}
             columns={columnsData}
-            // loading={isLoading}
             pageSizeOptions={rowsPerPageOptions} // option for page size
             rowCount={clientDetailsListCount} // total no of data //api
             sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}

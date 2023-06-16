@@ -67,13 +67,8 @@ const AllRoutes = () => {
 
   return (
     <BrowserRouter>
-      {/* <Backdrop open={inProgress !== InteractionStatus.None} /> */}
       <BaseLayout>
-        <Suspense
-        // fallback={
-        // <Backdrop open={true} />
-        // }
-        >
+        <Suspense>
           <Routes>
             <Route index path={paths.rootPath} element={<Login />} />
             <Route element={<ProtectedRoute />}>

@@ -8,8 +8,7 @@ const BackDropLoader = ({ open }) => {
       sx={{ color: (theme) => theme.palette.secondary.main, zIndex: (theme) => theme.zIndex.drawer + 1 }}
       open={open}
     >
-      {/* <CircularProgress sx={{ color: (theme) => theme.palette.secondary.main }} /> */}
-      <img src={loaderIcon} alt="loading..." />
+      <CircularProgress sx={{ color: (theme) => theme.palette.secondary.main }} />
     </Backdrop>
   );
 };

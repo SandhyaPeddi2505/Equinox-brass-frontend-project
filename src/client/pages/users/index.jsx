@@ -346,7 +346,6 @@ const Users = () => {
   const setShowInactive = () => {
     setShow(!showInactiveUsers);
   };
-  console.log("isLoading", isLoading);
   return (
     <>
       <Box sx={UserStyles().subHeaderBox}>
