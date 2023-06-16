@@ -318,6 +318,14 @@ const Users = () => {
         return item;
       } else if (item.email.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
+      } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
+        let matchningItem = null;
+        item.userLocationRoles.filter((loc) => {
+          if (loc.locationName.toLowerCase().includes(searchVal.toLowerCase())) {
+            matchningItem = item;
+          }
+        });
+        if (matchningItem) return matchningItem;
       }
     });
     setFilteredList(filterBySearch);
