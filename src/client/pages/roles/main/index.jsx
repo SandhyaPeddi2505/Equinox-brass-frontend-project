@@ -114,7 +114,7 @@ const Roles = () => {
   };
 
   const handleDelete = (id) => {
-    setLoading(true);
+    setIsLoading(true);
     dispatch(deleteUserRole(id))
       .unwrap()
       .then((resp) => {
@@ -127,8 +127,8 @@ const Roles = () => {
         );
         setRole();
         dispatch(getUserRolesData());
-        setLoading(false);
         handleClickClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -139,8 +139,8 @@ const Roles = () => {
           })
         );
         dispatch(getUserRolesData());
-        setLoading(false);
         handleClickClose();
+        setIsLoading(false);
       });
   };
 
@@ -212,7 +212,7 @@ const Roles = () => {
       },
       asyncRequest: true
     };
-
+    setIsLoading(true);
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
@@ -227,7 +227,7 @@ const Roles = () => {
         dispatch(getUserRolesData());
         setFormInputState(false);
         setFormChipsState(false);
-        setLoading(false);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -237,7 +237,7 @@ const Roles = () => {
             type: "error"
           })
         );
-        setLoading(false);
+        setIsLoading(false);
       });
   };
 
@@ -414,7 +414,7 @@ const Roles = () => {
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} open={open} setopen={setOpen} />
+      <AddNewRoleDialog permissions={userPermissions} open={open} setopen={setOpen} setIsLoading={setIsLoading} />
       <ConfirmDialog
         open={isOpen}
         onClose={handleClickClose}
