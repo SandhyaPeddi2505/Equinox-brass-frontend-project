@@ -235,7 +235,7 @@
   "PROFILE_EDIT_NOTE": "Changes will be reflected on saving the details!",
   "CLIENT": "Client",
   "CLIENT_ID": "Client Id",
-  "CLIENTS_LIST": "Client's List",
+  "CLIENTS_LIST": "Clients List",
   "ADD_NEW_CLIENT": "Add New Client",
   "MEMBER": "MAMBER",
   "NON_MEMBER": "NON MEMBER",
@@ -326,7 +326,6 @@
   "NOTE_ENTER":"Please enter note title",
   "NOTE_DESC":"Note description is required",
   "NOTES_TITLE":"Note Title",
-  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User"
-  "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
-  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User"
+  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User",
+  "ADD_TO_APPOINTMENTLINE": "Add to appointment line"
 }

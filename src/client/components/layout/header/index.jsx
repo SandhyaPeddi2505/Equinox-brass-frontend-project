@@ -21,7 +21,6 @@ import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
-import { useSyncExternalStore } from "react";
 
 import { emitter } from "@utils/emitter";
 

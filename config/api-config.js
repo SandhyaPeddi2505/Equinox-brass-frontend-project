@@ -390,11 +390,18 @@ export const CLIENT = {
 
 // CLIENT NOTES PAGE WITH TABS
 export const NOTES = {
-  
   getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getSharingOption`,
-  getNoteType: () =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getNoteType`,
-  getNotesByClientId: (client_id) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${client_id}`,
-  createNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
-  updateNote: () =>  `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
-  deleteNote: (note_id) =>`${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${note_id}`
+  getNoteType: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getNoteType`,
+  getNotesByClientId: (clientId) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${clientId}`,
+  createNote: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
+  updateNote: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
+  deleteNote: (noteId) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${noteId}`
+};
+export const NAVIGATIONS = {
+  getNavigations: (id) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id}`;
+  },
+  getUserDetails: () => {
+    return `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
+  }
 };

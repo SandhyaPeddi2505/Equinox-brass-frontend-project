@@ -31,6 +31,7 @@ import clientHistorySlice from "@redux/slices/client/clientHistory.slice";
 import techniciansSlice from "@redux/slices/technicianSlice";
 
 import addNewClientSlice from "@redux/slices/addNewClient";
+import navigationMenuSlice from "@redux/slices/navigationMenuSlice";
 /* ------------- Assemble The Reducers ------------- */
 export const reducers = combineReducers({
   userPermissions: permissionsReducer,
@@ -62,6 +63,7 @@ export const reducers = combineReducers({
   [REDUX_KEYS.SERVICES]: services,
   clientDetails: clientDetails,
   [REDUX_KEYS.CLIENT_PREFERENCE]: clientPreferences,
+  navigationMenus: navigationMenuSlice,
   ...cycleAndBookableReducers
 });
 
