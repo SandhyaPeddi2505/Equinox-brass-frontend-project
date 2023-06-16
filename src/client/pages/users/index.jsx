@@ -364,14 +364,12 @@ const Users = () => {
             )
           }}
         />
-        <Box flex={1} sx={UserStyles().subHeaderButtonBox}>
-          <Button
-            sx={!showInactiveUsers ? UserStyles().inActiveUsersButton : UserStyles().activeUsersButton}
-            onClick={setShowInactive}
-          >
-            {locales[language].SHOW_INACTIVE_USERS}
-          </Button>
-        </Box>
+        <Button
+          sx={!showInactiveUsers ? UserStyles().inActiveUsersButton : UserStyles().activeUsersButton}
+          onClick={setShowInactive}
+        >
+          {locales[language].SHOW_INACTIVE_USERS}
+        </Button>
       </Box>
 
       {!isLoading ? (

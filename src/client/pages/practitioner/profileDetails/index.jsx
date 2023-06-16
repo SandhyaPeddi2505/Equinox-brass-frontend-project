@@ -34,6 +34,7 @@ import { useParams } from "react-router-dom";
 import "../../practitioner/index.scss";
 import Backdrop from "@components/loader";
 
+import { emitter } from "@utils/emitter";
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -70,6 +71,16 @@ function a11yProps(index) {
 const PractitionerEdit = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({
+      onClickMethod: null,
+      isVisible: true,
+      pageHeader: locales[language].PRACTITIONER
+    });
+  }, [language]);
+
   const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);

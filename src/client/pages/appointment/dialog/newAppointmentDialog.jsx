@@ -1,6 +1,6 @@
 import "../index.scss";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 
 import { Dialog } from "@mui/material";
@@ -9,7 +9,7 @@ import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import SelectPractitioner from "../components/selectPractitioner";
 import SelectServices from "../components/selectServices";
-import Stepper from "@components/stepper";
+import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -17,9 +17,28 @@ import { useForm } from "react-hook-form";
 
 const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup }) => {
   const formRef = useRef();
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isLoading, setLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [customerId, setCustomerId] = useState(null);
+  const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
+  const [isShowBackButton, setIsShowBackButton] = useState(false);
+  const [selectUserApproach, setSelectUserApproach] = useState(null);
+  const [customers, setCustomers] = useState([]);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
 
-  const { handleSubmit, reset } = useForm({
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+    getValues,
+    setValue,
+    watch,
+    trigger,
+    clearErrors
+  } = useForm({
     defaultValues: {
       name: "",
       serviceGroupId: "",
@@ -38,11 +57,40 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     }
   });
 
+  useEffect(() => {
+    clearErrors();
+  }, [currentStep]);
+
+  useEffect(() => {
+    setIsShowAddAppointmentLine(Boolean(customerId));
+  }, [customerId]);
+
+  const onSubmit = (data) => {
+    console.log(data);
+  };
+
   const stepDefinations = [
     {
       stepCount: 0,
       caption: "Search Customer",
-      renderComponent: <NewAppointment />
+      renderComponent: (
+        <NewAppointment
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+          customerId={customerId}
+          setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+          setCustomerId={setCustomerId}
+          setIsShowBackButton={setIsShowBackButton}
+          selectUserApproach={selectUserApproach}
+          setSelectUserApproach={setSelectUserApproach}
+          setCustomers={setCustomers}
+          customers={customers}
+          selectedCustomer={selectedCustomer}
+          setSelectedCustomer={setSelectedCustomer}
+        />
+      )
     },
     {
       stepCount: 1,
@@ -65,7 +113,33 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
       renderComponent: <SelectDateTime />
     }
   ];
+  const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
+  async function validateFields(proceed) {
+    const fieldsToBeValidated = ["firstName", "lastName"];
+    const result = await trigger(fieldsToBeValidated);
+    if (result) {
+      if (currentStep < maxStepsCount) {
+        typeof proceed === "function" && proceed();
+      } else {
+        formRef.current.requestSubmit();
+      }
+    }
+  }
+
+  const onSubmitCallBack = (proceed) => {
+    validateFields(proceed);
+  };
+
+  const handleStepOneBackButton = () => {
+    setIsShowAddAppointmentLine(false);
+    setCustomerId(null);
+    setSelectedCustomer(null);
+    setCustomers([]);
+    setSelectUserApproach(false);
+    setIsShowBackButton(false);
+    reset();
+  };
   return (
     <>
       <Dialog
@@ -74,8 +148,20 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
         fullWidth
         open={isOpen}
         onClose={onClose}
+        loading={isLoading}
       >
-        <Stepper stepDefinations={stepDefinations} handleClose={handleClose} />
+        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+          <Stepper
+            stepDefinations={stepDefinations}
+            handleClose={handleClose}
+            showBackButton={isShowBackButton}
+            submitButtonCallBack={onSubmitCallBack}
+            setCurrentStepInParent={setCurrentStep}
+            loading={isLoading}
+            handleStepOneBackButton={handleStepOneBackButton}
+            hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+          />
+        </form>
       </Dialog>
     </>
   );

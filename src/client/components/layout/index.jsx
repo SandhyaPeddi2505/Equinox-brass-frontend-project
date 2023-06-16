@@ -70,7 +70,7 @@ export default function BaseLayout({ children }) {
             IsHidden={IsHidden}
             user={user}
             handleDrawerToggle={handleDrawerToggle}
-            sx={{ paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
+            sx={{ paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
           />
           {IsHidden && showRender && children}
           {!IsHidden && (
@@ -81,8 +81,8 @@ export default function BaseLayout({ children }) {
                   p: 2,
                   height: `calc(100vh - (${toolbar?.minHeight}px + ${8}px))`,
                   backgroundColor: (theme) => theme.palette.background.default,
-                  paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
-                  paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
+                  paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" },
+                  paddingLeft: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "32px" }
                 }}
               >
                 {children}
