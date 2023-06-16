@@ -9,10 +9,12 @@ import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
 
-const AddNewUser = ({ control, errors, register }) => {
+const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  useEffect(() => {
+    setIsShowAddAppointmentLine(true);
+  }, []);
   return (
     <>
       <Box sx={{ margin: "60px" }}>

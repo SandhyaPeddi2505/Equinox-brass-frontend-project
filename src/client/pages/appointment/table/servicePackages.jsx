@@ -98,7 +98,7 @@ function Row(props) {
                                 name={service.serviceName}
                                 sx={AppointmentStyles().checkBoxLabel}
                                 onChange={(e) =>
-                                  handleServicePackage(e, {
+                                  handleServicePackage(e.target.checked, {
                                     ...service,
                                     packageId: row.id,
                                     servicePackageName: row.servicePackageName

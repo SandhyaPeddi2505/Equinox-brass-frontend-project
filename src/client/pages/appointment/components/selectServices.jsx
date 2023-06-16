@@ -55,8 +55,29 @@ const SelectServices = ({
     }
   }, [serviceSelection]);
 
-  const handleServicePackage = (e, packageData) => {
-    if (e.target.checked) {
+  const handleServiceGroup = (checked, service, selectedServiceData) => {
+    if (checked) {
+      setServiceSelection((prev) => [
+        ...prev,
+        {
+          ...service,
+          ...selectedServiceData
+        }
+      ]);
+    } else {
+      if (serviceSelection?.length) {
+        const index = serviceSelection.findIndex((item) => item.serviceId === service.serviceId);
+        serviceSelection.splice(index, 1);
+        if (!serviceSelection.length) {
+          setServiceSelectionGrouped([]);
+        }
+        setServiceSelection([...serviceSelection]);
+      } else {
+      }
+    }
+  };
+  const handleServicePackage = (checked, packageData) => {
+    if (checked) {
       setServicePackageSelection((prev) => [
         ...prev,
         {
@@ -122,12 +143,17 @@ const SelectServices = ({
                 serviceGroups={serviceGroups}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedGroupId={selectedGroupId}
-                setServiceSelection={setServiceSelection}
                 serviceSelection={serviceSelection}
+                handleServiceGroup={handleServiceGroup}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>
-            <YourServiceSelection serviceSelectionGrouped={serviceSelectionGrouped} />
+            <YourServiceSelection
+              serviceSelectionGrouped={serviceSelectionGrouped}
+              servicePackageSelection={servicePackageSelection}
+              handleServicePackage={handleServicePackage}
+              handleServiceGroup={handleServiceGroup}
+            />
           </>
         </Grid>
       ) : (

@@ -1,12 +1,9 @@
 // import packages
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useDispatch } from "react-redux";
-import { isUndefined } from "lodash";
-import { pageNotFound, rootPath } from "@routes/routePaths";
+import { rootPath } from "@routes/routePaths";
 import {
-  Avatar,
   MenuItem,
-  Container,
   Menu,
   Button,
   Typography,
@@ -18,14 +15,10 @@ import {
   TextField
 } from "@mui/material";
 import { MenuRounded } from "@mui/icons-material";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
-import Icons from "@assets/images/icons";
-import { find as _find } from "lodash";
-import { useSyncExternalStore } from "react";
 
 import { emitter } from "@utils/emitter";
 
@@ -35,6 +28,7 @@ import { triggerLogout } from "@config/msal-auth";
 // import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import { getGroupIconURL } from "@utils/appointment";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -89,11 +83,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   ];
 
   const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
-
-  const getGroupIconURL = (groupIconName = "na") => {
-    const icn = _find(Icons, { name: groupIconName.toLowerCase() });
-    return icn ? icn.url : "";
-  };
 
   if (IsHidden) {
     return null;
@@ -238,7 +227,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
           </Box>
           <Box sx={{ display: { sm: "none !important", md: "none", lg: "block !important" } }}>
-            {headerBtnAttr && (
+            {headerBtnAttr && headerBtnAttr?.title && (
               <Button
                 disableElevation
                 type="submit"

@@ -2,11 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Box, Checkbox, FormControl, FormControlLabel, Tab, Tabs, Tooltip, Typography } from "@mui/material";
 import { tabsClasses } from "@mui/material/Tabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import Icons from "@assets/images/icons";
-import { find as _find } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
+import { getGroupIconURL } from "@utils/appointment";
 
 function ServiceGroupTabs({
   searchParam,
@@ -14,7 +13,7 @@ function ServiceGroupTabs({
   selectedGroupId,
   setSelectedGroupId,
   serviceSelection,
-  setServiceSelection
+  handleServiceGroup
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -31,29 +30,6 @@ function ServiceGroupTabs({
     setSelectedGroupId(id);
   };
 
-  const getGroupIconURL = (groupIconName = "na") => {
-    const icn = _find(Icons, { name: groupIconName.toLowerCase() });
-    return icn ? icn.url : "";
-  };
-
-  const handleServiceGroup = (e, service) => {
-    if (e.target.checked) {
-      setServiceSelection((prev) => [
-        ...prev,
-        {
-          ...service,
-          serviceGroupId: selectedServiceData.serviceGroupId,
-          serviceGroupName: selectedServiceData.serviceGroupName
-        }
-      ]);
-    } else {
-      if (serviceSelection?.length) {
-        const index = serviceSelection.findIndex((item) => item.serviceId === service.serviceId);
-        serviceSelection.splice(index, 1);
-        setServiceSelection([...serviceSelection]);
-      }
-    }
-  };
   return (
     <>
       <Box sx={{ marginBottom: "24px" }}>
@@ -135,7 +111,7 @@ function ServiceGroupTabs({
                           name={service.serviceName}
                           label={service.serviceName}
                           sx={AppointmentStyles().checkBoxLabel}
-                          onChange={(e) => handleServiceGroup(e, service)}
+                          onChange={(e) => handleServiceGroup(e.target.checked, service, selectedServiceData)}
                         />
                         {/* <Tooltip
                                     title="This service is part of one of your packages!"

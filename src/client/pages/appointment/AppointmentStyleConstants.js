@@ -343,13 +343,16 @@ const AppointmentStyles = () => {
     marginLeft: "12px",
     fontWeight: "700",
     fontSize: "14px",
-    color: (theme) => theme.palette.header.groupText
+    display: "flex",
+    color: (theme) => theme.palette.primary.main
+  };
+  const selectedServiceIcon = {
+    width: "20px"
   };
   const selectedServiceDesc = {
     marginBottom: "6px",
     marginLeft: "12px",
     fontSize: "14px",
-    paddingLeft: "20px",
     color: (theme) => theme.palette.header.groupText
   };
   const activeServicePackageButton = {
@@ -438,7 +441,8 @@ const AppointmentStyles = () => {
     linkStyle,
     selectedServiceHeader,
     selectedServiceDesc,
-    activeServicePackageButton
+    activeServicePackageButton,
+    selectedServiceIcon
   };
 };
 export default AppointmentStyles;

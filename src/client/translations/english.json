@@ -315,8 +315,11 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
+  "SELECT_LOCATION_TO_CONTINUE": "Please select location to continue",
   "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
   "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User",
   "YOUR_SELECTION": "Your Selection",
-  "SELECT_TO_CONTINUE": "Please select service to continue."
+  "SELECT_TO_CONTINUE": "Please select service to continue.",
+  "SERVICE_FROM_PACKAGE": "Service from Package",
+  "USED_FROM": "Used from"
 }

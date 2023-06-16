@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
   const [currentStep, setCurrentStep] = useState(1);
+  const [selectedStates, setSelectedStates] = useState({});
   /*-----customer tab utils-----*/
   const [customerId, setCustomerId] = useState(null);
   const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
@@ -95,7 +96,16 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 1,
       caption: "Select Location",
-      renderComponent: <SelectLocation />
+      renderComponent: (
+        <SelectLocation
+          setSelectedStates={setSelectedStates}
+          selectedStates={selectedStates}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+        />
+      )
     },
     {
       stepCount: 2,
