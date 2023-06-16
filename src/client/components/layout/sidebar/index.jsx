@@ -13,114 +13,43 @@ import {
   ListItemText,
   ListItemIcon
 } from "@mui/material";
-import SidebarStyleConstants from "../sidebar/sidebarStyleConstants";
 import dashboardIcon from "@assets/images/svg/dashboard-icon-grey.svg";
 import schedulerIcon from "@assets/images/svg/scheduler-icon-grey.svg";
 import servicesIcon from "@assets/images/svg/services-icon-grey.svg";
 import equipmentIcon from "@assets/images/svg/equipment-icon-grey.svg";
 import adminIconGrey from "@assets/images/svg/admin-icon-grey.svg";
 import downArrow from "@assets/images/svg/down-arrow.svg";
-import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import dtLogo from "@assets/images/dt-gradient-logo.png";
-// import redux actions
-import { fetchUserPermissions } from "@redux/slices/permissions";
-
-// import constants
-import { getActiveMenu } from "@config/app-config";
-import { MENU_LIST } from "./sidebar";
 
 // import css
 import "./sidebar.scss";
-const data = [
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "User",
-    route: "/users"
-  },
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "Roles",
-    route: "/roles/main"
-  },
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "Locations",
-    route: "/locations"
-  },
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "Clients",
-    route: "/client"
-  },
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "Inventory",
-    route: "/users"
-  },
-  {
-    icon: (
-      <>
-        <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
-        <Divider orientation="vertical" />
-      </>
-    ),
-    label: "Practitioner",
-    route: "/practitioner"
-  }
-];
+
 const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) => {
   const [open, setOpen] = React.useState(true);
-  const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const userPermissions = useSelector((state) => state?.userPermissions);
+  const [activeMenu, setActive] = useState(null);
+  const [activeSubMenu, setActiveSub] = useState(null);
+  const navigations = useSelector((state) => state.navigationMenus?.menus);
 
-  const [active, setActive] = useState([]);
-  const [sideNavMenus, setSideNavMenus] = useState([]);
-
-  const activeMenu = getActiveMenu(location);
-  const currentMenu = sideNavMenus?.find((menus) => menus?.submenu?.some((subMenu) => subMenu?.route === activeMenu));
-
-  useEffect(() => {
-    setActive([activeMenu, currentMenu?.menu?.route]);
-  }, [activeMenu, currentMenu]);
-
-  // FOR DISPATCHING THE FETCH USER PERMISSIONS
-  useEffect(() => {
-    !IsHidden && dispatch(fetchUserPermissions(3396));
-  }, [dispatch, IsHidden]);
-
-  // FOR GETTING THE MENUS BASED ON USER PERMISSIONS
-  useEffect(() => {
-    setSideNavMenus(MENU_LIST(userPermissions?.permissions || []));
-  }, [userPermissions]);
+  const menuIcons = {
+    Dashboard: dashboardIcon,
+    Scheduler: schedulerIcon,
+    Services: servicesIcon,
+    Admin: adminIconGrey
+  };
+  const handleNavigate = (link, target, id, subId) => {
+    setActive(id);
+    setActiveSub(subId);
+    if (toggleSidebar) handleDrawerToggle();
+    if (target === "_blank" || link.includes("http")) {
+      window.open(link);
+    } else {
+      navigate(link);
+    }
+  };
 
   if (IsHidden) {
     return null;
@@ -149,102 +78,88 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
           </ListItem>
         </List>
         <List>
-          <ListItem sx={{ p: 0 }}>
-            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
-              <img src={dashboardIcon} alt="dashboard-icon" width="24" height="24" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem sx={{ p: 0 }}>
-            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
-              <img src={schedulerIcon} alt="scheduler-icon" width="24" height="24" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem sx={{ p: 0 }}>
-            <ListItemButton sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}>
-              <img src={servicesIcon} alt="services-icon" width="24" height="24" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem sx={{ p: 0 }}>
-            <Box
-              sx={{
-                justifyContent: "center",
-                width: "149px",
-                bgcolor: open ? "rgba(255, 255, 255, 1)" : null,
-                pb: open ? 2 : 0
-              }}
-            >
-              <ListItemButton
-                alignItems="flex-start"
-                onClick={() => setOpen(!open)}
-                sx={{
-                  paddingTop: "26px",
-                  paddingBottom: open ? "0" : "26px",
-                  "&:hover, &:focus": { "& svg": { opacity: open ? 1 : 0 } }
-                }}
-              >
-                <ListItemText
-                  primary={
-                    <>
-                      <img src={adminIconGrey} />
-                    </>
-                  }
-                  primaryTypographyProps={{
-                    fontSize: 15,
-                    fontWeight: "medium",
-                    lineHeight: "20px",
-                    mb: "2px",
-                    color: "#000",
-                    textAlign: "center"
-                  }}
-                  // secondary="Authentication, Firestore Database, Realtime Database, Storage, Hosting, Functions, and Machine Learning"
-                  // secondaryTypographyProps={{
-                  //   noWrap: true,
-                  //   fontSize: 12,
-                  //   lineHeight: "16px",
-                  //   color: open ? "rgba(0,0,0,0)" : "#737485"
-                  // }}
-                  sx={{ my: 0 }}
-                />
-                <img
-                  src={downArrow}
-                  style={{
-                    mr: -1,
-                    transform: open ? "rotate(-180deg)" : "rotate(0)",
-                    transition: "0.2s",
-                    marginTop: "10px"
-                  }}
-                />
-                {/* <KeyboardArrowDown /> */}
-              </ListItemButton>
-              {open &&
-                data.map((item) => (
+          {navigations &&
+            navigations?.menu?.map((dt) => {
+              return dt?.submenu?.length === 0 ? (
+                <ListItem sx={{ p: 0 }}>
                   <ListItemButton
-                    key={item.label}
-                    sx={{ py: 0, minHeight: 32, color: "#737485" }}
-                    onClick={() => handleNavigate(item.route)}
+                    selected={activeMenu === dt.id}
+                    onClick={() => handleNavigate(dt.route, null, dt.id, null)}
+                    sx={{ justifyContent: "center", paddingTop: "26px", paddingBottom: "26px" }}
                   >
-                    <ListItemIcon sx={{ color: "inherit", minWidth: "32px" }}>{item.icon}</ListItemIcon>
-                    <ListItemText
-                      primary={item.label}
-                      primaryTypographyProps={{ fontSize: 14, fontWeight: "medium" }}
-                    />
+                    <img src={menuIcons[dt.name]} alt="dashboard-icon" width="24" height="24" />
                   </ListItemButton>
-                ))}
-            </Box>
-          </ListItem>
+                </ListItem>
+              ) : (
+                <ListItem sx={{ p: 0 }}>
+                  <Box
+                    sx={{
+                      justifyContent: "center",
+                      width: "149px",
+                      bgcolor: open ? "rgba(255, 255, 255, 1)" : null,
+                      pb: open ? 2 : 0
+                    }}
+                  >
+                    <ListItemButton
+                      alignItems="flex-start"
+                      onClick={() => {
+                        setOpen(!open);
+                      }}
+                      sx={{
+                        paddingTop: "26px",
+                        paddingBottom: open ? "0" : "26px",
+                        "&:hover, &:focus": { "& svg": { opacity: open ? 1 : 0 } }
+                      }}
+                    >
+                      <ListItemText
+                        primary={<img src={menuIcons[dt.name]} />}
+                        primaryTypographyProps={{
+                          fontSize: 15,
+                          fontWeight: "medium",
+                          lineHeight: "20px",
+                          mb: "2px",
+                          color: "#000",
+                          textAlign: "center"
+                        }}
+                        sx={{ my: 0 }}
+                      />
+                      <img
+                        src={downArrow}
+                        style={{
+                          mr: -1,
+                          transform: open ? "rotate(-180deg)" : "rotate(0)",
+                          transition: "0.2s",
+                          marginTop: "10px"
+                        }}
+                      />
+                      {/* <KeyboardArrowDown /> */}
+                    </ListItemButton>
+                    {open &&
+                      dt?.submenu?.map((item) => (
+                        <ListItemButton
+                          key={item.id}
+                          sx={{ py: 0, minHeight: 32, color: "#737485" }}
+                          selected={activeSubMenu === item.id}
+                          onClick={() => handleNavigate(item.route, null, null, item.id)}
+                        >
+                          <ListItemIcon sx={{ color: "inherit", minWidth: "32px" }}>
+                            <FiberManualRecordRoundedIcon sx={{ fontSize: "5px" }} />
+                            <Divider orientation="vertical" />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={item.name}
+                            primaryTypographyProps={{ fontSize: 14, fontWeight: "medium" }}
+                          />
+                        </ListItemButton>
+                      ))}
+                  </Box>
+                </ListItem>
+              );
+            })}
         </List>
         <Toolbar />
       </>
     );
-  };
-
-  const handleNavigate = (link, target) => {
-    if (toggleSidebar) handleDrawerToggle();
-    if (target === "_blank" || link.includes("http")) {
-      window.open(link);
-    } else {
-      navigate(link);
-    }
   };
 
   return (

@@ -175,7 +175,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (
@@ -204,7 +204,7 @@ const details = (props) => {
                 control={control}
                 rules={{
                   required: errorMessage.Required,
-                  pattern: { value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }
+                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
                 }}
                 defaultValue=""
                 render={({ field }) => (

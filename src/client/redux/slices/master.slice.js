@@ -65,6 +65,42 @@ export const masterSlice = createSlice({
       state.error = ""; // action.error.message;
       state.locationList = [];
     });
+    builder.addCase(masterLocationsById.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locationList = [];
+    });
+    builder.addCase(masterLocationsById.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
+      state.error = "";
+    });
+    builder.addCase(masterLocationsById.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.locationList = [];
+    });
+    builder.addCase(masterAllLocations.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locationList = [];
+    });
+    builder.addCase(masterAllLocations.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
+      state.error = "";
+    });
+    builder.addCase(masterAllLocations.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.locationList = [];
+    });
   }
 });
 
@@ -75,6 +111,17 @@ export const masterList = createAsyncThunk("masterList", (data) => {
 });
 export const masterLocationList = createAsyncThunk("masterLocationList", (data) => {
   return apiCall({ url: MASTER.masterLocationList(), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
+
+export const masterLocationsById = createAsyncThunk("masterLocationsById", (id) => {
+  return apiCall({ url: MASTER.masterLocationsById(id), method: "GET" }).then((response) => {
+    return response;
+  });
+});
+export const masterAllLocations = createAsyncThunk("masterAllLocations", (data) => {
+  return apiCall({ url: MASTER.masterAllLocations(), method: "GET", data }).then((response) => {
     return response;
   });
 });

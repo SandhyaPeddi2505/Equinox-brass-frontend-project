@@ -8,7 +8,7 @@ import { locales } from "@translations";
 import { styleData } from "../../../practitionerStyles";
 import { getDateTime } from "@utils/date";
 import map from "lodash.map";
-
+import Backdrop from "@components/loader";
 const Table = lazy(() => import("../../../table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -172,7 +172,7 @@ const CustomAvaliablity = ({ setCustomUpdateView, locationId, employeeId }) => {
   return (
     <>
       {isLoading ? (
-        <CircularProgress color="inherit" size={16} />
+        <Backdrop open={isLoading} />
       ) : avaiablityList ? (
         <Table
           hiddenColumnData={{

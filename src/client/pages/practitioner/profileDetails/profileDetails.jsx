@@ -1,8 +1,9 @@
 import { Box, Grid, Paper, Typography } from "@mui/material";
-import React, { lazy, useCallback, useState } from "react";
+import React, { lazy, useCallback, useEffect, useState } from "react";
 
 import PersonalInfoIcon from "@assets/images/svg/personal-Info-Icon.svg";
 import ProfessionalInfoIcon from "@assets/images/svg/professional-Info-Icon.svg";
+import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useSelector } from "react-redux";
@@ -13,6 +14,16 @@ const CommonProfile = lazy(() => import("./profileCommon"));
 const ProfileDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({
+      onClickMethod: null,
+      isVisible: true,
+      pageHeader: locales[language].PRACTITIONER
+    });
+  }, [language]);
+
   const { technicianDetails, getData } = props;
   const [payload, setPayload] = useState(technicianDetails);
   const [isEditOpen, setEditOpen] = useState(false);

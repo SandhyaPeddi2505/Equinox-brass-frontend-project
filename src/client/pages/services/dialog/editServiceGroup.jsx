@@ -233,7 +233,7 @@ export default function EditServiceGroupDialog(props) {
                       backgroundColor: "#fff",
                       fontWeight: "400",
                       fontSize: "12px",
-                      color: (theme) => theme.palette.header.main,
+                      color: (theme) => theme.palette.header.groupText,
                       paddingBottom: "10px"
                     }}
                   >

@@ -1,20 +1,36 @@
-import React, { useState, useEffect } from "react";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogContent,
+  DialogContentText,
+  Grid,
+  Paper,
+  Switch,
+  TextField,
+  Typography
+} from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-import { useForm, Controller } from "react-hook-form";
+
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
+import DateCalendarNotes from "./dateCalendarNotes";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import { Box, Grid, Typography, Switch, Autocomplete, Paper, TextField, Button, CircularProgress } from "@mui/material";
 import TextFieldInput from "@components/textField";
 import { createAvaiablity } from "@redux/slices/customAvaiablity.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { successMessage, errorMessage } from "@config/app-config";
+import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
-import { timeSlots } from "@utils/countDownTimer";
-import { getDurationBetweenTime } from "@utils/date";
-import DateCalendarNotes from "./dateCalendarNotes";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
+import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import { timeSlots } from "@utils/countDownTimer";
+
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -25,6 +41,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   const [isEndLower, setEndTimeLower] = useState(false);
   const [isDayOff, setDayOff] = useState(false);
   const [calculatedHours, setCalculatedHours] = useState("");
+  const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [selectedStartDate, setStartDate] = useState("");
+  const [selectedEndDate, setEndDate] = useState("");
   const {
     handleSubmit,
     control,
@@ -76,16 +95,9 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
     dispatch(createAvaiablity(payload))
       .unwrap()
       .then((response) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.avaiablityCreated,
-            type: "success"
-          })
-        );
-        reset();
-        setLoading(false);
-        setCustomCreateView(false);
+        setStartDate(formatDateDDMMMYYYY(response?.empCustomWorkingHours[0]?.effectiveStartDate));
+        setEndDate(formatDateDDMMMYYYY(response?.empCustomWorkingHours[0]?.effectiveEndDate));
+        setOpenSuccessDialog(true);
       })
       .catch((err) => {
         dispatch(
@@ -98,7 +110,12 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
         setLoading(false);
       });
   };
-
+  const onDialogDone = () => {
+    reset();
+    setLoading(false);
+    setOpenSuccessDialog(false);
+    setCustomCreateView(false);
+  };
   return (
     <>
       <Grid container spacing={2}>
@@ -275,6 +292,30 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
           </Paper>
         </Grid>
       </Grid>
+      <Dialog open={openSuccessDialog} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+            <img src={successDialogIcon} height="150" />
+            <Typography sx={styleData.successDialogDoneButton}>
+              <b>{locales[language].DONE} !</b>
+            </Typography>
+            <Typography sx={{ marginBottom: "24px", fontWeight: "400", fontSize: "14px", color: "#84858F" }}>
+              {locales[language].CUSTOM_AVAILABILITY_CREATED}
+            </Typography>
+            <Typography sx={styleData.dialogTypographyDateTime}>
+              {selectedStartDate} - {selectedEndDate}
+            </Typography>
+            {isStartTimeSet && isEndTimeSet && (
+              <Typography sx={styleData.dialogTypographyDateTime}>
+                {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
+              </Typography>
+            )}
+            <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>
+              {locales[language].DONE}
+            </Button>
+          </DialogContentText>
+        </DialogContent>
+      </Dialog>
     </>
   );
 };

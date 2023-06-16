@@ -47,7 +47,7 @@ export const styleData = {
     color: (theme) => theme.palette.info.darkBlue
   },
   customAvaiablityTitles: {
-    color: (theme) => theme.palette.header.main,
+    color: (theme) => theme.palette.header.groupText,
     marginBottom: "24px",
     fontWeight: "700",
     fontSize: "14px"
@@ -127,6 +127,19 @@ export const styleData = {
       fontSize: "12px",
       color: (theme) => theme.palette.header.titleColor
     }
+  },
+  successDialogDoneButton: {
+    marginTop: "28px",
+    marginBottom: "28px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: "#232429"
+  },
+  dialogTypographyDateTime: {
+    marginBottom: "16px",
+    fontWeight: "600",
+    fontSize: "14px",
+    color: "#232429"
   },
   paperForDateCalender: {
     bgcolor: (theme) => theme.palette.background.paper,
