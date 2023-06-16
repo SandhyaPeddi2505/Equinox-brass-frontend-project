@@ -22,6 +22,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { masterLocationsById, masterAllLocations } from "@redux/slices/master.slice";
 
 const SelectLocation = ({
+  selectedCustomer,
   selectedStates,
   setSelectedStates,
   locations,
@@ -41,6 +42,8 @@ const SelectLocation = ({
   const [locationData, setLocationData] = useState(null);
   const [allLocation, setAllLocation] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
+  const [showUserLocation, setShowUserLocation] = useState(true);
+  const { clientId } = selectedCustomer;
 
   useEffect(() => {
     if (formEditMode) {
@@ -49,10 +52,10 @@ const SelectLocation = ({
   }, [formEditMode]);
 
   useEffect(() => {
-    dispatch(masterLocationsById(75)).then((resp) => {
+    dispatch(masterLocationsById(clientId)).then((resp) => {
       setLocationData(resp?.payload?.data);
     });
-  }, []);
+  }, [clientId]);
 
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
@@ -83,9 +86,11 @@ const SelectLocation = ({
                 if (v) {
                   setSelectedStates({ ...selectedStates, location: v });
                   setPreferredLocationName(v);
+                  setShowUserLocation(false);
                 }
                 if (reason === "clear") {
                   setPreferredLocationName({});
+                  setShowUserLocation(true);
                 }
               }}
               renderOption={(props, option) => (
@@ -100,27 +105,36 @@ const SelectLocation = ({
         {preferredLocationName.notes && (
           <Typography sx={AppointmentStyles().selectLocDesc}>Note : {preferredLocationName.notes}</Typography>
         )}
-        <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
-          <FormControl sx={AppointmentStyles().widthFull}>
-            <RadioGroup
-              aria-labelledby="demo-radio-buttons-group-label"
-              defaultValue="female"
-              name="radio-buttons-group"
-            >
-              {locationData &&
-                locationData.map((item) => (
-                  <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
-                    <FormControlLabel
-                      value={item.id}
-                      control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.locationName}
-                    />
-                    <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
-                  </Box>
-                ))}
-            </RadioGroup>
-          </FormControl>
-        </Paper>
+        {showUserLocation && clientId && (
+          <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
+            <FormControl sx={AppointmentStyles().widthFull}>
+              <Controller
+                name="selectedLocation"
+                control={control}
+                defaultValue=""
+                render={({ field }) => (
+                  <RadioGroup
+                    aria-labelledby="demo-radio-buttons-group-label"
+                    defaultValue="female"
+                    name="radio-buttons-group"
+                  >
+                    {locationData &&
+                      locationData.map((item) => (
+                        <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
+                          <FormControlLabel
+                            value={item.id}
+                            control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                            label={item.locationName}
+                          />
+                          <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
+                        </Box>
+                      ))}
+                  </RadioGroup>
+                )}
+              />
+            </FormControl>
+          </Paper>
+        )}
       </Box>
     </>
   );
