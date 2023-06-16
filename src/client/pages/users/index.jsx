@@ -117,6 +117,7 @@ const Users = () => {
       .unwrap()
       .then((response) => {
         getUsersList();
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -124,10 +125,10 @@ const Users = () => {
             type: "success"
           })
         );
-        setIsLoading(false);
       })
       .catch((err) => {
         getUsersList();
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -135,7 +136,6 @@ const Users = () => {
             type: "error"
           })
         );
-        setIsLoading(false);
       });
   };
   const columns = [
@@ -274,8 +274,8 @@ const Users = () => {
             type: "success"
           })
         );
-        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -285,8 +285,8 @@ const Users = () => {
             type: "error"
           })
         );
-        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false); 
       });
   };
 
