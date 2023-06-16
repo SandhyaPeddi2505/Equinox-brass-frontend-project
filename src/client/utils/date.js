@@ -1,4 +1,5 @@
 import map from "lodash.map";
+
 const moment = require("moment");
 export const getTime = (time) => moment(time).format("hh:mm A");
 export const convertTime = (time) => moment(time, ["HH:mm"]).format("hh:mm A");
@@ -15,7 +16,7 @@ export const getDateUtc = (dateTime) => {
 
 export const getDayFromDates = (dateArray) => {
   return map(dateArray, (value, key) => {
-    return moment(value.date).date() - 1;
+    return moment(value.date).date();
   });
 };
 
