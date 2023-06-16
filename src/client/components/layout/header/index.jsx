@@ -19,8 +19,6 @@ import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
 import TranslateIcon from "@mui/icons-material/Translate";
-import Icons from "@assets/images/icons";
-import { find as _find } from "lodash";
 
 import { emitter } from "@utils/emitter";
 
@@ -30,6 +28,7 @@ import { triggerLogout } from "@config/msal-auth";
 // import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import { getGroupIconURL } from "@utils/appointment";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -84,11 +83,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   ];
 
   const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
-
-  const getGroupIconURL = (groupIconName = "na") => {
-    const icn = _find(Icons, { name: groupIconName.toLowerCase() });
-    return icn ? icn.url : "";
-  };
 
   if (IsHidden) {
     return null;

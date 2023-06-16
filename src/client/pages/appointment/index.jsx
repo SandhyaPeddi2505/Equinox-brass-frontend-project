@@ -17,9 +17,12 @@ const Appointment = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
+
+  /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -88,7 +91,11 @@ const Appointment = () => {
   return (
     <>
       {isAppointmentOpen && (
-        <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} selectedService={selectedService} />
+        <NewAppointmentDialog
+          isOpen={isAppointmentOpen}
+          onClose={handleDialogOpen}
+          defaultServiceGroup={selectedService}
+        />
       )}
     </>
   );

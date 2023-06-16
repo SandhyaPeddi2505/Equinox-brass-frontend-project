@@ -1,8 +1,7 @@
-import React, { useCallback, useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Autocomplete, Typography, TextField, Box, Button } from "@mui/material";
-import { find as _find } from "lodash";
+import { Typography, Box, Button } from "@mui/material";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -10,8 +9,8 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import NewAppointmentDetails from "./newAppointmentDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
-import debounce from "lodash.debounce";
 import AddNewUser from "./addNewUser";
+import SearchField from "./searchField";
 
 const USER_APPROACH = {
   NEW: "NEW",
@@ -74,20 +73,16 @@ const NewAppointment = ({
         );
     }
   };
-  const searchCustomer = useCallback(
-    debounce((e) => getSuggestions(e), 500),
-    []
-  );
+
   return (
     <>
       {selectUserApproach !== USER_APPROACH.NEW ? (
         <Box sx={AppointmentStyles().newAppointmentBox}>
           <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
           <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
-          <Autocomplete
+          <SearchField
             id="disabled-options-demo"
             loading={loading}
-            onInputChange={(e) => searchCustomer(e)}
             onChange={(event, value) => {
               if (event.target.value) {
                 setSelectUserApproach(USER_APPROACH.EXISTING);
@@ -96,17 +91,11 @@ const NewAppointment = ({
                 setCustomerId(value.clientId);
               }
             }}
+            getSuggestions={getSuggestions}
             value={selectedCustomer}
             options={customers}
-            noOptionsText={"No Data"}
-            sx={{ width: 540, marginRight: "12px" }}
-            getOptionLabel={(option) => option?.name}
-            renderOption={(props, option) => (
-              <li {...props} value={option?.clientId} key={option?.clientId}>
-                {option?.name}
-              </li>
-            )}
-            renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_CUSTOMER} />}
+            optionId={"clientId"}
+            optionLabel={"name"}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
             <NewAppointmentDetails customerId={customerId} />
