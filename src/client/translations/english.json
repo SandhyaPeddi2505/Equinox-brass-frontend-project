@@ -315,5 +315,6 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
-  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User"
+  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User",
+  "SELECT_LOCATION_TO_CONTINUE":"Please select location to continue"
 }

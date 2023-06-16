@@ -19,8 +19,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
   const formRef = useRef();
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setLoading] = useState(false);
+  const [selectedStates, setSelectedStates] = useState({});
   const globalReducer = useSelector((state) => state.globalReducer);
-
+  console.log(selectedStates);
   const {
     register,
     handleSubmit,
@@ -68,7 +69,16 @@ const NewAppointmentDialog = ({ isOpen, onClose, open, handleClose, serviceGroup
     {
       stepCount: 1,
       caption: "Select Location",
-      renderComponent: <SelectLocation />
+      renderComponent: (
+        <SelectLocation
+          setSelectedStates={setSelectedStates}
+          selectedStates={selectedStates}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+        />
+      )
     },
     {
       stepCount: 2,
