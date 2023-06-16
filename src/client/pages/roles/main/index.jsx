@@ -400,15 +400,10 @@ const Roles = () => {
                 >
                   {locales[language].CANCEL}
                 </Button>
-                {isLoading ? (
-                  <Button variant="contained" sx={RolesStyles().saveButton}>
-                    <CircularProgress color="inherit" size={16} />
-                  </Button>
-                ) : (
-                  <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
-                    {locales[language].SAVE_CHANGES}
-                  </Button>
-                )}
+
+                <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
+                  {locales[language].SAVE_CHANGES}
+                </Button>
               </Toolbar>
             )}
           </Paper>
