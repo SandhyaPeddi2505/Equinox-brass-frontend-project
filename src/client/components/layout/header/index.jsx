@@ -1,12 +1,9 @@
 // import packages
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useDispatch } from "react-redux";
-import { isUndefined } from "lodash";
-import { pageNotFound, rootPath } from "@routes/routePaths";
+import { rootPath } from "@routes/routePaths";
 import {
-  Avatar,
   MenuItem,
-  Container,
   Menu,
   Button,
   Typography,
@@ -18,7 +15,6 @@ import {
   TextField
 } from "@mui/material";
 import { MenuRounded } from "@mui/icons-material";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { useTheme } from "@mui/material/styles";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
@@ -238,7 +234,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
           </Box>
           <Box sx={{ display: { sm: "none !important", md: "none", lg: "block !important" } }}>
-            {headerBtnAttr && (
+            {headerBtnAttr && headerBtnAttr?.title && (
               <Button
                 disableElevation
                 type="submit"
