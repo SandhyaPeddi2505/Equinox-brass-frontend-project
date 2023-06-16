@@ -98,7 +98,7 @@ const Notes = (props) => {
     setListenEditor(false);
   };
   const onEditSaveHandler = () => {
-    const modifiedOn = new Date()
+    const modifiedOn = new Date();
     const updateNotes = {
       id: selectedList.id,
       note: editNoteTitle || selectedList.note,
@@ -133,28 +133,28 @@ const Notes = (props) => {
       }
       return noteDetails;
     });
-    setTypeId(selectedList.type)
-    setAction('updated');
+    setTypeId(selectedList.type);
+    setAction("updated");
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-        .unwrap()
-        .then((resp) => {
-          setDeletePopupSuccessOpen(true);
-          handleClose();
-          setAllNotes(notesArray);
-          setEditClick(false);
-          setAddNoteTitle("");
-          dispatch(fetchAllnotes(clientId));
-        })
-        .catch((err) => {
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        })
+          .unwrap()
+          .then((resp) => {
+            setDeletePopupSuccessOpen(true);
+            handleClose();
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            dispatch(fetchAllnotes(clientId));
+          })
+          .catch((err) => {
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
       : "";
   };
 
@@ -208,12 +208,12 @@ const Notes = (props) => {
   const closeDeleteSuccessDialog = () => {
     setDeletePopupSuccessOpen(false);
     setDeleteNoteTypeId();
-    setTypeId()
-    setAction()
+    setTypeId();
+    setAction();
   };
   const onDeleteDialogYesClick = () => {
-    setTypeId(selectedList.type)
-    setAction('deleted')
+    setTypeId(selectedList.type);
+    setAction("deleted");
     setDeleteNoteTypeId(selectedList.type);
     const removeList = notesList;
     const updatedDataDelete = _.filter(removeList, ({ id }) => id !== selectedList.id);
@@ -279,8 +279,8 @@ const Notes = (props) => {
     reset();
   };
   const SaveSharingWith = (data) => {
-    setTypeId(addNotesObj.type)
-    setAction('added')
+    setTypeId(addNotesObj.type);
+    setAction("added");
     handleDialogSharingDialog();
     const noteAdding = addNotesObj;
     noteAdding.sharingWith = data;
@@ -489,16 +489,14 @@ const Notes = (props) => {
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                     </>
-
                   )}
-
                 />
                 <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                   <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
                     Cancel
                   </Button>
                   <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                    Add Note
+                    Save
                   </Button>
                 </Box>
               </form>
@@ -518,7 +516,10 @@ const Notes = (props) => {
                       handleNoteChanger(e);
                     }}
                   />
-                  <Box sx={ClientStyles().errorMessage}> {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}</Box>
+                  <Box sx={ClientStyles().errorMessage}>
+                    {" "}
+                    {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
+                  </Box>
                   <Box sx={{ marginTop: "16px" }}>
                     <JEditor
                       value={selectedList.description}
@@ -550,13 +551,9 @@ const Notes = (props) => {
                       onClick={() => onDeleteHandler(selectedList)}
                     />
                   </Box>
-                  <Box
-                    sx={ClientStyles().mainContent}
-                  >
+                  <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
-                    <Box
-                      sx={ClientStyles().defaultContent}
-                    >
+                    <Box sx={ClientStyles().defaultContent}>
                       {selectedList?.modifiedOn
                         ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
                         : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
@@ -588,7 +585,13 @@ const Notes = (props) => {
         selectedList={selectedList}
         onDeleteDialogYesClick={onDeleteDialogYesClick}
       />
-      <DeleteSuccess deletePopupSuccessOpen={deletePopupSuccessOpen} selectedList={selectedList} closeDeleteSuccessDialog={closeDeleteSuccessDialog} action={action} typeId={typeId} />
+      <DeleteSuccess
+        deletePopupSuccessOpen={deletePopupSuccessOpen}
+        selectedList={selectedList}
+        closeDeleteSuccessDialog={closeDeleteSuccessDialog}
+        action={action}
+        typeId={typeId}
+      />
     </>
   );
 };
