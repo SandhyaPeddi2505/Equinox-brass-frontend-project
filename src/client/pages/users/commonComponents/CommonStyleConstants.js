@@ -125,10 +125,12 @@ const CommonStyleConstants = () => {
     bgcolor: (theme) => theme.palette.primary.contrastText,
     "&:hover": {
       backgroundColor: (theme) => theme.palette.primary.contrastText
+    },
+    "& .MuiChip-deleteIcon": {
+      fontSize: "18px"
     }
   };
   const assignedText = {
-    fontWeight: "700",
     fontSize: "14px",
     mt: 6,
     mb: 2,
