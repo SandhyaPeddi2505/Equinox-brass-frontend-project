@@ -314,5 +314,6 @@
   "SELECT_OR_ADD_CUSTOMER": "Please select or add customer to continue",
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
-  "CANECLED": "CANCELED"
+  "CANECLED": "CANCELED",
+  "MENDETORY_FIELDS":"Please fill the mandatory details to Add New User"
 }

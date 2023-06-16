@@ -297,5 +297,6 @@
   "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer",
   "COMPLETED": "Terminé",
   "NO_SHOW": "Pas de présentation",
-  "CANECLED": "Annulé"
+  "CANECLED": "Annulé",
+  "MENDETORY_FIELDS":"Veuillez remplir les informations obligatoires pour ajouter un nouvel utilisateur"
 }
