@@ -36,7 +36,7 @@ import { styleData } from "../locationsStyles";
 import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
-const AddLocation = ({ isOpen, onClose }) => {
+const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const createdBy = getCachedUser().username;
@@ -123,6 +123,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   // TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
+    setIsLoading(true);
     setSubmitInProgress(true);
     setLoading(true);
 
@@ -146,6 +147,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -160,6 +162,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       });
   };
 
