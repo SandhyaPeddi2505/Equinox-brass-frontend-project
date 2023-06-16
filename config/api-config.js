@@ -390,6 +390,6 @@ export const NAVIGATIONS = {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id}`;
   },
   getUserDetails: ()=>{
-    return `${API_BASE_ENDPOINT}securityservice-msal/msal/user`
+    return `${API_BASE_ENDPOINT}msal-security-service/msal/user`
   }
 };

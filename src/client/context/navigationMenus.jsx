@@ -1,7 +1,7 @@
 import { fetchNavigationMenu, getUserData } from "@redux/slices/navigationMenuSlice";
 import React, { createContext, useContext, useEffect } from "react";
 import { connect, useDispatch, useSelector } from "react-redux";
-
+import { showSnackBar } from "@redux/slices/global";
 const PermissionContext = createContext({});
 export const usePermissionContext = () => useContext(PermissionContext);
 
@@ -13,13 +13,14 @@ const PermissionProvider = (props) => {
   useEffect(() => {
     dispatch(getUserData())
       .then(({ payload }) => {
+        // commenting this line because this data is added only for ID 70
+        // dispatch(fetchNavigationMenu(payload.employeeId))
         dispatch(fetchNavigationMenu(70));
         return payload;
       })
-      .catch(() => {
+      .catch((res) => {
         dispatch(showSnackBar({ open: true, message: "No User Found", type: "warning" }));
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getPermissions, userDetails]);
 
   const contextValue = { ...rest, navigations };
