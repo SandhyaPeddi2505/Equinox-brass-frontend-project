@@ -65,6 +65,24 @@ export const masterSlice = createSlice({
       state.error = ""; // action.error.message;
       state.locationList = [];
     });
+    builder.addCase(masterAppointmentLocations.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locationList = [];
+    });
+    builder.addCase(masterAppointmentLocations.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
+      state.error = "";
+    });
+    builder.addCase(masterAppointmentLocations.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.locationList = [];
+    });
   }
 });
 
@@ -75,6 +93,12 @@ export const masterList = createAsyncThunk("masterList", (data) => {
 });
 export const masterLocationList = createAsyncThunk("masterLocationList", (data) => {
   return apiCall({ url: MASTER.masterLocationList(), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
+
+export const masterAppointmentLocations = createAsyncThunk("masterAppointmentLocations", (data) => {
+  return apiCall({ url: MASTER.masterAppointmentLocations(), method: "GET", data }).then((response) => {
     return response;
   });
 });

@@ -293,6 +293,9 @@ export const MASTER = {
   },
   masterLocationList: () => {
     return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  masterAppointmentLocations: () => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_line/select_location/1`;
   }
 };
 export const CLIENTLISTDETAILS = {
@@ -383,4 +386,13 @@ export const CLIENT = {
   },
   deletePreferences: (data) =>
     `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${data.locationId}/${data.clientId}`
+};
+
+export const NAVIGATIONS = {
+  getNavigations: (id) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id}`;
+  },
+  getUserDetails: ()=>{
+    return `${API_BASE_ENDPOINT}msal-security-service/msal/user`
+  }
 };

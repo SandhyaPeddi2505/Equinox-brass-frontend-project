@@ -6,15 +6,25 @@ import ClientTable from "./main/clientTable";
 import { emitter } from "@utils/emitter";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
+import Backdrop from "@components/loader";
 
 const Client = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [clientDialogopen, setClientDialogopen] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // loading of data
+
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(fetchClientList());
+    setIsLoading(true);
+    dispatch(fetchClientList())
+      .unwrap()
+      .then((response) => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   const dialogHandleClose = () => {
@@ -51,11 +61,13 @@ const Client = (props) => {
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
 
-  return (
+  return !isLoading ? (
     <>
       <ClientTable isLoading={isLoading} />
       <AddNewClient clientDialogopen={clientDialogopen} dialogHandleClose={dialogHandleClose} />
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 export default Client;

@@ -198,6 +198,7 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
+    saveUser();
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -231,7 +232,7 @@ const userLocations2 = (props) => {
     setLocation(filteredList);
   };
   const saveChanges = () => {
-    setShowSaveCancel(true)
+    setShowSaveCancel(true);
     const payload = {};
     const newRole = [];
     selectedRoles?.map((d) => {
@@ -324,8 +325,8 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,
@@ -336,8 +337,8 @@ const userLocations2 = (props) => {
         })
         .catch((err) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,
@@ -352,8 +353,8 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           setIsLoading(false);
-          getUsersList(true);
           props.handleClose();
+          getUsersList(true);
           dispatch(
             showSnackBar({
               open: true,
@@ -361,7 +362,7 @@ const userLocations2 = (props) => {
               type: "success"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -374,7 +375,7 @@ const userLocations2 = (props) => {
               type: "error"
             })
           );
-          setShowSaveCancel(false)
+          setShowSaveCancel(false);
         });
     }
   };
@@ -572,14 +573,18 @@ const userLocations2 = (props) => {
                   {locales[language].SAVE}
                 </Button>
               </>
-            ): showSaveCancel && <>
-                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
-                </Button>
-                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                  {locales[language].SAVE}
-                </Button>
-              </>}
+            ) : (
+              showSaveCancel && (
+                <>
+                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                    {locales[language].SAVE}
+                  </Button>
+                </>
+              )
+            )}
           </Box>
         </Grid>
       </Grid>

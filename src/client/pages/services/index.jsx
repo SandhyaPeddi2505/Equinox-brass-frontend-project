@@ -108,7 +108,6 @@ const Services = (props) => {
 
   useEffect(() => {
     if (serviceGroup?.data) {
-      
       if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
         setListData(serviceGrpObj.services);
@@ -224,6 +223,7 @@ const Services = (props) => {
       <AddNewServiceDialog
         open={isOpen}
         handleClose={handleClose}
+        selectedGroupId={selectedGroupId}
         serviceGroup={serviceGroup?.data}
         setRefreshParent={setRefreshParent}
         setNewlyAddedServiceId={setNewlyAddedServiceId}
