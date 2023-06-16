@@ -128,7 +128,6 @@ const CommonStyleConstants = () => {
     }
   };
   const assignedText = {
-    fontWeight: "700",
     fontSize: "14px",
     mt: 6,
     mb: 2,
