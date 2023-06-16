@@ -1,4 +1,17 @@
-import { Box, Grid, Button, Dialog, DialogTitle, Divider, Paper, Radio, RadioGroup, Typography, FormLabel, FormControlLabel } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Button,
+  Dialog,
+  DialogTitle,
+  Divider,
+  Paper,
+  Radio,
+  RadioGroup,
+  Typography,
+  FormLabel,
+  FormControlLabel
+} from "@mui/material";
 import React from "react";
 
 import ClientStyles from "../ClientStyleConstants";
@@ -10,8 +23,8 @@ import { Controller, useForm } from "react-hook-form";
 const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith }) => {
   const onSubmit = (data) => {
     SaveSharingWith(data.sharingOptions);
-    reset()
-  }
+    reset();
+  };
   const {
     control,
     handleSubmit,
@@ -38,26 +51,33 @@ const AddNotes = ({ isOpen, onClose, sharingOptions, SaveSharingWith }) => {
           <Divider sx={ClientStyles().notesDevider}></Divider>
           <Typography sx={ClientStyles().addNotesDesc}>{locales[language].ADD_NOTE_DESC}</Typography>
           <form onSubmit={handleSubmit(onSubmit)}>
+            <Controller
+              name="sharingOptions"
+              control={control}
+              rules={{ required: true }}
+              render={({ field: { value, ...rest }, fieldState: { error } }) => (
+                <>
+                  <Grid container>
+                    <Grid item xs={8} md={12}>
+                      <RadioGroup row {...rest} value={String(value)} sx={{ padding: "0 16px" }}>
+                        {sharingOptions &&
+                          sharingOptions?.map((option) => (
+                            <FormControlLabel
+                              sx={{ width: "100%" }}
+                              fullWidth
+                              value={option.id}
+                              control={<Radio />}
+                              label={option.sharingWith}
+                            />
+                          ))}
+                      </RadioGroup>
+                      {error && <Box sx={ClientStyles().errorMessage}>This field is required.</Box>}
+                    </Grid>
+                  </Grid>
+                </>
+              )}
+            />
 
-            <Grid item xs={8} md={6}>
-              <Controller
-
-                name="sharingOptions"
-                control={control}
-                rules={{ required: true }}
-                render={({ field: { value, ...rest }, fieldState: { error } }) => (
-                  <>
-                    <RadioGroup row {...rest} value={String(value)} sx={{ p: 2 }}>
-                      {sharingOptions &&
-                        sharingOptions?.map((option) => (
-                          <FormControlLabel value={option.id} control={<Radio />} label={option.sharingWith} />
-                        ))}
-                    </RadioGroup>
-                    {error && <Box sx={ClientStyles().errorMessage}>This field is required.</Box>}
-                  </>
-                )}
-              />
-            </Grid>
             <br />
             <Button autoFocus sx={ClientStyles().notesSaveButton} type="submit">
               Save
