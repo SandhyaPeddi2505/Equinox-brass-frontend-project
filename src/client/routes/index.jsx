@@ -2,7 +2,6 @@
 
 import * as paths from "./routePaths";
 
-import { CircularProgress } from "@mui/material";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import React, { Suspense, lazy } from "react";
 import { useIsAuthenticated, useMsal } from "@azure/msal-react";
@@ -70,7 +69,11 @@ const AllRoutes = () => {
     <BrowserRouter>
       {/* <Backdrop open={inProgress !== InteractionStatus.None} /> */}
       <BaseLayout>
-        <Suspense fallback={<Backdrop open={inProgress !== InteractionStatus.None} />}>
+        <Suspense
+        // fallback={
+        // <Backdrop open={true} />
+        // }
+        >
           <Routes>
             <Route index path={paths.rootPath} element={<Login />} />
             <Route element={<ProtectedRoute />}>
