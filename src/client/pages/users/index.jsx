@@ -138,7 +138,6 @@ const Users = () => {
     {
       field: "userId",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].USER_ID}</Box>,
-      // headerName: locales[language].USER_ID,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -147,7 +146,6 @@ const Users = () => {
     {
       field: "firstName",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].FIRST_NAME}</Box>,
-      // headerName: locales[language].FIRST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -156,7 +154,6 @@ const Users = () => {
     {
       field: "lastName",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LAST_NAME}</Box>,
-      // headerName: locales[language].LAST_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -165,7 +162,6 @@ const Users = () => {
     {
       field: "email",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].EMAIL}</Box>,
-      // headerName: locales[language].EMAIL,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -174,7 +170,6 @@ const Users = () => {
     {
       field: "userLocationRoles",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LOCATIONS}</Box>,
-      // headerName: locales[language].LOCATIONS,
       headerAlign: "left",
       minWidth: 160,
       flex: 1,
@@ -206,7 +201,6 @@ const Users = () => {
       field: "accessLocked",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].STATUS}</Box>,
 
-      // headerName: locales[language].STATUS,
       width: 100,
       headerAlign: "left",
       align: "left",
@@ -239,8 +233,6 @@ const Users = () => {
       headerAlign: "left",
       align: "left",
       renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].ACTIONS}</Box>,
-
-      // headerName: locales[language].ACTIONS,
 
       renderCell: (params) => {
         return (
