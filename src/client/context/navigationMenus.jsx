@@ -13,9 +13,9 @@ const PermissionProvider = (props) => {
   useEffect(() => {
     dispatch(getUserData())
       .then(({ payload }) => {
+        dispatch(fetchNavigationMenu(payload?.employeeId));
         // commenting this line because this data is added only for ID 70
-        // dispatch(fetchNavigationMenu(payload.employeeId))
-        dispatch(fetchNavigationMenu(70));
+        // dispatch(fetchNavigationMenu(70));
         return payload;
       })
       .catch((res) => {

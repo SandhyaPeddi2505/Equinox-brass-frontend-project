@@ -59,39 +59,6 @@ export const fetchNavigationMenu = createAsyncThunk("navigations", (userId) => {
 
 export const getUserData = createAsyncThunk("userDetails", (userId) => {
   return apiCall({ url: NAVIGATIONS.getUserDetails(), method: "GET" }).then((response) => response);
-  // return {
-  //   messages: null,
-
-  //   code: "Success 200 OK",
-
-  //   givenName: "Pilates",
-
-  //   surname: "tuser1est",
-
-  //   userPrincipalName: "Pilates.tuser1est@equinox.com",
-
-  //   businessPhones: [],
-
-  //   jobTitle: "Pilates, Senior",
-
-  //   companyName: "103-EQ - 92nd Street",
-
-  //   employeeId: "70",
-
-  //   mail: "Pilates.tuser1est@equinox.com",
-
-  //   mobilePhone: null,
-
-  //   officeLocation: "park Ave",
-
-  //   preferredLanguage: null,
-
-  //   id: "8e68dac8-2ed6-4ce4-917a-41cea45cfbaf",
-
-  //   displayName: "Pilatestuser1est",
-
-  //   adGroup: []
-  // };
 });
 
 export default navigations.reducer;
