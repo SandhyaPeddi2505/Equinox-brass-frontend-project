@@ -1,9 +1,9 @@
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
-import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
+import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { lazy, useEffect, useState } from "react";
-import { closeSnackBar, showSnackBar } from "@redux/slices/global";
-import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
+import React, { useEffect, useState } from "react";
+import { closeSnackBar } from "@redux/slices/global";
+import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
 import ClientStyles from "../ClientStyleConstants";
@@ -99,48 +99,34 @@ const ClientTable = (props) => {
     }
   ];
 
-  const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
-  // const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-  // const clientDetailsListCount = useSelector(
-  //   (state) => state.addNewClientReducer.clientListing?.data?.data?.totalNoOfElements
-  // );
-  // const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
+  const { id, autoHeight, sortColumn, sortBy, filters, title, toggleTitle } = props;
   const [clientList, setClientList] = useState([]);
-  // const [paginationModelData, setPaginationModel] = useState({
-  //   searchData: "*",
-  //   page: clientList?.data?.currentPageNumber || 0,
-  //   pageSize: clientList?.data?.pageSize || 10
-  // }); // coming from API
-  // const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
+  const [passengersCount, setPassengersCount] = useState(0);
+  const [controller, setController] = useState({
+    page: 0,
+    rowsPerPage: 10
+  });
+
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
-  const [totalRows, setTotalRows] = useState(0);
-  const [pageSize, setPageSize] = useState(10);
-  const [page, setPage] = useState(0);
-
-  // const [clientListCount, setClientListCount] = useState(0);
-
+  const dispatch = useDispatch();
   useEffect(() => {
     fetchData();
-  }, [page, pageSize]);
+  }, [controller, searchedValue]);
 
   const fetchData = () => {
     setIsLoading(true);
     const paginationModelData = {
-      searchData: "*",
-      page,
-      pageSize
+      searchData: searchedValue || "*",
+      page: controller.page,
+      pageSize: controller.rowsPerPage
     };
     setClientList([]);
-    console.log("initial paginationModelData ", paginationModelData);
     dispatch(fetchSearchClientList(paginationModelData))
       .unwrap()
       .then((resp) => {
-        console.log("initial resp ", resp);
-        setsearchedValue("");
         setClientList(resp.data.filteredClient);
-        console.log("resp.data.totalNoOfElements ", resp.data.totalNoOfElements);
-        setTotalRows(resp.data.totalNoOfElements);
+        setPassengersCount(resp.data.totalNoOfElements);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -154,30 +140,6 @@ const ClientTable = (props) => {
         setIsLoading(false);
       });
   };
-  // useEffect(() => {
-  //   setIsLoading(true);
-  //   console.log("initial paginationModelData ", paginationModelData);
-  //   dispatch(fetchSearchClientList(paginationModelData))
-  //     .unwrap()
-  //     .then((resp) => {
-  //       console.log("initial resp ", resp);
-  //       setsearchedValue("");
-
-  //       setClientListCount(resp.data.totalNoOfElements);
-  //       setClientList(resp.data.filteredClient);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((err) => {
-  //       dispatch(
-  //         closeSnackBar({
-  //           open: true,
-  //           message: err,
-  //           type: "error"
-  //         })
-  //       );
-  //       setIsLoading(false);
-  //     });
-  // }, []);
   const Toolbar = () => {
     return (
       <Box
@@ -198,19 +160,6 @@ const ClientTable = (props) => {
       </Box>
     );
   };
-  const dispatch = useDispatch();
-
-  // const clientTableList = () => {
-  //   console.log("filteredList ", filteredList);
-  //   if (filteredList?.data?.length > 0) {
-  //     return filteredList?.data;
-  //   } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
-  //     return [];
-  //   } else {
-  //     console.log("clientDetailsList ", clientDetailsList);
-  //     return clientDetailsList?.filteredClient || "";
-  //   }
-  // };
 
   const handleRowClick = (row) => {
     navigate(`/client/details/${row.row.clientId}`);
@@ -218,90 +167,24 @@ const ClientTable = (props) => {
 
   const navigate = useNavigate();
 
-  const onPageChange = (model) => {
-    // const paginationData = {
-    //   searchData: searchedValue || "*",
-    //   pageSize: model.pageSize,
-    //   page: model.page
-    // };
-    // console.log("model ", model);
-    // setCurrentPage(model.page);
-    // dispatch(fetchSearchClientList(paginationData)) // initial API Render
-    //   .unwrap()
-    //   .then((resp) => {
-    //     console.log("RESP", resp);
-    //     console.log("paginationData", paginationData);
-    //     // setFilteredList(resp.data.filteredClient);
-    //     setClientList(resp.data.filteredClient);
-    //     setClientListCount(resp.data.totalNoOfElements);
-    //     //setCurrentPage(resp.data.currentPageNumber);
-    //     setPaginationModel((prev) => ({
-    //       ...prev,
-    //       page: resp.data.currentPageNumber,
-    //       pageSize: resp.data.pageSize
-    //     }));
-    //     setIsLoading(false);
-    //   })
-    //   .catch((err) => {
-    //     dispatch(
-    //       closeSnackBar({
-    //         open: true,
-    //         message: err,
-    //         type: "error"
-    //       })
-    //     );
-    //     setIsLoading(false);
-    //   });
-  };
-  const handlePageChange = (params) => {
-    setPage(params.page);
-  };
-
-  const handlePageSizeChange = (params) => {
-    console.log("params", params);
-    setPageSize(params.pageSize);
-    setPage(0);
-  };
   const searchValue = (event) => {
-    const searchVal = event.target.value;
     setsearchedValue(event.target.value);
+    setController({ ...controller, page: 0 });
+  };
 
-    // const paginationData = {
-    //   searchData: searchVal || "*",
-    //   pageSize: pageSize || 10,
-    //   currentPage
-    // };
-    // if (searchVal.length > 0) {
-    //   dispatch(fetchSearchClientList(paginationData))
-    //     .unwrap()
-    //     .then((resp) => {
-    //       setFilteredList(resp);
-    //     })
-    //     .catch((err) =>
-    //       dispatch(
-    //         closeSnackBar({
-    //           open: true,
-    //           message: err,
-    //           type: "error"
-    //         })
-    //       )
-    //     );
-    // } else {
-    //   dispatch(fetchClientList())
-    //     .unwrap()
-    //     .then((resp) => {
-    //       setFilteredList(resp);
-    //     })
-    //     .catch((err) =>
-    //       dispatch(
-    //         closeSnackBar({
-    //           open: true,
-    //           message: err,
-    //           type: "error"
-    //         })
-    //       )
-    //     );
-    // }
+  const handlePageChange = (event, newPage) => {
+    setController({
+      ...controller,
+      page: newPage
+    });
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setController({
+      ...controller,
+      rowsPerPage: parseInt(event.target.value, 10),
+      page: 0
+    });
   };
 
   return (
@@ -319,23 +202,16 @@ const ClientTable = (props) => {
           )
         }}
       />
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
-        {clientList && (
+      {clientList && (
+        <>
           <DataGrid
             rows={clientList}
             columns={columnsData}
-            loading={isLoading}
-            pageSizeOptions={rowsPerPageOptions} // option for page size
-            // rowCount={clientListCount} // total no of data //api
-            pagination
-            pageSize={pageSize}
-            rowCount={totalRows}
-            onPaginationModelChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
-            // onPaginationModelChange={(model) => onPageChange(model)}
-            // paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
+            loading={isLoading}
+            pagination={false}
+            hideFooter={true}
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 600 }}
             autoHeight={autoHeight}
             initialState={{
               sorting: {
@@ -345,12 +221,19 @@ const ClientTable = (props) => {
             slots={{
               toolbar: Toolbar
             }}
-            hideFooter={false}
             disableRowSelectionOnClick
             onCellClick={(row) => handleRowClick(row)}
           />
-        )}
-      </Box>
+          <TablePagination
+            component="div"
+            onPageChange={handlePageChange}
+            page={controller.page}
+            count={passengersCount}
+            rowsPerPage={controller.rowsPerPage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </>
+      )}
     </>
   );
 };
