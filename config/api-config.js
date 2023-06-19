@@ -206,6 +206,9 @@ export const STANDARDAVAILABILITY = {
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: () => {
     return `${BASE_URI_LOCAL_TEST}/calendarResources`;
+  },
+  getEventList: () => {
+    return `${BASE_URI_LOCAL_TEST}/eventList`;
   }
 };
 export const PERMISSIONS = {

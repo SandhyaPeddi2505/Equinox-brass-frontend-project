@@ -24,6 +24,7 @@ const purchaseHistory = require("./purchaseHistory.json");
 const customAvaiablity = require("./customAvaliablity.json");
 const calendarData = require("./customAvaliablityCalendar.json");
 const calendarResources = require("./calendarResources.json");
+const eventList = require("./eventList.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -51,5 +52,6 @@ module.exports = () => ({
   purchaseHistory,
   customAvaiablity,
   calendarData,
-  calendarResources
+  calendarResources,
+  eventList
 });

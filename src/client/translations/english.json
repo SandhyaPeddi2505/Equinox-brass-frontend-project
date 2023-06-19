@@ -237,6 +237,7 @@
   "CLIENT_ID": "Client Id",
   "CLIENTS_LIST": "Client's List",
   "ADD_NEW_CLIENT": "Add New Client",
+  "NEW_APPOINTMENT": "New Appointment",
   "MEMBER": "MAMBER",
   "NON_MEMBER": "NON MEMBER",
   "EXPIRED": "EXPIRED",
@@ -298,5 +299,6 @@
   "DATA_NOT_FOUND": "No records available",
   "BOOKING_SUMMARY": "Booking Summary",
   "CURRENT_LOCATION": "Current Location",
-  "DIFFERENT_LOCATION": "Different Location"
+  "DIFFERENT_LOCATION": "Different Location",
+  "APPOINTMENTS_TODAY": "Appointments Today"
 }

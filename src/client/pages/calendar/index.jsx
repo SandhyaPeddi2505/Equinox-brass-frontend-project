@@ -1,15 +1,29 @@
 import "./react-big-calendar.css";
 
-import { Box, Tooltip, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
+import {
+  Box,
+  Tooltip,
+  Grid,
+  Typography,
+  Badge,
+  Button,
+  Menu,
+  MenuItem,
+  Checkbox,
+  IconButton,
+  Divider
+} from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
+// import Grid from "@mui/material/Grid";
 import CalendarStyles from "./calendarStyleConstants";
+import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import SearchIcon from "@mui/icons-material/Search";
+import CloseIcon from "@mui/icons-material/Close";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
+import Popover from "@mui/material/Popover";
 import InputLabel from "@mui/material/InputLabel";
 import PropTypes from "prop-types";
 import moment from "moment";
@@ -21,111 +35,70 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
 // import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
+import { getResourcesList, getEventList } from "../../redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
+import { SingleInputTimeRangeField } from "@mui/x-date-pickers-pro/SingleInputTimeRangeField";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs, { Dayjs } from "dayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 const DragAndDropCalendar = withDragAndDrop(Calendar);
-
-const events = [
-  {
-    id: 0,
-    trainerPref: "Female",
-    clientType: "Member",
-    clientName: "Hannah Busing",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 9, 0, 0),
-    end: new Date(2023, 5, 12, 10, 0, 0),
-    resourceId: 1,
-    color: "blue"
-  },
-  {
-    id: 1,
-    trainerFirstName: "Kristen",
-    trainerLastName: "Williams",
-    clientName: "Scarlet Johnson",
-    trainerPref: "Male",
-    clientType: "Non-Member",
-    services: ["Bodywork 50 min"],
-    start: new Date(2023, 5, 12, 14, 0, 0),
-    end: new Date(2023, 5, 12, 16, 30, 0),
-    resourceId: 2,
-    color: "red"
-  },
-  {
-    id: 2,
-    trainerFirstName: "John",
-    trainerLastName: "Davis",
-    clientName: "Amelia Davis",
-    trainerPref: "Male",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 8, 30, 0),
-    end: new Date(2023, 5, 12, 12, 30, 0),
-    resourceId: 3,
-    color: "blue"
-  },
-  {
-    id: 10,
-    trainerFirstName: "Maria",
-    trainerLastName: "Anderson",
-    clientName: "Isabella Smith",
-    trainerPref: "Female",
-    clientType: "Non-Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 0, 0),
-    end: new Date(2023, 5, 12, 23, 59, 0),
-    resourceId: 1
-  },
-  {
-    id: 11,
-    trainerFirstName: "Lee",
-    trainerLastName: "Taylor",
-    clientName: "Kendal Swanepoel",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 7, 0, 0),
-    end: new Date(2023, 5, 12, 10, 30, 0),
-    resourceId: 4
-  },
-  {
-    id: 12,
-    trainerFirstName: "Tara",
-    trainerLastName: "Clark",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 59, 0),
-    end: new Date(2023, 5, 12, 13, 0, 0),
-    resourceId: 1
-  },
-  {
-    id: 13,
-    trainerFirstName: "Lucy",
-    trainerLastName: "Miller",
-    clientName: "Hannah Busing",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 50, 0),
-    end: new Date(2023, 5, 12, 13, 0, 0),
-    resourceId: 2
-  }
-];
-
-const resourceMap = [
-  { resourceId: 1, trainerFirstName: "Alley", trainerLastName: "Johnson", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 2, trainerFirstName: "Kristen", trainerLastName: "Williams", resourceSkill: "LNT", gender: "Male" },
-  { resourceId: 3, trainerFirstName: "John", trainerLastName: "Davis", resourceSkill: "D", gender: "Male" },
-  { resourceId: 4, trainerFirstName: "Maria", trainerLastName: "Anderson", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 5, trainerFirstName: "Lee", trainerLastName: "Taylor", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 6, trainerFirstName: "Tara", trainerLastName: "Raynold", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 7, trainerFirstName: "Joseph", trainerLastName: "Raynold", resourceSkill: "LE", gender: "Non-Binary" }
-];
 
 const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
-  const [myEvents, setMyEvents] = useState(events);
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
+  const [resourceMap, setResourceMap] = useState([]);
+  const [isPopOver, setIsPopOver] = useState(null);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    return () => {
+      dispatch(getResourcesList())
+        // dispatch(fetchResourceDeteailsThunk())
+        .unwrap()
+        .then((resp) => {
+          setResourceMap(resp);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      dispatch(getEventList())
+        // dispatch(fetchResourceDeteailsThunk())
+        .unwrap()
+        .then((resp) => {
+          resp.forEach((event) => {
+            event.start = new Date(event.start);
+            event.end = new Date(event.end);
+          });
+          setMyEvents(resp);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    };
+  }, []);
 
   const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
 
@@ -260,12 +233,11 @@ const CalenderView = () => {
   };
 
   const resourceTitleAccessor = (resource) => {
-    console.log(resource);
     // Return a JSX element with the custom resource title component
     return (
       <Box sx={{ display: "flex" }}>
         <Badge
-          badgeContent={4}
+          badgeContent={myEvents?.filter((x) => x.resourceId === resource.resourceId)?.length}
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
@@ -404,6 +376,27 @@ const CalenderView = () => {
     );
   };
 
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [eventDate, setEventDate] = useState("");
+  const [selectedEvent, setSelectedEvent] = useState({});
+  const handleSelectedEvent = (event, e) => {
+    console.log("Event Data", event);
+    setSelectedEvent(event);
+    setStartTime(event.start);
+    setEndTime(event.end);
+    setEventDate(event.start);
+    // setEndTime(getMilitaryTime(end));
+    // setSlotDate(getDateTime(start, false));
+    // setLocationName(title);
+    setIsPopOver(e.target);
+  };
+  const open = Boolean(isPopOver);
+  const popOverId = open ? "simple-popover" : undefined;
+  const handleClose = () => {
+    setIsPopOver(null);
+  };
+
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "14px" }}>
@@ -416,7 +409,7 @@ const CalenderView = () => {
             color: "#E56D8D"
           }}
         >
-          30 Appointments Today
+          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
           <img src={leftArrowPurple} style={{ marginRight: "8px", marginTop: "8px" }} />
@@ -512,12 +505,121 @@ const CalenderView = () => {
           scrollToTime={new Date()}
           selectable
           resizable
+          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
             event: CustomEvent // Override the default Event component
           }}
           step={15}
           eventPropGetter={eventStyleGetter}
         />
+        <Popover
+          id={popOverId}
+          open={open}
+          anchorEl={isPopOver}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: "center",
+            horizontal: "right"
+          }}
+          sx={{ width: "100%", height: "100%" }}
+        >
+          <Box sx={{ flexGrow: 1, padding: "10px" }}>
+            <Grid container spacing={1}>
+              <Grid item xs={1}>
+                <img src="s" />
+              </Grid>
+              <Grid item xs={8} sx={{ textAlign: "left" }}>
+                <Typography
+                  component="div"
+                  sx={{
+                    fontWeight: "700",
+                    fontSize: "12px"
+                  }}
+                >
+                  {selectedEvent?.clientName}{" "}
+                  <span style={{ color: "lightgray", fontSize: "12px", fontWeight: "300" }}>
+                    ({selectedEvent?.clientType})
+                  </span>
+                </Typography>
+              </Grid>
+              <Grid item xs={3} sx={{ textAlign: "end" }}>
+                <IconButton size="small" aria-label="close" color="light-gray" onClick={handleClose}>
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Grid>
+            </Grid>
+
+            <Divider sx={{ ml: 2, mr: 2 }}></Divider>
+            <br />
+
+            <Grid container spacing={1}>
+              <Grid item xs={6}>
+                <DatePicker label="Date" value={dayjs(eventDate)} onChange={(newValue) => console.log(newValue)} />
+              </Grid>
+              <Grid item xs={6}>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                  <SingleInputTimeRangeField
+                    label="Time Slots"
+                    value={[dayjs(startTime), dayjs(endTime)]}
+                    onChange={(newValue) => console.log(newValue[0].$d)}
+                  />
+                  {/* <div>{value.toLocaleString()}</div> */}
+                </LocalizationProvider>
+              </Grid>
+            </Grid>
+            <br />
+            <Grid container spacing={1}>
+              <Grid item>
+                <div>{locales[language].SERVICES}</div>
+                <p>{selectedEvent?.services ? selectedEvent.services[0] : ""}</p>
+              </Grid>
+            </Grid>
+            <br />
+            <Grid container spacing={1}>
+              <Grid item>
+                <div>{locales[language].ADD_ONS}</div>
+                <p>{selectedEvent?.services?.slice(1).join(",")}</p>
+              </Grid>
+            </Grid>
+            <br />
+            <Grid container spacing={1}>
+              <Grid item xs={3}>
+                <div>{locales[language].NOTES}</div>
+                <p>{selectedEvent?.services?.notes}</p>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={1} justifyContent="flex-end" alignItems="center">
+              <Grid item xs={3}>
+                <Button
+                  autoFocus
+                  onClick={{}}
+                  sx={{
+                    borderColor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.main,
+                    border: 1
+                  }}
+                >
+                  View Details
+                </Button>
+              </Grid>
+              <Grid item xs={3}>
+                <Button
+                  disabled="true"
+                  autoFocus
+                  onClick={{}}
+                  sx={{
+                    borderColor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.main,
+                    border: 1
+                  }}
+                >
+                  Save
+                </Button>
+              </Grid>
+            </Grid>
+          </Box>
+        </Popover>
       </Box>
     </>
   );

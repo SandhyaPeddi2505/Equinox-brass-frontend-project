@@ -281,5 +281,7 @@
   "DATA_NOT_FOUND": "Aucun enregistrement disponible",
   "BOOKING_SUMMARY":"Résumé de la réservation",
   "CURRENT_LOCATION": "Localisation actuelle",
-  "DIFFERENT_LOCATION": "Emplacement différent"
+  "DIFFERENT_LOCATION": "Emplacement différent",
+  "NEW_APPOINTMENT": "Nouveau rendez-vous",
+  "APPOINTMENTS_TODAY": "Rendez-vous aujourd'hui"
 }
