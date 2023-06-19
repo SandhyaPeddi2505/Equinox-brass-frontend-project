@@ -33,6 +33,7 @@ import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import Backdrop from "@components/loader";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -61,16 +62,23 @@ const Roles = () => {
   const [formChipsState, setFormChipsState] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState([]);
   const [isLoading, setLoading] = useState(false);
+  const [isDataLoading, setIsLoading] = useState(false);
   const [count, setCount] = useState(0);
   //  DELETE DIALOGUE
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState(0);
 
   useEffect(() => {
-    return () => {
-      dispatch(getUserPermissions());
-      dispatch(getUserRolesData());
-    };
+    setIsLoading(true);
+    dispatch(getUserPermissions());
+    dispatch(getUserRolesData())
+      .unwrap()
+      .then((response) => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -106,7 +114,7 @@ const Roles = () => {
   };
 
   const handleDelete = (id) => {
-    setLoading(true);
+    setIsLoading(true);
     dispatch(deleteUserRole(id))
       .unwrap()
       .then((resp) => {
@@ -119,8 +127,8 @@ const Roles = () => {
         );
         setRole();
         dispatch(getUserRolesData());
-        setLoading(false);
         handleClickClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -131,8 +139,8 @@ const Roles = () => {
           })
         );
         dispatch(getUserRolesData());
-        setLoading(false);
         handleClickClose();
+        setIsLoading(false);
       });
   };
 
@@ -204,7 +212,7 @@ const Roles = () => {
       },
       asyncRequest: true
     };
-
+    setIsLoading(true);
     dispatch(updateUserRolesData(payload))
       .unwrap()
       .then((resp) => {
@@ -219,7 +227,7 @@ const Roles = () => {
         dispatch(getUserRolesData());
         setFormInputState(false);
         setFormChipsState(false);
-        setLoading(false);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -229,7 +237,7 @@ const Roles = () => {
             type: "error"
           })
         );
-        setLoading(false);
+        setIsLoading(false);
       });
   };
 
@@ -241,7 +249,7 @@ const Roles = () => {
     setRolesCompleteList(filteredRolesData || rolesData);
   };
 
-  return (
+  return !isDataLoading ? (
     <>
       <Grid container spacing={4}>
         <Grid item lg={4}>
@@ -392,21 +400,16 @@ const Roles = () => {
                 >
                   {locales[language].CANCEL}
                 </Button>
-                {isLoading ? (
-                  <Button variant="contained" sx={RolesStyles().saveButton}>
-                    <CircularProgress color="inherit" size={16} />
-                  </Button>
-                ) : (
-                  <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
-                    {locales[language].SAVE_CHANGES}
-                  </Button>
-                )}
+
+                <Button onClick={handleSubmit(onSubmit)} sx={RolesStyles().saveButton}>
+                  {locales[language].SAVE_CHANGES}
+                </Button>
               </Toolbar>
             )}
           </Paper>
         </Grid>
       </Grid>
-      <AddNewRoleDialog permissions={userPermissions} open={open} setopen={setOpen} />
+      <AddNewRoleDialog permissions={userPermissions} open={open} setopen={setOpen} setIsLoading={setIsLoading} />
       <ConfirmDialog
         open={isOpen}
         onClose={handleClickClose}
@@ -420,6 +423,8 @@ const Roles = () => {
         </Box>
       </ConfirmDialog>
     </>
+  ) : (
+    <Backdrop open={isDataLoading} />
   );
 };
 

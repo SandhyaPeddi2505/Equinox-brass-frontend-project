@@ -1,3 +1,12 @@
-.jodit-status-bar, .jodit-ui-group_group_info {
+.jodit-status-bar,
+.jodit-ui-group_group_info {
     display: none !important;
+}
+
+.jodit_toolbar_btn.jodit_toolbar_btn-image {
+    display: none !important;
+}
+.jodit_toolbar_btn.jodit_toolbar_btn-table,
+.jodit_toolbar_btn.jodit_toolbar_btn-link {
+  display: none !important;
 }

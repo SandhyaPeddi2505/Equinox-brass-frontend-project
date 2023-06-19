@@ -28,6 +28,7 @@ import { triggerLogout } from "@config/msal-auth";
 // import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import { getGroupIconURL } from "@utils/appointment";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -259,17 +260,20 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   "aria-labelledby": "basic-button"
                 }}
               >
-                {headerBtnAttr.options?.map((option) => (
-                  <MenuItem
-                    key={option.id}
-                    onClick={() => {
-                      headerBtnAttr.menuItemClick(option);
-                    }}
-                  >
-                    {/* <img src={option.image} aalt="servicegroup"  width={60}/> */}
-                    {option.label}
-                  </MenuItem>
-                ))}
+                {headerBtnAttr.options?.map((option) => {
+                  const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                  return (
+                    <MenuItem
+                      key={option.id}
+                      onClick={() => {
+                        headerBtnAttr.menuItemClick(option);
+                      }}
+                    >
+                      <img src={IconURL} aalt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                      {option.label}
+                    </MenuItem>
+                  );
+                })}
               </Menu>
             )}
           </Box>
