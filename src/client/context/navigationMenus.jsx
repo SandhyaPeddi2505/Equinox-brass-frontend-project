@@ -17,7 +17,7 @@ const PermissionProvider = (props) => {
         dispatch(showSnackBar({ open: true, message: "No User Found", type: "warning" }));
         triggerLogout();
       } else {
-        dispatch(fetchNavigationMenu(payload?.employeeId)).then((resp) => {
+        dispatch(fetchNavigationMenu(payload?.payload?.employeeId)).then((resp) => {
           if (
             (resp?.payload && resp?.payload?.menu?.length === 0) ||
             (resp && resp.type === "navigations/rejected") ||
