@@ -9,6 +9,7 @@ import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
+import Backdrop from "@components/loader";
 import { emitter } from "@utils/emitter";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
@@ -19,8 +20,10 @@ const index = () => {
   const [technicianList, setTechnicianList] = useState([]);
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   useEffect(() => {
+    setIsLoading(true);
     const btnAttr = {
       pageHeader: locales[language].PRACTITIONERS_LIST,
       isVisible: false
@@ -30,6 +33,10 @@ const index = () => {
       .unwrap()
       .then((response) => {
         setTechnicianList(response.data);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
       });
   }, []);
   const navigate = useNavigate();
@@ -52,7 +59,7 @@ const index = () => {
       return [];
     } else return technicianList;
   };
-  return (
+  return !isLoading ? (
     <>
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
@@ -71,6 +78,8 @@ const index = () => {
       </Box>
       <Table rows={techniciansList()} rowClickAction={viewDetails} columns={columnsData(locales, language)} />
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 

@@ -32,6 +32,9 @@ import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
 import "../../practitioner/index.scss";
+import Backdrop from "@components/loader";
+
+import { emitter } from "@utils/emitter";
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -68,6 +71,16 @@ function a11yProps(index) {
 const PractitionerEdit = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({
+      onClickMethod: null,
+      isVisible: true,
+      pageHeader: locales[language].PRACTITIONER
+    });
+  }, [language]);
+
   const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);
@@ -78,12 +91,16 @@ const PractitionerEdit = () => {
   const [isCustomCreateView, setCustomCreateView] = useState(() => false);
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
-  const getTechniciansData = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const getTechniciansData = (loading) => {
+    if (!loading) setIsLoading(true);
     dispatch(getTechnicianDetails(employeeId))
       .unwrap()
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
+        if (!loading) setIsLoading(false);
       });
   };
   useEffect(() => {
@@ -162,7 +179,7 @@ const PractitionerEdit = () => {
   };
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
-  return (
+  return !isLoading ? (
     <>
       <Grid container spacing={4}>
         <Grid item lg={4}>
@@ -315,10 +332,18 @@ const PractitionerEdit = () => {
                       technicianDetails={technicianDetails}
                       selectedLocation={selectedLocation}
                       getTechniciansData={getTechniciansData}
+                      isLoading={isLoading}
+                      setIsLoading={setIsLoading}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity sx={{ padding: "0" }} locationId={selectedLocation} employeeId={employeeId} />
+                    <StandardAvaliablity
+                      sx={{ padding: "0" }}
+                      locationId={selectedLocation}
+                      employeeId={employeeId}
+                      isLoading={isLoading}
+                      setIsLoading={setIsLoading}
+                    />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}
@@ -332,6 +357,8 @@ const PractitionerEdit = () => {
         </Grid>
       </Grid>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 

@@ -12,8 +12,8 @@ module.exports = {
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
-    PHONE_NUMBER: /^[\d()+\-]{1,16}$/,
-    ALTERPHONE_NUMBER: /^[\d()+\-]{1,16}$/
+    PHONE_NUMBER: /^\(\d{3}\)\s?\d{3}-?\d{4}(?:\d{0,6})$/,
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -61,22 +61,29 @@ module.exports = {
     { key: "2", value: "female", label: "Female" },
     { key: "3", value: "other", label: "Other" }
   ],
+  FilterAllTypes: [
+    {"id": 0,
+      "name": "All Notes"
+    },
+    { "id": 1,
+      "name": "SOAP Notes"
+    },
+    {"id": 2,
+      "name": "General Notes"
+    }
+  ],
   TaxGroup: [
     {
-      id: 1,
-      name: "CA Tax"
+      id: 1, name: "CA Tax"
     },
     {
-      id: 2,
-      name: "DC TAX"
+      id: 2, name: "DC TAX"
     },
     {
-      id: 3,
-      name: "No Tax"
+      id: 3, name: "No Tax"
     },
     {
-      id: 4,
-      name: "NY Sales Tax"
+      id: 4, name: "NY Sales Tax"
     }
   ],
   sampleCrudRoutes: {
@@ -142,7 +149,8 @@ module.exports = {
     SERVICE_PACKAGE: "servicePackage",
     CLIENT_DETAILS: "clientDetails",
     CLIENT_PREFERENCE: "clientPreference",
-    USERS_ROLES: "usersRolesSlice"
+    USERS_ROLES: "usersRolesSlice",
+    NAVIGATIONS: "navigationMenus"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",

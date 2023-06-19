@@ -36,7 +36,7 @@ import { styleData } from "../locationsStyles";
 import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
-const AddLocation = ({ isOpen, onClose }) => {
+const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const createdBy = getCachedUser().username;
@@ -123,6 +123,7 @@ const AddLocation = ({ isOpen, onClose }) => {
 
   // TO SUBMIT NEW LOCATION
   const onSubmit = (data) => {
+    setIsLoading(true);
     setSubmitInProgress(true);
     setLoading(true);
 
@@ -146,6 +147,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -160,6 +162,7 @@ const AddLocation = ({ isOpen, onClose }) => {
         setLoading(false);
         setSubmitInProgress(false);
         onClose();
+        setIsLoading(false);
       });
   };
 
@@ -199,7 +202,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       rules={{
                         required: locales[language].LOCATIONREQ,
                         minLength: { value: 2, message: locales[language].MINLOCATIONPATTERN },
-                        maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
+                        maxLength: { value: 50, message: locales[language].MAXLOCATIONPATTERN }
                       }}
                       defaultValue=""
                       render={({ field }) => (
@@ -380,7 +383,7 @@ const AddLocation = ({ isOpen, onClose }) => {
                       fullWidth
                       sx={{ mb: 2 }}
                       control={control}
-                      pattern={{ value: REGEX.ALTERPHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+                      pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
                       helperText={errors.phone ? errors.phone.message : null}
                     />

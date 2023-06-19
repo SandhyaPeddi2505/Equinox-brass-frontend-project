@@ -13,7 +13,7 @@ import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
+import Backdrop from "@components/loader";
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -35,14 +35,18 @@ const Users = () => {
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
-  const getUsersList = (loading) => {
+  const getUsersList = (loading, loadData) => {
+    if (loading) setIsLoading(true);
     dispatch(getUsers())
       .unwrap()
       .then((response) => {
         setUserList(manageUsersData(response.users));
         manageUsersData(response.users);
         if (loading) setIsLoading(false);
-      });
+      })
+      .catch(()=>{
+        if (loading) setIsLoading(false);
+      })
   };
 
   const manageUsersData = (users) => {
@@ -58,7 +62,7 @@ const Users = () => {
   };
 
   useEffect(() => {
-    getUsersList();
+    getUsersList(true, true);
     const onClickMethod = () => {
       setOpenCreate(!openCreate);
     };
@@ -113,6 +117,7 @@ const Users = () => {
       .unwrap()
       .then((response) => {
         getUsersList();
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -120,10 +125,10 @@ const Users = () => {
             type: "success"
           })
         );
-        setIsLoading(false);
       })
       .catch((err) => {
         getUsersList();
+        setIsLoading(false);
         dispatch(
           showSnackBar({
             open: true,
@@ -131,7 +136,6 @@ const Users = () => {
             type: "error"
           })
         );
-        setIsLoading(false);
       });
   };
   const columns = [
@@ -270,8 +274,8 @@ const Users = () => {
             type: "success"
           })
         );
-        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -281,8 +285,8 @@ const Users = () => {
             type: "error"
           })
         );
-        setIsLoading(false);
         setDeleteOpen(!isDeleteOpen);
+        setIsLoading(false); 
       });
   };
 
@@ -318,6 +322,14 @@ const Users = () => {
         return item;
       } else if (item.email.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
+      } else if (item.userLocationRoles && item.userLocationRoles.length > 0) {
+        let matchningItem = null;
+        item.userLocationRoles.filter((loc) => {
+          if (loc.locationName.toLowerCase().includes(searchVal.toLowerCase())) {
+            matchningItem = item;
+          }
+        });
+        if (matchningItem) return matchningItem;
       }
     });
     setFilteredList(filterBySearch);
@@ -359,18 +371,18 @@ const Users = () => {
             )
           }}
         />
-        <Box flex={1} sx={UserStyles().subHeaderButtonBox}>
-          <Button
-            sx={!showInactiveUsers ? UserStyles().inActiveUsersButton : UserStyles().activeUsersButton}
-            onClick={setShowInactive}
-          >
-            {locales[language].SHOW_INACTIVE_USERS}
-          </Button>
-        </Box>
+        <Button
+          sx={!showInactiveUsers ? UserStyles().inActiveUsersButton : UserStyles().activeUsersButton}
+          onClick={setShowInactive}
+        >
+          {locales[language].SHOW_INACTIVE_USERS}
+        </Button>
       </Box>
 
-      {!isLoading && (
+      {!isLoading ? (
         <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
+      ) : (
+        <Backdrop open={isLoading} />
       )}
       <AddNewUserDialog
         data={rowRecord}

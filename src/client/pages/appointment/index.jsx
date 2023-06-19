@@ -1,56 +1,104 @@
 import "../appointment/index.scss";
 
-import { Box, Button } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import BookingSummaryDialog from "./dialog/bookingSummaryDialog";
-import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
-import AttachMoneyIcon from "@mui/icons-material/Search";
-import CommonStyleConstants from "../../components/CommonStyleConstants";
-import ConfirmDialog from "@components/dialog/confirmDialog";
-import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
-import EditIcon from "@mui/icons-material/Edit";
-import InputAdornment from "@mui/material/InputAdornment";
-import { useForm } from "react-hook-form";
-import CalendarView from "../calendar/index";
-import { emitter } from "@utils/emitter";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
+import { emitter } from "@utils/emitter";
+import CalendarView from "../calendar/index.jsx";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
-const Appointment = () => {
-  const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
-  const [isAppointmentOpen, setAppointmentOpen] = useState(false);
 
-  const handleDialogOpen = () => {
+const Appointment = () => {
+  const dispatch = useDispatch();
+  const [isLoading, setLoading] = useState(false);
+  const [serviceGroups, setServiceGroups] = useState([]);
+  const [isAppointmentOpen, setAppointmentOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  const globalReducer = useSelector((state) => state.globalReducer);
+
+  /*-----new appointment dropdown utils-----*/
+  const { language } = globalReducer;
+  const [anchorEl, setAnchorEl] = useState(null);
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const handleDialogOpen = (service) => {
+    handleClose();
     setAppointmentOpen(!isAppointmentOpen);
+    if (service) {
+      setSelectedService(service);
+    }
   };
 
+  // SETTING UP HEADER BUTTON
   useEffect(() => {
-    const onClickMethod = () => {
-      // setClientDialogopen(true);
-      handleDialogOpen();
-    };
-    const btnAttr = {
-      title: locales[language].NEW_APPOINTMENT,
-      // pageHeader: locales[language].CLIENTS_LIST,
-      onClickMethod,
-      isVisible: true
-    };
+    emitter.setHeaderButtonAttr({
+      anchorEl,
+      ariaControls: anchorEl ? "basic-menu" : undefined,
+      ariaHaspopup: "true",
+      ariaExpanded: anchorEl ? "true" : undefined,
+      handleClose: handleClose,
+      id: "basic-button",
+      isVisible: true,
+      isLoading,
+      menuItemClick: handleDialogOpen,
+      onClickMethod: handleClick,
+      open,
+      options: serviceGroups,
+      pageHeader: "Scheduler",
+      showMenu: true,
+      title: locales[language].NEW_APPOINTMENT
+    });
+  }, [language, serviceGroups, open, anchorEl]);
 
-    emitter.setHeaderButtonAttr(btnAttr);
+  useEffect(() => {
+    setLoading(true);
+    dispatch(getServiceGroups())
+      .unwrap()
+      .then((resp) => {
+        if (resp?.data?.length) {
+          setServiceGroups(
+            resp?.data.map((item) => {
+              return {
+                ...item,
+                label: item.serviceGroupName,
+                id: item.serviceGroupId
+              };
+            })
+          );
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   }, []);
+
   return (
     <>
-      {/* <Button autoFocus sx={CommonStyleConstants().saveChangesButton} onClick={() => handleDialogOpen()}>
-        Add Appointment
-      </Button> */}
+      {isAppointmentOpen && (
+        <NewAppointmentDialog
+          isOpen={isAppointmentOpen}
+          onClose={handleDialogOpen}
+          defaultServiceGroup={selectedService}
+        />
+      )}
       <CalendarView />
-      <NewAppointmentDialog isOpen={isAppointmentOpen} onClose={handleDialogOpen} />
-      <br />
-      <br />
-      <BookingSummaryDialog />
     </>
   );
 };
