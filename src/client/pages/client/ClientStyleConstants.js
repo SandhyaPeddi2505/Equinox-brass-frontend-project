@@ -605,10 +605,7 @@ const ClientStyles = () => {
     color: (theme) => theme.palette.button.main,
     padding: "8px 28px",
     marginBottom: "24px",
-    textTransform: "capitalize",
-    "&:hover": {
-      bgcolor: (theme) => theme.palette.button.main
-    }
+    textTransform: "capitalize"
   };
   const notesBorder = {
     borderBottom: "1px solid #EDEDED",
@@ -699,8 +696,7 @@ const ClientStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
-  const mainContent = 
-    { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
+  const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
 
   return {
     clientPaper,
