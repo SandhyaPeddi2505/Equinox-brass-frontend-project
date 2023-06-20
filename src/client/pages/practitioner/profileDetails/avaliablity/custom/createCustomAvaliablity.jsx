@@ -1,34 +1,36 @@
-import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useForm, Controller } from "react-hook-form";
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { LocalizationProvider } from "@mui/x-date-pickers";
 import {
-  Box,
-  Grid,
-  Typography,
-  Switch,
   Autocomplete,
-  Paper,
-  TextField,
+  Box,
   Button,
   CircularProgress,
   Dialog,
   DialogContent,
-  DialogContentText
+  DialogContentText,
+  Grid,
+  Paper,
+  Switch,
+  TextField,
+  Typography
 } from "@mui/material";
+import { Controller, useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
+import { useDispatch, useSelector } from "react-redux";
+
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
+import DateCalendarNotes from "./dateCalendarNotes";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers";
 import TextFieldInput from "@components/textField";
 import { createAvaiablity } from "@redux/slices/customAvaiablity.slice";
-import { showSnackBar } from "@redux/slices/global";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
-import { timeSlots } from "@utils/countDownTimer";
-import { getDurationBetweenTime, convertTime, formatDateDDMMMYYYY } from "@utils/date";
-import DateCalendarNotes from "./dateCalendarNotes";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import { timeSlots } from "@utils/countDownTimer";
+
 const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -303,9 +305,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             <Typography sx={styleData.dialogTypographyDateTime}>
               {selectedStartDate} - {selectedEndDate}
             </Typography>
-            <Typography sx={styleData.dialogTypographyDateTime}>
-              {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
-            </Typography>
+            {isStartTimeSet && isEndTimeSet && (
+              <Typography sx={styleData.dialogTypographyDateTime}>
+                {convertTime(isStartTimeSet)} - {convertTime(isEndTimeSet)}
+              </Typography>
+            )}
             <Button autoFocus onClick={() => onDialogDone()} sx={CommonStyleConstants().saveChangesButton}>
               {locales[language].DONE}
             </Button>

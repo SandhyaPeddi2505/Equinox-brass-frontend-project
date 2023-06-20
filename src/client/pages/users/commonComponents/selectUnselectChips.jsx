@@ -92,9 +92,11 @@ const SelectUnselectText = ({
                     height: "26px",
                     fontSize: "12px",
                     fontWeight: "500",
-                    color: (theme) => theme.palette.header.main,
+                    padding: "0 5px",
+                    color: (theme) => theme.palette.header.groupText,
 
                     "& .MuiChip-deleteIcon": {
+                      fontSize: "18px",
                       display: formChipsState ? "block" : "none"
                     }
                   }}
@@ -127,7 +129,6 @@ const SelectUnselectText = ({
           <Typography
             sx={{
               mb: selectText ? 2 : 0,
-              fontWeight: "700",
               fontSize: "14px",
               mt: 3,
               color: (theme) => theme.palette.header.titleColor
@@ -150,6 +151,7 @@ const SelectUnselectText = ({
                   height: "26px",
                   backgroundColor: isSelected ? "#E2EBFF" : "",
                   color: isSelected ? "#232429" : "",
+                  padding: "0 5px",
                   "&:hover": {
                     backgroundColor: "#E2EBFF",
                     color: "#6391FC"

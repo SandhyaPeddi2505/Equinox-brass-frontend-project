@@ -19,7 +19,7 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     async (config) => {
       // add token  ----> getAppToken();
       const token = await fetchAccessToken();
-      if (token) config.headers.Authorization = `Bearer ${token}`;
+      if (token) config.headers.Authorization = `${token}`;
       return config;
     },
     (error) => Promise.reject(error)
@@ -34,7 +34,10 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
         window.location = "/";
         return new Promise(() => {});
       } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_500) {
-        return new Promise(() => {});
+        if (error?.response?.data?.messages[0]?.friendlyMessage) {
+          return Promise.reject(error?.response?.data?.messages[0]?.friendlyMessage);
+        }
+        return Promise.reject(error?.response);
       } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_400) {
         return Promise.reject({
           message: error.response?.data?.detail

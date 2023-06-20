@@ -293,16 +293,22 @@ export const MASTER = {
   },
   masterLocationList: () => {
     return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
+  },
+  masterLocationsById: (id) => {
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/appointment_line/select_location/${id}`;
+  },
+  masterAllLocations: () => {
+    return `${API_BASE_ENDPOINT}location-manager-service/v1/location-manager`;
   }
 };
 export const CLIENTLISTDETAILS = {
   fetchClientList: (paginationData) => {
     if (paginationData)
-      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`; // Search
+      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`; // Search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`;
   }
 };
 
@@ -383,4 +389,22 @@ export const CLIENT = {
   },
   deletePreferences: (data) =>
     `${API_BASE_ENDPOINT}client-preferences-manager/client-preferences/${data.locationId}/${data.clientId}`
+};
+
+// CLIENT NOTES PAGE WITH TABS
+export const NOTES = {
+  getSharingOption: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getSharingOption`,
+  getNoteType: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/getNoteType`,
+  getNotesByClientId: (clientId) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${clientId}`,
+  createNote: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
+  updateNote: () => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/`,
+  deleteNote: (noteId) => `${API_BASE_ENDPOINT}client-manager-service/client-notes-service/notes/${noteId}`
+};
+export const NAVIGATIONS = {
+  getNavigations: (id) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users-navigation/${id}`;
+  },
+  getUserDetails: () => {
+    return `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
+  }
 };
