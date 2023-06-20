@@ -4,16 +4,13 @@ import {
   Box,
   Button,
   Checkbox,
-  Chip,
   DialogContent,
-  Fade,
   Grid,
   List,
   ListItem,
   ListItemButton,
   ListItemIcon,
   Paper,
-  TextField,
   Typography
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
@@ -399,11 +396,11 @@ const userLocations2 = (props) => {
         <Grid item lg={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
-              <Typography sx={UserStyles().locationHeader}>{locales[language].ASSIGN_ROLES} </Typography>
+              <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
             </List>
             {assignedLoc?.map((obj) => {
               return (
-                <List sx={UserStyles().userLocationList}>
+                <List key={obj?.id} sx={UserStyles().userLocationList}>
                   <ListItem
                     sx={{ padding: "0px" }}
                     onClick={() => {

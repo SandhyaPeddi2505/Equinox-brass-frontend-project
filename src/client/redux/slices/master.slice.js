@@ -65,19 +65,37 @@ export const masterSlice = createSlice({
       state.error = ""; // action.error.message;
       state.locationList = [];
     });
-    builder.addCase(masterAppointmentLocations.pending, (state) => {
+    builder.addCase(masterLocationsById.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.locationList = [];
     });
-    builder.addCase(masterAppointmentLocations.fulfilled, (state, action) => {
+    builder.addCase(masterLocationsById.fulfilled, (state, action) => {
       state.loading = false;
       state.success = action.payload.status;
       state.locationList = action.payload.data;
       state.error = "";
     });
-    builder.addCase(masterAppointmentLocations.rejected, (state, action) => {
+    builder.addCase(masterLocationsById.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.locationList = [];
+    });
+    builder.addCase(masterAllLocations.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.locationList = [];
+    });
+    builder.addCase(masterAllLocations.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = action.payload.status;
+      state.locationList = action.payload.data;
+      state.error = "";
+    });
+    builder.addCase(masterAllLocations.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = ""; // action.error.message;
@@ -97,8 +115,13 @@ export const masterLocationList = createAsyncThunk("masterLocationList", (data) 
   });
 });
 
-export const masterAppointmentLocations = createAsyncThunk("masterAppointmentLocations", (data) => {
-  return apiCall({ url: MASTER.masterAppointmentLocations(), method: "GET", data }).then((response) => {
+export const masterLocationsById = createAsyncThunk("masterLocationsById", (id) => {
+  return apiCall({ url: MASTER.masterLocationsById(id), method: "GET" }).then((response) => {
+    return response;
+  });
+});
+export const masterAllLocations = createAsyncThunk("masterAllLocations", (data) => {
+  return apiCall({ url: MASTER.masterAllLocations(), method: "GET", data }).then((response) => {
     return response;
   });
 });

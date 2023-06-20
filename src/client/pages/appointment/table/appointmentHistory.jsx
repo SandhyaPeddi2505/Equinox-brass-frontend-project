@@ -11,9 +11,9 @@ import TableRow from "@mui/material/TableRow";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import ClientStyles from "../../client/ClientStyleConstants";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import { locales } from "@translations";
+
 function Row(props) {
   const { row } = props;
   const globalReducer = useSelector((state) => state.globalReducer);

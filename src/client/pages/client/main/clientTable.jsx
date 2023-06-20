@@ -1,9 +1,9 @@
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
-import { Box, Chip, InputAdornment, TextField, Typography } from "@mui/material";
+import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { lazy, useEffect, useState } from "react";
-import { closeSnackBar, showSnackBar } from "@redux/slices/global";
-import { fetchClientList, fetchPaginationClientList, fetchSearchClientList } from "@redux/slices/addNewClient";
+import React, { useEffect, useState } from "react";
+import { closeSnackBar } from "@redux/slices/global";
+import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
 
 import ClientStyles from "../ClientStyleConstants";
@@ -99,31 +99,34 @@ const ClientTable = (props) => {
     }
   ];
 
-  const { id, autoHeight, sortColumn, rowsPerPageOptions, sortBy, filters, title, toggleTitle } = props;
-  const clientDetailsList = useSelector((state) => state.addNewClientReducer.clientListing.data.data);
-  const clientDetailsListCount = useSelector((state) => state.addNewClientReducer.clientListing?.data.count);
-  const [filteredList, setFilteredList] = useState(clientDetailsList?.filteredClient);
-  const [paginationModelData, setPaginationModel] = useState({
-    page: clientDetailsList?.currentPageNumber,
-    pageSize: clientDetailsList?.pageSize
-  }); // coming from API
-  const [pageSize, setPageSize] = useState(paginationModelData.pageSize);
+  const { id, autoHeight, sortColumn, sortBy, filters, title, toggleTitle } = props;
+  const [clientList, setClientList] = useState([]);
+  const [passengersCount, setPassengersCount] = useState(0);
+  const [controller, setController] = useState({
+    page: 0,
+    rowsPerPage: 10
+  });
+
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
-  const [currentPage, setCurrentPage] = useState(clientDetailsList?.currentPageNumber); // Always one coming from api
-
+  const dispatch = useDispatch();
   useEffect(() => {
+    fetchData();
+  }, [controller, searchedValue]);
+
+  const fetchData = () => {
     setIsLoading(true);
-    dispatch(fetchClientList())
+    const paginationModelData = {
+      searchData: searchedValue || "*",
+      page: controller.page,
+      pageSize: controller.rowsPerPage
+    };
+    setClientList([]);
+    dispatch(fetchSearchClientList(paginationModelData))
       .unwrap()
       .then((resp) => {
-        setsearchedValue("");
-        setCurrentPage(resp.data.currentPageNumber);
-        setPaginationModel((prev) => ({
-          ...prev,
-          page: resp.data.currentPageNumber,
-          pageSize: resp.data.pageSize
-        }));
+        setClientList(resp.data.filteredClient);
+        setPassengersCount(resp.data.totalNoOfElements);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -136,7 +139,7 @@ const ClientTable = (props) => {
         );
         setIsLoading(false);
       });
-  }, []);
+  };
   const Toolbar = () => {
     return (
       <Box
@@ -157,17 +160,6 @@ const ClientTable = (props) => {
       </Box>
     );
   };
-  const dispatch = useDispatch();
-
-  const clientTableList = () => {
-    if (filteredList?.data?.length > 0) {
-      return filteredList?.data;
-    } else if (searchedValue !== "" && filteredList?.data?.length < 1) {
-      return [];
-    } else {
-      return clientDetailsList?.filteredClient || "";
-    }
-  };
 
   const handleRowClick = (row) => {
     navigate(`/client/details/${row.row.clientId}`);
@@ -175,101 +167,24 @@ const ClientTable = (props) => {
 
   const navigate = useNavigate();
 
-  const handlePaginationChange = (event, value) => {
-    const search = searchValue || "*";
-    const currentPage = value;
-    setCurrentPage(value);
-    setIsLoading(true);
-    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-  };
-
-  const onPageChange = (model) => {
-    const paginationData = {
-      searchData: searchedValue || "*",
-      pageSize: model.pageSize,
-      currentPage: model.page
-    };
-
-    setCurrentPage(model.page);
-    setIsLoading(true);
-    setPaginationModel((prev) => ({
-      ...prev,
-      pageSize: model.pageSize, // total num of data
-      page: model.page // current page
-    }));
-
-    dispatch(fetchPaginationClientList(paginationData)) // initial API Render
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-    setPageSize(model.pageSize);
-  };
-
   const searchValue = (event) => {
-    const searchVal = event.target.value;
     setsearchedValue(event.target.value);
+    setController({ ...controller, page: 0 });
+  };
 
-    const paginationData = {
-      searchData: searchVal || "*",
-      pageSize: pageSize || 10,
-      currentPage
-    };
-    if (searchVal.length > 0) {
-      dispatch(fetchSearchClientList(paginationData))
-        .unwrap()
-        .then((resp) => {
-          setFilteredList(resp);
-        })
-        .catch((err) =>
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err,
-              type: "error"
-            })
-          )
-        );
-    } else {
-      dispatch(fetchClientList())
-        .unwrap()
-        .then((resp) => {
-          setFilteredList(resp);
-        })
-        .catch((err) =>
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err,
-              type: "error"
-            })
-          )
-        );
-    }
+  const handlePageChange = (event, newPage) => {
+    setController({
+      ...controller,
+      page: newPage
+    });
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setController({
+      ...controller,
+      rowsPerPage: parseInt(event.target.value, 10),
+      page: 0
+    });
   };
 
   return (
@@ -287,17 +202,16 @@ const ClientTable = (props) => {
           )
         }}
       />
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
-        {clientDetailsList && (
+      {clientList && (
+        <>
           <DataGrid
-            rows={clientTableList()}
+            rows={clientList}
             columns={columnsData}
-            pageSizeOptions={rowsPerPageOptions} // option for page size
-            rowCount={clientDetailsListCount} // total no of data //api
-            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 650 }}
             getRowId={(row) => row[id]}
-            onPaginationModelChange={(model) => onPageChange(model)}
-            paginationModel={paginationModelData} // intial page 0 and page size 5 coming from api
+            loading={isLoading}
+            pagination={false}
+            hideFooter={true}
+            sx={{ borderLeft: "0", borderRight: "0", borderRadius: "0", height: 600 }}
             autoHeight={autoHeight}
             initialState={{
               sorting: {
@@ -307,12 +221,19 @@ const ClientTable = (props) => {
             slots={{
               toolbar: Toolbar
             }}
-            hideFooter={false}
             disableRowSelectionOnClick
             onCellClick={(row) => handleRowClick(row)}
           />
-        )}
-      </Box>
+          <TablePagination
+            component="div"
+            onPageChange={handlePageChange}
+            page={controller.page}
+            count={passengersCount}
+            rowsPerPage={controller.rowsPerPage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+          />
+        </>
+      )}
     </>
   );
 };

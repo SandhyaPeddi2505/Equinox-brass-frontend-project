@@ -337,6 +337,36 @@ const AppointmentStyles = () => {
     maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
     backgroundColor: "#fff"
   };
+  const selectedServiceHeader = {
+    marginTop: "12px",
+    marginBottom: "6px",
+    marginLeft: "12px",
+    fontWeight: "700",
+    fontSize: "14px",
+    display: "flex",
+    color: (theme) => theme.palette.primary.main
+  };
+  const selectedServiceIcon = {
+    width: "20px"
+  };
+  const selectedServiceDesc = {
+    marginBottom: "6px",
+    marginLeft: "12px",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const activeServicePackageButton = {
+    marginLeft: "30px",
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    height: "80%",
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -408,7 +438,11 @@ const AppointmentStyles = () => {
     selectLocationPaper,
     profileTypography,
     userHeaderContent,
-    linkStyle
+    linkStyle,
+    selectedServiceHeader,
+    selectedServiceDesc,
+    activeServicePackageButton,
+    selectedServiceIcon
   };
 };
 export default AppointmentStyles;

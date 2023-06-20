@@ -202,7 +202,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       rules={{
                         required: locales[language].LOCATIONREQ,
                         minLength: { value: 2, message: locales[language].MINLOCATIONPATTERN },
-                        maxLength: { value: 15, message: locales[language].MAXLOCATIONPATTERN }
+                        maxLength: { value: 50, message: locales[language].MAXLOCATIONPATTERN }
                       }}
                       defaultValue=""
                       render={({ field }) => (
