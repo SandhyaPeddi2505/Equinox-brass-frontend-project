@@ -185,8 +185,8 @@ export default function DateCalendarNotes({ locationId, employeeId }) {
           <Divider sx={{ mt: 1, mb: 1 }} />
           {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
           <Grid container>
-            <Grid item lg={6}></Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}></Grid>
+            <Grid item lg={6} md={6}>
               <Typography sx={{ fontWeight: "500" }}></Typography>
             </Grid>
           </Grid>

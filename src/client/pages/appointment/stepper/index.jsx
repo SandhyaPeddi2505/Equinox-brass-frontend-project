@@ -126,7 +126,7 @@ function Stepper({
               )}
               {renderSelectedStepComponent(currentStep)}
             </Box>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
                 {showBackButton && !hideBackButton && (
                   <Button sx={stepperStyle().backButtons} onClick={back} disabled={currentStep <= 0}>

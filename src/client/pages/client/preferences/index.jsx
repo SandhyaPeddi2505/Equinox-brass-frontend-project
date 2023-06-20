@@ -46,10 +46,9 @@ export default function Preferences(props) {
 
   useEffect(() => {
     return () => {
-      setPreferencesList([])
-    }
-  }, [])
-  
+      setPreferencesList([]);
+    };
+  }, []);
 
   useEffect(() => {
     if (refreshList && currentClientId) {
@@ -125,7 +124,7 @@ export default function Preferences(props) {
         {preferencesList?.length ? (
           preferencesList?.map((preference) => {
             return (
-              <Grid item lg={4} key={preference.locationId}>
+              <Grid item lg={4} md={4} key={preference.locationId}>
                 <Box sx={ClientStyles().parentBoxMeta}>
                   <Paper variant="outlined" sx={ClientStyles().clientPaper}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -164,7 +163,7 @@ export default function Preferences(props) {
             );
           })
         ) : (
-          <Grid item lg={12}>
+          <Grid item lg={12} md={12}>
             {"No Data"}
           </Grid>
         )}

@@ -195,7 +195,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                 sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, marginBottom: "8px" }}
               >
                 <Grid container spacing={4} sx={{ marginBottom: "40px" }}>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Controller
                       name="name"
                       control={control}
@@ -220,7 +220,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                     />
                   </Grid>
 
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Controller
                       name="locationCode"
                       control={control}
@@ -242,7 +242,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       )}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Controller
                       name="addressLine1"
                       control={control}
@@ -266,7 +266,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       )}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Controller
                       name="addressLine2"
                       control={control}
@@ -287,7 +287,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       )}
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="countryId"
                       control={control}
@@ -316,7 +316,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       defaultValue=""
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="stateId"
                       control={control}
@@ -345,7 +345,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       defaultValue=""
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="cityId"
                       control={control}
@@ -374,7 +374,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       defaultValue=""
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <TextFieldInput
                       isRequired
                       id="phoneNumber"
@@ -388,7 +388,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       helperText={errors.phone ? errors.phone.message : null}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       isRequired
                       id="zip"
@@ -402,7 +402,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                       helperText={errors.zip ? errors.zip.message : null}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Button
                       autoFocus
                       fullWidth
@@ -419,7 +419,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                     </Button>
                   </Grid>
                   {isRte && (
-                    <Grid item lg={12} mt={2}>
+                    <Grid item lg={12} md={12} mt={2}>
                       <JEditor id="notes" control={control} value={""} onChange={onEditorChange} />
                     </Grid>
                   )}

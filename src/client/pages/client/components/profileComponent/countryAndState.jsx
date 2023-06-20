@@ -69,7 +69,7 @@ function countryAndState(props) {
   const stateData = selectedState || getStateAndCities().state;
   return (
     <>
-      <Grid item lg={3}>
+      <Grid item lg={3} md={3}>
         <Controller
           name="country"
           control={control}
@@ -96,7 +96,7 @@ function countryAndState(props) {
           )}
         />
       </Grid>
-      <Grid item lg={3}>
+      <Grid item lg={3} md={3}>
         <Controller
           name="state"
           control={control}
@@ -123,7 +123,7 @@ function countryAndState(props) {
           )}
         />
       </Grid>
-      <Grid item lg={3}>
+      <Grid item lg={3} md={3}>
         <Controller
           name="city"
           control={control}

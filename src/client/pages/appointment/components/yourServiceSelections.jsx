@@ -16,7 +16,7 @@ function ServiceSelection({
   const { language } = globalReducer;
 
   return (
-    <Grid item lg={4}>
+    <Grid item lg={4} md={4}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
       <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
 

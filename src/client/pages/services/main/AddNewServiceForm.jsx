@@ -48,7 +48,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
           />
         </FormGroup>
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <Controller
               name="serviceGroupId"
               control={control}
@@ -85,7 +85,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               <Typography sx={ServiceStyles().errorMessage}>{locales[language].GROUP_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <TextField
               label={locales[language].NAME}
               variant="outlined"
@@ -94,7 +94,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
             />
             {errors.name && <Typography sx={ServiceStyles().errorMessage}>{locales[language].NAME_REQUIRE}</Typography>}
           </Grid>
-          <Grid item lg={12} mb={2}>
+          <Grid item lg={12} md={12} mb={2}>
             <TextField
               label={locales[language].DESCRIPTION}
               variant="outlined"
@@ -102,7 +102,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               {...register("description")}
             />
           </Grid>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <TextField
               label={locales[language].BASE_PRICE}
               InputProps={{
@@ -120,7 +120,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <TextField
               label={locales[language].PREPARATION_TIME}
               InputProps={{
@@ -138,7 +138,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               <Typography sx={ServiceStyles().errorMessage}>{locales[language].PREPARATION_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <TextField
               label={locales[language].DURATION}
               InputProps={{
@@ -156,7 +156,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
             )}
           </Grid>
-          <Grid item lg={6} mb={2}>
+          <Grid item lg={6} md={6} mb={2}>
             <TextField
               label={locales[language].CLEANUP_TIME}
               InputProps={{
@@ -174,7 +174,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
             )}
           </Grid>
-          <Grid item lg={12} mb={2}>
+          <Grid item lg={12} md={12} mb={2}>
             <TextField
               label={locales[language].INSTRUCTIONS}
               variant="outlined"

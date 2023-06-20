@@ -105,13 +105,13 @@ const details = (props) => {
       <Grid container spacing={4}>
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
                 <AssignmentIndOutlined />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PERSONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="firstName"
                 control={control}
@@ -134,7 +134,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="lastName"
                 control={control}
@@ -157,7 +157,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="phoneNumber"
                 control={control}
@@ -181,7 +181,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="alternatePhoneNo"
                 control={control}
@@ -205,7 +205,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="gender"
                 control={control}
@@ -238,7 +238,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="email"
                 control={control}
@@ -262,7 +262,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="alternateEmail"
                 control={control}
@@ -286,13 +286,13 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
                 <BusinessCenterOutlined />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="joiningDate"
                 control={control}
@@ -315,7 +315,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="license"
                 control={control}
@@ -338,7 +338,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="manager"
                 control={control}
