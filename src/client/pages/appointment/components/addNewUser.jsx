@@ -39,7 +39,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
           {locales[language].MENDETORY_FIELDS}
         </Typography>
         <Grid container spacing={2}>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="firstName"
@@ -51,7 +51,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="lastName"
@@ -63,7 +63,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="email"
@@ -75,7 +75,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               pattern={{ value: REGEX.EMAILVALID, message: errorMessage.validEmail }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               control={control}
               isRequired

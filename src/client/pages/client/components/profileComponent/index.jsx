@@ -187,12 +187,12 @@ export default function profile() {
       ) : (
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "0px" }}>
                 <Typography sx={ClientStyles().profileDataTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={ClientStyles().userHeaderBoxContent}>
                 <Box>
                   <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
@@ -215,7 +215,7 @@ export default function profile() {
                 </Box>
               </Box>
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="firstName"
                 control={control}
@@ -236,7 +236,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="lastName"
                 control={control}
@@ -257,7 +257,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="defaultLocation"
                 control={control}
@@ -285,7 +285,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="phoneNo"
                 control={control}
@@ -307,7 +307,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="alternatePhone"
                 control={control}
@@ -328,7 +328,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="email"
                 control={control}
@@ -350,7 +350,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="alternateEmail"
                 control={control}
@@ -371,7 +371,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="dob"
                 control={control}
@@ -391,7 +391,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="gender"
                 control={control}
@@ -419,7 +419,7 @@ export default function profile() {
                 )}
               />
             </Grid>
-            <Grid item lg={9}>
+            <Grid item lg={9} md={9}>
               <Controller
                 name="addressLine1"
                 control={control}
@@ -436,7 +436,7 @@ export default function profile() {
               />
             </Grid>
             <CountryAndState control={control} errors={errors} personalDetails={personalDetails} />
-            <Grid item lg={3}>
+            <Grid item lg={3} md={3}>
               <Controller
                 name="zipCode"
                 control={control}

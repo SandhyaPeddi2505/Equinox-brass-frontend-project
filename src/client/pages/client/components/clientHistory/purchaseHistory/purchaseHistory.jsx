@@ -10,7 +10,8 @@ import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { useParams } from "react-router-dom";
 
-export default function PurchaseHistory() {
+export default function PurchaseHistory(props) {
+  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const cell = [
@@ -30,7 +31,14 @@ export default function PurchaseHistory() {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(purchaseHistoryList(clientId));
+    setIsLoading(true);
+    dispatch(purchaseHistoryList(clientId))
+      .then(() => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   const purchaseHistorySearch = (event) => {

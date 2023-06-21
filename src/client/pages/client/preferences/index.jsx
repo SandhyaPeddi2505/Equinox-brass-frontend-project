@@ -15,7 +15,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
 export default function Preferences(props) {
-  const { currentClientId } = props;
+  const { currentClientId, setIsLoading } = props;
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -46,17 +46,21 @@ export default function Preferences(props) {
 
   useEffect(() => {
     return () => {
-      setPreferencesList([])
-    }
-  }, [])
-  
+      setPreferencesList([]);
+    };
+  }, []);
 
   useEffect(() => {
     if (refreshList && currentClientId) {
+      setIsLoading(true);
       dispatch(getPreferences(currentClientId))
         .unwrap()
         .then((resp) => {
           setPreferencesList(resp.data);
+          setIsLoading(false);
+        })
+        .catch(() => {
+          setIsLoading(false);
         });
 
       setRefreshList(false);
@@ -68,7 +72,7 @@ export default function Preferences(props) {
     setConfirmDeleteData(null);
     pref.locationId = pref.id;
     pref.clientId = currentClientId;
-
+    setIsLoading(true);
     dispatch(deletePreference(pref))
       .then((resp) => {
         setRefreshList(true);
@@ -85,6 +89,7 @@ export default function Preferences(props) {
             type: "success"
           })
         );
+        setIsLoading(false);
       })
       .catch((err) => {
         // setRefreshList(false);
@@ -95,6 +100,7 @@ export default function Preferences(props) {
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
 
@@ -125,7 +131,7 @@ export default function Preferences(props) {
         {preferencesList?.length ? (
           preferencesList?.map((preference) => {
             return (
-              <Grid item lg={4} key={preference.locationId}>
+              <Grid item lg={4} md={4} key={preference.locationId}>
                 <Box sx={ClientStyles().parentBoxMeta}>
                   <Paper variant="outlined" sx={ClientStyles().clientPaper}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -164,7 +170,7 @@ export default function Preferences(props) {
             );
           })
         ) : (
-          <Grid item lg={12}>
+          <Grid item lg={12} md={12}>
             {"No Data"}
           </Grid>
         )}

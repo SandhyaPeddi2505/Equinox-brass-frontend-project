@@ -140,26 +140,26 @@ const Notes = (props) => {
     setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-        .unwrap()
-        .then((resp) => {
-          setLoading(false);
-          setDeletePopupSuccessOpen(true);
-          handleClose();
-          setAllNotes(notesArray);
-          setEditClick(false);
-          setAddNoteTitle("");
-          dispatch(fetchAllnotes(clientId));
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        })
+          .unwrap()
+          .then((resp) => {
+            setLoading(false);
+            setDeletePopupSuccessOpen(true);
+            handleClose();
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            dispatch(fetchAllnotes(clientId));
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
       : "";
   };
 
@@ -407,7 +407,7 @@ const Notes = (props) => {
         </Menu>
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           {notesList?.length ? (
             <Paper variant="outlined" sx={ClientStyles().notesPaper}>
               {allNotes?.map((data) => (
@@ -453,12 +453,12 @@ const Notes = (props) => {
             ""
           )}
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container>
-                  <Grid item lg={12}>
+                  <Grid item lg={12} md={12}>
                     <Controller
                       name="note"
                       control={control}
@@ -503,10 +503,14 @@ const Notes = (props) => {
                     Cancel
                   </Button>
                   <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                    {loading ? <>
-                      {"Save  "}
-                      <CircularProgress sx={{marginLeft:"10px"}} color="inherit" size={16} />
-                    </> : "Save"}
+                    {loading ? (
+                      <>
+                        {"Save  "}
+                        <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                      </>
+                    ) : (
+                      "Save"
+                    )}
                   </Button>
                 </Box>
               </form>
@@ -543,10 +547,14 @@ const Notes = (props) => {
                       Cancel
                     </Button>
                     <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
-                      {loading ? <>
-                        {"Save  "}
-                        <CircularProgress sx={{marginLeft:"10px"}} color="inherit" size={16} />
-                      </> : "Save"}
+                      {loading ? (
+                        <>
+                          {"Save  "}
+                          <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                        </>
+                      ) : (
+                        "Save"
+                      )}
                     </Button>
                   </Box>
                 </>
