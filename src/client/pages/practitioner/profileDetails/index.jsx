@@ -1,3 +1,5 @@
+import "../../practitioner/index.scss";
+
 import {
   Avatar,
   Box,
@@ -300,6 +302,7 @@ const PractitionerEdit = () => {
                 paddingBottom: "100px",
                 height: "120%",
                 maxHeight: "100vh",
+                overflow: "auto",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,

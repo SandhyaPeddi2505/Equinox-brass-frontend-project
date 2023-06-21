@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
+import { Search } from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -71,7 +72,13 @@ function ServicesList({
               fullWidth
               value={searchService}
               onChange={handleChange()}
-              endAdornment={<InputAdornment position="end"></InputAdornment>}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Search />
+                  </InputAdornment>
+                )
+              }}
             />
           </Box>
         </List>

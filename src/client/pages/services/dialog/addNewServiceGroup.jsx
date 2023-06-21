@@ -1,34 +1,35 @@
-import React, { useState } from "react";
 import {
   Box,
-  TextField,
-  MenuItem,
-  Typography,
+  Button,
+  CircularProgress,
+  Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-  Dialog,
-  Paper,
-  Button,
-  ListItemIcon,
-  ListItemButton,
-  List,
   Divider,
-  CircularProgress
+  List,
+  ListItemButton,
+  ListItemIcon,
+  MenuItem,
+  Paper,
+  TextField,
+  Typography
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { useForm } from "react-hook-form";
-import TextFieldInput from "@components/textField";
-import Icons from "@assets/images/icons";
-import { useSelector, useDispatch } from "react-redux";
+import { REGEX, errorMessage } from "@config/app-config";
+import React, { useState } from "react";
 import { createServiceGroup, getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import Icons from "@assets/images/icons";
 import ServiceStyles from "../ServicesStyleConstants";
+import TextFieldInput from "@components/textField";
+import { getCachedUser } from "@config/msal-auth";
 import { isUndefined } from "lodash";
 import { locales } from "@translations";
-import { errorMessage, REGEX } from "@config/app-config";
-import { getCachedUser } from "@config/msal-auth";
 import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { useForm } from "react-hook-form";
 
 export default function ServiceGroupDialog(props) {
   const dispatch = useDispatch();
@@ -118,7 +119,13 @@ export default function ServiceGroupDialog(props) {
 
   return (
     <>
-      <Dialog aria-labelledby="customized-dialog-title" open={open} fullWidth maxWidth="md">
+      <Dialog
+        aria-labelledby="customized-dialog-title"
+        open={open}
+        fullWidth
+        maxWidth="md"
+        sx={{ width: "650px", margin: "auto" }}
+      >
         <Paper variant="outlined" sx={{ backgroundColor: "#fff" }}>
           <Box sx={{ border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 }}>
             <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -139,7 +146,7 @@ export default function ServiceGroupDialog(props) {
             <Divider sx={{ borderBottomWidth: 1, marginLeft: "26px", marginRight: "26px" }} />
             <form onSubmit={handleSubmit(onSubmit)}>
               <DialogContent>
-                <Box sx={{ marginBottom: "15px" }}>
+                <Box sx={{ marginBottom: "24px", marginTop: "8px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
@@ -152,7 +159,7 @@ export default function ServiceGroupDialog(props) {
                     pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
                   />
                 </Box>
-                <Box sx={{ marginBottom: "15px" }}>
+                <Box sx={{ marginBottom: "24px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
