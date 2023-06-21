@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CircularProgress,
   FormControlLabel,
   FormGroup,
   Grid,
@@ -10,8 +11,7 @@ import {
   MenuItem,
   TextField,
   Toolbar,
-  Typography,
-  CircularProgress
+  Typography
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
@@ -27,7 +27,7 @@ import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable } = props;
+  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData } = props;
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -177,9 +177,9 @@ const GroupwiseCheckbox = (props) => {
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
-            placeholder={locales[language].SEARCH}
+            placeholder={locales[language].SEARCH_SERVICES}
             sx={{ justifyContent: "end", width: "250px" }}
-            label={locales[language].SEARCH}
+            label={locales[language].SEARCH_SERVICES}
             onChange={searchValue}
             InputProps={{
               endAdornment: (
@@ -309,6 +309,7 @@ const GroupwiseCheckbox = (props) => {
                 onClick={() => {
                   setEditState(false);
                   setCheckedItems([]);
+                  getTechniciansData(false);
                 }}
               >
                 {locales[language].CANCEL}

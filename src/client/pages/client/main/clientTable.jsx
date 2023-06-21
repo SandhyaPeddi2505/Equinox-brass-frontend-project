@@ -42,7 +42,7 @@ const ClientTable = (props) => {
   const columnsData = [
     {
       field: "clientId",
-      headerName: locales[language].CLIENT_ID,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].CLIENT_ID}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -50,7 +50,8 @@ const ClientTable = (props) => {
     },
     {
       field: "firstName",
-      headerName: locales[language].CLIENT_NAME,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].CLIENT_NAME}</Box>,
+
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -65,14 +66,14 @@ const ClientTable = (props) => {
     },
     {
       field: "defaultLocation",
-      headerName: locales[language].DEFAULT_LOCATION,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].DEFAULT_LOCATION}</Box>,
       minWidth: 150,
       flex: 1,
       align: "left"
     },
     {
       field: "email",
-      headerName: locales[language].EMAIL,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].EMAIL}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -80,7 +81,7 @@ const ClientTable = (props) => {
     },
     {
       field: "lastVisited",
-      headerName: locales[language].LAST_VISIT,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].LAST_VISIT}</Box>,
       headerAlign: "left",
       minWidth: 250,
       flex: 1,
@@ -88,7 +89,7 @@ const ClientTable = (props) => {
     },
     {
       field: "status",
-      headerName: locales[language].STATUS,
+      renderHeader: () => <Box sx={ClientStyles().tableHead}>{locales[language].STATUS}</Box>,
       headerAlign: "left",
       minWidth: 100,
       flex: 1,
