@@ -18,6 +18,7 @@ import CommonStyleConstants from "../../components/CommonStyleConstants";
 import CalendarStyles from "./calendarStyleConstants";
 import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { DATE_CONFIG } from "@config/app-config";
 import CloseIcon from "@mui/icons-material/Close";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -54,6 +55,7 @@ const CalenderView = () => {
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
+  const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -98,7 +100,7 @@ const CalenderView = () => {
           );
         });
     };
-  }, []);
+  }, [defaultDate]);
 
   const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
 
@@ -164,13 +166,13 @@ const CalenderView = () => {
     []
   );
 
-  const { defaultDate, scrollToTime } = useMemo(
-    () => ({
-      defaultDate: new Date(),
-      scrollToTime: new Date()
-    }),
-    []
-  );
+  // const { defaultDate, scrollToTime } = useMemo(
+  //   () => ({
+  //     defaultDate: new Date(),
+  //     scrollToTime: new Date()
+  //   }),
+  //   []
+  // );
 
   const getEventServicesFormatted = (services) => {
     const inputString = services.map((item) => item).join(" + ");
@@ -376,6 +378,7 @@ const CalenderView = () => {
     );
   };
 
+
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [eventDate, setEventDate] = useState("");
@@ -396,7 +399,6 @@ const CalenderView = () => {
   const handleClose = () => {
     setIsPopOver(null);
   };
-
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "14px" }}>
@@ -412,10 +414,20 @@ const CalenderView = () => {
           {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
-          <img src={leftArrowPurple} style={{ marginRight: "8px", marginTop: "8px" }} />
+          <img
+            src={leftArrowPurple}
+            onClick={() => setDefaultDate(moment(defaultDate).add(-1, "days"))}
+            style={{ marginRight: "8px", marginTop: "8px" }}
+          />
           <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
-          10 April <span style={{ color: "#84858F" }}>2023</span>
-          <img src={rightArrowPurple} style={{ marginLeft: "8px", marginTop: "8px" }} />
+          {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+          {/* {moment(defaultDate).format(DATE_CONFIG.DATE_MONTH_FORMAT)}{" "} */}
+          <span style={{ color: "#84858F" }}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+          <img
+            src={rightArrowPurple}
+            onClick={() => setDefaultDate(moment(defaultDate).add(1, "days"))}
+            style={{ marginLeft: "8px", marginTop: "8px" }}
+          />
         </Box>
         <Box sx={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
           <Button
