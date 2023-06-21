@@ -51,16 +51,11 @@ function PractitionerGroupTabs({
   const getGroupData = (id) => {
     setSelectedGroupId(id);
   };
-  console.log(selectedGroupId, "Selected group id");
 
-  console.log(parseInt(selectedGender), "Selected practitioner Id");
-
-  console.log(selectedServiceData, "services by group id");
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
-          {/* {locales[language].MALE.concat(" ", locales[language].PRACTITIONER)} */}
           {label === "male" && locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
           {label === "female" && locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
           {label === "nonBinary" && locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
@@ -85,8 +80,8 @@ function PractitionerGroupTabs({
                 return (
                   <FormControlLabel
                     disabled={anyPractitioner}
-                    key={item.employeeId}
-                    value={item.employeeId}
+                    key={item.id}
+                    value={item.id}
                     control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                     label={item.firstName}
                   />

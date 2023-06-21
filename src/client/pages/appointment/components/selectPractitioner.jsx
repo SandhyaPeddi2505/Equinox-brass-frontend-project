@@ -26,7 +26,6 @@ import { locales } from "@translations";
 import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
-import { getAllTechnicians } from "@redux/slices/technicianSlice";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 
 const SelectPractitioner = ({
@@ -57,21 +56,14 @@ const SelectPractitioner = ({
   const [nonBinaryData, setNonBinaryData] = useState([]);
 
   useEffect(() => {
-    setIsLoading(true);
     dispatch(getPrefFormData())
       .unwrap()
-      .then((resp) => console.log(resp, "practitioner by id"))
-      .catch((err) => console.log(err));
-    dispatch(getAllTechnicians())
-      .unwrap()
-      .then((response) => {
-        setPractitioner(response.data);
-        setIsLoading(false);
+      .then((resp) => {
+        const data = resp.data.find((val) => val.id === selectedGroupId);
+        setPractitioner(data.practitioners || []);
       })
-      .catch(() => {
-        setIsLoading(false);
-      });
-  }, []);
+      .catch((err) => console.log(err));
+  }, [selectedGroupId]);
 
   useEffect(() => {
     if (practitioner) {
@@ -124,43 +116,6 @@ const SelectPractitioner = ({
     }
   };
 
-  // const getCurrentGroupButtons = () => {
-  //   return (
-  //     <Tabs
-  //       value={false}
-  //       variant="scrollable"
-  //       aria-label="visible arrows tabs example"
-  //       sx={{
-  //         flexGrow: 1,
-  //         maxWidth: { xs: 700, sm: 700, lg: "100%" },
-  //         paddingTop: "0",
-  //         paddingBottom: "0",
-  //         [`& .${tabsClasses.scrollButtons}`]: {
-  //           color: "#FFF",
-  //           width: "20px",
-  //           height: "20px",
-  //           margin: "13px",
-  //           borderRadius: "50%",
-  //           backgroundColor: "#8C71DF",
-  //           "&.Mui-disabled": { opacity: 0 }
-  //         }
-  //       }}
-  //     >
-  //       (
-  //       <Tab
-  //         icon={
-  //           <Box sx={AppointmentStyles().tabsButton}>
-  //             <img src={SkinCareIcon} alt="no-icon" style={{ marginLeft: "15px" }} />
-  //             <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-  //               SkinCare
-  //             </Typography>
-  //           </Box>
-  //         }
-  //       ></Tab>
-  //       );
-  //     </Tabs>
-  //   );
-  // };
   return (
     <Box sx={{ marginLeft: "60px" }}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -191,7 +146,6 @@ const SelectPractitioner = ({
           )
         }}
       />
-      {/* <Box sx={{ marginTop: "45px" }}>{getCurrentGroupButtons()}</Box> */}
       <Grid container sx={{ marginTop: "40px" }}>
         <>
           <Grid item lg={7}>
