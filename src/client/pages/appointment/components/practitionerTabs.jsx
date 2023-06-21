@@ -51,13 +51,11 @@ function PractitionerGroupTabs({
   const getGroupData = (id) => {
     setSelectedGroupId(id);
   };
+  console.log(selectedGroupId, "Selected group id");
 
-  const { gender } = getValues();
+  console.log(parseInt(selectedGender), "Selected practitioner Id");
 
-  useEffect(() => {
-    watch("gender");
-  });
-
+  console.log(selectedServiceData, "services by group id");
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>

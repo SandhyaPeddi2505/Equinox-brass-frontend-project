@@ -27,6 +27,7 @@ import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getAllTechnicians } from "@redux/slices/technicianSlice";
+import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -57,6 +58,10 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     setIsLoading(true);
+    dispatch(getPrefFormData())
+      .unwrap()
+      .then((resp) => console.log(resp, "practitioner by id"))
+      .catch((err) => console.log(err));
     dispatch(getAllTechnicians())
       .unwrap()
       .then((response) => {

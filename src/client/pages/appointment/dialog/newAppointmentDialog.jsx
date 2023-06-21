@@ -159,7 +159,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
