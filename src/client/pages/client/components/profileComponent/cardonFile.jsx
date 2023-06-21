@@ -58,7 +58,7 @@ function cardonFile(props) {
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Box
                   sx={{
                     display: "flex",

@@ -217,7 +217,7 @@ const AddNewClient = (props) => {
 
                 <Box sx={ClientStyles().dialogBox}>
                   <Grid container spacing={2}>
-                    <Grid item lg={6}>
+                    <Grid item lg={6} md={6}>
                       <Controller
                         name="first_name"
                         control={control}
@@ -242,7 +242,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={6}>
+                    <Grid item lg={6} md={6}>
                       <Controller
                         name="last_name"
                         control={control}
@@ -267,7 +267,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={6}>
+                    <Grid item lg={6} md={6}>
                       <Controller
                         name="default_location"
                         control={control}
@@ -294,7 +294,7 @@ const AddNewClient = (props) => {
                         {!location && addClicked ? locales[language].DEFAULTlOCATION : ""}
                       </Box>
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="Gender"
                         control={control}
@@ -321,7 +321,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name={"birthDate"}
                         control={control}
@@ -345,7 +345,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={12}>
+                    <Grid item lg={12} md={12}>
                       <Controller
                         name="Address"
                         control={control}
@@ -362,7 +362,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="country"
                         control={control}
@@ -387,7 +387,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="state"
                         control={control}
@@ -412,7 +412,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="city"
                         control={control}
@@ -437,7 +437,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="Zip"
                         control={control}
@@ -457,7 +457,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="phone"
                         control={control}
@@ -483,7 +483,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={3}>
+                    <Grid item lg={3} md={3}>
                       <Controller
                         name="alternatePhone"
                         control={control}
@@ -514,7 +514,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={6}>
+                    <Grid item lg={6} md={6}>
                       <Controller
                         name="email"
                         control={control}
@@ -543,7 +543,7 @@ const AddNewClient = (props) => {
                         )}
                       />
                     </Grid>
-                    <Grid item lg={6}>
+                    <Grid item lg={6} md={6}>
                       <Controller
                         name="alternateEmail"
                         control={control}
@@ -578,7 +578,7 @@ const AddNewClient = (props) => {
                       />
                     </Grid>
 
-                    <Grid item lg={6} sx={{ textAlign: "end", marginTop: "18px" }}>
+                    <Grid item lg={6} md={6} sx={{ textAlign: "end", marginTop: "18px" }}>
                       <Button
                         type="submit"
                         variant="contained"

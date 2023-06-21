@@ -15,7 +15,7 @@ function membershipData(props) {
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].MEMBERSHIP_DATA}</Typography>
       </Box>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].MEMBERSHIP_AGREEMENT}
@@ -25,7 +25,7 @@ function membershipData(props) {
             </Typography>
           </Box>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].START_DATE}
@@ -35,7 +35,7 @@ function membershipData(props) {
             </Typography>
           </Box>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].END_DATE}
@@ -45,7 +45,7 @@ function membershipData(props) {
             </Typography>
           </Box>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
               {locales[language].ACCESS}

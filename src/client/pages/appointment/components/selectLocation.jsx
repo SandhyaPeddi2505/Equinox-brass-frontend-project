@@ -103,7 +103,12 @@ const SelectLocation = ({
           )}
         />
         {preferredLocationName.notes && (
-          <Typography sx={AppointmentStyles().selectLocDesc}>Note : {preferredLocationName.notes}</Typography>
+          <Typography
+            sx={AppointmentStyles().selectLocDesc}
+            dangerouslySetInnerHTML={{
+              __html: `Notes: ${preferredLocationName && preferredLocationName.notes}`
+            }}
+          />
         )}
         {showUserLocation && clientId && (
           <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>

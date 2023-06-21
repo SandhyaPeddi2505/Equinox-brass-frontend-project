@@ -60,7 +60,7 @@ const BookingSummaryDialog = () => {
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <Grid item lg={3} spacing={4}>
+              <Grid item lg={3} md={3} spacing={4}>
                 <Box sx={AppointmentStyles().profileSummaryBox}>
                   <Box sx={{ display: "flex", marginBottom: "24px" }}>
                     <Avatar />
@@ -105,7 +105,7 @@ const BookingSummaryDialog = () => {
                 </Box>
               </Grid>
 
-              <Grid item lg={9} sx={{ paddingLeft: "30px" }}>
+              <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
                     {locales[language].BOOKING_SUMMARY}
@@ -115,7 +115,7 @@ const BookingSummaryDialog = () => {
                   </Button>
                 </Box>
                 <Grid container spacing={3}>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Paper sx={AppointmentStyles().descriptionPaper}>
                       <Box sx={{ margin: "24px" }}>
                         <Box
@@ -269,7 +269,7 @@ const BookingSummaryDialog = () => {
                       </Box>
                     </Paper>
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <Paper sx={AppointmentStyles().paymentCardPaper}>
                       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
                         <Typography sx={AppointmentStyles().paymentCardDescription}>
@@ -322,7 +322,7 @@ const BookingSummaryDialog = () => {
                       </Box>
                     </Paper>
                   </Grid>
-                  <Grid item lg={12}>
+                  <Grid item lg={12} md={12}>
                     <Paper sx={AppointmentStyles().notesSummaryPaper}>
                       <Box sx={{ margin: "24px" }}>
                         <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
