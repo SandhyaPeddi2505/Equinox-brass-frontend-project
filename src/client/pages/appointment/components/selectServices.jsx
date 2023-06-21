@@ -137,7 +137,7 @@ const SelectServices = ({
       {!isShowServicePackages ? (
         <Grid container sx={{ marginTop: "40px" }}>
           <>
-            <Grid item lg={7}>
+            <Grid item lg={7} md={7}>
               <ServiceGroupTabs
                 searchParam={searchParam}
                 serviceGroups={serviceGroups}

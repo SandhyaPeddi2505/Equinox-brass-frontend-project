@@ -182,7 +182,7 @@ const PractitionerEdit = () => {
   return !isLoading ? (
     <>
       <Grid container spacing={4}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Box
             sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
             onClick={openEmployeeDetails}
@@ -291,7 +291,7 @@ const PractitionerEdit = () => {
             </List>
           </Paper>
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           {!employeeDetails ? (
             <Paper
               variant="outlined"

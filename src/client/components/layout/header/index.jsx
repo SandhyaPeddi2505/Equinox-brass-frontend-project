@@ -28,6 +28,9 @@ import { triggerLogout } from "@config/msal-auth";
 // import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
+import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+
 import { getGroupIconURL } from "@utils/appointment";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
@@ -103,7 +106,58 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       }}
     >
       <Toolbar disableGutters pr={0} sx={{ paddingRight: "0", justifyContent: "space-between" }}>
-        <Box sx={{ display: "flex", marginLeft: { sm: "0", md: "8px", lg: "16px" } }}>
+        <Box sx={{ display: { lg: "none", md: "flex", sm: "flex" } }}>
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="end"
+            onClick={handleDrawerToggle}
+            sx={{ mr: 1, ml: 1, verticalAlign: "top" }}
+          >
+            <img src={toolbarMenuIcon}></img>
+          </IconButton>
+          <Box sx={{ margin: "12px 26px 0 24px" }}>
+            <img src={dtResponsiveLogo} />
+          </Box>
+
+          <Typography
+            sx={{
+              fontWeight: 700,
+              fontSize: "18px",
+              color: (theme) => theme.palette.header.contrastText
+            }}
+          >
+            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            <br></br>
+
+            <Box sx={{ mt: 1 }}>
+              <img
+                src={LocationPin}
+                style={{
+                  height: "18px",
+                  width: "14px",
+                  marginRight: "8px",
+                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
+                  verticalAlign: "middle"
+                }}
+              />
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.secondary.main,
+                  fontWeight: "400",
+                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
+                }}
+                component={"span"}
+              >
+                Dallas Market Place
+              </Typography>
+              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
+                <KeyboardArrowDownOutlinedIcon />
+              </IconButton>
+            </Box>
+          </Typography>
+        </Box>
+        <Box sx={{ display: { lg: "block", md: "none", sm: "none" } }}>
           <Typography
             component="span"
             sx={{
@@ -150,8 +204,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             id="free-solo-2-demo"
             sx={{
               border: { sm: "none", md: "none", lg: "inherit" },
-              maxWidth: { lg: "40px", md: "20px", sm: "20px" },
-              maxHeight: { lg: "40px", md: "20px", sm: "20px" },
+              maxWidth: { lg: "40px", md: "40px", sm: "20px" },
+              maxHeight: { lg: "40px", md: "40px", sm: "20px" },
               ".MuiOutlinedInput-root": { padding: "0" }
             }}
             disableClearable
@@ -198,35 +252,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               ))}
             </Menu>
           </Box>
-          <Box sx={{ display: { sm: "block", md: "block", lg: "none" } }}>
-            {headerBtnAttr && (
-              <>
-                <Button
-                  disableElevation
-                  type="submit"
-                  variant="contained"
-                  onClick={headerBtnAttr?.onClickMethod}
-                  id={headerBtnAttr?.id}
-                  aria-controls={headerBtnAttr?.ariaControls}
-                  aria-haspopup={headerBtnAttr?.ariaHaspopup}
-                  aria-expanded={headerBtnAttr?.ariaExpanded}
-                  sx={{
-                    minWidth: "32px",
-                    padding: "4px",
-                    textTransform: "capitalize",
-                    bgcolor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.contrastText,
-                    display: headerBtnAttr?.isVisible ? "block" : "none",
-                    marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                    marginRight: { lg: "0", md: "4px", sm: "4px" }
-                  }}
-                >
-                  +
-                </Button>
-              </>
-            )}
-          </Box>
-          <Box sx={{ display: { sm: "none !important", md: "none", lg: "block !important" } }}>
+
+          <Box>
             {headerBtnAttr && headerBtnAttr?.title && (
               <Button
                 disableElevation
@@ -278,15 +305,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
           </Box>
         </Box>
-        <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          edge="end"
-          onClick={handleDrawerToggle}
-          sx={{ mr: 1, ml: 1, display: { md: "none" } }}
-        >
-          <MenuRounded />
-        </IconButton>
       </Toolbar>
     </AppBar>
   );
