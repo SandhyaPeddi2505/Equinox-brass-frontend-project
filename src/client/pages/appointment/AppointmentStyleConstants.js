@@ -367,6 +367,10 @@ const AppointmentStyles = () => {
     borderColor: (theme) => theme.palette.primary.main,
     borderRadius: "4px"
   };
+  const appointmentLoader = {
+    display: "flex",
+    margin: "20px auto"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -442,7 +446,8 @@ const AppointmentStyles = () => {
     selectedServiceHeader,
     selectedServiceDesc,
     activeServicePackageButton,
-    selectedServiceIcon
+    selectedServiceIcon,
+    appointmentLoader
   };
 };
 export default AppointmentStyles;
