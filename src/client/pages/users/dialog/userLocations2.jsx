@@ -120,7 +120,6 @@ const userLocations2 = (props) => {
         setLocation(locationsArray);
         if (assignedLoc.length > 0) {
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
-          console.log(assignedLoc);
           setRoles(rolesArray);
           setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
         } else {
