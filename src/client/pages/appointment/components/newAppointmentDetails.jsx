@@ -50,7 +50,7 @@ const NewAppointmentDetails = ({ customerId }) => {
     <>
       <>
         {detailsDataLoading ? (
-          <CircularProgress color="inherit" size={16} />
+          <CircularProgress color="primary" size={25} sx={{ display: "flex", margin: "20px auto" }} />
         ) : (
           <>
             <ClientDetails detailsData={detailsData} />
