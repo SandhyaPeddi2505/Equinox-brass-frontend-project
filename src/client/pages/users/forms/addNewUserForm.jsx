@@ -21,7 +21,7 @@ const addNewUserForm = (props) => {
         </Typography>
         <Divider sx={{ mt: 4, mb: 4, ml: 3, mr: 0.5 }}></Divider>
         <Grid container spacing={3} sx={{ pl: 2.5, pb: 15 }}>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="firstName"
               control={control}
@@ -42,7 +42,7 @@ const addNewUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="lastName"
               control={control}
@@ -63,7 +63,7 @@ const addNewUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="email"
               control={control}
@@ -84,7 +84,7 @@ const addNewUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="employeeId"
               control={control}
@@ -104,7 +104,7 @@ const addNewUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="mobileNo"
               control={control}

@@ -119,7 +119,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item xl={6} lg={6}>
+        <Grid item xl={6} lg={6} md={6}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].SELECT_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -286,7 +286,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
             </Box>
           </form>
         </Grid>
-        <Grid item xl={6} lg={6}>
+        <Grid item xl={6} lg={6} md={6}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
             <DateCalendarNotes locationId={locationId} employeeId={employeeId} />
           </Paper>

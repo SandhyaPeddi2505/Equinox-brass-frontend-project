@@ -173,8 +173,8 @@ export default function DateCalendarNotes({ locationId }) {
             <Typography sx={AppointmentStyles().calendarnotesSubtitle}>{note || ""}</Typography>
           </Box>
           <Grid container>
-            <Grid item lg={6}></Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}></Grid>
+            <Grid item lg={6} md={6}>
               <Typography sx={{ fontWeight: "500" }}></Typography>
             </Grid>
           </Grid>

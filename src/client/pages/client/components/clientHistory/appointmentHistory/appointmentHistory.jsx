@@ -10,7 +10,8 @@ import { REDUX_KEYS } from "@config/app-config";
 import { locales } from "@translations";
 import { useParams } from "react-router-dom";
 
-export default function AppointmentHistory() {
+export default function AppointmentHistory(props) {
+  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { clientId } = useParams();
@@ -30,7 +31,14 @@ export default function AppointmentHistory() {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    dispatch(appointmentHistoryList(clientId));
+    setIsLoading(true);
+    dispatch(appointmentHistoryList(clientId))
+      .then(() => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   }, []);
 
   const appointmentHistorySearch = (event) => {

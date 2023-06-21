@@ -10,7 +10,8 @@ import {
   Chip,
   Menu,
   MenuItem,
-  TextField
+  TextField,
+  CircularProgress
 } from "@mui/material";
 import React, { lazy, useState, useEffect } from "react";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -82,6 +83,7 @@ const Notes = (props) => {
   const [cleanEditor, setcleanEditor] = useState();
   const [typeId, setTypeId] = useState();
   const [action, setAction] = useState();
+  const [loading, setLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
 
   const { language } = globalReducer;
@@ -135,10 +137,12 @@ const Notes = (props) => {
     });
     setTypeId(selectedList.type);
     setAction("updated");
+    setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
           .unwrap()
           .then((resp) => {
+            setLoading(false);
             setDeletePopupSuccessOpen(true);
             handleClose();
             setAllNotes(notesArray);
@@ -147,6 +151,7 @@ const Notes = (props) => {
             dispatch(fetchAllnotes(clientId));
           })
           .catch((err) => {
+            setLoading(false);
             dispatch(
               closeSnackBar({
                 open: true,
@@ -285,10 +290,11 @@ const Notes = (props) => {
     const noteAdding = addNotesObj;
     noteAdding.sharingWith = data;
     setAddNoteObj(noteAdding);
-
+    setLoading(true);
     dispatch(CreateNote(noteAdding))
       .unwrap()
       .then((resp) => {
+        setLoading(false);
         setDeletePopupSuccessOpen(true);
         setAddNoteTitle("");
         setAddNewClientClick(false);
@@ -301,6 +307,7 @@ const Notes = (props) => {
             setSelectedList(resp.data[0]);
           })
           .catch((err) => {
+            setLoading(false);
             dispatch(
               closeSnackBar({
                 open: true,
@@ -400,7 +407,7 @@ const Notes = (props) => {
         </Menu>
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           {notesList?.length ? (
             <Paper variant="outlined" sx={ClientStyles().notesPaper}>
               {allNotes?.map((data) => (
@@ -446,12 +453,12 @@ const Notes = (props) => {
             ""
           )}
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container>
-                  <Grid item lg={12}>
+                  <Grid item lg={12} md={12}>
                     <Controller
                       name="note"
                       control={control}
@@ -496,7 +503,14 @@ const Notes = (props) => {
                     Cancel
                   </Button>
                   <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                    Save
+                    {loading ? (
+                      <>
+                        {"Save  "}
+                        <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                      </>
+                    ) : (
+                      "Save"
+                    )}
                   </Button>
                 </Box>
               </form>
@@ -533,7 +547,14 @@ const Notes = (props) => {
                       Cancel
                     </Button>
                     <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
-                      Save
+                      {loading ? (
+                        <>
+                          {"Save  "}
+                          <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                        </>
+                      ) : (
+                        "Save"
+                      )}
                     </Button>
                   </Box>
                 </>

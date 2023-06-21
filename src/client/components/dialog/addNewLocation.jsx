@@ -105,7 +105,7 @@ export default function UserEditDialog(props) {
                 <Typography>Date of Birth 15 Sep 1997</Typography>
               </Box>
               <Grid container spacing={2}>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Paper
                     variant="outlined"
                     sx={{
@@ -185,7 +185,7 @@ export default function UserEditDialog(props) {
                     </List>
                   </Paper>
                 </Grid>
-                <Grid item lg={8}>
+                <Grid item lg={8} md={8}>
                   <Paper
                     variant="outlined"
                     sx={{

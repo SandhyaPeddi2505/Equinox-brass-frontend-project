@@ -252,7 +252,7 @@ const Roles = () => {
   return !isDataLoading ? (
     <>
       <Grid container spacing={4}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaper}>
             <List>
               <Box sx={RolesStyles().rolesBox}>
@@ -325,7 +325,7 @@ const Roles = () => {
             )}
           </Paper>
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={RolesStyles().rolesPaperGrid}>
             {rolesData?.length > 0 && (
               <Box

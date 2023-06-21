@@ -26,7 +26,6 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
 
   // Accessing the country name, state name and city name
   useEffect(() => {
-
     if (items?.countries?.[desiredCountryId]?.states?.[desiredStateId]?.cities?.[desiredCityId]) {
       const country = items.countries[desiredCountryId].name;
       setCountry(country);
@@ -61,19 +60,19 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
 
             <DialogContent sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, marginBottom: "8px" }}>
               <Grid container spacing={2}>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="name">
                     {locales[language].LOCATION}
                   </Typography>
                   <Typography sx={styleData.detailData}>{data?.name ? data.name : "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="code">
                     {locales[language].CODE}
                   </Typography>
                   <Typography sx={styleData.detailData}>{data?.locationCode ? data.locationCode : "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="address">
                     {" "}
                     {locales[language].ADDRESS_LINE1}
@@ -82,7 +81,7 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                     {data?.addressLine1 ? data.addressLine1 : "--"}
                   </Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="address">
                     {" "}
                     {locales[language].ADDRESS_LINE2}
@@ -91,37 +90,37 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
                     {data?.addressLine2 ? data.addressLine2 : "--"}
                   </Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="country">
                     {locales[language].COUNTRY}
                   </Typography>
                   <Typography sx={styleData.detailData}>{country || "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="state">
                     {locales[language].STATE}
                   </Typography>
                   <Typography sx={styleData.detailData}>{state || "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="country">
                     {locales[language].CITY}
                   </Typography>
                   <Typography sx={styleData.detailData}>{city || "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="phone">
                     {locales[language].PHONE_NUMBER}
                   </Typography>
                   <Typography sx={styleData.detailData}>{data?.phoneNumber ? data.phoneNumber : "--"}</Typography>
                 </Grid>
-                <Grid item lg={4}>
+                <Grid item lg={4} md={4}>
                   <Typography sx={styleData.detailDataLable} name="zip">
                     {locales[language].ZIP}
                   </Typography>
                   <Typography sx={styleData.detailData}>{data?.zip ? data.zip : "--"}</Typography>
                 </Grid>
-                <Grid item lg={12}>
+                <Grid item lg={12} md={12}>
                   <Typography sx={styleData.detailDataLable} name="notes">
                     {locales[language].NOTES}
                   </Typography>

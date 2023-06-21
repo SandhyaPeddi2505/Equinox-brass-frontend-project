@@ -2,12 +2,13 @@ import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typogr
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
-import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
+
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
 import { getCachedUser } from "@config/msal-auth.js";
 import { locales } from "@translations";
+import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { experimentalStyled as styled } from "@mui/material/styles";
 
@@ -80,6 +81,18 @@ const ServiceProfile = ({
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
+
+    const duration = parseInt(obj.duration);
+    if (duration < 15) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: locales[language].DURATION_TIME,
+          type: "error"
+        })
+      );
+      return;
+    }
     // WHEN SERVICE TYPE CHANGED, ALL PREVIOUS LINKED ADDON & COMPL SERVICES SHOULD BE UNLINKED
     if (ServiceType !== obj.eventServiceType) {
       obj.addOnEventTypeIds = [];
