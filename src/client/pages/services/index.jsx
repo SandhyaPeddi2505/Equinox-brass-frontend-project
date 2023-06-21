@@ -18,6 +18,7 @@ import "./index.scss";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { find as _find } from "lodash";
+import Backdrop from "@components/loader";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -41,12 +42,14 @@ const Services = (props) => {
   const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
   const [newRecordDetails, setNewRecordDetails] = useState();
   const [isAddOn, setIsAddOn] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(false);
   const setDataForGroupDetails = (groupID = "") => {
+    setIsLoading(true);
     dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
+        setIsLoading(false);
       })
       .catch((err) => {
         dispatch(
@@ -56,6 +59,7 @@ const Services = (props) => {
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
   useEffect(() => {
@@ -160,6 +164,7 @@ const Services = (props) => {
 
   useEffect(() => {
     if (statusDel === true) {
+      setIsLoading(true);
       dispatch(getServiceGroups())
         .unwrap()
         .then((resp) => {
@@ -170,6 +175,7 @@ const Services = (props) => {
               }
             }
           });
+          setIsLoading(false);
         })
         .catch((err) => {
           dispatch(
@@ -179,6 +185,7 @@ const Services = (props) => {
               type: "error"
             })
           );
+          setIsLoading(false);
         });
       setStatusDel(false);
     }
@@ -186,40 +193,46 @@ const Services = (props) => {
 
   return (
     <>
-      {serviceGroup && serviceGroup?.data && (
-        <ServiceGroup
-          serviceData={serviceGroup?.data}
-          getSelectedGroupId={getSelectedGroupId}
-          getSelectedGroupName={getSelectedGroupName}
-          setRefreshServiceGroup={setRefreshServiceGroup}
-          setSelectedGroupId={setSelectedGroupId}
-          selectedGroupId={selectedGroupId}
-        />
+      {!isLoading ? (
+        <>
+          {serviceGroup && serviceGroup?.data && (
+            <ServiceGroup
+              serviceData={serviceGroup?.data}
+              getSelectedGroupId={getSelectedGroupId}
+              getSelectedGroupName={getSelectedGroupName}
+              setRefreshServiceGroup={setRefreshServiceGroup}
+              setSelectedGroupId={setSelectedGroupId}
+              selectedGroupId={selectedGroupId}
+            />
+          )}
+          {serviceGroup && serviceGroup.data?.length ? (
+            <Box sx={serviceManagerStyle().serviceManagerMidSection}>
+              <ServicesList
+                servicesListData={listData}
+                openAddNewService={setIsOpen}
+                setSelectedService={handleSelectedService}
+                selectedService={selectedService}
+                setSelectedGroupName={setSelectedGroupName}
+                updatedServiceData={selectedServiceData}
+                setRefreshServiceGroup={setRefreshServiceGroup}
+                newlyAddedServiceId={newlyAddedServiceId}
+                selectedGroupId={selectedGroupId}
+                setNewlyAddedServiceId={setNewlyAddedServiceId}
+              />
+              <ServiceMeta
+                selectedService={selectedService}
+                selectedGroupId={selectedGroupId}
+                serviceGroupData={serviceGroup}
+                selectedGroupName={selectedGroupName}
+                setSelectedServiceData={setSelectedServiceData}
+                setstatus={setStatusDel}
+              ></ServiceMeta>
+            </Box>
+          ) : null}
+        </>
+      ) : (
+        <Backdrop open={isLoading} />
       )}
-      {serviceGroup && serviceGroup.data?.length ? (
-        <Box sx={serviceManagerStyle().serviceManagerMidSection}>
-          <ServicesList
-            servicesListData={listData}
-            openAddNewService={setIsOpen}
-            setSelectedService={handleSelectedService}
-            selectedService={selectedService}
-            setSelectedGroupName={setSelectedGroupName}
-            updatedServiceData={selectedServiceData}
-            setRefreshServiceGroup={setRefreshServiceGroup}
-            newlyAddedServiceId={newlyAddedServiceId}
-            selectedGroupId={selectedGroupId}
-            setNewlyAddedServiceId={setNewlyAddedServiceId}
-          />
-          <ServiceMeta
-            selectedService={selectedService}
-            selectedGroupId={selectedGroupId}
-            serviceGroupData={serviceGroup}
-            selectedGroupName={selectedGroupName}
-            setSelectedServiceData={setSelectedServiceData}
-            setstatus={setStatusDel}
-          ></ServiceMeta>
-        </Box>
-      ) : null}
       <AddNewServiceDialog
         open={isOpen}
         handleClose={handleClose}
