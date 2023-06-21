@@ -15,7 +15,7 @@ const PermissionProvider = (props) => {
     dispatch(getUserData()).then((payload) => {
       if ((payload && payload.type === "userDetails/rejected") || (payload && payload.type === "userDetails/pending")) {
         dispatch(showSnackBar({ open: true, message: "No User Found", type: "warning" }));
-        triggerLogout();
+        triggerLogout(101);
       } else {
         dispatch(fetchNavigationMenu(payload?.payload?.employeeId)).then((resp) => {
           if (
@@ -24,7 +24,7 @@ const PermissionProvider = (props) => {
             (resp && resp.type === "navigations/pending")
           ) {
             dispatch(showSnackBar({ open: true, message: "Navigations are not available", type: "warning" }));
-            triggerLogout();
+            triggerLogout(103);
           }
         });
       }

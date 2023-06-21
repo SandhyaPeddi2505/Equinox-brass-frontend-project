@@ -71,6 +71,7 @@ const AllRoutes = () => {
         <Suspense>
           <Routes>
             <Route index path={paths.rootPath} element={<Login />} />
+            <Route index path={paths.rootPathError} element={<Login />} />
             <Route element={<ProtectedRoute />}>
               <Route path={paths.homePath} element={<Home />} />
 

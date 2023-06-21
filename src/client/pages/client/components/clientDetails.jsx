@@ -115,13 +115,13 @@ const Client = (props) => {
                   <Profile />
                 </TabPanel>
                 <TabPanel value="2">
-                  <ClientPreferences currentClientId={detailsData?.clientId} />
+                  <ClientPreferences currentClientId={detailsData?.clientId} setIsLoading={setIsLoading} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <ClientHistory />
+                  <ClientHistory setIsLoading={setIsLoading} />
                 </TabPanel>
                 <TabPanel value="4">
-                  <ServicePackage />
+                  <ServicePackage setIsLoading={setIsLoading} />
                 </TabPanel>
                 <TabPanel value="5">Intake Form</TabPanel>
                 <TabPanel value="6">

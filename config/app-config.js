@@ -349,5 +349,10 @@ module.exports = {
   SERVICE_TYPES: {
     ADDONS: "ADDON",
     REGULAR: "REGULAR"
+  },
+  LOGIN_ERRORS :{
+    101: "No User Found",
+    102: "User is not Registered",
+    103: "Navigation Menus are not available for the user"
   }
 };
