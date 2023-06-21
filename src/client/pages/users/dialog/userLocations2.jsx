@@ -60,6 +60,7 @@ const userLocations2 = (props) => {
       location.id = d.locationId;
       location.name = d.locationName;
       location.address = d?.address;
+      location.isDefault = d?.isDefault;
       const roles = [];
       d?.roles?.map((r) => {
         const rol = {};
@@ -112,12 +113,14 @@ const userLocations2 = (props) => {
             location.id = loc.id;
             location.name = loc.name;
             location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
         }
         setLocation(locationsArray);
         if (assignedLoc.length > 0) {
           const rolesArray = asssignedRolesArray(assignedLoc[0]);
+          console.log(assignedLoc);
           setRoles(rolesArray);
           setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
         } else {
@@ -137,6 +140,7 @@ const userLocations2 = (props) => {
     const currentLoc = {
       id: obj.id,
       name: obj.name,
+      isDefault: obj.isDefault,
       roles: rolesModified
     };
     setCurrentLocation(currentLoc);
@@ -167,7 +171,7 @@ const userLocations2 = (props) => {
   const homeAndDeleteIcon = (isHomeLocation, id) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
-    } else {
+    } else if (props.module !== "details") {
       return (
         <img
           src={DeleteBlueAction}
@@ -378,18 +382,24 @@ const userLocations2 = (props) => {
   };
   const handleChange = (event) => {
     let index;
-    const asLoc =
-      assignedLoc &&
-      assignedLoc.filter((al, id) => {
+    let asLoc;
+    assignedLoc &&
+      assignedLoc.map((al, id) => {
+        if (al.isDefault) {
+          assignedLoc[id].isDefault = false;
+        }
         if (al.id.toString() === event.target.id.toString()) {
           index = id;
-          return al;
+          asLoc = al;
         }
       });
-    asLoc[0].isDefault = true;
-    assignedLoc[index] = asLoc[0];
+    asLoc.isDefault = event.target.checked;
+    assignedLoc[index] = asLoc;
+    console.log(assignedLoc);
     setAssignedLoc(assignedLoc);
+    setCurrentLocation(asLoc);
   };
+  console.log(currentLocation);
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -498,7 +508,7 @@ const userLocations2 = (props) => {
                               sx={UserStyles().checkBoxStyleLocation}
                               id={currentLocation?.id}
                               onChange={handleChange}
-                              defaultChecked={currentLocation?.isDefault || false}
+                              defaultChecked={currentLocation?.isDefault}
                             />
                           }
                           label={locales[language].ADD_AS_HOME_LOCATION}
