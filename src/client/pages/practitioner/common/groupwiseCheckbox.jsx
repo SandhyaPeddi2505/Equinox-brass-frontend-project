@@ -27,7 +27,7 @@ import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable } = props;
+  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData } = props;
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -309,6 +309,7 @@ const GroupwiseCheckbox = (props) => {
                 onClick={() => {
                   setEditState(false);
                   setCheckedItems([]);
+                  getTechniciansData(false);
                 }}
               >
                 {locales[language].CANCEL}
