@@ -255,7 +255,7 @@
   "MAXLOCATIONPATTERN": "Location must not exceed 15 characters",
   "ADDRESS1": "Address line 1 is required",
   "MINADDRESS1PATTERN": "Address line 1 must be at least 3 characters",
-  "MAXADDRESS1PATTERN": "Address line 1must not exceed 50 characters",
+  "MAXADDRESS1PATTERN": "Address line 1 must not exceed 50 characters",
   "ADDRESS2": "Address line 2 is required",
   "MINADDRESS2PATTERN": "Address line 2 must be at least 3 characters",
   "MAXADDRESS2PATTERN": "Address line 2 must not exceed 50 characters",
