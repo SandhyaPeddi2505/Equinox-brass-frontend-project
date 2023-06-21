@@ -14,18 +14,20 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const formRef = useRef();
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedStates, setSelectedStates] = useState({});
-  /*-----customer tab utils-----*/
+  /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
   const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
   const [isShowBackButton, setIsShowBackButton] = useState(false);
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  /*-----services tab utils-----*/
+  /* -----services tab utils----- */
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [serviceSelection, setServiceSelection] = useState([]);
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
+  /* -----Practitioner tab utils----- */
+  const [selectedGender, setSelectedGender] = useState(null);
 
   const {
     register,
@@ -131,7 +133,22 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 3,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitioner />
+      renderComponent: (
+        <SelectPractitioner
+          selectedGroupId={selectedGroupId}
+          setSelectedGroupId={setSelectedGroupId}
+          serviceSelection={serviceSelection}
+          setServiceSelection={setServiceSelection}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+          watch={watch}
+          setSelectedGender={setSelectedGender}
+          selectedGender={selectedGender}
+        />
+      )
     },
     {
       stepCount: 4,
