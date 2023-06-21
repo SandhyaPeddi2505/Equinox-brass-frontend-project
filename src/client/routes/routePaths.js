@@ -1,5 +1,4 @@
 export const rootPath = "/";
-export const rootPathError = "/error/:errId";
 export const pageNotFound = "/404";
 export const homePath = "/home";
 

@@ -1,12 +1,10 @@
 // import packages
-import React, { useEffect } from "react";
+import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { triggerLogin } from "@config/msal-auth";
 import { useMsal } from "@azure/msal-react";
-import { fetchAccessToken } from "@config/msal-auth";
-import { LOGIN_ERRORS } from "@config/app-config";
 import { Grid, Button, Typography, Box, styled } from "@mui/material";
-import { useParams } from "react-router-dom";
+
 // import route paths
 import { homePath } from "@routes/routePaths";
 
@@ -28,22 +26,12 @@ const StyledButton = styled(Button)(({ theme }) => ({
 }));
 
 const Login = () => {
-  const { errId } = useParams();
   const { accounts } = useMsal();
   const location = useLocation();
 
   if (!!accounts.length > 0) {
     return <Navigate to={homePath} state={{ from: location }} replace />;
   }
-  useEffect(() => {
-    const fetchData = async () => {
-      const data = await fetchAccessToken();
-      console.log(data);
-    };
-    fetchData()
-      // make sure to catch any error
-      .catch(console.error);
-  });
 
   return (
     <Grid container sx={{ height: "100vh", background: "#fff" }}>
@@ -81,11 +69,6 @@ const Login = () => {
             >
               Sign in with Outlook
             </StyledButton>
-            {errId && (
-              <Typography variant="subtiltle1" mt={3} sx={{ color: (theme) => theme.palette.error.main }}>
-                {LOGIN_ERRORS[errId]}
-              </Typography>
-            )}
           </Box>
         </Grid>
       </Grid>

@@ -51,22 +51,15 @@ export async function callMsGraph(accessToken) {
 export const triggerLogin = () => {
   if (instance) {
     /* eslint-disable no-console */
-    instance
-      .loginRedirect(loginRequest)
-      .then((resp) => {
-        console.log(resp);
-      })
-      .catch((e) => {
-        console.log(e);
-      });
+    instance.loginRedirect(loginRequest).catch((e) => {
+      console.log(e);
+    });
   }
 };
 
-export const triggerLogout = (errorId) => {
+export const triggerLogout = () => {
   sessionStorage.clear();
-  if (errorId) {
-    window.location = `/error/${errorId}`;
-  } else window.location = "/";
+  window.location = "/";
 };
 
 export const getCachedUser = () => {
