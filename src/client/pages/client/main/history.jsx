@@ -24,6 +24,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
 export default function ClientHistory(props) {
+  const { setIsLoading } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [open, setOpen] = React.useState(false);
@@ -41,10 +42,10 @@ export default function ClientHistory(props) {
           </TabList>
         </Box>
         <TabPanel value="1">
-          <AppointmentHistory />
+          <AppointmentHistory setIsLoading={setIsLoading} />
         </TabPanel>
         <TabPanel value="2">
-          <PurchaseHistory />
+          <PurchaseHistory setIsLoading={setIsLoading} />
         </TabPanel>
       </TabContext>
     </>

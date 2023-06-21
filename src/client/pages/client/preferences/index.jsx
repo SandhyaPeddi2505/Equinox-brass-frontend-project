@@ -15,7 +15,7 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 
 export default function Preferences(props) {
-  const { currentClientId } = props;
+  const { currentClientId, setIsLoading } = props;
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -52,10 +52,15 @@ export default function Preferences(props) {
 
   useEffect(() => {
     if (refreshList && currentClientId) {
+      setIsLoading(true);
       dispatch(getPreferences(currentClientId))
         .unwrap()
         .then((resp) => {
           setPreferencesList(resp.data);
+          setIsLoading(false);
+        })
+        .catch(() => {
+          setIsLoading(false);
         });
 
       setRefreshList(false);
@@ -67,7 +72,7 @@ export default function Preferences(props) {
     setConfirmDeleteData(null);
     pref.locationId = pref.id;
     pref.clientId = currentClientId;
-
+    setIsLoading(true);
     dispatch(deletePreference(pref))
       .then((resp) => {
         setRefreshList(true);
@@ -84,6 +89,7 @@ export default function Preferences(props) {
             type: "success"
           })
         );
+        setIsLoading(false);
       })
       .catch((err) => {
         // setRefreshList(false);
@@ -94,6 +100,7 @@ export default function Preferences(props) {
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
 

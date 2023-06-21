@@ -10,17 +10,25 @@ import { useParams } from "react-router-dom";
 
 const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
 
-export default function ServicePackage() {
+export default function ServicePackage(props) {
+  const { setIsLoading } = props;
   const dispatch = useDispatch();
   const servicePackage = useSelector((state) => state.servicePackage.data.data);
   const [service, setServicePackages] = useState([]);
   const { clientId } = useParams();
 
   useEffect(() => {
-    return () => {
-      dispatch(getServicePackageGroups(clientId));
-    };
-  }, []);
+    setIsLoading(true);
+    // return () => {
+    dispatch(getServicePackageGroups(clientId))
+      .then(() => {
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
+    // };
+  }, [getServicePackageGroups]);
 
   const servicePackageSearch = (e) => {
     const packages = [];
