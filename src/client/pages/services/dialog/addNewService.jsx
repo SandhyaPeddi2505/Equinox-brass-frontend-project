@@ -164,7 +164,7 @@ const AddNewServiceDialog = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: err,
+            message: err.message,
             type: "error"
           })
         );

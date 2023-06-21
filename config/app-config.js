@@ -62,26 +62,28 @@ module.exports = {
     { key: "3", value: "other", label: "Other" }
   ],
   FilterAllTypes: [
-    { id: 0, name: "All Notes" },
-    { id: 1, name: "SOAP Notes" },
-    { id: 2, name: "General Notes" }
+    {"id": 0,
+      "name": "All Notes"
+    },
+    { "id": 1,
+      "name": "SOAP Notes"
+    },
+    {"id": 2,
+      "name": "General Notes"
+    }
   ],
   TaxGroup: [
     {
-      id: 1,
-      name: "CA Tax"
+      id: 1, name: "CA Tax"
     },
     {
-      id: 2,
-      name: "DC TAX"
+      id: 2, name: "DC TAX"
     },
     {
-      id: 3,
-      name: "No Tax"
+      id: 3, name: "No Tax"
     },
     {
-      id: 4,
-      name: "NY Sales Tax"
+      id: 4, name: "NY Sales Tax"
     }
   ],
   sampleCrudRoutes: {

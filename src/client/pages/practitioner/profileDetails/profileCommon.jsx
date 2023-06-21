@@ -1,12 +1,13 @@
 import { Avatar, Box, Button, List, ListItem, ListItemAvatar, ListItemText, Typography } from "@mui/material";
-import { Edit, Delete } from "@mui/icons-material";
+import { Delete, Edit } from "@mui/icons-material";
+
+import EditAction from "@assets/images/svg/editAction.svg";
 import React from "react";
-import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
-import EditAction from "@assets/images/svg/editAction.svg";
+import { useSelector } from "react-redux";
 
-const nameAndImageComponent = ( setProfileImage, profileImage, isEditOpen, language) => {
+const nameAndImageComponent = (setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
     setProfileImage(null);
   };
@@ -22,10 +23,10 @@ const nameAndImageComponent = ( setProfileImage, profileImage, isEditOpen, langu
           </Avatar>
         )}
       </ListItemAvatar>
-      <Box sx={{ marginLeft: "5px" }}>
-        <Typography sx={{ fontWeight: "700", marginBottom: "7px" , cursor: 'default'}}>{`${technicianDetails?.firstName || "--"} ${
-          technicianDetails?.lastName || "--"
-        }`}</Typography>
+      <Box sx={{ marginLeft: "5px", paddingTop: "12px" }}>
+        <Typography sx={{ fontWeight: "700", marginBottom: "7px", cursor: "default" }}>{`${
+          technicianDetails?.firstName || "--"
+        } ${technicianDetails?.lastName || "--"}`}</Typography>
 
         <Box sx={{ display: "flex" }}>
           <Typography sx={styleData.profileDataLabel}>{`Employee Id - `}</Typography>

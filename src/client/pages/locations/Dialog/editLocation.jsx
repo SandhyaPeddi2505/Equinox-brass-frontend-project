@@ -197,7 +197,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                 sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText, marginBottom: "8px" }}
               >
                 <Grid container spacing={4} sx={{ marginBottom: "40px" }}>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       isRequired
                       id="name"
@@ -208,7 +208,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       control={control}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       isRequired
                       id="locationCode"
@@ -219,7 +219,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       control={control}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       isRequired
                       id="addressLine1"
@@ -230,7 +230,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       control={control}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       id="addressLine2"
                       label={locales[language].ADDRESS_LINE2}
@@ -240,7 +240,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       control={control}
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="countryId"
                       control={control}
@@ -269,7 +269,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       )}
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="stateId"
                       control={control}
@@ -298,7 +298,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       )}
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <Controller
                       name="cityId"
                       control={control}
@@ -327,7 +327,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       )}
                     />
                   </Grid>
-                  <Grid item lg={3}>
+                  <Grid item lg={3} md={3}>
                     <TextFieldInput
                       isRequired
                       id="phoneNumber"
@@ -341,7 +341,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       helperText={errors.phone ? errors.phone.message : null}
                     />
                   </Grid>
-                  <Grid item lg={6}>
+                  <Grid item lg={6} md={6}>
                     <TextFieldInput
                       isRequired
                       id="zip"
@@ -355,8 +355,8 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       helperText={errors.zip ? errors.zip.message : null}
                     />
                   </Grid>
-                  <Grid item lg={6}></Grid>
-                  <Grid item lg={12}>
+                  <Grid item lg={6} md={6}></Grid>
+                  <Grid item lg={12} md={12}>
                     <JEditor value={data.notes} onChange={onEditorChange} />
                   </Grid>
                 </Grid>

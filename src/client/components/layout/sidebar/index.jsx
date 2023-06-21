@@ -163,7 +163,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
   };
 
   return (
-    <Box component="nav" sx={{ width: { md: drawerWidth }, flexShrink: { sm: 0 } }} aria-label="mailbox folders">
+    <Box component="nav" sx={{ width: { lg: drawerWidth }, flexShrink: { sm: 0 } }} aria-label="mailbox folders">
       <Drawer
         className="mui-sidebar"
         container={document.body}
@@ -174,7 +174,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
           keepMounted: true // Better open performance on mobile.
         }}
         sx={{
-          display: { sm: "block", md: "none" },
+          display: { sm: "block", md: "block", lg: "none" },
           "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth, overflowY: "hidden" }
         }}
       >
@@ -184,9 +184,13 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         className="mui-sidebar"
         variant="permanent"
         sx={{
-          display: { xs: "none", md: "block" },
+          display: { sm: "none", md: "none", lg: "block" },
 
-          "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth, overflowY: "hidden" }
+          "& .MuiDrawer-paper": {
+            boxSizing: "border-box",
+            width: { sm: "10px", md: "10px", lg: drawerWidth },
+            overflowY: "hidden"
+          }
         }}
         open
       >

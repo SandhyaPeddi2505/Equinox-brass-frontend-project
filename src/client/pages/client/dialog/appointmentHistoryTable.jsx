@@ -81,97 +81,97 @@ function Row(props) {
                   HydraFacial Deluxe
                 </Typography>
                 <Grid container>
-                  <Grid item lg={8}>
+                  <Grid item lg={8} md={8}>
                     <Grid container spacing={2}>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>Time</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>Duration</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>practioner</Typography>
                       </Grid>
 
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>10:00 AM - 10:45 AM</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>55 m</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>Kristen D'Souza</Typography>
                       </Grid>
-                      <Grid item lg={12}>
+                      <Grid item lg={12} md={12}>
                         <Typography variant="h6" gutterBottom component="div">
                           Eyebrow Shaping
                         </Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>Time</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>Duration</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().tableBody}>practioner</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>11:30 AM - 12:00 PM</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>55 m</Typography>
                       </Grid>
-                      <Grid item lg={4}>
+                      <Grid item lg={4} md={4}>
                         <Typography sx={{ fontWeight: "500" }}>Kristen D'Souza</Typography>
                       </Grid>
                     </Grid>
                   </Grid>
-                  <Grid item lg={4}>
+                  <Grid item lg={4} md={4}>
                     <Grid container spacing={2}>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableHead}>HydraFacial Deluxe</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableBody}> 200.00</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableHead}>Eyebrow Shaping</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableBody}> 40.00</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={{ fontWeight: "500" }}> Extra Discount</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableBody}> 5.00</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={{ fontWeight: "500" }}> Gratuity</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableBody}> 10%</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={{ fontWeight: "500" }}> Tax</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography sx={ClientStyles().tableBody}> 3.00</Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography variant="h6" sx={ClientStyles().tableHead}>
                           Grand Total
                         </Typography>
                       </Grid>
-                      <Grid item lg={6}>
+                      <Grid item lg={6} md={6}>
                         <Typography variant="h6" sx={ClientStyles().tableHead}>
                           {" "}
                           3.00
                         </Typography>
                       </Grid>
-                      <Grid item lg={4}></Grid>
-                      <Grid item lg={8}>
+                      <Grid item lg={4} md={4}></Grid>
+                      <Grid item lg={8} md={8}>
                         <Chip label="MEMBER" sx={ClientStyles().memberChip}></Chip>
                       </Grid>
                     </Grid>

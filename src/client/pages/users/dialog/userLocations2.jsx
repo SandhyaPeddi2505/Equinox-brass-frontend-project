@@ -403,7 +403,7 @@ const userLocations2 = (props) => {
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
               <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
@@ -451,7 +451,7 @@ const userLocations2 = (props) => {
             }
           </Paper>
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
@@ -574,7 +574,7 @@ const userLocations2 = (props) => {
             {props.module !== "details" ? (
               <>
                 <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
+                  {locales[language].BACK}
                 </Button>
                 <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
                   {locales[language].SAVE}

@@ -175,7 +175,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={4}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
             <List>
               <Typography sx={UserStyles().locationHeader}>Locations </Typography>
@@ -243,7 +243,7 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
             }
           </Paper>
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation ? (
               <FormControl style={{ minWidth: 300 }}>

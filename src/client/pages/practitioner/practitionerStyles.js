@@ -9,7 +9,6 @@ export const styleData = {
     width: "300px"
   },
   profileDataTitle: {
-    marginBottom: "12px",
     fontSize: "12px",
     fontWeight: "700",
     cursor: "default"
@@ -80,7 +79,7 @@ export const styleData = {
     lineHeight: "16px"
   },
   avatarStyle: {
-    width: "60px",
+    width: "55px",
     height: "55px",
     marginRight: "10px"
   },

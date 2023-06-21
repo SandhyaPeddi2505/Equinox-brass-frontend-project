@@ -1,10 +1,13 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Grid, Paper, Typography } from "@mui/material";
-import React, { useEffect, lazy, useCallback, useState } from "react";
-import { useSelector } from "react-redux";
-import { styleData } from "../practitionerStyles";
-import { locales } from "@translations";
+import React, { lazy, useCallback, useEffect, useState } from "react";
+
+import PersonalInfoIcon from "@assets/images/svg/personal-Info-Icon.svg";
+import ProfessionalInfoIcon from "@assets/images/svg/professional-Info-Icon.svg";
 import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import { styleData } from "../practitionerStyles";
+import { useSelector } from "react-redux";
+
 const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
 
@@ -49,52 +52,52 @@ const ProfileDetails = (props) => {
         <CommonProfile technicianDetails={technicianDetails} handleEdit={handleEdit} isEditOpen={isEditOpen} />
         {!isEditOpen && (
           <Grid container spacing={2}>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <AssignmentIndOutlined />
+                <img src={PersonalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PERSONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].PHONE_NUMBER}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.phoneNumber || "--"}</Typography>
             </Grid>
-            <Grid item lg={8}>
+            <Grid item lg={8} md={8}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_PHONE}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.alternatePhoneNo || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].GENDER}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.gender || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].EMAIL}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.email || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_EMAIL}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.alternateEmail || "--"}</Typography>
             </Grid>
             <Grid item lg={12}>
-              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <BusinessCenterOutlined />
+              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "8px" }}>
+                <img src={ProfessionalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].JOINING_DATE}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.joiningDate || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].LICENCE}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.license || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}></Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}></Grid>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].ROLE}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.employeeRole || "--"}</Typography>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].MANAGER}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.manager || "--"}</Typography>
             </Grid>
