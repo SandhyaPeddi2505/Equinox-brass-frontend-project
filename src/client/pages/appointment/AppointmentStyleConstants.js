@@ -17,7 +17,7 @@ const AppointmentStyles = () => {
     marginTop: "24px",
     marginBottom: "24px",
     fontWeight: "400",
-    fontSize: "12px",
+    fontSize: "13px",
     color: (theme) => theme.palette.header.groupText
   };
   const customerServiceContent = {
@@ -114,7 +114,7 @@ const AppointmentStyles = () => {
   const paperForDateCalender = {
     bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
-    width: "100%"
+    width: "110%"
   };
   const calendarnotesTitle = {
     fontWeight: "400",
@@ -134,7 +134,7 @@ const AppointmentStyles = () => {
   };
   const dividerText = {
     fontWeight: "400",
-    fontSize: "12px",
+    fontSize: "13px",
     color: (theme) => theme.palette.secondary.grey
   };
   const profileSummaryBox = {
@@ -371,6 +371,16 @@ const AppointmentStyles = () => {
     display: "flex",
     margin: "20px auto"
   };
+  const appointmentDateChip = {
+    minWidth: "244px",
+    height: "42px",
+    borderRadius: "40px",
+    display: "flex",
+    "& .MuiChip-label": {
+      width: "100%",
+      lineHeight: "18px"
+    }
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -447,7 +457,8 @@ const AppointmentStyles = () => {
     selectedServiceDesc,
     activeServicePackageButton,
     selectedServiceIcon,
-    appointmentLoader
+    appointmentLoader,
+    appointmentDateChip
   };
 };
 export default AppointmentStyles;

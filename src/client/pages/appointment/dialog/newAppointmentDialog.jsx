@@ -9,9 +9,13 @@ import SelectServices from "../components/selectServices";
 import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedStates, setSelectedStates] = useState({});
   /*-----customer tab utils-----*/
@@ -146,7 +150,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 4,
       caption: "Select Date & Time",
-      renderComponent: <SelectDateTime />
+      renderComponent: <SelectDateTime selectedStates={selectedStates} />
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
@@ -185,6 +189,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
             setCurrentStepInParent={setCurrentStep}
             handleStepOneBackButton={handleStepOneBackButton}
             hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+            submitButtonText={locales[language].SELECT}
           />
         </form>
       </Dialog>

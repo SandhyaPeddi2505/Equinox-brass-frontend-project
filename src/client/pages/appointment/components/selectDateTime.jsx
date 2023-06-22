@@ -1,111 +1,171 @@
 import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
-import { Autocomplete, Typography, TextField, Box, Button, Grid, Paper, Divider, Chip } from "@mui/material";
+import { Typography, Box, Button, Grid, Paper, Divider, Chip, CircularProgress } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
 import DateCalendarNotes from "./dateCalendarNotes";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import moment from "moment";
+import { getName, renderSlot } from "@utils/appointment";
 
-const SelectDateTime = ({
-  locations,
-  setFormSelected,
-  formSelected,
-  setLoading,
-  formEditMode,
-  preferredLocationID
-}) => {
+const SelectDateTime = ({ selectedStates }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  const [availabilities, setAvailabilities] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const employeeId = 7;
 
-  const [preferredLocationName, setPreferredLocationName] = useState("");
-
+  // const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (formEditMode) {
-      setPreferredLocationName(formSelected.location);
+    // if (isSkipFirstRun.current) {
+    //   isSkipFirstRun.current = false;
+    //   return;
+    // }
+    setIsLoading(true);
+    dispatch(
+      getPractitionersAvailabilities({
+        selectedIds: [1, 7, 10],
+        unselectedIds: [8, 35, 37],
+        any: true
+      })
+    )
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setAvailabilities(resp);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        setAvailabilities([]);
+      });
+  }, []);
+  const handleAppointmentDate = (value) => {
+    setSelectedDate(new Date(value));
+  };
+  const handleDateChange = (isIncrement) => {
+    const date = new Date(selectedDate);
+    if (isIncrement) {
+      date.setDate(date.getDate() + 1);
+    } else {
+      date.setDate(date.getDate() - 1);
     }
-  }, [formEditMode]);
+    setSelectedDate(date);
+  };
+  const getSelectedPractionerData = () => {
+    if (availabilities?.selectedIdTimeSlots?.length) {
+      return availabilities.selectedIdTimeSlots.find((e) => e.employeeId === employeeId);
+    }
+  };
 
+  const renderTimeSlotButton = (availabilityData) => {
+    if ("MONDAY" === availabilityData?.dayOfWeek) {
+      return availabilityData?.timeSlots?.length
+        ? availabilityData.timeSlots.map((item) => {
+            return (
+              <Grid item lg={4}>
+                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>
+                  {renderSlot(item.startTime)} - {renderSlot(item.endTime)}{" "}
+                </Button>
+              </Grid>
+            );
+          })
+        : "";
+    }
+  };
   return (
     <>
       <Box sx={{ margin: "60px" }}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>Select Time</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>Please select time & date to continue</Typography>
-        <Grid container spacing={2}>
-          <Grid item lg={8} md={8}>
-            <Divider sx={AppointmentStyles().dividerText}>
-              <Chip
-                sx={{
-                  minWidth: "244px",
-                  display: "flex",
-                  "& .MuiChip-label": {
-                    width: "100%",
-                    lineHeight: "18px"
+        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
+        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
+        {isLoading ? (
+          <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+        ) : (
+          <Grid container spacing={2}>
+            <Grid item lg={8}>
+              <Divider sx={AppointmentStyles().dividerText}>
+                <Chip
+                  sx={AppointmentStyles().appointmentDateChip}
+                  label={
+                    <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <img
+                        src={leftArrowPurple}
+                        style={{ marginLeft: "8px", cursor: "pointer" }}
+                        onClick={() => handleDateChange(false)}
+                      />
+                      <span style={{ display: "flex" }}>
+                        <img src={calendarIcon} style={{ marginRight: "8px" }} />
+                        <strong> {moment(new Date(selectedDate)).format("D MMMM YYYY")}</strong>
+                      </span>
+                      <img
+                        src={rightArrowPurple}
+                        style={{ marginRight: "8px", cursor: "pointer" }}
+                        onClick={() => handleDateChange(true)}
+                      />
+                    </span>
                   }
-                }}
-                label={
-                  <>
-                    <img src={leftArrowPurple} style={{ marginRight: "8px", marginTop: "8px" }} />
-                    <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
-                    10 April 2023
-                    <img src={rightArrowPurple} style={{ marginLeft: "8px", marginTop: "8px" }} />
-                  </>
-                }
-              ></Chip>
-            </Divider>
-            <Typography sx={AppointmentStyles().dateTimeText}>
-              Available time slots for your selected provider - Allay
-            </Typography>
-            <Grid container spacing={2} mb={2}>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>10:00 AM - 11:00 PM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:00 PM - 02:00 PM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>02:30 PM - 03:30 PM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>02:30 PM - 03:30 PM</Button>
-              </Grid>
+                ></Chip>
+              </Divider>
+              {availabilities?.selectedIdTimeSlots?.length ? (
+                <>
+                  <Typography sx={AppointmentStyles().dateTimeText}>
+                    {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
+                    {locales[language].SELECTED_PRACTITIONERS} - {getName(getSelectedPractionerData())}{" "}
+                  </Typography>
+                  <Grid container spacing={2} mb={2}>
+                    {getSelectedPractionerData()?.avalabilities?.length ? (
+                      getSelectedPractionerData().avalabilities.map((timeslot) => {
+                        return renderTimeSlotButton(timeslot);
+                      })
+                    ) : (
+                      <Typography sx={AppointmentStyles().selectLocDesc}>
+                        {locales[language].NO_SLOTS_AVAILABLE} {getName(getSelectedPractionerData())}
+                      </Typography>
+                    )}
+                  </Grid>
+                </>
+              ) : (
+                <Typography sx={AppointmentStyles().selectLocDesc}>
+                  {locales[language].NO_SLOTS_AVAILABLE} {getName(getSelectedPractionerData())}
+                </Typography>
+              )}
+              <Divider sx={AppointmentStyles().dividerText}>{locales[language].NEED_OTHER_PRACTITIONERS}</Divider>
+              {availabilities?.unSelectedIdTimeSlots?.length
+                ? availabilities?.unSelectedIdTimeSlots.map((practitioner) => {
+                    return (
+                      <>
+                        <Typography sx={AppointmentStyles().dateTimeText}>
+                          {locales[language].AVAILABLE_TIME_SLOTS_FOR} {getName(practitioner)}
+                        </Typography>
+                        <Grid container spacing={2}>
+                          {practitioner.avalabilities.map((item) => {
+                            return renderTimeSlotButton(item);
+                          })}
+                        </Grid>
+                      </>
+                    );
+                  })
+                : ""}{" "}
             </Grid>
-            <Divider sx={AppointmentStyles().dividerText}>
-              Need other time-slots? Following providers are available!
-            </Divider>
-            <Typography sx={AppointmentStyles().dateTimeText}>Available time slots for Kristen</Typography>
-            <Grid container spacing={2}>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>09:00 AM - 10:00 AM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:30 PM - 02:30 PM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>04:00 PM - 03:00 PM</Button>
-              </Grid>
-            </Grid>
-            <Typography sx={AppointmentStyles().dateTimeText}>Available time slots for Olivia</Typography>
-            <Grid container spacing={2}>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>09:00 AM - 10:00 AM</Button>
-              </Grid>
-              <Grid item lg={4} md={4}>
-                <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:30 PM - 02:30 PM</Button>
-              </Grid>
+            <Grid item lg={4}>
+              <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
+                <DateCalendarNotes
+                  locationId={selectedStates?.location?.id}
+                  appointmentDate={selectedDate}
+                  handleAppointmentDate={handleAppointmentDate}
+                  employeeId={7}
+                />
+              </Paper>
             </Grid>
           </Grid>
-          <Grid item lg={4} md={4}>
-            <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
-              <DateCalendarNotes locationId={1} />
-            </Paper>
-          </Grid>
-        </Grid>
+        )}
       </Box>
     </>
   );
