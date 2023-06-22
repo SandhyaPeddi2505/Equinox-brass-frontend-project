@@ -579,7 +579,7 @@ const Notes = (props) => {
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                     <Box sx={ClientStyles().defaultContent}>
                       <Typography sx={ClientStyles().defaultContent}>
-                        {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
+                        {selectedList?.createdBy}
                       </Typography>
                       {selectedList?.modifiedOn
                         ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
