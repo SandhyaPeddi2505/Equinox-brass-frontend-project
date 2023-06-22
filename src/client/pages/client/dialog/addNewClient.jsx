@@ -19,7 +19,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import ClientStyles from "../ClientStyleConstants";
-import { Close, DesktopMac } from "@mui/icons-material";
+import { Close } from "@mui/icons-material";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
