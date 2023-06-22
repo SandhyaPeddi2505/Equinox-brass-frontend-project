@@ -39,7 +39,6 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
-import { useMsal, useAccount } from '@azure/msal-react';
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -55,9 +54,7 @@ const Notes = (props) => {
 
   const dispatch = useDispatch();
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-  const { accounts } = useMsal();
-  const account = useAccount(accounts[0] || {});
-  const createdBy = account?.name;
+  const createdBy = getCachedUser().username;
   const { clientId, sharingOptions, noteTypes } = props;
 
   useEffect(() => {
@@ -90,6 +87,7 @@ const Notes = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
 
   const { language } = globalReducer;
+
   const FilterDropDownData = FilterAllTypes;
 
   const onEditorChange = (e) => {
@@ -142,26 +140,26 @@ const Notes = (props) => {
     setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-        .unwrap()
-        .then((resp) => {
-          setLoading(false);
-          setDeletePopupSuccessOpen(true);
-          handleClose();
-          setAllNotes(notesArray);
-          setEditClick(false);
-          setAddNoteTitle("");
-          dispatch(fetchAllnotes(clientId));
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        })
+          .unwrap()
+          .then((resp) => {
+            setLoading(false);
+            setDeletePopupSuccessOpen(true);
+            handleClose();
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            dispatch(fetchAllnotes(clientId));
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
       : "";
   };
 
@@ -440,7 +438,6 @@ const Notes = (props) => {
                             ? moment(data.modifiedOn).format(TIME_FORMAT.TIME)
                             : moment(data.createdOn).format(TIME_FORMAT.TIME)}{" "}
                         </Typography>
-
                       </Box>
                       {data.type == "1" ? (
                         <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
@@ -578,9 +575,6 @@ const Notes = (props) => {
                   <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
                     <Box sx={ClientStyles().defaultContent}>
-                      <Typography sx={ClientStyles().defaultContent}>
-                        {selectedList?.createdBy}
-                      </Typography>
                       {selectedList?.modifiedOn
                         ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
                         : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
@@ -589,7 +583,6 @@ const Notes = (props) => {
                         ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
                         : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
                     </Box>
-
                   </Box>
 
                   <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
