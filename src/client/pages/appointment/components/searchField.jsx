@@ -13,13 +13,13 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
   );
   return (
     <Autocomplete
+      disableClearable
       id="disabled-options-demo"
       loading={loading}
       onInputChange={(e) => searchCustomer(e)}
       onChange={(event, value) => onChange(event, value)}
       value={value}
       options={options}
-      noOptionsText={"No Data"}
       sx={{ width: 540, marginRight: "12px" }}
       getOptionLabel={(option) => option?.[optionLabel]}
       renderOption={(props, option) => (
