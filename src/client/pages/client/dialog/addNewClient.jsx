@@ -58,6 +58,7 @@ const AddNewClient = (props) => {
   const [phone, setPhone] = useState("");
   const [addClicked, setaddClicked] = useState();
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [findYear, setYear] = useState(false);
   const theme = useTheme();
 
   useEffect(() => {
@@ -198,7 +199,6 @@ const AddNewClient = (props) => {
     handleClose();
   };
 
-  const [findYear, setYear] = useState(false);
   const clientYear = (e) => {
     const clientYear = moment(e).format("YYYY");
     const currentDate = new Date();
