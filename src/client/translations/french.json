@@ -247,7 +247,7 @@
   "FIRSTNAMELABLE": "Prénom",
   "FIRSTNAMEPATTERN": "Prénom invalide ",
   "MINFIRSTNAMEPATTERN": "Le prénom doit comporter au moins 3 caractères",
-  "MAXFIRSTNAMEPATTERN": "Le prénom ne doit pas dépasser 20 caractères",
+  "MAXFIRSTNAMEPATTERN": "Le prénom ne doit pas dépasser 50 caractères",
   "LASTNAME": "Le nom de famille est requis",
   "LASTNAMEPATTERN": "Nom de famille Nom invalide",
   "MINLASTNAMEPATTERN": "Le nom de famille doit comporter au moins 3 caractères",
