@@ -19,7 +19,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import ClientStyles from "../ClientStyleConstants";
-import { Close } from "@mui/icons-material";
+import { Close, DesktopMac } from "@mui/icons-material";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers";
@@ -198,6 +198,18 @@ const AddNewClient = (props) => {
     handleClose();
   };
 
+  const [findYear, setYear] = useState(false);
+  const clientYear = (e) => {
+    const clientYear = moment(e).format("YYYY");
+    const currentDate = new Date();
+    const currentYear = moment(currentDate).format("YYYY");
+    if (currentYear - clientYear >= 18) {
+      setYear(false);
+    } else {
+      setYear(true);
+    }
+  };
+
   return (
     <>
       <Dialog disableEscapeKeyDown fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
@@ -334,6 +346,7 @@ const AddNewClient = (props) => {
                               maxDate={moment().subtract(18, "years")._d}
                               onChange={(event) => {
                                 onChange(event);
+                                clientYear(event);
                               }}
                               inputProps={{ min: 0, style: { textAlign: "center" } }}
                               renderInput={(params) => <TextField {...params} sx={ClientStyles().dialogTextField} />}
@@ -341,6 +354,11 @@ const AddNewClient = (props) => {
                             <Box sx={ClientStyles().errorMessage}>
                               {errors.birthDate && locales[language].BIRTHDATE}
                             </Box>
+                            {findYear ? (
+                              <Box sx={ClientStyles().errorMessage}>{locales[language].AGE_VALIDATION}</Box>
+                            ) : (
+                              ""
+                            )}
                           </LocalizationProvider>
                         )}
                       />
