@@ -70,6 +70,16 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     console.log(data);
   };
 
+  const handleStepOneBackButton = () => {
+    setIsShowAddAppointmentLine(false);
+    setCustomerId(null);
+    setSelectedCustomer(null);
+    setCustomers([]);
+    setSelectUserApproach(false);
+    setIsShowBackButton(false);
+    reset();
+  };
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -79,6 +89,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           getValues={getValues}
           control={control}
           errors={errors}
+          watch={watch}
           register={register}
           customerId={customerId}
           setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
@@ -90,6 +101,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           customers={customers}
           selectedCustomer={selectedCustomer}
           setSelectedCustomer={setSelectedCustomer}
+          handleStepOneBackButton={handleStepOneBackButton}
         />
       )
     },
@@ -156,15 +168,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     validateFields(proceed);
   };
 
-  const handleStepOneBackButton = () => {
-    setIsShowAddAppointmentLine(false);
-    setCustomerId(null);
-    setSelectedCustomer(null);
-    setCustomers([]);
-    setSelectUserApproach(false);
-    setIsShowBackButton(false);
-    reset();
-  };
   return (
     <>
       <Dialog

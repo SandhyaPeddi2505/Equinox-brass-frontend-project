@@ -60,6 +60,7 @@ const userLocations2 = (props) => {
       location.id = d.locationId;
       location.name = d.locationName;
       location.address = d?.address;
+      location.isDefault = d?.isDefault;
       const roles = [];
       d?.roles?.map((r) => {
         const rol = {};
@@ -83,6 +84,7 @@ const userLocations2 = (props) => {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
+  const [showSave, setShowSave] = useState(false);
 
   useEffect(() => {
     dispatch(getUserRolesData())
@@ -112,6 +114,7 @@ const userLocations2 = (props) => {
             location.id = loc.id;
             location.name = loc.name;
             location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
         }
@@ -137,6 +140,7 @@ const userLocations2 = (props) => {
     const currentLoc = {
       id: obj.id,
       name: obj.name,
+      isDefault: obj.isDefault,
       roles: rolesModified
     };
     setCurrentLocation(currentLoc);
@@ -167,7 +171,7 @@ const userLocations2 = (props) => {
   const homeAndDeleteIcon = (isHomeLocation, id) => {
     if (props.module === "details" && isHomeLocation) {
       return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
-    } else {
+    } else if (props.module !== "details") {
       return (
         <img
           src={DeleteBlueAction}
@@ -378,17 +382,21 @@ const userLocations2 = (props) => {
   };
   const handleChange = (event) => {
     let index;
-    const asLoc =
-      assignedLoc &&
-      assignedLoc.filter((al, id) => {
+    let asLoc;
+    assignedLoc &&
+      assignedLoc.map((al, id) => {
+        if (al.isDefault) {
+          assignedLoc[id].isDefault = false;
+        }
         if (al.id.toString() === event.target.id.toString()) {
           index = id;
-          return al;
+          asLoc = al;
         }
       });
-    asLoc[0].isDefault = true;
-    assignedLoc[index] = asLoc[0];
+    asLoc.isDefault = event.target.checked;
+    assignedLoc[index] = asLoc;
     setAssignedLoc(assignedLoc);
+    setCurrentLocation(asLoc);
   };
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
@@ -476,6 +484,8 @@ const userLocations2 = (props) => {
                   setFormChipsState={setFormChipsState}
                   formChipsState={formChipsState}
                   assignButtonText={locales[language].ASSIGN_ROLES}
+                  showSave={showSave}
+                  setShowSave={setShowSave}
                 />
               </FormControl>
             )}
@@ -498,7 +508,7 @@ const userLocations2 = (props) => {
                               sx={UserStyles().checkBoxStyleLocation}
                               id={currentLocation?.id}
                               onChange={handleChange}
-                              defaultChecked={currentLocation?.isDefault || false}
+                              defaultChecked={currentLocation?.isDefault}
                             />
                           }
                           label={locales[language].ADD_AS_HOME_LOCATION}
@@ -547,12 +557,14 @@ const userLocations2 = (props) => {
                       setFormChipsState={setFormChipsState}
                       formChipsState={formChipsState}
                       assignButtonText="Assign roles"
+                      showSave={showSave}
+                      setShowSave={setShowSave}
                     />
                   </>
                 )}
               </>
             )}
-            {formChipsState && (
+            {(formChipsState || showSave) && (
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}
@@ -564,7 +576,7 @@ const userLocations2 = (props) => {
             {props.module !== "details" ? (
               <>
                 <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
-                  {locales[language].CANCEL}
+                  {locales[language].BACK}
                 </Button>
                 <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
                   {locales[language].SAVE}

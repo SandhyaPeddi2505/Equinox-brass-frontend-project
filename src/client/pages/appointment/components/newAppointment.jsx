@@ -18,11 +18,12 @@ const USER_APPROACH = {
 };
 const NewAppointment = ({
   control,
+  watch,
   customerId,
   customers,
   errors,
   getValues,
-  isValid,
+  handleStepOneBackButton,
   register,
   setCustomerId,
   setCustomers,
@@ -42,8 +43,8 @@ const NewAppointment = ({
     const word = e?.target?.value;
     const paginationData = {
       searchData: word || "*",
-      currentPage: 0,
-      pageSize: 10
+      page: 0,
+      pageSize: 0
     };
     if (word && typeof word === "string") {
       setLoading(true);
@@ -71,6 +72,12 @@ const NewAppointment = ({
             })
           )
         );
+    } else {
+      if (!word) {
+        handleStepOneBackButton();
+      }
+
+      setCustomers([]);
     }
   };
 
@@ -123,6 +130,7 @@ const NewAppointment = ({
         selectUserApproach === USER_APPROACH.NEW && (
           <AddNewUser
             control={control}
+            watch={watch}
             errors={errors}
             register={register}
             getValues={getValues}

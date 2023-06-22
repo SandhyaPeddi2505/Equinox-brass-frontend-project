@@ -1,8 +1,8 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Checkbox, TextField, Button } from "@mui/material";
-import { KeyboardArrowDown, Search, Tune, DisabledByDefaultRounded } from "@mui/icons-material";
+import { Box, Button, Checkbox, TextField } from "@mui/material";
+import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
@@ -44,9 +44,9 @@ const Users = () => {
         manageUsersData(response.users);
         if (loading) setIsLoading(false);
       })
-      .catch(()=>{
+      .catch(() => {
         if (loading) setIsLoading(false);
-      })
+      });
   };
 
   const manageUsersData = (users) => {
@@ -54,7 +54,7 @@ const Users = () => {
     const inActive = [];
     users.length > 0 &&
       users.map((user) => {
-        if (user.accessLocked) {
+        if (!user.accessLocked) {
           active.push(user);
         } else inActive.push(user);
       });
@@ -104,7 +104,7 @@ const Users = () => {
         applicationId: 1,
         phoneNumber: targetUser[0].phoneNumber || "",
         email: targetUser[0]?.email || "",
-        accessLocked: event?.target?.checked,
+        accessLocked: !event?.target?.checked,
         userLocationRoles: targetUser[0]?.userLocationRoles || null
       },
       modifiedBy: {
@@ -141,7 +141,7 @@ const Users = () => {
   const columns = [
     {
       field: "userId",
-      headerName: locales[language].USER_ID,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].USER_ID}</Box>,
       headerAlign: "left",
       minWidth: 50,
       flex: 1,
@@ -149,7 +149,7 @@ const Users = () => {
     },
     {
       field: "firstName",
-      headerName: locales[language].FIRST_NAME,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].FIRST_NAME}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -157,7 +157,7 @@ const Users = () => {
     },
     {
       field: "lastName",
-      headerName: locales[language].LAST_NAME,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LAST_NAME}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -165,7 +165,7 @@ const Users = () => {
     },
     {
       field: "email",
-      headerName: locales[language].EMAIL,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].EMAIL}</Box>,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -173,7 +173,7 @@ const Users = () => {
     },
     {
       field: "userLocationRoles",
-      headerName: locales[language].LOCATIONS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].LOCATIONS}</Box>,
       headerAlign: "left",
       minWidth: 160,
       flex: 1,
@@ -203,25 +203,26 @@ const Users = () => {
     },
     {
       field: "accessLocked",
-      headerName: locales[language].STATUS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].STATUS}</Box>,
+
       width: 100,
       headerAlign: "left",
       align: "left",
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.accessLocked && (
+            {!params.row.accessLocked && (
               <Checkbox
-                defaultChecked={params.row.accessLocked}
+                defaultChecked={!params.row.accessLocked}
                 id={params.row.userId}
                 onChange={handleChange}
                 sx={UserStyles().activeCheckBox}
               />
             )}
-            {!params.row.accessLocked && (
+            {params.row.accessLocked && (
               <Checkbox
                 icon={<DisabledByDefaultRounded />}
-                defaultChecked={params.row.accessLocked}
+                defaultChecked={!params.row.accessLocked}
                 id={params.row.userId}
                 onChange={handleChange}
                 sx={UserStyles().inActiveCheckBox}
@@ -235,12 +236,12 @@ const Users = () => {
       field: "actions",
       headerAlign: "left",
       align: "left",
-      headerName: locales[language].ACTIONS,
+      renderHeader: () => <Box sx={UserStyles().tableHead}>{locales[language].ACTIONS}</Box>,
 
       renderCell: (params) => {
         return (
           <Box>
-            {params.row.accessLocked && (
+            {!params.row.accessLocked && (
               <ActionMenu
                 options={[ACTION_OPTIONS.EDIT, ACTION_OPTIONS.DELETE]}
                 handleAction={handleAction}
@@ -248,7 +249,7 @@ const Users = () => {
                 isIconMenu={true}
               />
             )}
-            {!params.row.accessLocked && (
+            {params.row.accessLocked && (
               <ActionMenu
                 options={[ACTION_OPTIONS.EDIT]}
                 handleAction={handleAction}
@@ -286,7 +287,7 @@ const Users = () => {
           })
         );
         setDeleteOpen(!isDeleteOpen);
-        setIsLoading(false); 
+        setIsLoading(false);
       });
   };
 
@@ -345,7 +346,7 @@ const Users = () => {
       return list;
     } else if (!showInactiveUsers && list.length > 0) {
       return list.filter((item) => {
-        if (item.accessLocked) {
+        if (!item.accessLocked) {
           return item;
         }
       });

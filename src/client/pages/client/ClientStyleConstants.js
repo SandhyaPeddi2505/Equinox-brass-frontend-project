@@ -353,7 +353,9 @@ const ClientStyles = () => {
   };
 
   const tableHead = {
-    fontWeight: "700"
+    fontWeight: "700",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.titleColor
   };
 
   const tableBody = {

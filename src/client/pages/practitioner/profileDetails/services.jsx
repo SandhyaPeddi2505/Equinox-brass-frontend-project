@@ -91,6 +91,7 @@ const PractitionerServices = (props) => {
           type="ALL"
           selectedDataIDs={uniqueIds}
           editable={true}
+          getTechniciansData={getTechniciansData}
         />
       )}
       {!isLoading && uniqueIds.length < 1 && (
