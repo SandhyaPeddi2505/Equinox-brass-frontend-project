@@ -184,7 +184,7 @@
   "SELECTED_ROLES": "Select Roles",
   "REQUIRED_START_END_TIME": "Start time and end Time is required",
   "ADD_ONS": "Add - Ons",
-  "ADD_ON_DURATION": "Add - On Duration",
+  "ADD_ON_DURATION": "Duration",
   "TOTAL_DURATION": "Total Duration",
   "SERVICE_BALANCE": "SERVICE BALANCE",
   "PAYMENT_DETAILS": "Payment Details",
@@ -317,7 +317,7 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
-  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New User",
+  "MENDETORY_FIELDS": "Please fill the mandatory details to Add New Customer",
   "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
   "NOTES_ENTER": "Enter Your Notes",
   "NOTES_DELETE": "Note had been",
@@ -335,5 +335,7 @@
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
-  "AGE_VALIDATION": "Minimum age requirement is 18 years"
+  "AGE_VALIDATION": "Minimum age requirement is 18 years",
+  "ADD_NEW_CUSTOMER": "Add New Customer",
+  "NO_LOCATION": "No location available"
 }

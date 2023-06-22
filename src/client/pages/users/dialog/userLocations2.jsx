@@ -84,6 +84,7 @@ const userLocations2 = (props) => {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [deleteID, setDeleteID] = useState(false);
   const [showSaveCancel, setShowSaveCancel] = useState(false);
+  const [showSave, setShowSave] = useState(false);
 
   useEffect(() => {
     dispatch(getUserRolesData())
@@ -394,11 +395,9 @@ const userLocations2 = (props) => {
       });
     asLoc.isDefault = event.target.checked;
     assignedLoc[index] = asLoc;
-    console.log(assignedLoc);
     setAssignedLoc(assignedLoc);
     setCurrentLocation(asLoc);
   };
-  console.log(currentLocation);
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -485,6 +484,8 @@ const userLocations2 = (props) => {
                   setFormChipsState={setFormChipsState}
                   formChipsState={formChipsState}
                   assignButtonText={locales[language].ASSIGN_ROLES}
+                  showSave={showSave}
+                  setShowSave={setShowSave}
                 />
               </FormControl>
             )}
@@ -556,12 +557,14 @@ const userLocations2 = (props) => {
                       setFormChipsState={setFormChipsState}
                       formChipsState={formChipsState}
                       assignButtonText="Assign roles"
+                      showSave={showSave}
+                      setShowSave={setShowSave}
                     />
                   </>
                 )}
               </>
             )}
-            {formChipsState && (
+            {(formChipsState || showSave) && (
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}
