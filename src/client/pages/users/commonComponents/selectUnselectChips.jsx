@@ -102,7 +102,6 @@ const SelectUnselectText = ({
                     "& .MuiChip-deleteIcon": {
                       fontSize: "18px",
                       display: "block"
-                      // display: formChipsState ? "block" : "none"
                     }
                   }}
                 />
