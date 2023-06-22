@@ -706,6 +706,7 @@ const ClientStyles = () => {
     justifyContent: "space-between",
     flexDirection: "column"
   };
+  const grandTotalGrid = { paddingLeft: "36px", paddingBottom: "30px", marginTop: "80px" };
   return {
     clientPaper,
     listItemParentBox,
@@ -816,7 +817,8 @@ const ClientStyles = () => {
     DeleteSuccesOkayNote,
     defaultContent,
     mainContent,
-    servicePackagePaymentInfo
+    servicePackagePaymentInfo,
+    grandTotalGrid
   };
 };
 

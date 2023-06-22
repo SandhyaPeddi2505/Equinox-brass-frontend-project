@@ -72,8 +72,8 @@ const DataDetailsComponent = (props) => {
                 return index === 0 ? (
                   <>
                     <Box sx={ClientStyles().servicePackagePaymentInfo}>
-                      <Grid container spacing={2} sx={{ paddingLeft: "36px" }}>
-                        <Grid item lg={12} md={12} sx={{ paddingLeft: "36px", mt: 2, mb: 2 }}>
+                      <Grid container spacing={2} sx={{ paddingLeft: "36px", mt: 2 }}>
+                        <Grid item lg={12} md={12} sx={{ paddingLeft: "36px" }}>
                           <Typography sx={ClientStyles().collapseTableBody}>
                             {locales[language].PAYMENT_DETAILS}
                           </Typography>
@@ -115,11 +115,7 @@ const DataDetailsComponent = (props) => {
                           <Typography sx={ClientStyles().tableBody}>{servicepackage.paymentDetails.tax}%</Typography>
                         </Grid>
                       </Grid>
-                      <Grid
-                        container
-                        spacing={2}
-                        sx={{ paddingLeft: "36px", paddingBottom: "30px", marginTop: "80px" }}
-                      >
+                      <Grid container spacing={2} sx={ClientStyles().grandTotalGrid}>
                         <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                           <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e", mr: 2 }}></Divider>
                         </Grid>
