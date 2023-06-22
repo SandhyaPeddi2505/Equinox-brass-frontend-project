@@ -311,7 +311,7 @@
   "NOTE_ENTER": "Veuillez entrer le titre de la note",
   "NOTE_DESC": "La description de la remarque est obligatoire",
   "NOTES_TITLE": "Le titre",
-  "MENDETORY_FIELDS": "Veuillez remplir les informations obligatoires pour ajouter un nouvel utilisateur",
+  "MENDETORY_FIELDS": "Veuillez remplir les informations obligatoires pour ajouter un nouvel client",
   "ADD_TO_APPOINTMENTLINE": "Ajouter à la ligne de rendez-vous",
   "YOUR_SELECTION": "Votre sélection",
   "SELECT_TO_CONTINUE": "Veuillez sélectionner le service pour continuer.",
@@ -323,5 +323,8 @@
   "AVAILABLE_TIME_SLOTS_FOR": "Plages horaires disponibles pour",
   "YOUR": "votre",
   "SELECTED_PRACTITIONERS": "Praticienne sélectionnée",
-  "NEED_OTHER_PRACTITIONERS": "Besoin d’autres créneaux horaires ? Des pratiquants en jachère sont disponibles!"
+  "NEED_OTHER_PRACTITIONERS": "Besoin d’autres créneaux horaires ? Des pratiquants en jachère sont disponibles!",
+  "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
+  "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
+  "NO_LOCATION": "Aucun emplacement disponible"
 }
