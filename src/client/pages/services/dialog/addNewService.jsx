@@ -188,7 +188,7 @@ const AddNewServiceDialog = ({
     stepCount: 0,
     caption: locales[language].CREATE_SERVICE,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <AddNewServiceForm
           serviceGroup={serviceGroup}
           setLoading={setLoading}
@@ -209,7 +209,7 @@ const AddNewServiceDialog = ({
     caption: locales[language].ADD.concat("-", locales[language].ONS),
     renderComponent: (
       <>
-        <Box sx={{ margin: "0 32px 0 56px" }}>
+        <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
             Create Add ons for '{currentFormValues?.name}'
           </Typography>
@@ -229,7 +229,7 @@ const AddNewServiceDialog = ({
     stepCount: 2,
     caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
           Create Complimentary Service for '{currentFormValues?.name}'
         </Typography>
@@ -248,7 +248,7 @@ const AddNewServiceDialog = ({
     stepCount: 3,
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px", minHeight: "70vh" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "67vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}

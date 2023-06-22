@@ -699,7 +699,13 @@ const ClientStyles = () => {
     color: "#84858F"
   };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
-
+  const servicePackagePaymentInfo = {
+    height: "70vh",
+    overflow: "auto",
+    display: "flex",
+    justifyContent: "space-between",
+    flexDirection: "column"
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -809,7 +815,8 @@ const ClientStyles = () => {
     DeleteSuccesNote,
     DeleteSuccesOkayNote,
     defaultContent,
-    mainContent
+    mainContent,
+    servicePackagePaymentInfo
   };
 };
 
