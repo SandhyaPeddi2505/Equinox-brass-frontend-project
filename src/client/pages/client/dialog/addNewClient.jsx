@@ -135,6 +135,10 @@ const AddNewClient = (props) => {
   const handleLocationChange = (event) => {
     setLocation(event.target.value);
   };
+  const onOkayHandler = () => {
+    setOpenSuccessDialog(false);
+    handleClose()
+  };
   const handleAlterPhoneChange = (event) => {
     if (event.target.value === phone) {
       settoggltPhone(true);
@@ -181,7 +185,6 @@ const AddNewClient = (props) => {
       .unwrap()
       .then((resp) => {
         setOpenSuccessDialog(true);
-        handleClose();
       })
       .catch((err) => {
         dispatch(
@@ -194,8 +197,6 @@ const AddNewClient = (props) => {
         reset();
         handleClose();
       });
-    reset();
-    handleClose();
   };
 
   return (
@@ -602,7 +603,7 @@ const AddNewClient = (props) => {
             <Typography variant="h6" sx={{ marginBottom: "16px" }}>
               {locales[language].NEW_CLIENT_CREATED}
             </Typography>
-            <Button autoFocus onClick={() => setOpenSuccessDialog(false)} sx={CommonStyleConstants().saveChangesButton}>
+            <Button autoFocus onClick={onOkayHandler} sx={CommonStyleConstants().saveChangesButton}>
               Okay
             </Button>
           </DialogContentText>
