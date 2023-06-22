@@ -132,7 +132,9 @@ const SelectLocation = ({
                         </Box>
                       ))
                     ) : (
-                      <Typography sx={AppointmentStyles().locationRadioInfo}>No Location available</Typography>
+                      <Typography sx={AppointmentStyles().locationRadioInfo}>
+                        {locales[language].NO_LOCATION}
+                      </Typography>
                     )}
                   </RadioGroup>
                 )}

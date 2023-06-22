@@ -34,7 +34,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
     <>
       <Box sx={{ margin: "60px" }}>
         <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          {locales[language].ADD_NEW_USER}
+          {locales[language].ADD_NEW_CUSTOMER}
         </Typography>
         <Typography variant="body2" sx={{ marginBottom: "16px" }}>
           {locales[language].MENDETORY_FIELDS}
