@@ -544,7 +544,7 @@ const userLocations2 = (props) => {
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address}</Typography>
+                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address?currentLocation?.address:'--'}</Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}

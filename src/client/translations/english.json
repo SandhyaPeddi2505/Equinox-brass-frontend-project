@@ -268,7 +268,7 @@
   "LASTNAME": "Last Name is required",
   "LASTNAMEPATTERN": "Last Name Invalid Name",
   "MINLASTNAMEPATTERN": "Last Name must be at least 3 characters",
-  "MAXLASTNAMEPATTERN": "Last Name must not exceed 20 characters",
+  "MAXLASTNAMEPATTERN": "Last Name must not exceed 50 characters",
   "DEFAULTlOCATION": "Default Location is required",
   "GENDERREQUIRED": "Gender is required",
   "BIRTHDATE": "Date of Birth is required",

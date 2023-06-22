@@ -251,7 +251,7 @@
   "LASTNAME": "Le nom de famille est requis",
   "LASTNAMEPATTERN": "Nom de famille Nom invalide",
   "MINLASTNAMEPATTERN": "Le nom de famille doit comporter au moins 3 caractères",
-  "MAXLASTNAMEPATTERN": "Le nom de famille ne doit pas dépasser 20 caractères",
+  "MAXLASTNAMEPATTERN": "Le nom de famille ne doit pas dépasser 50 caractères",
   "DEFAULTlOCATION": "L'emplacement par défaut est requis",
   "GENDERREQUIRED": "Le sexe est requis",
   "BIRTHDATE": "La date de naissance est requise",
