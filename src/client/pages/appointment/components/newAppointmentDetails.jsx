@@ -11,6 +11,7 @@ import ClientDetails from "./clientDetails";
 import AppointmentHistoryTable from "../table/appointmentHistory";
 import ServicePackagesTable from "../table/servicePackages";
 import { REDUX_KEYS } from "@config/app-config";
+import AppointmentStyles from "../AppointmentStyleConstants";
 
 const NewAppointmentDetails = ({ customerId }) => {
   const dispatch = useDispatch();
@@ -50,7 +51,7 @@ const NewAppointmentDetails = ({ customerId }) => {
     <>
       <>
         {detailsDataLoading ? (
-          <CircularProgress color="inherit" size={16} />
+          <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
         ) : (
           <>
             <ClientDetails detailsData={detailsData} />

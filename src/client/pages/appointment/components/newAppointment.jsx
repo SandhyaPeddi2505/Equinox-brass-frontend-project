@@ -22,7 +22,7 @@ const NewAppointment = ({
   customers,
   errors,
   getValues,
-  isValid,
+  handleStepOneBackButton,
   register,
   setCustomerId,
   setCustomers,
@@ -42,8 +42,8 @@ const NewAppointment = ({
     const word = e?.target?.value;
     const paginationData = {
       searchData: word || "*",
-      currentPage: 0,
-      pageSize: 10
+      page: 0,
+      pageSize: 0
     };
     if (word && typeof word === "string") {
       setLoading(true);
@@ -71,6 +71,12 @@ const NewAppointment = ({
             })
           )
         );
+    } else {
+      if (!word) {
+        handleStepOneBackButton();
+      }
+
+      setCustomers([]);
     }
   };
 
