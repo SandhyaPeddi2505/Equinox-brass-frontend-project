@@ -72,7 +72,11 @@ const DataDetailsComponent = (props) => {
                 return index === 0 ? (
                   <>
                     <Box sx={ClientStyles().servicePackagePaymentInfo}>
-                      <Grid container spacing={2} sx={{ paddingLeft: "36px", mt: 2 }}>
+                      <Grid
+                        container
+                        spacing={2}
+                        sx={{ paddingLeft: "36px", mt: 2, maxHeight: "100vh", overflow: "scroll" }}
+                      >
                         <Grid item lg={12} md={12} sx={{ paddingLeft: "36px" }}>
                           <Typography sx={ClientStyles().collapseTableBody}>
                             {locales[language].PAYMENT_DETAILS}

@@ -708,14 +708,10 @@ const ClientStyles = () => {
     flexDirection: "column"
   };
   const servicePackagesBox = {
-    height: "100%",
-    maxHeight: "100vh",
-    overflow: "auto",
     display: "flex",
-    justifyContent: "space-between",
-    flexDirection: "column"
+    justifyContent: "space-between"
   };
-  const grandTotalGrid = { paddingLeft: "36px", paddingBottom: "24px", marginTop: "80px" };
+  const grandTotalGrid = { paddingLeft: "36px", marginTop: "80px" };
   return {
     clientPaper,
     listItemParentBox,
