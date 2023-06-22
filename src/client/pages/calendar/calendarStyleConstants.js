@@ -69,6 +69,9 @@ const CalendarStyles = () => {
     postition: "absolute"
   };
 
+  const root = {
+    "flex-direction": "row-reverse"
+  };
   const datepickerStyle = {
     width: "100%",
     mt: 2

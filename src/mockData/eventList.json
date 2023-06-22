@@ -5,11 +5,12 @@
     "clientType": "Member",
     "clientName": "Hannah Busing",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21 00:30:00",
-    "end": "2023-06-21 01:00:00",
+    "start": "2023-06-22 00:30:00",
+    "end": "2023-06-22 01:00:00",
     "resourceId": 1,
     "color": "blue", 
-    "notes": ""
+    "notes": "",
+    "customerId":"12083"
   },
   {
     "id": 1,
@@ -19,11 +20,14 @@
     "trainerPref": "Male",
     "clientType": "Non-Member",
     "services": ["Bodywork 50 min"],
-    "start": "2023-06-21  1:00:00",
-    "end": "2023-06-21  1:30:00",
+    "start": "2023-06-22  1:00:00",
+    "end": "2023-06-22  1:30:00",
     "resourceId": 2,
     "color": "red",
-    "notes": ""
+    "notes": "",
+    "customerId":"12084"
+
+
   },
   {
     "id": 2,
@@ -33,11 +37,12 @@
     "trainerPref": "Male",
     "clientType": "Member",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21  08:30:00",
-    "end": "2023-06-21   09:30:00",
+    "start": "2023-06-22  08:30:00",
+    "end": "2023-06-22   09:30:00",
     "resourceId": 3,
     "color": "blue",
-    "notes": ""
+    "notes": "",
+    "customerId":"12085"
   },
   {
     "id": 10,
@@ -47,10 +52,11 @@
     "trainerPref": "Female",
     "clientType": "Non-Member",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21  23:00:00",
-    "end": "2023-06-21  23:59:00",
+    "start": "2023-06-22  23:00:00",
+    "end": "2023-06-22  23:59:00",
     "resourceId": 1,
-    "notes": ""
+    "notes": "",
+    "customerId":"12086"
   },
   {
     "id": 11,
@@ -60,22 +66,24 @@
     "trainerPref": "Female",
     "clientType": "Member",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21  07:00:00",
-    "end": "2023-06-21  10:30:00",
+    "start": "2023-06-22  07:00:00",
+    "end": "2023-06-22  10:30:00",
     "resourceId": 4,
-    "notes": ""
+    "notes": "",
+    "customerId":"12087"
   },
   {
-    "id": 21 ,
+    "id": 22 ,
     "trainerFirstName": "Tara",
     "trainerLastName": "Clark",
     "trainerPref": "Female",
     "clientType": "Member",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21  23:59:00",
-    "end": "2023-06-21  13:00:00",
+    "start": "2023-06-22  23:59:00",
+    "end": "2023-06-22  13:00:00",
     "resourceId": 1,
-    "notes": ""
+    "notes": "",
+    "customerId":"12088"
   },
   {
     "id": 13,
@@ -85,9 +93,10 @@
     "trainerPref": "Female",
     "clientType": "Member",
     "services": ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    "start": "2023-06-21  23:50:00",
-    "end": "2023-06-21  13:00:00",
+    "start": "2023-06-22  23:50:00",
+    "end": "2023-06-22  13:00:00",
     "resourceId": 2,
-    "notes": ""
+    "notes": "",
+    "customerId":"12089"
   }
 ]

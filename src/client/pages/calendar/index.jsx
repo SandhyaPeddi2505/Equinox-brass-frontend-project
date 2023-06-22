@@ -21,6 +21,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { DATE_CONFIG } from "@config/app-config";
 import CloseIcon from "@mui/icons-material/Close";
 import TuneIcon from "@mui/icons-material/Tune";
+import LoginIcon from "@mui/icons-material/Login";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -43,7 +44,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-
+import AppointmentPopover from "./components/appointmentPopover";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -60,6 +61,7 @@ const CalenderView = () => {
 
   useEffect(() => {
     return () => {
+      console.log("default Date --", defaultDate);
       dispatch(getResourcesList())
         // dispatch(fetchResourceDeteailsThunk())
         .unwrap()
@@ -76,7 +78,7 @@ const CalenderView = () => {
           );
         });
     };
-  }, []);
+  }, [defaultDate]);
 
   useEffect(() => {
     return () => {
@@ -103,6 +105,9 @@ const CalenderView = () => {
   }, [defaultDate]);
 
   const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
+
+  // console.log(myEvents[0]?.start.getDate(), "-----", defaultDate.getDate());
+  // console.log(myEvents?.filter((x) => x.start.getDate() === defaultDate.getDate()));
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
@@ -239,7 +244,10 @@ const CalenderView = () => {
     return (
       <Box sx={{ display: "flex" }}>
         <Badge
-          badgeContent={myEvents?.filter((x) => x.resourceId === resource.resourceId)?.length}
+          badgeContent={
+            myEvents.filter((x) => x.start.getDate() === defaultDate?.getDate() && x.resourceId === resource.resourceId)
+              ?.length
+          }
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
@@ -378,13 +386,11 @@ const CalenderView = () => {
     );
   };
 
-
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [selectedEvent, setSelectedEvent] = useState({});
   const handleSelectedEvent = (event, e) => {
-    console.log("Event Data", event);
     setSelectedEvent(event);
     setStartTime(event.start);
     setEndTime(event.end);
@@ -416,7 +422,7 @@ const CalenderView = () => {
         <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
           <img
             src={leftArrowPurple}
-            onClick={() => setDefaultDate(moment(defaultDate).add(-1, "days"))}
+            onClick={() => setDefaultDate(new Date(moment(defaultDate).add(-1, "days")))}
             style={{ marginRight: "8px", marginTop: "8px" }}
           />
           <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
@@ -425,7 +431,7 @@ const CalenderView = () => {
           <span style={{ color: "#84858F" }}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
           <img
             src={rightArrowPurple}
-            onClick={() => setDefaultDate(moment(defaultDate).add(1, "days"))}
+            onClick={() => setDefaultDate(new Date(moment(defaultDate).add(1, "days")))}
             style={{ marginLeft: "8px", marginTop: "8px" }}
           />
         </Box>
@@ -535,102 +541,7 @@ const CalenderView = () => {
           }}
           sx={{ width: "100%", height: "100%" }}
         >
-          <Box sx={{ flexGrow: 1, padding: "10px" }}>
-            <Grid container spacing={1}>
-              <Grid item xs={1}>
-                <img src="s" />
-              </Grid>
-              <Grid item xs={8} sx={{ textAlign: "left" }}>
-                <Typography
-                  component="div"
-                  sx={{
-                    fontWeight: "700",
-                    fontSize: "12px"
-                  }}
-                >
-                  {selectedEvent?.clientName}{" "}
-                  <span style={{ color: "lightgray", fontSize: "12px", fontWeight: "300" }}>
-                    ({selectedEvent?.clientType})
-                  </span>
-                </Typography>
-              </Grid>
-              <Grid item xs={3} sx={{ textAlign: "end" }}>
-                <IconButton size="small" aria-label="close" color="light-gray" onClick={handleClose}>
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </Grid>
-            </Grid>
-
-            <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-            <br />
-
-            <Grid container spacing={1}>
-              <Grid item xs={6}>
-                <DatePicker label="Date" value={dayjs(eventDate)} onChange={(newValue) => console.log(newValue)} />
-              </Grid>
-              <Grid item xs={6}>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <SingleInputTimeRangeField
-                    label="Time Slots"
-                    value={[dayjs(startTime), dayjs(endTime)]}
-                    onChange={(newValue) => console.log(newValue[0].$d)}
-                  />
-                  {/* <div>{value.toLocaleString()}</div> */}
-                </LocalizationProvider>
-              </Grid>
-            </Grid>
-            <br />
-            <Grid container spacing={1}>
-              <Grid item>
-                <div>{locales[language].SERVICES}</div>
-                <p>{selectedEvent?.services ? selectedEvent.services[0] : ""}</p>
-              </Grid>
-            </Grid>
-            <br />
-            <Grid container spacing={1}>
-              <Grid item>
-                <div>{locales[language].ADD_ONS}</div>
-                <p>{selectedEvent?.services?.slice(1).join(",")}</p>
-              </Grid>
-            </Grid>
-            <br />
-            <Grid container spacing={1}>
-              <Grid item xs={3}>
-                <div>{locales[language].NOTES}</div>
-                <p>{selectedEvent?.services?.notes}</p>
-              </Grid>
-            </Grid>
-
-            <Grid container spacing={1} justifyContent="flex-end" alignItems="center">
-              <Grid item xs={3}>
-                <Button
-                  autoFocus
-                  onClick={{}}
-                  sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1
-                  }}
-                >
-                  View Details
-                </Button>
-              </Grid>
-              <Grid item xs={3}>
-                <Button
-                  disabled="true"
-                  autoFocus
-                  onClick={{}}
-                  sx={{
-                    borderColor: (theme) => theme.palette.button.main,
-                    color: (theme) => theme.palette.button.main,
-                    border: 1
-                  }}
-                >
-                  Save
-                </Button>
-              </Grid>
-            </Grid>
-          </Box>
+          <AppointmentPopover selectedEvent={selectedEvent} />
         </Popover>
       </Box>
     </>

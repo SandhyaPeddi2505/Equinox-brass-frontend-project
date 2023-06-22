@@ -333,5 +333,8 @@
   "YOUR_SELECTION": "Your Selection",
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
-  "USED_FROM": "Used from"
+  "USED_FROM": "Used from",
+  "CUSTOMER_ID": "Customer ID",
+  "CHECK_IN": "Check In",
+  "VIEW_DETAILS": "View Details"
 }

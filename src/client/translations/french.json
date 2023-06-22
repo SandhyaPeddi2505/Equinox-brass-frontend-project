@@ -316,5 +316,8 @@
   "SELECT_TO_CONTINUE": "Veuillez sélectionner le service pour continuer.",
   "SELECT_LOCATION_TO_CONTINUE": "Veuillez sélectionner l'emplacement pour continuer",
   "SERVICE_FROM_PACKAGE": "Service à partir du forfait",
-  "USED_FROM": "Utilisé à partir de"
+  "USED_FROM": "Utilisé à partir de",
+  "CUSTOMER_ID": "N ° de client",
+  "CHECK_IN": "enregistrement",
+  "VIEW_DETAILS": "Voir les détails"
 }
