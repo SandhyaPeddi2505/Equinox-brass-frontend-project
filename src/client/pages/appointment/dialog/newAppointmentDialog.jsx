@@ -89,6 +89,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           getValues={getValues}
           control={control}
           errors={errors}
+          watch={watch}
           register={register}
           customerId={customerId}
           setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}

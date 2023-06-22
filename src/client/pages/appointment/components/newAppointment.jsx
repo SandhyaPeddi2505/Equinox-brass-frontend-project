@@ -18,6 +18,7 @@ const USER_APPROACH = {
 };
 const NewAppointment = ({
   control,
+  watch,
   customerId,
   customers,
   errors,
@@ -129,6 +130,7 @@ const NewAppointment = ({
         selectUserApproach === USER_APPROACH.NEW && (
           <AddNewUser
             control={control}
+            watch={watch}
             errors={errors}
             register={register}
             getValues={getValues}
