@@ -22,7 +22,7 @@ const DataDetailsComponent = (props) => {
                 return (
                   // eslint-disable-next-line react/jsx-key
                   <Box>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}>
+                    <Box sx={ClientStyles().servicePackagesBox}>
                       <Typography sx={ClientStyles().collapseTableTitle}>{data.serviceName}</Typography>
                       <Chip
                         label={locales[language].SERVICE_BALANCE}

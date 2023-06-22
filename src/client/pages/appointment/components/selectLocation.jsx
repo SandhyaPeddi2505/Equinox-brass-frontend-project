@@ -33,7 +33,7 @@ const SelectLocation = ({
   const [allLocation, setAllLocation] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
   const [showUserLocation, setShowUserLocation] = useState(true);
-  const clientID = !isEmpty(selectedCustomer?.clientId) ? selectedCustomer?.clientId : null;
+  const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
 
   useEffect(() => {
     if (formEditMode) {
@@ -114,21 +114,28 @@ const SelectLocation = ({
                 render={({ field }) => (
                   <RadioGroup
                     aria-labelledby="demo-radio-buttons-group-label"
-                    defaultValue="female"
+                    defaultValue=""
                     name="radio-buttons-group"
                   >
-                    {locationData &&
+                    {!isEmpty(locationData) ? (
                       locationData.map((item) => (
                         <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
                           <FormControlLabel
                             value={item.id}
                             control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
-                            checked
+                            onChange={(e) =>
+                              setSelectedStates({ ...selectedStates, location: parseInt(e.target.value) })
+                            }
                           />
                           <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
                         </Box>
-                      ))}
+                      ))
+                    ) : (
+                      <Typography sx={AppointmentStyles().locationRadioInfo}>
+                        {locales[language].NO_LOCATION}
+                      </Typography>
+                    )}
                   </RadioGroup>
                 )}
               />

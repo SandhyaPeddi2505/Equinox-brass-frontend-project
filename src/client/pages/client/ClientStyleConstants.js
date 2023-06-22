@@ -700,13 +700,22 @@ const ClientStyles = () => {
   };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
-    height: "70vh",
+    height: "100%",
+    maxHeight: "100vh",
     overflow: "auto",
     display: "flex",
     justifyContent: "space-between",
     flexDirection: "column"
   };
-  const grandTotalGrid = { paddingLeft: "36px", paddingBottom: "30px", marginTop: "80px" };
+  const servicePackagesBox = {
+    height: "100%",
+    maxHeight: "100vh",
+    overflow: "auto",
+    display: "flex",
+    justifyContent: "space-between",
+    flexDirection: "column"
+  };
+  const grandTotalGrid = { paddingLeft: "36px", paddingBottom: "24px", marginTop: "80px" };
   return {
     clientPaper,
     listItemParentBox,
@@ -818,7 +827,8 @@ const ClientStyles = () => {
     defaultContent,
     mainContent,
     servicePackagePaymentInfo,
-    grandTotalGrid
+    grandTotalGrid,
+    servicePackagesBox
   };
 };
 
