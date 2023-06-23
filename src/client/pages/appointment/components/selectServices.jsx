@@ -51,7 +51,13 @@ const SelectServices = ({
   useEffect(() => {
     if (serviceSelection?.length) {
       let grouped_data = _.groupBy(serviceSelection, "serviceGroupName");
-      setServiceSelectionGrouped(grouped_data);
+      const modifiedData = Object.keys(grouped_data).map((item) => {
+        return {
+          serviceGroupName: item,
+          services: grouped_data[item]
+        };
+      });
+      setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection]);
 

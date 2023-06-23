@@ -344,5 +344,6 @@
   "NO_SLOTS_AVAILABLE": "No time-slots available for selected practitioner",
   "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
-  "NO_LOCATION": "No location available"
+  "NO_LOCATION": "No location available",
+  "SEARCH_LOCATION":"Search Location"
 }

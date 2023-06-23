@@ -172,7 +172,8 @@ module.exports = {
     securityid: "Security ID",
     available: "Available",
     unavailable: "Unavailable",
-    error: "Error something went wrong"
+    error: "Error something went wrong",
+    locationType: "Default Location",
   },
   bookingReportConstants: {
     all: "All",

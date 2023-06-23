@@ -63,21 +63,16 @@ const NewAppointment = ({
             setCustomers(modifiedData);
           }
         })
-        .catch((err) =>
+        .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
-          )
-        );
-    } else {
-      if (!word) {
-        handleStepOneBackButton();
-      }
-
-      setCustomers([]);
+          );
+        });
     }
   };
 
@@ -97,6 +92,9 @@ const NewAppointment = ({
                 setSelectedCustomer(value);
                 setCustomerId(value.clientId);
               }
+            }}
+            resetField={() => {
+              setCustomers([]);
             }}
             getSuggestions={getSuggestions}
             value={selectedCustomer}
