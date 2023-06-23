@@ -19,6 +19,7 @@ import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
+import { isEmpty } from "lodash";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -34,13 +35,14 @@ function PractitionerGroupTabs({
   watch,
   getValues,
   setSelectedGender,
-  selectedGender
+  selectedGender,
+  serviceSelectionGrouped
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
-  const newValues = [];
+  // console.log(serviceSelectionGrouped);
 
   useEffect(() => {
     if (selectedGroupId) {
@@ -53,28 +55,30 @@ function PractitionerGroupTabs({
     setSelectedGroupId(id);
   };
 
-  const pushUniqueObject = (arr, newObj) => {
-    // Check if any object in the array has a matching name
-    const index = arr.findIndex(
-      (obj) => obj.serviceGroup === newObj.serviceGroup && obj.selectedPractitioner === newObj.selectedPractitioner
-    );
-    if (index !== -1) {
-      // Remove the old object if a matching name is found
-      arr.splice(index, 1);
+  function pushUniqueObject(arr, obj) {
+    console.log(obj);
+    const isDuplicate = arr.some((item) => {
+      return item.serviceGroup === obj.serviceGroup && item.selectedPractitioner === obj.selectedPractitioner;
+    });
+
+    if (!isDuplicate) {
+      arr.push(obj);
     }
-    // Push the new object into the array
-    arr.push(newObj);
+
+    console.log(arr);
     return arr;
-  };
+  }
 
   const handleRadioChange = (value) => {
+    const newValues = [];
     setSelectedGender(value);
-    const obj = { serviceGroupName: selectedServiceData.displayName, selectedPractitionerId: value };
-    // console.log(value);
-    console.log(obj, 'selected values');
-    const data = pushUniqueObject(newValues, obj);
-    // console.log(data);
-    console.log(data);
+    const obj = { serviceGroupName: selectedServiceData.displayName, selectedPractitionerId: parseInt(value) };
+    const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.displayName);
+    console.log(serviceObj, "serviceSelectionGrouped");
+    if (!isEmpty(value)) {
+      pushUniqueObject(newValues, obj);
+    }
+    console.log(newValues);
   };
 
   const getRadioOptions = (data, label, field) => {
@@ -187,17 +191,25 @@ function PractitionerGroupTabs({
           }}
         />
       </FormGroup>
-      <Controller
-        control={control}
-        name="gender"
-        render={({ field }) => (
-          <Box sx={{ display: "flex" }}>
-            {getRadioOptions(maleData, "male", field)}
-            {getRadioOptions(femaleData, "female", field)}
-            {getRadioOptions(nonBinaryData, "nonBinary", field)}
-          </Box>
-        )}
-      />
+
+      {serviceGroups?.map((item) => {
+        if (item.serviceGroupId === selectedGroupId) {
+          return (
+            <Controller
+              key={item.serviceGroupId}
+              control={control}
+              name={item.serviceGroupName}
+              render={({ field }) => (
+                <Box sx={{ display: "flex" }}>
+                  {getRadioOptions(maleData, "male", field)}
+                  {getRadioOptions(femaleData, "female", field)}
+                  {getRadioOptions(nonBinaryData, "nonBinary", field)}
+                </Box>
+              )}
+            />
+          );
+        }
+      })}
     </>
   );
 }

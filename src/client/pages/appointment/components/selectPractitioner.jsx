@@ -27,6 +27,7 @@ import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { isEmpty } from "lodash";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -34,6 +35,7 @@ const SelectPractitioner = ({
   setSelectedGroupId,
   serviceSelection,
   setServiceSelection,
+  serviceSelectionGrouped,
   setServiceSelectionGrouped,
   getValues,
   control,
@@ -51,15 +53,20 @@ const SelectPractitioner = ({
   const [searchParam, setSearchParam] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [practitioner, setPractitioner] = useState([]);
+  const [practitionerData, setPractitionerData] = useState([]);
 
   useEffect(() => {
     dispatch(getPrefFormData())
       .unwrap()
-      .then((resp) => {
-        const data = resp.data.find((val) => val.id === selectedGroupId);
-        setPractitioner(data.practitioners || []);
-      })
+      .then((resp) => setPractitionerData(resp.data))
       .catch((err) => console.log(err));
+  }, []);
+
+  useEffect(() => {
+    if (!isEmpty(practitionerData)) {
+      const data = practitionerData.find((val) => val.id === selectedGroupId);
+      setPractitioner(data.practitioners || []);
+    }
   }, [selectedGroupId]);
 
   const male = practitioner && practitioner.filter((item) => item?.gender === "Male");
