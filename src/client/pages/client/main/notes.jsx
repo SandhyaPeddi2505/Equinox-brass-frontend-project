@@ -171,7 +171,7 @@ const Notes = (props) => {
     const addNotes = {
       note: addNoteTitle || "",
       description: addDescreption || "",
-      sharingWith: 1,
+      sharingWith: null,
       isActive: true,
       clientId,
       type: selectedTypeId,
@@ -179,8 +179,52 @@ const Notes = (props) => {
       createdBy
     };
     setAddNoteObj(addNotes);
-    addNoteTitle && cleanEditor ? setOptionSharingDialog(true) : setOptionSharingDialog(false);
+    setTypeId(selectedTypeId);
     cleanEditor ? setListenEditor(false) : setListenEditor(true);
+    if(addNoteTitle && cleanEditor){
+      setAction("added");
+    setLoading(true);
+    dispatch(CreateNote(addNotes))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        setDeletePopupSuccessOpen(true);
+        setAddNoteTitle("");
+        setAddNewClientClick(false);
+        setEditClick(false);
+
+        dispatch(fetchAllnotes(clientId))
+          .unwrap()
+          .then((resp) => {
+            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
+            setSelectedList(resp.data[0]);
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+        setSelectedType("");
+        setAddDescreption("");
+        handleDialogSharingDialog();
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    }
+    
   };
 
   const handleDialogSharingDialog = () => {
@@ -282,53 +326,6 @@ const Notes = (props) => {
 
   const onSubmit = (data) => {
     reset();
-  };
-  const SaveSharingWith = (data) => {
-    setTypeId(addNotesObj.type);
-    setAction("added");
-    handleDialogSharingDialog();
-    const noteAdding = addNotesObj;
-    noteAdding.sharingWith = data;
-    setAddNoteObj(noteAdding);
-    setLoading(true);
-    dispatch(CreateNote(noteAdding))
-      .unwrap()
-      .then((resp) => {
-        setLoading(false);
-        setDeletePopupSuccessOpen(true);
-        setAddNoteTitle("");
-        setAddNewClientClick(false);
-        setEditClick(false);
-
-        dispatch(fetchAllnotes(clientId))
-          .unwrap()
-          .then((resp) => {
-            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-            setSelectedList(resp.data[0]);
-          })
-          .catch((err) => {
-            setLoading(false);
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          });
-        setSelectedType("");
-        setAddDescreption("");
-        handleDialogSharingDialog();
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
   };
 
   const handleClose = () => setAnchor(false);
@@ -566,11 +563,6 @@ const Notes = (props) => {
                       src={EditAction}
                       onClick={() => onEditHandler(selectedList)}
                     />
-                    <img
-                      style={{ cursor: "pointer" }}
-                      src={DeleteAction}
-                      onClick={() => onDeleteHandler(selectedList)}
-                    />
                   </Box>
                   <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
@@ -594,12 +586,7 @@ const Notes = (props) => {
           )}
         </Grid>
       </Grid>
-      <AddNotes
-        isOpen={optionSharingDialog}
-        onClose={handleDialogSharingDialog}
-        sharingOptions={sharingOptions}
-        SaveSharingWith={SaveSharingWith}
-      />
+   
       <DeleteNotes
         deletePopupOpen={deletePopupOpen}
         closeDeleteDialog={closeDeleteDialog}
