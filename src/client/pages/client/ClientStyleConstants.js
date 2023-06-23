@@ -131,7 +131,7 @@ const ClientStyles = () => {
     justifyContent: "space-around",
     marginLeft: 0,
     marginRight: 0,
-    height: "60px",
+    height: "88px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
@@ -441,7 +441,7 @@ const ClientStyles = () => {
     justifyContent: "space-around",
     marginLeft: 0,
     marginRight: 0,
-    height: "60px",
+    height: "88px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
