@@ -17,7 +17,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       id="disabled-options-demo"
       loading={loading}
       onInputChange={(e) => {
-        if (e.target.value) {
+        if (e?.target?.value) {
           searchCustomer(e);
         } else {
           resetField();
