@@ -7,14 +7,15 @@ import ClientDataTable from "../table";
 import { useSelector, useDispatch } from "react-redux";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import { useParams } from "react-router-dom";
+import Backdrop from "@components/loader";
 
 const cell = ["Service Package Name", "Start Date", "Valid Till", "Location", "Total Amount", "Quantity", ""];
 
 export default function ServicePackage(props) {
-  const { setIsLoading } = props;
   const dispatch = useDispatch();
   const servicePackage = useSelector((state) => state.servicePackage.data.data);
   const [service, setServicePackages] = useState([]);
+  const [isLoading, setIsLoading] = useState([]);
   const { clientId } = useParams();
 
   useEffect(() => {
@@ -47,7 +48,11 @@ export default function ServicePackage(props) {
 
   return (
     <Box p={0}>
-      <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />
+      {!isLoading ? (
+        <ClientDataTable cell={cell} servicepackage={service.length === 0 ? servicePackage : service} />) :
+        (
+          <Backdrop open={isLoading} />
+        )}
     </Box>
   );
 }
