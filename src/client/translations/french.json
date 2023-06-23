@@ -319,5 +319,6 @@
   "SERVICE_FROM_PACKAGE": "Service à partir du forfait",
   "USED_FROM": "Utilisé à partir de",
   "ADD_NEW_CUSTOMER":"Ajouter un nouveau client",
-  "NO_LOCATION":"Aucun emplacement disponible"
+  "NO_LOCATION":"Aucun emplacement disponible",
+  "NON_BINARY":"Non binaire"
 }

@@ -336,5 +336,6 @@
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
   "ADD_NEW_CUSTOMER":"Add New Customer",
-  "NO_LOCATION":"No location available"
+  "NO_LOCATION":"No location available",
+  "NON_BINARY":"Non Binary"
 }

@@ -27,7 +27,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
-  const [selectedGender, setSelectedGender] = useState(null);
+  const [selectedGender, setSelectedGender] = useState({});
 
   const {
     register,

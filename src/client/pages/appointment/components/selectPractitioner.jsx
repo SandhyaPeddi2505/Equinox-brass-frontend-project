@@ -51,9 +51,6 @@ const SelectPractitioner = ({
   const [searchParam, setSearchParam] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [practitioner, setPractitioner] = useState([]);
-  const [maleData, setMaleData] = useState([]);
-  const [femaleData, setFemaleData] = useState([]);
-  const [nonBinaryData, setNonBinaryData] = useState([]);
 
   useEffect(() => {
     dispatch(getPrefFormData())
@@ -65,16 +62,9 @@ const SelectPractitioner = ({
       .catch((err) => console.log(err));
   }, [selectedGroupId]);
 
-  useEffect(() => {
-    if (practitioner) {
-      const male = practitioner && practitioner.filter((item) => item?.gender === "Male");
-      const female = practitioner && practitioner.filter((item) => item?.gender === "Female");
-      const nonBinary = practitioner && practitioner.filter((item) => item?.gender === "NA");
-      setMaleData(male);
-      setFemaleData(female);
-      setNonBinaryData(nonBinary);
-    }
-  }, [practitioner]);
+  const male = practitioner && practitioner.filter((item) => item?.gender === "Male");
+  const female = practitioner && practitioner.filter((item) => item?.gender === "Female");
+  const nonBinary = practitioner && practitioner.filter((item) => item?.gender === "NA");
 
   useEffect(() => {
     if (defaultServiceGroup) {
@@ -160,9 +150,9 @@ const SelectPractitioner = ({
               control={control}
               errors={errors}
               register={register}
-              maleData={maleData}
-              femaleData={femaleData}
-              nonBinaryData={nonBinaryData}
+              maleData={male}
+              femaleData={female}
+              nonBinaryData={nonBinary}
               watch={watch}
               setSelectedGender={setSelectedGender}
               selectedGender={selectedGender}

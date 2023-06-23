@@ -40,6 +40,7 @@ function PractitionerGroupTabs({
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
+  const newValues = [];
 
   useEffect(() => {
     if (selectedGroupId) {
@@ -50,6 +51,30 @@ function PractitionerGroupTabs({
 
   const getGroupData = (id) => {
     setSelectedGroupId(id);
+  };
+
+  const pushUniqueObject = (arr, newObj) => {
+    // Check if any object in the array has a matching name
+    const index = arr.findIndex(
+      (obj) => obj.serviceGroup === newObj.serviceGroup && obj.selectedPractitioner === newObj.selectedPractitioner
+    );
+    if (index !== -1) {
+      // Remove the old object if a matching name is found
+      arr.splice(index, 1);
+    }
+    // Push the new object into the array
+    arr.push(newObj);
+    return arr;
+  };
+
+  const handleRadioChange = (value) => {
+    setSelectedGender(value);
+    const obj = { serviceGroupName: selectedServiceData.displayName, selectedPractitionerId: value };
+    // console.log(value);
+    console.log(obj, 'selected values');
+    const data = pushUniqueObject(newValues, obj);
+    // console.log(data);
+    console.log(data);
   };
 
   const getRadioOptions = (data, label, field) => {
@@ -67,7 +92,7 @@ function PractitionerGroupTabs({
             name="radio-buttons-group"
             value={selectedGender}
             // {...field}
-            onChange={(e) => setSelectedGender(e.target.value)}
+            onChange={(e) => handleRadioChange(e.target.value)}
           >
             <FormControlLabel
               disabled={anyPractitioner}
