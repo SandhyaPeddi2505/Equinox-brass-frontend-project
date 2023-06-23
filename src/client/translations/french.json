@@ -322,5 +322,6 @@
   "USED_FROM": "Utilisé à partir de",
   "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
-  "NO_LOCATION": "Aucun emplacement disponible"
+  "NO_LOCATION": "Aucun emplacement disponible",
+  "SEARCH_LOCATION":"Emplacement de recherche"
 }
