@@ -91,7 +91,7 @@ const ServiceStyles = () => {
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
     marginLeft: "24px",
-    marginTop: "200px",
+    marginTop: "100px",
     textTransform: "capitalize"
   };
 
