@@ -335,6 +335,7 @@
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
-  "ADD_NEW_CUSTOMER":"Add New Customer",
-  "NO_LOCATION":"No location available"
+  "AGE_VALIDATION": "Minimum age requirement is 18 years",
+  "ADD_NEW_CUSTOMER": "Add New Customer",
+  "NO_LOCATION": "No location available"
 }
