@@ -21,20 +21,21 @@ function ServiceSelection({
       <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
 
       {serviceSelectionGrouped?.length
-        ? serviceSelectionGrouped.map((serviceGroup) => {
-            const IconURL = serviceGroup.services?.length
-              ? getGroupIconURL(serviceGroup.services[0].iconURL ? serviceGroup.services[0].iconURL : "")
+        ? serviceSelectionGrouped?.map((serviceGroup) => {
+            const IconURL = serviceGroup?.services?.length
+              ? getGroupIconURL(serviceGroup?.services[0]?.iconURL ? serviceGroup?.services[0]?.iconURL : "")
               : "";
             return (
               <>
                 <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
                   {IconURL && <img src={IconURL} alt="no-icon" style={AppointmentStyles().selectedServiceIcon} />}{" "}
-                  {serviceGroup.serviceGroupName}
+                  {serviceGroup?.serviceGroupName}
                 </Typography>
-                {serviceGroup.services.map((service) => {
+                {serviceGroup?.services?.map((service, key) => {
                   return (
                     <Chip
-                      label={service.serviceName}
+                      key={key}
+                      label={service?.serviceName}
                       sx={AppointmentStyles().selectedServiceDesc}
                       onDelete={() => handleServiceGroup(false, service)}
                     />
