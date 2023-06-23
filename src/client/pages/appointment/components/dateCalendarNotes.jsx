@@ -137,7 +137,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
           sx={{
-            width: "268px",
+            width: "276px",
             maxHeight: "290px",
             "& .MuiDateCalendar-root": {}
           }}

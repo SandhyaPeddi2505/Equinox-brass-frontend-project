@@ -53,9 +53,7 @@ const SelectDateTime = ({ selectedStates }) => {
   const handleDateChange = (isIncrement) => {
     const date = new Date(selectedDate);
     if (isIncrement) {
-      date.setDate(date.getDate() + 1);
-    } else {
-      date.setDate(date.getDate() - 1);
+      date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
     }
     setSelectedDate(date);
   };
@@ -68,9 +66,9 @@ const SelectDateTime = ({ selectedStates }) => {
   const renderTimeSlotButton = (availabilityData) => {
     if ("MONDAY" === availabilityData?.dayOfWeek) {
       return availabilityData?.timeSlots?.length
-        ? availabilityData.timeSlots.map((item) => {
+        ? availabilityData.timeSlots.map((item, index) => {
             return (
-              <Grid item lg={4}>
+              <Grid item lg={4} key={index}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>
                   {renderSlot(item.startTime)} - {renderSlot(item.endTime)}{" "}
                 </Button>
