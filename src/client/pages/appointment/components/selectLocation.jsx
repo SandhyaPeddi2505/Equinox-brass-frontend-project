@@ -52,7 +52,7 @@ const SelectLocation = ({
           setSelectedStates({
             ...selectedStates,
             defaultLocationData: defaultLocation,
-            location: defaultLocation.id
+            location: defaultLocation?.id
           });
         }
       });
