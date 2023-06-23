@@ -211,7 +211,7 @@ const AddNewServiceDialog = ({
       <>
         <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Add ons for '{currentFormValues?.name}'
+            {locales[language].CREATE_ADD_ONS_FOR} '{currentFormValues?.name}'
           </Typography>
           <GroupwiseCheckbox
             saveCheckBoxData={saveAddOnsData}

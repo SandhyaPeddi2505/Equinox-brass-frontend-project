@@ -84,7 +84,8 @@ const DataDetailsComponent = (props) => {
                         </Grid>
                         <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                           <Typography sx={ClientStyles().collapseTablePurchaseBold}>
-                            Master Therapist 110min Package of {servicepackage.paymentDetails.numberOfPackages}
+                            {locales[language].MASTER_THERAPIST_110MIN_PACKAGE_OF}{" "}
+                            {servicepackage.paymentDetails.numberOfPackages}
                           </Typography>
                         </Grid>
                         <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>

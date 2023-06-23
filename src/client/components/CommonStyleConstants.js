@@ -1,5 +1,5 @@
 const CommonStyleConstants = () => {
-  const gridContainer = { overflow: "scroll", mt: 2, maxHeight: "45vh" };
+  const gridContainer = { overflow: "auto", mt: 2 };
   const checkBoxGroupName = {
     fontWeight: "700",
     alignItems: "center",

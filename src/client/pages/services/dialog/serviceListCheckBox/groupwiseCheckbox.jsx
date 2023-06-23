@@ -12,13 +12,13 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
+import { REDUX_KEYS, serviceConstant } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { REDUX_KEYS, serviceConstant } from "@config/app-config";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
@@ -317,7 +317,7 @@ const GroupwiseCheckbox = ({
         </Grid>
 
         <Box position="relative">
-          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
+          <Grid container sx={{ overflow: "scroll", mt: 2, maxHeight: "45vh" }} spacing={3}>
             {renderGroupwisecheckbox()}
           </Grid>
 
