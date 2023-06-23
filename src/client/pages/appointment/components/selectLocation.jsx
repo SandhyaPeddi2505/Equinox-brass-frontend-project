@@ -16,6 +16,7 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { masterLocationsById, masterAllLocations } from "@redux/slices/master.slice";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { constants } from "@config/app-config";
 
 const SelectLocation = ({
   selectedCustomer,
@@ -45,6 +46,15 @@ const SelectLocation = ({
     if (clientID) {
       dispatch(masterLocationsById(clientID)).then((resp) => {
         setLocationData(resp?.payload?.data);
+        if (resp?.payload?.data) {
+          const data = resp?.payload?.data?.find((item) => item.type === constants.locationType);
+          const defaultLocation = data || null;
+          setSelectedStates({
+            ...selectedStates,
+            defaultLocationData: defaultLocation,
+            location: defaultLocation.id
+          });
+        }
       });
     }
   }, [clientID]);
@@ -60,42 +70,40 @@ const SelectLocation = ({
       <Box sx={AppointmentStyles().newAppointmentBox}>
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_LOCATION}</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_LOCATION_TO_CONTINUE}</Typography>
-        {!clientID && (
-          <Controller
-            name="selectedLocation"
-            control={control}
-            defaultValue={null}
-            render={({ field }) => (
-              <Autocomplete
-                {...field}
-                id="disabled-options-demo"
-                freeSolo
-                clearIcon={""}
-                options={allLocation}
-                getOptionLabel={(option) => option.name}
-                sx={{ width: 540, marginRight: "12px" }}
-                value={preferredLocationName.id}
-                onChange={(e, v, reason) => {
-                  if (v) {
-                    setSelectedStates({ ...selectedStates, location: v });
-                    setPreferredLocationName(v);
-                    setShowUserLocation(false);
-                  }
-                  if (reason === "clear") {
-                    setPreferredLocationName({});
-                    setShowUserLocation(true);
-                  }
-                }}
-                renderOption={(props, option) => (
-                  <li {...props} key={option.id}>
-                    {option.name}
-                  </li>
-                )}
-                renderInput={(params) => <TextField {...params} size="small" label="Search Location" />}
-              />
-            )}
-          />
-        )}
+        <Controller
+          name="selectedLocation"
+          control={control}
+          defaultValue={null}
+          render={({ field }) => (
+            <Autocomplete
+              {...field}
+              id="disabled-options-demo"
+              freeSolo
+              clearIcon={""}
+              options={allLocation}
+              getOptionLabel={(option) => option.name}
+              sx={{ width: 540, marginRight: "12px" }}
+              value={preferredLocationName.id}
+              onChange={(e, v, reason) => {
+                if (v) {
+                  setSelectedStates({ ...selectedStates, location: v.id });
+                  setPreferredLocationName(v);
+                  setShowUserLocation(false);
+                }
+                if (reason === "clear") {
+                  setPreferredLocationName({});
+                  setShowUserLocation(true);
+                }
+              }}
+              renderOption={(props, option) => (
+                <li {...props} key={option.id}>
+                  {option.name}
+                </li>
+              )}
+              renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
+            />
+          )}
+        />
         {preferredLocationName.notes && (
           <Typography
             sx={AppointmentStyles().selectLocDesc}
@@ -122,8 +130,10 @@ const SelectLocation = ({
                         <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
                           <FormControlLabel
                             value={item.id}
+                            name="location"
                             control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
+                            checked={item.id === selectedStates.location}
                             onChange={(e) =>
                               setSelectedStates({ ...selectedStates, location: parseInt(e.target.value) })
                             }
