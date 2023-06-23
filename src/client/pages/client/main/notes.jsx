@@ -39,6 +39,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
+import { useMsal, useAccount } from '@azure/msal-react';
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -54,7 +55,9 @@ const Notes = (props) => {
 
   const dispatch = useDispatch();
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-  const createdBy = getCachedUser().username;
+  const { accounts } = useMsal();
+  const account = useAccount(accounts[0] || {});
+  const createdBy = account?.name;
   const { clientId, sharingOptions, noteTypes } = props;
 
   useEffect(() => {
@@ -140,26 +143,26 @@ const Notes = (props) => {
     setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-          .unwrap()
-          .then((resp) => {
-            setLoading(false);
-            setDeletePopupSuccessOpen(true);
-            handleClose();
-            setAllNotes(notesArray);
-            setEditClick(false);
-            setAddNoteTitle("");
-            dispatch(fetchAllnotes(clientId));
-          })
-          .catch((err) => {
-            setLoading(false);
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          })
+        .unwrap()
+        .then((resp) => {
+          setLoading(false);
+          setDeletePopupSuccessOpen(true);
+          handleClose();
+          setAllNotes(notesArray);
+          setEditClick(false);
+          setAddNoteTitle("");
+          dispatch(fetchAllnotes(clientId));
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        })
       : "";
   };
 
@@ -167,7 +170,7 @@ const Notes = (props) => {
     setEditClick(false);
   };
   const onAddHandler = () => {
-    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
+    const createdOn = new Date();
     const addNotes = {
       note: addNoteTitle || "",
       description: addDescreption || "",
@@ -422,25 +425,34 @@ const Notes = (props) => {
                       sx={ClientStyles().listButtonStyle}
                     >
                       <Box>
-                        <Typography
-                          sx={ClientStyles().notesListTitle}
-                          dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
-                        />
+                        <Box sx={{display:"flex", justifyContent:"space-between"}}>
+                          <Typography
+                            sx={ClientStyles().notesListTitle}
+                            dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                          />
+                          {data.type == "1" ? (
+                            <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
+                          ) : (
+                            <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
+                          )}
+                        </Box>
+
                         <Typography sx={ClientStyles().notesTimeDate}>
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                            : moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                          I{" "}
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(TIME_FORMAT.TIME)
-                            : moment(data.createdOn).format(TIME_FORMAT.TIME)}{" "}
+                          {data?.modifiedOn ? <>
+                            Modified Date {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                          </> : <>
+                            Created Date  {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                          </>}
+                        </Typography>
+                        <Typography sx={ClientStyles().notesTimeDate}>
+                          {data?.modifiedBy ? <>
+                            modified By : {data?.modifiedBy}
+                          </> : <>
+                            Created By :  {data?.createdBy}
+                          </>}
                         </Typography>
                       </Box>
-                      {data.type == "1" ? (
-                        <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
-                      ) : (
-                        <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
-                      )}
+
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -538,7 +550,7 @@ const Notes = (props) => {
                       sx={{ height: "100vh" }}
                     ></JEditor>
                   </Box>
-                  <Box> {editDescreption.length ? "" : locales[language].NOTE_DESC}</Box>
+                  <Box> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
