@@ -57,7 +57,7 @@ const AddNewServiceDialog = ({
 
   useEffect(() => {
     serviceGroup?.map((item) => {
-      if (item.serviceGroupId === groupId) {
+      if (item?.serviceGroupId === groupId) {
         setGroupName(item?.serviceGroupName);
       }
     });
