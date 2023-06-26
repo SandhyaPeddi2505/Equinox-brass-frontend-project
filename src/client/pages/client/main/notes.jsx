@@ -541,7 +541,7 @@ const Notes = (props) => {
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                       <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
-                      <Box  sx={ClientStyles().errorMessage}>{displayCountError ? 'Please enter characters upto 300' : ''}</Box>
+                      <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                     </>
                   )}
                 />
@@ -590,7 +590,7 @@ const Notes = (props) => {
                   </Box>
                   <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
                   <Box sx={ClientStyles().errorMessage}> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
-                  <Box  sx={ClientStyles().errorMessage}>{displayCountError ? 'Please enter characters upto 300' : ''}</Box>
+                  <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
