@@ -28,6 +28,7 @@ import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { isEmpty } from "lodash";
+import { PRACTITIONER_TYPES } from "@config/app-config";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -69,9 +70,9 @@ const SelectPractitioner = ({
     }
   }, [selectedGroupId]);
 
-  const male = practitioner && practitioner.filter((item) => item?.gender === "Male");
-  const female = practitioner && practitioner.filter((item) => item?.gender === "Female");
-  const nonBinary = practitioner && practitioner.filter((item) => item?.gender === "NA");
+  const male = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+  const female = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+  const nonBinary = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
 
   useEffect(() => {
     if (defaultServiceGroup) {

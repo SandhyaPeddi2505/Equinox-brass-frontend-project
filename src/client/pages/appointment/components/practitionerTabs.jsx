@@ -19,7 +19,7 @@ import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { isEmpty } from "lodash";
+import { PRACTITIONER_TYPES } from "@config/app-config";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -66,9 +66,12 @@ function PractitionerGroupTabs({
     return (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
-          {label === "male" && locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === "female" && locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === "nonBinary" && locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
+          {label === PRACTITIONER_TYPES.MALE_LABEL &&
+            locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
+          {label === PRACTITIONER_TYPES.FEMALE_LABEL &&
+            locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
+          {label === PRACTITIONER_TYPES.PRACTITIONER_TYPES &&
+            locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
         </Typography>
         <FormControl>
           <RadioGroup
@@ -76,7 +79,6 @@ function PractitionerGroupTabs({
             defaultValue="Any"
             name="radio-buttons-group"
             value={selectedGender}
-            // {...field}
             onChange={(e) => handleRadioChange(e.target.value)}
           >
             <FormControlLabel
@@ -182,9 +184,9 @@ function PractitionerGroupTabs({
               name={item.serviceGroupName}
               render={({ field }) => (
                 <Box sx={{ display: "flex" }}>
-                  {getRadioOptions(maleData, "male", field)}
-                  {getRadioOptions(femaleData, "female", field)}
-                  {getRadioOptions(nonBinaryData, "nonBinary", field)}
+                  {getRadioOptions(maleData, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                  {getRadioOptions(femaleData, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                  {getRadioOptions(nonBinaryData, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
                 </Box>
               )}
             />
