@@ -36,6 +36,11 @@ const GroupwiseCheckbox = (props) => {
 
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData.data);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData.data);
+  const cancleFilter = () => {
+
+    if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
+
+  };
 
   useEffect(() => {
     if (!servicesData.length) {
@@ -271,7 +276,7 @@ const GroupwiseCheckbox = (props) => {
                                     <Checkbox
                                       sx={CommonStyleConstants().groupwiseCheckbox}
                                       onChange={() => handleFilterItemChecked(serviceId)}
-                                      defaultChecked={checkedItems.includes(serviceId)}
+                                      checked={checkedItems.includes(serviceId)}
                                     />
                                   }
                                   label={serviceName}
@@ -308,8 +313,7 @@ const GroupwiseCheckbox = (props) => {
                 type="button"
                 onClick={() => {
                   setEditState(false);
-                  setCheckedItems([]);
-                  getTechniciansData(false);
+                  cancleFilter();
                 }}
               >
                 {locales[language].CANCEL}
