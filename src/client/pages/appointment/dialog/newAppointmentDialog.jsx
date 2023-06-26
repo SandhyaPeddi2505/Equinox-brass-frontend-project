@@ -14,18 +14,20 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const formRef = useRef();
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedStates, setSelectedStates] = useState({});
-  /*-----customer tab utils-----*/
+  /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
   const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
   const [isShowBackButton, setIsShowBackButton] = useState(false);
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
-  /*-----services tab utils-----*/
+  /* -----services tab utils----- */
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [serviceSelection, setServiceSelection] = useState([]);
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
+  /* -----Practitioner tab utils----- */
+  const [selectedGender, setSelectedGender] = useState({});
 
   const {
     register,
@@ -142,7 +144,23 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 3,
       caption: "Select Practitioner",
-      renderComponent: <SelectPractitioner />
+      renderComponent: (
+        <SelectPractitioner
+          selectedGroupId={selectedGroupId}
+          setSelectedGroupId={setSelectedGroupId}
+          serviceSelection={serviceSelection}
+          setServiceSelection={setServiceSelection}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+          watch={watch}
+          setSelectedGender={setSelectedGender}
+          selectedGender={selectedGender}
+        />
+      )
     },
     {
       stepCount: 4,
@@ -153,7 +171,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
