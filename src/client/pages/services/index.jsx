@@ -106,8 +106,9 @@ const Services = (props) => {
 
   useEffect(() => {
     const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
-    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
-    setNewlyAddedServiceId(0);
+    const _selectedService = initialSelectedService && initialSelectedService?.length && initialSelectedService[0];
+    setSelectedService(_selectedService);
+    newlyAddedServiceId && setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
   const [listData, setListData] = useState();
@@ -167,8 +168,8 @@ const Services = (props) => {
         data = [...item?.services];
       }
     });
-    setListData(data);
-  }, [groupData, selectedGroupId]);
+    data?.length && setListData(data);
+  }, [groupData]);
 
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
@@ -257,6 +258,7 @@ const Services = (props) => {
         isAddOn={isAddOn}
         setIsAddOn={setIsAddOn}
         setGroupData={setGroupData}
+        setSelectedGroupId={setSelectedGroupId}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

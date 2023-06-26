@@ -50,6 +50,7 @@ function ServicesList({
     setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
+
       newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
