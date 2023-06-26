@@ -59,7 +59,6 @@ const Notes = (props) => {
   const account = useAccount(accounts[0] || {});
   const createdBy = account?.name;
   const { clientId, sharingOptions, noteTypes } = props;
-
   useEffect(() => {
     dispatch(fetchSharingOptionsListing());
     dispatch(fetchGetNoteType());
@@ -87,83 +86,115 @@ const Notes = (props) => {
   const [typeId, setTypeId] = useState();
   const [action, setAction] = useState();
   const [loading, setLoading] = useState(false);
+  const [displayCountError, setDisplayCountError] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [characterCount, setCharacterCount] = useState(0);
 
   const { language } = globalReducer;
-
+  const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
 
   const onEditorChange = (e) => {
+    const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
+    const contentLength = cleanedContent.length;
+    setCharacterCount(contentLength);
+    if(contentLength>300){
+      setDisplayCountError(true)
+    }
+    else{
+      setDisplayCountError(false)
+    }
     setEditDescreption(e);
   };
   const onEditorDiscriptionChange = (e) => {
     setAddDescreption(e);
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
-    setcleanEditor(cleanedContent);
+    const contentLength = cleanedContent.length;
+
+    if(contentLength>300){
+      setDisplayCountError(true)
+    }
+    else{
+      setDisplayCountError(false)
+    }
+    // setcleanEditor(cleanedContent);
     setListenEditor(false);
+
+
+    if (contentLength > maxCharacters) {
+      const currentContent = cleanedContent;
+      const truncatedContent = currentContent.slice(0, maxCharacters);
+      setcleanEditor(truncatedContent);
+      setCharacterCount(contentLength);
+    } else {
+      setCharacterCount(contentLength);
+    }
   };
   const onEditSaveHandler = () => {
     const modifiedOn = new Date();
-    const updateNotes = {
-      id: selectedList.id,
-      note: editNoteTitle || selectedList.note,
-      description: editDescreption || selectedList.editDescreption,
-      sharingWith: selectedList.sharingWith,
-      isActive: true,
-      clientId: selectedList.clientId,
-      type: selectedList.type,
-      createdOn: selectedList.createdOn,
-      modifiedOn,
-      modifiedBy: createdBy || ""
-    };
+    if (characterCount <= 300) {
+      const updateNotes = {
+        id: selectedList.id,
+        note: editNoteTitle || selectedList.note,
+        description: editDescreption || selectedList.editDescreption,
+        sharingWith: selectedList.sharingWith,
+        isActive: true,
+        clientId: selectedList.clientId,
+        type: selectedList.type,
+        createdOn: selectedList.createdOn,
+        modifiedOn,
+        modifiedBy: createdBy || ""
+      };
+  
+      const updatedArray = {
+        ...selectedList,
+        modifiedOn,
+        modifiedBy: createdBy || "",
+        note: editNoteTitle || selectedList.note,
+        description: editDescreption || selectedList.description
+      };
+      setSelectedList(updatedArray);
+      editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
+      const notesArray = _.map(allNotes, (noteDetails) => {
+        if (noteDetails.id === selectedList.id) {
+          return {
+            ...noteDetails,
+            modifiedOn,
+            modifiedBy: createdBy || "",
+            note: editNoteTitle || selectedList.note,
+            description: editDescreption || selectedList.description
+          };
+        }
+        return noteDetails;
+      });
+      setTypeId(selectedList.type);
+      setAction("updated");
+      setLoading(true);
+      editNoteTitle.length && editDescreption.length
+        ? dispatch(UpdateNote(updateNotes))
+          .unwrap()
+          .then((resp) => {
+            setLoading(false);
+            setDeletePopupSuccessOpen(true);
+            handleClose();
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            dispatch(fetchAllnotes(clientId));
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
+        : "";
+    }
 
-    const updatedArray = {
-      ...selectedList,
-      modifiedOn,
-      modifiedBy: createdBy || "",
-      note: editNoteTitle || selectedList.note,
-      description: editDescreption || selectedList.description
-    };
-    setSelectedList(updatedArray);
-    editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
-    const notesArray = _.map(allNotes, (noteDetails) => {
-      if (noteDetails.id === selectedList.id) {
-        return {
-          ...noteDetails,
-          modifiedOn,
-          modifiedBy: createdBy || "",
-          note: editNoteTitle || selectedList.note,
-          description: editDescreption || selectedList.description
-        };
-      }
-      return noteDetails;
-    });
-    setTypeId(selectedList.type);
-    setAction("updated");
-    setLoading(true);
-    editNoteTitle.length && editDescreption.length
-      ? dispatch(UpdateNote(updateNotes))
-        .unwrap()
-        .then((resp) => {
-          setLoading(false);
-          setDeletePopupSuccessOpen(true);
-          handleClose();
-          setAllNotes(notesArray);
-          setEditClick(false);
-          setAddNoteTitle("");
-          dispatch(fetchAllnotes(clientId));
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            closeSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        })
-      : "";
   };
 
   const onEditCancleHandler = () => {
@@ -171,36 +202,51 @@ const Notes = (props) => {
   };
   const onAddHandler = () => {
     const createdOn = new Date();
-    const addNotes = {
-      note: addNoteTitle || "",
-      description: addDescreption || "",
-      sharingWith: null,
-      isActive: true,
-      clientId,
-      type: selectedTypeId,
-      createdOn,
-      createdBy
-    };
-    setAddNoteObj(addNotes);
-    setTypeId(selectedTypeId);
-    cleanEditor ? setListenEditor(false) : setListenEditor(true);
-    if(addNoteTitle && cleanEditor){
-      setAction("added");
-    setLoading(true);
-    dispatch(CreateNote(addNotes))
-      .unwrap()
-      .then((resp) => {
-        setLoading(false);
-        setDeletePopupSuccessOpen(true);
-        setAddNoteTitle("");
-        setAddNewClientClick(false);
-        setEditClick(false);
-
-        dispatch(fetchAllnotes(clientId))
+    if (characterCount <= 300) {
+      const addNotes = {
+        note: addNoteTitle || "",
+        description: addDescreption || "",
+        sharingWith: null,
+        isActive: true,
+        clientId,
+        type: selectedTypeId,
+        createdOn,
+        createdBy
+      };
+      setAddNoteObj(addNotes);
+      setTypeId(selectedTypeId);
+      cleanEditor ? setListenEditor(false) : setListenEditor(true);
+      if (addNoteTitle && cleanEditor) {
+        setAction("added");
+        setLoading(true);
+        dispatch(CreateNote(addNotes))
           .unwrap()
           .then((resp) => {
-            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-            setSelectedList(resp.data[0]);
+            setLoading(false);
+            setDeletePopupSuccessOpen(true);
+            setAddNoteTitle("");
+            setAddNewClientClick(false);
+            setEditClick(false);
+
+            dispatch(fetchAllnotes(clientId))
+              .unwrap()
+              .then((resp) => {
+                notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
+                setSelectedList(resp.data[0]);
+              })
+              .catch((err) => {
+                setLoading(false);
+                dispatch(
+                  closeSnackBar({
+                    open: true,
+                    message: err.message,
+                    type: "error"
+                  })
+                );
+              });
+            setSelectedType("");
+            setAddDescreption("");
+            handleDialogSharingDialog();
           })
           .catch((err) => {
             setLoading(false);
@@ -212,22 +258,12 @@ const Notes = (props) => {
               })
             );
           });
-        setSelectedType("");
-        setAddDescreption("");
-        handleDialogSharingDialog();
-      })
-      .catch((err) => {
-        setLoading(false);
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
+        setDisplayCountError(false)
+      }
+    } else {
+      setDisplayCountError(true)
     }
-    
+
   };
 
   const handleDialogSharingDialog = () => {
@@ -425,7 +461,7 @@ const Notes = (props) => {
                       sx={ClientStyles().listButtonStyle}
                     >
                       <Box>
-                        <Box sx={{display:"flex", justifyContent:"space-between"}}>
+                        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                           <Typography
                             sx={ClientStyles().notesListTitle}
                             dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
@@ -504,6 +540,8 @@ const Notes = (props) => {
                     <>
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
+                      <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
+                      <Box  sx={ClientStyles().errorMessage}>{displayCountError ? 'Please enter characters upto 300' : ''}</Box>
                     </>
                   )}
                 />
@@ -544,13 +582,15 @@ const Notes = (props) => {
                     {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
                   </Box>
                   <Box sx={{ marginTop: "16px" }}>
-                    <JEditor
+                    <JoditEditor
                       value={selectedList.description}
                       onChange={(e) => onEditorChange(e)}
                       sx={{ height: "100vh" }}
-                    ></JEditor>
+                    ></JoditEditor>
                   </Box>
-                  <Box> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
+                  <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
+                  <Box sx={ClientStyles().errorMessage}> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
+                  <Box  sx={ClientStyles().errorMessage}>{displayCountError ? 'Please enter characters upto 300' : ''}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
@@ -587,6 +627,11 @@ const Notes = (props) => {
                         ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
                         : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
                     </Box>
+                    <Box sx={ClientStyles().defaultContent}>
+                      {selectedList?.modifiedBy
+                        ? selectedList?.modifiedBy
+                        : selectedList?.createdBy}
+                    </Box>
                   </Box>
 
                   <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
@@ -598,7 +643,7 @@ const Notes = (props) => {
           )}
         </Grid>
       </Grid>
-   
+
       <DeleteNotes
         deletePopupOpen={deletePopupOpen}
         closeDeleteDialog={closeDeleteDialog}
