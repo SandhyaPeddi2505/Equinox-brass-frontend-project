@@ -341,5 +341,6 @@
   "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
   "NO_LOCATION": "No location available",
-  "SEARCH_LOCATION":"Search Location"
+  "SEARCH_LOCATION":"Search Location",
+  "MAX_CHARACTERS":"Please enter characters upto 300"
 }
