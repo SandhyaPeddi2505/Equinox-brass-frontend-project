@@ -112,7 +112,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             aria-label="open drawer"
             edge="end"
             onClick={handleDrawerToggle}
-            sx={{ mr: 1, ml: 1, verticalAlign: "top" }}
+            sx={{ marginRight: "24px", marginLeft: "26px", verticalAlign: "top" }}
           >
             <img src={toolbarMenuIcon}></img>
           </IconButton>
@@ -177,7 +177,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   height: "18px",
                   width: "14px",
                   marginRight: "8px",
-                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
                   verticalAlign: "middle"
                 }}
               />
