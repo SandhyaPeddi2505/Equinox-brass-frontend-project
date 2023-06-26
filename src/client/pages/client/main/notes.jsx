@@ -111,7 +111,7 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
 
-    if(contentLength>300){
+    if(contentLength>maxCharacters){
       setDisplayCountError(true)
     }
     else{
