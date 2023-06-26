@@ -151,6 +151,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           serviceSelection={serviceSelection}
           setServiceSelection={setServiceSelection}
           serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
           getValues={getValues}
           control={control}
           errors={errors}

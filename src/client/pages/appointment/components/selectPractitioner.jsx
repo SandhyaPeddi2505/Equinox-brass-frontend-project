@@ -85,13 +85,6 @@ const SelectPractitioner = ({
     }
   }, [serviceGroupsData]);
 
-  useEffect(() => {
-    if (serviceSelection?.length) {
-      const grouped_data = _.groupBy(serviceSelection, "serviceGroupName");
-      setServiceSelectionGrouped(grouped_data);
-    }
-  }, [serviceSelection]);
-
   const handleServiceGroup = (checked, service, selectedServiceData) => {
     if (checked) {
       setServiceSelection((prev) => [
@@ -163,6 +156,8 @@ const SelectPractitioner = ({
               watch={watch}
               setSelectedGender={setSelectedGender}
               selectedGender={selectedGender}
+              serviceSelectionGrouped={serviceSelectionGrouped}
+              setServiceSelectionGrouped={setServiceSelectionGrouped}
             />
           </Grid>
         </>

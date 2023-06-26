@@ -36,13 +36,13 @@ function PractitionerGroupTabs({
   getValues,
   setSelectedGender,
   selectedGender,
-  serviceSelectionGrouped
+  serviceSelectionGrouped,
+  setServiceSelectionGrouped
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
-  // console.log(serviceSelectionGrouped);
 
   useEffect(() => {
     if (selectedGroupId) {
@@ -55,30 +55,11 @@ function PractitionerGroupTabs({
     setSelectedGroupId(id);
   };
 
-  function pushUniqueObject(arr, obj) {
-    console.log(obj);
-    const isDuplicate = arr.some((item) => {
-      return item.serviceGroup === obj.serviceGroup && item.selectedPractitioner === obj.selectedPractitioner;
-    });
-
-    if (!isDuplicate) {
-      arr.push(obj);
-    }
-
-    console.log(arr);
-    return arr;
-  }
-
   const handleRadioChange = (value) => {
-    const newValues = [];
     setSelectedGender(value);
-    const obj = { serviceGroupName: selectedServiceData.displayName, selectedPractitionerId: parseInt(value) };
-    const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.displayName);
-    console.log(serviceObj, "serviceSelectionGrouped");
-    if (!isEmpty(value)) {
-      pushUniqueObject(newValues, obj);
-    }
-    console.log(newValues);
+    const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.serviceGroupName);
+    serviceObj.practitonerId = parseInt(value);
+    setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
   };
 
   const getRadioOptions = (data, label, field) => {
@@ -153,7 +134,7 @@ function PractitionerGroupTabs({
             serviceGroups?.length &&
             serviceGroups?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
-
+              // only last selected data will show
               return (
                 <Tab
                   onClick={() => {
