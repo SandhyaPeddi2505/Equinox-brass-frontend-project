@@ -331,5 +331,6 @@
   "SERVICE_NOTE": " Si vous préférez ne pas l’utiliser à partir du package, vous pouvez le modifier sous 'Votre sélection",
   "CLICK_HERE": "cliquez ici",
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
-  "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300"
+  "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
+  "NOTE_TYPE":"Type de note"
 }

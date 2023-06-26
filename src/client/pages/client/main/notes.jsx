@@ -11,7 +11,10 @@ import {
   Menu,
   MenuItem,
   TextField,
-  CircularProgress
+  CircularProgress,
+  FormControl,
+  InputLabel,
+  Select
 } from "@mui/material";
 import React, { lazy, useState, useEffect } from "react";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -98,10 +101,10 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
     setCharacterCount(contentLength);
-    if(contentLength>maxCharacters){
+    if (contentLength > maxCharacters) {
       setDisplayCountError(true)
     }
-    else{
+    else {
       setDisplayCountError(false)
     }
     setEditDescreption(e);
@@ -111,13 +114,13 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
 
-    if(contentLength>maxCharacters){
+    if (contentLength > maxCharacters) {
       setDisplayCountError(true)
     }
-    else{
+    else {
       setDisplayCountError(false)
     }
-    // setcleanEditor(cleanedContent);
+    setcleanEditor(cleanedContent);
     setListenEditor(false);
 
 
@@ -130,8 +133,13 @@ const Notes = (props) => {
       setCharacterCount(contentLength);
     }
   };
+
+  const addHandelDropChange = () => {
+
+  }
   const onEditSaveHandler = () => {
     const modifiedOn = new Date();
+
     if (characterCount <= maxCharacters) {
       const updateNotes = {
         id: selectedList.id,
@@ -140,18 +148,19 @@ const Notes = (props) => {
         sharingWith: selectedList.sharingWith,
         isActive: true,
         clientId: selectedList.clientId,
-        type: selectedList.type,
+        type: selectedTypeId?selectedTypeId:selectedList.type,
         createdOn: selectedList.createdOn,
         modifiedOn,
         modifiedBy: createdBy || ""
       };
-  
+
       const updatedArray = {
         ...selectedList,
         modifiedOn,
         modifiedBy: createdBy || "",
         note: editNoteTitle || selectedList.note,
-        description: editDescreption || selectedList.description
+        description: editDescreption || selectedList.description,
+        type: selectedTypeId?selectedTypeId:selectedList.type,
       };
       setSelectedList(updatedArray);
       editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
@@ -162,12 +171,13 @@ const Notes = (props) => {
             modifiedOn,
             modifiedBy: createdBy || "",
             note: editNoteTitle || selectedList.note,
-            description: editDescreption || selectedList.description
+            description: editDescreption || selectedList.description,
+            type: selectedTypeId?selectedTypeId:selectedList.type,
           };
         }
         return noteDetails;
       });
-      setTypeId(selectedList.type);
+      setTypeId( selectedTypeId?selectedTypeId:selectedList.type);
       setAction("updated");
       setLoading(true);
       editNoteTitle.length && editDescreption.length
@@ -180,6 +190,7 @@ const Notes = (props) => {
             setAllNotes(notesArray);
             setEditClick(false);
             setAddNoteTitle("");
+            setSelectedType();
             dispatch(fetchAllnotes(clientId));
           })
           .catch((err) => {
@@ -227,7 +238,7 @@ const Notes = (props) => {
             setAddNoteTitle("");
             setAddNewClientClick(false);
             setEditClick(false);
-
+            setSelectedType()
             dispatch(fetchAllnotes(clientId))
               .unwrap()
               .then((resp) => {
@@ -299,6 +310,7 @@ const Notes = (props) => {
     setTypeId();
     setAction();
   };
+
   const onDeleteDialogYesClick = () => {
     setTypeId(selectedList.type);
     setAction("deleted");
@@ -307,7 +319,6 @@ const Notes = (props) => {
     const updatedDataDelete = _.filter(removeList, ({ id }) => id !== selectedList.id);
 
     setAllNotes(updatedDataDelete);
-
     dispatch(DeleteNote(selectedList.id))
       .unwrap()
       .then((resp) => {
@@ -357,6 +368,9 @@ const Notes = (props) => {
     setAddNewClientClick(true);
     setSelectedType(data.id);
     setNewAnchor(false);
+  };
+  const ChangeSelectedType = (data) => {
+    setSelectedType(data.id);
   };
 
   const showHideFilter = (e) => {
@@ -529,6 +543,31 @@ const Notes = (props) => {
                       )}
                     />
                   </Grid>
+                  <Box>
+                    <FormControl variant="standard" sx={ClientStyles().serviceAvailablityData}>
+                      <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        onChange={addHandelDropChange}
+                        label={locales[language].NOTE_TYPE}
+                        defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                        sx={ClientStyles().serviceAvailablitySelect}
+                      >
+                        {noteTypes &&
+                          noteTypes?.map((option) => (
+                            <MenuItem
+                              key={option.noteTypeName}
+                              value={option.noteTypeName}
+                              sx={ClientStyles().filterListBg}
+                              onClick={() => ChangeSelectedType(option)}
+                            >
+                              <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
                 </Grid>
                 <Controller
                   name="editorContent"
@@ -541,7 +580,7 @@ const Notes = (props) => {
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                       <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
-                      <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
+                      <Box sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                     </>
                   )}
                 />
@@ -580,6 +619,32 @@ const Notes = (props) => {
                   <Box sx={ClientStyles().errorMessage}>
                     {" "}
                     {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
+
+                    <Box>
+                    <FormControl variant="standard" sx={ClientStyles().serviceAvailablityData}>
+                      <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                      <Select
+                        labelId="demo-simple-select-standard-label"
+                        id="demo-simple-select-standard"
+                        onChange={addHandelDropChange}
+                        label={locales[language].NOTE_TYPE}
+                        defaultValue={selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                        sx={ClientStyles().serviceAvailablitySelect}
+                      >
+                        {noteTypes &&
+                          noteTypes?.map((option) => (
+                            <MenuItem
+                              key={option.noteTypeName}
+                              value={option.noteTypeName}
+                              sx={ClientStyles().filterListBg}
+                              onClick={() => ChangeSelectedType(option)}
+                            >
+                              <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                            </MenuItem>
+                          ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
                   </Box>
                   <Box sx={{ marginTop: "16px" }}>
                     <JoditEditor
@@ -590,7 +655,7 @@ const Notes = (props) => {
                   </Box>
                   <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
                   <Box sx={ClientStyles().errorMessage}> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
-                  <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
+                  <Box sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
