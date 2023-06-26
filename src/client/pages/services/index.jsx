@@ -43,6 +43,8 @@ const Services = (props) => {
   const [newRecordDetails, setNewRecordDetails] = useState();
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [groupData, setGroupData] = useState();
+
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
     dispatch(getServiceGroups(groupID))
