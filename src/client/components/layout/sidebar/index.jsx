@@ -31,7 +31,18 @@ import dtLogo from "@assets/images/dt-gradient-logo.png";
 import "./sidebar.scss";
 
 const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) => {
-  const [open, setOpen] = React.useState(true);
+  // On mouse hover text
+  const [isHovering, setIsHovering] = useState(false);
+
+  const handleMouseOver = () => {
+    setIsHovering(true);
+  };
+
+  const handleMouseOut = () => {
+    setIsHovering(false);
+  };
+
+  const [open, setOpen] = React.useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -78,13 +89,13 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         backgroundColor: "transparent"
       },
       justifyContent: "center",
-      paddingTop: "38px",
-      paddingBottom: "38px",
+      paddingTop: "26px",
+      paddingBottom: "44px",
       "&.Mui-selected": {
         backgroundImage: `url(${menuIconsHover[name]})`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "23px",
-        backgroundPosition: "center",
+        backgroundPosition: "center top 18px",
         border: "10px solid",
         borderImageSlice: "1",
         borderWidth: "9px",
@@ -109,12 +120,13 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
       },
       justifyContent: "center",
       paddingTop: "26px",
-      paddingBottom: "26px",
+      paddingBottom: "44px",
       "&.Mui-selected": {
         backgroundImage: `url(${menuIconsHover[name]})`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "23px",
-        backgroundPosition: "center",
+        backgroundPosition: "center top 18px",
+        paddingTop: "12px",
         border: "10px solid",
         borderImageSlice: "1",
         borderWidth: "9px",
@@ -170,6 +182,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                   }}
                 >
                   <ListItemButton
+                    className="myDIV"
                     selected={activeMenu === dt.id}
                     onClick={() => handleNavigate(dt.route, null, dt.id, null)}
                     sx={getStyle(dt.name)}
