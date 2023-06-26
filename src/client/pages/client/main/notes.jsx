@@ -39,6 +39,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
+import { useMsal, useAccount } from '@azure/msal-react';
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -54,7 +55,9 @@ const Notes = (props) => {
 
   const dispatch = useDispatch();
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-  const createdBy = getCachedUser().username;
+  const { accounts } = useMsal();
+  const account = useAccount(accounts[0] || {});
+  const createdBy = account?.name;
   const { clientId, sharingOptions, noteTypes } = props;
 
   useEffect(() => {
@@ -140,15 +143,64 @@ const Notes = (props) => {
     setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
+        .unwrap()
+        .then((resp) => {
+          setLoading(false);
+          setDeletePopupSuccessOpen(true);
+          handleClose();
+          setAllNotes(notesArray);
+          setEditClick(false);
+          setAddNoteTitle("");
+          dispatch(fetchAllnotes(clientId));
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        })
+      : "";
+  };
+
+  const onEditCancleHandler = () => {
+    setEditClick(false);
+  };
+  const onAddHandler = () => {
+    const createdOn = new Date();
+    const addNotes = {
+      note: addNoteTitle || "",
+      description: addDescreption || "",
+      sharingWith: null,
+      isActive: true,
+      clientId,
+      type: selectedTypeId,
+      createdOn,
+      createdBy
+    };
+    setAddNoteObj(addNotes);
+    setTypeId(selectedTypeId);
+    cleanEditor ? setListenEditor(false) : setListenEditor(true);
+    if(addNoteTitle && cleanEditor){
+      setAction("added");
+    setLoading(true);
+    dispatch(CreateNote(addNotes))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        setDeletePopupSuccessOpen(true);
+        setAddNoteTitle("");
+        setAddNewClientClick(false);
+        setEditClick(false);
+
+        dispatch(fetchAllnotes(clientId))
           .unwrap()
           .then((resp) => {
-            setLoading(false);
-            setDeletePopupSuccessOpen(true);
-            handleClose();
-            setAllNotes(notesArray);
-            setEditClick(false);
-            setAddNoteTitle("");
-            dispatch(fetchAllnotes(clientId));
+            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
+            setSelectedList(resp.data[0]);
           })
           .catch((err) => {
             setLoading(false);
@@ -159,28 +211,23 @@ const Notes = (props) => {
                 type: "error"
               })
             );
+          });
+        setSelectedType("");
+        setAddDescreption("");
+        handleDialogSharingDialog();
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
           })
-      : "";
-  };
-
-  const onEditCancleHandler = () => {
-    setEditClick(false);
-  };
-  const onAddHandler = () => {
-    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
-    const addNotes = {
-      note: addNoteTitle || "",
-      description: addDescreption || "",
-      sharingWith: 1,
-      isActive: true,
-      clientId,
-      type: selectedTypeId,
-      createdOn,
-      createdBy
-    };
-    setAddNoteObj(addNotes);
-    addNoteTitle && cleanEditor ? setOptionSharingDialog(true) : setOptionSharingDialog(false);
-    cleanEditor ? setListenEditor(false) : setListenEditor(true);
+        );
+      });
+    }
+    
   };
 
   const handleDialogSharingDialog = () => {
@@ -283,53 +330,6 @@ const Notes = (props) => {
   const onSubmit = (data) => {
     reset();
   };
-  const SaveSharingWith = (data) => {
-    setTypeId(addNotesObj.type);
-    setAction("added");
-    handleDialogSharingDialog();
-    const noteAdding = addNotesObj;
-    noteAdding.sharingWith = data;
-    setAddNoteObj(noteAdding);
-    setLoading(true);
-    dispatch(CreateNote(noteAdding))
-      .unwrap()
-      .then((resp) => {
-        setLoading(false);
-        setDeletePopupSuccessOpen(true);
-        setAddNoteTitle("");
-        setAddNewClientClick(false);
-        setEditClick(false);
-
-        dispatch(fetchAllnotes(clientId))
-          .unwrap()
-          .then((resp) => {
-            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-            setSelectedList(resp.data[0]);
-          })
-          .catch((err) => {
-            setLoading(false);
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          });
-        setSelectedType("");
-        setAddDescreption("");
-        handleDialogSharingDialog();
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  };
 
   const handleClose = () => setAnchor(false);
   const newhandleClose = () => setNewAnchor(false);
@@ -425,25 +425,34 @@ const Notes = (props) => {
                       sx={ClientStyles().listButtonStyle}
                     >
                       <Box>
-                        <Typography
-                          sx={ClientStyles().notesListTitle}
-                          dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
-                        />
+                        <Box sx={{display:"flex", justifyContent:"space-between"}}>
+                          <Typography
+                            sx={ClientStyles().notesListTitle}
+                            dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                          />
+                          {data.type == "1" ? (
+                            <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
+                          ) : (
+                            <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
+                          )}
+                        </Box>
+
                         <Typography sx={ClientStyles().notesTimeDate}>
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                            : moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                          I{" "}
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(TIME_FORMAT.TIME)
-                            : moment(data.createdOn).format(TIME_FORMAT.TIME)}{" "}
+                          {data?.modifiedOn ? <>
+                            Modified Date {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                          </> : <>
+                            Created Date  {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                          </>}
+                        </Typography>
+                        <Typography sx={ClientStyles().notesTimeDate}>
+                          {data?.modifiedBy ? <>
+                            modified By : {data?.modifiedBy}
+                          </> : <>
+                            Created By :  {data?.createdBy}
+                          </>}
                         </Typography>
                       </Box>
-                      {data.type == "1" ? (
-                        <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
-                      ) : (
-                        <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
-                      )}
+
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -541,7 +550,7 @@ const Notes = (props) => {
                       sx={{ height: "100vh" }}
                     ></JEditor>
                   </Box>
-                  <Box> {editDescreption.length ? "" : locales[language].NOTE_DESC}</Box>
+                  <Box> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
@@ -566,11 +575,6 @@ const Notes = (props) => {
                       src={EditAction}
                       onClick={() => onEditHandler(selectedList)}
                     />
-                    <img
-                      style={{ cursor: "pointer" }}
-                      src={DeleteAction}
-                      onClick={() => onDeleteHandler(selectedList)}
-                    />
                   </Box>
                   <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
@@ -594,12 +598,7 @@ const Notes = (props) => {
           )}
         </Grid>
       </Grid>
-      <AddNotes
-        isOpen={optionSharingDialog}
-        onClose={handleDialogSharingDialog}
-        sharingOptions={sharingOptions}
-        SaveSharingWith={SaveSharingWith}
-      />
+   
       <DeleteNotes
         deletePopupOpen={deletePopupOpen}
         closeDeleteDialog={closeDeleteDialog}
