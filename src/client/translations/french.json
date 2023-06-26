@@ -320,10 +320,14 @@
   "SELECT_LOCATION_TO_CONTINUE": "Veuillez sélectionner l'emplacement pour continuer",
   "SERVICE_FROM_PACKAGE": "Service à partir du forfait",
   "USED_FROM": "Utilisé à partir de",
+  "ADD_NEW_CUSTOMER":"Ajouter un nouveau client",
+  "NO_LOCATION":"Aucun emplacement disponible",
+  "NON_BINARY":"Non binaire",
   "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
-  "NO_LOCATION": "Aucun emplacement disponible",
   "SEARCH_LOCATION": "Emplacement de recherche",
   "SERVICE_PACKAGE": "Forfait de services",
   "REGULAR_SERVICE": "Utilisez plutôt le service régulier"
+  "SEARCH_LOCATION":"Emplacement de recherche",
+  "MAX_CHARACTERS":"Veuillez entrer des caractères jusqu'à 300"
 }

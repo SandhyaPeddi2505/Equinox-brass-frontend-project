@@ -337,10 +337,14 @@
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
+  "ADD_NEW_CUSTOMER":"Add New Customer",
+  "NO_LOCATION":"No location available",
+  "NON_BINARY":"Non Binary",
   "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
-  "NO_LOCATION": "No location available",
   "SEARCH_LOCATION": "Search Location",
   "SERVICE_PACKAGE": "Service Package",
   "REGULAR_SERVICE": "Use regular service instead"
+  "SEARCH_LOCATION":"Search Location",
+  "MAX_CHARACTERS":"Please enter characters upto 300"
 }
