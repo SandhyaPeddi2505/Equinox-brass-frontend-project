@@ -324,5 +324,6 @@
   "NO_LOCATION":"Aucun emplacement disponible",
   "NON_BINARY":"Non binaire",
   "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
-  "SEARCH_LOCATION":"Emplacement de recherche"
+  "SEARCH_LOCATION":"Emplacement de recherche",
+  "MAX_CHARACTERS":"Veuillez entrer des caractères jusqu'à 300"
 }

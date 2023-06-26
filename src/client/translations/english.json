@@ -342,5 +342,6 @@
   "NO_LOCATION":"No location available",
   "NON_BINARY":"Non Binary",
   "AGE_VALIDATION": "Minimum age requirement is 18 years",
-  "SEARCH_LOCATION":"Search Location"
+  "SEARCH_LOCATION":"Search Location",
+  "MAX_CHARACTERS":"Please enter characters upto 300"
 }
