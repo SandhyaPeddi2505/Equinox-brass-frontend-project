@@ -5,6 +5,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getGroupIconURL } from "@utils/appointment";
+import ServicePackageChip from "./servicePackageChip";
 
 function ServiceSelection({
   handleServiceGroup,
@@ -14,7 +15,7 @@ function ServiceSelection({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  console.log({ servicePackageSelection });
   return (
     <Grid item lg={4} md={4}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
@@ -37,7 +38,7 @@ function ServiceSelection({
                       key={key}
                       label={service?.serviceName}
                       sx={AppointmentStyles().selectedServiceDesc}
-                      onDelete={() => handleServiceGroup(false, service)}
+                      onDelete={(event) => handleServiceGroup(event, service)}
                     />
                   );
                 })}
@@ -49,14 +50,13 @@ function ServiceSelection({
         <>
           <Divider />
           <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
-            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_FROM_PACKAGE}
+            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_PACKAGE}
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
               return (
-                <Chip
-                  label={servicePackage.serviceName}
-                  sx={AppointmentStyles().selectedServiceDesc}
+                <ServicePackageChip
+                  details={servicePackage}
                   onDelete={() => handleServicePackage(false, servicePackage)}
                 />
               );

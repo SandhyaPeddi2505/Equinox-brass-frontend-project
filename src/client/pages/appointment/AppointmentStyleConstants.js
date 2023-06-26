@@ -371,6 +371,39 @@ const AppointmentStyles = () => {
     display: "flex",
     margin: "20px auto"
   };
+  const servicePackageChip = {
+    backgroundColor: "#00000014",
+    padding: "10px",
+    margin: "20px 0 20px 18px",
+    display: "flex",
+    borderRadius: "8px",
+    justifyContent: "space-between"
+  };
+  const servicePackageChipHeader = {
+    fontSize: "15px",
+    fontWeight: 600
+  };
+  const servicePackageChipSubHeader = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "14px",
+    paddingTop: "3px"
+  };
+  const servicePackageChipDelete = {
+    backgroundColor: "rgba(0, 0, 0, 0.26)",
+    color: "#fff",
+    borderRadius: "40px",
+    width: "0.7em",
+    height: "0.7em",
+    padding: "2px",
+    "&:hover": { bgcolor: "rgba(0, 0, 0, 0.4)", cursor: "pointer" }
+  };
+  const servicePackageChipLink = {
+    color: (theme) => theme.palette.error.main,
+    marginTop: "12px",
+    textDecoration: "underline",
+    fontSize: "13px",
+    "&:hover": { cursor: "pointer" }
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -447,7 +480,12 @@ const AppointmentStyles = () => {
     selectedServiceDesc,
     activeServicePackageButton,
     selectedServiceIcon,
-    appointmentLoader
+    appointmentLoader,
+    servicePackageChip,
+    servicePackageChipHeader,
+    servicePackageChipSubHeader,
+    servicePackageChipDelete,
+    servicePackageChipLink
   };
 };
 export default AppointmentStyles;

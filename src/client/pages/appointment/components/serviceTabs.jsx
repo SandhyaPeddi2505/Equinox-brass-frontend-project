@@ -6,6 +6,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
+import ServicesTreeView from "./servicesTreeView";
 
 function ServiceGroupTabs({
   searchParam,
@@ -13,7 +14,11 @@ function ServiceGroupTabs({
   selectedGroupId,
   setSelectedGroupId,
   serviceSelection,
-  handleServiceGroup
+  handleServiceGroup,
+  serviceGroupName,
+  servicesData,
+  expanded,
+  setExpanded
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -90,45 +95,15 @@ function ServiceGroupTabs({
       {selectedServiceData && (
         <>
           <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceData.name}</Typography>
-          <FormControl>
-            {selectedServiceData?.services?.length
-              ? selectedServiceData?.services.map((service) => {
-                  if (searchParam ? service.serviceName.includes(searchParam) : true) {
-                    return (
-                      <Box sx={{ display: "flex" }} key={service.serviceId}>
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              id={service.serviceGroupId}
-                              name={service.serviceName}
-                              checked={
-                                serviceSelection?.length &&
-                                Boolean(serviceSelection.find((e) => e.serviceId === service.serviceId)?.serviceId)
-                              }
-                              sx={AppointmentStyles().checkBoxStyle}
-                            />
-                          }
-                          name={service.serviceName}
-                          label={service.serviceName}
-                          sx={AppointmentStyles().checkBoxLabel}
-                          onChange={(e) => handleServiceGroup(e.target.checked, service, selectedServiceData)}
-                        />
-                        {/* <Tooltip
-                                    title="This service is part of one of your packages!"
-                                    arrow
-                                    placement="right"
-                                    size="lg"
-                                    variant="outline"
-                                    color=""
-                                >
-                                    <img src={ServiceToolTipIcon} />
-                                </Tooltip> */}
-                      </Box>
-                    );
-                  }
-                })
-              : "No services found"}
-          </FormControl>
+          <ServicesTreeView
+            serviceSelection={serviceSelection}
+            handleServiceGroup={handleServiceGroup}
+            treeData={servicesData}
+            expanded={expanded}
+            setExpanded={setExpanded}
+            selectedGroupId={selectedGroupId}
+            serviceGroupName={serviceGroupName}
+          />
         </>
       )}
     </>
