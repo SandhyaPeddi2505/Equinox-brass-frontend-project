@@ -172,7 +172,7 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location",
+    locationType: "Default Location"
   },
   bookingReportConstants: {
     all: "All",
