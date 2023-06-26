@@ -43,8 +43,6 @@ const Services = (props) => {
   const [newRecordDetails, setNewRecordDetails] = useState();
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [groupData, setGroupData] = useState([]);
-
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
     dispatch(getServiceGroups(groupID))
@@ -152,11 +150,11 @@ const Services = (props) => {
   }, [serviceCurrentState]);
 
   const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
-    let listDt;
-    listDt =
+    const listDt =
       serviceGroup &&
       serviceGroup?.data?.length &&
       serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
     setListData(listDt);
     return listDt;
   };

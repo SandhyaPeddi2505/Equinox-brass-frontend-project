@@ -1,7 +1,6 @@
 {
   "PREFIX": "Prefix",
   "FIRST_NAME": "First Name",
-
   "LAST_NAME": "Last Name",
   "DOB": "Date of Birth",
   "BIRTH_DATE": "Birth Date",
@@ -45,7 +44,7 @@
   "ATLEAST_ONE_SERVICE": "Select Atleast One Service",
   "ATLEAST_ONE_PERMISSION": "Select Atleast One Permission",
   "TO_CREATE_ATLEAST_ONE_PERMISSION": "To create a new role please select at least one permission",
-  "CREATE_ADD_ONS_FOR":"Create Add ons for",
+  "CREATE_ADD_ONS_FOR": "Create Add ons for",
   "DELETE_RECORD": "Do you want to delete this record?",
   "DELETE_THIS": "Do you want to delete this",
   "LOCATION": "Location",
@@ -197,7 +196,7 @@
   "MEMBERSHIP_AGREEMENT": "Membership Agreement",
   "ACCESS": "Access",
   "MEMBERSHIP_DATA": "Membership Data",
-  "MASTER_THERAPIST_110MIN_PACKAGE_OF":"Master Therapist 110min Package of",
+  "MASTER_THERAPIST_110MIN_PACKAGE_OF": "Master Therapist 110min Package of",
   "PERSONAL_DETAILS": "Personal Details",
   "ADD_PREF": "Add Preference",
   "PRACTITIONER_PREFS": "Practitioner Preferences",
@@ -338,8 +337,16 @@
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
-  "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
   "NO_LOCATION": "No location available",
-  "SEARCH_LOCATION":"Search Location"
+  "NON_BINARY": "Non Binary",
+  "AGE_VALIDATION": "Minimum age requirement is 18 years",
+  "SEARCH_LOCATION": "Search Location",
+  "SERVICE_PACKAGE": "Service Package",
+  "REGULAR_SERVICE": "Use regular service instead",
+  "PART_OF_PACKAGE": "This service is part of one of your packages!",
+  "SERVICE_NOTE": " If you prefer not to use it from the package, you can change it under 'Your selection",
+  "CLICK_HERE": "click here",
+  "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
+  "MAX_CHARACTERS": "Please enter characters upto 300"
 }
