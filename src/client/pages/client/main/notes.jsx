@@ -98,7 +98,7 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
     setCharacterCount(contentLength);
-    if(contentLength>300){
+    if(contentLength>maxCharacters){
       setDisplayCountError(true)
     }
     else{
@@ -132,7 +132,7 @@ const Notes = (props) => {
   };
   const onEditSaveHandler = () => {
     const modifiedOn = new Date();
-    if (characterCount <= 300) {
+    if (characterCount <= maxCharacters) {
       const updateNotes = {
         id: selectedList.id,
         note: editNoteTitle || selectedList.note,
@@ -202,7 +202,7 @@ const Notes = (props) => {
   };
   const onAddHandler = () => {
     const createdOn = new Date();
-    if (characterCount <= 300) {
+    if (characterCount <= maxCharacters) {
       const addNotes = {
         note: addNoteTitle || "",
         description: addDescreption || "",
