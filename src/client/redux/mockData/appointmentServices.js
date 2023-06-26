@@ -9,6 +9,7 @@ export const services = {
       serviceGroupName: "Body treatments",
       serviceId: 2,
       parent: 48,
+      isAvailableInServicePackage: true,
       serviceName: "waxing",
       displayName: "string",
       eventServiceType: "string",

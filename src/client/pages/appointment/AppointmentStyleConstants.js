@@ -404,6 +404,29 @@ const AppointmentStyles = () => {
     fontSize: "13px",
     "&:hover": { cursor: "pointer" }
   };
+  const serviceNoteText = {
+    color: (theme) => theme.palette.secondary.grey,
+    display: "flex",
+    alignItems: "flexStart",
+    fontSize: "15px",
+    fontStyle: "italic"
+  };
+  const serviceNoteToolTip = {
+    width: "35px",
+    marginRight: "5px"
+  };
+  const serviceToolTipIcon = {
+    marginLeft: "5px",
+    width: "15px"
+  };
+  const tooltipLink = {
+    fontSize: "14px",
+    color: (theme) => theme.palette.button.active,
+    textDecoration: "underline",
+    cursor: "pointer",
+    padding: "0 5px"
+  };
+
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -485,7 +508,11 @@ const AppointmentStyles = () => {
     servicePackageChipHeader,
     servicePackageChipSubHeader,
     servicePackageChipDelete,
-    servicePackageChipLink
+    servicePackageChipLink,
+    serviceNoteText,
+    serviceToolTipIcon,
+    serviceNoteToolTip,
+    tooltipLink
   };
 };
 export default AppointmentStyles;

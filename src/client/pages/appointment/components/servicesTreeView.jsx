@@ -1,20 +1,17 @@
 import React from "react";
 import { TreeItem, TreeView } from "@mui/lab";
 import { ChevronRight, ExpandMore } from "@mui/icons-material";
-import { Checkbox } from "@mui/material";
+import { Checkbox, Tooltip } from "@mui/material";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CustomTooltip from "./tootlTip";
 
-function ServicesTreeView({
-  expanded,
-  serviceSelection,
-  handleServiceGroup,
-  treeData,
-  setExpanded,
-  selectedGroupId,
-  serviceGroupName
-}) {
-  const handleExpandClick = (event, serviceId) => {
-    // prevent the click event from propagating to the checkbox
-    // event.stopPropagation();
+function ServicesTreeView({ expanded, serviceSelection, handleServiceGroup, treeData, setExpanded, serviceGroupName }) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
       setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
     } else {
@@ -25,7 +22,7 @@ function ServicesTreeView({
     <TreeItem
       key={nodes.serviceId}
       nodeId={nodes.serviceId}
-      onClick={(e) => handleExpandClick(e, nodes.serviceId)}
+      onClick={() => handleExpandClick(nodes.serviceId)}
       label={
         <>
           <Checkbox
@@ -43,7 +40,18 @@ function ServicesTreeView({
               });
             }}
           />
-          {nodes.serviceName}
+          {nodes.serviceName}{" "}
+          {nodes.isAvailableInServicePackage && (
+            <CustomTooltip
+              title={locales[language].PART_OF_PACKAGE}
+              placement="right"
+              size="lg"
+              variant="outline"
+              color=""
+            >
+              <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+            </CustomTooltip>
+          )}
         </>
       }
     >

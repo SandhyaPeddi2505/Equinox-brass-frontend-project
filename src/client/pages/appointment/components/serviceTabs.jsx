@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Checkbox, FormControl, FormControlLabel, Tab, Tabs, Tooltip, Typography } from "@mui/material";
+import { Box, Tab, Tabs, Tooltip, Typography } from "@mui/material";
 import { tabsClasses } from "@mui/material/Tabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
@@ -7,9 +7,9 @@ import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 
 function ServiceGroupTabs({
-  searchParam,
   serviceGroups,
   selectedGroupId,
   setSelectedGroupId,
@@ -106,6 +106,11 @@ function ServiceGroupTabs({
           />
         </>
       )}
+      <Box sx={AppointmentStyles().serviceNoteText}>
+        {" "}
+        <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
+        {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
+      </Box>{" "}
     </>
   );
 }
