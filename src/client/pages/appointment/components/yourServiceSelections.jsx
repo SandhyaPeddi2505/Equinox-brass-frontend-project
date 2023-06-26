@@ -17,7 +17,7 @@ function ServiceSelection({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  console.log({ servicePackageSelection });
+
   return (
     <Grid item lg={4} md={4}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>

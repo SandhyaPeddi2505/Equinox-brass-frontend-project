@@ -11,6 +11,7 @@ import CustomTooltip from "./tootlTip";
 function ServicesTreeView({ expanded, serviceSelection, handleServiceGroup, treeData, setExpanded, serviceGroupName }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
   const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
       setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
