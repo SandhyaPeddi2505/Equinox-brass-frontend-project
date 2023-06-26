@@ -147,7 +147,8 @@ const ServiceStyles = () => {
     bgcolor: (theme) => theme.palette.button.contrastText,
     color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px",
-    width: "220px"
+    width: "220px",
+    padding: "6px 0"
   };
   const serviceAvailablityData = {
     m: 1,

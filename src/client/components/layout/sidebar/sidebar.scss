@@ -23,7 +23,7 @@
           padding-left: 60px;
           border-left: 3px solid transparent;
           &.Mui-selected {
-            background-color: rgba($white, 0.15);
+            background-color: #fff;
             border-left: 3px solid $white;
           }
         }
@@ -31,6 +31,21 @@
     }
   }
 }
+// .MuiListItem-root {
+//   .MuiListItemButton-root {
+//     &.Mui-selected {
+//       border: 10px solid;
+//       border-image-slice: 1;
+//       border-width: 9px;
+//       border-right: 0;
+//       border-top: 0;
+//       border-bottom: 0;
+//       border-image-source: linear-gradient(38.76deg, #24c6dc 8.07%, #7537c5 92.72%);
+//       background-color: #fff;
+//     }
+//   }
+// }
+
 .MuiTabPanel-root {
   padding-left: 0 !important;
   padding-right: 0 !important;

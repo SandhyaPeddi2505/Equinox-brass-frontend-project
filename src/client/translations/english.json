@@ -337,14 +337,16 @@
   "SELECT_TO_CONTINUE": "Please select service to continue.",
   "SERVICE_FROM_PACKAGE": "Service from Package",
   "USED_FROM": "Used from",
-  "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
   "NO_LOCATION": "No location available",
+  "NON_BINARY": "Non Binary",
+  "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "SEARCH_LOCATION": "Search Location",
   "SERVICE_PACKAGE": "Service Package",
   "REGULAR_SERVICE": "Use regular service instead",
   "PART_OF_PACKAGE": "This service is part of one of your packages!",
   "SERVICE_NOTE": " If you prefer not to use it from the package, you can change it under 'Your selection",
   "CLICK_HERE": "click here",
-  "USE_FROM_SERVICE_PACKAGE": "to use this service from package."
+  "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
+  "MAX_CHARACTERS": "Please enter characters upto 300"
 }
