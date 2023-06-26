@@ -87,9 +87,12 @@ function ServicesList({
             return (
               <ListItem
                 sx={
-                  newlyAddedServiceId === service?.serviceId ||
-                  selectedService?.serviceId === service.serviceId ||
-                  (selectedService?.serviceId === undefined && index === 0)
+                  newlyAddedServiceId > 0
+                    ? newlyAddedServiceId === service.serviceId
+                      ? ServiceStyles().selectedServiceListItemButton
+                      : ServiceStyles().serviceListItem
+                    : selectedService?.serviceId === service.serviceId ||
+                      (selectedService?.serviceId === undefined && index === 0)
                     ? ServiceStyles().selectedServiceListItemButton
                     : ServiceStyles().serviceListItem
                 }
@@ -98,7 +101,7 @@ function ServicesList({
               >
                 <ListItemButton
                   onClick={() => {
-                    setNewlyAddedServiceId(0);
+                    newlyAddedServiceId && setNewlyAddedServiceId(0);
                     setSelectedService(service);
                   }}
                   disablePadding
