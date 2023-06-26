@@ -78,7 +78,7 @@ const AddNewServiceDialog = ({
     setValue("complementoryEventTypeIds", selectedComplList);
   }, [selectedComplList.length]);
 
-  const demo = () => {
+  const serviceGroups = () => {
     dispatch(getServiceGroups()).then((resp) => {
       setGroupData(resp?.payload?.data);
     });
@@ -166,8 +166,7 @@ const AddNewServiceDialog = ({
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
-        // dispatch(getServiceGroups());
-        demo();
+        serviceGroups();
         reset();
         setLoading(false);
         setRefreshParent(true);
