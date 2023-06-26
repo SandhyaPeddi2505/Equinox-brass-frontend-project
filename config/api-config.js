@@ -312,11 +312,11 @@ export const MASTER = {
 export const CLIENTLISTDETAILS = {
   fetchClientList: (paginationData) => {
     if (paginationData)
-      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`; // Search
+      return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`; // Search
     else return `${API_BASE_ENDPOINT}client-manager-service/client-service/`; // initial loading it call
   },
   fetchPageClientList: (paginationData) => {
-    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.currentPage}/${paginationData.pageSize}`;
+    return `${API_BASE_ENDPOINT}client-manager-service/client-service/find/${paginationData.searchData}/${paginationData.page}/${paginationData.pageSize}`;
   }
 };
 

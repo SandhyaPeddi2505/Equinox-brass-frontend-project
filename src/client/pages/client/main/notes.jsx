@@ -10,7 +10,8 @@ import {
   Chip,
   Menu,
   MenuItem,
-  TextField
+  TextField,
+  CircularProgress
 } from "@mui/material";
 import React, { lazy, useState, useEffect } from "react";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -38,6 +39,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
+import { useMsal, useAccount } from '@azure/msal-react';
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -53,7 +55,9 @@ const Notes = (props) => {
 
   const dispatch = useDispatch();
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-  const createdBy = getCachedUser().username;
+  const { accounts } = useMsal();
+  const account = useAccount(accounts[0] || {});
+  const createdBy = account?.name;
   const { clientId, sharingOptions, noteTypes } = props;
 
   useEffect(() => {
@@ -82,6 +86,7 @@ const Notes = (props) => {
   const [cleanEditor, setcleanEditor] = useState();
   const [typeId, setTypeId] = useState();
   const [action, setAction] = useState();
+  const [loading, setLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
 
   const { language } = globalReducer;
@@ -135,26 +140,29 @@ const Notes = (props) => {
     });
     setTypeId(selectedList.type);
     setAction("updated");
+    setLoading(true);
     editNoteTitle.length && editDescreption.length
       ? dispatch(UpdateNote(updateNotes))
-          .unwrap()
-          .then((resp) => {
-            setDeletePopupSuccessOpen(true);
-            handleClose();
-            setAllNotes(notesArray);
-            setEditClick(false);
-            setAddNoteTitle("");
-            dispatch(fetchAllnotes(clientId));
-          })
-          .catch((err) => {
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          })
+        .unwrap()
+        .then((resp) => {
+          setLoading(false);
+          setDeletePopupSuccessOpen(true);
+          handleClose();
+          setAllNotes(notesArray);
+          setEditClick(false);
+          setAddNoteTitle("");
+          dispatch(fetchAllnotes(clientId));
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            closeSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        })
       : "";
   };
 
@@ -162,11 +170,11 @@ const Notes = (props) => {
     setEditClick(false);
   };
   const onAddHandler = () => {
-    const createdOn = moment().format(DATE_CONFIG.DATE_TIME_FORMAT);
+    const createdOn = new Date();
     const addNotes = {
       note: addNoteTitle || "",
       description: addDescreption || "",
-      sharingWith: 1,
+      sharingWith: null,
       isActive: true,
       clientId,
       type: selectedTypeId,
@@ -174,8 +182,52 @@ const Notes = (props) => {
       createdBy
     };
     setAddNoteObj(addNotes);
-    addNoteTitle && cleanEditor ? setOptionSharingDialog(true) : setOptionSharingDialog(false);
+    setTypeId(selectedTypeId);
     cleanEditor ? setListenEditor(false) : setListenEditor(true);
+    if(addNoteTitle && cleanEditor){
+      setAction("added");
+    setLoading(true);
+    dispatch(CreateNote(addNotes))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        setDeletePopupSuccessOpen(true);
+        setAddNoteTitle("");
+        setAddNewClientClick(false);
+        setEditClick(false);
+
+        dispatch(fetchAllnotes(clientId))
+          .unwrap()
+          .then((resp) => {
+            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
+            setSelectedList(resp.data[0]);
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+        setSelectedType("");
+        setAddDescreption("");
+        handleDialogSharingDialog();
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          closeSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    }
+    
   };
 
   const handleDialogSharingDialog = () => {
@@ -278,51 +330,6 @@ const Notes = (props) => {
   const onSubmit = (data) => {
     reset();
   };
-  const SaveSharingWith = (data) => {
-    setTypeId(addNotesObj.type);
-    setAction("added");
-    handleDialogSharingDialog();
-    const noteAdding = addNotesObj;
-    noteAdding.sharingWith = data;
-    setAddNoteObj(noteAdding);
-
-    dispatch(CreateNote(noteAdding))
-      .unwrap()
-      .then((resp) => {
-        setDeletePopupSuccessOpen(true);
-        setAddNoteTitle("");
-        setAddNewClientClick(false);
-        setEditClick(false);
-
-        dispatch(fetchAllnotes(clientId))
-          .unwrap()
-          .then((resp) => {
-            notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-            setSelectedList(resp.data[0]);
-          })
-          .catch((err) => {
-            dispatch(
-              closeSnackBar({
-                open: true,
-                message: err.message,
-                type: "error"
-              })
-            );
-          });
-        setSelectedType("");
-        setAddDescreption("");
-        handleDialogSharingDialog();
-      })
-      .catch((err) => {
-        dispatch(
-          closeSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  };
 
   const handleClose = () => setAnchor(false);
   const newhandleClose = () => setNewAnchor(false);
@@ -400,7 +407,7 @@ const Notes = (props) => {
         </Menu>
       </Box>
       <Grid container spacing={2} sx={{ marginTop: "12px" }}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           {notesList?.length ? (
             <Paper variant="outlined" sx={ClientStyles().notesPaper}>
               {allNotes?.map((data) => (
@@ -418,25 +425,34 @@ const Notes = (props) => {
                       sx={ClientStyles().listButtonStyle}
                     >
                       <Box>
-                        <Typography
-                          sx={ClientStyles().notesListTitle}
-                          dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
-                        />
+                        <Box sx={{display:"flex", justifyContent:"space-between"}}>
+                          <Typography
+                            sx={ClientStyles().notesListTitle}
+                            dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                          />
+                          {data.type == "1" ? (
+                            <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
+                          ) : (
+                            <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
+                          )}
+                        </Box>
+
                         <Typography sx={ClientStyles().notesTimeDate}>
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                            : moment(data.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                          I{" "}
-                          {data?.modifiedOn
-                            ? moment(data.modifiedOn).format(TIME_FORMAT.TIME)
-                            : moment(data.createdOn).format(TIME_FORMAT.TIME)}{" "}
+                          {data?.modifiedOn ? <>
+                            Modified Date {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                          </> : <>
+                            Created Date  {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                          </>}
+                        </Typography>
+                        <Typography sx={ClientStyles().notesTimeDate}>
+                          {data?.modifiedBy ? <>
+                            modified By : {data?.modifiedBy}
+                          </> : <>
+                            Created By :  {data?.createdBy}
+                          </>}
                         </Typography>
                       </Box>
-                      {data.type == "1" ? (
-                        <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
-                      ) : (
-                        <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
-                      )}
+
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -446,12 +462,12 @@ const Notes = (props) => {
             ""
           )}
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container>
-                  <Grid item lg={12}>
+                  <Grid item lg={12} md={12}>
                     <Controller
                       name="note"
                       control={control}
@@ -496,7 +512,14 @@ const Notes = (props) => {
                     Cancel
                   </Button>
                   <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                    Save
+                    {loading ? (
+                      <>
+                        {"Save  "}
+                        <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                      </>
+                    ) : (
+                      "Save"
+                    )}
                   </Button>
                 </Box>
               </form>
@@ -527,13 +550,20 @@ const Notes = (props) => {
                       sx={{ height: "100vh" }}
                     ></JEditor>
                   </Box>
-                  <Box> {editDescreption.length ? "" : locales[language].NOTE_DESC}</Box>
+                  <Box> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
                     </Button>
                     <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
-                      Save
+                      {loading ? (
+                        <>
+                          {"Save  "}
+                          <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                        </>
+                      ) : (
+                        "Save"
+                      )}
                     </Button>
                   </Box>
                 </>
@@ -544,11 +574,6 @@ const Notes = (props) => {
                       style={{ marginRight: "14px", cursor: "pointer" }}
                       src={EditAction}
                       onClick={() => onEditHandler(selectedList)}
-                    />
-                    <img
-                      style={{ cursor: "pointer" }}
-                      src={DeleteAction}
-                      onClick={() => onDeleteHandler(selectedList)}
                     />
                   </Box>
                   <Box sx={ClientStyles().mainContent}>
@@ -573,12 +598,7 @@ const Notes = (props) => {
           )}
         </Grid>
       </Grid>
-      <AddNotes
-        isOpen={optionSharingDialog}
-        onClose={handleDialogSharingDialog}
-        sharingOptions={sharingOptions}
-        SaveSharingWith={SaveSharingWith}
-      />
+   
       <DeleteNotes
         deletePopupOpen={deletePopupOpen}
         closeDeleteDialog={closeDeleteDialog}

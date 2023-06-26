@@ -45,7 +45,7 @@ const AppointmentDetails = (props) => {
   return (
     <>
       <Grid container spacing={4}>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -98,7 +98,7 @@ const AppointmentDetails = (props) => {
                   <Typography sx={CalendarStyles().notesListTitle}>BODY SCRUB</Typography>
 
                   <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Add - Ons
@@ -108,7 +108,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Total Duration
@@ -118,7 +118,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Add -On Duration
@@ -128,7 +128,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Practitioner
@@ -138,7 +138,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Service Location
@@ -148,7 +148,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                           <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
@@ -170,7 +170,7 @@ const AppointmentDetails = (props) => {
                   {/* <ProfileDetails /> */}
                   <Typography sx={CalendarStyles().notesListTitle}>Personal Details</Typography>
                   <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           {locales[language].DEFAULT_LOCATION}
@@ -180,7 +180,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Phone
@@ -190,7 +190,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Alternate Phone No.
@@ -200,7 +200,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "16px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Alternate Email
@@ -210,7 +210,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Email
@@ -220,7 +220,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           Birthdate
@@ -230,7 +230,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={4}>
+                    <Grid item lg={4} md={4}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           {locales[language].GENDER}
@@ -240,7 +240,7 @@ const AppointmentDetails = (props) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item lg={8}>
+                    <Grid item lg={8} md={8}>
                       <Box sx={{ marginTop: "14px" }}>
                         <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                           {locales[language].PERSONAL_ADDRESS}
@@ -261,7 +261,7 @@ const AppointmentDetails = (props) => {
             </Box>
           </Paper>
         </Grid>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
             <Typography sx={CalendarStyles().paymentSummaryText}>PAYMENT SUMMARY</Typography>
             <Typography sx={CalendarStyles().collapseTableBody}>
@@ -269,13 +269,13 @@ const AppointmentDetails = (props) => {
             </Typography>
             <Divider sx={{ mt: 2, mb: 2 }}></Divider>
             <Grid container spacing={2}>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseBold}>BODY SCRUB</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().tableBody}>$38.00</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "start" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "start" }}>
                 <Typography sx={CalendarStyles().collapseTableBody}>
                   Calendula Deep Cleansing Foaming Face Wash
                 </Typography>
@@ -283,41 +283,41 @@ const AppointmentDetails = (props) => {
             </Grid>
             <Divider sx={{ mt: 2, mb: 2 }}></Divider>
             <Grid container spacing={2}>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>
                   {locales[language].EXTRA_DISCOUNT}
                 </Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().tableBody}>-$5.00</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().tableBody}>$40 (15%)</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>Sub Total</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().tableBody}>$73.00</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().tableBody}>$76.00</Typography>
               </Grid>
-              <Grid item lg={12} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                 <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>
                   {locales[language].GRAND_TOTAL}
                 </Typography>
               </Grid>
-              <Grid item lg={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
+              <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>$76.00</Typography>
               </Grid>
             </Grid>

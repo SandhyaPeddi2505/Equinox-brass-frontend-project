@@ -1,3 +1,5 @@
+import "../../practitioner/index.scss";
+
 import {
   Avatar,
   Box,
@@ -21,20 +23,19 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
+import Backdrop from "@components/loader";
 import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
 import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
 import InputAdornment from "@mui/material/InputAdornment";
 import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+import { emitter } from "@utils/emitter";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-import "../../practitioner/index.scss";
-import Backdrop from "@components/loader";
 
-import { emitter } from "@utils/emitter";
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
 const TabPanel = (props) => {
@@ -182,7 +183,7 @@ const PractitionerEdit = () => {
   return !isLoading ? (
     <>
       <Grid container spacing={4}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Box
             sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
             onClick={openEmployeeDetails}
@@ -291,15 +292,15 @@ const PractitionerEdit = () => {
             </List>
           </Paper>
         </Grid>
-        <Grid item lg={8}>
+        <Grid item lg={8} md={8}>
           {!employeeDetails ? (
             <Paper
               variant="outlined"
               sx={{
                 padding: "24px",
-                paddingBottom: "100px",
-                height: "120%",
+                height: "100%",
                 maxHeight: "100vh",
+                overflow: "auto",
                 backgroundColor: (theme) => theme.palette.primary.contrastText,
                 border: "1px solid",
                 borderColor: (theme) => theme.palette.secondary.lightGrey,

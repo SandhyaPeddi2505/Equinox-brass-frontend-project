@@ -37,7 +37,7 @@ const SelectDateTime = ({
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>Select Time</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>Please select time & date to continue</Typography>
         <Grid container spacing={2}>
-          <Grid item lg={8}>
+          <Grid item lg={8} md={8}>
             <Divider sx={AppointmentStyles().dividerText}>
               <Chip
                 sx={{
@@ -62,16 +62,16 @@ const SelectDateTime = ({
               Available time slots for your selected provider - Allay
             </Typography>
             <Grid container spacing={2} mb={2}>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>10:00 AM - 11:00 PM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:00 PM - 02:00 PM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>02:30 PM - 03:30 PM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>02:30 PM - 03:30 PM</Button>
               </Grid>
             </Grid>
@@ -80,27 +80,27 @@ const SelectDateTime = ({
             </Divider>
             <Typography sx={AppointmentStyles().dateTimeText}>Available time slots for Kristen</Typography>
             <Grid container spacing={2}>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>09:00 AM - 10:00 AM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:30 PM - 02:30 PM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>04:00 PM - 03:00 PM</Button>
               </Grid>
             </Grid>
             <Typography sx={AppointmentStyles().dateTimeText}>Available time slots for Olivia</Typography>
             <Grid container spacing={2}>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>09:00 AM - 10:00 AM</Button>
               </Grid>
-              <Grid item lg={4}>
+              <Grid item lg={4} md={4}>
                 <Button sx={CommonStyleConstants().borderBlueButtonsSmall}>01:30 PM - 02:30 PM</Button>
               </Grid>
             </Grid>
           </Grid>
-          <Grid item lg={4}>
+          <Grid item lg={4} md={4}>
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
               <DateCalendarNotes locationId={1} />
             </Paper>

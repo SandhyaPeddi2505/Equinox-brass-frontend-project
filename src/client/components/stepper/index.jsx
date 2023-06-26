@@ -124,7 +124,7 @@ function Stepper({
               )}
               {renderSelectedStepComponent(currentStep)}
             </Box>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
                 {showBackButton && !hideBackButton && (
                   <Button sx={stepperStyle().backButtons} onClick={back} disabled={currentStep <= 0}>
@@ -142,7 +142,7 @@ function Stepper({
                 ) : (
                   <Button
                     sx={stepperStyle().proceedButtons}
-                    onClick={() => submitButtonCallBack(proceed)} //proceed
+                    onClick={() => submitButtonCallBack(proceed)} // proceed
                     disabled={currentStep >= stepDefinations.length - 1}
                   >
                     {locales[language].PROCEED}

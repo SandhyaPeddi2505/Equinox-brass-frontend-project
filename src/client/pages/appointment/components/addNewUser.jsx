@@ -3,29 +3,44 @@ import { useSelector } from "react-redux";
 
 import { Autocomplete, Typography, Box, Button, Grid } from "@mui/material";
 import TextFieldInput from "@components/textField";
-import { find as _find } from "lodash";
+import { find as _find, isEmpty } from "lodash";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.jpg";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
 
-const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine }) => {
+const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const { firstName, lastName, email, phone } = getValues();
+
   useEffect(() => {
     setIsShowAddAppointmentLine(true);
+    watch("firstName");
+    watch("lastName");
+    watch("email");
+    watch("phone");
   }, []);
+
+  useEffect(() => {
+    if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
+      setIsShowAddAppointmentLine(true);
+    } else {
+      setIsShowAddAppointmentLine(false);
+    }
+  }, [firstName, lastName, email, phone]);
+
   return (
     <>
       <Box sx={{ margin: "60px" }}>
         <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          {locales[language].ADD_NEW_USER}
+          {locales[language].ADD_NEW_CUSTOMER}
         </Typography>
         <Typography variant="body2" sx={{ marginBottom: "16px" }}>
           {locales[language].MENDETORY_FIELDS}
         </Typography>
         <Grid container spacing={2}>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="firstName"
@@ -37,7 +52,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine }) 
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="lastName"
@@ -49,7 +64,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine }) 
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
               id="email"
@@ -61,7 +76,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine }) 
               pattern={{ value: REGEX.EMAILVALID, message: errorMessage.validEmail }}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <TextFieldInput
               control={control}
               isRequired

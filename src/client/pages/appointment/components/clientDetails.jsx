@@ -52,21 +52,21 @@ const ClientDetails = ({ detailsData }) => {
       </Box>
       <Divider sx={AppointmentStyles().dividerStyle} />
       <Grid container spacing={2}>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].PHONE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.phoneNo}</Typography>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].EMAIL}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTH_DATE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
             {moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT)}{" "}
           </Typography>
         </Grid>
-        <Grid item lg={3}>
+        <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
             <Typography sx={AppointmentStyles().userHeaderSubContent}>

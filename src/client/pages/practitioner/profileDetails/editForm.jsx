@@ -1,16 +1,18 @@
-import { AssignmentIndOutlined, BusinessCenterOutlined } from "@mui/icons-material";
 import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import MenuItem from "@mui/material/MenuItem";
+import PersonalInfoIcon from "@assets/images/svg/personal-Info-Icon.svg";
+import ProfessionalInfoIcon from "@assets/images/svg/professional-Info-Icon.svg";
+import { getCachedUser } from "@config/msal-auth.js";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { updateTechnicianDetailsData } from "@redux/slices/technicianSlice";
-import { getCachedUser } from "@config/msal-auth.js";
 
 const details = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -102,16 +104,16 @@ const details = (props) => {
   const rowData = {};
   return (
     <Container>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
             <Grid item lg={12}>
-              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <AssignmentIndOutlined />
+              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "30px" }}>
+                <img src={PersonalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PERSONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="firstName"
                 control={control}
@@ -125,16 +127,21 @@ const details = (props) => {
                     label={locales[language].FIRST_NAME}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.firstName}
                     helperText={errors.firstName ? errors.firstName.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="lastName"
                 control={control}
@@ -148,16 +155,21 @@ const details = (props) => {
                     label={locales[language].LAST_NAME}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.lastName}
                     helperText={errors.lastName ? errors.lastName.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="phoneNumber"
                 control={control}
@@ -172,16 +184,21 @@ const details = (props) => {
                     label={locales[language].PHONE_NUMBER}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.phoneNumber}
                     helperText={errors.phoneNumber ? errors.phoneNumber.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="alternatePhoneNo"
                 control={control}
@@ -196,16 +213,21 @@ const details = (props) => {
                     label={locales[language].ALTERNATE_PHONE}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.alternatePhoneNo}
                     helperText={errors.alternatePhoneNo ? errors.alternatePhoneNo.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="gender"
                 control={control}
@@ -216,17 +238,20 @@ const details = (props) => {
                   <TextField
                     {...field}
                     id="outlined-select-currency"
-                    sx={{ minWidth: "100%", mt: 2 }}
+                    sx={{ minWidth: "100%" }}
                     select
                     variant="outlined"
                     fullWidth
-                    margin="normal"
+                    margin="dense"
                     size="small"
                     width="100%"
                     error={!!errors.gender}
                     label={locales[language].GENDER}
                     value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
+                    SelectProps={{
+                      sx: { height: "45px" } // Adjust the height value as needed
+                    }}
                   >
                     {genders &&
                       genders.map((option) => (
@@ -238,7 +263,7 @@ const details = (props) => {
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="email"
                 control={control}
@@ -253,16 +278,21 @@ const details = (props) => {
                     label={locales[language].EMAIL}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.email}
                     helperText={errors.email ? errors.email.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={6}>
+            <Grid item lg={6} md={6}>
               <Controller
                 name="alternateEmail"
                 control={control}
@@ -277,22 +307,27 @@ const details = (props) => {
                     label={locales[language].ALTERNATE_EMAIL}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.alternateEmail}
                     helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
             <Grid item lg={12}>
-              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem" }}>
-                <BusinessCenterOutlined />
+              <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
+                <img src={ProfessionalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>
               </Box>
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="joiningDate"
                 control={control}
@@ -306,16 +341,21 @@ const details = (props) => {
                     label={locales[language].JOINING_DATE}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.joiningDate}
                     helperText={errors.joiningDate ? errors.joiningDate.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="license"
                 control={control}
@@ -329,16 +369,21 @@ const details = (props) => {
                     label={locales[language].LICENCE}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.license}
                     helperText={errors.license ? errors.license.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
             </Grid>
-            <Grid item lg={4}>
+            <Grid item lg={4} md={4}>
               <Controller
                 name="manager"
                 control={control}
@@ -352,11 +397,16 @@ const details = (props) => {
                     label={locales[language].MANAGER}
                     variant="outlined"
                     fullWidth
-                    margin="normal"
-                    size="small"
+                    margin="dense"
+                    size="medium"
                     width="100%"
                     error={!!errors.manager}
                     helperText={errors.manager ? errors.manager.message : null}
+                    inputProps={{
+                      style: {
+                        height: "12px"
+                      }
+                    }}
                   />
                 )}
               />
@@ -372,7 +422,7 @@ const details = (props) => {
                 padding: "8px 28px",
                 borderColor: (theme) => theme.palette.button.main,
                 textTransform: "capitalize",
-                mr: 1
+                mr: 3
               }}
               onClick={props.handleEdit}
               mr={1}

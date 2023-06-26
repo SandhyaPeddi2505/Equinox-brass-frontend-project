@@ -601,7 +601,7 @@ const LocationGridTable = (props) => {
 
   return (
     <>
-      <Box component="div" sx={{ height: 400, width: "100%" }}>
+      <Box component="div" sx={{ height: 600, width: "100%" }}>
         {locationDetailsRecord ? (
           <DataGrid
             rows={locationDetailsRecord}

@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CircularProgress,
   FormControlLabel,
   FormGroup,
   Grid,
@@ -10,8 +11,7 @@ import {
   MenuItem,
   TextField,
   Toolbar,
-  Typography,
-  CircularProgress
+  Typography
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { getServicesData, setServicesData } from "@redux/slices/services.slice";
@@ -262,9 +262,9 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
-            placeholder={locales[language].SEARCH}
+            placeholder={locales[language].SEARCH_ADDONS}
             sx={{ justifyContent: "end", width: "250px" }}
-            label={locales[language].SEARCH}
+            label={locales[language].SEARCH_ADDONS}
             onChange={searchValue}
             InputProps={{
               endAdornment: (
@@ -327,7 +327,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         </Grid>
 
         <Box position="relative">
-          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3} height="100vh">
+          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
             {renderGroupwisecheckbox()}
           </Grid>
 

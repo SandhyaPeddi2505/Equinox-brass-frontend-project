@@ -20,7 +20,7 @@ const editUserForm = (props) => {
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
       <DialogContent sx={UserStyles().backGroundColorTheme}>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="firstName"
               control={control}
@@ -40,7 +40,7 @@ const editUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="lastName"
               control={control}
@@ -60,7 +60,7 @@ const editUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="email"
               control={control}
@@ -81,7 +81,7 @@ const editUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="employeeId"
               control={control}
@@ -102,7 +102,7 @@ const editUserForm = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={6}>
+          <Grid item lg={6} md={6}>
             <Controller
               name="mobileNo"
               control={control}

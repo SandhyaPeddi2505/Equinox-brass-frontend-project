@@ -16,7 +16,7 @@ export default function preferences() {
         </Button>
       </Box>
       <Grid container spacing={4}>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Box sx={ClientStyles().parentBoxMeta}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -59,7 +59,7 @@ export default function preferences() {
             </Paper>
           </Box>
         </Grid>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Box sx={ClientStyles().parentBoxMeta}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -101,7 +101,7 @@ export default function preferences() {
             </Paper>
           </Box>
         </Grid>
-        <Grid item lg={4}>
+        <Grid item lg={4} md={4}>
           <Box sx={ClientStyles().parentBoxMeta}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>

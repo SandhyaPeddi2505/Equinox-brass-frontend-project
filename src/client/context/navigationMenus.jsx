@@ -12,24 +12,41 @@ const PermissionProvider = (props) => {
   const { children, getPermissions, getMenu, getAllClubs, userDetails, permissions, accounts, ...rest } = props;
 
   useEffect(() => {
-    dispatch(getUserData()).then((payload) => {
-      if ((payload && payload.type === "userDetails/rejected") || (payload && payload.type === "userDetails/pending")) {
-        dispatch(showSnackBar({ open: true, message: "No User Found", type: "warning" }));
-        triggerLogout();
-      } else {
-        dispatch(fetchNavigationMenu(payload?.payload?.employeeId)).then((resp) => {
-          if (
-            (resp?.payload && resp?.payload?.menu?.length === 0) ||
-            (resp && resp.type === "navigations/rejected") ||
-            (resp && resp.type === "navigations/pending")
-          ) {
-            dispatch(showSnackBar({ open: true, message: "Navigations are not available", type: "warning" }));
-            triggerLogout();
-          }
-        });
-      }
-      return payload;
-    });
+    dispatch(getUserData())
+      .unwrap()
+      .then((payload) => {
+        if (
+          (payload && payload.type === "userDetails/rejected") ||
+          (payload && payload.type === "userDetails/pending")
+        ) {
+          dispatch(showSnackBar({ open: true, message: "No User Found", type: "warning" }));
+          triggerLogout();
+        } else {
+          dispatch(fetchNavigationMenu(payload?.mail)).then((resp) => {
+            if (
+              (resp?.payload && resp?.payload?.menu?.length === 0) ||
+              (resp && resp.type === "navigations/rejected") ||
+              (resp && resp.type === "navigations/pending")
+            ) {
+              dispatch(showSnackBar({ open: true, message: "Navigations are not available", type: "warning" }));
+              triggerLogout();
+            }
+          });
+        }
+        return payload;
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setTimeout(() => {
+          triggerLogout();
+        }, 1000);
+      });
   }, [fetchNavigationMenu, getUserData]);
 
   const contextValue = { ...rest, navigations };

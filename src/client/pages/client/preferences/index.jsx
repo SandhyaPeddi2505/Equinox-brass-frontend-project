@@ -13,6 +13,7 @@ import { find as _find } from "lodash";
 import exclaimationIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import Backdrop from "@components/loader";
 
 export default function Preferences(props) {
   const { currentClientId } = props;
@@ -24,6 +25,7 @@ export default function Preferences(props) {
   const [prefDialogState, setPrefDialogState] = useState(false);
   const [preferencesList, setPreferencesList] = useState([]);
   const [formEditMode, setFormEditMode] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [clientPrefData, setClientPrefData] = useState();
   const [refreshList, setRefreshList] = useState(true);
 
@@ -46,17 +48,21 @@ export default function Preferences(props) {
 
   useEffect(() => {
     return () => {
-      setPreferencesList([])
-    }
-  }, [])
-  
+      setPreferencesList([]);
+    };
+  }, []);
 
   useEffect(() => {
     if (refreshList && currentClientId) {
+      setIsLoading(true);
       dispatch(getPreferences(currentClientId))
         .unwrap()
         .then((resp) => {
           setPreferencesList(resp.data);
+          setIsLoading(false);
+        })
+        .catch(() => {
+          setIsLoading(false);
         });
 
       setRefreshList(false);
@@ -68,7 +74,7 @@ export default function Preferences(props) {
     setConfirmDeleteData(null);
     pref.locationId = pref.id;
     pref.clientId = currentClientId;
-
+    setIsLoading(true);
     dispatch(deletePreference(pref))
       .then((resp) => {
         setRefreshList(true);
@@ -85,6 +91,7 @@ export default function Preferences(props) {
             type: "success"
           })
         );
+        setIsLoading(false);
       })
       .catch((err) => {
         // setRefreshList(false);
@@ -95,6 +102,7 @@ export default function Preferences(props) {
             type: "error"
           })
         );
+        setIsLoading(false);
       });
   };
 
@@ -115,121 +123,130 @@ export default function Preferences(props) {
   };
 
   return (
+
     <>
-      <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
-        <Button autoFocus onClick={handlePrefDialog} sx={CommonStyleConstants().saveChangesButton}>
-          {locales[language].ADD_PREF}
-        </Button>
-      </Box>
-      <Grid container spacing={3}>
-        {preferencesList?.length ? (
-          preferencesList?.map((preference) => {
-            return (
-              <Grid item lg={4} key={preference.locationId}>
-                <Box sx={ClientStyles().parentBoxMeta}>
-                  <Paper variant="outlined" sx={ClientStyles().clientPaper}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
-                      <Box sx={{ display: "flex" }}>
-                        <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
-                        {preference.locationId === 1 && (
-                          <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
-                        )}
-                      </Box>
-                      <Box>
-                        <img
-                          src={EditAction}
-                          onClick={() => {
-                            handleEditPreferences(preference.locationId);
-                          }}
-                          style={{ marginRight: "16px", cursor: "pointer" }}
-                        />
-                        <img
-                          src={DeleteAction}
-                          onClick={() =>
-                            setConfirmDeleteData({ id: preference.locationId, locationName: preference.locationName })
-                          }
-                          style={{ cursor: "pointer" }}
-                        />
-                      </Box>
+      {!isLoading ?
+        <>
+          <Box sx={{ textAlign: "end", marginBottom: "12px" }}>
+            <Button autoFocus onClick={handlePrefDialog} sx={CommonStyleConstants().saveChangesButton}>
+              {locales[language].ADD_PREF}
+            </Button>
+          </Box>
+          <Grid container spacing={3}>
+            {preferencesList?.length ? (
+              preferencesList?.map((preference) => {
+                return (
+                  <Grid item lg={4} md={4} key={preference.locationId}>
+                    <Box sx={ClientStyles().parentBoxMeta}>
+                      <Paper variant="outlined" sx={ClientStyles().clientPaper}>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+                          <Box sx={{ display: "flex" }}>
+                            <Typography sx={ClientStyles().cardTitle}>{preference.locationName}</Typography>
+                            {preference.locationId === 1 && (
+                              <img src={HomeAction} style={{ marginLeft: "8px", height: "18px", width: "17px" }} />
+                            )}
+                          </Box>
+                          <Box>
+                            <img
+                              src={EditAction}
+                              onClick={() => {
+                                handleEditPreferences(preference.locationId);
+                              }}
+                              style={{ marginRight: "16px", cursor: "pointer" }}
+                            />
+                            <img
+                              src={DeleteAction}
+                              onClick={() =>
+                                setConfirmDeleteData({ id: preference.locationId, locationName: preference.locationName })
+                              }
+                              style={{ cursor: "pointer" }}
+                            />
+                          </Box>
+                        </Box>
+
+                        <Divider></Divider>
+                        <Typography variant="body1" mt={3} sx={ClientStyles().profileDataTitle}>
+                          {locales[language].PRACTITIONER_PREFS}
+                        </Typography>
+                        {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
+                      </Paper>
                     </Box>
-
-                    <Divider></Divider>
-                    <Typography variant="body1" mt={3} sx={ClientStyles().profileDataTitle}>
-                      {locales[language].PRACTITIONER_PREFS}
-                    </Typography>
-                    {preference.preferences.map((pref) => practitionerPrefBlock(pref))}
-                  </Paper>
-                </Box>
+                  </Grid>
+                );
+              })
+            ) : (
+              <Grid item lg={12} md={12}>
+                {"No Data"}
               </Grid>
-            );
-          })
-        ) : (
-          <Grid item lg={12}>
-            {"No Data"}
+            )}
           </Grid>
+
+          <AddEditPreferencesDialog
+            open={prefDialogState}
+            handleClose={handlePrefDialog}
+            formEditMode={formEditMode}
+            currentClientId={currentClientId}
+            clientPrefData={clientPrefData}
+            setRefreshList={setRefreshList}
+          />
+
+          <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+            <DialogContent>
+              <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
+                <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
+                <Typography
+                  variant="h6"
+                  sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
+                >
+                  {locales[language].ARE_YOU_SURE}
+                </Typography>
+                <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
+                  {locales[language].DELETE_PREF_LOC}
+                  <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
+                    {confirmDeleteData?.locationName}
+                  </Typography>
+                </Typography>
+
+                <Button
+                  onClick={() => setConfirmDeleteData(null)}
+                  sx={{
+                    border: "1px solid",
+                    marginRight: "20px",
+                    width: "150px",
+                    borderColor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.main,
+                    textTransform: "capitalize",
+                    "&:hover": {
+                      borderColor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
+                  {locales[language].NO}
+                </Button>
+                <Button
+                  autoFocus
+                  onClick={() => handleDelete(confirmDeleteData)}
+                  sx={{
+                    width: "150px",
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    textTransform: "capitalize",
+                    "&:hover": {
+                      bgcolor: (theme) => theme.palette.button.main
+                    }
+                  }}
+                >
+                  {locales[language].YES}
+                </Button>
+              </DialogContentText>
+            </DialogContent>
+          </Dialog>
+        </>
+
+        : (
+          <Backdrop open={isLoading} />
+
         )}
-      </Grid>
-
-      <AddEditPreferencesDialog
-        open={prefDialogState}
-        handleClose={handlePrefDialog}
-        formEditMode={formEditMode}
-        currentClientId={currentClientId}
-        clientPrefData={clientPrefData}
-        setRefreshList={setRefreshList}
-      />
-
-      <Dialog open={confirmDeleteData} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
-            <img src={exclaimationIcon} height="70" style={{ marginTop: "20px" }} />
-            <Typography
-              variant="h6"
-              sx={{ marginBottom: "16px", fontWeight: "500", marginTop: " 20px", color: "#242424" }}
-            >
-              {locales[language].ARE_YOU_SURE}
-            </Typography>
-            <Typography variant="subtitle1" sx={{ marginBottom: "42px" }}>
-              {locales[language].DELETE_PREF_LOC}
-              <Typography variant="subtitle1" sx={{ fontWeight: "bold", display: "inline-block", marginLeft: "5px" }}>
-                {confirmDeleteData?.locationName}
-              </Typography>
-            </Typography>
-
-            <Button
-              onClick={() => setConfirmDeleteData(null)}
-              sx={{
-                border: "1px solid",
-                marginRight: "20px",
-                width: "150px",
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                textTransform: "capitalize",
-                "&:hover": {
-                  borderColor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
-              {locales[language].NO}
-            </Button>
-            <Button
-              autoFocus
-              onClick={() => handleDelete(confirmDeleteData)}
-              sx={{
-                width: "150px",
-                bgcolor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.contrastText,
-                textTransform: "capitalize",
-                "&:hover": {
-                  bgcolor: (theme) => theme.palette.button.main
-                }
-              }}
-            >
-              {locales[language].YES}
-            </Button>
-          </DialogContentText>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

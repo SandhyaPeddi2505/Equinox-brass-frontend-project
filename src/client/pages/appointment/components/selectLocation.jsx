@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Controller } from "react-hook-form";
 import {
@@ -6,35 +6,26 @@ import {
   Typography,
   TextField,
   Box,
-  Divider,
   Paper,
   FormControl,
   FormControlLabel,
-  FormLabel,
   Radio,
   RadioGroup
 } from "@mui/material";
-import { find as _find } from "lodash";
+import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import AppointmentStyles from "../AppointmentStyleConstants";
 import { masterLocationsById, masterAllLocations } from "@redux/slices/master.slice";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import { constants } from "@config/app-config";
 
 const SelectLocation = ({
   selectedCustomer,
   selectedStates,
   setSelectedStates,
-  locations,
-  setFormSelected,
   formSelected,
   setLoading,
   formEditMode,
-  preferredLocationID,
-  getValues,
-  control,
-  errors,
-  register
+  control
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -43,7 +34,7 @@ const SelectLocation = ({
   const [allLocation, setAllLocation] = useState(null);
   const [preferredLocationName, setPreferredLocationName] = useState("");
   const [showUserLocation, setShowUserLocation] = useState(true);
-  const { clientId } = selectedCustomer;
+  const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
 
   useEffect(() => {
     if (formEditMode) {
@@ -52,10 +43,21 @@ const SelectLocation = ({
   }, [formEditMode]);
 
   useEffect(() => {
-    dispatch(masterLocationsById(clientId)).then((resp) => {
-      setLocationData(resp?.payload?.data);
-    });
-  }, [clientId]);
+    if (clientID) {
+      dispatch(masterLocationsById(clientID)).then((resp) => {
+        setLocationData(resp?.payload?.data);
+        if (resp?.payload?.data) {
+          const data = resp?.payload?.data?.find((item) => item.type === constants.locationType);
+          const defaultLocation = data || null;
+          setSelectedStates({
+            ...selectedStates,
+            defaultLocationData: defaultLocation,
+            location: defaultLocation?.id
+          });
+        }
+      });
+    }
+  }, [clientID]);
 
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
@@ -84,7 +86,7 @@ const SelectLocation = ({
               value={preferredLocationName.id}
               onChange={(e, v, reason) => {
                 if (v) {
-                  setSelectedStates({ ...selectedStates, location: v });
+                  setSelectedStates({ ...selectedStates, location: v.id });
                   setPreferredLocationName(v);
                   setShowUserLocation(false);
                 }
@@ -98,14 +100,19 @@ const SelectLocation = ({
                   {option.name}
                 </li>
               )}
-              renderInput={(params) => <TextField {...params} size="small" label="Search Location" />}
+              renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
             />
           )}
         />
         {preferredLocationName.notes && (
-          <Typography sx={AppointmentStyles().selectLocDesc}>Note : {preferredLocationName.notes}</Typography>
+          <Typography
+            sx={AppointmentStyles().selectLocDesc}
+            dangerouslySetInnerHTML={{
+              __html: `Notes: ${preferredLocationName && preferredLocationName.notes}`
+            }}
+          />
         )}
-        {showUserLocation && clientId && (
+        {showUserLocation && clientID && (
           <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
             <FormControl sx={AppointmentStyles().widthFull}>
               <Controller
@@ -115,20 +122,30 @@ const SelectLocation = ({
                 render={({ field }) => (
                   <RadioGroup
                     aria-labelledby="demo-radio-buttons-group-label"
-                    defaultValue="female"
+                    defaultValue=""
                     name="radio-buttons-group"
                   >
-                    {locationData &&
+                    {!isEmpty(locationData) ? (
                       locationData.map((item) => (
                         <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
                           <FormControlLabel
                             value={item.id}
+                            name="location"
                             control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
+                            checked={item.id === selectedStates.location}
+                            onChange={(e) =>
+                              setSelectedStates({ ...selectedStates, location: parseInt(e.target.value) })
+                            }
                           />
                           <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
                         </Box>
-                      ))}
+                      ))
+                    ) : (
+                      <Typography sx={AppointmentStyles().locationRadioInfo}>
+                        {locales[language].NO_LOCATION}
+                      </Typography>
+                    )}
                   </RadioGroup>
                 )}
               />
