@@ -57,22 +57,24 @@ const SelectPractitioner = ({
   const [practitionerData, setPractitionerData] = useState([]);
 
   useEffect(() => {
-    dispatch(getPrefFormData())
-      .unwrap()
-      .then((resp) => setPractitionerData(resp.data))
-      .catch((err) => console.log(err));
-  }, []);
-
-  useEffect(() => {
-    if (!isEmpty(practitionerData)) {
-      const data = practitionerData.find((val) => val.id === selectedGroupId);
-      setPractitioner(data.practitioners || []);
+    if (selectedGroupId) {
+      dispatch(getPrefFormData())
+        .unwrap()
+        .then((resp) => setPractitionerData(resp.data))
+        .catch((err) => console.log(err));
     }
   }, [selectedGroupId]);
 
-  const male = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-  const female = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-  const nonBinary = practitioner && practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+  useEffect(() => {
+    if (practitionerData.length !== 0) {
+      const data = practitionerData.find((val) => val.id === selectedGroupId);
+      setPractitioner(data.practitioners || []);
+    }
+  }, [selectedGroupId, practitionerData]);
+
+  const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+  const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+  const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
 
   useEffect(() => {
     if (defaultServiceGroup) {
@@ -159,6 +161,7 @@ const SelectPractitioner = ({
               selectedGender={selectedGender}
               serviceSelectionGrouped={serviceSelectionGrouped}
               setServiceSelectionGrouped={setServiceSelectionGrouped}
+              practitionerData={practitioner}
             />
           </Grid>
         </>

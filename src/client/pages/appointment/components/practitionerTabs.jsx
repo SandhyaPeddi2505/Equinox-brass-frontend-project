@@ -20,6 +20,7 @@ import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
+import { isEmpty } from "lodash";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -37,13 +38,13 @@ function PractitionerGroupTabs({
   setSelectedGender,
   selectedGender,
   serviceSelectionGrouped,
-  setServiceSelectionGrouped
+  setServiceSelectionGrouped,
+  practitionerData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
-
   useEffect(() => {
     if (selectedGroupId) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -58,9 +59,17 @@ function PractitionerGroupTabs({
   const handleRadioChange = (value) => {
     setSelectedGender(value);
     const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.serviceGroupName);
-    serviceObj.practitonerId = parseInt(value);
+    serviceObj.practitionerId = parseInt(value);
     setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
   };
+
+  const matchedData =
+    serviceGroups &&
+    serviceGroups.filter((item) => {
+      return serviceSelectionGrouped.some((selectedItem) => {
+        return selectedItem.serviceGroupName === item.serviceGroupName;
+      });
+    });
 
   const getRadioOptions = (data, label, field) => {
     return (
@@ -70,7 +79,7 @@ function PractitionerGroupTabs({
             locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
           {label === PRACTITIONER_TYPES.FEMALE_LABEL &&
             locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === PRACTITIONER_TYPES.PRACTITIONER_TYPES &&
+          {label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
             locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
         </Typography>
         <FormControl>
@@ -81,25 +90,20 @@ function PractitionerGroupTabs({
             value={selectedGender}
             onChange={(e) => handleRadioChange(e.target.value)}
           >
-            <FormControlLabel
-              disabled={anyPractitioner}
-              value={0}
-              control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-              label={"Any"}
-            />
-            {data.map((item) => {
-              if (searchParam ? item.firstName.includes(searchParam) : true) {
-                return (
-                  <FormControlLabel
-                    disabled={anyPractitioner}
-                    key={item.id}
-                    value={item.id}
-                    control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                    label={item.firstName}
-                  />
-                );
-              }
-            })}
+            {!isEmpty(data) &&
+              data.map((item) => {
+                if (searchParam ? item.firstName.includes(searchParam) : true) {
+                  return (
+                    <FormControlLabel
+                      disabled={anyPractitioner}
+                      key={item.id}
+                      value={item.id}
+                      control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                      label={item.firstName}
+                    />
+                  );
+                }
+              })}
           </RadioGroup>
         </FormControl>
       </Box>
@@ -133,8 +137,8 @@ function PractitionerGroupTabs({
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
-            serviceGroups?.length &&
-            serviceGroups?.map((serviceGrp) => {
+            matchedData?.length &&
+            matchedData?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
               // only last selected data will show
               return (
