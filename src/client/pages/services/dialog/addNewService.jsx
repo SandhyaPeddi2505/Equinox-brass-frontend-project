@@ -55,6 +55,14 @@ const AddNewServiceDialog = ({
     }
   }, [selectedGroupId]);
 
+  useEffect(() => {
+    serviceGroup?.map((item) => {
+      if (item?.serviceGroupId === groupId) {
+        setGroupName(item?.serviceGroupName);
+      }
+    });
+  }, [groupId]);
+
   // WHEN ADD ON SERVICES CHECKBOX SELECTED, REMOVE ALL CURRENTLY SELECTED ADD/COMPL SERVICES IDS
   useEffect(() => {
     setSelectedAddOnsList([]);
