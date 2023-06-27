@@ -148,7 +148,7 @@ const Notes = (props) => {
         sharingWith: selectedList.sharingWith,
         isActive: true,
         clientId: selectedList.clientId,
-        type: selectedTypeId?selectedTypeId:selectedList.type,
+        type: selectedTypeId ? selectedTypeId : selectedList.type,
         createdOn: selectedList.createdOn,
         modifiedOn,
         modifiedBy: createdBy || ""
@@ -160,7 +160,7 @@ const Notes = (props) => {
         modifiedBy: createdBy || "",
         note: editNoteTitle || selectedList.note,
         description: editDescreption || selectedList.description,
-        type: selectedTypeId?selectedTypeId:selectedList.type,
+        type: selectedTypeId ? selectedTypeId : selectedList.type,
       };
       setSelectedList(updatedArray);
       editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
@@ -172,12 +172,12 @@ const Notes = (props) => {
             modifiedBy: createdBy || "",
             note: editNoteTitle || selectedList.note,
             description: editDescreption || selectedList.description,
-            type: selectedTypeId?selectedTypeId:selectedList.type,
+            type: selectedTypeId ? selectedTypeId : selectedList.type,
           };
         }
         return noteDetails;
       });
-      setTypeId( selectedTypeId?selectedTypeId:selectedList.type);
+      setTypeId(selectedTypeId ? selectedTypeId : selectedList.type);
       setAction("updated");
       setLoading(true);
       editNoteTitle.length && editDescreption.length
@@ -517,7 +517,7 @@ const Notes = (props) => {
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <Grid container>
-                  <Grid item lg={12} md={12}>
+                  <Grid item lg={8} md={8} xl={8}>
                     <Controller
                       name="note"
                       control={control}
@@ -543,8 +543,9 @@ const Notes = (props) => {
                       )}
                     />
                   </Grid>
+                  <Grid item lg={4} md={4} xl={4}>
                   <Box>
-                    <FormControl variant="standard" sx={ClientStyles().serviceAvailablityData}>
+                    <FormControl fullWidth>
                       <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
                       <Select
                         labelId="demo-simple-select-standard-label"
@@ -552,7 +553,7 @@ const Notes = (props) => {
                         onChange={addHandelDropChange}
                         label={locales[language].NOTE_TYPE}
                         defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
-                        sx={ClientStyles().serviceAvailablitySelect}
+                        className="edit-type-note"
                       >
                         {noteTypes &&
                           noteTypes?.map((option) => (
@@ -568,6 +569,7 @@ const Notes = (props) => {
                       </Select>
                     </FormControl>
                   </Box>
+                  </Grid>
                 </Grid>
                 <Controller
                   name="editorContent"
@@ -605,47 +607,52 @@ const Notes = (props) => {
             <Box>
               {editClick ? (
                 <>
-                  <TextField
-                    id="note"
-                    label={locales[language].NOTES_TITLE}
-                    variant="outlined"
-                    placeholder={locales[language].NOTE_ENTER}
-                    value={editNoteTitle}
-                    sx={ClientStyles().dialogTextField}
-                    onChange={(e) => {
-                      handleNoteChanger(e);
-                    }}
-                  />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {" "}
-                    {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
-
-                    <Box>
-                    <FormControl variant="standard" sx={ClientStyles().serviceAvailablityData}>
-                      <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        onChange={addHandelDropChange}
-                        label={locales[language].NOTE_TYPE}
-                        defaultValue={selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
-                        sx={ClientStyles().serviceAvailablitySelect}
-                      >
-                        {noteTypes &&
-                          noteTypes?.map((option) => (
-                            <MenuItem
-                              key={option.noteTypeName}
-                              value={option.noteTypeName}
-                              sx={ClientStyles().filterListBg}
-                              onClick={() => ChangeSelectedType(option)}
-                            >
-                              <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
-                            </MenuItem>
-                          ))}
-                      </Select>
-                    </FormControl>
-                  </Box>
-                  </Box>
+                  <Grid container spacing={2}>
+                    <Grid item lg={8} md={8} xl={8}>
+                      <TextField
+                        id="note"
+                        label={locales[language].NOTES_TITLE}
+                        variant="outlined"
+                        placeholder={locales[language].NOTE_ENTER}
+                        value={editNoteTitle}
+                        sx={ClientStyles().dialogTextField}
+                        onChange={(e) => {
+                          handleNoteChanger(e);
+                        }}
+                      />
+                      <Box sx={ClientStyles().errorMessage}>
+                        {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
+                      </Box>
+                    </Grid>
+                    <Grid item lg={4} md={4} xl={4}>
+                      <Box>
+                        <FormControl fullWidth>
+                          <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                          <Select
+                            labelId="demo-simple-select-standard-label"
+                            id="demo-simple-select-standard"
+                            onChange={addHandelDropChange}
+                            label={locales[language].NOTE_TYPE}
+                            defaultValue={selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                            fullWidth
+                            className="edit-type-note"
+                          >
+                            {noteTypes &&
+                              noteTypes?.map((option) => (
+                                <MenuItem
+                                  key={option.noteTypeName}
+                                  value={option.noteTypeName}
+                                  sx={ClientStyles().filterListBg}
+                                  onClick={() => ChangeSelectedType(option)}
+                                >
+                                  <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                                </MenuItem>
+                              ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </Grid>
+                  </Grid>
                   <Box sx={{ marginTop: "16px" }}>
                     <JoditEditor
                       value={selectedList.description}
