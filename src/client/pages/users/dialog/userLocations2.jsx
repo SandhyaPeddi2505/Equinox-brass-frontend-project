@@ -119,10 +119,19 @@ const userLocations2 = (props) => {
           });
         }
         setLocation(locationsArray);
+        let modifiedAssignedLoc = [];
+        assignedLoc.length > 0 &&
+          assignedLoc.map((asLoc) => {
+            const locDetails = locationsArray.find((loc) => loc.id === asLoc.id);
+            asLoc.roles = asssignedRolesArray(asLoc);
+            asLoc.address = locDetails?.address;
+            modifiedAssignedLoc.push(asLoc);
+          });
         if (assignedLoc.length > 0) {
-          const rolesArray = asssignedRolesArray(assignedLoc[0]);
+          const rolesArray = asssignedRolesArray(modifiedAssignedLoc[0]);
           setRoles(rolesArray);
-          setCurrentLocation({ ...assignedLoc[0], roles: rolesArray });
+          setCurrentLocation({ ...modifiedAssignedLoc[0], roles: rolesArray });
+          setAssignedLoc(modifiedAssignedLoc);
         } else {
           setAssignedLoc([locationsArray[0]]);
           const rolesArray = asssignedRolesArray(locationsArray[0]);
@@ -141,6 +150,7 @@ const userLocations2 = (props) => {
       id: obj.id,
       name: obj.name,
       isDefault: obj.isDefault,
+      address: obj?.address,
       roles: rolesModified
     };
     setCurrentLocation(currentLoc);
@@ -153,6 +163,7 @@ const userLocations2 = (props) => {
       locations.filter((loc) => {
         if (loc.id === e.target.value) return loc;
       });
+    console.log(selctedLoc);
     const asLoc =
       assignedLoc &&
       assignedLoc.filter((as) => {
@@ -545,7 +556,9 @@ const userLocations2 = (props) => {
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address?currentLocation?.address:'--'}</Typography>
+                      <Typography sx={UserStyles().userAddress}>
+                        {currentLocation?.address ? currentLocation?.address : "--"}
+                      </Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
