@@ -101,6 +101,7 @@ const NewAppointment = ({
             options={customers}
             optionId={"clientId"}
             optionLabel={"name"}
+            noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
             <NewAppointmentDetails customerId={customerId} />
