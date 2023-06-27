@@ -46,11 +46,11 @@ function PractitionerGroupTabs({
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
   useEffect(() => {
-    if (selectedGroupId) {
+    if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
       setSelectedServiceData(ServicesByServiceGroupId);
     }
-  }, [selectedGroupId]);
+  }, [selectedGroupId, serviceGroups]);
 
   const getGroupData = (id) => {
     setSelectedGroupId(id);
@@ -58,11 +58,14 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (value) => {
     setSelectedGender(value);
-    const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.serviceGroupName);
-    serviceObj.practitionerId = parseInt(value);
-    setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
+    if (!isEmpty(selectedServiceData)) {
+      const serviceObj = serviceSelectionGrouped.find(
+        (e) => e.serviceGroupName === selectedServiceData.serviceGroupName
+      );
+      serviceObj.practitionerId = parseInt(value);
+      setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
+    }
   };
-
   const matchedData =
     serviceGroups &&
     serviceGroups.filter((item) => {
