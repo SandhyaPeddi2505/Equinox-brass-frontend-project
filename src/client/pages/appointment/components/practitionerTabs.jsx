@@ -74,6 +74,17 @@ function PractitionerGroupTabs({
       });
     });
 
+  console.log(serviceSelectionGrouped, "selected states from services");
+
+  const findSelectedPractitioner =
+    serviceSelectionGrouped && serviceSelectionGrouped?.map((item) => item.practitonerId);
+
+  const checkIdMatch = (id, idArray) => {
+    return idArray.some((item) => item === id);
+  };
+
+  console.log(!isEmpty(findSelectedPractitioner));
+
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -97,13 +108,26 @@ function PractitionerGroupTabs({
               data.map((item) => {
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
-                    <FormControlLabel
-                      disabled={anyPractitioner}
-                      key={item.id}
-                      value={item.id}
-                      control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.firstName}
-                    />
+                    <>
+                      {isEmpty(findSelectedPractitioner) ? (
+                        <FormControlLabel
+                          disabled={anyPractitioner}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName}
+                          checked={checkIdMatch(item.id, findSelectedPractitioner)}
+                        />
+                      ) : (
+                        <FormControlLabel
+                          disabled={anyPractitioner}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName}
+                        />
+                      )}
+                    </>
                   );
                 }
               })}
