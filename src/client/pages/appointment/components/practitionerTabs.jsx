@@ -74,16 +74,12 @@ function PractitionerGroupTabs({
       });
     });
 
-  console.log(serviceSelectionGrouped, "selected states from services");
-
   const findSelectedPractitioner =
     serviceSelectionGrouped && serviceSelectionGrouped?.map((item) => item.practitonerId);
 
   const checkIdMatch = (id, idArray) => {
     return idArray.some((item) => item === id);
   };
-
-  console.log(!isEmpty(findSelectedPractitioner));
 
   const getRadioOptions = (data, label, field) => {
     return (
