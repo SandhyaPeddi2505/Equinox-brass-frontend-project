@@ -1,8 +1,9 @@
 import React from "react";
 
-import { Box, Grid, Typography, Button, IconButton, Divider } from "@mui/material";
+import { Box, Grid, Typography, Button, IconButton, Divider, Icon } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { locales } from "@translations";
 import { SingleInputTimeRangeField } from "@mui/x-date-pickers-pro/SingleInputTimeRangeField";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -10,8 +11,14 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
-export default function AppointmentPopover({ selectedEvent }) {
+import { Controller, useForm } from "react-hook-form";
+import moment from "moment";
+import InputAdornment from "@mui/material/InputAdornment";
+
+
+export default function AppointmentPopover({ selectedEvent, onClose }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -29,8 +36,38 @@ export default function AppointmentPopover({ selectedEvent }) {
     return initials;
   };
 
-  const handleClose = () => {};
+  // const handleClose = () => { };
+  const formValues = {
+    date: new Date(selectedEvent.start),
+    time: [new Date(selectedEvent.start), new Date(selectedEvent.end)]
+  };
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors }
+  } = useForm({
+    defaultValues: formValues,
+    values: formValues
+  });
 
+  const onSubmit = (data) => {
+    const payload = {};
+    // commented this code as it needs to be tested with real API
+    // data.profileImage = updatedProfileImage;
+
+    const updatePayload = {
+
+    }
+
+  };
+
+  const onError = (data) => { };
+  const navigate = useNavigate();
+
+  const handleNavigateViewDetails = () => {
+    navigate("/appointment-details");
+  };
   return (
     <>
       <Box sx={{ flexGrow: 1, padding: "10px" }}>
@@ -50,7 +87,7 @@ export default function AppointmentPopover({ selectedEvent }) {
               {getInitials(`${selectedEvent?.clientName}`)}
             </Box>
           </Grid>
-          <Grid item xs={8} sx={{ textAlign: "left" }}>
+          <Grid item xs={5} sx={{ textAlign: "left" }}>
             <Typography
               component="div"
               sx={{
@@ -73,18 +110,12 @@ export default function AppointmentPopover({ selectedEvent }) {
               </span>
             </Typography>
           </Grid>
-          <Grid item xs={3} sx={{ textAlign: "end" }}>
-            <IconButton
-              size="small"
-              sx={{ marginTop: "-10px" }}
-              aria-label="close"
-              color="light-gray"
-              onClick={handleClose}
-            >
-              <CloseIcon fontSize="small" />
+          <Grid item xs={6} sx={{ textAlign: "end" }}>
+            <IconButton size="small" sx={{ marginTop: "-10px" }} aria-label="close" color="light-gray">
+              <CloseIcon sx={{ fontSize: "14px", color: "gray" }} fontSize="small" onClick={onClose} />
             </IconButton>
-            <Typography component="div" sx={{ marginTop: "-5px" }}>
-              <IconButton size="small" aria-label="checkIn" sx={{ color: "rgb(140 113 223)" }} onClick={handleClose}>
+            <Typography component="div" sx={{ marginTop: "-5px", paddingRight: "25px" }}>
+              <IconButton size="small" aria-label="checkIn" sx={{ color: "rgb(140 113 223)" }}>
                 <LoginIcon fontSize="small" />
               </IconButton>
               <span style={{ color: "rgb(140 113 223)", fontSize: "12px", marginTop: "-10px", fontWeight: "600" }}>
@@ -96,78 +127,167 @@ export default function AppointmentPopover({ selectedEvent }) {
 
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
         <br />
-
-        <Grid container spacing={1}>
-          <Grid item xs={6}>
-            <DatePicker
-              label="Date"
-              value={dayjs(selectedEvent?.startTime)}
-              onChange={(newValue) => console.log(newValue)}
-            />
-          </Grid>
-          <Grid item xs={6}>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <SingleInputTimeRangeField
-                label="Time Slots"
-                value={[dayjs(selectedEvent?.startTime), dayjs(selectedEvent?.endTime)]}
-                showDropdowns={true}
-                onChange={(newValue) => console.log(newValue[0].$d)}
+        <form onSubmit={handleSubmit(onSubmit, onError)}>
+          <Grid container spacing={1}>
+            <Grid item >
+              <Controller
+                name="Date"
+                control={control}
+                render={({ field: { value, ...rest } }) => (
+                  <DatePicker
+                    value={moment(value)}
+                    name={"date"}
+                    sx={{
+                      width: "100%",
+                      ".MuiInputBase-root": {
+                        flexDirection: "row-reverse"
+                      }
+                    }}
+                    label={locales[language].DATE}
+                    {...rest}
+                    error={!!errors.date}
+                    onChange={(newValue) => console.log(newValue)}
+                    helperText={errors.date ? errors.dob.message : null}
+                  />
+                )}
               />
-              {/* <div>{value.toLocaleString()}</div> */}
-            </LocalizationProvider>
+            </Grid>
+            <Grid item >
+              <Controller
+                name="time"
+                control={control}
+                render={({ field: { value, ...rest } }) => (
+                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    <SingleInputTimeRangeField
+                      label="Time Slots"
+                      value={[dayjs(selectedEvent?.start), dayjs(selectedEvent?.end)]}
+                      showDropdowns={true}
+                      sx={{
+                        width: "100%",
+                        ".MuiInputBase-root": {
+                          flexDirection: "row-reverse"
+                        }
+                      }}
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position={"end"}>
+                            <Icon>
+                              <AccessTimeIcon />
+                            </Icon>
+                          </InputAdornment>
+                        )
+                      }}
+                      onChange={(newValue) => console.log(newValue[0].$d)}
+                    />
+                    {/* <div>{value.toLocaleString()}</div> */}
+                  </LocalizationProvider>
+                )}
+              />
+            </Grid>
           </Grid>
-        </Grid>
-        <br />
-        <Grid container spacing={1}>
-          <Grid item>
-            <div>{locales[language].SERVICES}</div>
-            <p>{selectedEvent?.services ? selectedEvent.services[0] : ""}</p>
+          <br />
+          <Grid container spacing={1}>
+            <Grid item>
+              <Typography
+                component="div"
+                sx={{
+                  fontSize: "12px",
+                  color: "gray"
+                }}
+              >
+                {locales[language].SERVICES}
+              </Typography>
+              <Typography
+                component="div"
+                sx={{
+                  // fontWeight: "700",
+                  fontSize: "12px"
+                }}
+              >
+                {selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}
+              </Typography>
+              {/* <p>{selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}</p> */}
+            </Grid>
           </Grid>
-        </Grid>
-        <br />
-        <Grid container spacing={1}>
-          <Grid item>
-            <div>{locales[language].ADD_ONS}</div>
-            <p>{selectedEvent?.services?.slice(1).join(",")}</p>
+          <br />
+          <Grid container spacing={1}>
+            <Grid item>
+              <Typography
+                component="div"
+                sx={{
+                  fontSize: "12px",
+                  color: "gray"
+                }}
+              >
+                {locales[language].ADD_ONS}
+              </Typography>
+              <Typography
+                component="div"
+                sx={{
+                  // fontWeight: "700",
+                  fontSize: "12px"
+                }}
+              >
+                {selectedEvent?.services.map((x) => x.adons).join(", ")}
+              </Typography>
+              {/* <div>{locales[language].ADD_ONS}</div>
+              <p>{selectedEvent?.services.map((x) => x.adons).join(", ")}</p> */}
+            </Grid>
           </Grid>
-        </Grid>
-        <br />
-        <Grid container spacing={1}>
-          <Grid item xs={3}>
-            <div>{locales[language].NOTES}</div>
-            <p>{selectedEvent?.services?.notes}</p>
+          <br />
+          <Grid container spacing={1}>
+            <Grid item xs={3}>
+              <Typography
+                component="div"
+                sx={{
+                  fontSize: "12px",
+                  color: "gray"
+                }}
+              >
+                {locales[language].NOTES}
+              </Typography>
+              <Typography
+                component="div"
+                sx={{
+                  // fontWeight: "700",
+                  fontSize: "12px"
+                }}
+              >
+                {selectedEvent?.services?.notes}
+              </Typography>
+            </Grid>
           </Grid>
-        </Grid>
 
-        <Grid container spacing={1} justifyContent="flex-end" alignItems="center">
-          <Grid item xs={3}>
-            <Button
-              autoFocus
-              onClick={{}}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                border: 1
-              }}
-            >
-              {locales[language].VIEW_DETAILS}
-            </Button>
+          <Grid container spacing={1} justifyContent="flex-end" alignItems="center">
+            <Grid item xs={3}>
+              <Button
+                autoFocus
+                onClick={handleNavigateViewDetails}
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
+                }}
+              >
+                {locales[language].VIEW_DETAILS}
+              </Button>
+            </Grid>
+            <Grid item xs={3}>
+              <Button
+                disabled="true"
+                autoFocus
+                onClick={{}}
+                sx={{
+                  borderColor: (theme) => theme.palette.button.main,
+                  color: (theme) => theme.palette.button.main,
+                  border: 1
+                }}
+              >
+                {locales[language].SAVE}
+              </Button>
+            </Grid>
           </Grid>
-          <Grid item xs={3}>
-            <Button
-              disabled="true"
-              autoFocus
-              onClick={{}}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                border: 1
-              }}
-            >
-              {locales[language].SAVE}
-            </Button>
-          </Grid>
-        </Grid>
+        </form>
       </Box>
     </>
   );

@@ -45,6 +45,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import AppointmentPopover from "./components/appointmentPopover";
+import flatten from "lodash.flatten";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -60,13 +61,20 @@ const CalenderView = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
+    const tempEvents = [];
     return () => {
       console.log("default Date --", defaultDate);
       dispatch(getResourcesList())
-        // dispatch(fetchResourceDeteailsThunk())
         .unwrap()
         .then((resp) => {
           setResourceMap(resp);
+          resp?.forEach((resource) => tempEvents.push(resource.appointments));
+          tempEvents.flat().forEach((event) => {
+            event.start = new Date(event.timeSlot.start);
+            event.end = new Date(event.timeSlot.end);
+          });
+          console.log(tempEvents);
+          setMyEvents(flatten(tempEvents));
         })
         .catch((err) => {
           dispatch(
@@ -80,29 +88,31 @@ const CalenderView = () => {
     };
   }, [defaultDate]);
 
-  useEffect(() => {
-    return () => {
-      dispatch(getEventList())
-        // dispatch(fetchResourceDeteailsThunk())
-        .unwrap()
-        .then((resp) => {
-          resp.forEach((event) => {
-            event.start = new Date(event.start);
-            event.end = new Date(event.end);
-          });
-          setMyEvents(resp);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
-  }, [defaultDate]);
+  // useEffect(() => {
+  //   return () => {
+  //     dispatch(getEventList())
+  //       // dispatch(fetchResourceDeteailsThunk())
+  //       .unwrap()
+  //       .then((resp) => {
+
+  //         resp.forEach((event) => {
+  //           event.start = new Date(event.start);
+  //           event.end = new Date(event.end);
+  //         });
+  //         console.log(resp);
+  //         // setMyEvents(resp);
+  //       })
+  //       .catch((err) => {
+  //         dispatch(
+  //           showSnackBar({
+  //             open: true,
+  //             message: err.message,
+  //             type: "error"
+  //           })
+  //         );
+  //       });
+  //   };
+  // }, [defaultDate]);
 
   const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
 
@@ -180,18 +190,23 @@ const CalenderView = () => {
   // );
 
   const getEventServicesFormatted = (services) => {
-    const inputString = services.map((item) => item).join(" + ");
+    // const inputString = services?.map((item) => item.name).join(" + ");
 
-    // Split the input string by "+"
-    const parts = inputString.split(" + ");
+    // // Split the input string by "+"
+    // const parts = inputString?.split(" + ");
 
-    // Filter out the "Bodywork" and "50 min" parts
-    const mainPart = parts.filter((part) => !part.includes("Addon")).join(" + ");
+    // // Filter out the "Bodywork" and "50 min" parts
+    // const mainPart = parts?.filter((part) => !part.includes("Addon")).join(" + ");
 
-    // Filter out the "Addon" parts and count them
-    const addonCount = parts.filter((part) => part.includes("Addon")).length;
+    // // Filter out the "Addon" parts and count them
+    // const addonCount = parts?.filter((part) => part.includes("Addon")).length;
 
-    return `${mainPart} ${addonCount > 0 ? `+ ${addonCount} Add ons` : ""}`;
+    // return `${mainPart} ${addonCount > 0 ? `+ ${addonCount} Add ons` : ""}`;
+    return services?.map((item) => {
+      const serviceName = item.name;
+      const addOnsLength = item?.adons?.length;
+      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+    });
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -244,10 +259,7 @@ const CalenderView = () => {
     return (
       <Box sx={{ display: "flex" }}>
         <Badge
-          badgeContent={
-            myEvents.filter((x) => x.start.getDate() === defaultDate?.getDate() && x.resourceId === resource.resourceId)
-              ?.length
-          }
+          badgeContent={resource?.appointments?.length}
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
@@ -365,6 +377,7 @@ const CalenderView = () => {
             }}
           >
             {getEventServicesFormatted(event.services)}
+            {/* {event?.services?.map((item) => item?.name)} */}
           </Typography>
           <Typography
             sx={{
@@ -513,7 +526,7 @@ const CalenderView = () => {
           views={views}
           events={myEvents}
           localizer={localizer}
-          resourceIdAccessor="resourceId"
+          resourceIdAccessor="practitionerId"
           resources={resourceMap}
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
@@ -541,7 +554,7 @@ const CalenderView = () => {
           }}
           sx={{ width: "100%", height: "100%" }}
         >
-          <AppointmentPopover selectedEvent={selectedEvent} />
+          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
         </Popover>
       </Box>
     </>
