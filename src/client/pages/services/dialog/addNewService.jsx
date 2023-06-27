@@ -176,6 +176,8 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setSelectedAddOnsList([]);
+        setSelectedComplList([]);
       })
       .catch((err) => {
         dispatch(
