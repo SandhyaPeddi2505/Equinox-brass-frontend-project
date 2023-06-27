@@ -352,5 +352,13 @@ module.exports = {
   SERVICE_TYPES: {
     ADDONS: "ADDON",
     REGULAR: "REGULAR"
+  },
+  PRACTITIONER_TYPES: {
+    MALE_LABEL: "male",
+    FEMALE_LABEL: "female",
+    NON_BINARY_LABEL: "nonBinary",
+    MALE: "Male",
+    FEMALE: "Female",
+    NA: "NA"
   }
 };

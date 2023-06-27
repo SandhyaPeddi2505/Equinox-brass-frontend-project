@@ -1,0 +1,75 @@
+import React from "react";
+import { TreeItem, TreeView } from "@mui/lab";
+import { ChevronRight, ExpandMore } from "@mui/icons-material";
+import { Checkbox, Tooltip } from "@mui/material";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CustomTooltip from "./tootlTip";
+
+function ServicesTreeView({ expanded, serviceSelection, handleServiceGroup, treeData, setExpanded, serviceGroupName }) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  const handleExpandClick = (serviceId) => {
+    if (expanded.includes(serviceId)) {
+      setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
+    } else {
+      setExpanded((prev) => [...prev].concat(serviceId));
+    }
+  };
+  const renderTree = (nodes) => (
+    <TreeItem
+      key={nodes.serviceId}
+      nodeId={nodes.serviceId}
+      onClick={() => handleExpandClick(nodes.serviceId)}
+      label={
+        <>
+          <Checkbox
+            checked={
+              serviceSelection?.length
+                ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
+                : false
+            }
+            tabIndex={-1}
+            disableRipple
+            onClick={(event) => {
+              handleServiceGroup(event, {
+                ...nodes,
+                serviceGroupName
+              });
+            }}
+          />
+          {nodes.serviceName}{" "}
+          {nodes.isAvailableInServicePackage && (
+            <CustomTooltip
+              title={locales[language].PART_OF_PACKAGE}
+              placement="right"
+              size="lg"
+              variant="outline"
+              color=""
+            >
+              <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+            </CustomTooltip>
+          )}
+        </>
+      }
+    >
+      {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
+    </TreeItem>
+  );
+  return (
+    <TreeView
+      multiSelect
+      defaultCollapseIcon={<ExpandMore />}
+      defaultExpandIcon={<ChevronRight />}
+      selected={serviceSelection}
+      expanded={expanded}
+    >
+      {treeData.map((node) => renderTree(node))}
+    </TreeView>
+  );
+}
+
+export default ServicesTreeView;
