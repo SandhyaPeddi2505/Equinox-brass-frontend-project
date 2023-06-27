@@ -84,9 +84,23 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
       backgroundPosition: "center",
       height: "23px",
       width: "23px",
+      ".hide": {
+        display: "none",
+        background: "linear-gradient(55deg, #24C6DC 0%, #7537C5 100%)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        backgroundClip: "text",
+        textFillColor: "transparent",
+        fontWeight: "500",
+        fontSize: "12px",
+        marginTop: "62px"
+      },
       "&:hover": {
         backgroundImage: `url(${menuIconsHover[name]})`,
-        backgroundColor: "transparent"
+        backgroundColor: "transparent",
+        ".hide": {
+          display: "block"
+        }
       },
       justifyContent: "center",
       paddingTop: "26px",
@@ -104,7 +118,12 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         borderBottom: 0,
         borderImageSource: "linear-gradient(55deg, #24C6DC 0%, #7537C5 100%)",
         backgroundColor: "#fff",
-        "&:hover": { backgroundColor: "#fff" }
+        "&:hover": {
+          backgroundColor: "#fff",
+          ".hide": {
+            display: "none"
+          }
+        }
       }
     };
   };
@@ -116,7 +135,10 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
       backgroundPosition: "center",
       height: "23px",
       "&:hover": {
-        backgroundImage: `url(${menuIconsHover[name]})`
+        backgroundImage: `url(${menuIconsHover[name]})`,
+        ".hide": {
+          display: "block"
+        }
       },
       justifyContent: "center",
       paddingTop: "26px",
@@ -135,7 +157,10 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         borderBottom: 0,
         borderImageSource: "linear-gradient(55deg, #24C6DC 0%, #7537C5 100%)",
         backgroundColor: "#fff",
-        "&:hover": { backgroundColor: "#fff" }
+        "&:hover": { backgroundColor: "#fff" },
+        ".hide": {
+          display: "none"
+        }
       }
     };
   };
@@ -206,6 +231,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                         </Box>
                       )}
                     </>
+                    <Box className="hide">{dt.name}</Box>
                   </ListItemButton>
                 </ListItem>
               ) : (
