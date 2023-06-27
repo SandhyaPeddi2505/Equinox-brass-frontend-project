@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Dialog } from "@mui/material";
+import { Button, Dialog } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -195,6 +195,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         open={isOpen}
         onClose={onClose}
       >
+        <Button onClick={onClose}>Cancle</Button>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
             stepDefinations={stepDefinations}
