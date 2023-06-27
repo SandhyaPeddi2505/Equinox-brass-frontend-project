@@ -173,7 +173,7 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location",
+    locationType: "Default Location"
   },
   bookingReportConstants: {
     all: "All",
@@ -349,5 +349,13 @@ module.exports = {
   SERVICE_TYPES: {
     ADDONS: "ADDON",
     REGULAR: "REGULAR"
+  },
+  PRACTITIONER_TYPES: {
+    MALE_LABEL: "male",
+    FEMALE_LABEL: "female",
+    NON_BINARY_LABEL: "nonBinary",
+    MALE: "Male",
+    FEMALE: "Female",
+    NA: "NA"
   }
 };

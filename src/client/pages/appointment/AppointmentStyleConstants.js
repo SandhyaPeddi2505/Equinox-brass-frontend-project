@@ -17,7 +17,7 @@ const AppointmentStyles = () => {
     marginTop: "24px",
     marginBottom: "24px",
     fontWeight: "400",
-    fontSize: "13px",
+    fontSize: "14px",
     color: (theme) => theme.palette.header.groupText
   };
   const customerServiceContent = {
@@ -134,7 +134,7 @@ const AppointmentStyles = () => {
   };
   const dividerText = {
     fontWeight: "400",
-    fontSize: "13px",
+    fontSize: "14px",
     color: (theme) => theme.palette.secondary.grey
   };
   const profileSummaryBox = {
@@ -381,6 +381,79 @@ const AppointmentStyles = () => {
       lineHeight: "18px"
     }
   };
+  const servicePackageChip = {
+    backgroundColor: "#00000014",
+    padding: "10px",
+    margin: "20px 0 20px 18px",
+    display: "flex",
+    borderRadius: "8px",
+    justifyContent: "space-between"
+  };
+  const servicePackageChipHeader = {
+    fontSize: "15px",
+    fontWeight: 600
+  };
+  const servicePackageChipSubHeader = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "14px",
+    paddingTop: "3px"
+  };
+  const servicePackageChipDelete = {
+    backgroundColor: "rgba(0, 0, 0, 0.26)",
+    color: "#fff",
+    borderRadius: "40px",
+    width: "0.7em",
+    height: "0.7em",
+    padding: "2px",
+    "&:hover": { bgcolor: "rgba(0, 0, 0, 0.4)", cursor: "pointer" }
+  };
+  const servicePackageChipLink = {
+    color: (theme) => theme.palette.error.main,
+    marginTop: "12px",
+    textDecoration: "underline",
+    fontSize: "13px",
+    "&:hover": { cursor: "pointer" }
+  };
+  const serviceNoteText = {
+    color: (theme) => theme.palette.secondary.grey,
+    display: "flex",
+    alignItems: "flexStart",
+    fontSize: "15px",
+    fontStyle: "italic"
+  };
+  const serviceNoteToolTip = {
+    width: "35px",
+    marginRight: "5px"
+  };
+  const serviceToolTipIcon = {
+    marginLeft: "5px",
+    width: "15px"
+  };
+  const tooltipLink = {
+    fontSize: "14px",
+    color: (theme) => theme.palette.button.active,
+    textDecoration: "underline",
+    cursor: "pointer",
+    padding: "0 5px"
+  };
+
+  const practitionerTabs = {
+    flexGrow: 1,
+    maxWidth: { xs: 700, sm: 700, lg: "100%" },
+    paddingTop: "0",
+    paddingBottom: "0",
+    [`& .MuiTabs-scrollButtons`]: {
+      color: "#FFF",
+      width: "20px",
+      height: "20px",
+      marginBottom: "13px",
+      borderRadius: "50%",
+      backgroundColor: "#8C71DF",
+      "&.Mui-disabled": { opacity: 0 }
+    }
+  };
+  const radioGroups = { marginTop: "18px", marginBottom: "18px" };
+  const practitionerTabsBox = { marginBottom: "24px" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -458,7 +531,19 @@ const AppointmentStyles = () => {
     activeServicePackageButton,
     selectedServiceIcon,
     appointmentLoader,
-    appointmentDateChip
+    appointmentDateChip,
+    servicePackageChip,
+    servicePackageChipHeader,
+    servicePackageChipSubHeader,
+    servicePackageChipDelete,
+    servicePackageChipLink,
+    serviceNoteText,
+    serviceToolTipIcon,
+    serviceNoteToolTip,
+    tooltipLink,
+    practitionerTabs,
+    radioGroups,
+    practitionerTabsBox
   };
 };
 export default AppointmentStyles;
