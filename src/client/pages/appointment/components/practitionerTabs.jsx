@@ -46,11 +46,11 @@ function PractitionerGroupTabs({
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
   useEffect(() => {
-    if (selectedGroupId) {
+    if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
       setSelectedServiceData(ServicesByServiceGroupId);
     }
-  }, [selectedGroupId]);
+  }, [selectedGroupId, serviceGroups]);
 
   const getGroupData = (id) => {
     setSelectedGroupId(id);
@@ -58,11 +58,14 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (value) => {
     setSelectedGender(value);
-    const serviceObj = serviceSelectionGrouped.find((e) => e.serviceGroupName === selectedServiceData.serviceGroupName);
-    serviceObj.practitionerId = parseInt(value);
-    setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
+    if (!isEmpty(selectedServiceData)) {
+      const serviceObj = serviceSelectionGrouped.find(
+        (e) => e.serviceGroupName === selectedServiceData.serviceGroupName
+      );
+      serviceObj.practitionerId = parseInt(value);
+      setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
+    }
   };
-
   const matchedData =
     serviceGroups &&
     serviceGroups.filter((item) => {
@@ -70,6 +73,13 @@ function PractitionerGroupTabs({
         return selectedItem.serviceGroupName === item.serviceGroupName;
       });
     });
+
+  const findSelectedPractitioner =
+    serviceSelectionGrouped && serviceSelectionGrouped?.map((item) => item.practitonerId);
+
+  const checkIdMatch = (id, idArray) => {
+    return idArray.some((item) => item === id);
+  };
 
   const getRadioOptions = (data, label, field) => {
     return (
@@ -94,13 +104,26 @@ function PractitionerGroupTabs({
               data.map((item) => {
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
-                    <FormControlLabel
-                      disabled={anyPractitioner}
-                      key={item.id}
-                      value={item.id}
-                      control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                      label={item.firstName}
-                    />
+                    <>
+                      {isEmpty(findSelectedPractitioner) ? (
+                        <FormControlLabel
+                          disabled={anyPractitioner}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName}
+                          checked={checkIdMatch(item.id, findSelectedPractitioner)}
+                        />
+                      ) : (
+                        <FormControlLabel
+                          disabled={anyPractitioner}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName}
+                        />
+                      )}
+                    </>
                   );
                 }
               })}
