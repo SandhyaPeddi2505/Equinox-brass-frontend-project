@@ -27,7 +27,9 @@ const AddNewServiceDialog = ({
   setRecodeAddedSuccessfully,
   setNewRecordDetails,
   isAddOn,
-  setIsAddOn
+  setIsAddOn,
+  setGroupData,
+  setSelectedGroupId
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -76,6 +78,12 @@ const AddNewServiceDialog = ({
   useEffect(() => {
     setValue("complementoryEventTypeIds", selectedComplList);
   }, [selectedComplList.length]);
+
+  const serviceGroups = () => {
+    dispatch(getServiceGroups()).then((resp) => {
+      setGroupData(resp?.payload?.data);
+    });
+  };
 
   const {
     register,
@@ -159,7 +167,8 @@ const AddNewServiceDialog = ({
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
-        dispatch(getServiceGroups());
+        serviceGroups();
+        setSelectedGroupId(data?.serviceGroupId);
         reset();
         setLoading(false);
         setRefreshParent(true);
@@ -167,6 +176,8 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setSelectedAddOnsList([]);
+        setSelectedComplList([]);
       })
       .catch((err) => {
         dispatch(
