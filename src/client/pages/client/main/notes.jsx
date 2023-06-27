@@ -38,6 +38,7 @@ import { closeSnackBar } from "@redux/slices/global";
 import { Controller, useForm } from "react-hook-form";
 import JoditEditor from "jodit-react";
 
+import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -516,9 +517,12 @@ const Notes = (props) => {
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid container>
-                  <Grid item lg={8} md={8} xl={8}>
+                <Grid container spacing={2}>
+                  <Grid item lg={8} md={8} xl={8}
+                    className="add-note-type"
+                  >
                     <Controller
+
                       name="note"
                       control={control}
                       rules={{
@@ -544,31 +548,31 @@ const Notes = (props) => {
                     />
                   </Grid>
                   <Grid item lg={4} md={4} xl={4}>
-                  <Box>
-                    <FormControl fullWidth>
-                      <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        onChange={addHandelDropChange}
-                        label={locales[language].NOTE_TYPE}
-                        defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
-                        className="edit-type-note"
-                      >
-                        {noteTypes &&
-                          noteTypes?.map((option) => (
-                            <MenuItem
-                              key={option.noteTypeName}
-                              value={option.noteTypeName}
-                              sx={ClientStyles().filterListBg}
-                              onClick={() => ChangeSelectedType(option)}
-                            >
-                              <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
-                            </MenuItem>
-                          ))}
-                      </Select>
-                    </FormControl>
-                  </Box>
+                    <Box>
+                      <FormControl fullWidth>
+                        <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                        <Select
+                          labelId="demo-simple-select-standard-label"
+                          id="demo-simple-select-standard"
+                          onChange={addHandelDropChange}
+                          label={locales[language].NOTE_TYPE}
+                          defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                          className="edit-type-note"
+                        >
+                          {noteTypes &&
+                            noteTypes?.map((option) => (
+                              <MenuItem
+                                key={option.noteTypeName}
+                                value={option.noteTypeName}
+                                sx={ClientStyles().filterListBg}
+                                onClick={() => ChangeSelectedType(option)}
+                              >
+                                <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                              </MenuItem>
+                            ))}
+                        </Select>
+                      </FormControl>
+                    </Box>
                   </Grid>
                 </Grid>
                 <Controller
@@ -690,19 +694,26 @@ const Notes = (props) => {
                   </Box>
                   <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
-                    <Box sx={ClientStyles().defaultContent}>
-                      {selectedList?.modifiedOn
-                        ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                        : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                      |
-                      {selectedList?.modifiedOn
-                        ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
-                        : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
-                    </Box>
-                    <Box sx={ClientStyles().defaultContent}>
-                      {selectedList?.modifiedBy
-                        ? selectedList?.modifiedBy
-                        : selectedList?.createdBy}
+                    <Box sx={{ display: "flex" }}>
+                      <Box sx={ClientStyles().defaultContent}>
+                        {selectedList?.modifiedBy
+                          ? selectedList?.modifiedBy
+                          : selectedList?.createdBy}
+                      </Box>
+                      <FiberManualRecordRoundedIcon
+                        fontSize="1px"
+                        sx={{marginLeft:"4px",marginRight:"4px", color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <Box sx={ClientStyles().defaultContent}>
+                        {selectedList?.modifiedOn
+                          ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
+                          : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                        |
+                        {selectedList?.modifiedOn
+                          ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
+                          : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                      </Box>
+
                     </Box>
                   </Box>
 
