@@ -57,6 +57,7 @@ const SelectServices = ({
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
+          serviceGroupId: grouped_data[item][0]?.parent,
           services: grouped_data[item]
         };
       });

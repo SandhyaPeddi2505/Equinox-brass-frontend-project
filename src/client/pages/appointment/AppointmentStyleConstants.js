@@ -427,6 +427,23 @@ const AppointmentStyles = () => {
     padding: "0 5px"
   };
 
+  const practitionerTabs = {
+    flexGrow: 1,
+    maxWidth: { xs: 700, sm: 700, lg: "100%" },
+    paddingTop: "0",
+    paddingBottom: "0",
+    [`& .MuiTabs-scrollButtons`]: {
+      color: "#FFF",
+      width: "20px",
+      height: "20px",
+      marginBottom: "13px",
+      borderRadius: "50%",
+      backgroundColor: "#8C71DF",
+      "&.Mui-disabled": { opacity: 0 }
+    }
+  };
+  const radioGroups = { marginTop: "18px", marginBottom: "18px" };
+  const practitionerTabsBox = { marginBottom: "24px" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -512,7 +529,10 @@ const AppointmentStyles = () => {
     serviceNoteText,
     serviceToolTipIcon,
     serviceNoteToolTip,
-    tooltipLink
+    tooltipLink,
+    practitionerTabs,
+    radioGroups,
+    practitionerTabsBox
   };
 };
 export default AppointmentStyles;

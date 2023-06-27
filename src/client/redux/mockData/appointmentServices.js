@@ -1,13 +1,13 @@
 export const services = {
   serviceGroupId: 48,
-  serviceGroupName: "Body treatments",
+  serviceGroupName: "Body Treatments",
   description: "string",
   displayName: "string",
   orgClientId: 0,
   services: [
     {
-      serviceGroupName: "Body treatments",
-      serviceId: 2,
+      serviceGroupName: "Body Treatments",
+      serviceId: 341,
       parent: 48,
       isAvailableInServicePackage: true,
       serviceName: "waxing",
@@ -15,16 +15,16 @@ export const services = {
       eventServiceType: "string",
       services: [
         {
-          serviceId: 3,
+          serviceId: 354,
           serviceName: "face and neck waxing",
-          parent: 2,
+          parent: 341,
           displayName: "string",
           eventServiceType: "string",
           services: [
             {
-              serviceId: 4,
+              serviceId: 316,
               serviceName: "Eyebrow shaping",
-              parent: 3,
+              parent: 354,
               displayName: "string",
               eventServiceType: "string"
             }

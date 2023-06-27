@@ -111,26 +111,12 @@ function PractitionerGroupTabs({
   };
   return (
     <>
-      <Box sx={{ marginBottom: "24px" }}>
+      <Box sx={AppointmentStyles().practitionerTabsBox}>
         <Tabs
           value={false}
           variant="scrollable"
           aria-label="visible arrows tabs example"
-          sx={{
-            flexGrow: 1,
-            maxWidth: { xs: 700, sm: 700, lg: "100%" },
-            paddingTop: "0",
-            paddingBottom: "0",
-            [`& .${tabsClasses.scrollButtons}`]: {
-              color: "#FFF",
-              width: "20px",
-              height: "20px",
-              marginBottom: "13px",
-              borderRadius: "50%",
-              backgroundColor: "#8C71DF",
-              "&.Mui-disabled": { opacity: 0 }
-            }
-          }}
+          sx={AppointmentStyles().practitionerTabs}
         >
           {serviceGroups?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
@@ -166,7 +152,7 @@ function PractitionerGroupTabs({
           )}
         </Tabs>
       </Box>
-      <FormGroup sx={{ marginTop: "18px", marginBottom: "18px" }}>
+      <FormGroup sx={AppointmentStyles().radioGroups}>
         <FormControlLabel
           sx={AppointmentStyles().anyPractitioner}
           control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
