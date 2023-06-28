@@ -27,7 +27,7 @@ import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
-import { isEmpty } from "lodash";
+import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 
 const SelectPractitioner = ({
@@ -55,22 +55,23 @@ const SelectPractitioner = ({
   const [isLoading, setIsLoading] = useState(false);
   const [practitioner, setPractitioner] = useState([]);
   const [practitionerData, setPractitionerData] = useState([]);
+  const [serviceId, setServiceId] = useState(null);
 
   useEffect(() => {
-    if (selectedGroupId) {
-      dispatch(getPrefFormData())
+    if (serviceId) {
+      dispatch(getPractitionerByServiceId(serviceId))
         .unwrap()
         .then((resp) => setPractitionerData(resp.data))
         .catch((err) => console.log(err));
     }
-  }, [selectedGroupId]);
+  }, [serviceId]);
 
   useEffect(() => {
-    if (practitionerData.length !== 0) {
-      const data = practitionerData.find((val) => val.id === selectedGroupId);
-      setPractitioner(data.practitioners || []);
+    if (practitionerData?.length !== 0) {
+      const data = practitionerData?.find((val) => val.id === serviceId);
+      setPractitioner(data?.practitioners || []);
     }
-  }, [selectedGroupId, practitionerData]);
+  }, [serviceId, practitionerData]);
 
   const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
   const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
@@ -139,9 +140,9 @@ const SelectPractitioner = ({
           )
         }}
       />
-      <Grid container sx={{ marginTop: "40px" }}>
+      <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>
-          <Grid item lg={7}>
+          <Grid item lg={8}>
             <PractitionerGroupTabs
               searchParam={searchParam}
               serviceGroups={serviceGroups}
@@ -162,6 +163,8 @@ const SelectPractitioner = ({
               serviceSelectionGrouped={serviceSelectionGrouped}
               setServiceSelectionGrouped={setServiceSelectionGrouped}
               practitionerData={practitioner}
+              serviceId={serviceId}
+              setServiceId={setServiceId}
             />
           </Grid>
         </>
