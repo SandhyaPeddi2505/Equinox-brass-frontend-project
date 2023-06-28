@@ -10,7 +10,6 @@ import YourServiceSelection from "@pages/appointment/components/yourServiceSelec
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
-import { services as servicesData } from "@redux/mockData/appointmentServices";
 
 const SelectServices = ({
   clientId,
@@ -33,6 +32,7 @@ const SelectServices = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
+  const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
 
   useEffect(() => {
     if (clientId) dispatch(getServicePackageGroups(clientId));
@@ -97,10 +97,10 @@ const SelectServices = ({
   const handleSearch = (value) => {
     let nodeIds = [];
     if (value) {
-      const listOfIds = findServiceElementId(value, servicesData.services);
+      const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parent));
-      getAllFathers(nodeIds[0], servicesData.services, nodeIds);
+      getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
     setExpanded(nodeIds);
   };
@@ -157,10 +157,10 @@ const SelectServices = ({
                 serviceSelection={serviceSelection}
                 handleServiceGroup={handleServiceGroup}
                 setServiceSelection={setServiceSelection}
-                servicesData={servicesData.services}
                 expanded={expanded}
-                serviceGroupName={servicesData.serviceGroupName}
                 setExpanded={setExpanded}
+                selectedServiceGroupData={selectedServiceGroupData}
+                setSelectedServiceGroupData={setSelectedServiceGroupData}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>

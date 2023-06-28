@@ -14,19 +14,18 @@ function ServiceGroupTabs({
   setSelectedGroupId,
   serviceSelection,
   handleServiceGroup,
-  serviceGroupName,
-  servicesData,
   expanded,
-  setExpanded
+  setExpanded,
+  selectedServiceGroupData,
+  setSelectedServiceGroupData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [selectedServiceData, setSelectedServiceData] = useState(null);
 
   useEffect(() => {
     if (selectedGroupId) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
-      setSelectedServiceData(ServicesByServiceGroupId);
+      setSelectedServiceGroupData(ServicesByServiceGroupId);
     }
   }, [selectedGroupId]);
 
@@ -77,17 +76,17 @@ function ServiceGroupTabs({
           )}
         </Tabs>
       </Box>
-      {selectedServiceData && (
+      {selectedServiceGroupData && (
         <>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceData.name}</Typography>
+          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceGroupData.name}</Typography>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
-            treeData={servicesData}
+            treeData={selectedServiceGroupData?.services}
             expanded={expanded}
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
-            serviceGroupName={serviceGroupName}
+            serviceGroupName={selectedServiceGroupData?.serviceGroupName}
           />
         </>
       )}
