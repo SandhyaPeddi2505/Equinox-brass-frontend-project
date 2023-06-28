@@ -1,4 +1,4 @@
-import { Box, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
 import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
@@ -11,7 +11,7 @@ import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { experimentalStyled as styled } from "@mui/material/styles";
-
+import AddNewServiceDialog from "../dialog/addNewService";
 const ServiceProfile = ({
   Profile,
   ServiceType,
@@ -20,11 +20,17 @@ const ServiceProfile = ({
   formRef,
   selectedGroupId,
   serviceGroupData,
-  selectedServiceId
+  selectedServiceId,
+  setIsAddOn,
+  isAddOn,
+  setRefreshParent,
+  setNewlyAddedServiceId,
+  setRecodeAddedSuccessfully,
+  setNewRecordDetails
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const [open, setIsOpen] = useState(false);
   const [groupId, setGroupId] = useState(selectedGroupId);
   const [eventServiceType, setEventServiceType] = useState(Profile?.eventServiceType);
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
@@ -199,6 +205,9 @@ const ServiceProfile = ({
       />
     );
   };
+  const handleClose = () => {
+    setIsOpen(!open);
+  };
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -356,6 +365,12 @@ const ServiceProfile = ({
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_TYPE}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{eventServiceType || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].BASE_PRICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
                     {Profile?.basePrice ? "$".concat(Profile?.basePrice) : "NA"}
@@ -370,7 +385,21 @@ const ServiceProfile = ({
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].PRICING_BY_LOCATION}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>
+                    {Profile?.isPricingByLocation ? "Yes" : "No"}
+                  </Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].DURATION}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.duration || "NA"}</Typography>
+                </Item>
+              </Grid>
+              <Grid xs={2} sm={4} md={4} p={0}>
+                <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
+                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].MASTER_SERVICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.duration || "NA"}</Typography>
                 </Item>
               </Grid>
@@ -392,10 +421,24 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.instructions}</Typography>
                 </Item>
               </Grid>
+              <Button onClick={handleClose}>Add new sub service</Button>
             </Grid>
           </>
         )}
       </form>
+      <AddNewServiceDialog
+        open={open}
+        handleClose={handleClose}
+        selectedGroupId={selectedGroupId}
+        isAddOn={isAddOn}
+        setIsAddOn={setIsAddOn}
+        serviceGroup={serviceGroupData}
+        setRefreshParent={setRefreshParent}
+        setNewlyAddedServiceId={setNewlyAddedServiceId}
+        setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+        setNewRecordDetails={setNewRecordDetails}
+        selectedServiceId={selectedServiceId}
+      />
     </Box>
   );
 };

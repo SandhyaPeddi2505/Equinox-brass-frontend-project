@@ -239,6 +239,13 @@ const Services = (props) => {
                 selectedGroupName={selectedGroupName}
                 setSelectedServiceData={setSelectedServiceData}
                 setstatus={setStatusDel}
+                isAddOn={isAddOn}
+                setIsAddOn={setIsAddOn}
+                serviceGroup={serviceGroup?.data}
+                setRefreshParent={setRefreshParent}
+                setNewlyAddedServiceId={setNewlyAddedServiceId}
+                setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+                setNewRecordDetails={setNewRecordDetails}
               ></ServiceMeta>
             </Box>
           ) : null}

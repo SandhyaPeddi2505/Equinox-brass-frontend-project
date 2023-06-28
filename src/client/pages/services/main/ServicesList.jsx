@@ -10,7 +10,7 @@ import {
   Typography
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-
+import CollapsibleListItem from "./collapsibleListItem";
 import { Search } from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
@@ -84,35 +84,58 @@ function ServicesList({
           </Box>
         </List>
         <List sx={ServiceStyles().serviceList}>
-          {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
-            <ListItem
-              sx={
-                newlyAddedServiceId > 0
-                  ? newlyAddedServiceId === service.serviceId
+        {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
+            service?.subServices?.length === 0 ? (
+              <ListItem
+                sx={
+                  newlyAddedServiceId > 0
+                    ? newlyAddedServiceId === service.serviceId
+                      ? ServiceStyles().selectedServiceListItemButton
+                      : ServiceStyles().serviceListItem
+                    : selectedService?.serviceId === service.serviceId ||
+                      (selectedService?.serviceId === undefined && index === 0)
                     ? ServiceStyles().selectedServiceListItemButton
                     : ServiceStyles().serviceListItem
-                  : selectedService?.serviceId === service.serviceId ||
-                    (selectedService?.serviceId === undefined && index === 0)
-                  ? ServiceStyles().selectedServiceListItemButton
-                  : ServiceStyles().serviceListItem
-              }
-              key={service.serviceName + "_" + service.serviceId}
-              disableGutters
-            >
-              <ListItemButton
-                onClick={() => {
-                  newlyAddedServiceId && setNewlyAddedServiceId(0);
-                  setSelectedService(service);
-                }}
-                disablePadding
-                disableRipple
-                disableFocusRipple
-                sx={ServiceStyles().listItemButton}
+                }
+                key={service.serviceName + "_" + service.serviceId}
+                disableGutters
               >
-                {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
-              </ListItemButton>
-            </ListItem>
-          ))}
+                <ListItemButton
+                  onClick={() => setSelectedService(service)}
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={ServiceStyles().listItemButton}
+                >
+                  {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                </ListItemButton>
+              </ListItem>
+            ) : (
+              <ListItem
+                sx={
+                  newlyAddedServiceId > 0
+                    ? newlyAddedServiceId === service.serviceId
+                      ? ServiceStyles().selectedServiceListItemButton
+                      : ServiceStyles().serviceListItem
+                    : selectedService?.serviceId === service.serviceId ||
+                      (selectedService?.serviceId === undefined && index === 0)
+                    ? ServiceStyles().selectedServiceListItemButton
+                    : ServiceStyles().serviceListItem
+                }
+                key={service.serviceName + "_" + service.serviceId}
+                disableGutters
+              >
+                <CollapsibleListItem
+                  service={updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                  subServices={service.subServices}
+                  click={() => {
+                    setSelectedService(service);
+                  }}
+                  setSelectedService={setSelectedService}
+                />
+              </ListItem>
+            )
+          )}
         </List>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>
           {locales[language].ADD_SERVICE}

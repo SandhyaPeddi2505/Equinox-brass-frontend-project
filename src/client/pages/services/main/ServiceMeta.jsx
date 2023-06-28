@@ -1,10 +1,11 @@
-import { Box, Chip, IconButton, Paper, Tab, Typography } from "@mui/material";
+import { Box, Chip, IconButton, Paper, Tab, Typography, Switch } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -23,11 +24,18 @@ import { showSnackBar } from "@redux/slices/global";
 
 const ServiceMeta = ({
   selectedService,
-  selectedGroupId,
   serviceGroupData,
   selectedGroupName,
   setSelectedServiceData,
-  setstatus
+  setstatus,
+  isAddOn,
+  setIsAddOn,
+  selectedGroupId,
+  serviceGroup,
+  setRefreshParent,
+  setNewlyAddedServiceId,
+  setRecodeAddedSuccessfully,
+  setNewRecordDetails
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -188,6 +196,10 @@ const ServiceMeta = ({
       });
   };
 
+  const handleChangeValue = (e) => {
+    console.log(e.target.checked);
+  };
+
   return (
     <>
       <Box sx={ServiceStyles().parentBoxMeta}>
@@ -200,6 +212,16 @@ const ServiceMeta = ({
                   <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
                 </Typography>
                 <Box display="flex" justifyContent="flex-end" width="69px">
+                  {!editModeOn && (
+                    <>
+                      <FormGroup>
+                        <FormControlLabel
+                          control={<Switch color="secondary" onChange={handleChangeValue} defaultChecked />}
+                          label="Show in Member App"
+                        />
+                      </FormGroup>
+                    </>
+                  )}
                   {activeTab === 1 &&
                     (editModeOn ? (
                       <>
@@ -276,6 +298,13 @@ const ServiceMeta = ({
                       serviceGroupData={serviceGroupData?.data}
                       formRef={formRef}
                       selectedServiceId={selectedService?.serviceId}
+                      isAddOn={isAddOn}
+                      setIsAddOn={setIsAddOn}
+                      serviceGroup={serviceGroup?.data}
+                      setRefreshParent={setRefreshParent}
+                      setNewlyAddedServiceId={setNewlyAddedServiceId}
+                      setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+                      setNewRecordDetails={setNewRecordDetails}
                     />
                   </TabPanel>
                   {locationDetailsData && (

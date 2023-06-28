@@ -28,8 +28,7 @@ const AddNewServiceDialog = ({
   setNewRecordDetails,
   isAddOn,
   setIsAddOn,
-  setGroupData,
-  setSelectedGroupId
+  selectedServiceId
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -125,6 +124,7 @@ const AddNewServiceDialog = ({
     const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
+      parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
       duration: data?.duration || 0,
       description: data?.description || "",

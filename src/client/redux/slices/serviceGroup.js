@@ -105,9 +105,388 @@ export const serviceGroupDetails = createSlice({
 });
 
 export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) => {
-  return apiCall({ url: SERVICEGROUP.getServiceGroup(data), method: "GET", data }).then((response) => {
-    return response;
-  });
+  // return apiCall({ url: SERVICEGROUP.getServiceGroup(data), method: "GET", data }).then((response) => {
+  //   return response;
+  // });
+  return {
+    status: "Success",
+
+    data: [
+      {
+        serviceGroupId: 3,
+
+        serviceGroupName: "Body Work",
+
+        description: "Body Work",
+
+        displayName: "Body Work",
+
+        orgClientId: 0,
+
+        services: [
+          {
+            serviceId: 16,
+
+            serviceName: "deep massage",
+
+            displayName: "Deep Massage",
+
+            eventServiceType: "REGULAR",
+
+            duration: 42,
+
+            description: "Deep Massage",
+
+            orgClientId: 1,
+
+            isActive: true,
+
+            createdOn: "2023-06-26T09:34:45.387+00:00",
+
+            modifiedOn: null,
+
+            createdBy: "Pilates.tuser1est@equinox.com",
+
+            modifiedBy: null,
+
+            remarks: null,
+
+            instructions: "spa",
+
+            eventCategory: null,
+
+            eventSubCategory: null,
+
+            evetClassification: null,
+
+            eventCode: null,
+
+            prepTime: 23,
+
+            cleanupTime: 14,
+
+            basePrice: 3030.0,
+
+            complimentaryEventTypeId: null,
+
+            minClient: null,
+
+            maxClient: null,
+
+            isPricingByLocation: true,
+
+            addOnEventTypeIds: [],
+
+            complementoryEventTypeIds: [],
+
+            subServices: []
+          },
+
+          {
+            serviceId: 11,
+
+            serviceName: "waxing",
+
+            displayName: "Waxing display",
+
+            eventServiceType: "REGULAR",
+
+            duration: 42,
+
+            description: "Waxing desc",
+
+            orgClientId: 1,
+
+            isActive: true,
+
+            createdOn: "2023-06-26T06:09:24.920+00:00",
+
+            modifiedOn: null,
+
+            createdBy: "Pilates.tuser1est@equinox.com",
+
+            modifiedBy: null,
+
+            remarks: null,
+
+            instructions: "spa",
+
+            eventCategory: null,
+
+            eventSubCategory: null,
+
+            evetClassification: null,
+
+            eventCode: null,
+
+            prepTime: 23,
+
+            cleanupTime: 14,
+
+            basePrice: 3030.0,
+
+            complimentaryEventTypeId: null,
+
+            minClient: null,
+
+            maxClient: null,
+
+            isPricingByLocation: true,
+
+            addOnEventTypeIds: [],
+
+            complementoryEventTypeIds: [],
+
+            subServices: [
+              {
+                serviceId: 15,
+
+                serviceName: "chest & back waxing",
+
+                displayName: "Chest & back waxing",
+
+                eventServiceType: "REGULAR",
+
+                duration: 42,
+
+                description: "Chest & back waxingt",
+
+                orgClientId: 1,
+
+                isActive: true,
+
+                createdOn: "2023-06-26T09:33:12.514+00:00",
+
+                modifiedOn: null,
+
+                createdBy: "Pilates.tuser1est@equinox.com",
+
+                modifiedBy: null,
+
+                remarks: null,
+
+                instructions: "spa",
+
+                eventCategory: null,
+
+                eventSubCategory: null,
+
+                evetClassification: null,
+
+                eventCode: null,
+
+                prepTime: 23,
+
+                cleanupTime: 14,
+
+                basePrice: 3030.0,
+
+                complimentaryEventTypeId: null,
+
+                minClient: null,
+
+                maxClient: null,
+
+                isPricingByLocation: true,
+
+                addOnEventTypeIds: [],
+
+                complementoryEventTypeIds: [],
+
+                subSubServices: []
+              },
+
+              {
+                serviceId: 12,
+
+                serviceName: "neck & face waxing",
+
+                displayName: "Neck and Face waxing display",
+
+                eventServiceType: "REGULAR",
+
+                duration: 42,
+
+                description: "Neck and Face waxing desc",
+
+                orgClientId: 1,
+
+                isActive: true,
+
+                createdOn: "2023-06-26T06:10:46.224+00:00",
+
+                modifiedOn: null,
+
+                createdBy: "Pilates.tuser1est@equinox.com",
+
+                modifiedBy: null,
+
+                remarks: null,
+
+                instructions: "spa",
+
+                eventCategory: null,
+
+                eventSubCategory: null,
+
+                evetClassification: null,
+
+                eventCode: null,
+
+                prepTime: 23,
+
+                cleanupTime: 14,
+
+                basePrice: 3030.0,
+
+                complimentaryEventTypeId: null,
+
+                minClient: null,
+
+                maxClient: null,
+
+                isPricingByLocation: true,
+
+                addOnEventTypeIds: [],
+
+                complementoryEventTypeIds: [],
+
+                subSubServices: [
+                  {
+                    serviceId: 13,
+
+                    serviceName: "eye brow shaping",
+
+                    displayName: "Eye brow shaping display",
+
+                    eventServiceType: "REGULAR",
+
+                    duration: 42,
+
+                    description: "Eye brow shaping desc",
+
+                    orgClientId: 1,
+
+                    isActive: true,
+
+                    createdOn: "2023-06-26T06:14:38.892+00:00",
+
+                    modifiedOn: null,
+
+                    createdBy: "Pilates.tuser1est@equinox.com",
+
+                    modifiedBy: null,
+
+                    remarks: null,
+
+                    instructions: "spa",
+
+                    eventCategory: null,
+
+                    eventSubCategory: null,
+
+                    evetClassification: null,
+
+                    eventCode: null,
+
+                    prepTime: 23,
+
+                    cleanupTime: 14,
+
+                    basePrice: 3030.0,
+
+                    complimentaryEventTypeId: null,
+
+                    minClient: null,
+
+                    maxClient: null,
+
+                    isPricingByLocation: true,
+
+                    addOnEventTypeIds: [],
+
+                    complementoryEventTypeIds: []
+                  },
+
+                  {
+                    serviceId: 14,
+
+                    serviceName: "facial hair removal treatment",
+
+                    displayName: "Facial hair Removal Treatment",
+
+                    eventServiceType: "REGULAR",
+
+                    duration: 42,
+
+                    description: "Facial hair Removal Treatment",
+
+                    orgClientId: 1,
+
+                    isActive: true,
+
+                    createdOn: "2023-06-26T08:58:31.392+00:00",
+
+                    modifiedOn: null,
+
+                    createdBy: "Pilates.tuser1est@equinox.com",
+
+                    modifiedBy: null,
+
+                    remarks: null,
+
+                    instructions: "spa",
+
+                    eventCategory: null,
+
+                    eventSubCategory: null,
+
+                    evetClassification: null,
+
+                    eventCode: null,
+
+                    prepTime: 23,
+
+                    cleanupTime: 14,
+
+                    basePrice: 3030.0,
+
+                    complimentaryEventTypeId: null,
+
+                    minClient: null,
+
+                    maxClient: null,
+
+                    isPricingByLocation: true,
+
+                    addOnEventTypeIds: [],
+
+                    complementoryEventTypeIds: []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+
+        createdOn: "2023-06-26T06:06:46.912+00:00",
+
+        modifiedOn: null,
+
+        createdBy: "1",
+
+        modifiedBy: null,
+
+        colorCode: "Yellow",
+
+        iconURL: "c://Images/icon_1.png",
+
+        isActive: true
+      }
+    ],
+
+    count: 1
+  };
 });
 
 export const createServiceGroup = createAsyncThunk("createServiceGroup", (data) => {
