@@ -13,6 +13,7 @@ import ClientStyles from "../../client/ClientStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import { locales } from "@translations";
+import { useSelector, useDispatch } from "react-redux";
 
 function Row(props) {
   const { row } = props;
