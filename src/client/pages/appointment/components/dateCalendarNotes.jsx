@@ -10,7 +10,7 @@ import map from "lodash.map";
 import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
-import { getDayFromDates, getMonthFromDate } from "@utils/date";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
 import { locales } from "@translations";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -18,8 +18,6 @@ import { DATE_CONFIG } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 
 const moment = require("moment");
-
-const initialValue = dayjs(new Date());
 
 function ServerDay(props) {
   const { highlightedDays = [], day, ...other } = props;
@@ -53,7 +51,7 @@ ServerDay.propTypes = {
   outsideCurrentMonth: PropTypes.bool.isRequired
 };
 
-export default function DateCalendarNotes({ locationId }) {
+export default function DateCalendarNotes({ appointmentDate, employeeId, handleAppointmentDate, locationId }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [highlightedDays, setHighlightedDays] = useState([]);
@@ -61,9 +59,23 @@ export default function DateCalendarNotes({ locationId }) {
   const [note, setNote] = useState("");
   const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [initialValue, setInitialValue] = useState(dayjs(new Date()));
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(calanderNotesList({ locationId, month: getMonthFromDate(new Date()) }))
+    if (appointmentDate) {
+      setInitialValue(dayjs(appointmentDate));
+    }
+  }, [appointmentDate]);
+
+  useEffect(() => {
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month: getMonthFromDate(new Date()),
+        year: getYearFromDate(new Date())
+      })
+    )
       .unwrap()
       .then((response) => {
         if (response.length > 0) {
@@ -85,7 +97,7 @@ export default function DateCalendarNotes({ locationId }) {
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, month }))
+    dispatch(calanderNotesList({ locationId: 1, employeeId, month }))
       .unwrap()
       .then((response) => {
         if (response.length > 0) {
@@ -96,7 +108,9 @@ export default function DateCalendarNotes({ locationId }) {
       });
   };
   const handleDateClick = (newValue) => {
+    setInitialValue(newValue);
     setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+    handleAppointmentDate(newValue.$d);
     const noteRecord = filter(notesRecord, (value, key) => {
       if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
         if (value.note) {
@@ -126,10 +140,11 @@ export default function DateCalendarNotes({ locationId }) {
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateCalendar
           defaultValue={initialValue}
+          value={initialValue}
           onMonthChange={handleMonthChange}
           renderLoading={() => <DayCalendarSkeleton />}
           sx={{
-            width: "228px",
+            width: "276px",
             maxHeight: "290px",
             "& .MuiDateCalendar-root": {}
           }}
