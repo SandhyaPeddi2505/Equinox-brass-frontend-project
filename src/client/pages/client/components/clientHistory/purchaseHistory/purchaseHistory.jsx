@@ -31,13 +31,13 @@ export default function PurchaseHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    setIsLoading(true);
+    // setIsLoading(true);
     dispatch(purchaseHistoryList(clientId))
       .then(() => {
-        setIsLoading(false);
+        // setIsLoading(false);
       })
       .catch(() => {
-        setIsLoading(false);
+        // setIsLoading(false);
       });
   }, []);
 

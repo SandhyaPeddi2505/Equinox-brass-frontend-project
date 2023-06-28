@@ -31,13 +31,13 @@ export default function AppointmentHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    setIsLoading(true);
+    // setIsLoading(true);
     dispatch(appointmentHistoryList(clientId))
       .then(() => {
-        setIsLoading(false);
+        // setIsLoading(false);
       })
       .catch(() => {
-        setIsLoading(false);
+        // setIsLoading(false);
       });
   }, []);
 
