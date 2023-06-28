@@ -17,7 +17,6 @@ import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
 import InputAdornment from "@mui/material/InputAdornment";
 
-
 export default function AppointmentPopover({ selectedEvent, onClose }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -56,13 +55,10 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     // commented this code as it needs to be tested with real API
     // data.profileImage = updatedProfileImage;
 
-    const updatePayload = {
-
-    }
-
+    const updatePayload = {};
   };
 
-  const onError = (data) => { };
+  const onError = (data) => {};
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
@@ -70,9 +66,9 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   };
   return (
     <>
-      <Box sx={{ flexGrow: 1, padding: "10px" }}>
-        <Grid container spacing={1}>
-          <Grid item xs={1}>
+      <Box sx={{ padding: "18px", maxWidth: "428px" }}>
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={{ display: "flex", marginTop: "8px" }}>
             <Box
               sx={{
                 width: "35px",
@@ -81,55 +77,53 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                 color: "#8C71DF",
                 borderRadius: "18px",
                 lineHeight: "34px",
-                textAlign: "center"
+                textAlign: "center",
+                marginRight: "8px"
               }}
             >
               {getInitials(`${selectedEvent?.clientName}`)}
             </Box>
-          </Grid>
-          <Grid item xs={5} sx={{ textAlign: "left" }}>
-            <Typography
-              component="div"
-              sx={{
-                fontWeight: "700",
-                fontSize: "12px"
-              }}
-            >
-              {selectedEvent?.clientName}{" "}
-              <span style={{ color: "gray", fontSize: "12px", fontWeight: "300" }}>({selectedEvent?.clientType})</span>
-            </Typography>
-            <Typography
-              component="div"
-              sx={{
-                fontWeight: "700",
-                fontSize: "12px"
-              }}
-            >
-              <span style={{ color: "gray", fontSize: "12px", fontWeight: "300" }}>
-                {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
-              </span>
-            </Typography>
-          </Grid>
-          <Grid item xs={6} sx={{ textAlign: "end" }}>
-            <IconButton size="small" sx={{ marginTop: "-10px" }} aria-label="close" color="light-gray">
-              <CloseIcon sx={{ fontSize: "14px", color: "gray" }} fontSize="small" onClick={onClose} />
+            <Box>
+              <Typography
+                component="div"
+                sx={{
+                  fontWeight: "600",
+                  fontSize: "14px",
+                  color: "#232429"
+                }}
+              >
+                {selectedEvent?.clientName}{" "}
+                <span style={{ color: "gray", fontSize: "10px", fontWeight: "300", color: "#737485" }}>
+                  ({selectedEvent?.clientType})
+                </span>
+              </Typography>
+              <Typography component="div" sx={{ color: "#84858F", fontWeight: "400", fontSize: "12px" }}>
+                <span style={{ color: "gray", fontSize: "12px", fontWeight: "300" }}>
+                  {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
+                </span>
+              </Typography>
+            </Box>
+          </Box>
+          <Box sx={{ textAlign: "end" }}>
+            <IconButton size="small" sx={{}} aria-label="close">
+              <CloseIcon sx={{ fontSize: "14px", color: "#84858F" }} fontSize="small" onClick={onClose} />
             </IconButton>
-            <Typography component="div" sx={{ marginTop: "-5px", paddingRight: "25px" }}>
+            <Typography component="div" sx={{}}>
               <IconButton size="small" aria-label="checkIn" sx={{ color: "rgb(140 113 223)" }}>
                 <LoginIcon fontSize="small" />
               </IconButton>
-              <span style={{ color: "rgb(140 113 223)", fontSize: "12px", marginTop: "-10px", fontWeight: "600" }}>
+              <span style={{ color: "#8C71DF", fontSize: "14px", fontWeight: "500" }}>
                 {locales[language].CHECK_IN}
               </span>
             </Typography>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
 
-        <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-        <br />
+        <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+
         <form onSubmit={handleSubmit(onSubmit, onError)}>
-          <Grid container spacing={1}>
-            <Grid item >
+          <Grid container spacing={2}>
+            <Grid item lg={6}>
               <Controller
                 name="Date"
                 control={control}
@@ -152,7 +146,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                 )}
               />
             </Grid>
-            <Grid item >
+            <Grid item lg={6}>
               <Controller
                 name="time"
                 control={control}
@@ -185,108 +179,106 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               />
             </Grid>
           </Grid>
-          <br />
-          <Grid container spacing={1}>
-            <Grid item>
-              <Typography
-                component="div"
-                sx={{
-                  fontSize: "12px",
-                  color: "gray"
-                }}
-              >
-                {locales[language].SERVICES}
-              </Typography>
-              <Typography
-                component="div"
-                sx={{
-                  // fontWeight: "700",
-                  fontSize: "12px"
-                }}
-              >
-                {selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}
-              </Typography>
-              {/* <p>{selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}</p> */}
-            </Grid>
-          </Grid>
-          <br />
-          <Grid container spacing={1}>
-            <Grid item>
-              <Typography
-                component="div"
-                sx={{
-                  fontSize: "12px",
-                  color: "gray"
-                }}
-              >
-                {locales[language].ADD_ONS}
-              </Typography>
-              <Typography
-                component="div"
-                sx={{
-                  // fontWeight: "700",
-                  fontSize: "12px"
-                }}
-              >
-                {selectedEvent?.services.map((x) => x.adons).join(", ")}
-              </Typography>
-              {/* <div>{locales[language].ADD_ONS}</div>
-              <p>{selectedEvent?.services.map((x) => x.adons).join(", ")}</p> */}
-            </Grid>
-          </Grid>
-          <br />
-          <Grid container spacing={1}>
-            <Grid item xs={3}>
-              <Typography
-                component="div"
-                sx={{
-                  fontSize: "12px",
-                  color: "gray"
-                }}
-              >
-                {locales[language].NOTES}
-              </Typography>
-              <Typography
-                component="div"
-                sx={{
-                  // fontWeight: "700",
-                  fontSize: "12px"
-                }}
-              >
-                {selectedEvent?.services?.notes}
-              </Typography>
-            </Grid>
-          </Grid>
+          <Box sx={{ marginTop: "24px" }}>
+            <Typography
+              component="div"
+              sx={{
+                fontSize: "12px",
+                color: (theme) => theme.palette.secondary.grey,
+                fontWeight: "400"
+              }}
+            >
+              {locales[language].SERVICES}
+            </Typography>
+            <Typography
+              component="div"
+              sx={{
+                fontWeight: "400",
+                color: (theme) => theme.palette.header.groupText,
+                fontSize: "12px"
+              }}
+            >
+              {selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}
+            </Typography>
+          </Box>
 
-          <Grid container spacing={1} justifyContent="flex-end" alignItems="center">
-            <Grid item xs={3}>
-              <Button
-                autoFocus
-                onClick={handleNavigateViewDetails}
-                sx={{
-                  borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main,
-                  border: 1
-                }}
-              >
-                {locales[language].VIEW_DETAILS}
-              </Button>
-            </Grid>
-            <Grid item xs={3}>
-              <Button
-                disabled="true"
-                autoFocus
-                onClick={{}}
-                sx={{
-                  borderColor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.main,
-                  border: 1
-                }}
-              >
-                {locales[language].SAVE}
-              </Button>
-            </Grid>
-          </Grid>
+          {/* <p>{selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}</p> */}
+
+          <Box sx={{ marginTop: "24px" }}>
+            <Typography
+              component="div"
+              sx={{
+                fontSize: "12px",
+                color: (theme) => theme.palette.secondary.grey,
+                fontWeight: "400"
+              }}
+            >
+              {locales[language].ADD_ONS}
+            </Typography>
+            <Typography
+              component="div"
+              sx={{
+                fontWeight: "400",
+                color: (theme) => theme.palette.header.groupText,
+                fontSize: "12px"
+              }}
+            >
+              {selectedEvent?.services.map((x) => x.adons).join(", ")}
+            </Typography>
+          </Box>
+
+          {/* <div>{locales[language].ADD_ONS}</div>
+              <p>{selectedEvent?.services.map((x) => x.adons).join(", ")}</p> */}
+          <Box sx={{ marginTop: "24px" }}>
+            <Typography
+              component="div"
+              sx={{
+                fontSize: "12px",
+                color: (theme) => theme.palette.secondary.grey,
+                fontWeight: "400"
+              }}
+            >
+              {locales[language].NOTES}
+            </Typography>
+            <Typography
+              component="div"
+              sx={{
+                fontWeight: "400",
+                color: (theme) => theme.palette.header.groupText,
+                fontSize: "12px"
+              }}
+            >
+              {selectedEvent?.services?.notes}
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex", justifyContent: "right", marginTop: "8px" }}>
+            <Button
+              onClick={handleNavigateViewDetails}
+              sx={{
+                borderColor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.main,
+                border: 1,
+                textTransform: "capitalize",
+                marginRight: "8px"
+              }}
+            >
+              {locales[language].VIEW_DETAILS}
+            </Button>
+            <Button
+              disabled="true"
+              autoFocus
+              onClick={{}}
+              sx={{
+                borderColor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.main,
+                backgroundColor: "#D0D1D6",
+                border: 1,
+                textTransform: "capitalize"
+              }}
+            >
+              {locales[language].SAVE}
+            </Button>
+          </Box>
         </form>
       </Box>
     </>
