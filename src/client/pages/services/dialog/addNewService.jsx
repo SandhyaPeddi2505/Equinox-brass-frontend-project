@@ -28,7 +28,8 @@ const AddNewServiceDialog = ({
   setNewRecordDetails,
   isAddOn,
   setIsAddOn,
-  setGroupData
+  setGroupData,
+  setSelectedGroupId
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -167,6 +168,7 @@ const AddNewServiceDialog = ({
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
         serviceGroups();
+        setSelectedGroupId(data?.serviceGroupId);
         reset();
         setLoading(false);
         setRefreshParent(true);
@@ -174,6 +176,8 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setSelectedAddOnsList([]);
+        setSelectedComplList([]);
       })
       .catch((err) => {
         dispatch(

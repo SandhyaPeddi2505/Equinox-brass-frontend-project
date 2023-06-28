@@ -43,7 +43,7 @@ const Services = (props) => {
   const [newRecordDetails, setNewRecordDetails] = useState();
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [groupData, setGroupData] = useState([]);
+  const [groupData, setGroupData] = useState();
 
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
@@ -106,8 +106,9 @@ const Services = (props) => {
 
   useEffect(() => {
     const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
-    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
-    setNewlyAddedServiceId(0);
+    const _selectedService = initialSelectedService && initialSelectedService?.length && initialSelectedService[0];
+    setSelectedService(_selectedService);
+    newlyAddedServiceId && setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
   const [listData, setListData] = useState();
@@ -151,11 +152,11 @@ const Services = (props) => {
   }, [serviceCurrentState]);
 
   const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
-    let listDt;
-    listDt =
+    const listDt =
       serviceGroup &&
       serviceGroup?.data?.length &&
       serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
     setListData(listDt);
     return listDt;
   };
@@ -167,8 +168,8 @@ const Services = (props) => {
         data = [...item?.services];
       }
     });
-    setListData(data);
-  }, [groupData, selectedGroupId]);
+    data?.length && setListData(data);
+  }, [groupData]);
 
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
@@ -257,6 +258,7 @@ const Services = (props) => {
         isAddOn={isAddOn}
         setIsAddOn={setIsAddOn}
         setGroupData={setGroupData}
+        setSelectedGroupId={setSelectedGroupId}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

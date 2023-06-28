@@ -50,6 +50,7 @@ function ServicesList({
     setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
+
       newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
@@ -83,37 +84,35 @@ function ServicesList({
           </Box>
         </List>
         <List sx={ServiceStyles().serviceList}>
-          {(serviceAutoCompleteList || servicesListData)?.map((service, index) => {
-            return (
-              <ListItem
-                sx={
-                  newlyAddedServiceId > 0
-                    ? newlyAddedServiceId === service.serviceId
-                      ? ServiceStyles().selectedServiceListItemButton
-                      : ServiceStyles().serviceListItem
-                    : selectedService?.serviceId === service.serviceId ||
-                      (selectedService?.serviceId === undefined && index === 0)
+          {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
+            <ListItem
+              sx={
+                newlyAddedServiceId > 0
+                  ? newlyAddedServiceId === service.serviceId
                     ? ServiceStyles().selectedServiceListItemButton
                     : ServiceStyles().serviceListItem
-                }
-                key={service.serviceName + "_" + service.serviceId}
-                disableGutters
+                  : selectedService?.serviceId === service.serviceId ||
+                    (selectedService?.serviceId === undefined && index === 0)
+                  ? ServiceStyles().selectedServiceListItemButton
+                  : ServiceStyles().serviceListItem
+              }
+              key={service.serviceName + "_" + service.serviceId}
+              disableGutters
+            >
+              <ListItemButton
+                onClick={() => {
+                  newlyAddedServiceId && setNewlyAddedServiceId(0);
+                  setSelectedService(service);
+                }}
+                disablePadding
+                disableRipple
+                disableFocusRipple
+                sx={ServiceStyles().listItemButton}
               >
-                <ListItemButton
-                  onClick={() => {
-                    newlyAddedServiceId && setNewlyAddedServiceId(0);
-                    setSelectedService(service);
-                  }}
-                  disablePadding
-                  disableRipple
-                  disableFocusRipple
-                  sx={ServiceStyles().listItemButton}
-                >
-                  {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
-                </ListItemButton>
-              </ListItem>
-            );
-          })}
+                {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+              </ListItemButton>
+            </ListItem>
+          ))}
         </List>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>
           {locales[language].ADD_SERVICE}
