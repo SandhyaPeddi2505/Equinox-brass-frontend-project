@@ -400,7 +400,7 @@ const ServiceProfile = ({
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].MASTER_SERVICE}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.duration || "NA"}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>{Profile?.masterService || "NA"}</Typography>
                 </Item>
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
