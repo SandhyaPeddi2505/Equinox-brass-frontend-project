@@ -31,14 +31,7 @@ export default function AppointmentHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    // setIsLoading(true);
-    dispatch(appointmentHistoryList(clientId))
-      .then(() => {
-        // setIsLoading(false);
-      })
-      .catch(() => {
-        // setIsLoading(false);
-      });
+    dispatch(appointmentHistoryList(clientId));
   }, []);
 
   const appointmentHistorySearch = (event) => {
