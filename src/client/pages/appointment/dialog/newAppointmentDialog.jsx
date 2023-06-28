@@ -198,7 +198,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         <IconButton sx={{justifyContent: "end"}} size="small" aria-label="close" color="inherit" onClick={onClose}>
       <CloseIcon fontSize="small" />
     </IconButton>
-        {/* <Button onClick={onClose}>Cancel</Button> */}
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
             stepDefinations={stepDefinations}
