@@ -164,6 +164,7 @@ const Notes = (props) => {
         type: selectedTypeId ? selectedTypeId : selectedList.type,
       };
       setSelectedList(updatedArray);
+      // setSelectedList(updatedArray);
       editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
       const notesArray = _.map(allNotes, (noteDetails) => {
         if (noteDetails.id === selectedList.id) {
@@ -185,14 +186,20 @@ const Notes = (props) => {
         ? dispatch(UpdateNote(updateNotes))
           .unwrap()
           .then((resp) => {
-            setLoading(false);
             setDeletePopupSuccessOpen(true);
             handleClose();
             setAllNotes(notesArray);
             setEditClick(false);
             setAddNoteTitle("");
             setSelectedType();
-            dispatch(fetchAllnotes(clientId));
+            dispatch(fetchAllnotes(clientId))
+            .unwrap()
+          .then((resp) => {
+            setLoading(false);
+            setAllNotes(resp?.data)
+          })  .catch((err) => {
+            setLoading(false);
+          })
           })
           .catch((err) => {
             setLoading(false);
