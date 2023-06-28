@@ -101,6 +101,8 @@ const Locations = () => {
         return item;
       } else if (item.zip.includes(searchVal)) {
         return item;
+      } else if (item.locationCode.includes(searchVal)) {
+        return item;
       }
     });
     setFilteredList(filterBySearch);
@@ -229,7 +231,7 @@ const Locations = () => {
           <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
-      <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading}/>
+      <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading} />
       <EditLocation
         isOpen={isEditOpen}
         onClose={handleDialogEditOpen}
