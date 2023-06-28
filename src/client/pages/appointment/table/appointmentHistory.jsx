@@ -13,12 +13,13 @@ import ClientStyles from "../../client/ClientStyleConstants";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import { locales } from "@translations";
+import { useSelector } from "react-redux";
+import { APPOINTMENT_STATUS } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <React.Fragment>
       <TableRow key={row.serviceName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
@@ -42,12 +43,12 @@ function Row(props) {
           ${row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
-          {row.status === "Completed" ? (
+          {row.status === APPOINTMENT_STATUS.COMPLETED ? (
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
-          ) : row.status === "No Show" ? (
+          ) : row.status === APPOINTMENT_STATUS.NO_SHOW ? (
             <Chip label={locales[language].NO_SHOW} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-            <Chip label={locales[language].CANCELED} sx={ClientStyles().expiredChip}></Chip>
+            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
       </TableRow>
