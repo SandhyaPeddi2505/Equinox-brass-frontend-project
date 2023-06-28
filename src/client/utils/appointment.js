@@ -62,16 +62,18 @@ export const getName = (userInfo) => {
     return `${userInfo.lastName} ${userInfo.firstName}`;
   }
 };
-export const getUniqueSlots = (timeSlots, list = [], userInfo) => {
-  timeSlots.forEach((timeslot) => {
-    if (
-      timeslot.startTime &&
-      timeslot.endTime &&
-      (list.length
-        ? !list.filter((e) => e.startTime === timeslot.startTime && e.endTime === timeslot.endTime)?.length
-        : true)
-    ) {
-      list.push({ ...timeslot, name: getName(userInfo) });
-    }
+
+export function getUniqueObjects(arr, propertiesToCheck = []) {
+  return arr.filter((obj, index, self) => {
+    // Find the index of the first occurrence of the object
+    const firstIndex = self.findIndex(
+      (item) =>
+        propertiesToCheck?.length &&
+        item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
+        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]]
+    );
+
+    // Return true if the current index is the same as the first index
+    return index === firstIndex;
   });
-};
+}

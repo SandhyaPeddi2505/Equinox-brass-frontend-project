@@ -10,10 +10,11 @@ import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
-import moment from "moment";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
 import { getDateISO } from "@utils/date";
+import { DATE_CONFIG } from "@config/app-config";
+import moment from "moment";
 
 const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -83,7 +84,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
-                      <strong> {moment(new Date(selectedDate)).format("D MMMM YYYY")}</strong>
+                      <strong> {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}</strong>
                     </span>
                     <img
                       src={rightArrowPurple}
