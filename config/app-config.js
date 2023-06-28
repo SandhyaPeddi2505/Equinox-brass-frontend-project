@@ -173,7 +173,7 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location",
+    locationType: "Default Location"
   },
   bookingReportConstants: {
     all: "All",
@@ -357,5 +357,9 @@ module.exports = {
     MALE: "Male",
     FEMALE: "Female",
     NA: "NA"
+  },
+  APPOINTMENT_STATUS: {
+    COMPLETED: "Completed",
+    NO_SHOW: "No Show"
   }
 };

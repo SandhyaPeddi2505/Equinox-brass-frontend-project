@@ -58,10 +58,10 @@ function AvailabilityTimeSlots({ availabilities, employeeId, selectedDate, selec
 
   const renderTimeSlotButtons = (availabilityData) => {
     return availabilityData?.timeSlots?.length
-      ? availabilityData.timeSlots.map((item, index) => {
+      ? availabilityData.timeSlots.map((item) => {
           if (item.startTime && item.endTime) {
             return (
-              <Grid item lg={4} key={index}>
+              <Grid item lg={4} key={item.startTime}>
                 <Button
                   sx={
                     selectedSlots.start === item.startTime && selectedSlots.end === item.endTime
@@ -101,6 +101,7 @@ function AvailabilityTimeSlots({ availabilities, employeeId, selectedDate, selec
       </Typography>
     );
   };
+  console.log(getSelectedPractionerData().avalabilities);
   return (
     <>
       {availabilities?.selectedIdTimeSlots?.length ? (
