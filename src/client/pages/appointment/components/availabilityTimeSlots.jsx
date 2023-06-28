@@ -101,7 +101,6 @@ function AvailabilityTimeSlots({ availabilities, employeeId, selectedDate, selec
       </Typography>
     );
   };
-  console.log(getSelectedPractionerData().avalabilities);
   return (
     <>
       {availabilities?.selectedIdTimeSlots?.length ? (

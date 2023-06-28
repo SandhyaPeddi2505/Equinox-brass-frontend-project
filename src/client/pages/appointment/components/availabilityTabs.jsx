@@ -48,9 +48,7 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
                   }
                   key={serviceGrp.serviceGroupId}
                 ></Tab>
-                <br />
-                <br />
-                <br />
+
                 <Box>
                   <Tabs
                     value={false}

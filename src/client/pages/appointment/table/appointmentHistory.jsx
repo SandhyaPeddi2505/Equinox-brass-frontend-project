@@ -20,7 +20,6 @@ function Row(props) {
   const { row } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <React.Fragment>
       <TableRow key={row.serviceName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
@@ -49,7 +48,7 @@ function Row(props) {
           ) : row.status === APPOINTMENT_STATUS.NO_SHOW ? (
             <Chip label={locales[language].NO_SHOW} sx={ClientStyles().nonMemberChip}></Chip>
           ) : (
-            <Chip label={locales[language].CANCELED} sx={ClientStyles().expiredChip}></Chip>
+            <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
         </TableCell>
       </TableRow>
