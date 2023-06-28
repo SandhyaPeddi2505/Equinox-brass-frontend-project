@@ -31,7 +31,6 @@ const SelectServices = ({
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const [serviceGroups, setServiceGroups] = useState([]);
-  const [searchParam, setSearchParam] = useState(null);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
 
@@ -152,7 +151,6 @@ const SelectServices = ({
           <>
             <Grid item lg={7} md={7}>
               <ServiceGroupTabs
-                searchParam={searchParam}
                 serviceGroups={serviceGroups}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedGroupId={selectedGroupId}

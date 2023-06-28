@@ -454,6 +454,40 @@ const AppointmentStyles = () => {
   };
   const radioGroups = { marginTop: "18px", marginBottom: "18px" };
   const practitionerTabsBox = { marginBottom: "24px" };
+  const subTabsButton = {
+    display: "flex",
+    justifyContent: "end",
+    border: "unset",
+    padding: "10px"
+  };
+  const availabiltyTabs = {
+    ...practitionerTabs,
+    borderBottom: "1px solid #EEE"
+  };
+  const activeTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    borderBottom: 3,
+    borderColor: (theme) => theme.palette.primary.main,
+    marginRight: "8px",
+    color: (theme) => theme.palette.primary.main
+  };
+
+  const deactiveTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+  const activeSlotButton = {
+    backgroundColor: "#6391FC",
+    color: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -543,7 +577,12 @@ const AppointmentStyles = () => {
     tooltipLink,
     practitionerTabs,
     radioGroups,
-    practitionerTabsBox
+    practitionerTabsBox,
+    subTabsButton,
+    availabiltyTabs,
+    activeTabGroup,
+    deactiveTabGroup,
+    activeSlotButton
   };
 };
 export default AppointmentStyles;

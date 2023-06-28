@@ -169,7 +169,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 4,
       caption: "Select Date & Time",
-      renderComponent: <SelectDateTime selectedStates={selectedStates} />
+      renderComponent: (
+        <SelectDateTime selectedStates={selectedStates} serviceSelectionGrouped={serviceSelectionGrouped} />
+      )
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
@@ -185,7 +187,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       }
     }
   }
-
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };

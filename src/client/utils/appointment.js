@@ -5,19 +5,6 @@ export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
 };
-
-export const renderSlot = (slot) => {
-  if (slot) {
-    const hour = Number(slot.substring(0, 2));
-    const minutes = Number(slot.substring(3, 5));
-    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes} PM` : `${slot} AM`;
-  }
-};
-export const getName = (userInfo) => {
-  if (userInfo) {
-    return `${userInfo.lastName} ${userInfo.firstName}`;
-  }
-};
 //BFS algorithm to find node by his ID
 export const bfsSearch = (graph, targetId) => {
   const queue = [...graph];
@@ -61,4 +48,30 @@ export const findServiceElementId = (value, data, list = []) => {
 // Get IDs of all children from specific node
 export const getAllChild = (id, data) => {
   return getAllIds(bfsSearch(data, id));
+};
+export const renderSlot = (slot) => {
+  if (slot) {
+    const hour = Number(slot.substring(0, 2));
+    const minutes = Number(slot.substring(3, 5));
+    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
+  }
+};
+
+export const getName = (userInfo) => {
+  if (userInfo) {
+    return `${userInfo.lastName} ${userInfo.firstName}`;
+  }
+};
+export const getUniqueSlots = (timeSlots, list = [], userInfo) => {
+  timeSlots.forEach((timeslot) => {
+    if (
+      timeslot.startTime &&
+      timeslot.endTime &&
+      (list.length
+        ? !list.filter((e) => e.startTime === timeslot.startTime && e.endTime === timeslot.endTime)?.length
+        : true)
+    ) {
+      list.push({ ...timeslot, name: getName(userInfo) });
+    }
+  });
 };

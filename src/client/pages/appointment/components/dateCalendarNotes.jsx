@@ -10,7 +10,7 @@ import map from "lodash.map";
 import filter from "lodash.filter";
 import { useDispatch, useSelector } from "react-redux";
 import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
-import { getDayFromDates, getMonthFromDate } from "@utils/date";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
 import { locales } from "@translations";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -68,7 +68,14 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   }, [appointmentDate]);
 
   useEffect(() => {
-    dispatch(calanderNotesList({ locationId, employeeId, month: getMonthFromDate(new Date()) }))
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month: getMonthFromDate(new Date()),
+        year: getYearFromDate(new Date())
+      })
+    )
       .unwrap()
       .then((response) => {
         if (response.length > 0) {
@@ -90,7 +97,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, month }))
+    dispatch(calanderNotesList({ locationId: 1, employeeId, month }))
       .unwrap()
       .then((response) => {
         if (response.length > 0) {
