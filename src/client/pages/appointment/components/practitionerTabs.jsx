@@ -46,7 +46,7 @@ function PractitionerGroupTabs({
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
   const [selectedCriteria, setSelectedCriteria] = useState({ groupId: 48, serviceId: 341 });
-  // console.log(practitionerData, "practitioner");
+
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -55,20 +55,19 @@ function PractitionerGroupTabs({
   }, [selectedGroupId, serviceGroups]);
 
   const getGroupData = (groupId, serviceId) => {
-    setServiceId(330); // dynamic serviceID here
+    // setServiceId(serviceId);
+    setServiceId(330);
     setSelectedCriteria({ groupId, serviceId });
   };
-  console.log(serviceSelectionGrouped, "grouped data");
 
   const findPractitionerById = (practitioners, id) => {
-    // console.log(practitioners, id, "XXXXXXXXXXXXXX");
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
       const { firstName, lastName, id } = practitioner;
       const name = `${firstName} ${lastName}`;
       return { name, id };
     } else {
-      return null; // or any other value to indicate the practitioner was not found
+      return null;
     }
   };
 
@@ -96,15 +95,7 @@ function PractitionerGroupTabs({
   };
   const handleRadioChange = (value) => {
     setSelectedGender(value);
-    // if (!isEmpty(selectedServiceData)) {
-    //   const serviceObj = serviceSelectionGrouped.find((group) => {
-    //     const service = group.services.find((service) => service.serviceId === serviceId);
-    //     return service !== undefined;
-    //   });
-    //   serviceObj.practitionerId = parseInt(value);
-    //   setServiceSelectionGrouped([...serviceSelectionGrouped, ...serviceObj]);
-    // }
-    updatePractitionerId(341, value); // dynamic serviceID and selected practitioner value
+    updatePractitionerId(341, value);
   };
 
   const matchedData =
@@ -117,12 +108,9 @@ function PractitionerGroupTabs({
 
   const findSelectedPractitioner =
     serviceSelectionGrouped && serviceSelectionGrouped?.map((item) => item.practitonerId);
-
   const checkIdMatch = (id, idArray) => {
     return idArray.some((item) => item === id);
   };
-  // console.log(serviceSelectionGrouped, "Selected datas");
-  // console.log(matchedData, "matched data");
 
   const getRadioOptions = (data, label, field) => {
     return (
