@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import {
   Autocomplete,
   Box,
@@ -13,59 +14,82 @@ import {
   Tab,
   Tabs,
   TextField,
-  Typography
+  Typography,
+  Grid
 } from "@mui/material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Icons from "@assets/images/icons";
-import React from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import SkinCareIcon from "@assets/images/svg/skinCareIcon.svg";
 import { locales } from "@translations";
 import { tabsClasses } from "@mui/material/Tabs";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import PractitionerGroupTabs from "./practitionerTabs";
+import { getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
+import { PRACTITIONER_TYPES } from "@config/app-config";
 
-const SelectPractitioner = () => {
+const SelectPractitioner = ({
+  defaultServiceGroup,
+  selectedGroupId,
+  setSelectedGroupId,
+  serviceSelection,
+  setServiceSelection,
+  serviceSelectionGrouped,
+  setServiceSelectionGrouped,
+  getValues,
+  control,
+  errors,
+  register,
+  watch,
+  setSelectedGender,
+  selectedGender,
+  practitionerDetails,
+  setPractitionerDetails
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
+  const [serviceGroups, setServiceGroups] = useState([]);
+  const [searchParam, setSearchParam] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [practitioner, setPractitioner] = useState([]);
+  const [practitionerData, setPractitionerData] = useState([]);
+  const [serviceId, setServiceId] = useState(null);
 
-  const getCurrentGroupButtons = () => {
-    return (
-      <Tabs
-        value={false}
-        variant="scrollable"
-        aria-label="visible arrows tabs example"
-        sx={{
-          flexGrow: 1,
-          maxWidth: { xs: 700, sm: 700, lg: "100%" },
-          paddingTop: "0",
-          paddingBottom: "0",
-          [`& .${tabsClasses.scrollButtons}`]: {
-            color: "#FFF",
-            width: "20px",
-            height: "20px",
-            margin: "13px",
-            borderRadius: "50%",
-            backgroundColor: "#8C71DF",
-            "&.Mui-disabled": { opacity: 0 }
-          }
-        }}
-      >
-        (
-        <Tab
-          icon={
-            <Box sx={AppointmentStyles().tabsButton}>
-              <img src={SkinCareIcon} alt="no-icon" style={{ marginLeft: "15px" }} />
-              <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                SkinCare
-              </Typography>
-            </Box>
-          }
-        ></Tab>
-        );
-      </Tabs>
-    );
-  };
+  useEffect(() => {
+    if (serviceId) {
+      dispatch(getPractitionerByServiceId(serviceId))
+        .unwrap()
+        .then((resp) => setPractitionerData(resp.data));
+    }
+  }, [serviceId]);
+
+  useEffect(() => {
+    if (practitionerData?.length !== 0) {
+      const data = practitionerData?.find((val) => val.id === serviceId);
+      setPractitioner(data?.practitioners || []);
+    }
+  }, [serviceId, practitionerData]);
+
+  const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+  const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+  const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+
+  useEffect(() => {
+    if (defaultServiceGroup) {
+      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    }
+  }, [defaultServiceGroup]);
+
+  useEffect(() => {
+    if (serviceGroupsData?.length) {
+      setServiceGroups(serviceGroupsData);
+    }
+  }, [serviceGroupsData]);
+
   return (
     <Box sx={{ marginLeft: "60px" }}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -87,6 +111,7 @@ const SelectPractitioner = () => {
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         sx={{ justifyContent: "end", width: "75%" }}
         label={locales[language].SEARCH}
+        onChange={(e) => setSearchParam(e.target.value)}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -95,69 +120,30 @@ const SelectPractitioner = () => {
           )
         }}
       />
-      <Box sx={{ marginTop: "45px" }}>{getCurrentGroupButtons()}</Box>
-      <FormGroup sx={{ marginTop: "18px", marginBottom: "18px" }}>
-        <FormControlLabel
-          sx={AppointmentStyles().anyPractitioner}
-          control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-          value=""
-          label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-        />
-      </FormGroup>
-      <Box sx={{ display: "flex" }}>
-        <Box sx={{ marginRight: "50px" }}>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>
-            {locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
-          </Typography>
-          <FormControl>
-            <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue="Any" name="radio-buttons-group">
-              <FormControlLabel value="Any" control={<Radio sx={AppointmentStyles().checkBoxStyle} />} label="Any" />
-              <FormControlLabel
-                value="Shane"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Shane"
-              />
-              <FormControlLabel
-                value="Martin"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Martin"
-              />
-              <FormControlLabel value="Kim" control={<Radio sx={AppointmentStyles().checkBoxStyle} />} label="Kim" />
-              <FormControlLabel
-                value="Justin"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Justin"
-              />
-            </RadioGroup>
-          </FormControl>
-        </Box>
-        <Box sx={{ display: "flex", flexDirection: "column" }}>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>
-            {locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
-          </Typography>
-          <FormControl>
-            <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue="Any" name="radio-buttons-group">
-              <FormControlLabel value="Any" control={<Radio sx={AppointmentStyles().checkBoxStyle} />} label="Any" />
-              <FormControlLabel value="Jane" control={<Radio sx={AppointmentStyles().checkBoxStyle} />} label="Jane" />
-              <FormControlLabel
-                value="Kristin"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Kristin"
-              />
-              <FormControlLabel
-                value="Alexandra"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Alexandra"
-              />
-              <FormControlLabel
-                value="Olivia"
-                control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                label="Olivia"
-              />
-            </RadioGroup>
-          </FormControl>
-        </Box>
-      </Box>
+      <Grid container spacing={2} sx={{ marginTop: "40px" }}>
+        <>
+          <Grid item lg={8}>
+            <PractitionerGroupTabs
+              searchParam={searchParam}
+              serviceGroups={serviceGroups}
+              selectedGroupId={selectedGroupId}
+              control={control}
+              maleData={male}
+              femaleData={female}
+              nonBinaryData={nonBinary}
+              setSelectedGender={setSelectedGender}
+              selectedGender={selectedGender}
+              serviceSelectionGrouped={serviceSelectionGrouped}
+              setServiceSelectionGrouped={setServiceSelectionGrouped}
+              practitionerData={practitioner}
+              serviceId={serviceId}
+              setServiceId={setServiceId}
+              practitionerDetails={practitionerDetails}
+              setPractitionerDetails={setPractitionerDetails}
+            />
+          </Grid>
+        </>
+      </Grid>
     </Box>
   );
 };

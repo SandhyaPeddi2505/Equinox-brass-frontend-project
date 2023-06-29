@@ -23,7 +23,7 @@
           padding-left: 60px;
           border-left: 3px solid transparent;
           &.Mui-selected {
-            background-color: rgba($white, 0.15);
+            background-color: #fff;
             border-left: 3px solid $white;
           }
         }
@@ -31,6 +31,7 @@
     }
   }
 }
+
 .MuiTabPanel-root {
   padding-left: 0 !important;
   padding-right: 0 !important;

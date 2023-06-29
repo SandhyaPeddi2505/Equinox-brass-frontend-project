@@ -9,7 +9,7 @@ const initialState = {
   success: "",
   data: [],
   technicianData: [],
-  updateTechnicianData: [],
+  updateTechnicianData: []
 };
 
 export const technicians = createSlice({
@@ -118,6 +118,24 @@ export const technicians = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(getPractitionerByServiceId.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.technicianData = [];
+    });
+    builder.addCase(getPractitionerByServiceId.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.technicianData = action.payload;
+      state.error = "";
+    });
+    builder.addCase(getPractitionerByServiceId.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.technicianData = [];
+    });
   }
 });
 
@@ -138,15 +156,15 @@ export const updateTechnicianDetails = createAsyncThunk("updateTechnicianDetails
 
 export const updateTechnicianDetailsData = createAsyncThunk("updateTechnicianDetailsData", (data) => {
   const id = data.employeeId;
-  return apiCall({ url: `${TECHNICIANS.updateTechnicianData(id)}`, method: "PUT", data }).then(
-    (response) => response
-  );
+  return apiCall({ url: `${TECHNICIANS.updateTechnicianData(id)}`, method: "PUT", data }).then((response) => response);
 });
 
 export const updateServices = createAsyncThunk("updateServices", (data) => {
-  return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then(
-    (response) => response
-  );
+  return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then((response) => response);
+});
+
+export const getPractitionerByServiceId = createAsyncThunk("getPractitionerByServiceId", (id) => {
+  return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(id)}`, method: "GET" }).then((response) => response);
 });
 
 export default technicians.reducer;

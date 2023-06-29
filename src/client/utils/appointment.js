@@ -1,0 +1,79 @@
+import Icons from "@assets/images/icons";
+import { find as _find } from "lodash";
+
+export const getGroupIconURL = (groupIconName = "na") => {
+  const icn = _find(Icons, { name: groupIconName.toLowerCase() });
+  return icn ? icn.url : "";
+};
+//BFS algorithm to find node by his ID
+export const bfsSearch = (graph, targetId) => {
+  const queue = [...graph];
+
+  while (queue.length > 0) {
+    const currNode = queue.shift();
+    if (currNode.serviceId === targetId) {
+      return currNode;
+    }
+    if (currNode.services) {
+      queue.push(...currNode.services);
+    }
+  }
+  return []; // Target node not found
+};
+
+// Get all father IDs from specific node
+export const getAllFathers = (id, data, list = []) => {
+  const node = bfsSearch(data, id);
+  if (node.parent) {
+    list.push(node.parent);
+
+    return getAllFathers(node.parent, data, list);
+  }
+
+  return list;
+};
+// Get IDs of specific node
+export const findServiceElementId = (value, data, list = []) => {
+  for (let item of data) {
+    const name = item.serviceName.toLowerCase();
+    if (name.includes(value.toLowerCase())) {
+      list.push(item);
+    }
+    if (item.services?.length) {
+      findServiceElementId(value, item.services, list);
+    }
+  }
+  return list;
+};
+// Get IDs of all children from specific node
+export const getAllChild = (id, data) => {
+  return getAllIds(bfsSearch(data, id));
+};
+export const renderSlot = (slot) => {
+  if (slot) {
+    const hour = Number(slot.substring(0, 2));
+    const minutes = Number(slot.substring(3, 5));
+    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
+  }
+};
+
+export const getName = (userInfo) => {
+  if (userInfo) {
+    return `${userInfo.lastName} ${userInfo.firstName}`;
+  }
+};
+
+export function getUniqueObjects(arr, propertiesToCheck = []) {
+  return arr.filter((obj, index, self) => {
+    // Find the index of the first occurrence of the object
+    const firstIndex = self.findIndex(
+      (item) =>
+        propertiesToCheck?.length &&
+        item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
+        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]]
+    );
+
+    // Return true if the current index is the same as the first index
+    return index === firstIndex;
+  });
+}

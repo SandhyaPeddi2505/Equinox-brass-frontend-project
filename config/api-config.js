@@ -353,6 +353,9 @@ export const TECHNICIANS = {
   },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
+  },
+  getPractitionerByServiceId: (serviceId) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practioner/${serviceId}`;
   }
 };
 
@@ -406,5 +409,11 @@ export const NAVIGATIONS = {
   },
   getUserDetails: () => {
     return `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
+  }
+};
+
+export const APPOINTMENTS = {
+  getPractitionerTImeslots: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
   }
 };

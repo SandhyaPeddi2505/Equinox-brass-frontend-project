@@ -153,6 +153,17 @@ const CommonStyleConstants = () => {
 
   const stepperContentBox = { border: "1px solid rgba(0, 0, 0, 0.04)", m: 2 };
 
+  const headerButtonLoading = {
+    margin: "5px 50px"
+  };
+  const headerButton = {
+    padding: { lg: "7px 28px", md: "7px 8px", sm: "4px 8px" },
+    textTransform: "capitalize",
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    marginLeft: { lg: "16px", md: "4px", sm: "4px" },
+    marginRight: { lg: "0", md: "6px", sm: "4px" }
+  };
   return {
     gridContainer,
     checkBoxGroupName,
@@ -176,7 +187,9 @@ const CommonStyleConstants = () => {
     proceedButtons,
     assignedText,
     confirmNoButton,
-    confirmYesButton
+    confirmYesButton,
+    headerButton,
+    headerButtonLoading
   };
 };
 

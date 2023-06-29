@@ -43,6 +43,8 @@ const Services = (props) => {
   const [newRecordDetails, setNewRecordDetails] = useState();
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [groupData, setGroupData] = useState();
+
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
     dispatch(getServiceGroups(groupID))
@@ -104,8 +106,9 @@ const Services = (props) => {
 
   useEffect(() => {
     const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
-    setSelectedService(initialSelectedService && initialSelectedService?.length && initialSelectedService[0]);
-    setNewlyAddedServiceId(0);
+    const _selectedService = initialSelectedService && initialSelectedService?.length && initialSelectedService[0];
+    setSelectedService(_selectedService);
+    newlyAddedServiceId && setNewlyAddedServiceId(0);
   }, [selectedGroupId]);
 
   const [listData, setListData] = useState();
@@ -157,6 +160,16 @@ const Services = (props) => {
     setListData(listDt);
     return listDt;
   };
+
+  useEffect(() => {
+    let data = [];
+    groupData?.map((item) => {
+      if (item?.serviceGroupId === selectedGroupId) {
+        data = [...item?.services];
+      }
+    });
+    data?.length && setListData(data);
+  }, [groupData]);
 
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
@@ -244,6 +257,8 @@ const Services = (props) => {
         setNewRecordDetails={setNewRecordDetails}
         isAddOn={isAddOn}
         setIsAddOn={setIsAddOn}
+        setGroupData={setGroupData}
+        setSelectedGroupId={setSelectedGroupId}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

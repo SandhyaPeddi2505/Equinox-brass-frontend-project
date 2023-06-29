@@ -27,7 +27,9 @@ const AddNewServiceDialog = ({
   setRecodeAddedSuccessfully,
   setNewRecordDetails,
   isAddOn,
-  setIsAddOn
+  setIsAddOn,
+  setGroupData,
+  setSelectedGroupId
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -55,6 +57,14 @@ const AddNewServiceDialog = ({
     }
   }, [selectedGroupId]);
 
+  useEffect(() => {
+    serviceGroup?.map((item) => {
+      if (item?.serviceGroupId === groupId) {
+        setGroupName(item?.serviceGroupName);
+      }
+    });
+  }, [groupId]);
+
   // WHEN ADD ON SERVICES CHECKBOX SELECTED, REMOVE ALL CURRENTLY SELECTED ADD/COMPL SERVICES IDS
   useEffect(() => {
     setSelectedAddOnsList([]);
@@ -68,6 +78,12 @@ const AddNewServiceDialog = ({
   useEffect(() => {
     setValue("complementoryEventTypeIds", selectedComplList);
   }, [selectedComplList.length]);
+
+  const serviceGroups = () => {
+    dispatch(getServiceGroups()).then((resp) => {
+      setGroupData(resp?.payload?.data);
+    });
+  };
 
   const {
     register,
@@ -151,7 +167,8 @@ const AddNewServiceDialog = ({
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
-        dispatch(getServiceGroups());
+        serviceGroups();
+        setSelectedGroupId(data?.serviceGroupId);
         reset();
         setLoading(false);
         setRefreshParent(true);
@@ -159,6 +176,8 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setSelectedAddOnsList([]);
+        setSelectedComplList([]);
       })
       .catch((err) => {
         dispatch(
@@ -188,7 +207,7 @@ const AddNewServiceDialog = ({
     stepCount: 0,
     caption: locales[language].CREATE_SERVICE,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <AddNewServiceForm
           serviceGroup={serviceGroup}
           setLoading={setLoading}
@@ -209,9 +228,9 @@ const AddNewServiceDialog = ({
     caption: locales[language].ADD.concat("-", locales[language].ONS),
     renderComponent: (
       <>
-        <Box sx={{ margin: "0 32px 0 56px" }}>
+        <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
           <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
-            Create Add ons for '{currentFormValues?.name}'
+            {locales[language].CREATE_ADD_ONS_FOR} '{currentFormValues?.name}'
           </Typography>
           <GroupwiseCheckbox
             saveCheckBoxData={saveAddOnsData}
@@ -229,7 +248,7 @@ const AddNewServiceDialog = ({
     stepCount: 2,
     caption: locales[language].COMPLIMENTARY.concat(" ", locales[language].SERVICE),
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px" }}>
           Create Complimentary Service for '{currentFormValues?.name}'
         </Typography>
@@ -248,7 +267,7 @@ const AddNewServiceDialog = ({
     stepCount: 3,
     caption: locales[language].SERVICE_DETAILS_SUMMARY,
     renderComponent: (
-      <Box sx={{ margin: "0 32px 0 56px", minHeight: "70vh" }}>
+      <Box sx={{ margin: "0 32px 0 56px", minHeight: "67vh" }}>
         <AddNewServiceSummary
           getValues={getValues}
           selectedAddOnsList={selectedAddOnsList}

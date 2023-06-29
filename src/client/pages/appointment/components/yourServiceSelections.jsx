@@ -1,10 +1,13 @@
 import React from "react";
-import { Chip, Divider, Grid, Typography } from "@mui/material";
+import { Chip, Divider, Grid, Tooltip, Typography, tooltipClasses } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getGroupIconURL } from "@utils/appointment";
+import ServicePackageChip from "./servicePackageChip";
+import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import CustomTooltip from "./tootlTip";
 
 function ServiceSelection({
   handleServiceGroup,
@@ -20,29 +23,47 @@ function ServiceSelection({
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
       <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
 
-      {Object.keys(serviceSelectionGrouped)?.length
-        ? Object.keys(serviceSelectionGrouped).map((serviceGroup) => {
-            const IconURL = serviceSelectionGrouped[serviceGroup]?.length
-              ? getGroupIconURL(
-                  serviceSelectionGrouped[serviceGroup][0].iconURL
-                    ? serviceSelectionGrouped[serviceGroup][0].iconURL
-                    : ""
-                )
+      {serviceSelectionGrouped?.length
+        ? serviceSelectionGrouped?.map((serviceGroup) => {
+            const IconURL = serviceGroup?.services?.length
+              ? getGroupIconURL(serviceGroup?.services[0]?.iconURL ? serviceGroup?.services[0]?.iconURL : "")
               : "";
-
             return (
               <>
                 <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
                   {IconURL && <img src={IconURL} alt="no-icon" style={AppointmentStyles().selectedServiceIcon} />}{" "}
-                  {serviceGroup}
+                  {serviceGroup?.serviceGroupName}
                 </Typography>
-                {serviceSelectionGrouped[serviceGroup].map((service) => {
+                {serviceGroup?.services?.map((service, key) => {
                   return (
-                    <Chip
-                      label={service.serviceName}
-                      sx={AppointmentStyles().selectedServiceDesc}
-                      onDelete={() => handleServiceGroup(false, service)}
-                    />
+                    <>
+                      <Chip
+                        key={key}
+                        label={service?.serviceName}
+                        sx={AppointmentStyles().selectedServiceDesc}
+                        onDelete={(event) => handleServiceGroup(event, service)}
+                      />{" "}
+                      {service.isAvailableInServicePackage && (
+                        <CustomTooltip
+                          title={
+                            <React.Fragment>
+                              {locales[language].PLEASE}
+                              <span color="primary" style={AppointmentStyles().tooltipLink}>
+                                {locales[language].CLICK_HERE}
+                              </span>
+                              {locales[language].USE_FROM_SERVICE_PACKAGE}
+                            </React.Fragment>
+                          }
+                          placement="right"
+                          size="lg"
+                          variant="outline"
+                          color=""
+                          sx={AppointmentStyles().serviceToolTip}
+                        >
+                          <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                        </CustomTooltip>
+                      )}
+                    </>
                   );
                 })}
               </>
@@ -53,14 +74,13 @@ function ServiceSelection({
         <>
           <Divider />
           <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
-            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_FROM_PACKAGE}
+            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_PACKAGE}
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
               return (
-                <Chip
-                  label={servicePackage.serviceName}
-                  sx={AppointmentStyles().selectedServiceDesc}
+                <ServicePackageChip
+                  details={servicePackage}
                   onDelete={() => handleServicePackage(false, servicePackage)}
                 />
               );

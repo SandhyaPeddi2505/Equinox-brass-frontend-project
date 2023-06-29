@@ -63,21 +63,16 @@ const NewAppointment = ({
             setCustomers(modifiedData);
           }
         })
-        .catch((err) =>
+        .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
-          )
-        );
-    } else {
-      if (!word) {
-        handleStepOneBackButton();
-      }
-
-      setCustomers([]);
+          );
+        });
     }
   };
 
@@ -98,11 +93,15 @@ const NewAppointment = ({
                 setCustomerId(value.clientId);
               }
             }}
+            resetField={() => {
+              setCustomers([]);
+            }}
             getSuggestions={getSuggestions}
             value={selectedCustomer}
             options={customers}
             optionId={"clientId"}
             optionLabel={"name"}
+            noOptionsText={locales[language].NOCOUSTOMER}
           />
           {selectUserApproach === USER_APPROACH.EXISTING ? (
             <NewAppointmentDetails customerId={customerId} />

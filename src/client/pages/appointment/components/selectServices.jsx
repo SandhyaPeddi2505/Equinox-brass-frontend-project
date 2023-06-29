@@ -3,12 +3,14 @@ import { Box, Button, Divider, Grid, InputAdornment, TextField, Typography } fro
 import SearchIcon from "@mui/icons-material/Search";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
-import ServiceGroupTabs from "./serviceTabs";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import YourServiceSelection from "./yourServiceSelections";
+import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
-import ServicePackages from "../table/servicePackages";
+import ServicePackages from "@pages/appointment/table/servicePackages";
+import { findServiceElementId, getAllFathers } from "@utils/appointment";
+import { services as servicesData } from "@redux/mockData/appointmentServices";
 
 const SelectServices = ({
   clientId,
@@ -29,8 +31,8 @@ const SelectServices = ({
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const [serviceGroups, setServiceGroups] = useState([]);
-  const [searchParam, setSearchParam] = useState(null);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
+  const [expanded, setExpanded] = useState([]);
 
   useEffect(() => {
     if (clientId) dispatch(getServicePackageGroups(clientId));
@@ -51,29 +53,28 @@ const SelectServices = ({
   useEffect(() => {
     if (serviceSelection?.length) {
       let grouped_data = _.groupBy(serviceSelection, "serviceGroupName");
-      setServiceSelectionGrouped(grouped_data);
+      const modifiedData = Object.keys(grouped_data).map((item) => {
+        return {
+          serviceGroupName: item,
+          serviceGroupId: grouped_data[item][0]?.parent,
+          services: grouped_data[item]
+        };
+      });
+      setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection]);
 
-  const handleServiceGroup = (checked, service, selectedServiceData) => {
-    if (checked) {
-      setServiceSelection((prev) => [
-        ...prev,
-        {
-          ...service,
-          ...selectedServiceData
-        }
-      ]);
-    } else {
-      if (serviceSelection?.length) {
-        const index = serviceSelection.findIndex((item) => item.serviceId === service.serviceId);
-        serviceSelection.splice(index, 1);
-        if (!serviceSelection.length) {
-          setServiceSelectionGrouped([]);
-        }
-        setServiceSelection([...serviceSelection]);
-      } else {
+  const handleServiceGroup = (event, service) => {
+    event.stopPropagation();
+    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+      if (serviceSelection?.length === 1) {
+        setServiceSelectionGrouped([]);
       }
+      setServiceSelection((prevSelectedNodes) =>
+        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
+      );
+    } else {
+      setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
     }
   };
   const handleServicePackage = (checked, packageData) => {
@@ -91,6 +92,17 @@ const SelectServices = ({
         setServicePackageSelection([...servicePackageSelection]);
       }
     }
+  };
+
+  const handleSearch = (value) => {
+    let nodeIds = [];
+    if (value) {
+      const listOfIds = findServiceElementId(value, servicesData.services);
+      //Collecting all parent ID's to expand the tree
+      nodeIds = nodeIds.concat(listOfIds.map((item) => item.parent));
+      getAllFathers(nodeIds[0], servicesData.services, nodeIds);
+    }
+    setExpanded(nodeIds);
   };
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -113,7 +125,7 @@ const SelectServices = ({
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         sx={{ justifyContent: "end", width: "32%" }}
         label={locales[language].SEARCH}
-        onChange={(e) => setSearchParam(e.target.value)}
+        onChange={(e) => handleSearch(e.target.value)}
         InputProps={{
           endAdornment: (
             <InputAdornment position="end">
@@ -139,12 +151,16 @@ const SelectServices = ({
           <>
             <Grid item lg={7} md={7}>
               <ServiceGroupTabs
-                searchParam={searchParam}
                 serviceGroups={serviceGroups}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedGroupId={selectedGroupId}
                 serviceSelection={serviceSelection}
                 handleServiceGroup={handleServiceGroup}
+                setServiceSelection={setServiceSelection}
+                servicesData={servicesData.services}
+                expanded={expanded}
+                serviceGroupName={servicesData.serviceGroupName}
+                setExpanded={setExpanded}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>

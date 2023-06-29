@@ -85,7 +85,7 @@ const ServiceMeta = ({
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
-        setUpdatedAddOnServiceIds(addOnIds)
+        setUpdatedAddOnServiceIds(addOnIds);
         dispatch(
           showSnackBar({
             open: true,
@@ -126,7 +126,7 @@ const ServiceMeta = ({
     dispatch(addServicesData(data))
       .unwrap()
       .then((resp) => {
-        setUpdatedComplementryServiceIds(compleIDs)
+        setUpdatedComplementryServiceIds(compleIDs);
         dispatch(
           showSnackBar({
             open: true,
@@ -289,7 +289,9 @@ const ServiceMeta = ({
                         saveCheckBoxData={saveAddOnsData}
                         type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
-                        selectedDataIDs={updatedAddOnServiceIds || serviceDetails?.addOnEventTypeIds}
+                        selectedDataIDs={
+                          updatedAddOnServiceIds?.length ? updatedAddOnServiceIds : serviceDetails?.addOnEventTypeIds
+                        }
                         editable={true}
                       />
                     </TabPanel>
@@ -300,7 +302,11 @@ const ServiceMeta = ({
                         saveCheckBoxData={saveCompleData}
                         type={SERVICE_TYPES.REGULAR}
                         currentDataID={selectedService?.serviceId}
-                        selectedDataIDs={updatedComplementryServiceIds || serviceDetails?.complementoryEventTypeIds}
+                        selectedDataIDs={
+                          updatedComplementryServiceIds?.length
+                            ? updatedComplementryServiceIds
+                            : serviceDetails?.complementoryEventTypeIds
+                        }
                         editable={true}
                       />
                     </TabPanel>

@@ -201,7 +201,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
           if (
             type === locales[language].ALL.toUpperCase() ||
-            (type == eventServiceType && currentDataID !== serviceId && !parentMapped)
+            (type === eventServiceType && currentDataID !== serviceId && !parentMapped)
           ) {
             if (!groupIDsAry.includes(`G${list.serviceGroupId}`)) serviceIDsAry.push(`G${list.serviceGroupId}`);
 
@@ -327,7 +327,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
         </Grid>
 
         <Box position="relative">
-          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3} height="100vh">
+          <Grid container sx={CommonStyleConstants().gridContainer} spacing={3}>
             {renderGroupwisecheckbox()}
           </Grid>
 

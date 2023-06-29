@@ -131,7 +131,7 @@ const ClientStyles = () => {
     justifyContent: "space-around",
     marginLeft: 0,
     marginRight: 0,
-    height: "60px",
+    height: "88px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
@@ -441,7 +441,7 @@ const ClientStyles = () => {
     justifyContent: "space-around",
     marginLeft: 0,
     marginRight: 0,
-    height: "60px",
+    height: "88px",
     fontWeight: "600",
     color: (theme) => theme.palette.secondary.main,
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
@@ -699,7 +699,19 @@ const ClientStyles = () => {
     color: "#84858F"
   };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
-
+  const servicePackagePaymentInfo = {
+    height: "100%",
+    maxHeight: "100vh",
+    overflow: "auto",
+    display: "flex",
+    justifyContent: "space-between",
+    flexDirection: "column"
+  };
+  const servicePackagesBox = {
+    display: "flex",
+    justifyContent: "space-between"
+  };
+  const grandTotalGrid = { paddingLeft: "36px", marginTop: "80px" };
   return {
     clientPaper,
     listItemParentBox,
@@ -809,7 +821,10 @@ const ClientStyles = () => {
     DeleteSuccesNote,
     DeleteSuccesOkayNote,
     defaultContent,
-    mainContent
+    mainContent,
+    servicePackagePaymentInfo,
+    grandTotalGrid,
+    servicePackagesBox
   };
 };
 

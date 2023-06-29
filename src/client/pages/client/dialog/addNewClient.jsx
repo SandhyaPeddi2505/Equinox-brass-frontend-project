@@ -136,6 +136,10 @@ const AddNewClient = (props) => {
   const handleLocationChange = (event) => {
     setLocation(event.target.value);
   };
+  const onOkayHandler = () => {
+    setOpenSuccessDialog(false);
+    handleClose()
+  };
   const handleAlterPhoneChange = (event) => {
     if (event.target.value === phone) {
       settoggltPhone(true);
@@ -182,7 +186,6 @@ const AddNewClient = (props) => {
       .unwrap()
       .then((resp) => {
         setOpenSuccessDialog(true);
-        handleClose();
       })
       .catch((err) => {
         dispatch(
@@ -195,8 +198,6 @@ const AddNewClient = (props) => {
         reset();
         handleClose();
       });
-    reset();
-    handleClose();
   };
 
   const clientYear = (e) => {
@@ -237,7 +238,7 @@ const AddNewClient = (props) => {
                           required: locales[language].FIRSTNAME,
                           pattern: { value: REGEX.ALPHABATES, message: locales[language].FIRSTNAMEPATTERN },
                           minLength: { value: 3, message: locales[language].MINFIRSTNAMEPATTERN },
-                          maxLength: { value: 20, message: locales[language].MAXFIRSTNAMEPATTERN }
+                          maxLength: { value: 50, message: locales[language].MAXFIRSTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -262,7 +263,7 @@ const AddNewClient = (props) => {
                           required: locales[language].LASTNAME,
                           pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
                           minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
-                          maxLength: { value: 20, message: locales[language].MAXLASTNAMEPATTERN }
+                          maxLength: { value: 50, message: locales[language].MAXLASTNAMEPATTERN }
                         }}
                         defaultValue=""
                         render={({ field }) => (
@@ -613,14 +614,14 @@ const AddNewClient = (props) => {
           </Box>
         </DialogContent>
       </Dialog>
-      <Dialog open={openSuccessDialog} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+      <Dialog open={openSuccessDialog} maxWidth="sm"  sx={{ padding: "60px" }}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />
             <Typography variant="h6" sx={{ marginBottom: "16px" }}>
               {locales[language].NEW_CLIENT_CREATED}
             </Typography>
-            <Button autoFocus onClick={() => setOpenSuccessDialog(false)} sx={CommonStyleConstants().saveChangesButton}>
+            <Button autoFocus onClick={onOkayHandler} sx={CommonStyleConstants().saveChangesButton}>
               Okay
             </Button>
           </DialogContentText>

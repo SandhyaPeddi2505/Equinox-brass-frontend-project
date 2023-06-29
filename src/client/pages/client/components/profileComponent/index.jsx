@@ -47,6 +47,7 @@ export default function profile() {
   const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+  const [dataZip, setData] = useState("");
 
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
@@ -70,6 +71,10 @@ export default function profile() {
     });
   }, []);
 
+  useEffect(() => {
+    setData(personalDetails?.zip);
+  }, []);
+
   const formValues = {
     profileImage: personalDetails.profileImage,
     firstName: personalDetails.firstName,
@@ -85,7 +90,7 @@ export default function profile() {
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT) ||
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
-    addressLine1: personalDetails.addressLine1,
+    addressLine1: personalDetails.addressLine1 || "",
     city: personalDetails.cityId,
     state: personalDetails.stateId,
     country: personalDetails.countryId,
@@ -131,11 +136,11 @@ export default function profile() {
       birthDate: myBirthDate,
       membershipData: null,
       cardOnFile: [],
-      addressLine1: data?.addressLine1,
+      addressLine1: data?.addressLine1 || "",
       cityId: data?.city,
       stateId: data?.state,
       countryId: data?.country,
-      zip: data?.zipCode
+      zip: dataZip
     };
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
@@ -169,6 +174,10 @@ export default function profile() {
   };
   const setDeleteProfileImage = () => {
     setDeleteProfile(!deleteProfileImage);
+  };
+
+  const setZipCode = (e) => {
+    setData(e.target.value);
   };
   return (
     <>
@@ -443,11 +452,14 @@ export default function profile() {
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
-                    {...field}
+                    value={dataZip}
                     label={locales[language].ZIP_CODE}
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    onChange={(e) => {
+                      setZipCode(e);
+                    }}
                   />
                 )}
               />

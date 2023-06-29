@@ -12,7 +12,8 @@ import {
   Box,
   AppBar,
   Autocomplete,
-  TextField
+  TextField,
+  CircularProgress
 } from "@mui/material";
 import { MenuRounded } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
@@ -32,7 +33,7 @@ import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
 import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 
 import { getGroupIconURL } from "@utils/appointment";
-
+import CommonStyleConstants from "../../CommonStyleConstants";
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -112,7 +113,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             aria-label="open drawer"
             edge="end"
             onClick={handleDrawerToggle}
-            sx={{ mr: 1, ml: 1, verticalAlign: "top" }}
+            sx={{ marginRight: "24px", marginLeft: "26px", verticalAlign: "top" }}
           >
             <img src={toolbarMenuIcon}></img>
           </IconButton>
@@ -137,7 +138,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   height: "18px",
                   width: "14px",
                   marginRight: "8px",
-                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
                   verticalAlign: "middle"
                 }}
               />
@@ -145,7 +145,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{
                   color: (theme) => theme.palette.secondary.main,
                   fontWeight: "400",
-                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
                 }}
                 component={"span"}
               >
@@ -177,7 +177,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   height: "18px",
                   width: "14px",
                   marginRight: "8px",
-                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
                   verticalAlign: "middle"
                 }}
               />
@@ -186,7 +185,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{
                   color: (theme) => theme.palette.secondary.main,
                   fontWeight: "400",
-                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
                 }}
                 component={"span"}
               >
@@ -264,15 +263,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 aria-controls={headerBtnAttr?.ariaControls}
                 aria-haspopup={headerBtnAttr?.ariaHaspopup}
                 aria-expanded={headerBtnAttr?.ariaExpanded}
-                sx={{
-                  padding: { lg: "8px 28px", md: "4px 8px", sm: "4px 8px" },
-                  textTransform: "capitalize",
-                  bgcolor: (theme) => theme.palette.button.main,
-                  color: (theme) => theme.palette.button.contrastText,
-                  display: headerBtnAttr?.isVisible ? "block" : "none",
-                  marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-                  marginRight: { lg: "0", md: "4px", sm: "4px" }
-                }}
+                sx={{ ...CommonStyleConstants().headerButton, display: headerBtnAttr?.isVisible ? "block" : "none" }}
               >
                 + {headerBtnAttr?.title}
               </Button>
@@ -287,20 +278,24 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   "aria-labelledby": "basic-button"
                 }}
               >
-                {headerBtnAttr.options?.map((option) => {
-                  const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
-                  return (
-                    <MenuItem
-                      key={option.id}
-                      onClick={() => {
-                        headerBtnAttr.menuItemClick(option);
-                      }}
-                    >
-                      <img src={IconURL} aalt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
-                      {option.label}
-                    </MenuItem>
-                  );
-                })}
+                {headerBtnAttr.isLoading ? (
+                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
+                ) : (
+                  headerBtnAttr.options?.map((option) => {
+                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                    return (
+                      <MenuItem
+                        key={option.id}
+                        onClick={() => {
+                          headerBtnAttr.menuItemClick(option);
+                        }}
+                      >
+                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                        {option.label}
+                      </MenuItem>
+                    );
+                  })
+                )}
               </Menu>
             )}
           </Box>
