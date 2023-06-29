@@ -47,6 +47,7 @@ export default function profile() {
   const personalDetails = detailsData.data || {};
   const membershipData = detailsData.membershipData || {};
   const cardOnFileData = detailsData.cardOnFile || [];
+  const [dataZip, setData] = useState("");
 
   useEffect(() => {
     if (localStorage.getItem("app_meta") === null) {
@@ -68,6 +69,10 @@ export default function profile() {
     dispatch(locationsList()).then((resp) => {
       setLocations(resp?.payload?.data);
     });
+  }, []);
+
+  useEffect(() => {
+    setData(personalDetails?.zip);
   }, []);
 
   const formValues = {
@@ -135,7 +140,7 @@ export default function profile() {
       cityId: data?.city,
       stateId: data?.state,
       countryId: data?.country,
-      zip: data?.zipCode
+      zip: dataZip
     };
     payload.personalDetails = data;
     payload.membershipData = detailsData.membershipData;
@@ -169,6 +174,10 @@ export default function profile() {
   };
   const setDeleteProfileImage = () => {
     setDeleteProfile(!deleteProfileImage);
+  };
+
+  const setZipCode = (e) => {
+    setData(e.target.value);
   };
   return (
     <>
@@ -443,11 +452,14 @@ export default function profile() {
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
-                    {...field}
+                    value={dataZip}
                     label={locales[language].ZIP_CODE}
                     variant="outlined"
                     fullWidth
                     margin="normal"
+                    onChange={(e) => {
+                      setZipCode(e);
+                    }}
                   />
                 )}
               />
