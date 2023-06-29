@@ -1,7 +1,7 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Button, Checkbox, TextField } from "@mui/material";
+import { Box, Button, Checkbox, TextField,Chip, Switch, } from "@mui/material";
 import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
@@ -81,7 +81,9 @@ const Users = () => {
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT) {
-      setIsEdit(!isEdit);
+      // setIsEdit(!isEdit);
+      console.log('rowData',rowData);
+      viewDetails(rowData)
     }
   };
   const handleChange = (event) => {
@@ -212,21 +214,32 @@ const Users = () => {
         return (
           <Box>
             {!params.row.accessLocked && (
-              <Checkbox
-                defaultChecked={!params.row.accessLocked}
-                id={params.row.userId}
-                onChange={handleChange}
-                sx={UserStyles().activeCheckBox}
-              />
+              <Chip
+              label={'ACTIVE'}
+              sx={{
+                height: "20px",
+                width: "80px",
+                backgroundColor: (theme) =>
+                    theme.palette.success.contrastText,
+                color: (theme) =>theme.palette.success.main ,
+                border: 1,
+                borderColor: (theme) => theme.palette.success.main
+              }}
+            ></Chip>
             )}
             {params.row.accessLocked && (
-              <Checkbox
-                icon={<DisabledByDefaultRounded />}
-                defaultChecked={!params.row.accessLocked}
-                id={params.row.userId}
-                onChange={handleChange}
-                sx={UserStyles().inActiveCheckBox}
-              />
+              <Chip
+              label={'INACTIVE'}
+              sx={{
+                height: "20px",
+                width: "80px",
+                backgroundColor: (theme) =>
+                theme.palette.error.contrastText,
+                color: (theme) =>theme.palette.error.main,
+                border: 1,
+                borderColor: (theme) => theme.palette.error.main
+              }}
+            ></Chip>
             )}
           </Box>
         );
@@ -291,11 +304,9 @@ const Users = () => {
       });
   };
 
-  const viewDetails = (event, rowData) => {
-    if (event.field !== "actions" && event.field !== "accessLocked") {
-      setRowRecord(event.row);
+  const viewDetails = (rowData) => {
+      setRowRecord(rowData);
       setDetailsOpen(!isDetailsDialogOpen);
-    }
   };
   const closeDetails = () => {
     setDetailsOpen(!isDetailsDialogOpen);
@@ -381,7 +392,7 @@ const Users = () => {
       </Box>
 
       {!isLoading ? (
-        <Table labelRowsPerPage={"Per"} rowClickAction={viewDetails} rows={usersList()} columns={columns} />
+        <Table labelRowsPerPage={"Per"}  rows={usersList()} columns={columns} />
       ) : (
         <Backdrop open={isLoading} />
       )}

@@ -179,20 +179,23 @@ const userLocations2 = (props) => {
     return Object.assign({}, ...keyValues);
   };
   const homeAndDeleteIcon = (isHomeLocation, id) => {
-    if (props.module === "details" && isHomeLocation) {
-      return <HomeOutlinedIcon sx={UserStyles().flexEnd} />;
-    } else if (props.module !== "details") {
-      return (
-        <img
-          src={DeleteBlueAction}
-          onClick={() => {
-            setIsDeleteOpen(true);
-            setDeleteID(id);
-          }}
-        />
-      );
-    }
-  };
+
+    return <>
+      {
+        isHomeLocation && <>
+          <HomeOutlinedIcon sx={UserStyles().flexEnd} />
+        </>
+      }
+      <img
+        src={DeleteBlueAction}
+        onClick={() => {
+          setIsDeleteOpen(true);
+          setDeleteID(id);
+        }}
+      />
+    </>
+
+  }
 
   const handleAlertDeleteOpen = () => {
     setIsDeleteOpen(!isDeleteOpen);
@@ -391,6 +394,7 @@ const userLocations2 = (props) => {
     }
   };
   const handleChange = (event) => {
+    setShowSaveCancel(true)
     let index;
     let asLoc;
     assignedLoc &&
@@ -405,6 +409,7 @@ const userLocations2 = (props) => {
       });
     asLoc.isDefault = event.target.checked;
     assignedLoc[index] = asLoc;
+    asLoc.roles = asssignedRolesArray(asLoc);
     setAssignedLoc(assignedLoc);
     setCurrentLocation(asLoc);
   };
@@ -434,7 +439,7 @@ const userLocations2 = (props) => {
                         paddingLeft: "24px",
                         paddingRight: "24px"
                       }}
-                      // sx={UserStyles().borderBottomStyle07Solid}
+                    // sx={UserStyles().borderBottomStyle07Solid}
                     >
                       <Typography>{obj?.name}</Typography>
                       <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
@@ -483,6 +488,10 @@ const userLocations2 = (props) => {
                       {locales[language].LOCATION_NAME}{" "}
                     </Typography>
                     <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                      {locales[language].ADDRESS}
+                    </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
                   </Box>
                 )}
                 <SelectUnselectChips
@@ -555,9 +564,7 @@ const userLocations2 = (props) => {
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography sx={UserStyles().userAddress}>
-                        {currentLocation?.address ? currentLocation?.address : "--"}
-                      </Typography>
+                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address ? currentLocation?.address : '--'}</Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
@@ -579,7 +586,7 @@ const userLocations2 = (props) => {
             {(formChipsState || showSave) && (
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
-                  {locales[language].ADD}
+                  {locales[language].ADD_LOCATION}
                 </Button>
               </Box>
             )}
@@ -601,7 +608,7 @@ const userLocations2 = (props) => {
                     {locales[language].CANCEL}
                   </Button>
                   <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                    {locales[language].SAVE}
+                  Save Location
                   </Button>
                 </>
               )

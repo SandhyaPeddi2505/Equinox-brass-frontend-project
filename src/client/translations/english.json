@@ -357,6 +357,7 @@
   "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
   "MAX_CHARACTERS": "Please enter characters upto 300",
   "NOTE_TYPE":"Note Type",
-  "NOCOUSTOMER":"No matching customers found"
+  "NOCOUSTOMER":"No matching customers found",
+  "ACTIVE":"Active"
 }
 

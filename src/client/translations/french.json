@@ -339,5 +339,6 @@
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
   "NOTE_TYPE":"Type de note",
-  "NOCOUSTOMER":"Aucun client correspondant trouvé"
+  "NOCOUSTOMER":"Aucun client correspondant trouvé",
+  "ACTIVE":"Actifs"
 }
