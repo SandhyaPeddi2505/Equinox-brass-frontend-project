@@ -84,18 +84,19 @@ function ServicesList({
           </Box>
         </List>
         <List sx={ServiceStyles().serviceList}>
-        {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
+          {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
             service?.services?.length === 0 ? (
               <ListItem
                 sx={
-                  newlyAddedServiceId > 0
-                    ? newlyAddedServiceId === service.serviceId
-                      ? ServiceStyles().selectedServiceListItemButton
-                      : ServiceStyles().serviceListItem
-                    : selectedService?.serviceId === service.serviceId ||
-                      (selectedService?.serviceId === undefined && index === 0)
-                    ? ServiceStyles().selectedServiceListItemButton
-                    : ServiceStyles().serviceListItem
+                  ServiceStyles().serviceListItem
+                  // newlyAddedServiceId > 0
+                  //   ? newlyAddedServiceId === service.serviceId
+                  //     ? ServiceStyles().selectedServiceListItemButton
+                  //     : ServiceStyles().serviceListItem
+                  //   : selectedService?.serviceId === service.serviceId ||
+                  //     (selectedService?.serviceId === undefined && index === 0)
+                  //   ? ServiceStyles().selectedServiceListItemButton
+                  //   : ServiceStyles().serviceListItem
                 }
                 key={service.serviceName + "_" + service.serviceId}
                 disableGutters
@@ -106,32 +107,31 @@ function ServicesList({
                   disableRipple
                   disableFocusRipple
                   sx={ServiceStyles().listItemButton}
+                  selected={
+                    newlyAddedServiceId === service.serviceId ||
+                    selectedService?.serviceId === service.serviceId ||
+                    (selectedService?.serviceId === undefined && index === 0)
+                  }
                 >
                   {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
                 </ListItemButton>
               </ListItem>
             ) : (
               <ListItem
-                sx={
-                  newlyAddedServiceId > 0
-                    ? newlyAddedServiceId === service.serviceId
-                      ? ServiceStyles().selectedServiceListItemButton
-                      : ServiceStyles().serviceListItem
-                    : selectedService?.serviceId === service.serviceId ||
-                      (selectedService?.serviceId === undefined && index === 0)
-                    ? ServiceStyles().selectedServiceListItemButton
-                    : ServiceStyles().serviceListItem
-                }
+                sx={ServiceStyles().serviceListItem}
                 key={service.serviceName + "_" + service.serviceId}
                 disableGutters
               >
                 <CollapsibleListItem
                   service={updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                  serviceId={service.serviceId}
                   subServices={service.services}
                   click={() => {
                     setSelectedService(service);
                   }}
                   setSelectedService={setSelectedService}
+                  newlyAddedServiceId={newlyAddedServiceId}
+                  selectedService={selectedService}
                 />
               </ListItem>
             )
