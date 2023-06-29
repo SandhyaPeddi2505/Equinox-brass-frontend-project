@@ -17,22 +17,14 @@ function ServiceGroupTabs({
   expanded,
   setExpanded,
   selectedServiceGroupData,
-  setSelectedServiceGroupData
+  isExistingUser
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  useEffect(() => {
-    if (selectedGroupId) {
-      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
-      setSelectedServiceGroupData(ServicesByServiceGroupId);
-    }
-  }, [selectedGroupId]);
-
   const getGroupData = (id) => {
     setSelectedGroupId(id);
   };
-
   return (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
@@ -90,11 +82,13 @@ function ServiceGroupTabs({
           />
         </>
       )}
-      <Box sx={AppointmentStyles().serviceNoteText}>
-        {" "}
-        <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
-        {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
-      </Box>{" "}
+      {isExistingUser && (
+        <Box sx={AppointmentStyles().serviceNoteText}>
+          {" "}
+          <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
+          {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
+        </Box>
+      )}{" "}
     </>
   );
 }

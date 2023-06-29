@@ -10,6 +10,7 @@ import YourServiceSelection from "@pages/appointment/components/yourServiceSelec
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
+import { USER_APPROACH } from "@config/app-config";
 
 const SelectServices = ({
   clientId,
@@ -39,6 +40,13 @@ const SelectServices = ({
   }, [clientId]);
 
   useEffect(() => {
+    if (selectedGroupId && serviceGroups?.length) {
+      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
+      setSelectedServiceGroupData(ServicesByServiceGroupId);
+    }
+  }, [serviceGroups, selectedGroupId]);
+
+  useEffect(() => {
     if (defaultServiceGroup) {
       setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
     }
@@ -65,7 +73,9 @@ const SelectServices = ({
   }, [serviceSelection]);
 
   const handleServiceGroup = (event, service) => {
-    event.stopPropagation();
+    if (event) {
+      event.stopPropagation();
+    }
     if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
@@ -99,10 +109,37 @@ const SelectServices = ({
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
-      nodeIds = nodeIds.concat(listOfIds.map((item) => item.parent));
+      nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
     setExpanded(nodeIds);
+  };
+  const isServiceAvailableinPackages = (serviceId, isPackages) => {
+    if (isPackages) {
+      if (servicePackagesData?.length) {
+        servicePackagesData.forEach((element) => {
+          element.services.forEach((item) => {
+            if (item.eventTypeId === serviceId) return item;
+          });
+        });
+      }
+    } else {
+      function getServiceDetails(item) {
+        item.services.forEach((eachService) => {
+          if (eachService.serviceId === serviceId) {
+            return { ...eachService, serviceGroupName: item.serviceGroupName };
+          }
+          if (eachService?.services) {
+            getServiceDetails(eachService);
+          }
+        });
+      }
+      serviceGroupsData.forEach((item) => {
+        if (item.services?.length) {
+          getServiceDetails(item);
+        }
+      });
+    }
   };
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -140,7 +177,7 @@ const SelectServices = ({
             ? AppointmentStyles().activeServicePackageButton
             : AppointmentStyles().servicePackageButton
         }
-        disabled={selectUserApproach === "NEW"}
+        disabled={selectUserApproach === USER_APPROACH.NEW}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
         <Typography sx={{ marginRight: "15px" }}>{locales[language].SERVICE_PACKAGES} </Typography>
@@ -159,8 +196,8 @@ const SelectServices = ({
                 setServiceSelection={setServiceSelection}
                 expanded={expanded}
                 setExpanded={setExpanded}
+                isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
                 selectedServiceGroupData={selectedServiceGroupData}
-                setSelectedServiceGroupData={setSelectedServiceGroupData}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>
@@ -169,6 +206,8 @@ const SelectServices = ({
               servicePackageSelection={servicePackageSelection}
               handleServicePackage={handleServicePackage}
               handleServiceGroup={handleServiceGroup}
+              isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+              isServiceAvailableinPackages={isServiceAvailableinPackages}
             />
           </>
         </Grid>

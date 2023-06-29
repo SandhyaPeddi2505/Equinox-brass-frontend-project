@@ -11,11 +11,8 @@ import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import AddNewUser from "./addNewUser";
 import SearchField from "./searchField";
+import { USER_APPROACH } from "@config/app-config";
 
-const USER_APPROACH = {
-  NEW: "NEW",
-  EXISTING: "EXISTING"
-};
 const NewAppointment = ({
   control,
   watch,
@@ -23,7 +20,6 @@ const NewAppointment = ({
   customers,
   errors,
   getValues,
-  handleStepOneBackButton,
   register,
   setCustomerId,
   setCustomers,
