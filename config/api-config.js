@@ -408,3 +408,9 @@ export const NAVIGATIONS = {
     return `${API_BASE_ENDPOINT}msal-security-service/msal/user`;
   }
 };
+
+export const APPOINTMENTS = {
+  getPractitionerTImeslots: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
+  }
+};

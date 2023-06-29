@@ -50,6 +50,7 @@ function ServicesList({
     setRefreshServiceGroup(false);
     return () => {
       setServiceAutoCompleteList([]);
+
       newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
@@ -99,7 +100,10 @@ function ServicesList({
               disableGutters
             >
               <ListItemButton
-                onClick={() => setSelectedService(service)}
+                onClick={() => {
+                  newlyAddedServiceId && setNewlyAddedServiceId(0);
+                  setSelectedService(service);
+                }}
                 disablePadding
                 disableRipple
                 disableFocusRipple
