@@ -14,26 +14,17 @@ function ServiceGroupTabs({
   setSelectedGroupId,
   serviceSelection,
   handleServiceGroup,
-  serviceGroupName,
-  servicesData,
   expanded,
-  setExpanded
+  setExpanded,
+  selectedServiceGroupData,
+  isExistingUser
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [selectedServiceData, setSelectedServiceData] = useState(null);
-
-  useEffect(() => {
-    if (selectedGroupId) {
-      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
-      setSelectedServiceData(ServicesByServiceGroupId);
-    }
-  }, [selectedGroupId]);
 
   const getGroupData = (id) => {
     setSelectedGroupId(id);
   };
-
   return (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
@@ -77,25 +68,27 @@ function ServiceGroupTabs({
           )}
         </Tabs>
       </Box>
-      {selectedServiceData && (
+      {selectedServiceGroupData && (
         <>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceData.name}</Typography>
+          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceGroupData.name}</Typography>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
-            treeData={servicesData}
+            treeData={selectedServiceGroupData?.services}
             expanded={expanded}
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
-            serviceGroupName={serviceGroupName}
+            serviceGroupName={selectedServiceGroupData?.serviceGroupName}
           />
         </>
       )}
-      <Box sx={AppointmentStyles().serviceNoteText}>
-        {" "}
-        <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
-        {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
-      </Box>{" "}
+      {isExistingUser && (
+        <Box sx={AppointmentStyles().serviceNoteText}>
+          {" "}
+          <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceNoteToolTip} />{" "}
+          {locales[language].PART_OF_PACKAGE} {locales[language].SERVICE_NOTE}
+        </Box>
+      )}{" "}
     </>
   );
 }
