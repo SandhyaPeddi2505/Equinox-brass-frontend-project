@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Button, Dialog,IconButton } from "@mui/material";
+import { Button, Dialog, IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import BookingSummaryDialog from "./bookingSummaryDialog";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
@@ -33,6 +34,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
 
   const {
     register,
@@ -75,6 +77,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
 
   const onSubmit = (data) => {
     console.log(data);
+    setIsShowBookingSummary(true);
   };
 
   const handleStepOneBackButton = () => {
@@ -191,32 +194,42 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
-
+  console.log({ serviceSelectionGrouped, selectedStates });
   return (
     <>
-      <Dialog
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
-        fullWidth
-        open={isOpen}
-        onClose={onClose}
-      >
-        <IconButton sx={{justifyContent: "end"}} size="small" aria-label="close" color="inherit" onClick={onClose}>
-      <CloseIcon fontSize="small" />
-    </IconButton>
-        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
-          <Stepper
-            stepDefinations={stepDefinations}
-            handleClose={handleClose}
-            showBackButton={isShowBackButton}
-            submitButtonCallBack={onSubmitCallBack}
-            setCurrentStepInParent={setCurrentStep}
-            handleStepOneBackButton={handleStepOneBackButton}
-            hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
-            submitButtonText={locales[language].SELECT}
-          />
-        </form>
-      </Dialog>
+      {isShowBookingSummary ? (
+        <BookingSummaryDialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isShowBookingSummary}
+          onClose={() => setIsShowBookingSummary(false)}
+        />
+      ) : (
+        <Dialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isOpen}
+          onClose={onClose}
+        >
+          <IconButton sx={{ justifyContent: "end" }} size="small" aria-label="close" color="inherit" onClick={onClose}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
+          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+            <Stepper
+              stepDefinations={stepDefinations}
+              handleClose={handleClose}
+              showBackButton={isShowBackButton}
+              submitButtonCallBack={onSubmitCallBack}
+              setCurrentStepInParent={setCurrentStep}
+              handleStepOneBackButton={handleStepOneBackButton}
+              hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+              submitButtonText={locales[language].SELECT}
+            />
+          </form>
+        </Dialog>
+      )}
     </>
   );
 };

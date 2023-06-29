@@ -27,32 +27,18 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { useState } from "react";
 
-const BookingSummaryDialog = () => {
+const BookingSummaryDialog = ({ open, onClose }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = (event, reason) => {
-    if (reason !== "backdropClick") {
-      setOpen(false);
-    }
-  };
 
   return (
     <>
-      <Button onClick={handleClickOpen} sx={CommonStyleConstants().saveChangesButton}>
-        Booking Summary
-      </Button>
       <Dialog
         disableEscapeKeyDown
         open={open}
-        onClose={handleClose}
+        onClose={onClose}
         fullWidth
         maxWidth="xl"
         PaperProps={AppointmentStyles().dialogBoxPaperProps}
@@ -110,7 +96,7 @@ const BookingSummaryDialog = () => {
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
                     {locales[language].BOOKING_SUMMARY}
                   </Typography>
-                  <Button onClick={handleClose} sx={AppointmentStyles().summaryClose}>
+                  <Button onClick={onClose} sx={AppointmentStyles().summaryClose}>
                     <Close />
                   </Button>
                 </Box>
