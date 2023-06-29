@@ -27,12 +27,15 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { useState } from "react";
 
-const BookingSummaryDialog = ({ open, onClose }) => {
+const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedStates, serviceSelectionGrouped }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
-
+  console.log(customerId, "customerId");
+  console.log(customers, "customers");
+  console.log(selectedStates, "selectedStates");
+  console.log(serviceSelectionGrouped, "serviceSelectionGrouped");
   return (
     <>
       <Dialog
