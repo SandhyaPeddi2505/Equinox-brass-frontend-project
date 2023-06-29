@@ -14,6 +14,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
   const filterOptions = createFilterOptions({
     stringify: ({ name, email }) => `${name} ${email}`
   });
+  console.log({ options });
   return (
     <Autocomplete
       disableClearable
@@ -28,7 +29,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       }}
       onChange={(event, value) => onChange(event, value)}
       value={value}
-      options={options}
+      options={options || []}
       filterOptions={filterOptions}
       sx={{ width: 540, marginRight: "12px" }}
       getOptionLabel={(option) => option?.[optionLabel]}
