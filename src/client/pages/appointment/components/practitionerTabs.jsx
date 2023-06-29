@@ -35,8 +35,8 @@ function PractitionerGroupTabs({
   practitionerData,
   serviceId,
   setServiceId,
-  pData,
-  setPData
+  practitionerDetails,
+  setPractitionerDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -86,7 +86,7 @@ function PractitionerGroupTabs({
       }
       return group;
     });
-    setPData(updatedServiceSelectionGrouped);
+    setPractitionerDetails(updatedServiceSelectionGrouped);
   };
 
   const handleRadioChange = (pId) => {
@@ -103,10 +103,10 @@ function PractitionerGroupTabs({
     });
 
   useEffect(() => {
-    if (!isEmpty(pData)) {
-      setServiceSelectionGrouped(pData);
+    if (!isEmpty(practitionerDetails)) {
+      setServiceSelectionGrouped(practitionerDetails);
     }
-  }, [pData]);
+  }, [practitionerDetails]);
 
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {

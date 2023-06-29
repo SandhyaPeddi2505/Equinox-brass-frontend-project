@@ -45,8 +45,8 @@ const SelectPractitioner = ({
   watch,
   setSelectedGender,
   selectedGender,
-  pData,
-  setPData
+  practitionerDetails,
+  setPractitionerDetails
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -63,8 +63,7 @@ const SelectPractitioner = ({
     if (serviceId) {
       dispatch(getPractitionerByServiceId(serviceId))
         .unwrap()
-        .then((resp) => setPractitionerData(resp.data))
-        .catch((err) => console.log(err));
+        .then((resp) => setPractitionerData(resp.data));
     }
   }, [serviceId]);
 
@@ -139,8 +138,8 @@ const SelectPractitioner = ({
               practitionerData={practitioner}
               serviceId={serviceId}
               setServiceId={setServiceId}
-              pData={pData}
-              setPData={setPData}
+              practitionerDetails={practitionerDetails}
+              setPractitionerDetails={setPractitionerDetails}
             />
           </Grid>
         </>
