@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Dialog } from "@mui/material";
+import { Button, Dialog,IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -9,6 +9,7 @@ import SelectServices from "../components/selectServices";
 import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
+import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
@@ -200,6 +201,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         open={isOpen}
         onClose={onClose}
       >
+        <IconButton sx={{justifyContent: "end"}} size="small" aria-label="close" color="inherit" onClick={onClose}>
+      <CloseIcon fontSize="small" />
+    </IconButton>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
             stepDefinations={stepDefinations}
