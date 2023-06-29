@@ -82,37 +82,7 @@ const CalenderView = () => {
     };
   }, [defaultDate]);
 
-  // useEffect(() => {
-  //   return () => {
-  //     dispatch(getEventList())
-  //       // dispatch(fetchResourceDeteailsThunk())
-  //       .unwrap()
-  //       .then((resp) => {
-
-  //         resp.forEach((event) => {
-  //           event.start = new Date(event.start);
-  //           event.end = new Date(event.end);
-  //         });
-  //         console.log(resp);
-  //         // setMyEvents(resp);
-  //       })
-  //       .catch((err) => {
-  //         dispatch(
-  //           showSnackBar({
-  //             open: true,
-  //             message: err.message,
-  //             type: "error"
-  //           })
-  //         );
-  //       });
-  //   };
-  // }, [defaultDate]);
-
   const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
-
-  // console.log(myEvents[0]?.start.getDate(), "-----", defaultDate.getDate());
-  // console.log(myEvents?.filter((x) => x.start.getDate() === defaultDate.getDate()));
-
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
@@ -234,7 +204,6 @@ const CalenderView = () => {
     }
   };
 
-
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
@@ -244,7 +213,7 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: "#16D5A5"
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
             }
           }}
         >
@@ -252,11 +221,12 @@ const CalenderView = () => {
             sx={{
               width: "35px",
               height: "35px",
-              background: "#F5F6FA",
-              color: "#8C71DF",
+              background: "#fff",
+              color: getTrainerPrefColors(resource?.gender).secondaryColor,
               borderRadius: "18px",
               lineHeight: "34px",
-              marginLeft: "14px"
+              marginLeft: "14px",
+              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
             }}
           >
             {getInitials(`${resource.trainerFirstName} ${resource.trainerLastName}`)}

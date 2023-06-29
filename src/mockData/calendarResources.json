@@ -37,7 +37,7 @@
         "id": "2",
         "resourceId": 1,
         "type": "any_female",
-        "trainerPref": "Male",
+        "trainerPref": "Female",
         "clientType": "Member",
         "clientName": "Amelia Davis",
         "services": [
@@ -128,13 +128,13 @@
     "resourceSkill": [
       "LE"
     ],
-    "gender": "Female",
+    "gender": "Male",
     "appointments": [
       {
         "id": "3",
         "resourceId": 3,
         "type": "any_female",
-        "trainerPref": "Female",
+        "trainerPref": "Male",
         "clientType": "Member",
         "clientName": "Hannah Busing",
         "services": [
@@ -159,7 +159,7 @@
         "id": "4",
         "resourceId": 3,
         "type": "any_female",
-        "trainerPref": "Female",
+        "trainerPref": "Male",
         "clientType": "Member",
         "clientName": "Scarlet Johnson",
         "services": [
