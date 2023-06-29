@@ -13,11 +13,17 @@ function ServiceSelection({
   handleServiceGroup,
   handleServicePackage,
   serviceSelectionGrouped,
-  servicePackageSelection
+  servicePackageSelection,
+  isServiceAvailableinPackages,
+  isExistingUser
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  function handleServiceChange(serviceData, isPackages) {
+    console.log({ serviceData, isPackages });
+    handleServiceGroup(false, serviceData);
+    handleServicePackage(!isPackages, serviceData);
+  }
   return (
     <Grid item lg={4} md={4}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
@@ -35,6 +41,7 @@ function ServiceSelection({
                   {serviceGroup?.serviceGroupName}
                 </Typography>
                 {serviceGroup?.services?.map((service, key) => {
+                  const isAvailableInServicePackage = isServiceAvailableinPackages(service.serviceId, true);
                   return (
                     <>
                       <Chip
@@ -43,12 +50,16 @@ function ServiceSelection({
                         sx={AppointmentStyles().selectedServiceDesc}
                         onDelete={(event) => handleServiceGroup(event, service)}
                       />{" "}
-                      {service.isAvailableInServicePackage && (
+                      {isAvailableInServicePackage && isExistingUser && (
                         <CustomTooltip
                           title={
                             <React.Fragment>
                               {locales[language].PLEASE}
-                              <span color="primary" style={AppointmentStyles().tooltipLink}>
+                              <span
+                                color="primary"
+                                style={AppointmentStyles().tooltipLink}
+                                onClick={() => handleServiceChange(isAvailableInServicePackage)}
+                              >
                                 {locales[language].CLICK_HERE}
                               </span>
                               {locales[language].USE_FROM_SERVICE_PACKAGE}
@@ -78,9 +89,12 @@ function ServiceSelection({
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
+              const isAvailableInServices = isServiceAvailableinPackages(servicePackage.eventTypeId);
               return (
                 <ServicePackageChip
                   details={servicePackage}
+                  handleClick={() => handleServiceChange(isAvailableInServices)}
+                  isAvailableInServices={isAvailableInServices}
                   onDelete={() => handleServicePackage(false, servicePackage)}
                 />
               );
