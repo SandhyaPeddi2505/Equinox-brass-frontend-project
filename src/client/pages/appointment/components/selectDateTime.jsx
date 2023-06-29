@@ -21,22 +21,58 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedCriteria, setSelectedCriteria] = useState({ groupId: 48, serviceId: 341 });
+  const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedSlots, setSelectedSlots] = useState({});
+  const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
   const employeeId = 1;
 
-  const fetchAvailabilities = (date) => {
+  //for default selection of tabs while naviagting
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      const serviceGrp = serviceSelectionGrouped[0];
+      if (serviceGrp.serviceGroupId) {
+        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+          setSelectedCriteria({
+            serviceId: serviceGrp.services[0].serviceId,
+            groupId: serviceGrp[0].serviceGroupId
+          });
+        }
+      }
+    }
+  }, []);
+  useEffect(() => {
+    if (Object.keys(selectedCriteria)?.length) {
+      const apiPayload = {
+        selectedIds: [],
+        unSelectedIds: [],
+        any: false
+      };
+      serviceSelectionGrouped.forEach((serviceGrp) => {
+        if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
+          serviceGrp.services.forEach((service) => {
+            if (service.serviceId === selectedCriteria.serviceId) {
+              apiPayload.selectedIds.push(service.practitioner.id);
+              apiPayload.unSelectedIds.push(service.unSelectedIds);
+              apiPayload.any = service.any;
+            }
+          });
+        }
+      });
+      setAvailabilitiesPayload(apiPayload);
+    }
+  }, [selectedCriteria]);
+
+  // getPractitionersAvailabilities({
+  //   selectedIds: [1, 7, 10],
+  //   unselectedIds: [8, 35, 37],
+  //   any: true,
+  //   selectedDate: getDateISO(date)
+  // })
+  const fetchAvailabilities = (payload) => {
     setIsLoading(true);
-    dispatch(
-      getPractitionersAvailabilities({
-        selectedIds: [1, 7, 10],
-        unselectedIds: [8, 35, 37],
-        any: true,
-        selectedDate: getDateISO(date)
-      })
-    )
+    dispatch(getPractitionersAvailabilities(payload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -49,8 +85,9 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
   };
 
   useEffect(() => {
-    fetchAvailabilities(selectedDate);
-  }, []);
+    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+  }, [availabilitiesPayload, selectedDate]);
+
   const getGroupData = (groupId, serviceId) => {
     setSelectedCriteria({ groupId, serviceId });
   };
