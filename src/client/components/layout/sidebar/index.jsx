@@ -281,7 +281,7 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                           mr: -1,
                           transform: open ? "rotate(-180deg)" : "rotate(0)",
                           transition: "0.2s",
-                          marginTop: "24px"
+                          marginTop: "34px"
                         }}
                       />
                     </ListItemButton>
@@ -311,12 +311,20 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
                               position: "absolute",
                               content: '""',
                               display: "block",
-                              top: "8px",
+                              top: "0px",
                               left: "34px",
-                              height: "70px",
+                              height: "45px",
                               width: "1px",
                               background: "#DCE5F6",
-                              marginTop: "12px"
+                              marginTop: "18px"
+                            },
+                            "&:last-child": {
+                              "&:after": {
+                                height: "0px",
+                                marginTop: "0px",
+                                width: "0px",
+                                background: "#fff"
+                              }
                             }
                           }}
                         >
