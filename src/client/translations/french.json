@@ -320,10 +320,16 @@
   "SELECT_LOCATION_TO_CONTINUE": "Veuillez sélectionner l'emplacement pour continuer",
   "SERVICE_FROM_PACKAGE": "Service à partir du forfait",
   "USED_FROM": "Utilisé à partir de",
+  "SELECT_TIME": "Sélectionnez l’heure",
+  "SELECT_TIME_TO_CONTINUE": "Veuillez sélectionner l’heure et la date pour continuer",
+  "AVAILABLE_TIME_SLOTS_FOR": "Plages horaires disponibles pour",
+  "YOUR": "votre",
+  "SELECTED_PRACTITIONERS": "Praticienne sélectionnée",
+  "NEED_OTHER_PRACTITIONERS": "Besoin d’autres créneaux horaires ? Des pratiquants en jachère sont disponibles!",
+  "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
   "NO_LOCATION": "Aucun emplacement disponible",
   "NON_BINARY": "Non binaire",
-  "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "SEARCH_LOCATION": "Emplacement de recherche",
   "SERVICE_PACKAGE": "Forfait de services",
   "REGULAR_SERVICE": "Utilisez plutôt le service régulier",
@@ -332,5 +338,7 @@
   "CLICK_HERE": "cliquez ici",
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
-  "MASTER_SERVICE": "Service principal"
+  "MASTER_SERVICE": "Service principal",
+  "NOTE_TYPE":"Type de note",
+  "NOCOUSTOMER":"Aucun client correspondant trouvé"
 }

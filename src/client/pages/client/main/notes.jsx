@@ -11,7 +11,10 @@ import {
   Menu,
   MenuItem,
   TextField,
-  CircularProgress
+  CircularProgress,
+  FormControl,
+  InputLabel,
+  Select
 } from "@mui/material";
 import React, { lazy, useState, useEffect } from "react";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -35,6 +38,7 @@ import { closeSnackBar } from "@redux/slices/global";
 import { Controller, useForm } from "react-hook-form";
 import JoditEditor from "jodit-react";
 
+import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import EditAction from "@assets/images/svg/editAction.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -98,10 +102,10 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
     setCharacterCount(contentLength);
-    if(contentLength>maxCharacters){
+    if (contentLength > maxCharacters) {
       setDisplayCountError(true)
     }
-    else{
+    else {
       setDisplayCountError(false)
     }
     setEditDescreption(e);
@@ -111,13 +115,13 @@ const Notes = (props) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
     const contentLength = cleanedContent.length;
 
-    if(contentLength>maxCharacters){
+    if (contentLength > maxCharacters) {
       setDisplayCountError(true)
     }
-    else{
+    else {
       setDisplayCountError(false)
     }
-    // setcleanEditor(cleanedContent);
+    setcleanEditor(cleanedContent);
     setListenEditor(false);
 
 
@@ -130,8 +134,13 @@ const Notes = (props) => {
       setCharacterCount(contentLength);
     }
   };
+
+  const addHandelDropChange = () => {
+
+  }
   const onEditSaveHandler = () => {
     const modifiedOn = new Date();
+
     if (characterCount <= maxCharacters) {
       const updateNotes = {
         id: selectedList.id,
@@ -140,20 +149,22 @@ const Notes = (props) => {
         sharingWith: selectedList.sharingWith,
         isActive: true,
         clientId: selectedList.clientId,
-        type: selectedList.type,
+        type: selectedTypeId ? selectedTypeId : selectedList.type,
         createdOn: selectedList.createdOn,
         modifiedOn,
         modifiedBy: createdBy || ""
       };
-  
+
       const updatedArray = {
         ...selectedList,
         modifiedOn,
         modifiedBy: createdBy || "",
         note: editNoteTitle || selectedList.note,
-        description: editDescreption || selectedList.description
+        description: editDescreption || selectedList.description,
+        type: selectedTypeId ? selectedTypeId : selectedList.type,
       };
       setSelectedList(updatedArray);
+      // setSelectedList(updatedArray);
       editNoteTitle.length && editDescreption.length ? setSelectedList(updatedArray) : "";
       const notesArray = _.map(allNotes, (noteDetails) => {
         if (noteDetails.id === selectedList.id) {
@@ -162,25 +173,33 @@ const Notes = (props) => {
             modifiedOn,
             modifiedBy: createdBy || "",
             note: editNoteTitle || selectedList.note,
-            description: editDescreption || selectedList.description
+            description: editDescreption || selectedList.description,
+            type: selectedTypeId ? selectedTypeId : selectedList.type,
           };
         }
         return noteDetails;
       });
-      setTypeId(selectedList.type);
+      setTypeId(selectedTypeId ? selectedTypeId : selectedList.type);
       setAction("updated");
       setLoading(true);
       editNoteTitle.length && editDescreption.length
         ? dispatch(UpdateNote(updateNotes))
           .unwrap()
           .then((resp) => {
-            setLoading(false);
             setDeletePopupSuccessOpen(true);
             handleClose();
             setAllNotes(notesArray);
             setEditClick(false);
             setAddNoteTitle("");
-            dispatch(fetchAllnotes(clientId));
+            setSelectedType();
+            dispatch(fetchAllnotes(clientId))
+            .unwrap()
+          .then((resp) => {
+            setLoading(false);
+            setAllNotes(resp?.data)
+          })  .catch((err) => {
+            setLoading(false);
+          })
           })
           .catch((err) => {
             setLoading(false);
@@ -227,7 +246,7 @@ const Notes = (props) => {
             setAddNoteTitle("");
             setAddNewClientClick(false);
             setEditClick(false);
-
+            setSelectedType()
             dispatch(fetchAllnotes(clientId))
               .unwrap()
               .then((resp) => {
@@ -299,6 +318,7 @@ const Notes = (props) => {
     setTypeId();
     setAction();
   };
+
   const onDeleteDialogYesClick = () => {
     setTypeId(selectedList.type);
     setAction("deleted");
@@ -307,7 +327,6 @@ const Notes = (props) => {
     const updatedDataDelete = _.filter(removeList, ({ id }) => id !== selectedList.id);
 
     setAllNotes(updatedDataDelete);
-
     dispatch(DeleteNote(selectedList.id))
       .unwrap()
       .then((resp) => {
@@ -357,6 +376,9 @@ const Notes = (props) => {
     setAddNewClientClick(true);
     setSelectedType(data.id);
     setNewAnchor(false);
+  };
+  const ChangeSelectedType = (data) => {
+    setSelectedType(data.id);
   };
 
   const showHideFilter = (e) => {
@@ -502,9 +524,12 @@ const Notes = (props) => {
           {addNewClientClick ? (
             <Box>
               <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid container>
-                  <Grid item lg={12} md={12}>
+                <Grid container spacing={2}>
+                  <Grid item lg={8} md={8} xl={8}
+                    className="add-note-type"
+                  >
                     <Controller
+
                       name="note"
                       control={control}
                       rules={{
@@ -529,6 +554,33 @@ const Notes = (props) => {
                       )}
                     />
                   </Grid>
+                  <Grid item lg={4} md={4} xl={4}>
+                    <Box>
+                      <FormControl fullWidth>
+                        <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                        <Select
+                          labelId="demo-simple-select-standard-label"
+                          id="demo-simple-select-standard"
+                          onChange={addHandelDropChange}
+                          label={locales[language].NOTE_TYPE}
+                          defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                          className="edit-type-note"
+                        >
+                          {noteTypes &&
+                            noteTypes?.map((option) => (
+                              <MenuItem
+                                key={option.noteTypeName}
+                                value={option.noteTypeName}
+                                sx={ClientStyles().filterListBg}
+                                onClick={() => ChangeSelectedType(option)}
+                              >
+                                <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                              </MenuItem>
+                            ))}
+                        </Select>
+                      </FormControl>
+                    </Box>
+                  </Grid>
                 </Grid>
                 <Controller
                   name="editorContent"
@@ -541,7 +593,7 @@ const Notes = (props) => {
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                       <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
-                      <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
+                      <Box sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                     </>
                   )}
                 />
@@ -566,21 +618,52 @@ const Notes = (props) => {
             <Box>
               {editClick ? (
                 <>
-                  <TextField
-                    id="note"
-                    label={locales[language].NOTES_TITLE}
-                    variant="outlined"
-                    placeholder={locales[language].NOTE_ENTER}
-                    value={editNoteTitle}
-                    sx={ClientStyles().dialogTextField}
-                    onChange={(e) => {
-                      handleNoteChanger(e);
-                    }}
-                  />
-                  <Box sx={ClientStyles().errorMessage}>
-                    {" "}
-                    {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
-                  </Box>
+                  <Grid container spacing={2}>
+                    <Grid item lg={8} md={8} xl={8}>
+                      <TextField
+                        id="note"
+                        label={locales[language].NOTES_TITLE}
+                        variant="outlined"
+                        placeholder={locales[language].NOTE_ENTER}
+                        value={editNoteTitle}
+                        sx={ClientStyles().dialogTextField}
+                        onChange={(e) => {
+                          handleNoteChanger(e);
+                        }}
+                      />
+                      <Box sx={ClientStyles().errorMessage}>
+                        {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
+                      </Box>
+                    </Grid>
+                    <Grid item lg={4} md={4} xl={4}>
+                      <Box>
+                        <FormControl fullWidth>
+                          <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                          <Select
+                            labelId="demo-simple-select-standard-label"
+                            id="demo-simple-select-standard"
+                            onChange={addHandelDropChange}
+                            label={locales[language].NOTE_TYPE}
+                            defaultValue={selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
+                            fullWidth
+                            className="edit-type-note"
+                          >
+                            {noteTypes &&
+                              noteTypes?.map((option) => (
+                                <MenuItem
+                                  key={option.noteTypeName}
+                                  value={option.noteTypeName}
+                                  sx={ClientStyles().filterListBg}
+                                  onClick={() => ChangeSelectedType(option)}
+                                >
+                                  <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                                </MenuItem>
+                              ))}
+                          </Select>
+                        </FormControl>
+                      </Box>
+                    </Grid>
+                  </Grid>
                   <Box sx={{ marginTop: "16px" }}>
                     <JoditEditor
                       value={selectedList.description}
@@ -590,7 +673,7 @@ const Notes = (props) => {
                   </Box>
                   <Typography >Characters : {characterCount}/{maxCharacters}</Typography>
                   <Box sx={ClientStyles().errorMessage}> {editDescreption?.length ? "" : locales[language].NOTE_DESC}</Box>
-                  <Box  sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
+                  <Box sx={ClientStyles().errorMessage}>{displayCountError ? locales[language].MAX_CHARACTERS : ''}</Box>
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
                     <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
                       Cancel
@@ -618,19 +701,26 @@ const Notes = (props) => {
                   </Box>
                   <Box sx={ClientStyles().mainContent}>
                     <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
-                    <Box sx={ClientStyles().defaultContent}>
-                      {selectedList?.modifiedOn
-                        ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                        : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                      |
-                      {selectedList?.modifiedOn
-                        ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
-                        : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
-                    </Box>
-                    <Box sx={ClientStyles().defaultContent}>
-                      {selectedList?.modifiedBy
-                        ? selectedList?.modifiedBy
-                        : selectedList?.createdBy}
+                    <Box sx={{ display: "flex" }}>
+                      <Box sx={ClientStyles().defaultContent}>
+                        {selectedList?.modifiedBy
+                          ? selectedList?.modifiedBy
+                          : selectedList?.createdBy}
+                      </Box>
+                      <FiberManualRecordRoundedIcon
+                        fontSize="1px"
+                        sx={{marginLeft:"4px",marginRight:"4px", color: (theme) => theme.palette.secondary.main }}
+                      />
+                      <Box sx={ClientStyles().defaultContent}>
+                        {selectedList?.modifiedOn
+                          ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
+                          : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                        |
+                        {selectedList?.modifiedOn
+                          ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
+                          : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                      </Box>
+
                     </Box>
                   </Box>
 

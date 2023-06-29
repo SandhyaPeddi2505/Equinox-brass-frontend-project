@@ -201,7 +201,7 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
 
           if (
             type === locales[language].ALL.toUpperCase() ||
-            (type == eventServiceType && currentDataID !== serviceId && !parentMapped)
+            (type === eventServiceType && currentDataID !== serviceId && !parentMapped)
           ) {
             if (!groupIDsAry.includes(`G${list.serviceGroupId}`)) serviceIDsAry.push(`G${list.serviceGroupId}`);
 

@@ -12,7 +12,8 @@ module.exports = {
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
-    PHONE_NUMBER: /^[+().\d\s-]{0,16}$/,
+    PHONE_NUMBER:
+      /^(\+\d\s\(\d{3}\)\s\d{3}-\d{4}|\+\d{2}\s\d{2}\s\d{4}\s\d{4}|\d{2}\s\d{4}\s\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s\d{3}-\d{4}|\d{3}-\d{3}-\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4})$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
   },
   dayOfWeek: {
@@ -117,7 +118,8 @@ module.exports = {
     DATE_FORMAT: "MM/DD/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
-    DATE_DAY_FORMAT: "dddd"
+    DATE_DAY_FORMAT: "dddd",
+    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -147,7 +149,8 @@ module.exports = {
     CLIENT_DETAILS: "clientDetails",
     CLIENT_PREFERENCE: "clientPreference",
     USERS_ROLES: "usersRolesSlice",
-    NAVIGATIONS: "navigationMenus"
+    NAVIGATIONS: "navigationMenus",
+    APPOINTMENT: "appointment"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -172,7 +175,7 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location",
+    locationType: "Default Location"
   },
   bookingReportConstants: {
     all: "All",
@@ -356,5 +359,9 @@ module.exports = {
     MALE: "Male",
     FEMALE: "Female",
     NA: "NA"
+  },
+  APPOINTMENT_STATUS: {
+    COMPLETED: "Completed",
+    NO_SHOW: "No Show"
   }
 };

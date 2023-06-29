@@ -31,14 +31,7 @@ export default function PurchaseHistory(props) {
   const [searchedValue, setsearchedValue] = useState("");
 
   useEffect(() => {
-    setIsLoading(true);
-    dispatch(purchaseHistoryList(clientId))
-      .then(() => {
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
+    dispatch(purchaseHistoryList(clientId));
   }, []);
 
   const purchaseHistorySearch = (event) => {

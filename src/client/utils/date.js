@@ -38,3 +38,10 @@ export const getDurationBetweenTime = (startTime, endTime) => {
   const minutes = moment.utc(moment(endTime, "HH:mm").diff(moment(startTime, "HH:mm"))).format("mm");
   return { hours, minutes, duration };
 };
+export const isDateInRange = (date, startDate, endDate) => {
+  return date >= startDate && date <= endDate;
+};
+
+export const getDateISO = (date) => {
+  return new Date(date).toISOString();
+};
