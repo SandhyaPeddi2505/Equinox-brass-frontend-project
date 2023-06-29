@@ -84,10 +84,10 @@ const SelectLocation = ({
               getOptionLabel={(option) => option.name}
               sx={{ width: 540, marginRight: "12px" }}
               value={preferredLocationName.id}
-              onChange={(e, v, reason) => {
-                if (v) {
-                  setSelectedStates({ ...selectedStates, location: v.id });
-                  setPreferredLocationName(v);
+              onChange={(e, location, reason) => {
+                if (location) {
+                  setSelectedStates({ ...selectedStates, location });
+                  setPreferredLocationName(location);
                   setShowUserLocation(false);
                 }
                 if (reason === "clear") {

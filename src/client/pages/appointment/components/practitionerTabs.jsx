@@ -67,14 +67,15 @@ function PractitionerGroupTabs({
     }
   };
 
-  const updatePractitionerId = (serviceId, pId) => {
+  const updatePractitionerId = (serviceId, pId, value) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
             return {
               ...service,
-              practitioner: practitionerData && findPractitionerById(practitionerData, parseInt(pId))
+              any: value,
+              practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId))
             };
           }
           return service;
@@ -125,7 +126,6 @@ function PractitionerGroupTabs({
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
   }, [serviceSelectionGrouped]);
-
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -138,6 +138,19 @@ function PractitionerGroupTabs({
             locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
         </Typography>
         <FormControl>
+          <FormGroup sx={AppointmentStyles().radioGroups}>
+            <FormControlLabel
+              sx={AppointmentStyles().anyPractitioner}
+              control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+              value=""
+              label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+              onChange={(e) => {
+                setAnyPractitioner(!anyPractitioner);
+                setSelectedGender("");
+                updatePractitionerId(serviceId, "", e.target.value);
+              }}
+            />
+          </FormGroup>
           <RadioGroup
             aria-labelledby="demo-radio-buttons-group-label"
             defaultValue="Any"
@@ -261,18 +274,6 @@ function PractitionerGroupTabs({
           )}
         </Tabs>
       </Box>
-      <FormGroup sx={AppointmentStyles().radioGroups}>
-        <FormControlLabel
-          sx={AppointmentStyles().anyPractitioner}
-          control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-          value=""
-          label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-          onChange={() => {
-            setAnyPractitioner(!anyPractitioner);
-            setSelectedGender("");
-          }}
-        />
-      </FormGroup>
 
       {serviceGroups?.map((item) => {
         if (item.serviceGroupId === selectedGroupId) {
