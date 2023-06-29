@@ -206,6 +206,10 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           fullWidth
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
+          customerId={customerId}
+          customers={customers}
+          selectedStates={selectedStates}
+          serviceSelectionGrouped={serviceSelectionGrouped}
         />
       ) : (
         <Dialog

@@ -27,7 +27,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { useState } from "react";
 
-const BookingSummaryDialog = ({ open, onClose }) => {
+const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedStates, serviceSelectionGrouped }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
@@ -52,7 +52,7 @@ const BookingSummaryDialog = ({ open, onClose }) => {
                     <Avatar />
                     <Box sx={{ marginLeft: "12px" }}>
                       <Typography sx={AppointmentStyles().profileName}>Allean Brewer</Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID - 001 386</Typography>
+                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId}</Typography>
                     </Box>
                   </Box>
                   <Divider sx={{ marginBottom: "28px" }} />
