@@ -121,11 +121,6 @@ function PractitionerGroupTabs({
     });
   };
 
-  useEffect(() => {
-    if (serviceSelectionGrouped) {
-      getPractitionerIdToMatch(serviceSelectionGrouped);
-    }
-  }, [serviceSelectionGrouped]);
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -163,7 +158,7 @@ function PractitionerGroupTabs({
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
                     <>
-                      {isEmpty(selectedPractitionerId) ? (
+                      {!isEmpty(selectedPractitionerId) ? (
                         <FormControlLabel
                           disabled={anyPractitioner}
                           key={item.id}
