@@ -341,6 +341,13 @@
   "CUSTOMER_ID": "Customer ID",
   "CHECK_IN": "Check In",
   "VIEW_DETAILS": "View Details",
+  "SELECT_TIME": "Select Time",
+  "SELECT_TIME_TO_CONTINUE": "Please select time & date to continue",
+  "AVAILABLE_TIME_SLOTS_FOR": "Available time slots for",
+  "YOUR": "your",
+  "SELECTED_PRACTITIONERS": "selected practitioner's",
+  "NEED_OTHER_PRACTITIONERS": "Need other time-slots? Fallowing practitioner's are available!",
+  "NO_SLOTS_AVAILABLE": "No time-slots available for selected practitioner",
   "AGE_VALIDATION": "Minimum age requirement is 18 years",
   "ADD_NEW_CUSTOMER": "Add New Customer",
   "NO_LOCATION": "No location available",
@@ -353,5 +360,9 @@
   "CLICK_HERE": "click here",
   "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
   "MAX_CHARACTERS": "Please enter characters upto 300",
-  "TIME_SLOTS": "Time Slots"
+  "TIME_SLOTS": "Time Slots",
+  "NOTE_TYPE":"Note Type",
+  "NOCOUSTOMER":"No matching customers found"
 }
+
+

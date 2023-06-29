@@ -324,6 +324,12 @@
   "CUSTOMER_ID": "N ° de client",
   "CHECK_IN": "enregistrement",
   "VIEW_DETAILS": "Voir les détails",
+  "SELECT_TIME": "Sélectionnez l’heure",
+  "SELECT_TIME_TO_CONTINUE": "Veuillez sélectionner l’heure et la date pour continuer",
+  "AVAILABLE_TIME_SLOTS_FOR": "Plages horaires disponibles pour",
+  "YOUR": "votre",
+  "SELECTED_PRACTITIONERS": "Praticienne sélectionnée",
+  "NEED_OTHER_PRACTITIONERS": "Besoin d’autres créneaux horaires ? Des pratiquants en jachère sont disponibles!",
   "AGE_VALIDATION": "L'âge minimum requis est de 18 ans",
   "ADD_NEW_CUSTOMER": "Ajouter un nouveau client",
   "NO_LOCATION": "Aucun emplacement disponible",
@@ -336,5 +342,8 @@
   "CLICK_HERE": "cliquez ici",
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
-  "TIME_SLOTS": "Tranches de temps"
+  "TIME_SLOTS": "Tranches de temps",
+  "NOTE_TYPE":"Type de note",
+  "NOCOUSTOMER":"Aucun client correspondant trouvé"
 }
+ 

@@ -26,6 +26,7 @@ import sidebarProfilePic from "@assets/images/svg/sidebar-profile-pic.svg";
 import downArrow from "@assets/images/svg/down-arrow.svg";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
 import dtLogo from "@assets/images/dt-gradient-logo.png";
+import { triggerLogout } from "@config/msal-auth";
 
 // import css
 import "./sidebar.scss";
@@ -163,6 +164,9 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
         }
       }
     };
+  };
+  const logout = () => {
+    triggerLogout();
   };
   const drawer = () => {
     return (
@@ -345,8 +349,8 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               );
             })}
         </List>
-        <List>
-          <ListItem sx={{ justifyContent: "center" }}>
+        <List onClick={() => logout()}>
+          <ListItem sx={{ justifyContent: "center", cursor: "pointer" }}>
             <img src={sidebarProfilePic} />
           </ListItem>
           <ListItem

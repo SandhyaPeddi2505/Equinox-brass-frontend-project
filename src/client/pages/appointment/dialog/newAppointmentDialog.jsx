@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Dialog } from "@mui/material";
+import { Button, Dialog,IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -9,9 +9,14 @@ import SelectServices from "../components/selectServices";
 import Stepper from "../stepper";
 import dialogStyle from "../AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
+import CloseIcon from "@mui/icons-material/Close";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedStates, setSelectedStates] = useState({});
   /* -----customer tab utils----- */
@@ -28,6 +33,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [practitionerDetails, setPractitionerDetails] = useState([]);
 
   const {
     register,
@@ -159,13 +165,17 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           watch={watch}
           setSelectedGender={setSelectedGender}
           selectedGender={selectedGender}
+          practitionerDetails={practitionerDetails}
+          setPractitionerDetails={setPractitionerDetails}
         />
       )
     },
     {
       stepCount: 4,
       caption: "Select Date & Time",
-      renderComponent: <SelectDateTime />
+      renderComponent: (
+        <SelectDateTime selectedStates={selectedStates} serviceSelectionGrouped={serviceSelectionGrouped} />
+      )
     }
   ];
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
@@ -181,7 +191,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       }
     }
   }
-
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
@@ -195,6 +204,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         open={isOpen}
         onClose={onClose}
       >
+        <IconButton sx={{justifyContent: "end"}} size="small" aria-label="close" color="inherit" onClick={onClose}>
+      <CloseIcon fontSize="small" />
+    </IconButton>
         <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
           <Stepper
             stepDefinations={stepDefinations}
@@ -204,6 +216,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
             setCurrentStepInParent={setCurrentStep}
             handleStepOneBackButton={handleStepOneBackButton}
             hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+            submitButtonText={locales[language].SELECT}
           />
         </form>
       </Dialog>

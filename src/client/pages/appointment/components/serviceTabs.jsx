@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Tab, Tabs, Tooltip, Typography } from "@mui/material";
-import { tabsClasses } from "@mui/material/Tabs";
+import { Box, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -37,26 +36,12 @@ function ServiceGroupTabs({
 
   return (
     <>
-      <Box sx={{ marginBottom: "24px" }}>
+      <Box sx={AppointmentStyles().practitionerTabsBox}>
         <Tabs
           value={false}
           variant="scrollable"
           aria-label="visible arrows tabs example"
-          sx={{
-            flexGrow: 1,
-            maxWidth: { xs: 700, sm: 700, lg: "100%" },
-            paddingTop: "0",
-            paddingBottom: "0",
-            [`& .${tabsClasses.scrollButtons}`]: {
-              color: "#FFF",
-              width: "20px",
-              height: "20px",
-              marginBottom: "13px",
-              borderRadius: "50%",
-              backgroundColor: "#8C71DF",
-              "&.Mui-disabled": { opacity: 0 }
-            }
-          }}
+          sx={AppointmentStyles().practitionerTabs}
         >
           {serviceGroups?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
