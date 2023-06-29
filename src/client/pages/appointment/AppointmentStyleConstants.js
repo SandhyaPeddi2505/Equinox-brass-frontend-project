@@ -17,7 +17,7 @@ const AppointmentStyles = () => {
     marginTop: "24px",
     marginBottom: "24px",
     fontWeight: "400",
-    fontSize: "12px",
+    fontSize: "14px",
     color: (theme) => theme.palette.header.groupText
   };
   const customerServiceContent = {
@@ -114,7 +114,7 @@ const AppointmentStyles = () => {
   const paperForDateCalender = {
     bgcolor: (theme) => theme.palette.background.paper,
     borderRadius: "10px",
-    width: "100%"
+    width: "110%"
   };
   const calendarnotesTitle = {
     fontWeight: "400",
@@ -134,7 +134,7 @@ const AppointmentStyles = () => {
   };
   const dividerText = {
     fontWeight: "400",
-    fontSize: "12px",
+    fontSize: "14px",
     color: (theme) => theme.palette.secondary.grey
   };
   const profileSummaryBox = {
@@ -371,6 +371,16 @@ const AppointmentStyles = () => {
     display: "flex",
     margin: "20px auto"
   };
+  const appointmentDateChip = {
+    minWidth: "244px",
+    height: "42px",
+    borderRadius: "40px",
+    display: "flex",
+    "& .MuiChip-label": {
+      width: "100%",
+      lineHeight: "18px"
+    }
+  };
   const servicePackageChip = {
     backgroundColor: "#00000014",
     padding: "10px",
@@ -444,6 +454,40 @@ const AppointmentStyles = () => {
   };
   const radioGroups = { marginTop: "18px", marginBottom: "18px" };
   const practitionerTabsBox = { marginBottom: "24px" };
+  const subTabsButton = {
+    display: "flex",
+    justifyContent: "end",
+    border: "unset",
+    padding: "10px"
+  };
+  const availabiltyTabs = {
+    ...practitionerTabs,
+    borderBottom: "1px solid #EEE"
+  };
+  const activeTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    borderBottom: 3,
+    borderColor: (theme) => theme.palette.primary.main,
+    marginRight: "8px",
+    color: (theme) => theme.palette.primary.main
+  };
+
+  const deactiveTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+  const activeSlotButton = {
+    backgroundColor: "#6391FC",
+    color: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -521,6 +565,7 @@ const AppointmentStyles = () => {
     activeServicePackageButton,
     selectedServiceIcon,
     appointmentLoader,
+    appointmentDateChip,
     servicePackageChip,
     servicePackageChipHeader,
     servicePackageChipSubHeader,
@@ -532,7 +577,12 @@ const AppointmentStyles = () => {
     tooltipLink,
     practitionerTabs,
     radioGroups,
-    practitionerTabsBox
+    practitionerTabsBox,
+    subTabsButton,
+    availabiltyTabs,
+    activeTabGroup,
+    deactiveTabGroup,
+    activeSlotButton
   };
 };
 export default AppointmentStyles;

@@ -117,7 +117,8 @@ module.exports = {
     DATE_FORMAT: "MM/DD/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
-    DATE_DAY_FORMAT: "dddd"
+    DATE_DAY_FORMAT: "dddd",
+    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -147,7 +148,8 @@ module.exports = {
     CLIENT_DETAILS: "clientDetails",
     CLIENT_PREFERENCE: "clientPreference",
     USERS_ROLES: "usersRolesSlice",
-    NAVIGATIONS: "navigationMenus"
+    NAVIGATIONS: "navigationMenus",
+    APPOINTMENT: "appointment"
   },
   ACTION_OPTIONS: {
     EDIT: "Edit",
@@ -172,7 +174,7 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location",
+    locationType: "Default Location"
   },
   bookingReportConstants: {
     all: "All",
@@ -356,5 +358,9 @@ module.exports = {
     MALE: "Male",
     FEMALE: "Female",
     NA: "NA"
+  },
+  APPOINTMENT_STATUS: {
+    COMPLETED: "Completed",
+    NO_SHOW: "No Show"
   }
 };

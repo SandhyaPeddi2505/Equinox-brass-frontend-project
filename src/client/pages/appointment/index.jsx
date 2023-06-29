@@ -1,6 +1,6 @@
 import "../appointment/index.scss";
 
-import React, { lazy, useEffect, useState } from "react";
+import React, { lazy, useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getServiceGroups } from "@redux/slices/serviceGroup";
@@ -58,7 +58,12 @@ const Appointment = () => {
     });
   }, [language, serviceGroups, open, anchorEl]);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     setLoading(true);
     dispatch(getServiceGroups())
       .unwrap()
