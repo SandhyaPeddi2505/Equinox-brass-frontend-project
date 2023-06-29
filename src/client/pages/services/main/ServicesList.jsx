@@ -85,7 +85,7 @@ function ServicesList({
         </List>
         <List sx={ServiceStyles().serviceList}>
         {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
-            service?.subServices?.length === 0 ? (
+            service?.services?.length === 0 ? (
               <ListItem
                 sx={
                   newlyAddedServiceId > 0
@@ -127,7 +127,7 @@ function ServicesList({
               >
                 <CollapsibleListItem
                   service={updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
-                  subServices={service.subServices}
+                  subServices={service.services}
                   click={() => {
                     setSelectedService(service);
                   }}

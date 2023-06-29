@@ -58,15 +58,15 @@ const collapsibleListItem = (props) => {
         <List component="div" disablePadding>
           {subServices?.map((ss) => (
             <>
-              {ss.subSubServices.length === 0 && (
+              {ss.services.length === 0 && (
                 <ListItemButton onClick={() => setSelectedService(ss)} sx={ServiceStyles().listItemButton}>
                   {ss.serviceName} 
                 </ListItemButton>
               )}
-              {ss.subSubServices.length > 0 && (
+              {ss.services.length > 0 && (
                 <GetChildren
                   service={ss.serviceName}
-                  subServices={ss.subSubServices}
+                  subServices={ss.services}
                   setSelectedService={setSelectedService}
                   click={() => {
                     setSelectedService(ss);

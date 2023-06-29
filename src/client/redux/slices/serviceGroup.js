@@ -179,7 +179,7 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
 
             complementoryEventTypeIds: [],
 
-            subServices: []
+            services: []
           },
 
           {
@@ -237,7 +237,7 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
 
             complementoryEventTypeIds: [],
 
-            subServices: [
+            services: [
               {
                 serviceId: 15,
 
@@ -293,7 +293,7 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
 
                 complementoryEventTypeIds: [],
 
-                subSubServices: []
+                services: []
               },
 
               {
@@ -351,7 +351,7 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
 
                 complementoryEventTypeIds: [],
 
-                subSubServices: [
+                services: [
                   {
                     serviceId: 13,
 
