@@ -7,7 +7,8 @@ const initialState = {
   eventList: { loading: false, data: [], error: "" },
   addEvent: { loading: false, data: [], error: "" },
   editEvent: { loading: false, data: [], error: "" },
-  resourceList: { loading: false, data: [], error: "" }
+  resourceList: { loading: false, data: [], error: "" },
+  eventDetails: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -33,7 +34,17 @@ export const universalCalendarSlice = createSlice({
       state.eventList.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
       state.eventList.error = ""; // action.error.message;
       state.eventList.data = [];
-    }
+    },
+    registerEventDetails: (state, { payload }) => {
+      state.eventDetails.data = { ...payload.data };
+      payload.callBack();
+    },
+    clearRegisterEventDetails: (state) => {
+      state.eventDetails.loading = false;
+      state.eventDetails.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
+      state.eventDetails.error = ""; // action.error.message;
+      state.eventDetails.data = [];
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getResourcesList.pending, (state) => {
@@ -55,96 +66,43 @@ export const universalCalendarSlice = createSlice({
       state.resourceList.data = [];
     });
     builder.addCase(getEventList.pending, (state) => {
-      state.resourceList.loading = true;
-      state.resourceList.error = "";
-      state.resourceList.success = "";
-      state.resourceList.data = [];
+      state.eventList.loading = true;
+      state.eventList.error = "";
+      state.eventList.success = "";
+      state.eventList.data = [];
     });
     builder.addCase(getEventList.fulfilled, (state, action) => {
-      state.resourceList.loading = false;
-      state.resourceList.success = "success";
-      state.resourceList.data = action.payload;
-      state.resourceList.error = "";
+      state.eventList.loading = false;
+      state.eventList.success = "success";
+      state.eventList.data = action.payload;
+      state.eventList.error = "";
     });
     builder.addCase(getEventList.rejected, (state, action) => {
-      state.resourceList.loading = false;
-      state.resourceList.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.resourceList.error = ""; // action.error.message;
-      state.resourceList.data = [];
+      state.eventList.loading = false;
+      state.eventList.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.eventList.error = ""; // action.error.message;
+      state.eventList.data = [];
     });
-    // builder.addCase(createAvailability.pending, (state) => {
-    //   state.loading = true;
-    //   state.error = "";
-    //   state.success = "";
-    //   state.data = [];
-    // });
-    // builder.addCase(createAvailability.fulfilled, (state, action) => {
-    //   state.loading = false;
-    //   state.success = "success";
-    //   state.data = [action.payload];
-    //   state.error = "";
-    // });
-    // builder.addCase(createAvailability.rejected, (state, action) => {
-    //   state.loading = false;
-    //   state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-    //   state.error = ""; // action.error.message;
-    //   state.data = [];
-    // });
-    // builder.addCase(updateAvailability.pending, (state) => {
-    //   state.loading = true;
-    //   state.error = "";
-    //   state.success = "";
-    //   state.data = [];
-    // });
-    // builder.addCase(updateAvailability.fulfilled, (state, action) => {
-    //   state.loading = false;
-    //   state.success = "success";
-    //   state.data = [action.payload];
-    //   state.error = "";
-    // });
-    // builder.addCase(updateAvailability.rejected, (state, action) => {
-    //   state.loading = false;
-    //   state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-    //   state.error = ""; // action.error.message;
-    //   state.data = [];
-    // });
-    // builder.addCase(deleteAvailability.pending, (state) => {
-    //   state.loading = true;
-    //   state.error = "";
-    //   state.success = "";
-    //   state.data = [];
-    // });
-    // builder.addCase(deleteAvailability.fulfilled, (state, action) => {
-    //   state.loading = false;
-    //   state.success = "success";
-    //   state.error = "";
-    // });
-    // builder.addCase(deleteAvailability.rejected, (state, action) => {
-    //   state.loading = false;
-    //   state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-    //   state.error = ""; // action.error.message;
-    //   state.data = [];
-    // });
+    builder.addCase(getEventDetails.pending, (state) => {
+      state.eventDetails.loading = true;
+      state.eventDetails.error = "";
+      state.eventDetails.success = "";
+      state.eventDetails.data = [];
+    });
+    builder.addCase(getEventDetails.fulfilled, (state, action) => {
+      state.eventDetails.loading = false;
+      state.eventDetails.success = "success";
+      state.eventDetails.data = action.payload;
+      state.eventDetails.error = "";
+    });
+    builder.addCase(getEventDetails.rejected, (state, action) => {
+      state.eventDetails.loading = false;
+      state.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.eventDetails.error = ""; // action.error.message;
+      state.eventDetails.data = [];
+    });
   }
 });
-
-// export const createAvailability = createAsyncThunk("createAvailability", (data) => {
-//   return apiCall({ url: STANDARDAVAILABILITY.create(), method: "POST", data }).then((response) => {
-//     return response;
-//   });
-// });
-
-// export const updateAvailability = createAsyncThunk("updateAvailability", (data) => {
-//   return apiCall({ url: STANDARDAVAILABILITY.update(), method: "PUT", data }).then((response) => {
-//     return response;
-//   });
-// });
-
-// export const deleteAvailability = createAsyncThunk("deleteAvailability", (data, body) => {
-//   return apiCall({ url: STANDARDAVAILABILITY.delete(data), method: "DELETE", body }).then((response) => {
-//     return response;
-//   });
-// });
 
 export const getResourcesList = createAsyncThunk("getResourcesList", (data) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(), method: "GET" }).then((response) => response);
@@ -152,6 +110,10 @@ export const getResourcesList = createAsyncThunk("getResourcesList", (data) => {
 
 export const getEventList = createAsyncThunk("getEventList", (data) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.getEventList(), method: "GET" }).then((response) => response);
+});
+
+export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getEventDetails(), method: "GET" }).then((response) => response)
 });
 
 export const { registerResources, clearRegisterResources } = universalCalendarSlice.actions;

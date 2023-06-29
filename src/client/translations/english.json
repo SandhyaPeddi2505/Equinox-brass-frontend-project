@@ -352,5 +352,6 @@
   "SERVICE_NOTE": " If you prefer not to use it from the package, you can change it under 'Your selection",
   "CLICK_HERE": "click here",
   "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
-  "MAX_CHARACTERS": "Please enter characters upto 300"
+  "MAX_CHARACTERS": "Please enter characters upto 300",
+  "TIME_SLOTS": "Time Slots"
 }

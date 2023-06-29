@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 // import Grid from "@mui/material/Grid";
+import { getInitials } from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
 import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -26,8 +27,6 @@ import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Popover from "@mui/material/Popover";
-import InputLabel from "@mui/material/InputLabel";
-import PropTypes from "prop-types";
 import moment from "moment";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -39,11 +38,6 @@ import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
 // import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
 import { getResourcesList, getEventList } from "../../redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
-import { SingleInputTimeRangeField } from "@mui/x-date-pickers-pro/SingleInputTimeRangeField";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import dayjs, { Dayjs } from "dayjs";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -240,19 +234,6 @@ const CalenderView = () => {
     }
   };
 
-  const getInitials = (fullName) => {
-    const names = fullName.split(" ");
-    let initials = "";
-
-    for (let i = 0; i < names.length; i++) {
-      const name = names[i];
-      if (name.length > 0) {
-        initials += name[0].toUpperCase();
-      }
-    }
-
-    return initials;
-  };
 
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
@@ -312,6 +293,7 @@ const CalenderView = () => {
       </Box>
     );
   };
+
 
   const CustomEvent = ({ event }) => {
     return (

@@ -50,3 +50,25 @@ export const findServiceElementId = (value, data, list = []) => {
 export const getAllChild = (id, data) => {
   return getAllIds(bfsSearch(data, id));
 };
+
+export const getTimeSlots = (timeSlots) => {
+  const data = [];
+  timeSlots.forEach((x) => {
+    data.push(`${x.start} - ${x.end}`);
+  });
+  return data;
+};
+
+export const getInitials = (fullName) => {
+  const names = fullName.split(" ");
+  let initials = "";
+
+  for (let i = 0; i < names.length; i++) {
+    const name = names[i];
+    if (name.length > 0) {
+      initials += name[0].toUpperCase();
+    }
+  }
+
+  return initials;
+};

@@ -7,16 +7,20 @@ import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import addOnsData from "@utils/services.json";
+import { getInitials } from "@utils/appointment";
+
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useParams } from "react-router-dom";
 import CalendarStyles from "../calendarStyleConstants";
-import ServiceDetails from "../components/serviceDetails";
-import ProfileDetails from "../components/profileDetails";
-import Notes from "../components/notes";
+import ServiceDetails from "./tabs/serviceDetails";
+import ProfileDetails from "./tabs/profileDetails";
+import Notes from "./tabs/notes";
 import EditAction from "@assets/images/svg/editAction.svg";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import { getEventDetails } from "../../../redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
 
 const AppointmentDetails = (props) => {
   const { clientId } = useParams();
@@ -24,12 +28,39 @@ const AppointmentDetails = (props) => {
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  // console.log(detailsData);
   const dispatch = useDispatch();
-  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
-
+  // const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  // console.log(serviceDetails);
+  // const [eventDetails, setEventDetails] = useState({});
+  const [profileDetails, setProfileDetails] = useState({});
+  const [serviceDetails, setServiceDetails] = useState({});
+  const [paymentDetails, setPaymentDetails] = useState({});
+  const [locationId, setLocationId] = useState("");
   useEffect(() => {
-    dispatch(getClientDetails(clientId));
+    // dispatch(getClientDetails(clientId));
+    return () => {
+      dispatch(getEventDetails())
+        .unwrap()
+        .then((resp) => {
+          console.log("Response", resp?.customer?.serviceDetails[0]);
+          setProfileDetails(resp?.customer);
+          setServiceDetails(resp?.customer?.serviceDetails[0]);
+          setPaymentDetails(resp?.paymentDetails);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    };
   }, []);
+  console.log(profileDetails);
+  console.log(serviceDetails);
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
@@ -41,6 +72,10 @@ const AppointmentDetails = (props) => {
   const saveCompleData = (data) => {
     dispatch(addServicesData(data));
   };
+
+  function getCapitalizedText(text) {
+    return text?.replace(text[0], text[0].toUpperCase());
+  }
   const personalDetails = detailsData;
   return (
     <>
@@ -52,16 +87,17 @@ const AppointmentDetails = (props) => {
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
-                    Hannah Busing
+                    {`${getCapitalizedText(profileDetails?.firstname)}  
+                     ${getCapitalizedText(profileDetails?.lastname)}`}
                     <br />
                     <Box sx={{ display: "flex", mt: 1 }}>
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        Client ID
-                        <span style={{ color: "rgba(35, 36, 41, 1)" }}> - 01 3763</span>
+                        {locales[language].CLIENT_ID}
+                        <span style={{ color: "rgba(35, 36, 41, 1)" }}> - {profileDetails?.customerId}</span>
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        <Chip label="Member" size="small" sx={CalendarStyles().profileChip}></Chip>
+                        <Chip label={profileDetails?.clientType} size="small" sx={CalendarStyles().profileChip}></Chip>
 
                         {/* Non Member Chip */}
                         {/* <Chip
@@ -82,7 +118,7 @@ const AppointmentDetails = (props) => {
                 </Box>
                 <Typography sx={CalendarStyles().checkInText}>
                   <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
-                  Check In
+                  {locales[language].CHECK_IN}
                 </Typography>
               </Box>
               <TabContext value={activeTab}>
@@ -94,77 +130,81 @@ const AppointmentDetails = (props) => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  {/* <ServiceDetails /> */}
-                  <Typography sx={CalendarStyles().notesListTitle}>BODY SCRUB</Typography>
+                  {/* <ServiceDetails serviceDetails={serviceDetails} /> */}
+                  <Typography sx={CalendarStyles().notesListTitle}>{serviceDetails.serviceGroupName}</Typography>
+                  <ServiceDetails services={serviceDetails.services} />
+                  {/* {serviceDetails.services?.map((service, key) => {
+                    return (
+                      <Grid key={key} container spacing={2} sx={{ marginBottom: "32px" }}>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "16px" }}>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                              {locales[language].ADD_ONS}
+                            </Typography>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              {service?.serviceName}
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "16px" }}>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                              {locales[language].TOTAL_DURATION}
+                            </Typography>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              {service?.totalDuration}
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "16px" }}>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                              {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
+                            </Typography>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              {service?.addOnDuration}
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "16px" }}>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                              Practitioner
+                            </Typography>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              Alley
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "14px" }}>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                              Service Location
+                            </Typography>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              Princeton
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item lg={4} md={4}>
+                          <Box sx={{ marginTop: "14px" }}>
+                            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                              <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
+                                Date & Time
+                              </Typography>
+                              <img src={EditAction} />
+                            </Box>
 
-                  <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "16px" }}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          Add - Ons
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          CBD Enhancement
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "16px" }}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          Total Duration
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          50 m
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "16px" }}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          Add -On Duration
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          {personalDetails?.alternatePhone}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "16px" }}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          Practitioner
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          Alley
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "14px" }}>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                          Service Location
-                        </Typography>
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          Princeton
-                        </Typography>
-                      </Box>
-                    </Grid>
-                    <Grid item lg={4} md={4}>
-                      <Box sx={{ marginTop: "14px" }}>
-                        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                          <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
-                            Date & Time
-                          </Typography>
-                          <img src={EditAction} />
-                        </Box>
-
-                        <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-                          Monday, 06/12/2023
-                          <br />
-                          8:00 AM - 8:50 AM
-                        </Typography>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+                              Monday, 06/12/2023
+                              <br />
+                              8:00 AM - 8:50 AM
+                            </Typography>
+                          </Box>
+                        </Grid>
+                      </Grid>
+                    );
+                  })} */}
                 </TabPanel>
                 <TabPanel value="2">
                   {/* <ProfileDetails /> */}

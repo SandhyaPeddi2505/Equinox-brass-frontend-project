@@ -24,10 +24,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  1:00:00",
-          "end": "2023-06-28  1:30:00"
+          "start": "2023-06-29  1:00:00",
+          "end": "2023-06-29  1:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -49,10 +49,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  02:00:00",
-          "end": "2023-06-28  02:30:00"
+          "start": "2023-06-29  02:00:00",
+          "end": "2023-06-29  02:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -85,10 +85,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  3:00:00",
-          "end": "2023-06-28  3:30:00"
+          "start": "2023-06-29  3:00:00",
+          "end": "2023-06-29  3:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -110,10 +110,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  1:00:00",
-          "end": "2023-06-28  1:30:00"
+          "start": "2023-06-29  1:00:00",
+          "end": "2023-06-29  1:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -146,10 +146,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  4:00:00",
-          "end": "2023-06-28  4:30:00"
+          "start": "2023-06-29  4:00:00",
+          "end": "2023-06-29  4:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -171,10 +171,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  00:00:00",
-          "end": "2023-06-28  00:30:00"
+          "start": "2023-06-29  00:00:00",
+          "end": "2023-06-29  00:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -207,10 +207,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  9:00:00",
-          "end": "2023-06-28  10:30:00"
+          "start": "2023-06-29  9:00:00",
+          "end": "2023-06-29  10:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -232,10 +232,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  4:00:00",
-          "end": "2023-06-28  5:30:00"
+          "start": "2023-06-29  4:00:00",
+          "end": "2023-06-29  5:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -268,10 +268,10 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  3:00:00",
-          "end": "2023-06-28  3:30:00"
+          "start": "2023-06-29  3:00:00",
+          "end": "2023-06-29  3:30:00"
         },
         "notes": "",
         "customerId": "12083",
@@ -293,10 +293,132 @@
             ]
           }
         ],
-        "date": "2023-06-28 00:30:00",
+        "date": "2023-06-29 00:30:00",
         "timeSlot": {
-          "start": "2023-06-28  2:00:00",
-          "end": "2023-06-28  2:30:00"
+          "start": "2023-06-29  2:00:00",
+          "end": "2023-06-29  2:30:00"
+        },
+        "notes": "",
+        "customerId": "12083",
+        "isRecursing": true
+      }
+    ]
+  },
+  {
+    "practitionerId": 6,
+    "trainerFirstName": "Justin",
+    "trainerLastName": "Johnson",
+    "resourceSkill": [
+      "LE"
+    ],
+    "gender": "Female",
+    "appointments": [
+      {
+        "id": "3",
+        "resourceId": 6,
+        "type": "any_female",
+        "trainerPref": "Female",
+        "clientType": "Member",
+        "clientName": "Hannah Busing",
+        "services": [
+          {
+            "name": "Bodywork 50 min",
+            "adons": [
+              "Addon 1",
+              "Addon 2"
+            ]
+          }
+        ],
+        "date": "2023-06-29 00:30:00",
+        "timeSlot": {
+          "start": "2023-06-29  3:00:00",
+          "end": "2023-06-29  3:30:00"
+        },
+        "notes": "",
+        "customerId": "12083",
+        "isRecursing": true
+      },
+      {
+        "id": "4",
+        "resourceId": 6,
+        "type": "any_female",
+        "trainerPref": "Female",
+        "clientType": "Member",
+        "clientName": "Scarlet Johnson",
+        "services": [
+          {
+            "name": "Bodywork 50 min",
+            "adons": [
+              "Addon 1",
+              "Addon 2"
+            ]
+          }
+        ],
+        "date": "2023-06-29 00:30:00",
+        "timeSlot": {
+          "start": "2023-06-29  2:00:00",
+          "end": "2023-06-29  2:30:00"
+        },
+        "notes": "",
+        "customerId": "12083",
+        "isRecursing": true
+      }
+    ]
+  },
+  {
+    "practitionerId": 7,
+    "trainerFirstName": "Justin",
+    "trainerLastName": "Johnson",
+    "resourceSkill": [
+      "LE"
+    ],
+    "gender": "Female",
+    "appointments": [
+      {
+        "id": "3",
+        "resourceId": 7,
+        "type": "any_female",
+        "trainerPref": "Female",
+        "clientType": "Member",
+        "clientName": "Hannah Busing",
+        "services": [
+          {
+            "name": "Bodywork 50 min",
+            "adons": [
+              "Addon 1",
+              "Addon 2"
+            ]
+          }
+        ],
+        "date": "2023-06-29 00:30:00",
+        "timeSlot": {
+          "start": "2023-06-29  3:00:00",
+          "end": "2023-06-29  3:30:00"
+        },
+        "notes": "",
+        "customerId": "12083",
+        "isRecursing": true
+      },
+      {
+        "id": "4",
+        "resourceId": 7,
+        "type": "any_female",
+        "trainerPref": "Female",
+        "clientType": "Member",
+        "clientName": "Scarlet Johnson",
+        "services": [
+          {
+            "name": "Bodywork 50 min",
+            "adons": [
+              "Addon 1",
+              "Addon 2"
+            ]
+          }
+        ],
+        "date": "2023-06-29 00:30:00",
+        "timeSlot": {
+          "start": "2023-06-29  2:00:00",
+          "end": "2023-06-29  2:30:00"
         },
         "notes": "",
         "customerId": "12083",

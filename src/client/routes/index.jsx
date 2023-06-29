@@ -45,7 +45,7 @@ const Users = lazy(() => import("@pages/users"));
 // Appointment
 const Appointment = lazy(() => import("@pages/appointment"));
 // Appointment Details Calendar
-const AppointmentDetails = lazy(() => import("@pages/calendar/appointment-details/appointmentDetails"));
+const AppointmentDetails = lazy(() => import("@pages/calendar/components/appointmentDetails"));
 // EVENTSTYPES
 const EventTypes = lazy(() => import("@pages/eventTypes"));
 

@@ -1,45 +1,64 @@
-import React from "react";
+import React, { useState } from "react";
 
-import { Box, Grid, Typography, Button, IconButton, Divider, Icon } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Typography,
+  Button,
+  IconButton,
+  Divider,
+  Icon,
+  TextField,
+  MenuItem,
+  Autocomplete,
+  Select
+} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { locales } from "@translations";
-import { SingleInputTimeRangeField } from "@mui/x-date-pickers-pro/SingleInputTimeRangeField";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import dayjs from "dayjs";
+import { getTimeSlots , getInitials} from "@utils/appointment";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-
+import InputAdornment from "@mui/material/InputAdornment";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
-import InputAdornment from "@mui/material/InputAdornment";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
+
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const getInitials = (fullName) => {
-    const names = fullName.split(" ");
-    let initials = "";
+  const [timeSlot, setTimeSlot] = useState(
+    `${moment(new Date(selectedEvent.start)).format("h:mm A")}- ${moment(new Date(selectedEvent.start)).format(
+      "h:mm A"
+    )}`
+  );
+  console.log(timeSlot);
 
-    for (let i = 0; i < names.length; i++) {
-      const name = names[i];
-      if (name.length > 0) {
-        initials += name[0].toUpperCase();
-      }
-    }
+  // const getInitials = (fullName) => {
+  //   const names = fullName.split(" ");
+  //   let initials = "";
 
-    return initials;
-  };
+  //   for (let i = 0; i < names.length; i++) {
+  //     const name = names[i];
+  //     if (name.length > 0) {
+  //       initials += name[0].toUpperCase();
+  //     }
+  //   }
+
+  //   return initials;
+  // };
 
   // const handleClose = () => { };
   const formValues = {
     date: new Date(selectedEvent.start),
-    time: [new Date(selectedEvent.start), new Date(selectedEvent.end)]
+    time: selectedEvent.start + selectedEvent.end
   };
+  const timeSlots = [{ start: "08:30 AM", end: "09:30 AM" }];
+  // const timeSlots = ["08:30:00 AM - 09:30:00 AM", "08:30:00 AM-09:30:00 AM"];
+  console.log(getTimeSlots(timeSlots));
   const {
     handleSubmit,
     control,
@@ -58,7 +77,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     const updatePayload = {};
   };
 
-  const onError = (data) => {};
+  const onError = (data) => { };
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
@@ -134,7 +153,8 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                     sx={{
                       width: "100%",
                       ".MuiInputBase-root": {
-                        flexDirection: "row-reverse"
+                        flexDirection: "row-reverse",
+                        fontSize: "12px"
                       }
                     }}
                     label={locales[language].DATE}
@@ -147,34 +167,27 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               />
             </Grid>
             <Grid item lg={6}>
-              <Controller
-                name="time"
-                control={control}
-                render={({ field: { value, ...rest } }) => (
-                  <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <SingleInputTimeRangeField
-                      label="Time Slots"
-                      value={[dayjs(selectedEvent?.start), dayjs(selectedEvent?.end)]}
-                      showDropdowns={true}
-                      sx={{
-                        width: "100%",
-                        ".MuiInputBase-root": {
-                          flexDirection: "row-reverse"
-                        }
-                      }}
-                      InputProps={{
-                        endAdornment: (
-                          <InputAdornment position={"end"}>
-                            <Icon>
-                              <AccessTimeIcon />
-                            </Icon>
-                          </InputAdornment>
-                        )
-                      }}
-                      onChange={(newValue) => console.log(newValue[0].$d)}
-                    />
-                    {/* <div>{value.toLocaleString()}</div> */}
-                  </LocalizationProvider>
+              <Autocomplete
+                freeSolo
+                options={getTimeSlots(timeSlots)}
+                // onChange={(event, value) => {
+                //   value ? setStartTime(value) : setStartTime("");
+                // }}
+                sx={{}}
+                value={timeSlot}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={locales[language].START_TIME}
+                    variant="outlined"
+                    sx={{
+                      width: 180,
+                      marginRight: "12px",
+                      ".MuiInputBase-root": {
+                        fontSize: "12px"
+                      }
+                    }}
+                  />
                 )}
               />
             </Grid>
