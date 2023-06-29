@@ -41,6 +41,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       renderInput={(params) => (
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
       )}
+      noOptionsText={locales[language].NOCOUSTOMER}
     />
   );
 }
