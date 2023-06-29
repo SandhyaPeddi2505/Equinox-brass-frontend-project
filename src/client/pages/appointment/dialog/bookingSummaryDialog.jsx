@@ -32,10 +32,7 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
-  console.log(customerId, "customerId");
-  console.log(customers, "customers");
-  console.log(selectedStates, "selectedStates");
-  console.log(serviceSelectionGrouped, "serviceSelectionGrouped");
+
   return (
     <>
       <Dialog
@@ -55,7 +52,7 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
                     <Avatar />
                     <Box sx={{ marginLeft: "12px" }}>
                       <Typography sx={AppointmentStyles().profileName}>Allean Brewer</Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID - 001 386</Typography>
+                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId}</Typography>
                     </Box>
                   </Box>
                   <Divider sx={{ marginBottom: "28px" }} />

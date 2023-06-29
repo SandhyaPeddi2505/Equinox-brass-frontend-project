@@ -177,6 +177,7 @@ function PractitionerGroupTabs({
       </Box>
     );
   };
+
   return (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
@@ -191,8 +192,8 @@ function PractitionerGroupTabs({
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
-            serviceGroups?.length &&
-            serviceGroups?.map((serviceGrp) => {
+            serviceSelectionGrouped?.length &&
+            serviceSelectionGrouped?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
               return (
                 <>
@@ -201,7 +202,7 @@ function PractitionerGroupTabs({
                       getGroupData(serviceGrp.serviceGroupId);
                     }}
                     sx={
-                      selectedCriteria.groupId === serviceGrp.serviceGroupId
+                      selectedGroupId === serviceGrp.serviceGroupId
                         ? ServiceStyles().activeServiceGroup
                         : ServiceStyles().deactiveServiceGroup
                     }
