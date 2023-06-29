@@ -163,7 +163,6 @@ const userLocations2 = (props) => {
       locations.filter((loc) => {
         if (loc.id === e.target.value) return loc;
       });
-    console.log(selctedLoc);
     const asLoc =
       assignedLoc &&
       assignedLoc.filter((as) => {
