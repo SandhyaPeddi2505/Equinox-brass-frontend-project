@@ -24,29 +24,26 @@ function PractitionerGroupTabs({
   searchParam,
   serviceGroups,
   selectedGroupId,
-  setSelectedGroupId,
-  serviceSelection,
-  handleServiceGroup,
   control,
   maleData,
   femaleData,
   nonBinaryData,
-  watch,
-  getValues,
   setSelectedGender,
   selectedGender,
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
   practitionerData,
   serviceId,
-  setServiceId
+  setServiceId,
+  pData,
+  setPData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
-  const [selectedCriteria, setSelectedCriteria] = useState({ groupId: 48, serviceId: 341 });
-
+  const [selectedCriteria, setSelectedCriteria] = useState({});
+  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -55,8 +52,7 @@ function PractitionerGroupTabs({
   }, [selectedGroupId, serviceGroups]);
 
   const getGroupData = (groupId, serviceId) => {
-    // setServiceId(serviceId);
-    setServiceId(330);
+    setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
   };
 
@@ -71,14 +67,14 @@ function PractitionerGroupTabs({
     }
   };
 
-  const updatePractitionerId = (serviceId, value) => {
+  const updatePractitionerId = (serviceId, pId) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
             return {
               ...service,
-              practitioner: practitionerData && findPractitionerById(practitionerData, parseInt(value))
+              practitioner: practitionerData && findPractitionerById(practitionerData, parseInt(pId))
             };
           }
           return service;
@@ -90,12 +86,12 @@ function PractitionerGroupTabs({
       }
       return group;
     });
-
-    setServiceSelectionGrouped(updatedServiceSelectionGrouped);
+    setPData(updatedServiceSelectionGrouped);
   };
-  const handleRadioChange = (value) => {
-    setSelectedGender(value);
-    updatePractitionerId(341, value);
+
+  const handleRadioChange = (pId) => {
+    setSelectedGender(pId);
+    updatePractitionerId(serviceId, pId);
   };
 
   const matchedData =
@@ -106,11 +102,29 @@ function PractitionerGroupTabs({
       });
     });
 
-  const findSelectedPractitioner =
-    serviceSelectionGrouped && serviceSelectionGrouped?.map((item) => item.practitonerId);
-  const checkIdMatch = (id, idArray) => {
-    return idArray.some((item) => item === id);
+  useEffect(() => {
+    if (!isEmpty(pData)) {
+      setServiceSelectionGrouped(pData);
+    }
+  }, [pData]);
+
+  const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
+    serviceSelectionGrouped?.map((group) => {
+      if (group.services) {
+        group.services?.map((service) => {
+          if (service.practitioner) {
+            setSelectedPractitionerId(service?.practitioner?.id);
+          }
+        });
+      }
+    });
   };
+
+  useEffect(() => {
+    if (serviceSelectionGrouped) {
+      getPractitionerIdToMatch(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
 
   const getRadioOptions = (data, label, field) => {
     return (
@@ -136,14 +150,14 @@ function PractitionerGroupTabs({
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
                     <>
-                      {isEmpty(findSelectedPractitioner) ? (
+                      {isEmpty(selectedPractitionerId) ? (
                         <FormControlLabel
                           disabled={anyPractitioner}
                           key={item.id}
                           value={item.id}
                           control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName}
-                          checked={checkIdMatch(item.id, findSelectedPractitioner)}
+                          checked={item.id === selectedPractitionerId}
                         />
                       ) : (
                         <FormControlLabel
@@ -180,7 +194,6 @@ function PractitionerGroupTabs({
             serviceGroups?.length &&
             serviceGroups?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
-              // only last selected data will show
               return (
                 <>
                   <Tab
@@ -202,7 +215,6 @@ function PractitionerGroupTabs({
                     }
                     key={serviceGrp.serviceGroupId}
                   ></Tab>
-                  {/* Service tabs */}
                   <br />
                   <Box>
                     <Tabs

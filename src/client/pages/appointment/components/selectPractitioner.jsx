@@ -44,7 +44,9 @@ const SelectPractitioner = ({
   register,
   watch,
   setSelectedGender,
-  selectedGender
+  selectedGender,
+  pData,
+  setPData
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -89,27 +91,6 @@ const SelectPractitioner = ({
     }
   }, [serviceGroupsData]);
 
-  const handleServiceGroup = (checked, service, selectedServiceData) => {
-    if (checked) {
-      setServiceSelection((prev) => [
-        ...prev,
-        {
-          ...service,
-          ...selectedServiceData
-        }
-      ]);
-    } else {
-      if (serviceSelection?.length) {
-        const index = serviceSelection.findIndex((item) => item.serviceId === service.serviceId);
-        serviceSelection.splice(index, 1);
-        if (!serviceSelection.length) {
-          setServiceSelectionGrouped([]);
-        }
-        setServiceSelection([...serviceSelection]);
-      }
-    }
-  };
-
   return (
     <Box sx={{ marginLeft: "60px" }}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -146,18 +127,11 @@ const SelectPractitioner = ({
             <PractitionerGroupTabs
               searchParam={searchParam}
               serviceGroups={serviceGroups}
-              setSelectedGroupId={setSelectedGroupId}
               selectedGroupId={selectedGroupId}
-              serviceSelection={serviceSelection}
-              handleServiceGroup={handleServiceGroup}
-              getValues={getValues}
               control={control}
-              errors={errors}
-              register={register}
               maleData={male}
               femaleData={female}
               nonBinaryData={nonBinary}
-              watch={watch}
               setSelectedGender={setSelectedGender}
               selectedGender={selectedGender}
               serviceSelectionGrouped={serviceSelectionGrouped}
@@ -165,6 +139,8 @@ const SelectPractitioner = ({
               practitionerData={practitioner}
               serviceId={serviceId}
               setServiceId={setServiceId}
+              pData={pData}
+              setPData={setPData}
             />
           </Grid>
         </>
