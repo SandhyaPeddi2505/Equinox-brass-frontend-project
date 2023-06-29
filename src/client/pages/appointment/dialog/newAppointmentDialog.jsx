@@ -33,6 +33,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [practitionerDetails, setPractitionerDetails] = useState([]);
 
   const {
     register,
@@ -164,6 +165,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           watch={watch}
           setSelectedGender={setSelectedGender}
           selectedGender={selectedGender}
+          practitionerDetails={practitionerDetails}
+          setPractitionerDetails={setPractitionerDetails}
         />
       )
     },
