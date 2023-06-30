@@ -1,10 +1,13 @@
 import React from "react";
 import { Avatar, Box, Divider, Grid, Typography } from "@mui/material";
-
+import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getDateTime } from "@utils/date";
+import { locales } from "@translations";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   return (
     <>
       <Grid item lg={3} md={3} spacing={4}>
@@ -17,24 +20,24 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
               </Typography>
               <Typography sx={AppointmentStyles().summarySubTitle}>
                 {" "}
-                Member ID -{bookingSummaryData?.customerDetails?.clientId || ""}
+                {locales[language].MEMBER_ID} -{bookingSummaryData?.customerDetails?.clientId || ""}
               </Typography>
             </Box>
           </Box>
           <Divider sx={{ marginBottom: "28px" }} />
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Date</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DATE}</Typography>
             <Typography sx={AppointmentStyles().summaryDataLabel}>
               {getDateTime(bookingSummaryData?.appointmentDate, false)}
             </Typography>
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Recurring event</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RECURRING_EVENT}</Typography>
             <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
             <Typography sx={AppointmentStyles().summarySubTitle}>Every Monday & Friday</Typography>
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Time</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>
             {bookingSummaryData &&
               bookingSummaryData.services?.map((item, index) => {
                 if (item) {
@@ -48,7 +51,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
               })}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].LOCATION}</Typography>
             <Typography sx={AppointmentStyles().summaryDataLabel}>
               {bookingSummaryData.location?.name
                 ? bookingSummaryData?.location.name
@@ -56,7 +59,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
             </Typography>
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].PRACTITIONER}</Typography>
             {bookingSummaryData &&
               bookingSummaryData.services?.map((item, index) => {
                 if (item) {
@@ -70,7 +73,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
               })}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Services</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].SERVICES}</Typography>
             {bookingSummaryData &&
               bookingSummaryData.services?.map((item, index) => {
                 if (item) {

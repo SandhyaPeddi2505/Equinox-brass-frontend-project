@@ -56,7 +56,6 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              {/* Booking summary left panel */}
               <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
 
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
@@ -117,17 +116,9 @@ const BookingSummaryDialog = ({
                                   }
                                 })
                               : ""}
-
-                            {/* <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().addOnOxygen}>ADD ON Oxygen Therapy</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$100.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box> */}
                           </Box>
                           <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-                            <Link>Add More</Link>
+                            <Link>{locales[language].ADD_MORE}</Link>
                           </Box>
                         </Box>
                         <Box sx={{ borderBottom: "1px solid rgba(0, 0, 0, 0.12)", padding: 2 }}>
@@ -212,12 +203,12 @@ const BookingSummaryDialog = ({
                           }}
                         >
                           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                            <Typography>Sub total</Typography>
+                            <Typography>{locales[language].SUB_TOTAL}</Typography>
 
                             <Typography>${getTotal(serviceSelection) || 0}</Typography>
                           </Box>
                           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                            <Typography>Tax</Typography>
+                            <Typography>{locales[language].TAX}</Typography>
                             <Typography>$25.00</Typography>
                           </Box>
                         </Box>
