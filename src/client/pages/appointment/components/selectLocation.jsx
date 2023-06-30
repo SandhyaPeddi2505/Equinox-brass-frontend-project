@@ -51,8 +51,7 @@ const SelectLocation = ({
           const defaultLocation = data || null;
           setSelectedStates({
             ...selectedStates,
-            defaultLocationData: defaultLocation,
-            location: defaultLocation?.id
+            location: defaultLocation
           });
         }
       });
@@ -84,10 +83,10 @@ const SelectLocation = ({
               getOptionLabel={(option) => option.name}
               sx={{ width: 540, marginRight: "12px" }}
               value={preferredLocationName.id}
-              onChange={(e, v, reason) => {
-                if (v) {
-                  setSelectedStates({ ...selectedStates, location: v.id });
-                  setPreferredLocationName(v);
+              onChange={(e, location, reason) => {
+                if (location) {
+                  setSelectedStates({ ...selectedStates, location });
+                  setPreferredLocationName(location);
                   setShowUserLocation(false);
                 }
                 if (reason === "clear") {
@@ -133,10 +132,8 @@ const SelectLocation = ({
                             name="location"
                             control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
-                            checked={item.id === selectedStates.location}
-                            onChange={(e) =>
-                              setSelectedStates({ ...selectedStates, location: parseInt(e.target.value) })
-                            }
+                            checked={item.id === selectedStates.location.id}
+                            onChange={() => setSelectedStates({ ...selectedStates, location: item })}
                           />
                           <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
                         </Box>

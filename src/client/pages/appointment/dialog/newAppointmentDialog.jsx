@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Button, Dialog,IconButton } from "@mui/material";
+import { Button, Dialog, IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import BookingSummaryDialog from "./bookingSummaryDialog";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
@@ -33,7 +34,10 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
+  const [allTabsPayload, setAllTabsPayload] = useState({});
+  const [selectedSlots, setSelectedSlots] = useState([]);
 
   const {
     register,
@@ -67,6 +71,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   });
 
   useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      setAllTabsPayload(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
+
+  useEffect(() => {
     clearErrors();
   }, [currentStep]);
 
@@ -75,7 +85,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
-    console.log(data);
+    setIsShowBookingSummary(true);
   };
 
   const handleStepOneBackButton = () => {
@@ -91,7 +101,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: "Search Customer",
+      caption: locales[language].SEARCH_CUSTOMER_HEADER,
       renderComponent: (
         <NewAppointment
           getValues={getValues}
@@ -115,7 +125,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 1,
-      caption: "Select Location",
+      caption: locales[language].SELECT_LOCATION,
       renderComponent: (
         <SelectLocation
           selectedCustomer={selectedCustomer}
@@ -130,7 +140,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 2,
-      caption: "Select Services",
+      caption: locales[language].SELECT_SERVICES,
       renderComponent: (
         <SelectServices
           defaultServiceGroup={defaultServiceGroup}
@@ -149,7 +159,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 3,
-      caption: "Select Practitioner",
+      caption: locales[language].SELECT_PRACTITIONER,
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
@@ -172,9 +182,16 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 4,
-      caption: "Select Date & Time",
+      caption: locales[language].SELECT_DATE_TIME,
       renderComponent: (
-        <SelectDateTime selectedStates={selectedStates} serviceSelectionGrouped={serviceSelectionGrouped} />
+        <SelectDateTime
+          allTabsPayload={allTabsPayload}
+          selectedStates={selectedStates}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setAllTabsPayload={setAllTabsPayload}
+          setSelectedSlots={setSelectedSlots}
+          selectedSlots={selectedSlots}
+        />
       )
     }
   ];
@@ -194,32 +211,45 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
-
   return (
     <>
-      <Dialog
-        maxWidth={dialogStyle().dialogBoxMaxWidth}
-        PaperProps={dialogStyle().dialogBoxPaperProps}
-        fullWidth
-        open={isOpen}
-        onClose={onClose}
-      >
-        <IconButton sx={{justifyContent: "end"}} size="small" aria-label="close" color="inherit" onClick={onClose}>
-      <CloseIcon fontSize="small" />
-    </IconButton>
-        <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
-          <Stepper
-            stepDefinations={stepDefinations}
-            handleClose={handleClose}
-            showBackButton={isShowBackButton}
-            submitButtonCallBack={onSubmitCallBack}
-            setCurrentStepInParent={setCurrentStep}
-            handleStepOneBackButton={handleStepOneBackButton}
-            hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
-            submitButtonText={locales[language].SELECT}
-          />
-        </form>
-      </Dialog>
+      {isShowBookingSummary ? (
+        <BookingSummaryDialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isShowBookingSummary}
+          onClose={() => setIsShowBookingSummary(false)}
+          customerId={customerId}
+          customers={customers}
+          selectedStates={selectedStates}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+        />
+      ) : (
+        <Dialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isOpen}
+          onClose={onClose}
+        >
+          <IconButton sx={{ justifyContent: "end" }} size="small" aria-label="close" color="inherit" onClick={onClose}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
+          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+            <Stepper
+              stepDefinations={stepDefinations}
+              handleClose={handleClose}
+              showBackButton={isShowBackButton}
+              submitButtonCallBack={onSubmitCallBack}
+              setCurrentStepInParent={setCurrentStep}
+              handleStepOneBackButton={handleStepOneBackButton}
+              hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+              submitButtonText={locales[language].CREATE_APPOINTMENT}
+            />
+          </form>
+        </Dialog>
+      )}
     </>
   );
 };

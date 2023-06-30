@@ -18,7 +18,7 @@ import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import { isEmpty } from "lodash";
-import ServiceStyles from "../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -34,15 +34,15 @@ function PractitionerGroupTabs({
   setServiceSelectionGrouped,
   practitionerData,
   serviceId,
-  setServiceId,
   practitionerDetails,
-  setPractitionerDetails
+  setPractitionerDetails,
+  selectedCriteria,
+  getGroupData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState(false);
-  const [selectedCriteria, setSelectedCriteria] = useState({});
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
@@ -50,11 +50,6 @@ function PractitionerGroupTabs({
       setSelectedServiceData(ServicesByServiceGroupId);
     }
   }, [selectedGroupId, serviceGroups]);
-
-  const getGroupData = (groupId, serviceId) => {
-    setServiceId(serviceId);
-    setSelectedCriteria({ groupId, serviceId });
-  };
 
   const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
@@ -67,14 +62,18 @@ function PractitionerGroupTabs({
     }
   };
 
-  const updatePractitionerId = (serviceId, pId) => {
+  const updatePractitionerId = (serviceId, pId, value) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
             return {
               ...service,
-              practitioner: practitionerData && findPractitionerById(practitionerData, parseInt(pId))
+              any: value,
+              practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
+              unSelectedIds: practitionerData.filter((e) => {
+                return pId != e.id;
+              })
             };
           }
           return service;
@@ -111,8 +110,8 @@ function PractitionerGroupTabs({
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {
       if (group.services) {
-        group.services?.map((service) => {
-          if (service.practitioner) {
+        group.services?.filter((service) => {
+          if (service.serviceId === serviceId) {
             setSelectedPractitionerId(service?.practitioner?.id);
           }
         });
@@ -121,11 +120,11 @@ function PractitionerGroupTabs({
   };
 
   useEffect(() => {
-    if (serviceSelectionGrouped) {
+    if (serviceSelectionGrouped && serviceId) {
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
-  }, [serviceSelectionGrouped]);
-
+  }, [serviceSelectionGrouped, serviceId]);
+  const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -177,28 +176,27 @@ function PractitionerGroupTabs({
       </Box>
     );
   };
+
   return (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
-        <Tabs
-          value={false}
-          variant="scrollable"
-          aria-label="visible arrows tabs example"
-          sx={AppointmentStyles().practitionerTabs}
-        >
-          {serviceGroups?.length === 0 ? (
+        <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
+          {serviceSelectionGrouped?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>
               {locales[language].GROUPS_NOT_AVAILABLES}
             </Typography>
           ) : (
-            serviceGroups?.length &&
-            serviceGroups?.map((serviceGrp) => {
+            serviceSelectionGrouped?.length &&
+            serviceSelectionGrouped?.map((serviceGrp) => {
               const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
               return (
                 <>
                   <Tab
                     onClick={() => {
-                      getGroupData(serviceGrp.serviceGroupId);
+                      getGroupData(
+                        serviceGrp.serviceGroupId,
+                        serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
+                      );
                     }}
                     sx={
                       selectedCriteria.groupId === serviceGrp.serviceGroupId
@@ -215,50 +213,38 @@ function PractitionerGroupTabs({
                     }
                     key={serviceGrp.serviceGroupId}
                   ></Tab>
-                  <br />
-                  <Box>
-                    <Tabs
-                      value={false}
-                      variant="scrollable"
-                      aria-label="visible arrows tabs example"
-                      sx={AppointmentStyles().availabiltyTabs}
-                    >
-                      {serviceGrp?.services?.length === 0 ? (
-                        <Typography variant="body2" sx={{ padding: "0 26px" }}>
-                          {locales[language].GROUPS_NOT_AVAILABLES}
-                        </Typography>
-                      ) : (
-                        serviceGrp?.services?.length &&
-                        serviceGrp?.services?.map((eachService) => {
-                          return (
-                            <Tab
-                              onClick={() => {
-                                getGroupData(serviceGrp.serviceGroupId, eachService.serviceId);
-                              }}
-                              sx={
-                                selectedCriteria.serviceId === eachService.serviceId
-                                  ? AppointmentStyles().activeTabGroup
-                                  : AppointmentStyles().deactiveTabGroup
-                              }
-                              icon={
-                                <Box sx={AppointmentStyles().subTabsButton}>
-                                  <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                                    {eachService.serviceName}
-                                  </Typography>
-                                </Box>
-                              }
-                              key={eachService.serviceId}
-                            ></Tab>
-                          );
-                        })
-                      )}
-                    </Tabs>
-                  </Box>
                 </>
               );
             })
           )}
         </Tabs>
+        <Box>
+          <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
+            {selectedServiceGroup?.services?.length &&
+              selectedServiceGroup?.services?.map((eachService) => {
+                return (
+                  <Tab
+                    onClick={() => {
+                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
+                    }}
+                    sx={
+                      selectedCriteria.serviceId === eachService.serviceId
+                        ? AppointmentStyles().activeTabGroup
+                        : AppointmentStyles().deactiveTabGroup
+                    }
+                    icon={
+                      <Box sx={AppointmentStyles().subTabsButton}>
+                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                          {eachService.serviceName}
+                        </Typography>
+                      </Box>
+                    }
+                    key={eachService.serviceId}
+                  ></Tab>
+                );
+              })}
+          </Tabs>
+        </Box>
       </Box>
       <FormGroup sx={AppointmentStyles().radioGroups}>
         <FormControlLabel
@@ -266,13 +252,13 @@ function PractitionerGroupTabs({
           control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
           value=""
           label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-          onChange={() => {
+          onChange={(e) => {
             setAnyPractitioner(!anyPractitioner);
             setSelectedGender("");
+            updatePractitionerId(serviceId, "", e.target.value);
           }}
         />
       </FormGroup>
-
       {serviceGroups?.map((item) => {
         if (item.serviceGroupId === selectedGroupId) {
           return (
