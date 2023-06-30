@@ -71,7 +71,7 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
  
   const handleSwitchActiveState = (e) => {
     setActive(!isActive);
-    setActiveSwitch(!isActive)
+    setActiveSwitch(!data?.accessLocked)
     setUserChange(true)
   }
 
