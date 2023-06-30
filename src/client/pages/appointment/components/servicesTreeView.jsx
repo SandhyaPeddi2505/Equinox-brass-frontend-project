@@ -28,49 +28,46 @@ function ServicesTreeView({
     }
   };
   const renderTree = (nodes) => {
-    if (searchParam ? nodes.serviceName.includes(searchParam) : true) {
-      return (
-        <TreeItem
-          key={nodes.serviceId}
-          nodeId={nodes.serviceId}
-          onClick={() => handleExpandClick(nodes.serviceId)}
-          label={
-            <>
-              <Checkbox
-                checked={
-                  serviceSelection?.length
-                    ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
-                    : false
-                }
-                tabIndex={-1}
-                disableRipple
-                onClick={(event) => {
-                  handleServiceGroup(event, {
-                    ...nodes,
-                    serviceGroupName
-                  });
-                }}
-              />
-              {nodes.serviceName}{" "}
-              {nodes.isAvailableInServicePackage && (
-                <CustomTooltip
-                  title={locales[language].PART_OF_PACKAGE}
-                  placement="right"
-                  size="lg"
-                  variant="outline"
-                  color=""
-                >
-                  <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
-                </CustomTooltip>
-              )}
-            </>
-          }
-        >
-          {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
-        </TreeItem>
-      );
-    }
-    return "";
+    return (
+      <TreeItem
+        key={nodes.serviceId}
+        nodeId={nodes.serviceId}
+        onClick={() => handleExpandClick(nodes.serviceId)}
+        label={
+          <>
+            <Checkbox
+              checked={
+                serviceSelection?.length
+                  ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
+                  : false
+              }
+              tabIndex={-1}
+              disableRipple
+              onClick={(event) => {
+                handleServiceGroup(event, {
+                  ...nodes,
+                  serviceGroupName
+                });
+              }}
+            />
+            {nodes.serviceName}{" "}
+            {nodes.isAvailableInServicePackage && (
+              <CustomTooltip
+                title={locales[language].PART_OF_PACKAGE}
+                placement="right"
+                size="lg"
+                variant="outline"
+                color=""
+              >
+                <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+              </CustomTooltip>
+            )}
+          </>
+        }
+      >
+        {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
+      </TreeItem>
+    );
   };
   return (
     <TreeView

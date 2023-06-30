@@ -176,7 +176,11 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       stepCount: 4,
       caption: "Select Date & Time",
       renderComponent: (
-        <SelectDateTime selectedStates={selectedStates} serviceSelectionGrouped={serviceSelectionGrouped} />
+        <SelectDateTime
+          selectedStates={selectedStates}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
+        />
       )
     }
   ];
