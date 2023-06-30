@@ -38,15 +38,11 @@ export const GetChildren = (props) => {
         {isOpen ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
       <Collapse in={isOpen} timeout="auto" unmountOnExit>
-        <List
-          component="div"
-          disablePadding
-          sx={{ backgroundColor: "rgba(220, 229, 246, 0.1)", padding: "12px", margin: "12px 30px" }}
-        >
+        <List component="div" disablePadding sx={{ backgroundColor: "#F4F7FC", padding: "12px", margin: "12px 28px" }}>
           {subServices?.map((ss) => (
             <ListItemButton
               disableRipple
-              selected={selectedService?.serviceId === ss.serviceId ? true : false}
+              selected={selectedService?.serviceId === ss.serviceId}
               onClick={() => setSelectedService(ss)}
               sx={ServiceStyles().listItemButtonChildrenCollapse}
             >
@@ -81,7 +77,7 @@ const collapsibleListItem = (props) => {
         {service}
         {open ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
-      <Collapse in={open} timeout="auto" unmountOnExit>
+      <Collapse sx={{ marginLeft: "12px" }} in={open} timeout="auto" unmountOnExit>
         <List
           component="div"
           disablePadding
@@ -119,7 +115,7 @@ const collapsibleListItem = (props) => {
               {ss.services.length === 0 && (
                 <ListItemButton
                   disableRipple
-                  selected={selectedService?.serviceId === ss.serviceId ? true : false}
+                  selected={selectedService?.serviceId === ss.serviceId}
                   onClick={() => setSelectedService(ss)}
                   sx={ServiceStyles().listItemButtonCollapseSub}
                 >
@@ -137,7 +133,7 @@ const collapsibleListItem = (props) => {
                   newlyAddedServiceId={newlyAddedServiceId}
                   serviceId={ss.serviceId}
                   selectedService={selectedService}
-                  isSelected={selectedService?.serviceId === ss.serviceId ? true : false}
+                  isSelected={selectedService?.serviceId === ss.serviceId}
                 />
               )}
             </>
