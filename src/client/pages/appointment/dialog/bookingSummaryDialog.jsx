@@ -67,7 +67,6 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              {/* Booking summary left panel */}
               <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
 
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
@@ -128,14 +127,6 @@ const BookingSummaryDialog = ({
                                   }
                                 })
                               : ""}
-
-                            {/* <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().addOnOxygen}>ADD ON Oxygen Therapy</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$100.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box> */}
                           </Box>
                           <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
                             <Link>{locales[language].ADD_MORE}</Link>
@@ -247,7 +238,7 @@ const BookingSummaryDialog = ({
                           }}
                         >
                           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                            <Typography> {locales[language].SUB_TOTAL}</Typography>
+                            <Typography>{locales[language].SUB_TOTAL}</Typography>
 
                             <Typography>${servicesTotalAmount + gratuityAmount || 0}</Typography>
                           </Box>

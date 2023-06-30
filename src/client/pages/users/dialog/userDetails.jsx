@@ -3,13 +3,14 @@ import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations2";
 import "./detailsDialog.scss";
-import UserStyles from "./userStyleConstants";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function UserEditDialog(props) {
   const [userInfo, setUserInfo] = useState(() => {
     const initialState = props?.data;
     return initialState;
   });
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setUserInfo(props?.data);
@@ -30,6 +31,13 @@ export default function UserEditDialog(props) {
   };
 
   const [isLoading, setLoading] = useState(false);
+  const [phoneNo, setPhoneNo] = useState();
+  const [email, setEmailAdd] = useState();
+  const [activeSwitch, setActiveSwitch] = useState();
+  const [userChange, setUserChange] = useState(false);
+  const [validEmail, setValidEmail] = useState(false);
+  const [validPhone, setValidPhone] = useState(false);
+
   return (
     <div>
       <Dialog
@@ -39,17 +47,24 @@ export default function UserEditDialog(props) {
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <UserHeaderInfo data={props?.data} onClose={handleClose}></UserHeaderInfo>
+        <UserHeaderInfo setValidEmail={setValidEmail} setValidPhone={setValidPhone} setUserChange={setUserChange} setPhoneNo={setPhoneNo} setEmailAdd={setEmailAdd} setActiveSwitch={setActiveSwitch} data={props?.data} onClose={handleClose}></UserHeaderInfo>
         <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
         <UserLocations
           handleClose={handleClose}
           getUsersList={props.getUsersList}
           module="details"
+          phoneNo={phoneNo}
+          setUserChange={setUserChange}
+          userChange={userChange}
+          email={email}
+          validEmail={validEmail}
+          validPhone={validPhone}
+          activeSwitch={activeSwitch}
           assignedLocations={getUser() || {}}
           setIsLoading={props.setIsLoading}
           userData={getUser() || {}}
           userVals={getUser() || {}}
-        ></UserLocations>
+        ></UserLocations> 
       </Dialog>
     </div>
   );
