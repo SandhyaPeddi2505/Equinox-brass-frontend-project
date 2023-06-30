@@ -24,10 +24,10 @@ export const bfsSearch = (graph, targetId) => {
 // Get all father IDs from specific node
 export const getAllFathers = (id, data, list = []) => {
   const node = bfsSearch(data, id);
-  if (node.parent) {
-    list.push(node.parent);
+  if (node.parentServiceId) {
+    list.push(node.parentServiceId);
 
-    return getAllFathers(node.parent, data, list);
+    return getAllFathers(node.parentServiceId, data, list);
   }
 
   return list;
@@ -45,10 +45,7 @@ export const findServiceElementId = (value, data, list = []) => {
   }
   return list;
 };
-// Get IDs of all children from specific node
-export const getAllChild = (id, data) => {
-  return getAllIds(bfsSearch(data, id));
-};
+
 export const renderSlot = (slot) => {
   if (slot) {
     const hour = Number(slot.substring(0, 2));

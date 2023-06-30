@@ -16,7 +16,7 @@ import { getDateISO } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 
-const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
+const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSelectionGrouped }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -51,11 +51,13 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
         any: false
       };
       serviceSelectionGrouped.forEach((serviceGrp) => {
-        if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
+        if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
-            if (service.serviceId === selectedCriteria.serviceId) {
-              apiPayload.selectedIds.push(service.practitioner.id);
-              apiPayload.unSelectedIds = service.unSelectedIds;
+            if (service?.serviceId === selectedCriteria.serviceId) {
+              apiPayload.selectedIds.push(service.practitioner?.id);
+              apiPayload.unSelectedIds = service.unSelectedIds?.length
+                ? service.unSelectedIds.map((item) => item.id)
+                : [];
               apiPayload.any = Boolean(service.any);
               setAvailabilitiesPayload(apiPayload);
             }
@@ -64,14 +66,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
       });
     }
   }, [selectedCriteria]);
-  console.log({ selectedCriteria, availabilitiesPayload });
 
-  // getPractitionersAvailabilities({
-  //   selectedIds: [1, 7, 10],
-  //   unselectedIds: [8, 35, 37],
-  //   any: true,
-  //   selectedDate: getDateISO(date)
-  // })
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);
     dispatch(getPractitionersAvailabilities(payload))
@@ -103,6 +98,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
     setSelectedDate(date);
     fetchAvailabilities({ ...availabilitiesPayload, selectedDate: date });
   };
+
   return (
     <>
       <Box sx={{ margin: "60px" }}>
@@ -135,7 +131,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
               ></Chip>
             </Divider>
             <AvailabilityTabs
-              serviceGroups={serviceSelectionGrouped}
+              serviceSelectionGroupedList={serviceSelectionGrouped}
               selectedCriteria={selectedCriteria}
               getGroupData={getGroupData}
               isLoading={isLoading}
@@ -149,6 +145,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
                 selectedDate={selectedDate}
                 selectedSlots={selectedSlots}
                 setSelectedSlots={setSelectedSlots}
+                setServiceSelectionGrouped={setServiceSelectionGrouped}
               />
             )}
           </Grid>

@@ -6,11 +6,10 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServiceStyles from "../../services/ServicesStyleConstants";
 
-function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
+function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  // const services = serviceGroups.find((e) => e.serviceGroupId === selectedCriteria.groupId);
-  const services = serviceGroups?.length ? serviceGroups[0]?.services : [];
+  const selectedServiceGroup = serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs
@@ -19,19 +18,22 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
         aria-label="visible arrows tabs example"
         sx={AppointmentStyles().practitionerTabs}
       >
-        {serviceGroups?.length === 0 ? (
+        {serviceSelectionGroupedList?.length === 0 ? (
           <Typography variant="body2" sx={{ padding: "0 26px" }}>
             {locales[language].GROUPS_NOT_AVAILABLES}
           </Typography>
         ) : (
-          serviceGroups?.length &&
-          serviceGroups?.map((serviceGrp) => {
+          serviceSelectionGroupedList?.length &&
+          serviceSelectionGroupedList?.map((serviceGrp) => {
             const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
             return (
               <>
                 <Tab
                   onClick={() => {
-                    getGroupData(serviceGrp.serviceGroupId);
+                    getGroupData(
+                      serviceGrp.serviceGroupId,
+                      serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
+                    );
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId
@@ -60,12 +62,12 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
           aria-label="visible arrows tabs example"
           sx={AppointmentStyles().availabiltyTabs}
         >
-          {services?.length
-            ? services.map((eachService) => {
+          {selectedServiceGroup?.services?.length
+            ? selectedServiceGroup.services.map((eachService) => {
                 return (
                   <Tab
                     onClick={() => {
-                      getGroupData(serviceGrp.serviceGroupId, eachService.serviceId);
+                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
                     }}
                     sx={
                       selectedCriteria.serviceId === eachService.serviceId
