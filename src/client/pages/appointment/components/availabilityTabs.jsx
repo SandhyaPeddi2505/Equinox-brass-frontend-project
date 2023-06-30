@@ -4,7 +4,7 @@ import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { getGroupIconURL } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import ServiceStyles from "../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
 function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
