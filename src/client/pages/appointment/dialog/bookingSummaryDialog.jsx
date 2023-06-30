@@ -21,11 +21,13 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { Link } from "react-router-dom";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getTotal } from "@utils/appointment";
+import { getDateTime } from "@utils/date";
+import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 
 const BookingSummaryDialog = ({
   open,
@@ -41,8 +43,6 @@ const BookingSummaryDialog = ({
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
 
-  console.log(bookingSummaryData);
-
   return (
     <>
       <Dialog
@@ -56,93 +56,8 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <Grid item lg={3} md={3} spacing={4}>
-                <Box sx={AppointmentStyles().profileSummaryBox}>
-                  <Box sx={{ display: "flex", marginBottom: "24px" }}>
-                    <Avatar />
-                    <Box sx={{ marginLeft: "12px" }}>
-                      <Typography sx={AppointmentStyles().profileName}>
-                        {bookingSummaryData?.customerDetails?.firstName}
-                      </Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId || ""}</Typography>
-                    </Box>
-                  </Box>
-                  <Divider sx={{ marginBottom: "28px" }} />
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Date</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Recurring event</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Every Monday & Friday</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Time</Typography>
-                    {bookingSummaryData &&
-                      bookingSummaryData.services?.map((group, groupIndex) => {
-                        if (group) {
-                          return group.map((item, itemIndex) => {
-                            return (
-                              <Typography key={`${groupIndex}-${itemIndex}`} sx={AppointmentStyles().summaryDataLabel}>
-                                {item?.timeSlots?.start} - {item?.timeSlots?.end}
-                              </Typography>
-                            );
-                          });
-                        }
-                        return null; // Return null if there are no services in the group
-                      })}
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {bookingSummaryData.location?.name
-                        ? bookingSummaryData?.location.name
-                        : bookingSummaryData?.location.locationName}
-                    </Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
-                    {bookingSummaryData &&
-                      bookingSummaryData.services?.map((group, groupIndex) => {
-                        if (group) {
-                          return group.map((item, itemIndex) => {
-                            return (
-                              <Typography key={`${groupIndex}-${itemIndex}`} sx={AppointmentStyles().summaryDataLabel}>
-                                {item?.practitioner?.name}
-                              </Typography>
-                            );
-                          });
-                        }
-                        return null; // Return null if there are no services in the group
-                      })}
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Services</Typography>
-                    {/* {bookingSummaryData &&
-                      bookingSummaryData.services?.map((group) => {
-                        if (group.services) {
-                          group.services.map((item, key) => {
-
-                            <>
-                             <Typography sx={AppointmentStyles().summarySubTitle}>Alley</Typography>
-                              <Typography sx={AppointmentStyles().summaryDataLabel}>The ultimate</Typography>
-                            </>
-
-                          });
-                        }
-                      })} */}
-                    <Box sx={{ display: "flex", gap: "6px" }}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>Alley</Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>The ultimate</Typography>
-                    </Box>
-                    <Box sx={{ display: "flex", gap: "6px" }}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>Kristen</Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>Body Scrub</Typography>
-                    </Box>
-                  </Box>
-                </Box>
-              </Grid>
+              {/* Booking summary left panel */}
+              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
 
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
