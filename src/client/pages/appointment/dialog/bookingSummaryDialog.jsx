@@ -1,13 +1,9 @@
 import {
-  Avatar,
   Box,
   Button,
   Collapse,
   Dialog,
-  DialogActions,
   DialogContent,
-  DialogTitle,
-  Divider,
   Grid,
   IconButton,
   InputAdornment,
@@ -18,21 +14,19 @@ import {
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { Link } from "react-router-dom";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getTotal } from "@utils/appointment";
-import { getDateTime } from "@utils/date";
+import { getServicesTotalAmount } from "@utils/appointment";
+import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 
 const BookingSummaryDialog = ({
   open,
   onClose,
-  customerId,
   bookingSummaryData,
   handleServiceAddMore,
   handleRemoveService,
@@ -40,9 +34,26 @@ const BookingSummaryDialog = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [gratuity, setGratuity] = useState(false);
-  const [recurringCharges, setRecurringCharges] = useState(false);
+  const [gratuity, setGratuity] = useState(0);
+  const [isOpenGratuity, setIsOpenGratuity] = useState(false);
+  const [tax, setTax] = useState(20);
+  const [recurringCharges, setRecurringCharges] = useState(0);
+  const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
+  const [gratuityAmount, setGratuityAmount] = useState(0);
+  const gratuityPercentages = [15, 18, 20];
+  const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
 
+  useEffect(() => {
+    if (gratuity && gratuity !== GRATUITY.CASH) {
+      setGratuityAmount(Math.round(servicesTotalAmount * (gratuity / 100)));
+    } else {
+      setGratuityAmount(0);
+    }
+  }, [gratuity]);
+
+  const calculategrandTotal = () => {
+    return servicesTotalAmount + tax + gratuityAmount;
+  };
   return (
     <>
       <Dialog
@@ -132,29 +143,53 @@ const BookingSummaryDialog = ({
                               {locales[language].GRATUITY}
                             </Typography>
                             <Box sx={{ display: "flex", gap: "12px" }}>
-                              <Typography>(20%) $94.00</Typography>
+                              {gratuity && (
+                                <Typography>
+                                  {`(${gratuity}%)`} ${gratuityAmount}
+                                </Typography>
+                              )}
 
-                              <IconButton aria-label="expand row" size="small" onClick={() => setGratuity(!gratuity)}>
-                                {gratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+                              <IconButton
+                                aria-label="expand row"
+                                size="small"
+                                onClick={() => setIsOpenGratuity(!gratuity)}
+                              >
+                                {isOpenGratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
                               </IconButton>
                             </Box>
                           </Box>
-                          <Collapse in={gratuity} timeout="auto" unmountOnExit>
+                          <Collapse in={isOpenGratuity} timeout="auto" unmountOnExit>
                             <Box sx={{ display: "flex", gap: "12px" }}>
-                              <Box sx={AppointmentStyles().gratuityCollapseBox}>
-                                <Typography>15%</Typography>
-                              </Box>
-                              <Box sx={AppointmentStyles().gratuityCollapseBox}>
-                                <Typography>18%</Typography>
-                              </Box>
-                              <Box sx={AppointmentStyles().gratuityCollapseBox}>
-                                <Typography>20%</Typography>
-                              </Box>
+                              {gratuityPercentages.map((item) => {
+                                return (
+                                  <Box
+                                    sx={
+                                      gratuity === item
+                                        ? AppointmentStyles().gratuitySelected
+                                        : AppointmentStyles().gratuityCollapseBox
+                                    }
+                                    key={item}
+                                    onClick={() => setGratuity(item)}
+                                  >
+                                    <Typography>{item}%</Typography>
+                                  </Box>
+                                );
+                              })}
+
                               <Box sx={AppointmentStyles().gratuityCustomBox}>
-                                <Typography>Custom</Typography>
+                                <Typography>{locales[language].CUSTOM}</Typography>
                               </Box>
-                              <Box sx={AppointmentStyles().gratuityCollapseBox}>
-                                <Typography>Cash</Typography>
+                              <Box
+                                sx={
+                                  gratuity === GRATUITY.CASH
+                                    ? AppointmentStyles().gratuitySelected
+                                    : AppointmentStyles().gratuityCollapseBox
+                                }
+                                onClick={() => {
+                                  setGratuity(GRATUITY.CASH);
+                                }}
+                              >
+                                <Typography> {locales[language].CASH}</Typography>
                               </Box>
                             </Box>
                           </Collapse>
@@ -168,13 +203,13 @@ const BookingSummaryDialog = ({
                           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                             <Typography sx={AppointmentStyles().descriptionLabel}>Recurring Charges</Typography>
                             <Box sx={{ display: "flex", gap: "12px" }}>
-                              <Typography>$785.00</Typography>
+                              <Typography>${recurringCharges}</Typography>
                               <IconButton
                                 aria-label="expand row"
                                 size="small"
-                                onClick={() => setRecurringCharges(!recurringCharges)}
+                                onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
                               >
-                                {recurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+                                {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
                               </IconButton>
                             </Box>
                           </Box>
@@ -205,11 +240,11 @@ const BookingSummaryDialog = ({
                           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
                             <Typography>{locales[language].SUB_TOTAL}</Typography>
 
-                            <Typography>${getTotal(serviceSelection) || 0}</Typography>
+                            <Typography>${servicesTotalAmount + gratuityAmount || 0}</Typography>
                           </Box>
                           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                            <Typography>{locales[language].TAX}</Typography>
-                            <Typography>$25.00</Typography>
+                            <Typography> {locales[language].TAX}</Typography>
+                            <Typography>${tax}</Typography>
                           </Box>
                         </Box>
                         <Box
@@ -219,8 +254,11 @@ const BookingSummaryDialog = ({
                             marginTop: "60px"
                           }}
                         >
-                          <Typography sx={AppointmentStyles().summaryTotal}>Grand Total</Typography>
-                          <Typography sx={AppointmentStyles().summaryTotal}>$1300.00</Typography>
+                          <Typography sx={AppointmentStyles().summaryTotal}>
+                            {" "}
+                            {locales[language].GRAND_TOTAL}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().summaryTotal}>${calculategrandTotal()}</Typography>
                         </Box>
                       </Box>
                     </Paper>
@@ -230,7 +268,7 @@ const BookingSummaryDialog = ({
                       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
                         <Typography sx={AppointmentStyles().paymentCardDescription}>
                           {" "}
-                          Please select to card to make payment of $545
+                          {locales[language].PLEASE_SELECT_CARD} $545
                         </Typography>
                         <Box sx={{ marginBottom: "24px", marginTop: "24px" }}>
                           <TextField
@@ -273,8 +311,8 @@ const BookingSummaryDialog = ({
                           />
                         </Box>
 
-                        <Box sx={AppointmentStyles().addNewGiftCard}>Add New Card</Box>
-                        <Box sx={AppointmentStyles().addNewGiftCard}>Add Gift Card</Box>
+                        <Box sx={AppointmentStyles().addNewGiftCard}>{locales[language].ADD_NEW_CARD} </Box>
+                        <Box sx={AppointmentStyles().addNewGiftCard}>{locales[language].ADD_GIFT_CARD}</Box>
                       </Box>
                     </Paper>
                   </Grid>
@@ -283,7 +321,7 @@ const BookingSummaryDialog = ({
                       <Box sx={{ margin: "24px" }}>
                         <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
                           <img src={NotesIcon} />
-                          <Typography sx={AppointmentStyles().notesTitle}>Notes</Typography>
+                          <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
                         </Box>
                         <Typography sx={AppointmentStyles().notesDescription}>
                           Customer has a sensitive skin.
