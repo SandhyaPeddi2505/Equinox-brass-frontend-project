@@ -288,19 +288,38 @@ const ServiceMeta = ({
                   {serviceDetails?.name}
                   <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
                 </Typography>
-                <Box display="flex" justifyContent="flex-end" width="69px">
+                <Box display="flex" justifyContent="flex-end">
                   {!editModeOn && (
                     <>
                       <FormGroup>
                         <FormControlLabel
                           control={
                             <Switch
-                              color="secondary"
+                              sx={{
+                                width: 50,
+                                marginRight: "12px",
+                                ".Mui-checked": {
+                                  ".MuiSwitch-thumb": {
+                                    color: "#8C71DF"
+                                  },
+                                  ".MuiSwitch-track": {
+                                    backgroundColor: "rgba(132, 133, 143, 0.8)"
+                                  }
+                                }
+                              }}
                               onChange={handleChangeValue}
                               defaultChecked={serviceDetails?.showInMemberApp}
                             />
                           }
                           label="Show in Member App"
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#2C2E48",
+                              fontSize: 12,
+                              fontFamily: "Poppins",
+                              fontWeight: "400"
+                            }
+                          }}
                         />
                       </FormGroup>
                     </>

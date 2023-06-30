@@ -57,6 +57,9 @@ const ServiceStyles = () => {
   const serviceListItem = {
     borderColor,
     bgcolor,
+    paddingBottom: "0",
+    paddingTop: "0",
+
     "&::after": {
       content: '""',
       position: "absolute",
@@ -69,13 +72,79 @@ const ServiceStyles = () => {
       marginLeft: "24px"
     }
   };
-
+  const serviceListItemCollapse = {
+    display: "unset",
+    borderColor,
+    bgcolor,
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      left: 0,
+      right: 0,
+      bottom: 0,
+      height: "1px",
+      width: "90%",
+      borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+      marginLeft: "24px"
+    }
+  };
   const listItemButton = {
+    color: "#737485",
+    fontSize: "14",
+    fontWeight: "600",
+    textTransform: "capitalize",
     paddingLeft: "26px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
+    }
+  };
+  const listItemButtonCollapseSub = {
+    color: "#737485",
+    fontSize: "12",
+    fontWeight: "500",
+    textTransform: "capitalize",
+    paddingLeft: "26px",
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
+  const listItemButtonCollapse = {
+    color: "#2C2E48",
+    fontSize: "14",
+    fontWeight: "600",
+    textTransform: "capitalize",
+    paddingLeft: "26px",
+    justifyContent: "space-between",
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
+  const listItemButtonChildrenCollapse = {
+    color: "#44455D",
+    fontSize: "12",
+    fontWeight: "500",
+    textTransform: "capitalize",
+    paddingLeft: "0",
+    borderBottom: "0.35px solid #D0D1D6",
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    },
+    "&:last-child": {
+      borderBottom: "none"
+    },
+    "&.Mui-selected": {
+      backgroundColor: "transparent",
+      "&:hover": {
+        backgroundColor: "transparent"
+      }
     }
   };
 
@@ -94,7 +163,31 @@ const ServiceStyles = () => {
     marginTop: "100px",
     textTransform: "capitalize"
   };
-
+  const addSubServiceButton = {
+    borderColor,
+    borderRadius: "4px",
+    border: 1,
+    bgcolor,
+    color,
+    borderWidth: "1px",
+    marginBottom: "24px",
+    alignSelf: "center",
+    padding: "14px 28px",
+    marginTop: "14px",
+    textTransform: "capitalize"
+  };
+  const switchStyle = {
+    width: 50,
+    marginRight: "12px",
+    ".Mui-checked": {
+      ".MuiSwitch-thumb": {
+        color: "#8C71DF"
+      },
+      ".MuiSwitch-track": {
+        backgroundColor: "rgba(132, 133, 143, 0.8)"
+      }
+    }
+  };
   const selectedServiceListItemButton = {
     backgroundColor: "#f7f5fd",
     fontWeight: 600
@@ -148,10 +241,16 @@ const ServiceStyles = () => {
     listHeaderTypograph,
     serviceListHeaderCountBadge,
     serviceList,
+    serviceListItemCollapse,
     serviceAutoComplete,
     serviceListItem,
     listItemButton,
+    listItemButtonCollapse,
+    listItemButtonChildrenCollapse,
+    listItemButtonCollapseSub,
+    switchStyle,
     addServiceButton,
+    addSubServiceButton,
     parentBoxList,
     selectedServiceListItemButton,
     tabStyle,
