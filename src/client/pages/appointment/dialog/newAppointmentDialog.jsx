@@ -86,10 +86,11 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
+    const services = allTabsPayload.map((item) => item.services);
     setBookingSummaryData({
-      location: selectedStates,
+      location: selectedStates?.location,
       customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
-      services: allTabsPayload
+      services: services
     });
     setIsShowBookingSummary(true);
   };
@@ -217,6 +218,20 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
+  const handleServiceAddMore = () => {
+    setCurrentStep(2);
+    setIsShowBookingSummary(false);
+  };
+  const handleRemoveService = (service) => {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+      if (serviceSelection?.length === 1) {
+        setServiceSelectionGrouped([]);
+      }
+      setServiceSelection((prevSelectedNodes) =>
+        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
+      );
+    }
+  };
   return (
     <>
       {isShowBookingSummary ? (
@@ -232,6 +247,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           serviceSelectionGrouped={serviceSelectionGrouped}
           allTabsPayload={allTabsPayload}
           bookingSummaryData={bookingSummaryData}
+          handleServiceAddMore={handleServiceAddMore}
+          handleRemoveService={handleRemoveService}
         />
       ) : (
         <Dialog
