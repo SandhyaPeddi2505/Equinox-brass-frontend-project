@@ -72,9 +72,7 @@ function PractitionerGroupTabs({
               any: value,
               practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
               unSelectedIds: practitionerData.filter((e) => {
-                if (pId != e.id) {
-                  return e.id;
-                }
+                return pId != e.id;
               })
             };
           }
@@ -221,12 +219,7 @@ function PractitionerGroupTabs({
           )}
         </Tabs>
         <Box>
-          <Tabs
-            value={false}
-            variant="scrollable"
-            aria-label="visible arrows tabs example"
-            sx={AppointmentStyles().availabiltyTabs}
-          >
+          <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
             {selectedServiceGroup?.services?.length &&
               selectedServiceGroup?.services?.map((eachService) => {
                 return (

@@ -1,5 +1,5 @@
 import React from "react";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { getGroupIconURL } from "@utils/appointment";
 import { locales } from "@translations";
@@ -9,7 +9,9 @@ import ServiceStyles from "@pages/services/ServicesStyleConstants";
 function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const selectedServiceGroup = serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
+  const selectedServiceGroup =
+    serviceSelectionGroupedList?.length &&
+    serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
@@ -51,12 +53,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
         )}
       </Tabs>
       <Box>
-        <Tabs
-          value={false}
-          variant="scrollable"
-          aria-label="visible arrows tabs example"
-          sx={AppointmentStyles().availabiltyTabs}
-        >
+        <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
           {selectedServiceGroup?.services?.length
             ? selectedServiceGroup.services.map((eachService) => {
                 return (

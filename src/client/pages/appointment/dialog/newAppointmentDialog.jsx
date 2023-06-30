@@ -36,6 +36,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [selectedGender, setSelectedGender] = useState({});
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
+  const [allTabsPayload, setAllTabsPayload] = useState({});
+  const [selectedSlots, setSelectedSlots] = useState([]);
+
   const {
     register,
     handleSubmit,
@@ -68,6 +71,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   });
 
   useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      setAllTabsPayload(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
+
+  useEffect(() => {
     clearErrors();
   }, [currentStep]);
 
@@ -92,7 +101,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const stepDefinations = [
     {
       stepCount: 0,
-      caption: "Search Customer",
+      caption: locales[language].SEARCH_CUSTOMER_HEADER,
       renderComponent: (
         <NewAppointment
           getValues={getValues}
@@ -116,7 +125,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 1,
-      caption: "Select Location",
+      caption: locales[language].SELECT_LOCATION,
       renderComponent: (
         <SelectLocation
           selectedCustomer={selectedCustomer}
@@ -131,7 +140,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 2,
-      caption: "Select Services",
+      caption: locales[language].SELECT_SERVICES,
       renderComponent: (
         <SelectServices
           defaultServiceGroup={defaultServiceGroup}
@@ -150,7 +159,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 3,
-      caption: "Select Practitioner",
+      caption: locales[language].SELECT_PRACTITIONER,
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
@@ -173,12 +182,15 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 4,
-      caption: "Select Date & Time",
+      caption: locales[language].SELECT_DATE_TIME,
       renderComponent: (
         <SelectDateTime
+          allTabsPayload={allTabsPayload}
           selectedStates={selectedStates}
           serviceSelectionGrouped={serviceSelectionGrouped}
-          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          setAllTabsPayload={setAllTabsPayload}
+          setSelectedSlots={setSelectedSlots}
+          selectedSlots={selectedSlots}
         />
       )
     }
@@ -233,7 +245,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               setCurrentStepInParent={setCurrentStep}
               handleStepOneBackButton={handleStepOneBackButton}
               hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
-              submitButtonText={locales[language].SELECT}
+              submitButtonText={locales[language].CREATE_APPOINTMENT}
             />
           </form>
         </Dialog>

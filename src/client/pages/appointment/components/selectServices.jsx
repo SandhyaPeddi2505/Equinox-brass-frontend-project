@@ -70,7 +70,7 @@ const SelectServices = ({
       });
       setServiceSelectionGrouped(modifiedData);
     }
-  }, [serviceSelection]);
+  }, [serviceSelection, servicePackageSelection]);
 
   const handleServiceGroup = (event, service) => {
     if (event) {
@@ -115,22 +115,28 @@ const SelectServices = ({
     }
     setExpanded(nodeIds);
   };
-  const isServiceAvailableinPackages = (serviceId, isPackages) => {
+  const isServiceAvailable = (serviceId, isPackages) => {
+    let serviceData = {};
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
-          element.services.forEach((item) => {
-            if (item.eventTypeId === serviceId) return item;
-          });
+          if (element.services?.length) {
+            element.services.forEach((item) => {
+              if (item.eventTypeId === serviceId) {
+                serviceData = item;
+                return "";
+              }
+            });
+          }
         });
       }
     } else {
       function getServiceDetails(item) {
         item.services.forEach((eachService) => {
           if (eachService.serviceId === serviceId) {
-            return { ...eachService, serviceGroupName: item.serviceGroupName };
-          }
-          if (eachService?.services) {
+            serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
+            return "";
+          } else if (eachService?.services?.length) {
             getServiceDetails(eachService);
           }
         });
@@ -141,6 +147,7 @@ const SelectServices = ({
         }
       });
     }
+    return serviceData;
   };
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -209,7 +216,7 @@ const SelectServices = ({
               handleServicePackage={handleServicePackage}
               handleServiceGroup={handleServiceGroup}
               isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-              isServiceAvailableinPackages={isServiceAvailableinPackages}
+              isServiceAvailable={isServiceAvailable}
             />
           </>
         </Grid>

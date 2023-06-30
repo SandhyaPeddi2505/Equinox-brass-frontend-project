@@ -14,7 +14,7 @@ function ServiceSelection({
   handleServicePackage,
   serviceSelectionGrouped,
   servicePackageSelection,
-  isServiceAvailableinPackages,
+  isServiceAvailable,
   isExistingUser
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -40,7 +40,7 @@ function ServiceSelection({
                   {serviceGroup?.serviceGroupName}
                 </Typography>
                 {serviceGroup?.services?.map((service, key) => {
-                  const isAvailableInServicePackage = isServiceAvailableinPackages(service.serviceId, true);
+                  const isAvailableInServicePackage = isServiceAvailable(service.serviceId, true);
                   return (
                     <>
                       <Chip
@@ -57,7 +57,7 @@ function ServiceSelection({
                               <span
                                 color="primary"
                                 style={AppointmentStyles().tooltipLink}
-                                onClick={() => handleServiceChange(isAvailableInServicePackage)}
+                                // onClick={() => handleServiceChange(isAvailableInServicePackage)}
                               >
                                 {locales[language].CLICK_HERE}
                               </span>
@@ -88,9 +88,10 @@ function ServiceSelection({
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
-              const isAvailableInServices = isServiceAvailableinPackages(servicePackage.eventTypeId);
+              const isAvailableInServices = isServiceAvailable(servicePackage.eventTypeId);
               return (
                 <ServicePackageChip
+                  key={servicePackage.eventTypeId}
                   details={servicePackage}
                   handleClick={() => handleServiceChange(isAvailableInServices)}
                   isAvailableInServices={isAvailableInServices}
