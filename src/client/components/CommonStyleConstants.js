@@ -157,12 +157,12 @@ const CommonStyleConstants = () => {
     margin: "5px 50px"
   };
   const headerButton = {
-    padding: { lg: "8px 28px", md: "4px 8px", sm: "4px 8px" },
+    padding: { lg: "7px 28px", md: "7px 8px", sm: "4px 8px" },
     textTransform: "capitalize",
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     marginLeft: { lg: "16px", md: "4px", sm: "4px" },
-    marginRight: { lg: "0", md: "4px", sm: "4px" }
+    marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
   return {
     gridContainer,
