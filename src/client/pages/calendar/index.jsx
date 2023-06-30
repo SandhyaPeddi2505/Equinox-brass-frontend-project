@@ -285,7 +285,7 @@ const CalenderView = () => {
           <img
             src={rightArrowPurple}
             onClick={() => setDefaultDate(new Date(moment(defaultDate).add(1, "days")))}
-            style={CalendarStyles().leftArrowImg}
+            style={CalendarStyles().RightArrowImg}
           />
         </Box>
         <Box sx={CalendarStyles().filterContainer}>

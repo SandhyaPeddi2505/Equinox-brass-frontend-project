@@ -164,6 +164,8 @@ const CalendarStyles = () => {
   };
 
   const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
+  const RightArrowImg = { marginLeft: "8px", marginTop: "8px" };
+
   const yearText = { color: "#84858F" };
   const filterContainer = {
     display: "flex",
@@ -901,7 +903,8 @@ const CalendarStyles = () => {
     eventDurationText,
     shuffelIcon,
     popOverMainContainer,
-    saveButton
+    saveButton,
+    RightArrowImg
   };
 };
 
