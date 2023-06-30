@@ -98,6 +98,9 @@ const ServiceStyles = () => {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
+    },
+    "&.Mui-selected": {
+      color: (theme) => theme.palette.dark.main
     }
   };
   const listItemButtonCollapseSub = {
@@ -110,10 +113,13 @@ const ServiceStyles = () => {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
+    },
+    "&.Mui-selected": {
+      color: (theme) => theme.palette.dark.main
     }
   };
   const listItemButtonCollapse = {
-    color: "#2C2E48",
+    color: "#737485",
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
@@ -123,6 +129,9 @@ const ServiceStyles = () => {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
+    },
+    "&.Mui-selected": {
+      color: (theme) => theme.palette.dark.main
     }
   };
   const listItemButtonChildrenCollapse = {
