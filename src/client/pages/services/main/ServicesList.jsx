@@ -10,7 +10,7 @@ import {
   Typography
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-
+import CollapsibleListItem from "./collapsibleListItem";
 import { Search } from "@mui/icons-material";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
@@ -54,7 +54,20 @@ function ServicesList({
       newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
-
+  const isChildSelected = (service) => {
+    const isChildSel =
+      service?.services.length > 0 &&
+      service?.services.filter((s) => {
+        if (s.serviceId === selectedService?.serviceId) return s;
+      });
+    const isGrandChildSel =
+      isChildSel.length > 0 &&
+      isChildSel[0]?.services?.some((s) => {
+        if (s.serviceId === selectedService?.serviceId) return s;
+      });
+    console.log(isChildSel, isGrandChildSel);
+    return isChildSel.length > 0 || isGrandChildSel;
+  };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
@@ -84,35 +97,68 @@ function ServicesList({
           </Box>
         </List>
         <List sx={ServiceStyles().serviceList}>
-          {(serviceAutoCompleteList || servicesListData)?.map((service, index) => (
-            <ListItem
-              sx={
-                newlyAddedServiceId > 0
-                  ? newlyAddedServiceId === service.serviceId
-                    ? ServiceStyles().selectedServiceListItemButton
-                    : ServiceStyles().serviceListItem
-                  : selectedService?.serviceId === service.serviceId ||
-                    (selectedService?.serviceId === undefined && index === 0)
-                  ? ServiceStyles().selectedServiceListItemButton
-                  : ServiceStyles().serviceListItem
-              }
-              key={service.serviceName + "_" + service.serviceId}
-              disableGutters
-            >
-              <ListItemButton
-                onClick={() => {
-                  newlyAddedServiceId && setNewlyAddedServiceId(0);
-                  setSelectedService(service);
-                }}
-                disablePadding
-                disableRipple
-                disableFocusRipple
-                sx={ServiceStyles().listItemButton}
+          {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
+            service?.services?.length === 0 ? (
+              <ListItem
+                pb={0}
+                sx={ServiceStyles().serviceListItem}
+                key={service.serviceName + "_" + service.serviceId}
+                disableGutters
               >
-                {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
-              </ListItemButton>
-            </ListItem>
-          ))}
+                <ListItemButton
+                  onClick={() => {
+                    newlyAddedServiceId && setNewlyAddedServiceId(0);
+                    setSelectedService(service);
+                  }}
+                  disablePadding
+                  disableRipple
+                  disableFocusRipple
+                  sx={ServiceStyles().listItemButton}
+                  selected={
+                    newlyAddedServiceId > 0
+                      ? newlyAddedServiceId === service.serviceId
+                        ? true
+                        : false
+                      : selectedService?.serviceId === service.serviceId ||
+                        (selectedService?.serviceId === undefined && index === 0)
+                      ? true
+                      : false
+                  }
+                >
+                  {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                </ListItemButton>
+              </ListItem>
+            ) : (
+              <ListItem
+                sx={ServiceStyles().serviceListItemCollapse}
+                key={service.serviceName + "_" + service.serviceId}
+                disableGutters
+              >
+                <CollapsibleListItem
+                  service={updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
+                  serviceId={service.serviceId}
+                  subServices={service.services}
+                  click={() => {
+                    setSelectedService(service);
+                  }}
+                  setSelectedService={setSelectedService}
+                  newlyAddedServiceId={newlyAddedServiceId}
+                  selectedService={selectedService}
+                  isSelected={
+                    newlyAddedServiceId > 0
+                      ? newlyAddedServiceId === service.serviceId
+                        ? true
+                        : false
+                      : selectedService?.serviceId === service.serviceId ||
+                        (selectedService?.serviceId === undefined && index === 0)
+                      ? true
+                      : false
+                  }
+                  isChildSelected={isChildSelected(service)}
+                />
+              </ListItem>
+            )
+          )}
         </List>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>
           {locales[language].ADD_SERVICE}

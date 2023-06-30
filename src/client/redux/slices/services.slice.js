@@ -95,6 +95,7 @@ export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById",
   return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
     return response;
   });
+
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
