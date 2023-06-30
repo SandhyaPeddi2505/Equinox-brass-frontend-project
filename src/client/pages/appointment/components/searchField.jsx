@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -11,10 +11,23 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
     debounce((e) => getSuggestions(e), 1000),
     []
   );
+  const [open, setOpen] = React.useState(false);
+  const [optionsData, setOptionsData] = React.useState([]);
+
   const filterOptions = createFilterOptions({
+    matchFrom: "any",
+    ignoreCase: true,
     stringify: ({ name, email }) => `${name} ${email}`
   });
-  console.log({ options });
+
+  useEffect(() => {
+    if (!open) {
+      setOptionsData([]);
+    } else if (options?.length) {
+      setOptionsData([...options]);
+    }
+  }, [open, options]);
+
   return (
     <Autocomplete
       disableClearable
@@ -27,9 +40,16 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
           resetField();
         }
       }}
+      open={open}
+      onOpen={() => {
+        setOpen(true);
+      }}
+      onClose={() => {
+        setOpen(false);
+      }}
       onChange={(event, value) => onChange(event, value)}
       value={value}
-      options={options || []}
+      options={optionsData ? optionsData : []}
       filterOptions={filterOptions}
       sx={{ width: 540, marginRight: "12px" }}
       getOptionLabel={(option) => option?.[optionLabel]}

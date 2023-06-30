@@ -178,7 +178,7 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main };
+  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main, cursor: "pointer" };
   const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
   const descriptionLabel = {
     fontWeight: "600",
@@ -488,6 +488,14 @@ const AppointmentStyles = () => {
     borderColor: "#6391FC",
     textTransform: "capitalize"
   };
+  const gratuitySelected = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid #6391FC"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -582,7 +590,8 @@ const AppointmentStyles = () => {
     availabiltyTabs,
     activeTabGroup,
     deactiveTabGroup,
-    activeSlotButton
+    activeSlotButton,
+    gratuitySelected
   };
 };
 export default AppointmentStyles;

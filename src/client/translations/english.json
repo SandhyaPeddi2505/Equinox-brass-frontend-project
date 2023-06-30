@@ -361,9 +361,24 @@
   "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
   "MAX_CHARACTERS": "Please enter characters upto 300",
   "TIME_SLOTS": "Time Slots",
-  "NOTE_TYPE":"Note Type",
-  "NOCOUSTOMER":"No matching customers found",
-  "SORT_BY": "Sort By"
+  "SORT_BY": "Sort By",
+  "ACTIVE": "Active",
+  "MASTER_SERVICE": "Master Service",
+  "ADD_SUB_SERVICE": "Add New Sub Service",
+  "SHOW_IN_MEMBER_APP": "Show in Member App",
+  "NOTE_TYPE": "Note Type",
+  "NOCOUSTOMER": "No matching customers found",
+  "CREATE_APPOINTMENT": "Create Appointment",
+  "SEARCH_CUSTOMER_HEADER": "Search Customer",
+  "SELECT_SERVICES": "Select Services",
+  "SELECT_PRACTITIONER": "Select Practitioner",
+  "SELECT_DATE_TIME": "Select Date & Time",
+  "SUB_TOTAL": "Sub Total",
+  "CASH": "Cash",
+  "CUSTOM": "Custom",
+  "ADD_MORE": "Add More",
+  "PLEASE_SELECT_CARD": "Please select to card to make payment of",
+  "ADD_NEW_CARD": "Add New Card",
+  "ADD_GIFT_CARD": "Add Gift Card",
+  "RECURRING_EVENT": "Recurring event"
 }
-
-
