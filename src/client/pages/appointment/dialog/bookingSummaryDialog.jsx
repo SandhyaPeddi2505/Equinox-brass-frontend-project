@@ -77,10 +77,10 @@ const BookingSummaryDialog = ({
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Time</Typography>
-                    {bookingSummaryData &&
+                    {/* {bookingSummaryData &&
                       bookingSummaryData.services?.map((group) => {
-                        if (group.services) {
-                          group.services.map((item, key) => {
+                        if (group) {
+                          group.map((item, key) => {
                             console.log(item, "Time");
                             return (
                               <Typography key={key} sx={AppointmentStyles().summaryDataLabel}>
@@ -89,6 +89,20 @@ const BookingSummaryDialog = ({
                             );
                           });
                         }
+                      })} */}
+                    {bookingSummaryData &&
+                      bookingSummaryData.services?.map((group, groupIndex) => {
+                        if (group && group.services) {
+                          return group.services.map((item, itemIndex) => {
+                            console.log(item, "Time");
+                            return (
+                              <Typography key={`${groupIndex}-${itemIndex}`} sx={AppointmentStyles().summaryDataLabel}>
+                                {item?.timeSlots?.start} - {item?.timeSlots?.end}
+                              </Typography>
+                            );
+                          });
+                        }
+                        return null; // Return null if there are no services in the group
                       })}
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
