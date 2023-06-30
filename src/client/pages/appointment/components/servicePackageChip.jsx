@@ -7,7 +7,6 @@ import { ClearRounded } from "@mui/icons-material";
 function ServicePackageChip({ details, isAvailableInServices, onDelete }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <Box sx={AppointmentStyles().servicePackageChip}>
       <div>
