@@ -63,7 +63,7 @@ const ClientDetails = ({ detailsData }) => {
         <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTH_DATE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
-            {moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+            {detailsData?.birthDate ? moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : ""}{" "}
           </Typography>
         </Grid>
         <Grid item lg={3} md={3}>
@@ -78,13 +78,17 @@ const ClientDetails = ({ detailsData }) => {
                 />
               )}
               XXXX XXXX XXXX {detailsData.cardOnFile[0].cardNumber}
-              <Link sx={AppointmentStyles().linkStyle}>
-                <CardsMenu
-                  cardImages={cardImages}
-                  buttonLabel={`+${detailsData.cardOnFile.length - 1}`}
-                  options={detailsData.cardOnFile}
-                />{" "}
-              </Link>
+              {detailsData.cardOnFile.length - 1 > 0 ? (
+                <Link sx={AppointmentStyles().linkStyle}>
+                  <CardsMenu
+                    cardImages={cardImages}
+                    buttonLabel={`+${detailsData.cardOnFile.length - 1}`}
+                    options={detailsData.cardOnFile}
+                  />{" "}
+                </Link>
+              ) : (
+                ""
+              )}
             </Typography>
           ) : (
             ""

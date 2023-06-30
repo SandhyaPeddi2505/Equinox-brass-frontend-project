@@ -1,14 +1,22 @@
 import React from "react";
 import { TreeItem, TreeView } from "@mui/lab";
 import { ChevronRight, ExpandMore } from "@mui/icons-material";
-import { Checkbox, Tooltip } from "@mui/material";
+import { Checkbox } from "@mui/material";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
 
-function ServicesTreeView({ expanded, serviceSelection, handleServiceGroup, treeData, setExpanded, serviceGroupName }) {
+function ServicesTreeView({
+  expanded,
+  serviceSelection,
+  handleServiceGroup,
+  treeData,
+  setExpanded,
+  serviceGroupName,
+  searchParam
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -19,46 +27,51 @@ function ServicesTreeView({ expanded, serviceSelection, handleServiceGroup, tree
       setExpanded((prev) => [...prev].concat(serviceId));
     }
   };
-  const renderTree = (nodes) => (
-    <TreeItem
-      key={nodes.serviceId}
-      nodeId={nodes.serviceId}
-      onClick={() => handleExpandClick(nodes.serviceId)}
-      label={
-        <>
-          <Checkbox
-            checked={
-              serviceSelection?.length
-                ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
-                : false
-            }
-            tabIndex={-1}
-            disableRipple
-            onClick={(event) => {
-              handleServiceGroup(event, {
-                ...nodes,
-                serviceGroupName
-              });
-            }}
-          />
-          {nodes.serviceName}{" "}
-          {nodes.isAvailableInServicePackage && (
-            <CustomTooltip
-              title={locales[language].PART_OF_PACKAGE}
-              placement="right"
-              size="lg"
-              variant="outline"
-              color=""
-            >
-              <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
-            </CustomTooltip>
-          )}
-        </>
-      }
-    >
-      {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
-    </TreeItem>
-  );
+  const renderTree = (nodes) => {
+    if (searchParam ? nodes.serviceName.includes(searchParam) : true) {
+      return (
+        <TreeItem
+          key={nodes.serviceId}
+          nodeId={nodes.serviceId}
+          onClick={() => handleExpandClick(nodes.serviceId)}
+          label={
+            <>
+              <Checkbox
+                checked={
+                  serviceSelection?.length
+                    ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
+                    : false
+                }
+                tabIndex={-1}
+                disableRipple
+                onClick={(event) => {
+                  handleServiceGroup(event, {
+                    ...nodes,
+                    serviceGroupName
+                  });
+                }}
+              />
+              {nodes.serviceName}{" "}
+              {nodes.isAvailableInServicePackage && (
+                <CustomTooltip
+                  title={locales[language].PART_OF_PACKAGE}
+                  placement="right"
+                  size="lg"
+                  variant="outline"
+                  color=""
+                >
+                  <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                </CustomTooltip>
+              )}
+            </>
+          }
+        >
+          {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
+        </TreeItem>
+      );
+    }
+    return "";
+  };
   return (
     <TreeView
       multiSelect

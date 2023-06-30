@@ -34,7 +34,7 @@ const SelectServices = ({
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
-
+  const [searchParam, setSearchParam] = useState(null);
   useEffect(() => {
     if (clientId) dispatch(getServicePackageGroups(clientId));
   }, [clientId]);
@@ -64,7 +64,7 @@ const SelectServices = ({
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
-          serviceGroupId: grouped_data[item][0]?.parentServiceId,
+          serviceGroupId: grouped_data[item][0]?.eventGroupId,
           services: grouped_data[item]
         };
       });
@@ -106,6 +106,7 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
+    setSearchParam(value);
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
@@ -198,6 +199,7 @@ const SelectServices = ({
                 setExpanded={setExpanded}
                 isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
                 selectedServiceGroupData={selectedServiceGroupData}
+                searchParam={searchParam}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>

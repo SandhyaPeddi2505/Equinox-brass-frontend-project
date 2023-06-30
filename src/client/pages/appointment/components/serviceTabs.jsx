@@ -17,7 +17,8 @@ function ServiceGroupTabs({
   expanded,
   setExpanded,
   selectedServiceGroupData,
-  isExistingUser
+  isExistingUser,
+  searchParam
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -76,6 +77,7 @@ function ServiceGroupTabs({
             handleServiceGroup={handleServiceGroup}
             treeData={selectedServiceGroupData?.services}
             expanded={expanded}
+            searchParam={searchParam}
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}

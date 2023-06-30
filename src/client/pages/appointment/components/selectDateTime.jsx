@@ -36,17 +36,18 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
         if (serviceGrp.services?.length && serviceGrp.services[0]) {
           setSelectedCriteria({
             serviceId: serviceGrp.services[0].serviceId,
-            groupId: serviceGrp[0].serviceGroupId
+            groupId: serviceGrp.serviceGroupId
           });
         }
       }
     }
   }, []);
+
   useEffect(() => {
     if (Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
-        unSelectedIds: [],
+        unSelectedIds: null,
         any: false
       };
       serviceSelectionGrouped.forEach((serviceGrp) => {
@@ -54,15 +55,16 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
           serviceGrp.services.forEach((service) => {
             if (service.serviceId === selectedCriteria.serviceId) {
               apiPayload.selectedIds.push(service.practitioner.id);
-              apiPayload.unSelectedIds.push(service.unSelectedIds);
-              apiPayload.any = service.any;
+              apiPayload.unSelectedIds = service.unSelectedIds;
+              apiPayload.any = Boolean(service.any);
+              setAvailabilitiesPayload(apiPayload);
             }
           });
         }
       });
-      setAvailabilitiesPayload(apiPayload);
     }
   }, [selectedCriteria]);
+  console.log({ selectedCriteria, availabilitiesPayload });
 
   // getPractitionersAvailabilities({
   //   selectedIds: [1, 7, 10],
@@ -93,13 +95,13 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped }) => {
   };
   const handleAppointmentDate = (value) => {
     setSelectedDate(new Date(value));
-    fetchAvailabilities(new Date(value));
+    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: new Date(value) });
   };
   const handleDateChange = (isIncrement) => {
     const date = new Date(selectedDate);
     date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
     setSelectedDate(date);
-    fetchAvailabilities(date);
+    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: date });
   };
   return (
     <>
