@@ -36,7 +36,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [selectedGender, setSelectedGender] = useState({});
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
-
   const {
     register,
     handleSubmit,

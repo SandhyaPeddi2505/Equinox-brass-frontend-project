@@ -9,7 +9,8 @@ import ServiceStyles from "../../services/ServicesStyleConstants";
 function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  // const services = serviceGroups.find((e) => e.serviceGroupId === selectedCriteria.groupId);
+  const services = serviceGroups?.length ? serviceGroups[0]?.services : [];
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
       <Tabs
@@ -26,7 +27,6 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
           serviceGroups?.length &&
           serviceGroups?.map((serviceGrp) => {
             const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
-
             return (
               <>
                 <Tab
@@ -48,50 +48,44 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
                   }
                   key={serviceGrp.serviceGroupId}
                 ></Tab>
-
-                <Box>
-                  <Tabs
-                    value={false}
-                    variant="scrollable"
-                    aria-label="visible arrows tabs example"
-                    sx={AppointmentStyles().availabiltyTabs}
-                  >
-                    {serviceGrp?.services?.length === 0 ? (
-                      <Typography variant="body2" sx={{ padding: "0 26px" }}>
-                        {locales[language].GROUPS_NOT_AVAILABLES}
-                      </Typography>
-                    ) : (
-                      serviceGrp?.services?.length &&
-                      serviceGrp?.services?.map((eachService) => {
-                        return (
-                          <Tab
-                            onClick={() => {
-                              getGroupData(serviceGrp.serviceGroupId, eachService.serviceId);
-                            }}
-                            sx={
-                              selectedCriteria.serviceId === eachService.serviceId
-                                ? AppointmentStyles().activeTabGroup
-                                : AppointmentStyles().deactiveTabGroup
-                            }
-                            icon={
-                              <Box sx={AppointmentStyles().subTabsButton}>
-                                <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                                  {eachService.serviceName}
-                                </Typography>
-                              </Box>
-                            }
-                            key={eachService.serviceId}
-                          ></Tab>
-                        );
-                      })
-                    )}
-                  </Tabs>
-                </Box>
               </>
             );
           })
         )}
       </Tabs>
+      <Box>
+        <Tabs
+          value={false}
+          variant="scrollable"
+          aria-label="visible arrows tabs example"
+          sx={AppointmentStyles().availabiltyTabs}
+        >
+          {services?.length
+            ? services.map((eachService) => {
+                return (
+                  <Tab
+                    onClick={() => {
+                      getGroupData(serviceGrp.serviceGroupId, eachService.serviceId);
+                    }}
+                    sx={
+                      selectedCriteria.serviceId === eachService.serviceId
+                        ? AppointmentStyles().activeTabGroup
+                        : AppointmentStyles().deactiveTabGroup
+                    }
+                    icon={
+                      <Box sx={AppointmentStyles().subTabsButton}>
+                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                          {eachService.serviceName}
+                        </Typography>
+                      </Box>
+                    }
+                    key={eachService.serviceId}
+                  ></Tab>
+                );
+              })
+            : ""}
+        </Tabs>
+      </Box>
     </Box>
   );
 }
