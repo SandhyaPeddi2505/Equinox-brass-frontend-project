@@ -488,6 +488,14 @@ const AppointmentStyles = () => {
     borderColor: "#6391FC",
     textTransform: "capitalize"
   };
+  const gratuitySelected = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid #6391FC"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -582,7 +590,8 @@ const AppointmentStyles = () => {
     availabiltyTabs,
     activeTabGroup,
     deactiveTabGroup,
-    activeSlotButton
+    activeSlotButton,
+    gratuitySelected
   };
 };
 export default AppointmentStyles;

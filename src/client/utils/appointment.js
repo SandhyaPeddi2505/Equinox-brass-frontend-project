@@ -95,7 +95,7 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
   }
   return value;
 };
-export function getTotal(services) {
+export function getServicesTotalAmount(services) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {

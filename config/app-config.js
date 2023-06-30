@@ -367,5 +367,9 @@ module.exports = {
   USER_APPROACH: {
     NEW: "NEW",
     EXISTING: "EXISTING"
+  },
+  GRATUITY: {
+    CASH: "CASH",
+    CUSTOM: ""
   }
 };
