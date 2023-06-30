@@ -2,7 +2,7 @@ import { Box, Chip, IconButton, Paper, Tab, Typography, Switch } from "@mui/mate
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
-import { deleteServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
 import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -35,7 +35,10 @@ const ServiceMeta = ({
   setRefreshParent,
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
-  setNewRecordDetails
+  setNewRecordDetails,
+  setSelectedGroupId,
+  setGroupData,
+  setDataForGroupDetails
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -195,9 +198,83 @@ const ServiceMeta = ({
         );
       });
   };
-
   const handleChangeValue = (e) => {
-    console.log(e.target.checked);
+    const payload = {
+      id: serviceDetails.id,
+
+      eventGroupId: serviceDetails.eventGroupId,
+      parentServiceId: serviceDetails?.parentServiceId,
+
+      name: serviceDetails?.name,
+
+      duration: serviceDetails?.duration,
+
+      description: serviceDetails?.description,
+
+      displayName: serviceDetails?.displayName,
+
+      orgClientId: serviceDetails?.orgClientId,
+
+      isActive: serviceDetails?.isActive,
+
+      createdBy: "Pilates.tuser1est@equinox.com",
+
+      modifiedBy: "Pilates.tuser1est@equinox.com",
+
+      eventServiceType: serviceDetails?.eventServiceType,
+
+      remarks: null,
+
+      instructions: serviceDetails?.instructions,
+
+      eventCategory: null,
+
+      eventSubCategory: null,
+
+      evetClassification: null,
+
+      eventCode: serviceDetails?.eventCode || null,
+
+      prepTime: serviceDetails?.prepTime,
+
+      cleanupTime: serviceDetails?.cleanupTime,
+
+      basePrice: serviceDetails?.basePrice,
+
+      minClient: null,
+
+      maxClient: null,
+      showInMemberApp: e.target.checked,
+
+      addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
+
+      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
+    };
+    dispatch(updateServiceDetails(payload))
+      .unwrap()
+      .then((resp) => {
+
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].SERVICE_UPDATED,
+            type: "success"
+          })
+        );
+        dispatch(getServiceDetailsById(serviceDetails.id));
+        setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getServiceDetailsById(serviceDetails.id));
+        setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
+      });
   };
 
   return (
@@ -216,7 +293,13 @@ const ServiceMeta = ({
                     <>
                       <FormGroup>
                         <FormControlLabel
-                          control={<Switch color="secondary" onChange={handleChangeValue} defaultChecked />}
+                          control={
+                            <Switch
+                              color="secondary"
+                              onChange={handleChangeValue}
+                              defaultChecked={serviceDetails?.showInMemberApp}
+                            />
+                          }
                           label="Show in Member App"
                         />
                       </FormGroup>
@@ -305,6 +388,9 @@ const ServiceMeta = ({
                       setNewlyAddedServiceId={setNewlyAddedServiceId}
                       setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
                       setNewRecordDetails={setNewRecordDetails}
+                      setSelectedGroupId={setSelectedGroupId}
+                      setGroupData={setGroupData}
+                      setDataForGroupDetails={setDataForGroupDetails}
                     />
                   </TabPanel>
                   {locationDetailsData && (

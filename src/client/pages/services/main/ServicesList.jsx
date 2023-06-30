@@ -91,26 +91,34 @@ function ServicesList({
                   ServiceStyles().serviceListItem
                   // newlyAddedServiceId > 0
                   //   ? newlyAddedServiceId === service.serviceId
-                  //     ? ServiceStyles().selectedServiceListItemButton
-                  //     : ServiceStyles().serviceListItem
+                  //     ? ServiceStyles().selectedServiceListItemButton // true
+                  //     : ServiceStyles().serviceListItem// false
                   //   : selectedService?.serviceId === service.serviceId ||
                   //     (selectedService?.serviceId === undefined && index === 0)
-                  //   ? ServiceStyles().selectedServiceListItemButton
-                  //   : ServiceStyles().serviceListItem
+                  //   ? ServiceStyles().selectedServiceListItemButton // true
+                  //   : ServiceStyles().serviceListItem// false
                 }
                 key={service.serviceName + "_" + service.serviceId}
                 disableGutters
               >
                 <ListItemButton
-                  onClick={() => setSelectedService(service)}
+                  onClick={() => {
+                    newlyAddedServiceId && setNewlyAddedServiceId(0);
+                    setSelectedService(service);
+                  }}
                   disablePadding
                   disableRipple
                   disableFocusRipple
                   sx={ServiceStyles().listItemButton}
                   selected={
-                    newlyAddedServiceId === service.serviceId ||
-                    selectedService?.serviceId === service.serviceId ||
-                    (selectedService?.serviceId === undefined && index === 0)
+                    newlyAddedServiceId > 0
+                      ? newlyAddedServiceId === service.serviceId
+                        ? true
+                        : false
+                      : selectedService?.serviceId === service.serviceId ||
+                        (selectedService?.serviceId === undefined && index === 0)
+                      ? true
+                      : false
                   }
                 >
                   {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}

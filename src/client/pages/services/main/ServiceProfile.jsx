@@ -26,7 +26,10 @@ const ServiceProfile = ({
   setRefreshParent,
   setNewlyAddedServiceId,
   setRecodeAddedSuccessfully,
-  setNewRecordDetails
+  setNewRecordDetails,
+  setSelectedGroupId,
+  setGroupData,
+  setDataForGroupDetails
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -438,6 +441,9 @@ const ServiceProfile = ({
         setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
         setNewRecordDetails={setNewRecordDetails}
         selectedServiceId={selectedServiceId}
+        setSelectedGroupId={setSelectedGroupId}
+        setGroupData={setGroupData}
+        setDataForGroupDetails={setDataForGroupDetails}
       />
     </Box>
   );
