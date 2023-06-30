@@ -64,7 +64,8 @@ const collapsibleListItem = (props) => {
     newlyAddedServiceId,
     selectedService,
     serviceId,
-    isSelected
+    isSelected,
+    isChildSelected
   } = props;
   const [open, setOpen] = useState(false);
   const handleClick = () => {
@@ -75,9 +76,9 @@ const collapsibleListItem = (props) => {
     <>
       <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
         {service}
-        {open ? <ExpandLess /> : <ExpandMore />}
+        {open || isChildSelected ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
-      <Collapse sx={{ marginLeft: "12px" }} in={open} timeout="auto" unmountOnExit>
+      <Collapse sx={{ marginLeft: "12px" }} in={open || isChildSelected} timeout="auto" unmountOnExit>
         <List
           component="div"
           disablePadding
@@ -85,29 +86,6 @@ const collapsibleListItem = (props) => {
             listStyle: "none",
             color: "#747474",
             fontSize: "12px",
-            position: "relative"
-            // "&::before": {
-            //   position: "absolute",
-            //   content: '""',
-            //   display: "block",
-            //   height: "122px",
-            //   width: "33px",
-            //   top: "12px",
-            //   left: "2px",
-            //   background: "radial-gradient(circle, #DCE5F6 20%, transparent 20%)",
-            //   backgroundSize: "25px 25px"
-            // },
-            // "&:after ": {
-            //   position: "absolute",
-            //   content: '""',
-            //   display: "block",
-            //   top: "3px",
-            //   left: "14px",
-            //   height: "49px",
-            //   width: "1px",
-            //   background: "#DCE5F6",
-            //   marginTop: "12px"
-            // }
           }}
         >
           {subServices?.map((ss) => (

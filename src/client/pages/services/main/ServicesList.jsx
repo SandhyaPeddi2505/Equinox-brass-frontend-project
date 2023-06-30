@@ -54,7 +54,20 @@ function ServicesList({
       newlyAddedServiceId && setNewlyAddedServiceId(0);
     };
   }, []);
-
+  const isChildSelected = (service) => {
+    const isChildSel =
+      service?.services.length > 0 &&
+      service?.services.filter((s) => {
+        if (s.serviceId === selectedService?.serviceId) return s;
+      });
+    const isGrandChildSel =
+      isChildSel.length > 0 &&
+      isChildSel[0]?.services?.some((s) => {
+        if (s.serviceId === selectedService?.serviceId) return s;
+      });
+    console.log(isChildSel, isGrandChildSel);
+    return isChildSel.length > 0 || isGrandChildSel;
+  };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper variant="outlined" sx={ServiceStyles().servicePaper}>
@@ -141,6 +154,7 @@ function ServicesList({
                       ? true
                       : false
                   }
+                  isChildSelected={isChildSelected(service)}
                 />
               </ListItem>
             )

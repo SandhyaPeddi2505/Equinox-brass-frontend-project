@@ -175,6 +175,7 @@ const AddNewServiceDialog = ({
     setLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
+
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);
