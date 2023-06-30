@@ -112,8 +112,8 @@ function PractitionerGroupTabs({
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {
       if (group.services) {
-        group.services?.map((service) => {
-          if (service.practitioner) {
+        group.services?.filter((service) => {
+          if (service.serviceId === serviceId) {
             setSelectedPractitionerId(service?.practitioner?.id);
           }
         });
@@ -122,11 +122,10 @@ function PractitionerGroupTabs({
   };
 
   useEffect(() => {
-    if (serviceSelectionGrouped) {
+    if (serviceSelectionGrouped && serviceId) {
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
-  }, [serviceSelectionGrouped]);
-
+  }, [serviceSelectionGrouped, serviceId]);
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   const getRadioOptions = (data, label, field) => {
     return (
@@ -152,7 +151,7 @@ function PractitionerGroupTabs({
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
                     <>
-                      {!isEmpty(selectedPractitionerId) ? (
+                      {isEmpty(selectedPractitionerId) ? (
                         <FormControlLabel
                           disabled={anyPractitioner}
                           key={item.id}
