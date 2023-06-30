@@ -81,8 +81,6 @@ const Users = () => {
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT) {
-      // setIsEdit(!isEdit);
-      console.log('rowData',rowData);
       viewDetails(rowData)
     }
   };
