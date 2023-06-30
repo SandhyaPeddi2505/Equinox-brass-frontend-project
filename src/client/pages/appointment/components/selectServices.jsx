@@ -106,7 +106,6 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
-    setSearchParam(value);
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
@@ -114,6 +113,8 @@ const SelectServices = ({
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
     setExpanded(nodeIds);
+
+    setSearchParam(value);
   };
   const isServiceAvailable = (serviceId, isPackages) => {
     let serviceData = {};

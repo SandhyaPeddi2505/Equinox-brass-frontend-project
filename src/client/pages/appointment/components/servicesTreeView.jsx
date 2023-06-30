@@ -7,6 +7,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
+import { getAllChild } from "@utils/appointment";
 
 function ServicesTreeView({
   expanded,
@@ -77,7 +78,12 @@ function ServicesTreeView({
       selected={serviceSelection}
       expanded={expanded}
     >
-      {treeData.map((node) => renderTree(node))}
+      {treeData.map((node) => {
+        console.log(node, getAllChild(node));
+        if (searchParam ? node.serviceName.includes(searchParam) : true) {
+          return renderTree(node);
+        }
+      })}
     </TreeView>
   );
 }

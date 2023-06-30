@@ -104,3 +104,31 @@ export function getServicesTotalAmount(services) {
   }
   return total;
 }
+
+//BFS algorithm to find node by his ID
+export const bfsSearchName = (graph, targetName) => {
+  const queue = [...graph];
+
+  while (queue.length > 0) {
+    const currNode = queue.shift();
+    if (currNode.serviceName.includes(targetName)) {
+      return currNode;
+    }
+    if (currNode.services?.length) {
+      queue.push(...currNode.services);
+    }
+  }
+  return []; // Target node not found
+};
+// Retrieve all ids from node to his children's
+function getAllIds(node, idList = []) {
+  idList.push(node.serviceName);
+  if (node.services) {
+    node.services.forEach((child) => getAllIds(child, idList));
+  }
+  return idList;
+}
+// Get IDs of all children from specific node
+export const getAllChild = (data, value) => {
+  return getAllIds(bfsSearchName(data, value));
+};
