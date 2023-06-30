@@ -76,7 +76,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
-    console.log(data);
     setIsShowBookingSummary(true);
   };
 
@@ -200,7 +199,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
-  console.log({ serviceSelectionGrouped, selectedStates });
   return (
     <>
       {isShowBookingSummary ? (

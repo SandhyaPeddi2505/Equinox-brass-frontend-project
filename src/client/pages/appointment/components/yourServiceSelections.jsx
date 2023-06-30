@@ -20,7 +20,6 @@ function ServiceSelection({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   function handleServiceChange(serviceData, isPackages) {
-    console.log({ serviceData, isPackages });
     handleServiceGroup(false, serviceData);
     handleServicePackage(!isPackages, serviceData);
   }

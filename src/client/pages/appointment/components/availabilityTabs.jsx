@@ -12,12 +12,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
   const selectedServiceGroup = serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
-      <Tabs
-        value={false}
-        variant="scrollable"
-        aria-label="visible arrows tabs example"
-        sx={AppointmentStyles().practitionerTabs}
-      >
+      <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
         {serviceSelectionGroupedList?.length === 0 ? (
           <Typography variant="body2" sx={{ padding: "0 26px" }}>
             {locales[language].GROUPS_NOT_AVAILABLES}
