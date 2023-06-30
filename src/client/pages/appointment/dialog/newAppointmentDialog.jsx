@@ -88,8 +88,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmit = (data) => {
     setBookingSummaryData({
       location: selectedStates,
-      customerDetails:
-        selectUserApproach === "NEW" ? data : customers?.length && customers.find((e) => e.id === customerId),
+      customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
       services: allTabsPayload
     });
     setIsShowBookingSummary(true);
