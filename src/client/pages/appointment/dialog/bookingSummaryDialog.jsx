@@ -30,30 +30,17 @@ const BookingSummaryDialog = ({
   open,
   onClose,
   customerId,
-  customers,
-  selectedStates,
-  serviceSelectionGrouped,
-  allTabsPayload,
-  bookingSummaryData
+  bookingSummaryData,
+  handleServiceAddMore,
+  handleRemoveService
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
-  const [services, setServices] = useState([]);
-
-  // console.log(selectedStates, "selectedStates");
-  // console.log(allTabsPayload, "allTabsPayload");
-  useEffect(() => {
-    allTabsPayload.map((group) => {
-      console.log(group);
-      if (group.services) {
-        setServices(group.services);
-      }
-    });
-  }, []);
 
   console.log(bookingSummaryData);
+
   return (
     <>
       <Dialog
@@ -92,11 +79,7 @@ const BookingSummaryDialog = ({
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {selectedStates?.location?.name
-                        ? selectedStates.location.name
-                        : selectedStates.location.locationName}
-                    </Typography>
+                    <Typography sx={AppointmentStyles().summaryDataLabel}></Typography>
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
@@ -157,30 +140,41 @@ const BookingSummaryDialog = ({
                           }}
                         >
                           <Box sx={AppointmentStyles().microdermabrasionBox}>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().descriptionTitle}>Microdermabrasion Face</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$200.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box>
+                            {bookingSummaryData?.services?.length
+                              ? bookingSummaryData.services.map((item, index) => {
+                                  if (index < 3) {
+                                    return (
+                                      <Box
+                                        sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                                        key={item.serviceId}
+                                      >
+                                        <Typography sx={AppointmentStyles().descriptionTitle}>
+                                          {item.serviceName}
+                                        </Typography>
+                                        <Box sx={{ display: "flex", gap: 1 }}>
+                                          <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                            ${item.basePrice}
+                                          </Typography>
+                                          <Close
+                                            sx={AppointmentStyles().rateCloseButton}
+                                            onClick={() => handleRemoveService(item)}
+                                          />
+                                        </Box>
+                                      </Box>
+                                    );
+                                  }
+                                })
+                              : ""}
 
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+                            {/* <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
                               <Typography sx={AppointmentStyles().addOnOxygen}>ADD ON Oxygen Therapy</Typography>
                               <Box sx={{ display: "flex", gap: 1 }}>
                                 <Typography sx={AppointmentStyles().microdermabrasionRate}>$100.00</Typography>
                                 <Close sx={AppointmentStyles().rateCloseButton} />
                               </Box>
-                            </Box>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().descriptionTitle}>Microdermabrasion Face</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$170.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box>
+                            </Box> */}
                           </Box>
-                          <Box sx={AppointmentStyles().addMoreLink}>
+                          <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
                             <Link>Add More</Link>
                           </Box>
                         </Box>

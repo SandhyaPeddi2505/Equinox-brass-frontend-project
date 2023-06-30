@@ -95,3 +95,12 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
   }
   return value;
 };
+export function getTotal(services) {
+  let total = 0;
+  if (services.length) {
+    services.forEach((item) => {
+      total += item.basePrice;
+    });
+  }
+  return total;
+}
