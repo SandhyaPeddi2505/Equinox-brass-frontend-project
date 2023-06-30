@@ -288,7 +288,7 @@ const ServiceMeta = ({
                               defaultChecked={serviceDetails?.showInMemberApp}
                             />
                           }
-                          label="Show in Member App"
+                          label={locales[language].SHOW_IN_MEMBER_APP}
                           sx={{
                             ".MuiFormControlLabel-label": {
                               color: "#2C2E48",

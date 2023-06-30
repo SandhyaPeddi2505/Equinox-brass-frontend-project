@@ -428,7 +428,7 @@ const ServiceProfile = ({
             </Grid>
             <Box sx={{ textAlign: "end" }}>
               <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
-                Add new sub service
+                {locales[language].ADD_SUB_SERVICE}
               </Button>
             </Box>
           </>

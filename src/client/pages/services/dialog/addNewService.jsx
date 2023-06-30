@@ -84,13 +84,19 @@ const AddNewServiceDialog = ({
   }, [selectedComplList.length]);
 
   const serviceGroups = () => {
-    setIsLoading(true);
     dispatch(getServiceGroups())
       .then((resp) => {
         setGroupData(resp?.payload?.data);
         setIsLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
         setIsLoading(false);
       });
   };
@@ -173,6 +179,7 @@ const AddNewServiceDialog = ({
     }
 
     setLoading(true);
+    setIsLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
 
