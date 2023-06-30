@@ -5,7 +5,6 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { getDateTime } from "@utils/date";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
-  console.log(bookingSummaryData);
   return (
     <>
       <Grid item lg={3} md={3} spacing={4}>
@@ -18,7 +17,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
               </Typography>
               <Typography sx={AppointmentStyles().summarySubTitle}>
                 {" "}
-                Member ID -{bookingSummaryData?.customerDetails?.customerId || ""}
+                Member ID -{bookingSummaryData?.customerDetails?.clientId || ""}
               </Typography>
             </Box>
           </Box>
