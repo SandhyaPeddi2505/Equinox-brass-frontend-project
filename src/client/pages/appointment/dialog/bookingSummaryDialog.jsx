@@ -21,18 +21,38 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { Link } from "react-router-dom";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { useState } from "react";
 
-const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedStates, serviceSelectionGrouped }) => {
+const BookingSummaryDialog = ({
+  open,
+  onClose,
+  customerId,
+  customers,
+  selectedStates,
+  serviceSelectionGrouped,
+  allTabsPayload
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
   const [recurringCharges, setRecurringCharges] = useState(false);
+  const [services, setServices] = useState([]);
 
+  // console.log(selectedStates, "selectedStates");
+  // console.log(allTabsPayload, "allTabsPayload");
+  useEffect(() => {
+    allTabsPayload.map((group) => {
+      console.log(group)
+      if (group.services) {
+        setServices(group.services);
+      }
+    });
+  }, []);
+
+  // console.log(services);
   return (
     <>
       <Dialog
@@ -52,7 +72,7 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
                     <Avatar />
                     <Box sx={{ marginLeft: "12px" }}>
                       <Typography sx={AppointmentStyles().profileName}>Allean Brewer</Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId}</Typography>
+                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId || ""}</Typography>
                     </Box>
                   </Box>
                   <Divider sx={{ marginBottom: "28px" }} />
@@ -71,11 +91,23 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>Dallas Market Place</Typography>
+                    <Typography sx={AppointmentStyles().summaryDataLabel}>
+                      {selectedStates?.location?.name
+                        ? selectedStates.location.name
+                        : selectedStates.location.locationName}
+                    </Typography>
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>Alley , Jane</Typography>
+                    {/* {allTabsPayload &&
+                      allTabsPayload?.map((group) => {
+                        console.log(group);
+                        if (group) {
+                          <Typography sx={AppointmentStyles().summaryDataLabel}>
+                            {group?.practitioner?.name}
+                          </Typography>;
+                        }
+                      })} */}
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Services</Typography>

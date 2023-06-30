@@ -225,6 +225,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           customers={customers}
           selectedStates={selectedStates}
           serviceSelectionGrouped={serviceSelectionGrouped}
+          allTabsPayload={allTabsPayload}
         />
       ) : (
         <Dialog
