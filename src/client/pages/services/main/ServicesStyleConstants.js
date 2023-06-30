@@ -111,11 +111,10 @@ const ServiceStyles = () => {
     paddingLeft: "26px",
     "&:hover": {
       cursor: "pointer",
-      color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
     },
     "&.Mui-selected": {
-      color: (theme) => theme.palette.dark.main
+      color: (theme) => theme.palette.header.groupText
     }
   };
   const listItemButtonCollapse = {
@@ -127,11 +126,10 @@ const ServiceStyles = () => {
     justifyContent: "space-between",
     "&:hover": {
       cursor: "pointer",
-      color: (theme) => theme.palette.dark.main,
       backgroundColor: "transparent"
     },
     "&.Mui-selected": {
-      color: (theme) => theme.palette.dark.main
+      color: (theme) => theme.palette.header.groupText
     }
   };
   const listItemButtonChildrenCollapse = {
