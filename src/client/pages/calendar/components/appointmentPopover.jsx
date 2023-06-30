@@ -1,64 +1,33 @@
 import React, { useState } from "react";
 
-import {
-  Box,
-  Grid,
-  Typography,
-  Button,
-  IconButton,
-  Divider,
-  Icon,
-  TextField,
-  MenuItem,
-  Autocomplete,
-  Select
-} from "@mui/material";
+import { Box, Grid, Typography, Button, IconButton, Divider, TextField, Autocomplete } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { locales } from "@translations";
-import { getTimeSlots , getInitials} from "@utils/appointment";
+import { DATE_CONFIG } from "@config/app-config";
+import { getTimeSlots, getInitials } from "@utils/appointment";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import InputAdornment from "@mui/material/InputAdornment";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
+import CalendarStyles from "../calendarStyleConstants";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent.start)).format("h:mm A")}- ${moment(new Date(selectedEvent.start)).format(
-      "h:mm A"
-    )}`
+    `${moment(new Date(selectedEvent.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
+      new Date(selectedEvent.end)
+    ).format(DATE_CONFIG.TIME_FORMAT)}`
   );
-  console.log(timeSlot);
 
-  // const getInitials = (fullName) => {
-  //   const names = fullName.split(" ");
-  //   let initials = "";
-
-  //   for (let i = 0; i < names.length; i++) {
-  //     const name = names[i];
-  //     if (name.length > 0) {
-  //       initials += name[0].toUpperCase();
-  //     }
-  //   }
-
-  //   return initials;
-  // };
-
-  // const handleClose = () => { };
   const formValues = {
     date: new Date(selectedEvent.start),
-    time: selectedEvent.start + selectedEvent.end
+    time: selectedEvent.start + selectedEvent.end,
   };
-  const timeSlots = [{ start: "08:30 AM", end: "09:30 AM" }];
-  // const timeSlots = ["08:30:00 AM - 09:30:00 AM", "08:30:00 AM-09:30:00 AM"];
-  console.log(getTimeSlots(timeSlots));
+  const timeSlots = [];
   const {
     handleSubmit,
     control,
@@ -69,76 +38,47 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     values: formValues
   });
 
-  const onSubmit = (data) => {
-    const payload = {};
-    // commented this code as it needs to be tested with real API
-    // data.profileImage = updatedProfileImage;
+  const onSubmit = (data) => {};
 
-    const updatePayload = {};
-  };
-
-  const onError = (data) => { };
+  const onError = (data) => {};
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
     navigate("/appointment-details");
   };
+
   return (
     <>
-      <Box sx={{ padding: "18px", maxWidth: "428px" }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Box sx={{ display: "flex", marginTop: "8px" }}>
-            <Box
-              sx={{
-                width: "35px",
-                height: "35px",
-                background: "#F5F6FA",
-                color: "#8C71DF",
-                borderRadius: "18px",
-                lineHeight: "34px",
-                textAlign: "center",
-                marginRight: "8px"
-              }}
-            >
-              {getInitials(`${selectedEvent?.clientName}`)}
-            </Box>
+      <Box sx={CalendarStyles().popOverContainer}>
+        <Box sx={CalendarStyles().popOverContent}>
+          <Box sx={CalendarStyles().popOverHeader}>
+            <Box sx={CalendarStyles().popOverInitials}>{getInitials(`${selectedEvent?.clientName}`)}</Box>
             <Box>
-              <Typography
-                component="div"
-                sx={{
-                  fontWeight: "600",
-                  fontSize: "14px",
-                  color: "#232429"
-                }}
-              >
+              <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
                 {selectedEvent?.clientName}{" "}
-                <span style={{ color: "gray", fontSize: "10px", fontWeight: "300", color: "#737485" }}>
-                  ({selectedEvent?.clientType})
-                </span>
+                <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
               </Typography>
-              <Typography component="div" sx={{ color: "#84858F", fontWeight: "400", fontSize: "12px" }}>
-                <span style={{ color: "gray", fontSize: "12px", fontWeight: "300" }}>
+              <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
+                <span style={CalendarStyles().popOverCustomerIdSpan}>
                   {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
                 </span>
               </Typography>
             </Box>
           </Box>
-          <Box sx={{ textAlign: "end" }}>
+          <Box sx={CalendarStyles().textAlignEnd}>
             <IconButton size="small" sx={{}} aria-label="close">
-              <CloseIcon sx={{ fontSize: "14px", color: "#84858F" }} fontSize="small" onClick={onClose} />
+              <CloseIcon sx={CalendarStyles().closeIcon} fontSize="small" onClick={onClose} />
             </IconButton>
             <Typography component="div" sx={{}}>
-              <IconButton size="small" aria-label="checkIn" sx={{ color: "rgb(140 113 223)" }}>
+              <IconButton size="small" aria-label="checkIn" sx={CalendarStyles().loginIcon}>
                 <LoginIcon fontSize="small" />
               </IconButton>
-              <span style={{ color: "#8C71DF", fontSize: "14px", fontWeight: "500" }}>
-                {locales[language].CHECK_IN}
-              </span>
+              <span style={CalendarStyles().popOverCheckInText}>{locales[language].CHECK_IN}</span>
             </Typography>
           </Box>
         </Box>
 
-        <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+        <Divider sx={CalendarStyles().divider}></Divider>
 
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2}>
@@ -150,17 +90,11 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                   <DatePicker
                     value={moment(value)}
                     name={"date"}
-                    sx={{
-                      width: "100%",
-                      ".MuiInputBase-root": {
-                        flexDirection: "row-reverse",
-                        fontSize: "12px"
-                      }
-                    }}
+                    sx={CalendarStyles().datePicker}
                     label={locales[language].DATE}
                     {...rest}
                     error={!!errors.date}
-                    onChange={(newValue) => console.log(newValue)}
+                    onChange={(newValue) => {}}
                     helperText={errors.date ? errors.dob.message : null}
                   />
                 )}
@@ -170,125 +104,48 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               <Autocomplete
                 freeSolo
                 options={getTimeSlots(timeSlots)}
-                // onChange={(event, value) => {
-                //   value ? setStartTime(value) : setStartTime("");
-                // }}
                 sx={{}}
                 value={timeSlot}
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label={locales[language].START_TIME}
+                    label={locales[language].TIME_SLOTS}
                     variant="outlined"
-                    sx={{
-                      width: 180,
-                      marginRight: "12px",
-                      ".MuiInputBase-root": {
-                        fontSize: "12px"
-                      }
-                    }}
+                    sx={CalendarStyles().autoCompleteText}
                   />
                 )}
               />
             </Grid>
           </Grid>
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography
-              component="div"
-              sx={{
-                fontSize: "12px",
-                color: (theme) => theme.palette.secondary.grey,
-                fontWeight: "400"
-              }}
-            >
+          <Box sx={CalendarStyles().serviceContainer}>
+            <Typography component="div" sx={CalendarStyles().serviceText}>
               {locales[language].SERVICES}
             </Typography>
-            <Typography
-              component="div"
-              sx={{
-                fontWeight: "400",
-                color: (theme) => theme.palette.header.groupText,
-                fontSize: "12px"
-              }}
-            >
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}
             </Typography>
           </Box>
-
-          {/* <p>{selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}</p> */}
-
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography
-              component="div"
-              sx={{
-                fontSize: "12px",
-                color: (theme) => theme.palette.secondary.grey,
-                fontWeight: "400"
-              }}
-            >
+          <Box sx={CalendarStyles().serviceContainer}>
+            <Typography component="div" sx={CalendarStyles().serviceText}>
               {locales[language].ADD_ONS}
             </Typography>
-            <Typography
-              component="div"
-              sx={{
-                fontWeight: "400",
-                color: (theme) => theme.palette.header.groupText,
-                fontSize: "12px"
-              }}
-            >
-              {selectedEvent?.services.map((x) => x.adons).join(", ")}
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
+              {selectedEvent?.services.map((x) => x.adons)?.join(", ")}
             </Typography>
           </Box>
-
-          {/* <div>{locales[language].ADD_ONS}</div>
-              <p>{selectedEvent?.services.map((x) => x.adons).join(", ")}</p> */}
-          <Box sx={{ marginTop: "24px" }}>
-            <Typography
-              component="div"
-              sx={{
-                fontSize: "12px",
-                color: (theme) => theme.palette.secondary.grey,
-                fontWeight: "400"
-              }}
-            >
+          <Box sx={CalendarStyles().serviceContainer}>
+            <Typography component="div" sx={CalendarStyles().serviceText}>
               {locales[language].NOTES}
             </Typography>
-            <Typography
-              component="div"
-              sx={{
-                fontWeight: "400",
-                color: (theme) => theme.palette.header.groupText,
-                fontSize: "12px"
-              }}
-            >
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {selectedEvent?.services?.notes}
             </Typography>
           </Box>
-          <Box sx={{ display: "flex", justifyContent: "right", marginTop: "8px" }}>
-            <Button
-              onClick={handleNavigateViewDetails}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                border: 1,
-                textTransform: "capitalize",
-                marginRight: "8px"
-              }}
-            >
+          <Box sx={CalendarStyles().footerButtons}>
+            <Button onClick={handleNavigateViewDetails} sx={CalendarStyles().viewDetails}>
               {locales[language].VIEW_DETAILS}
             </Button>
-            <Button
-              disabled="true"
-              autoFocus
-              onClick={{}}
-              sx={{
-                borderColor: (theme) => theme.palette.button.main,
-                color: (theme) => theme.palette.button.main,
-                backgroundColor: "#D0D1D6",
-                border: 1,
-                textTransform: "capitalize"
-              }}
-            >
+            <Button disabled="true" autoFocus onClick={{}} sx={CalendarStyles().saveButton}>
               {locales[language].SAVE}
             </Button>
           </Box>

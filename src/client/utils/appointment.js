@@ -99,3 +99,20 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
     return index === firstIndex;
   });
 }
+
+export const getTrainerPrefColors = (genderPreference) => {
+  switch (genderPreference) {
+    case "Male":
+      return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
+    case "Female":
+      return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
+    case "Non Binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "Any":
+      return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
+    case "Request":
+      return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
+    default:
+      return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+  }
+};

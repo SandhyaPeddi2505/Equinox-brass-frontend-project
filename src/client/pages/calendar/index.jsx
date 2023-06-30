@@ -2,27 +2,21 @@ import "./react-big-calendar.css";
 
 import {
   Box,
-  Tooltip,
-  Grid,
   Typography,
   Badge,
   Button,
   Menu,
   MenuItem,
   Checkbox,
-  IconButton,
-  Divider
 } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 // import Grid from "@mui/material/Grid";
-import { getInitials } from "@utils/appointment";
+import { getInitials, getTrainerPrefColors } from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
 import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { DATE_CONFIG } from "@config/app-config";
-import CloseIcon from "@mui/icons-material/Close";
 import TuneIcon from "@mui/icons-material/Tune";
-import LoginIcon from "@mui/icons-material/Login";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -35,8 +29,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
-// import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
-import { getResourcesList, getEventList } from "../../redux/slices/universalCalendar.slice";
+import { getResourcesList } from "../../redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
@@ -57,7 +50,6 @@ const CalenderView = () => {
   useEffect(() => {
     const tempEvents = [];
     return () => {
-      console.log("default Date --", defaultDate);
       dispatch(getResourcesList())
         .unwrap()
         .then((resp) => {
@@ -67,7 +59,6 @@ const CalenderView = () => {
             event.start = new Date(event.timeSlot.start);
             event.end = new Date(event.timeSlot.end);
           });
-          console.log(tempEvents);
           setMyEvents(flatten(tempEvents));
         })
         .catch((err) => {
@@ -82,7 +73,6 @@ const CalenderView = () => {
     };
   }, [defaultDate]);
 
-  const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
@@ -99,7 +89,13 @@ const CalenderView = () => {
   };
 
   const moveEvent = useCallback(
-    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
+    ({
+      event,
+      start,
+      end,
+      resourceId,
+      isAllDay: droppedOnAllDaySlot = false,
+    }) => {
       const { allDay } = event;
       if (!allDay && droppedOnAllDaySlot) {
         event.allDay = true;
@@ -145,27 +141,7 @@ const CalenderView = () => {
     []
   );
 
-  // const { defaultDate, scrollToTime } = useMemo(
-  //   () => ({
-  //     defaultDate: new Date(),
-  //     scrollToTime: new Date()
-  //   }),
-  //   []
-  // );
-
   const getEventServicesFormatted = (services) => {
-    // const inputString = services?.map((item) => item.name).join(" + ");
-
-    // // Split the input string by "+"
-    // const parts = inputString?.split(" + ");
-
-    // // Filter out the "Bodywork" and "50 min" parts
-    // const mainPart = parts?.filter((part) => !part.includes("Addon")).join(" + ");
-
-    // // Filter out the "Addon" parts and count them
-    // const addonCount = parts?.filter((part) => part.includes("Addon")).length;
-
-    // return `${mainPart} ${addonCount > 0 ? `+ ${addonCount} Add ons` : ""}`;
     return services?.map((item) => {
       const serviceName = item.name;
       const addOnsLength = item?.adons?.length;
@@ -178,7 +154,11 @@ const CalenderView = () => {
     const startTime = startDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
 
     // Format end time
-    const endTime = endDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+    const endTime = endDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
 
     // Calculate duration in minutes
     const duration = Math.round((endDate - startDate) / 1000 / 60);
@@ -187,27 +167,10 @@ const CalenderView = () => {
     return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
   };
 
-  const getTrainerPrefColors = (genderPreference) => {
-    switch (genderPreference) {
-      case "Male":
-        return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
-      case "Female":
-        return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
-      case "Non Binary":
-        return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
-      case "Any":
-        return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
-      case "Request":
-        return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
-      default:
-        return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
-    }
-  };
-
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
-      <Box sx={{ display: "flex" }}>
+      <Box sx={CalendarStyles().resourceHeader}>
         <Badge
           badgeContent={resource?.appointments?.length}
           sx={{
@@ -234,29 +197,10 @@ const CalenderView = () => {
         </Badge>
 
         <Box sx={{ marginLeft: "14px" }}>
-          <Typography
-            component="div"
-            sx={{
-              width: "36px",
-              height: "16px",
-              marginTop: "3px",
-              fontWeight: "700",
-              fontSize: "12px",
-              color: "#2C2E48"
-            }}
-          >
+          <Typography component="div" sx={CalendarStyles().resourceTitle}>
             {resource.trainerFirstName}
           </Typography>
-          <Typography
-            sx={{
-              width: "12px",
-              height: "16px",
-              marginTop: "3px",
-              fontWeight: "400",
-              fontSize: "12px",
-              color: "#A1A2AE"
-            }}
-          >
+          <Typography sx={CalendarStyles().resourceSkills}>
             {resource.resourceSkill}
           </Typography>
         </Box>
@@ -264,16 +208,15 @@ const CalenderView = () => {
     );
   };
 
-
   const CustomEvent = ({ event }) => {
     return (
       <>
         <Box component="div">
-          <Box sx={{ textAlign: "end" }}>
+          <Box sx={CalendarStyles().textAlignEnd}>
             <img src={flagIconRed} />
           </Box>
 
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={CalendarStyles().clientNameText}>
             <Typography
               component="span"
               sx={{
@@ -286,65 +229,22 @@ const CalenderView = () => {
             >
               {event.clientName}
             </Typography>
-            <Typography
-              component="span"
-              sx={{
-                padding: "4px 9px",
-                background: "rgba(255, 255, 255, 0.5)",
-                border: "0.6px solid #FFFFFF",
-                borderRadius: "55px",
-                height: "20px",
-                color: "#737485",
-                fontSize: "10px",
-                fontWeight: "600",
-                lineHeight: "12px",
-                textTransform: "uppercase"
-              }}
-            >
+            <Typography component="span" sx={CalendarStyles().trainerPrefText}>
               {event.trainerPref}
             </Typography>
           </Box>
 
-          <Typography
-            component="span"
-            sx={{
-              fontWeight: "400",
-              fontSize: "10px",
-              lineHeight: "18px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#737485",
-              marginTop: "8px"
-            }}
-          >
+          <Typography component="span" sx={CalendarStyles().clientTypeText}>
             {event.clientType}
           </Typography>
-          <Typography
-            sx={{
-              fontWeight: "400",
-              fontSize: "12px",
-              lineHeight: "16px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#232429",
-              marginTop: "8px"
-            }}
-          >
+          <Typography sx={CalendarStyles().eventServiceText}>
             {getEventServicesFormatted(event.services)}
-            {/* {event?.services?.map((item) => item?.name)} */}
           </Typography>
-          <Typography
-            sx={{
-              fontWeight: "400",
-              fontSize: "12px",
-              lineHeight: "18px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#44455D",
-              marginTop: "8px"
-            }}
-          >
+          <Typography sx={CalendarStyles().eventDurationText}>
             {getTimeDurationFormatted(event.start, event.end)}
           </Typography>
         </Box>
-        <Box sx={{ textAlign: "end", marginTop: "16px" }}>
+        <Box sx={CalendarStyles().shuffelIcon}>
           <img src={shuffleIcon} />
         </Box>
       </>
@@ -360,9 +260,6 @@ const CalenderView = () => {
     setStartTime(event.start);
     setEndTime(event.end);
     setEventDate(event.start);
-    // setEndTime(getMilitaryTime(end));
-    // setSlotDate(getDateTime(start, false));
-    // setLocationName(title);
     setIsPopOver(e.target);
   };
   const open = Boolean(isPopOver);
@@ -372,35 +269,26 @@ const CalenderView = () => {
   };
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "14px" }}>
-        <Typography
-          sx={{
-            fontWeight: "700",
-            fontSize: "18px",
-            lineHeight: "22px",
-            textTransform: "capitalize",
-            color: "#E56D8D"
-          }}
-        >
+      <Box sx={CalendarStyles().calendarHeaderContainer}>
+        <Typography sx={CalendarStyles().totalAppointmentsText}>
           {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
-        <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
+        <Box sx={CalendarStyles().calendarDateContainer}>
           <img
             src={leftArrowPurple}
             onClick={() => setDefaultDate(new Date(moment(defaultDate).add(-1, "days")))}
-            style={{ marginRight: "8px", marginTop: "8px" }}
+            style={CalendarStyles().leftArrowImg}
           />
-          <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
+          <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
           {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
-          {/* {moment(defaultDate).format(DATE_CONFIG.DATE_MONTH_FORMAT)}{" "} */}
-          <span style={{ color: "#84858F" }}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+          <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
           <img
             src={rightArrowPurple}
             onClick={() => setDefaultDate(new Date(moment(defaultDate).add(1, "days")))}
-            style={{ marginLeft: "8px", marginTop: "8px" }}
+            style={CalendarStyles().leftArrowImg}
           />
         </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
+        <Box sx={CalendarStyles().filterContainer}>
           <Button
             id="basic-button"
             size="medium"
@@ -409,7 +297,7 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> Sort By{" "}
+            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
             <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
@@ -418,7 +306,7 @@ const CalenderView = () => {
             open=""
             onClose=""
             MenuListProps={{
-              "aria-labelledby": "basic-button"
+              "aria-labelledby": "basic-button",
             }}
           >
             <MenuItem sx={CalendarStyles().filterListBg}>
@@ -427,7 +315,7 @@ const CalenderView = () => {
                   sx={{
                     borderRadius: 0,
                     color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" }
+                    "&.Mui-checked": { color: "#8C71DF" },
                   }}
                 />
                 Name
@@ -442,7 +330,7 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <TuneIcon sx={CalendarStyles().tuneIcon} /> Filter
+            <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
             <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
@@ -504,7 +392,7 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
-          sx={{ width: "100%", height: "100%" }}
+          sx={CalendarStyles().popOverMainContainer}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
         </Popover>

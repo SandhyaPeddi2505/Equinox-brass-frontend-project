@@ -362,7 +362,8 @@
   "MAX_CHARACTERS": "Please enter characters upto 300",
   "TIME_SLOTS": "Time Slots",
   "NOTE_TYPE":"Note Type",
-  "NOCOUSTOMER":"No matching customers found"
+  "NOCOUSTOMER":"No matching customers found",
+  "SORT_BY": "Sort By"
 }
 
 

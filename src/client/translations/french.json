@@ -344,6 +344,7 @@
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
   "TIME_SLOTS": "Tranches de temps",
   "NOTE_TYPE":"Type de note",
-  "NOCOUSTOMER":"Aucun client correspondant trouvé"
+  "NOCOUSTOMER":"Aucun client correspondant trouvé",
+  "SORT_BY":"Trier par"
 }
  

@@ -35,6 +35,188 @@ const CalendarStyles = () => {
     fontWeight: "600",
     fontSize: "16px"
   };
+  const popOverContainer = {
+    padding: "18px",
+    maxWidth: "428px",
+  };
+  const popOverContent = {
+    display: "flex",
+    justifyContent: "space-between",
+  };
+  const popOverHeader = {
+    display: "flex",
+    marginTop: "8px",
+  };
+  const popOverInitials = {
+    width: "35px",
+    height: "35px",
+    background: "#F5F6FA",
+    color: "#8C71DF",
+    borderRadius: "18px",
+    lineHeight: "34px",
+    textAlign: "center",
+    marginRight: "8px",
+  };
+  const divider = { mt: 2, mb: 2 };
+  const datePicker = {
+    width: "100%",
+    ".MuiInputBase-root": {
+      flexDirection: "row-reverse",
+      fontSize: "12px",
+    },
+  };
+  const autoCompleteText = {
+    width: 180,
+    marginRight: "12px",
+    ".MuiInputBase-root": {
+      fontSize: "12px",
+    },
+  };
+  const popOverHeaderText = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: "#232429",
+  };
+
+  const popOverMemberText = {
+    color: "gray",
+    fontSize: "10px",
+    fontWeight: "300",
+  };
+
+  const popOverCustomerIdText = {
+    color: "#84858F",
+    fontWeight: "400",
+    fontSize: "12px",
+  };
+  const popOverCustomerIdSpan = {
+    color: "gray",
+    fontSize: "12px",
+    fontWeight: "300",
+  };
+
+  const closeIcon = {
+    fontSize: "14px",
+    color: "#84858F",
+  };
+
+  const popOverCheckInText = {
+    color: "#8C71DF",
+    fontSize: "14px",
+    fontWeight: "500",
+  };
+
+  const serviceContainer = { marginTop: "24px" };
+  const eventServiceText = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+  };
+  const eventDurationText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    lineHeight: "18px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#44455D",
+    marginTop: "8px"
+  };
+  const shuffelIcon = { textAlign: "end", marginTop: "16px" };
+  const popOverMainContainer = { width: "100%", height: "100%" };
+  const serviceTitles = {
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+  };
+  const footerButtons = {
+    display: "flex",
+    justifyContent: "right",
+    marginTop: "8px",
+  };
+  const viewDetails = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    textTransform: "capitalize",
+    marginRight: "8px",
+  };
+  const loginIcon = { color: "rgb(140 113 223)" };
+
+  const calendarHeaderContainer = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "14px",
+  };
+
+  const totalAppointmentsText = {
+    fontWeight: "700",
+    fontSize: "18px",
+    lineHeight: "22px",
+    textTransform: "capitalize",
+    color: "#E56D8D",
+  };
+
+  const calendarDateContainer = {
+    fontFamily: "Poppins",
+    fontWeight: "600",
+    fontSize: "18px",
+    lineHeight: "18px",
+    color: "#39383B",
+  };
+
+  const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
+  const yearText = { color: "#84858F" };
+  const filterContainer = {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: "16px",
+  };
+  const resourceHeader = { display: "flex" };
+  const resourceTitle = {
+    width: "36px",
+    height: "16px",
+    marginTop: "3px",
+    fontWeight: "700",
+    fontSize: "12px",
+    color: "#2C2E48",
+  };
+  const resourceSkills = {
+    width: "12px",
+    height: "16px",
+    marginTop: "3px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#A1A2AE",
+  };
+  const textAlignEnd = { textAlign: "end" };
+  const clientNameText = { display: "flex", justifyContent: "space-between" };
+  const trainerPrefText = {
+    padding: "4px 9px",
+    background: "rgba(255, 255, 255, 0.5)",
+    border: "0.6px solid #FFFFFF",
+    borderRadius: "55px",
+    height: "20px",
+    color: "#737485",
+    fontSize: "10px",
+    fontWeight: "600",
+    lineHeight: "12px",
+    textTransform: "uppercase",
+  };
+  const clientTypeText = {
+    fontWeight: "400",
+    fontSize: "10px",
+    lineHeight: "18px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#737485",
+    marginTop: "8px",
+  };
+  const serviceText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    lineHeight: "16px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#232429",
+    marginTop: "8px"
+  }
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -580,7 +762,22 @@ const CalendarStyles = () => {
     width: "100%"
   };
 
+  const saveButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    backgroundColor: "#D0D1D6",
+    border: 1,
+    textTransform: "capitalize"
+  };
   return {
+    popOverContainer,
+    popOverContent,
+    popOverHeader,
+    popOverInitials,
+    popOverCustomerIdSpan,
+    popOverMemberText,
+    popOverCustomerIdText,
+    popOverHeaderText,
     paymentSummaryText,
     clientPaper,
     listItemParentBox,
@@ -675,7 +872,36 @@ const CalendarStyles = () => {
     operationDialogMsg,
     notesSaveButton,
     notesBorder,
-    filterListBg
+    filterListBg,
+    popOverCheckInText,
+    closeIcon,
+    loginIcon,
+    divider,
+    autoCompleteText,
+    datePicker,
+    serviceContainer,
+    serviceText,
+    serviceTitles,
+    footerButtons,
+    viewDetails,
+    calendarHeaderContainer,
+    totalAppointmentsText,
+    calendarDateContainer,
+    leftArrowImg,
+    yearText,
+    filterContainer,
+    resourceHeader,
+    resourceTitle,
+    resourceSkills,
+    textAlignEnd,
+    clientNameText,
+    trainerPrefText,
+    clientTypeText,
+    eventServiceText,
+    eventDurationText,
+    shuffelIcon,
+    popOverMainContainer,
+    saveButton
   };
 };
 
