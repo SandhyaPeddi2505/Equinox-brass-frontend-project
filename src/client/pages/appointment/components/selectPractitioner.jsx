@@ -58,6 +58,7 @@ const SelectPractitioner = ({
   const [practitioner, setPractitioner] = useState([]);
   const [practitionerData, setPractitionerData] = useState([]);
   const [serviceId, setServiceId] = useState(null);
+  const [selectedCriteria, setSelectedCriteria] = useState({});
 
   useEffect(() => {
     if (serviceId) {
@@ -89,6 +90,27 @@ const SelectPractitioner = ({
       setServiceGroups(serviceGroupsData);
     }
   }, [serviceGroupsData]);
+
+  const getGroupData = (groupId, serviceId) => {
+    setServiceId(serviceId);
+    setSelectedCriteria({ groupId, serviceId });
+  };
+
+  // for default selection of tabs while naviagting
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      const serviceGrp = serviceSelectionGrouped[0];
+      if (serviceGrp.serviceGroupId) {
+        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+          setSelectedCriteria({
+            serviceId: serviceGrp.services[0].serviceId,
+            groupId: serviceGrp.serviceGroupId
+          });
+          setServiceId(serviceGrp.services[0].serviceId);
+        }
+      }
+    }
+  }, []);
 
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -140,6 +162,8 @@ const SelectPractitioner = ({
               setServiceId={setServiceId}
               practitionerDetails={practitionerDetails}
               setPractitionerDetails={setPractitionerDetails}
+              selectedCriteria={selectedCriteria}
+              getGroupData={getGroupData}
             />
           </Grid>
         </>

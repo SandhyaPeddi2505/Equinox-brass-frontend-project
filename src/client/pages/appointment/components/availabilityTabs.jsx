@@ -1,37 +1,36 @@
 import React from "react";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
 import { getGroupIconURL } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import ServiceStyles from "../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
-function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
+function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const selectedServiceGroup =
+    serviceSelectionGroupedList?.length &&
+    serviceSelectionGroupedList.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   return (
     <Box sx={AppointmentStyles().practitionerTabsBox}>
-      <Tabs
-        value={false}
-        variant="scrollable"
-        aria-label="visible arrows tabs example"
-        sx={AppointmentStyles().practitionerTabs}
-      >
-        {serviceGroups?.length === 0 ? (
+      <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
+        {serviceSelectionGroupedList?.length === 0 ? (
           <Typography variant="body2" sx={{ padding: "0 26px" }}>
             {locales[language].GROUPS_NOT_AVAILABLES}
           </Typography>
         ) : (
-          serviceGroups?.length &&
-          serviceGroups?.map((serviceGrp) => {
+          serviceSelectionGroupedList?.length &&
+          serviceSelectionGroupedList?.map((serviceGrp) => {
             const IconURL = getGroupIconURL(serviceGrp.iconURL ? serviceGrp.iconURL : "");
-
             return (
               <>
                 <Tab
                   onClick={() => {
-                    getGroupData(serviceGrp.serviceGroupId);
+                    getGroupData(
+                      serviceGrp.serviceGroupId,
+                      serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
+                    );
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId
@@ -48,50 +47,39 @@ function AvailabilityTabs({ getGroupData, serviceGroups, selectedCriteria }) {
                   }
                   key={serviceGrp.serviceGroupId}
                 ></Tab>
-
-                <Box>
-                  <Tabs
-                    value={false}
-                    variant="scrollable"
-                    aria-label="visible arrows tabs example"
-                    sx={AppointmentStyles().availabiltyTabs}
-                  >
-                    {serviceGrp?.services?.length === 0 ? (
-                      <Typography variant="body2" sx={{ padding: "0 26px" }}>
-                        {locales[language].GROUPS_NOT_AVAILABLES}
-                      </Typography>
-                    ) : (
-                      serviceGrp?.services?.length &&
-                      serviceGrp?.services?.map((eachService) => {
-                        return (
-                          <Tab
-                            onClick={() => {
-                              getGroupData(serviceGrp.serviceGroupId, eachService.serviceId);
-                            }}
-                            sx={
-                              selectedCriteria.serviceId === eachService.serviceId
-                                ? AppointmentStyles().activeTabGroup
-                                : AppointmentStyles().deactiveTabGroup
-                            }
-                            icon={
-                              <Box sx={AppointmentStyles().subTabsButton}>
-                                <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                                  {eachService.serviceName}
-                                </Typography>
-                              </Box>
-                            }
-                            key={eachService.serviceId}
-                          ></Tab>
-                        );
-                      })
-                    )}
-                  </Tabs>
-                </Box>
               </>
             );
           })
         )}
       </Tabs>
+      <Box>
+        <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
+          {selectedServiceGroup?.services?.length
+            ? selectedServiceGroup.services.map((eachService) => {
+                return (
+                  <Tab
+                    onClick={() => {
+                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
+                    }}
+                    sx={
+                      selectedCriteria.serviceId === eachService.serviceId
+                        ? AppointmentStyles().activeTabGroup
+                        : AppointmentStyles().deactiveTabGroup
+                    }
+                    icon={
+                      <Box sx={AppointmentStyles().subTabsButton}>
+                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                          {eachService.serviceName}
+                        </Typography>
+                      </Box>
+                    }
+                    key={eachService.serviceId}
+                  ></Tab>
+                );
+              })
+            : ""}
+        </Tabs>
+      </Box>
     </Box>
   );
 }

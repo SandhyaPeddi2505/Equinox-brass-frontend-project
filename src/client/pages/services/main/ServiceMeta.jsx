@@ -1,10 +1,11 @@
-import { Box, Chip, IconButton, Paper, Tab, Typography } from "@mui/material";
+import { Box, Chip, IconButton, Paper, Tab, Typography, Switch } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
-import { deleteServiceDetails, getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import FormGroup from "@mui/material/FormGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -20,14 +21,25 @@ import Table from "@pages/services/table";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
+import { getCachedUser } from "@config/msal-auth";
 const ServiceMeta = ({
   selectedService,
-  selectedGroupId,
   serviceGroupData,
   selectedGroupName,
   setSelectedServiceData,
-  setstatus
+  setstatus,
+  isAddOn,
+  setIsAddOn,
+  selectedGroupId,
+  serviceGroup,
+  setRefreshParent,
+  setNewlyAddedServiceId,
+  setRecodeAddedSuccessfully,
+  setNewRecordDetails,
+  setSelectedGroupId,
+  setGroupData,
+  setDataForGroupDetails,
+  setIsLoading
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -187,6 +199,60 @@ const ServiceMeta = ({
         );
       });
   };
+  const handleChangeValue = (e) => {
+    const payload = {
+      id: serviceDetails.id,
+      eventGroupId: serviceDetails.eventGroupId,
+      parentServiceId: serviceDetails?.parentServiceId,
+      name: serviceDetails?.name,
+      duration: serviceDetails?.duration,
+      description: serviceDetails?.description,
+      displayName: serviceDetails?.displayName,
+      orgClientId: serviceDetails?.orgClientId,
+      isActive: serviceDetails?.isActive,
+      createdBy: serviceDetails?.createdBy,
+      modifiedBy: getCachedUser().username,
+      eventServiceType: serviceDetails?.eventServiceType,
+      remarks: null,
+      instructions: serviceDetails?.instructions,
+      eventCategory: null,
+      eventSubCategory: null,
+      evetClassification: null,
+      eventCode: serviceDetails?.eventCode || null,
+      prepTime: serviceDetails?.prepTime,
+      cleanupTime: serviceDetails?.cleanupTime,
+      basePrice: serviceDetails?.basePrice,
+      minClient: null,
+      maxClient: null,
+      showInMemberApp: e.target.checked,
+      addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
+      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
+    };
+    dispatch(updateServiceDetails(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: locales[language].SERVICE_UPDATED,
+            type: "success"
+          })
+        );
+        dispatch(getServiceDetailsById(serviceDetails.id));
+        setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        dispatch(getServiceDetailsById(serviceDetails.id));
+        setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
+      });
+  };
 
   return (
     <>
@@ -199,7 +265,42 @@ const ServiceMeta = ({
                   {serviceDetails?.name}
                   <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
                 </Typography>
-                <Box display="flex" justifyContent="flex-end" width="69px">
+                <Box display="flex" justifyContent="flex-end">
+                  {!editModeOn && (
+                    <>
+                      <FormGroup>
+                        <FormControlLabel
+                          control={
+                            <Switch
+                              sx={{
+                                width: 50,
+                                marginRight: "12px",
+                                ".Mui-checked": {
+                                  ".MuiSwitch-thumb": {
+                                    color: "#8C71DF"
+                                  },
+                                  ".MuiSwitch-track": {
+                                    backgroundColor: "rgba(132, 133, 143, 0.8)"
+                                  }
+                                }
+                              }}
+                              onChange={handleChangeValue}
+                              defaultChecked={serviceDetails?.showInMemberApp}
+                            />
+                          }
+                          label={locales[language].SHOW_IN_MEMBER_APP}
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#2C2E48",
+                              fontSize: 12,
+                              fontFamily: "Poppins",
+                              fontWeight: "400"
+                            }
+                          }}
+                        />
+                      </FormGroup>
+                    </>
+                  )}
                   {activeTab === 1 &&
                     (editModeOn ? (
                       <>
@@ -276,6 +377,17 @@ const ServiceMeta = ({
                       serviceGroupData={serviceGroupData?.data}
                       formRef={formRef}
                       selectedServiceId={selectedService?.serviceId}
+                      isAddOn={isAddOn}
+                      setIsAddOn={setIsAddOn}
+                      serviceGroup={serviceGroup?.data}
+                      setRefreshParent={setRefreshParent}
+                      setNewlyAddedServiceId={setNewlyAddedServiceId}
+                      setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+                      setNewRecordDetails={setNewRecordDetails}
+                      setSelectedGroupId={setSelectedGroupId}
+                      setGroupData={setGroupData}
+                      setDataForGroupDetails={setDataForGroupDetails}
+                      setIsLoading={setIsLoading}
                     />
                   </TabPanel>
                   {locationDetailsData && (

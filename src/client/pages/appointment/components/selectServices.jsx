@@ -10,7 +10,7 @@ import YourServiceSelection from "@pages/appointment/components/yourServiceSelec
 import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
-import { services as servicesData } from "@redux/mockData/appointmentServices";
+import { USER_APPROACH } from "@config/app-config";
 
 const SelectServices = ({
   clientId,
@@ -33,10 +33,18 @@ const SelectServices = ({
   const [serviceGroups, setServiceGroups] = useState([]);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
-
+  const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
+  const [searchParam, setSearchParam] = useState(null);
   useEffect(() => {
     if (clientId) dispatch(getServicePackageGroups(clientId));
   }, [clientId]);
+
+  useEffect(() => {
+    if (selectedGroupId && serviceGroups?.length) {
+      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
+      setSelectedServiceGroupData(ServicesByServiceGroupId);
+    }
+  }, [serviceGroups, selectedGroupId]);
 
   useEffect(() => {
     if (defaultServiceGroup) {
@@ -56,16 +64,18 @@ const SelectServices = ({
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
-          serviceGroupId: grouped_data[item][0]?.parent,
+          serviceGroupId: grouped_data[item][0]?.eventGroupId,
           services: grouped_data[item]
         };
       });
       setServiceSelectionGrouped(modifiedData);
     }
-  }, [serviceSelection]);
+  }, [serviceSelection, servicePackageSelection]);
 
   const handleServiceGroup = (event, service) => {
-    event.stopPropagation();
+    if (event) {
+      event.stopPropagation();
+    }
     if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
@@ -96,13 +106,48 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
+    setSearchParam(value);
     if (value) {
-      const listOfIds = findServiceElementId(value, servicesData.services);
+      const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
-      nodeIds = nodeIds.concat(listOfIds.map((item) => item.parent));
-      getAllFathers(nodeIds[0], servicesData.services, nodeIds);
+      nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
+      getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
     setExpanded(nodeIds);
+  };
+  const isServiceAvailable = (serviceId, isPackages) => {
+    let serviceData = {};
+    if (isPackages) {
+      if (servicePackagesData?.length) {
+        servicePackagesData.forEach((element) => {
+          if (element.services?.length) {
+            element.services.forEach((item) => {
+              if (item.eventTypeId === serviceId) {
+                serviceData = item;
+                return "";
+              }
+            });
+          }
+        });
+      }
+    } else {
+      function getServiceDetails(item) {
+        item.services.forEach((eachService) => {
+          if (eachService.serviceId === serviceId) {
+            serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
+            return "";
+          } else if (eachService?.services?.length) {
+            getServiceDetails(eachService);
+          }
+        });
+      }
+      serviceGroupsData.forEach((item) => {
+        if (item.services?.length) {
+          getServiceDetails(item);
+        }
+      });
+    }
+    return serviceData;
   };
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -140,7 +185,7 @@ const SelectServices = ({
             ? AppointmentStyles().activeServicePackageButton
             : AppointmentStyles().servicePackageButton
         }
-        disabled={selectUserApproach === "NEW"}
+        disabled={selectUserApproach === USER_APPROACH.NEW}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
         <Typography sx={{ marginRight: "15px" }}>{locales[language].SERVICE_PACKAGES} </Typography>
@@ -157,10 +202,11 @@ const SelectServices = ({
                 serviceSelection={serviceSelection}
                 handleServiceGroup={handleServiceGroup}
                 setServiceSelection={setServiceSelection}
-                servicesData={servicesData.services}
                 expanded={expanded}
-                serviceGroupName={servicesData.serviceGroupName}
                 setExpanded={setExpanded}
+                isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                selectedServiceGroupData={selectedServiceGroupData}
+                searchParam={searchParam}
               />
             </Grid>
             <Divider orientation="vertical" flexItem></Divider>
@@ -169,6 +215,8 @@ const SelectServices = ({
               servicePackageSelection={servicePackageSelection}
               handleServicePackage={handleServicePackage}
               handleServiceGroup={handleServiceGroup}
+              isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+              isServiceAvailable={isServiceAvailable}
             />
           </>
         </Grid>
