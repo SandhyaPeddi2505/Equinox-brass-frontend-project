@@ -87,6 +87,7 @@ function ServicesList({
           {(serviceAutoCompleteList || servicesListData)?.map((service, index) =>
             service?.services?.length === 0 ? (
               <ListItem
+                pb={0}
                 sx={
                   ServiceStyles().serviceListItem
                   // newlyAddedServiceId > 0
@@ -118,7 +119,7 @@ function ServicesList({
               </ListItem>
             ) : (
               <ListItem
-                sx={ServiceStyles().serviceListItem}
+                sx={ServiceStyles().serviceListItemCollapse}
                 key={service.serviceName + "_" + service.serviceId}
                 disableGutters
               >

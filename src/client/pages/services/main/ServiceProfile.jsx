@@ -421,8 +421,12 @@ const ServiceProfile = ({
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.instructions}</Typography>
                 </Item>
               </Grid>
-              <Button onClick={handleClose}>Add new sub service</Button>
             </Grid>
+            <Box sx={{ textAlign: "end" }}>
+              <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
+                Add new sub service
+              </Button>
+            </Box>
           </>
         )}
       </form>
