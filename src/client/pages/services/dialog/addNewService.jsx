@@ -28,7 +28,12 @@ const AddNewServiceDialog = ({
   setNewRecordDetails,
   isAddOn,
   setIsAddOn,
-  selectedServiceId
+  selectedServiceId,
+  setSelectedGroupId,
+  setGroupData,
+  setIsLoading,
+  setRefreshServiceGroup,
+  setDataForGroupDetails
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -79,9 +84,15 @@ const AddNewServiceDialog = ({
   }, [selectedComplList.length]);
 
   const serviceGroups = () => {
-    dispatch(getServiceGroups()).then((resp) => {
-      setGroupData(resp?.payload?.data);
-    });
+    setIsLoading(true);
+    dispatch(getServiceGroups())
+      .then((resp) => {
+        setGroupData(resp?.payload?.data);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   };
 
   const {

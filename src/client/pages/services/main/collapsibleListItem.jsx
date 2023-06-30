@@ -17,18 +17,23 @@ import ExpandMore from "@mui/icons-material/ExpandMore";
 import ServiceStyles from "./ServicesStyleConstants";
 export const GetChildren = (props) => {
   const [isOpen, setOpen] = useState(false);
-  const { subServices, service, click, setSelectedService, newlyAddedServiceId, serviceId, selectedService } = props;
+  const {
+    subServices,
+    service,
+    click,
+    setSelectedService,
+    newlyAddedServiceId,
+    serviceId,
+    selectedService,
+    isSelected
+  } = props;
   const handleClick = () => {
     click();
     setOpen(!isOpen);
   };
   return (
     <>
-      <ListItemButton
-        selected={newlyAddedServiceId === serviceId || selectedService?.serviceId === serviceId}
-        sx={ServiceStyles().listItemButtonCollapse}
-        onClick={handleClick}
-      >
+      <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
         {service}
         {isOpen ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
@@ -41,7 +46,7 @@ export const GetChildren = (props) => {
           {subServices?.map((ss) => (
             <ListItemButton
               disableRipple
-              selected={newlyAddedServiceId === ss.serviceId || selectedService?.serviceId === ss.serviceId}
+              selected={selectedService?.serviceId === ss.serviceId ? true : false}
               onClick={() => setSelectedService(ss)}
               sx={ServiceStyles().listItemButtonChildrenCollapse}
             >
@@ -55,7 +60,16 @@ export const GetChildren = (props) => {
 };
 
 const collapsibleListItem = (props) => {
-  const { subServices, service, click, setSelectedService, newlyAddedServiceId, selectedService, serviceId } = props;
+  const {
+    subServices,
+    service,
+    click,
+    setSelectedService,
+    newlyAddedServiceId,
+    selectedService,
+    serviceId,
+    isSelected
+  } = props;
   const [open, setOpen] = useState(false);
   const handleClick = () => {
     click();
@@ -63,11 +77,7 @@ const collapsibleListItem = (props) => {
   };
   return (
     <>
-      <ListItemButton
-        selected={newlyAddedServiceId === serviceId || selectedService?.serviceId === serviceId}
-        sx={ServiceStyles().listItemButtonCollapse}
-        onClick={handleClick}
-      >
+      <ListItemButton selected={isSelected} sx={ServiceStyles().listItemButtonCollapse} onClick={handleClick}>
         {service}
         {open ? <ExpandLess /> : <ExpandMore />}
       </ListItemButton>
@@ -109,7 +119,7 @@ const collapsibleListItem = (props) => {
               {ss.services.length === 0 && (
                 <ListItemButton
                   disableRipple
-                  selected={newlyAddedServiceId === ss.serviceId || selectedService?.serviceId === ss.serviceId}
+                  selected={selectedService?.serviceId === ss.serviceId ? true : false}
                   onClick={() => setSelectedService(ss)}
                   sx={ServiceStyles().listItemButtonCollapseSub}
                 >
@@ -127,6 +137,7 @@ const collapsibleListItem = (props) => {
                   newlyAddedServiceId={newlyAddedServiceId}
                   serviceId={ss.serviceId}
                   selectedService={selectedService}
+                  isSelected={selectedService?.serviceId === ss.serviceId ? true : false}
                 />
               )}
             </>

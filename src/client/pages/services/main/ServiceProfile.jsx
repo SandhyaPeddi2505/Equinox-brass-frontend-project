@@ -29,7 +29,8 @@ const ServiceProfile = ({
   setNewRecordDetails,
   setSelectedGroupId,
   setGroupData,
-  setDataForGroupDetails
+  setDataForGroupDetails,
+  setIsLoading
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -447,6 +448,7 @@ const ServiceProfile = ({
         selectedServiceId={selectedServiceId}
         setSelectedGroupId={setSelectedGroupId}
         setGroupData={setGroupData}
+        setIsLoading={setIsLoading}
         setDataForGroupDetails={setDataForGroupDetails}
       />
     </Box>

@@ -88,17 +88,7 @@ function ServicesList({
             service?.services?.length === 0 ? (
               <ListItem
                 pb={0}
-                sx={
-                  ServiceStyles().serviceListItem
-                  // newlyAddedServiceId > 0
-                  //   ? newlyAddedServiceId === service.serviceId
-                  //     ? ServiceStyles().selectedServiceListItemButton // true
-                  //     : ServiceStyles().serviceListItem// false
-                  //   : selectedService?.serviceId === service.serviceId ||
-                  //     (selectedService?.serviceId === undefined && index === 0)
-                  //   ? ServiceStyles().selectedServiceListItemButton // true
-                  //   : ServiceStyles().serviceListItem// false
-                }
+                sx={ServiceStyles().serviceListItem}
                 key={service.serviceName + "_" + service.serviceId}
                 disableGutters
               >
@@ -141,6 +131,16 @@ function ServicesList({
                   setSelectedService={setSelectedService}
                   newlyAddedServiceId={newlyAddedServiceId}
                   selectedService={selectedService}
+                  isSelected={
+                    newlyAddedServiceId > 0
+                      ? newlyAddedServiceId === service.serviceId
+                        ? true
+                        : false
+                      : selectedService?.serviceId === service.serviceId ||
+                        (selectedService?.serviceId === undefined && index === 0)
+                      ? true
+                      : false
+                  }
                 />
               </ListItem>
             )

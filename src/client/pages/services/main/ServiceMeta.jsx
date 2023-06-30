@@ -21,7 +21,7 @@ import Table from "@pages/services/table";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-
+import { getCachedUser } from "@config/msal-auth";
 const ServiceMeta = ({
   selectedService,
   serviceGroupData,
@@ -38,7 +38,8 @@ const ServiceMeta = ({
   setNewRecordDetails,
   setSelectedGroupId,
   setGroupData,
-  setDataForGroupDetails
+  setDataForGroupDetails,
+  setIsLoading
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -201,59 +202,35 @@ const ServiceMeta = ({
   const handleChangeValue = (e) => {
     const payload = {
       id: serviceDetails.id,
-
       eventGroupId: serviceDetails.eventGroupId,
       parentServiceId: serviceDetails?.parentServiceId,
-
       name: serviceDetails?.name,
-
       duration: serviceDetails?.duration,
-
       description: serviceDetails?.description,
-
       displayName: serviceDetails?.displayName,
-
       orgClientId: serviceDetails?.orgClientId,
-
       isActive: serviceDetails?.isActive,
-
-      createdBy: "Pilates.tuser1est@equinox.com",
-
-      modifiedBy: "Pilates.tuser1est@equinox.com",
-
+      createdBy: serviceDetails?.createdBy,
+      modifiedBy: getCachedUser().username,
       eventServiceType: serviceDetails?.eventServiceType,
-
       remarks: null,
-
       instructions: serviceDetails?.instructions,
-
       eventCategory: null,
-
       eventSubCategory: null,
-
       evetClassification: null,
-
       eventCode: serviceDetails?.eventCode || null,
-
       prepTime: serviceDetails?.prepTime,
-
       cleanupTime: serviceDetails?.cleanupTime,
-
       basePrice: serviceDetails?.basePrice,
-
       minClient: null,
-
       maxClient: null,
       showInMemberApp: e.target.checked,
-
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-
       complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
       .then((resp) => {
-
         dispatch(
           showSnackBar({
             open: true,
@@ -410,6 +387,7 @@ const ServiceMeta = ({
                       setSelectedGroupId={setSelectedGroupId}
                       setGroupData={setGroupData}
                       setDataForGroupDetails={setDataForGroupDetails}
+                      setIsLoading={setIsLoading}
                     />
                   </TabPanel>
                   {locationDetailsData && (

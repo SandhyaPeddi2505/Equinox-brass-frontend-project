@@ -92,320 +92,320 @@ export const getServicesData = createAsyncThunk("getServicesData", (data) => {
 });
 
 export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById", (data) => {
-  // return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
-  //   return response;
-  // });
-  return {
-    status: "Success",
+  return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
+    return response;
+  });
+  // return {
+  //   status: "Success",
 
-    data: {
-      id: 11,
+  //   data: {
+  //     id: 11,
 
-      eventGroupId: 3,
+  //     eventGroupId: 3,
 
-      parentServiceId: 0,
+  //     parentServiceId: 0,
 
-      name: "Waxing",
+  //     name: "Waxing",
 
-      duration: 42,
+  //     duration: 42,
 
-      description: "Waxing desc",
+  //     description: "Waxing desc",
 
-      displayName: "Waxing display",
+  //     displayName: "Waxing display",
 
-      orgClientId: 1,
+  //     orgClientId: 1,
 
-      isActive: true,
+  //     isActive: true,
 
-      createdOn: "2023-06-26T06:09:24.920+00:00",
+  //     createdOn: "2023-06-26T06:09:24.920+00:00",
 
-      modifiedOn: null,
+  //     modifiedOn: null,
 
-      createdBy: "Pilates.tuser1est@equinox.com",
+  //     createdBy: "Pilates.tuser1est@equinox.com",
 
-      modifiedBy: null,
+  //     modifiedBy: null,
 
-      eventServiceType: "REGULAR",
+  //     eventServiceType: "REGULAR",
 
-      remarks: null,
+  //     remarks: null,
 
-      instructions: "spa",
+  //     instructions: "spa",
 
-      eventCategory: null,
+  //     eventCategory: null,
 
-      eventSubCategory: null,
+  //     eventSubCategory: null,
 
-      evetClassification: null,
+  //     evetClassification: null,
 
-      eventCode: null,
+  //     eventCode: null,
 
-      prepTime: 23,
+  //     prepTime: 23,
 
-      cleanupTime: 14,
+  //     cleanupTime: 14,
 
-      basePrice: 3030.0,
+  //     basePrice: 3030.0,
 
-      complimentaryEventTypeId: null,
+  //     complimentaryEventTypeId: null,
 
-      minClient: null,
+  //     minClient: null,
 
-      maxClient: null,
+  //     maxClient: null,
 
-      addOnEventTypeIds: [],
+  //     addOnEventTypeIds: [],
 
-      complementoryEventTypeIds: [],
+  //     complementoryEventTypeIds: [],
 
-      isPricingByLocation: true,
+  //     isPricingByLocation: true,
 
-      subServices: [
-        {
-          id: 15,
+  //     subServices: [
+  //       {
+  //         id: 15,
 
-          eventGroupId: 3,
+  //         eventGroupId: 3,
 
-          parentServiceId: 11,
+  //         parentServiceId: 11,
 
-          name: "chest & back waxing",
+  //         name: "chest & back waxing",
 
-          duration: 42,
+  //         duration: 42,
 
-          description: "Chest & back waxingt",
+  //         description: "Chest & back waxingt",
 
-          displayName: "Chest & back waxing",
+  //         displayName: "Chest & back waxing",
 
-          orgClientId: 1,
+  //         orgClientId: 1,
 
-          isActive: true,
+  //         isActive: true,
 
-          createdOn: "2023-06-26T09:33:12.514+00:00",
+  //         createdOn: "2023-06-26T09:33:12.514+00:00",
 
-          modifiedOn: null,
+  //         modifiedOn: null,
 
-          createdBy: "Pilates.tuser1est@equinox.com",
+  //         createdBy: "Pilates.tuser1est@equinox.com",
 
-          modifiedBy: null,
+  //         modifiedBy: null,
 
-          eventServiceType: "REGULAR",
+  //         eventServiceType: "REGULAR",
 
-          remarks: null,
+  //         remarks: null,
 
-          instructions: "spa",
+  //         instructions: "spa",
 
-          eventCategory: null,
+  //         eventCategory: null,
 
-          eventSubCategory: null,
+  //         eventSubCategory: null,
 
-          evetClassification: null,
+  //         evetClassification: null,
 
-          eventCode: null,
+  //         eventCode: null,
 
-          prepTime: 23,
+  //         prepTime: 23,
 
-          cleanupTime: 14,
+  //         cleanupTime: 14,
 
-          basePrice: 3030.0,
+  //         basePrice: 3030.0,
 
-          complimentaryEventTypeId: null,
+  //         complimentaryEventTypeId: null,
 
-          minClient: null,
+  //         minClient: null,
 
-          maxClient: null,
+  //         maxClient: null,
 
-          addOnEventTypeIds: [],
+  //         addOnEventTypeIds: [],
 
-          complementoryEventTypeIds: [],
+  //         complementoryEventTypeIds: [],
 
-          isPricingByLocation: true,
+  //         isPricingByLocation: true,
 
-          subSubServices: []
-        },
+  //         subSubServices: []
+  //       },
 
-        {
-          id: 12,
+  //       {
+  //         id: 12,
 
-          eventGroupId: 3,
+  //         eventGroupId: 3,
 
-          parentServiceId: 11,
+  //         parentServiceId: 11,
 
-          name: "neck & face waxing",
+  //         name: "neck & face waxing",
 
-          duration: 42,
+  //         duration: 42,
 
-          description: "Neck and Face waxing desc",
+  //         description: "Neck and Face waxing desc",
 
-          displayName: "Neck and Face waxing display",
+  //         displayName: "Neck and Face waxing display",
 
-          orgClientId: 1,
+  //         orgClientId: 1,
 
-          isActive: true,
+  //         isActive: true,
 
-          createdOn: "2023-06-26T06:10:46.224+00:00",
+  //         createdOn: "2023-06-26T06:10:46.224+00:00",
 
-          modifiedOn: null,
+  //         modifiedOn: null,
 
-          createdBy: "Pilates.tuser1est@equinox.com",
+  //         createdBy: "Pilates.tuser1est@equinox.com",
 
-          modifiedBy: null,
+  //         modifiedBy: null,
 
-          eventServiceType: "REGULAR",
+  //         eventServiceType: "REGULAR",
 
-          remarks: null,
+  //         remarks: null,
 
-          instructions: "spa",
+  //         instructions: "spa",
 
-          eventCategory: null,
+  //         eventCategory: null,
 
-          eventSubCategory: null,
+  //         eventSubCategory: null,
 
-          evetClassification: null,
+  //         evetClassification: null,
 
-          eventCode: null,
+  //         eventCode: null,
 
-          prepTime: 23,
+  //         prepTime: 23,
 
-          cleanupTime: 14,
+  //         cleanupTime: 14,
 
-          basePrice: 3030.0,
+  //         basePrice: 3030.0,
 
-          complimentaryEventTypeId: null,
+  //         complimentaryEventTypeId: null,
 
-          minClient: null,
+  //         minClient: null,
 
-          maxClient: null,
+  //         maxClient: null,
 
-          addOnEventTypeIds: [],
+  //         addOnEventTypeIds: [],
 
-          complementoryEventTypeIds: [],
+  //         complementoryEventTypeIds: [],
 
-          isPricingByLocation: true,
+  //         isPricingByLocation: true,
 
-          subSubServices: [
-            {
-              id: 13,
+  //         subSubServices: [
+  //           {
+  //             id: 13,
 
-              eventGroupId: 3,
+  //             eventGroupId: 3,
 
-              parentServiceId: 12,
+  //             parentServiceId: 12,
 
-              name: "eye brow shaping",
+  //             name: "eye brow shaping",
 
-              duration: 42,
+  //             duration: 42,
 
-              description: "Eye brow shaping desc",
+  //             description: "Eye brow shaping desc",
 
-              displayName: "Eye brow shaping display",
+  //             displayName: "Eye brow shaping display",
 
-              orgClientId: 1,
+  //             orgClientId: 1,
 
-              isActive: true,
+  //             isActive: true,
 
-              createdOn: "2023-06-26T06:14:38.892+00:00",
+  //             createdOn: "2023-06-26T06:14:38.892+00:00",
 
-              modifiedOn: null,
+  //             modifiedOn: null,
 
-              createdBy: "Pilates.tuser1est@equinox.com",
+  //             createdBy: "Pilates.tuser1est@equinox.com",
 
-              modifiedBy: null,
+  //             modifiedBy: null,
 
-              eventServiceType: "REGULAR",
+  //             eventServiceType: "REGULAR",
 
-              remarks: null,
+  //             remarks: null,
 
-              instructions: "spa",
+  //             instructions: "spa",
 
-              eventCategory: null,
+  //             eventCategory: null,
 
-              eventSubCategory: null,
+  //             eventSubCategory: null,
 
-              evetClassification: null,
+  //             evetClassification: null,
 
-              eventCode: null,
+  //             eventCode: null,
 
-              prepTime: 23,
+  //             prepTime: 23,
 
-              cleanupTime: 14,
+  //             cleanupTime: 14,
 
-              basePrice: 3030.0,
+  //             basePrice: 3030.0,
 
-              complimentaryEventTypeId: null,
+  //             complimentaryEventTypeId: null,
 
-              minClient: null,
+  //             minClient: null,
 
-              maxClient: null,
+  //             maxClient: null,
 
-              addOnEventTypeIds: [],
+  //             addOnEventTypeIds: [],
 
-              complementoryEventTypeIds: [],
+  //             complementoryEventTypeIds: [],
 
-              isPricingByLocation: true
-            },
+  //             isPricingByLocation: true
+  //           },
 
-            {
-              id: 14,
+  //           {
+  //             id: 14,
 
-              eventGroupId: 3,
+  //             eventGroupId: 3,
 
-              parentServiceId: 12,
+  //             parentServiceId: 12,
 
-              name: "facial hair removal treatment",
+  //             name: "facial hair removal treatment",
 
-              duration: 42,
+  //             duration: 42,
 
-              description: "Facial hair Removal Treatment",
+  //             description: "Facial hair Removal Treatment",
 
-              displayName: "Facial hair Removal Treatment",
+  //             displayName: "Facial hair Removal Treatment",
 
-              orgClientId: 1,
+  //             orgClientId: 1,
 
-              isActive: true,
+  //             isActive: true,
 
-              createdOn: "2023-06-26T08:58:31.392+00:00",
+  //             createdOn: "2023-06-26T08:58:31.392+00:00",
 
-              modifiedOn: null,
+  //             modifiedOn: null,
 
-              createdBy: "Pilates.tuser1est@equinox.com",
+  //             createdBy: "Pilates.tuser1est@equinox.com",
 
-              modifiedBy: null,
+  //             modifiedBy: null,
 
-              eventServiceType: "REGULAR",
+  //             eventServiceType: "REGULAR",
 
-              remarks: null,
+  //             remarks: null,
 
-              instructions: "spa",
+  //             instructions: "spa",
 
-              eventCategory: null,
+  //             eventCategory: null,
 
-              eventSubCategory: null,
+  //             eventSubCategory: null,
 
-              evetClassification: null,
+  //             evetClassification: null,
 
-              eventCode: null,
+  //             eventCode: null,
 
-              prepTime: 23,
+  //             prepTime: 23,
 
-              cleanupTime: 14,
+  //             cleanupTime: 14,
 
-              basePrice: 3030.0,
+  //             basePrice: 3030.0,
 
-              complimentaryEventTypeId: null,
+  //             complimentaryEventTypeId: null,
 
-              minClient: null,
+  //             minClient: null,
 
-              maxClient: null,
+  //             maxClient: null,
 
-              addOnEventTypeIds: [],
+  //             addOnEventTypeIds: [],
 
-              complementoryEventTypeIds: [],
+  //             complementoryEventTypeIds: [],
 
-              isPricingByLocation: true
-            }
-          ]
-        }
-      ]
-    },
+  //             isPricingByLocation: true
+  //           }
+  //         ]
+  //       }
+  //     ]
+  //   },
 
-    count: 1
-  };
+  //   count: 1
+  // };
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {
