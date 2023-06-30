@@ -40,6 +40,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [bookingSummaryData, setBookingSummaryData] = useState();
 
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
   const {
     register,
     handleSubmit,
@@ -97,7 +99,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     setBookingSummaryData({
       location: selectedStates?.location,
       customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
-      services: services
+      services: services,
+      appointmentDate: selectedDate
     });
     setIsShowBookingSummary(true);
   };
@@ -205,6 +208,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           setAllTabsPayload={setAllTabsPayload}
           setSelectedSlots={setSelectedSlots}
           selectedSlots={selectedSlots}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
         />
       )
     }
@@ -249,10 +254,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           fullWidth
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
-          customerId={customerId}
-          customers={customers}
-          selectedStates={selectedStates}
-          serviceSelectionGrouped={serviceSelectionGrouped}
           allTabsPayload={allTabsPayload}
           bookingSummaryData={bookingSummaryData}
           handleServiceAddMore={handleServiceAddMore}

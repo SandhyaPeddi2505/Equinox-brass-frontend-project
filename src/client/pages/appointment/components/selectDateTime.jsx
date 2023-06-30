@@ -22,7 +22,9 @@ const SelectDateTime = ({
   setAllTabsPayload,
   allTabsPayload,
   selectedSlots,
-  setSelectedSlots
+  setSelectedSlots,
+  selectedDate,
+  setSelectedDate
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -30,7 +32,6 @@ const SelectDateTime = ({
   const [isLoading, setIsLoading] = useState(false);
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(new Date());
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
 
   //for default selection of tabs while naviagting
