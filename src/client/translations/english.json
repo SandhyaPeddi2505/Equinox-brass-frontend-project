@@ -366,5 +366,9 @@
   "SEARCH_CUSTOMER_HEADER": "Search Customer",
   "SELECT_SERVICES": "Select Services",
   "SELECT_PRACTITIONER": "Select Practitioner",
-  "SELECT_DATE_TIME": "Select Date & Time"
+  "SELECT_DATE_TIME": "Select Date & Time",
+  "ADD_MORE":"Add More",
+  "SUB_TOTAL":"Sub Total",
+  "RECURRING_EVENT":"Recurring event"
+
 }

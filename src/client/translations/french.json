@@ -348,5 +348,8 @@
   "SEARCH_CUSTOMER_HEADER": "Rechercher un client",
   "SELECT_SERVICES": "Sélectionnez Services",
   "SELECT_PRACTITIONER": "Sélectionner un praticien",
-  "SELECT_DATE_TIME": "Sélectionnez la date et l’heure"
+  "SELECT_DATE_TIME": "Sélectionnez la date et l’heure",
+  "ADD_MORE":"Ajouter plus",
+  "SUB_TOTAL":"Sous-total",
+  "RECURRING_EVENT":"Événement récurrent"
 }

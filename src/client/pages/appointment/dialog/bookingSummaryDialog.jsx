@@ -21,13 +21,23 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { Link } from "react-router-dom";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
-import React from "react";
+import React, { useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { useState } from "react";
+import { getTotal } from "@utils/appointment";
+import { getDateTime } from "@utils/date";
+import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 
-const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedStates, serviceSelectionGrouped }) => {
+const BookingSummaryDialog = ({
+  open,
+  onClose,
+  customerId,
+  bookingSummaryData,
+  handleServiceAddMore,
+  handleRemoveService,
+  serviceSelection
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(false);
@@ -46,50 +56,7 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <Grid item lg={3} md={3} spacing={4}>
-                <Box sx={AppointmentStyles().profileSummaryBox}>
-                  <Box sx={{ display: "flex", marginBottom: "24px" }}>
-                    <Avatar />
-                    <Box sx={{ marginLeft: "12px" }}>
-                      <Typography sx={AppointmentStyles().profileName}>Allean Brewer</Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId}</Typography>
-                    </Box>
-                  </Box>
-                  <Divider sx={{ marginBottom: "28px" }} />
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Date</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Recurring event</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Every Monday & Friday</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Time</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>10:00 AM - 11:00 AM</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>Dallas Market Place</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>Alley , Jane</Typography>
-                  </Box>
-                  <Box sx={{ marginBottom: "28px" }}>
-                    <Typography sx={AppointmentStyles().summarySubTitle}>Services</Typography>
-                    <Box sx={{ display: "flex", gap: "6px" }}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>Alley</Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>The ultimate</Typography>
-                    </Box>
-                    <Box sx={{ display: "flex", gap: "6px" }}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>Kristen</Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>Body Scrub</Typography>
-                    </Box>
-                  </Box>
-                </Box>
-              </Grid>
+              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
 
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -124,31 +91,34 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
                           }}
                         >
                           <Box sx={AppointmentStyles().microdermabrasionBox}>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().descriptionTitle}>Microdermabrasion Face</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$200.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box>
-
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().addOnOxygen}>ADD ON Oxygen Therapy</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$100.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                              <Typography sx={AppointmentStyles().descriptionTitle}>Microdermabrasion Face</Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>$170.00</Typography>
-                                <Close sx={AppointmentStyles().rateCloseButton} />
-                              </Box>
-                            </Box>
+                            {serviceSelection?.length
+                              ? serviceSelection.map((item, index) => {
+                                  if (index < 3) {
+                                    return (
+                                      <Box
+                                        sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                                        key={item.serviceId}
+                                      >
+                                        <Typography sx={AppointmentStyles().descriptionTitle}>
+                                          {item.serviceName}
+                                        </Typography>
+                                        <Box sx={{ display: "flex", gap: 1 }}>
+                                          <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                            ${item.basePrice}
+                                          </Typography>
+                                          <Close
+                                            sx={AppointmentStyles().rateCloseButton}
+                                            onClick={() => handleRemoveService(item)}
+                                          />
+                                        </Box>
+                                      </Box>
+                                    );
+                                  }
+                                })
+                              : ""}
                           </Box>
-                          <Box sx={AppointmentStyles().addMoreLink}>
-                            <Link>Add More</Link>
+                          <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
+                            <Link>{locales[language].ADD_MORE}</Link>
                           </Box>
                         </Box>
                         <Box sx={{ borderBottom: "1px solid rgba(0, 0, 0, 0.12)", padding: 2 }}>
@@ -233,12 +203,12 @@ const BookingSummaryDialog = ({ open, onClose, customerId, customers, selectedSt
                           }}
                         >
                           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-                            <Typography>Sub total</Typography>
+                            <Typography>{locales[language].SUB_TOTAL}</Typography>
 
-                            <Typography>$1275.00</Typography>
+                            <Typography>${getTotal(serviceSelection) || 0}</Typography>
                           </Box>
                           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                            <Typography>Tax</Typography>
+                            <Typography>{locales[language].TAX}</Typography>
                             <Typography>$25.00</Typography>
                           </Box>
                         </Box>

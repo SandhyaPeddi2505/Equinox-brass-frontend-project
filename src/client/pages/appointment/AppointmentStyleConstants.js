@@ -178,7 +178,7 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main };
+  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main, cursor: "pointer" };
   const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
   const descriptionLabel = {
     fontWeight: "600",

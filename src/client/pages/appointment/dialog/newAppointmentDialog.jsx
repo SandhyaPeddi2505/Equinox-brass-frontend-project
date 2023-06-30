@@ -38,6 +38,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [practitionerDetails, setPractitionerDetails] = useState([]);
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [selectedSlots, setSelectedSlots] = useState([]);
+  const [bookingSummaryData, setBookingSummaryData] = useState();
+
+  const [selectedDate, setSelectedDate] = useState(new Date());
 
   const {
     register,
@@ -85,6 +88,20 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
+    const services = [];
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          services.push(item);
+        });
+      }
+    });
+    setBookingSummaryData({
+      location: selectedStates?.location,
+      customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
+      services: services,
+      appointmentDate: selectedDate
+    });
     setIsShowBookingSummary(true);
   };
 
@@ -191,6 +208,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           setAllTabsPayload={setAllTabsPayload}
           setSelectedSlots={setSelectedSlots}
           selectedSlots={selectedSlots}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
         />
       )
     }
@@ -211,6 +230,21 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
+  const handleServiceAddMore = () => {
+    setCurrentStep(2);
+    setIsShowBookingSummary(false);
+  };
+
+  const handleRemoveService = (service) => {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+      if (serviceSelection?.length === 1) {
+        setServiceSelectionGrouped([]);
+      }
+      setServiceSelection((prevSelectedNodes) =>
+        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
+      );
+    }
+  };
   return (
     <>
       {isShowBookingSummary ? (
@@ -224,6 +258,11 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           customers={customers}
           selectedStates={selectedStates}
           serviceSelectionGrouped={serviceSelectionGrouped}
+          allTabsPayload={allTabsPayload}
+          bookingSummaryData={bookingSummaryData}
+          handleServiceAddMore={handleServiceAddMore}
+          serviceSelection={serviceSelection}
+          handleRemoveService={handleRemoveService}
         />
       ) : (
         <Dialog
