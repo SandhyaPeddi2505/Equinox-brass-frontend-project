@@ -38,6 +38,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [practitionerDetails, setPractitionerDetails] = useState([]);
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [selectedSlots, setSelectedSlots] = useState([]);
+  const [bookingSummaryData, setBookingSummaryData] = useState();
 
   const {
     register,
@@ -85,7 +86,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
-    console.log(data);
+    setBookingSummaryData({
+      location: selectedStates,
+      customerDetails:
+        selectUserApproach === "NEW" ? data : customers?.length && customers.find((e) => e.id === customerId),
+      services: allTabsPayload
+    });
     setIsShowBookingSummary(true);
   };
 
@@ -226,6 +232,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           selectedStates={selectedStates}
           serviceSelectionGrouped={serviceSelectionGrouped}
           allTabsPayload={allTabsPayload}
+          bookingSummaryData={bookingSummaryData}
         />
       ) : (
         <Dialog

@@ -33,7 +33,8 @@ const BookingSummaryDialog = ({
   customers,
   selectedStates,
   serviceSelectionGrouped,
-  allTabsPayload
+  allTabsPayload,
+  bookingSummaryData
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -45,14 +46,14 @@ const BookingSummaryDialog = ({
   // console.log(allTabsPayload, "allTabsPayload");
   useEffect(() => {
     allTabsPayload.map((group) => {
-      console.log(group)
+      console.log(group);
       if (group.services) {
         setServices(group.services);
       }
     });
   }, []);
 
-  // console.log(services);
+  console.log(bookingSummaryData);
   return (
     <>
       <Dialog
