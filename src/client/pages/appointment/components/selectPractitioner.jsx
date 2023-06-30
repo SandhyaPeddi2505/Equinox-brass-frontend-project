@@ -106,6 +106,7 @@ const SelectPractitioner = ({
             serviceId: serviceGrp.services[0].serviceId,
             groupId: serviceGrp.serviceGroupId
           });
+          setServiceId(serviceGrp.services[0].serviceId);
         }
       }
     }
@@ -158,6 +159,7 @@ const SelectPractitioner = ({
               setServiceSelectionGrouped={setServiceSelectionGrouped}
               practitionerData={practitioner}
               serviceId={serviceId}
+              setServiceId={setServiceId}
               practitionerDetails={practitionerDetails}
               setPractitionerDetails={setPractitionerDetails}
               selectedCriteria={selectedCriteria}

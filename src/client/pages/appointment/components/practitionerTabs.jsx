@@ -73,7 +73,6 @@ function PractitionerGroupTabs({
               practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
               unSelectedIds: practitionerData.filter((e) => {
                 if (pId != e.id) {
-                  console.log(pId, e.id);
                   return e.id;
                 }
               })
@@ -121,6 +120,13 @@ function PractitionerGroupTabs({
       }
     });
   };
+
+  useEffect(() => {
+    if (serviceSelectionGrouped) {
+      getPractitionerIdToMatch(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
+
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
   const getRadioOptions = (data, label, field) => {
     return (
