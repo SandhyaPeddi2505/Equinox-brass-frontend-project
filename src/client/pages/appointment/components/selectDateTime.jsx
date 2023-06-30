@@ -16,7 +16,14 @@ import { getDateISO } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 
-const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSelectionGrouped }) => {
+const SelectDateTime = ({
+  selectedStates,
+  serviceSelectionGrouped,
+  setAllTabsPayload,
+  allTabsPayload,
+  selectedSlots,
+  setSelectedSlots
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -24,9 +31,7 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSel
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const [selectedSlots, setSelectedSlots] = useState({});
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-  const employeeId = 1;
 
   //for default selection of tabs while naviagting
   useEffect(() => {
@@ -54,7 +59,9 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSel
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
             if (service?.serviceId === selectedCriteria.serviceId) {
-              apiPayload.selectedIds.push(service.practitioner?.id);
+              if (service.practitioner?.id) {
+                apiPayload.selectedIds.push(service.practitioner.id);
+              }
               apiPayload.unSelectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
@@ -82,7 +89,9 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSel
   };
 
   useEffect(() => {
-    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+    if (Object.keys(availabilitiesPayload)?.length) {
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+    }
   }, [availabilitiesPayload, selectedDate]);
 
   const getGroupData = (groupId, serviceId) => {
@@ -90,13 +99,13 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSel
   };
   const handleAppointmentDate = (value) => {
     setSelectedDate(new Date(value));
-    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: new Date(value) });
+    setSelectedSlots([]);
   };
   const handleDateChange = (isIncrement) => {
     const date = new Date(selectedDate);
     date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
     setSelectedDate(date);
-    fetchAvailabilities({ ...availabilitiesPayload, selectedDate: date });
+    setSelectedSlots([]);
   };
 
   return (
@@ -130,24 +139,27 @@ const SelectDateTime = ({ selectedStates, serviceSelectionGrouped, setServiceSel
                 }
               ></Chip>
             </Divider>
-            <AvailabilityTabs
-              serviceSelectionGroupedList={serviceSelectionGrouped}
-              selectedCriteria={selectedCriteria}
-              getGroupData={getGroupData}
-              isLoading={isLoading}
-            />
-            {isLoading ? (
-              <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
-            ) : (
-              <AvailabilityTimeSlots
-                employeeId={employeeId}
-                availabilities={availabilities}
-                selectedDate={selectedDate}
-                selectedSlots={selectedSlots}
-                setSelectedSlots={setSelectedSlots}
-                setServiceSelectionGrouped={setServiceSelectionGrouped}
+            <div style={{ marginTop: "20px" }}>
+              <AvailabilityTabs
+                serviceSelectionGroupedList={serviceSelectionGrouped}
+                selectedCriteria={selectedCriteria}
+                getGroupData={getGroupData}
+                isLoading={isLoading}
               />
-            )}
+              {isLoading ? (
+                <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+              ) : (
+                <AvailabilityTimeSlots
+                  availabilities={availabilities}
+                  selectedDate={selectedDate}
+                  selectedSlots={selectedSlots}
+                  selectedCriteria={selectedCriteria}
+                  setSelectedSlots={setSelectedSlots}
+                  setAllTabsPayload={setAllTabsPayload}
+                  allTabsPayload={allTabsPayload}
+                />
+              )}
+            </div>
           </Grid>
           <Grid item lg={4}>
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>

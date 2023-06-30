@@ -77,10 +77,7 @@ function PractitionerGroupTabs({
               any: value,
               practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
               unSelectedIds: practitionerData.filter((e) => {
-                if (pId != e.id) {
-                  console.log(pId, e.id);
-                  return e.id;
-                }
+                return pId != e.id;
               })
             };
           }

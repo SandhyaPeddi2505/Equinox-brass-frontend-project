@@ -36,6 +36,9 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [selectedGender, setSelectedGender] = useState({});
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
+  const [allTabsPayload, setAllTabsPayload] = useState({});
+  const [selectedSlots, setSelectedSlots] = useState([]);
+
   const {
     register,
     handleSubmit,
@@ -66,6 +69,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       customerName: ""
     }
   });
+
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      setAllTabsPayload(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
 
   useEffect(() => {
     clearErrors();
@@ -177,9 +186,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       caption: "Select Date & Time",
       renderComponent: (
         <SelectDateTime
+          allTabsPayload={allTabsPayload}
           selectedStates={selectedStates}
           serviceSelectionGrouped={serviceSelectionGrouped}
-          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          setAllTabsPayload={setAllTabsPayload}
+          setSelectedSlots={setSelectedSlots}
+          selectedSlots={selectedSlots}
         />
       )
     }
@@ -200,7 +212,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const onSubmitCallBack = (proceed) => {
     validateFields(proceed);
   };
-  console.log({ serviceSelectionGrouped, selectedStates });
   return (
     <>
       {isShowBookingSummary ? (
@@ -235,7 +246,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               setCurrentStepInParent={setCurrentStep}
               handleStepOneBackButton={handleStepOneBackButton}
               hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
-              submitButtonText={locales[language].SELECT}
+              submitButtonText={locales[language].CREATE_APPOINTMENT}
             />
           </form>
         </Dialog>

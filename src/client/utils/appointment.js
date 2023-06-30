@@ -74,3 +74,24 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
     return index === firstIndex;
   });
 }
+export const getSelectedKeyValue = (data, employeeId, serviceId) => {
+  let value = "";
+  if (data?.length) {
+    data.forEach((element) => {
+      element.services.forEach((item) => {
+        if (employeeId) {
+          if (item.practitioner?.id === employeeId) {
+            value = item.serviceId;
+            return "";
+          }
+        } else if (serviceId) {
+          if (item.serviceId === serviceId) {
+            value = item.practitioner;
+            return "";
+          }
+        }
+      });
+    });
+  }
+  return value;
+};
