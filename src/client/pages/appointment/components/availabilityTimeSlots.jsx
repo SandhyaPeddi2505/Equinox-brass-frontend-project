@@ -3,8 +3,8 @@ import { Button, Divider, Grid, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 
 function AvailabilityTimeSlots({

@@ -25,7 +25,6 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>Date</Typography>
             <Typography sx={AppointmentStyles().summaryDataLabel}>
-              {/* {bookingSummaryData?.appointmentDate.toString()} */}
               {getDateTime(bookingSummaryData?.appointmentDate, false)}
             </Typography>
           </Box>

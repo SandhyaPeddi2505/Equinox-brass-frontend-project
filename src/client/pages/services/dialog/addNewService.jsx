@@ -28,8 +28,12 @@ const AddNewServiceDialog = ({
   setNewRecordDetails,
   isAddOn,
   setIsAddOn,
+  selectedServiceId,
+  setSelectedGroupId,
   setGroupData,
-  setSelectedGroupId
+  setIsLoading,
+  setRefreshServiceGroup,
+  setDataForGroupDetails
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -80,9 +84,21 @@ const AddNewServiceDialog = ({
   }, [selectedComplList.length]);
 
   const serviceGroups = () => {
-    dispatch(getServiceGroups()).then((resp) => {
-      setGroupData(resp?.payload?.data);
-    });
+    dispatch(getServiceGroups())
+      .then((resp) => {
+        setGroupData(resp?.payload?.data);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
   };
 
   const {
@@ -125,6 +141,7 @@ const AddNewServiceDialog = ({
     const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
+      parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
       duration: data?.duration || 0,
       description: data?.description || "",
@@ -162,8 +179,10 @@ const AddNewServiceDialog = ({
     }
 
     setLoading(true);
+    setIsLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
+
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);

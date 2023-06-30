@@ -108,6 +108,7 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
   return apiCall({ url: SERVICEGROUP.getServiceGroup(data), method: "GET", data }).then((response) => {
     return response;
   });
+
 });
 
 export const createServiceGroup = createAsyncThunk("createServiceGroup", (data) => {

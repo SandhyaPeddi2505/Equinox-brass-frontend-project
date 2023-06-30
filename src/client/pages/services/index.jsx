@@ -203,7 +203,6 @@ const Services = (props) => {
       setStatusDel(false);
     }
   }, [statusDel]);
-
   return (
     <>
       {!isLoading ? (
@@ -239,6 +238,17 @@ const Services = (props) => {
                 selectedGroupName={selectedGroupName}
                 setSelectedServiceData={setSelectedServiceData}
                 setstatus={setStatusDel}
+                isAddOn={isAddOn}
+                setIsAddOn={setIsAddOn}
+                serviceGroup={serviceGroup?.data}
+                setRefreshParent={setRefreshParent}
+                setNewlyAddedServiceId={setNewlyAddedServiceId}
+                setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+                setNewRecordDetails={setNewRecordDetails}
+                setSelectedGroupId={setSelectedGroupId}
+                setGroupData={setGroupData}
+                setDataForGroupDetails={setDataForGroupDetails}
+                setIsLoading={setIsLoading}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -259,6 +269,8 @@ const Services = (props) => {
         setIsAddOn={setIsAddOn}
         setGroupData={setGroupData}
         setSelectedGroupId={setSelectedGroupId}
+        setDataForGroupDetails={setDataForGroupDetails}
+        setIsLoading={setIsAddOn}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

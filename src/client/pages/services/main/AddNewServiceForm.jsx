@@ -18,7 +18,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
   const handleChange = (event) => {
     setGroupId(event.target.value);
   };
-
   return (
     <>
       <Box>
