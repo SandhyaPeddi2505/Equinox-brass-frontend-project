@@ -18,7 +18,7 @@ import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import { isEmpty } from "lodash";
-import ServiceStyles from "../../services/ServicesStyleConstants";
+import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
 function PractitionerGroupTabs({
   searchParam,
