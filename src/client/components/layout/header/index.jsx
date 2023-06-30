@@ -138,7 +138,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   height: "18px",
                   width: "14px",
                   marginRight: "8px",
-                  // marginRight: { sm: "0px", md: "8px", lg: "8px" },
                   verticalAlign: "middle"
                 }}
               />
@@ -146,7 +145,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{
                   color: (theme) => theme.palette.secondary.main,
                   fontWeight: "400",
-                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
                 }}
                 component={"span"}
               >
@@ -186,7 +185,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 sx={{
                   color: (theme) => theme.palette.secondary.main,
                   fontWeight: "400",
-                  fontSize: { sm: "6px", md: "12px", lg: "15px" }
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
                 }}
                 component={"span"}
               >
@@ -291,7 +290,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                           headerBtnAttr.menuItemClick(option);
                         }}
                       >
-                        <img src={IconURL} aalt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
                         {option.label}
                       </MenuItem>
                     );
