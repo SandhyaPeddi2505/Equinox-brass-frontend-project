@@ -61,7 +61,9 @@ const BookingSummaryDialog = ({
                   <Box sx={{ display: "flex", marginBottom: "24px" }}>
                     <Avatar />
                     <Box sx={{ marginLeft: "12px" }}>
-                      <Typography sx={AppointmentStyles().profileName}>Allean Brewer</Typography>
+                      <Typography sx={AppointmentStyles().profileName}>
+                        {bookingSummaryData?.customerDetails?.firstName}
+                      </Typography>
                       <Typography sx={AppointmentStyles().summarySubTitle}> Member ID -{customerId || ""}</Typography>
                     </Box>
                   </Box>
@@ -77,26 +79,56 @@ const BookingSummaryDialog = ({
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Time</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}>10:00 AM - 11:00 AM</Typography>
+                    {bookingSummaryData &&
+                      bookingSummaryData.services?.map((group) => {
+                        if (group.services) {
+                          group.services.map((item, key) => {
+                            console.log(item, "Time");
+                            return (
+                              <Typography key={key} sx={AppointmentStyles().summaryDataLabel}>
+                                {item?.timeSlots?.start} - {item?.timeSlots?.end}
+                              </Typography>
+                            );
+                          });
+                        }
+                      })}
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Location</Typography>
-                    <Typography sx={AppointmentStyles().summaryDataLabel}></Typography>
+                    <Typography sx={AppointmentStyles().summaryDataLabel}>
+                      {bookingSummaryData.location?.name
+                        ? bookingSummaryData?.location.name
+                        : bookingSummaryData?.location.locationName}
+                    </Typography>
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Practitioner</Typography>
-                    {/* {allTabsPayload &&
-                      allTabsPayload?.map((group) => {
-                        console.log(group);
-                        if (group) {
-                          <Typography sx={AppointmentStyles().summaryDataLabel}>
-                            {group?.practitioner?.name}
-                          </Typography>;
+                    {bookingSummaryData &&
+                      bookingSummaryData.services?.map((group) => {
+                        if (group.services) {
+                          group.services.map((item) => {
+                            <Typography sx={AppointmentStyles().summaryDataLabel} key={item.id}>
+                              {group?.practitioner?.name}
+                            </Typography>;
+                          });
                         }
-                      })} */}
+                      })}
                   </Box>
                   <Box sx={{ marginBottom: "28px" }}>
                     <Typography sx={AppointmentStyles().summarySubTitle}>Services</Typography>
+                    {/* {bookingSummaryData &&
+                      bookingSummaryData.services?.map((group) => {
+                        if (group.services) {
+                          group.services.map((item, key) => {
+
+                            <>
+                             <Typography sx={AppointmentStyles().summarySubTitle}>Alley</Typography>
+                              <Typography sx={AppointmentStyles().summaryDataLabel}>The ultimate</Typography>
+                            </>
+
+                          });
+                        }
+                      })} */}
                     <Box sx={{ display: "flex", gap: "6px" }}>
                       <Typography sx={AppointmentStyles().summarySubTitle}>Alley</Typography>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>The ultimate</Typography>
