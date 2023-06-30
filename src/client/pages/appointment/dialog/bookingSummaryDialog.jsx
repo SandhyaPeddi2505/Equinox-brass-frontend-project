@@ -25,6 +25,7 @@ import React, { useState, useEffect } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { getTotal } from "@utils/appointment";
 
 const BookingSummaryDialog = ({
   open,
@@ -32,7 +33,8 @@ const BookingSummaryDialog = ({
   customerId,
   bookingSummaryData,
   handleServiceAddMore,
-  handleRemoveService
+  handleRemoveService,
+  serviceSelection
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -140,8 +142,8 @@ const BookingSummaryDialog = ({
                           }}
                         >
                           <Box sx={AppointmentStyles().microdermabrasionBox}>
-                            {bookingSummaryData?.services?.length
-                              ? bookingSummaryData.services.map((item, index) => {
+                            {serviceSelection?.length
+                              ? serviceSelection.map((item, index) => {
                                   if (index < 3) {
                                     return (
                                       <Box
@@ -262,7 +264,7 @@ const BookingSummaryDialog = ({
                           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
                             <Typography>Sub total</Typography>
 
-                            <Typography>$1275.00</Typography>
+                            <Typography>${getTotal(serviceSelection) || 0}</Typography>
                           </Box>
                           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                             <Typography>Tax</Typography>

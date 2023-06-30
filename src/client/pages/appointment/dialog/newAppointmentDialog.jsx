@@ -86,7 +86,14 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   }, [customerId]);
 
   const onSubmit = (data) => {
-    const services = allTabsPayload.map((item) => item.services);
+    const services = [];
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          services.push(item);
+        });
+      }
+    });
     setBookingSummaryData({
       location: selectedStates?.location,
       customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
@@ -222,6 +229,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     setCurrentStep(2);
     setIsShowBookingSummary(false);
   };
+
   const handleRemoveService = (service) => {
     if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
       if (serviceSelection?.length === 1) {
@@ -248,6 +256,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           allTabsPayload={allTabsPayload}
           bookingSummaryData={bookingSummaryData}
           handleServiceAddMore={handleServiceAddMore}
+          serviceSelection={serviceSelection}
           handleRemoveService={handleRemoveService}
         />
       ) : (
