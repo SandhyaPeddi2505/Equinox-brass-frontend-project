@@ -340,5 +340,9 @@
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
   "NOTE_TYPE": "Type de note",
   "NOCOUSTOMER": "Aucun client correspondant trouvé",
-  "CREATE_APPOINTMENT": "Créer un rendez-vous"
+  "CREATE_APPOINTMENT": "Créer un rendez-vous",
+  "SEARCH_CUSTOMER_HEADER": "Rechercher un client",
+  "SELECT_SERVICES": "Sélectionnez Services",
+  "SELECT_PRACTITIONER": "Sélectionner un praticien",
+  "SELECT_DATE_TIME": "Sélectionnez la date et l’heure"
 }
