@@ -59,7 +59,6 @@ const PractitionerServices = (props) => {
     dispatch(updateServices(finalPayload))
       .unwrap()
       .then((response) => {
-        console.log("then");
         getTechniciansData(true);
         setIsLoading(false);
         dispatch(

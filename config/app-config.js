@@ -363,5 +363,13 @@ module.exports = {
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
     NO_SHOW: "No Show"
+  },
+  USER_APPROACH: {
+    NEW: "NEW",
+    EXISTING: "EXISTING"
+  },
+  GRATUITY: {
+    CASH: "CASH",
+    CUSTOM: ""
   }
 };

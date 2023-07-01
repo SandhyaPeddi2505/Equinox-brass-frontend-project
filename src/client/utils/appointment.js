@@ -24,10 +24,10 @@ export const bfsSearch = (graph, targetId) => {
 // Get all father IDs from specific node
 export const getAllFathers = (id, data, list = []) => {
   const node = bfsSearch(data, id);
-  if (node.parent) {
-    list.push(node.parent);
+  if (node.parentServiceId) {
+    list.push(node.parentServiceId);
 
-    return getAllFathers(node.parent, data, list);
+    return getAllFathers(node.parentServiceId, data, list);
   }
 
   return list;
@@ -45,10 +45,7 @@ export const findServiceElementId = (value, data, list = []) => {
   }
   return list;
 };
-// Get IDs of all children from specific node
-export const getAllChild = (id, data) => {
-  return getAllIds(bfsSearch(data, id));
-};
+
 export const renderSlot = (slot) => {
   if (slot) {
     const hour = Number(slot.substring(0, 2));
@@ -76,4 +73,34 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
     // Return true if the current index is the same as the first index
     return index === firstIndex;
   });
+}
+export const getSelectedKeyValue = (data, employeeId, serviceId) => {
+  let value = "";
+  if (data?.length) {
+    data.forEach((element) => {
+      element.services.forEach((item) => {
+        if (employeeId) {
+          if (item.practitioner?.id === employeeId) {
+            value = item.serviceId;
+            return "";
+          }
+        } else if (serviceId) {
+          if (item.serviceId === serviceId) {
+            value = item.practitioner;
+            return "";
+          }
+        }
+      });
+    });
+  }
+  return value;
+};
+export function getServicesTotalAmount(services) {
+  let total = 0;
+  if (services.length) {
+    services.forEach((item) => {
+      total += item.basePrice;
+    });
+  }
+  return total;
 }
