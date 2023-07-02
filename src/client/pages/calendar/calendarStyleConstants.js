@@ -120,7 +120,11 @@ const CalendarStyles = () => {
     color: "#44455D",
     marginTop: "8px"
   };
-  const shuffelIcon = { textAlign: "end", marginTop: "16px" };
+  const shuffelIcon = {
+    position: "absolute",
+    right: "10px",
+    bottom: "10px"
+  };
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
     fontWeight: "400",
@@ -166,6 +170,8 @@ const CalendarStyles = () => {
   const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
   const RightArrowImg = { marginLeft: "8px", marginTop: "8px" };
 
+  const customerIdContainer = { display: "flex", mt: 1 };
+  const customerIdText = { color: "rgba(35, 36, 41, 1)" };
   const yearText = { color: "#84858F" };
   const filterContainer = {
     display: "flex",
@@ -190,7 +196,13 @@ const CalendarStyles = () => {
     color: "#A1A2AE",
   };
   const textAlignEnd = { textAlign: "end" };
-  const clientNameText = { display: "flex", justifyContent: "space-between" };
+  const redFlag = { position: "absolute", right: "5px" };
+  const clientNameText = {
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "5px 0px"
+  };
+  const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
     padding: "4px 9px",
     background: "rgba(255, 255, 255, 0.5)",
@@ -282,6 +294,9 @@ const CalendarStyles = () => {
     paddingBottom: "12px"
   };
 
+  const profileDataContainer = { marginTop: "16px" };
+  const emailDataContainer = { marginTop: "14px" };
+  const dateAndTimeText = { display: "flex", justifyContent: "space-between" };
   const listHeaderTypograph = {
     color,
     fontWeight: "400",
@@ -904,7 +919,14 @@ const CalendarStyles = () => {
     shuffelIcon,
     popOverMainContainer,
     saveButton,
-    RightArrowImg
+    RightArrowImg,
+    customerIdText,
+    customerIdContainer,
+    profileDataContainer,
+    emailDataContainer,
+    dateAndTimeText,
+    redFlag,
+    calendarContainer
   };
 };
 

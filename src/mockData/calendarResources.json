@@ -1,429 +1,180 @@
 [
   {
-    "practitionerId": 1,
-    "trainerFirstName": "Alley",
-    "trainerLastName": "Johnson",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "1",
-        "resourceId": 1,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
+      "messages": null,
+      "practitionerId": 1,
+      "trainerFirstName": "Charrise",
+      "trainerLastName": "Lutend",
+      "resourceSkill": null,
+      "gender": "Male",
+      "appointments": [
           {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
+              "id": 156,
+              "practitionerId": 1,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "Biden",
+              "clientLastName": "Walker",
+              "services": [
+                  {
+                      "id": 214,
+                      "name": "SERVICE#102",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": null,
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 215,
+              "isRecurring": null,
+              "isFirstAppointment": true
           }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  1:00:00",
-          "end": "2023-06-30  1:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "2",
-        "resourceId": 1,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Amelia Davis",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  02:00:00",
-          "end": "2023-06-30  02:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
+      ]
   },
   {
-    "practitionerId": 2,
-    "trainerFirstName": "Lisa",
-    "trainerLastName": "Johnson",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 2,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
+      "messages": null,
+      "practitionerId": 8,
+      "trainerFirstName": "AAAA",
+      "trainerLastName": "AAAA",
+      "resourceSkill": null,
+      "gender": "Male",
+      "appointments": [
           {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  3:00:00",
-          "end": "2023-06-30  3:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 2,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
+              "id": 149,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": null,
+              "clientFirstName": "Robert",
+              "clientLastName": "Linda",
+              "services": [
+                  {
+                      "id": 312,
+                      "name": "body treatment 1",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": null,
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 17:30:50",
+                  "endTime": "2023-07-02 18:30:50"
+              },
+              "notes": "ddddd",
+              "customerId": 212,
+              "isRecurring": false,
+              "isFirstAppointment": true
+          },
           {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  1:00:00",
-          "end": "2023-06-30  1:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
-  },
-  {
-    "practitionerId": 3,
-    "trainerFirstName": "James",
-    "trainerLastName": "",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Male",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 3,
-        "type": "any_female",
-        "trainerPref": "Male",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
+              "id": 150,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 326,
+                      "name": "hhhhhhhhh2222222",
+                      "rate": 0,
+                      "serviceType": "REGULAR",
+                      "addOn": [
+                          {
+                              "id": 692,
+                              "name": "hhhhhhhhh2222222",
+                              "rate": 20
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": "sssss",
+              "customerId": 213,
+              "isRecurring": false,
+              "isFirstAppointment": true
+          },
           {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  4:00:00",
-          "end": "2023-06-30  4:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 3,
-        "type": "any_female",
-        "trainerPref": "Male",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
+              "id": 151,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 306,
+                      "name": "massage service 1",
+                      "rate": 0,
+                      "serviceType": "REGULAR",
+                      "addOn": [
+                          {
+                              "id": 570,
+                              "name": "massage service 1",
+                              "rate": 100
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 214,
+              "isRecurring": false,
+              "isFirstAppointment": false
+          },
           {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
+              "id": 152,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 312,
+                      "name": "body treatment 1",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": [
+                          {
+                              "id": 570,
+                              "name": "massage service 1",
+                              "rate": 100
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 214,
+              "isRecurring": false,
+              "isFirstAppointment": false
           }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  00:00:00",
-          "end": "2023-06-30  00:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
-  },
-  {
-    "practitionerId": 4,
-    "trainerFirstName": "Rubi",
-    "trainerLastName": "",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 4,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  9:00:00",
-          "end": "2023-06-30  10:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 4,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  4:00:00",
-          "end": "2023-06-30  5:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
-  },
-  {
-    "practitionerId": 5,
-    "trainerFirstName": "Justin",
-    "trainerLastName": "Johnson",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 5,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  3:00:00",
-          "end": "2023-06-30  3:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 2,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  2:00:00",
-          "end": "2023-06-30  2:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
-  },
-  {
-    "practitionerId": 6,
-    "trainerFirstName": "Justin",
-    "trainerLastName": "Johnson",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 6,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  3:00:00",
-          "end": "2023-06-30  3:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 6,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  2:00:00",
-          "end": "2023-06-30  2:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
-  },
-  {
-    "practitionerId": 7,
-    "trainerFirstName": "Justin",
-    "trainerLastName": "Johnson",
-    "resourceSkill": [
-      "LE"
-    ],
-    "gender": "Female",
-    "appointments": [
-      {
-        "id": "3",
-        "resourceId": 7,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Hannah Busing",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  3:00:00",
-          "end": "2023-06-30  3:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      },
-      {
-        "id": "4",
-        "resourceId": 7,
-        "type": "any_female",
-        "trainerPref": "Female",
-        "clientType": "Member",
-        "clientName": "Scarlet Johnson",
-        "services": [
-          {
-            "name": "Bodywork 50 min",
-            "adons": [
-              "Addon 1",
-              "Addon 2"
-            ]
-          }
-        ],
-        "date": "2023-06-30 00:30:00",
-        "timeSlot": {
-          "start": "2023-06-30  2:00:00",
-          "end": "2023-06-30  2:30:00"
-        },
-        "notes": "",
-        "customerId": "12083",
-        "isRecursing": true
-      }
-    ]
+      ]
   }
 ]

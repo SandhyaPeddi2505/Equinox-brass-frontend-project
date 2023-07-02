@@ -105,7 +105,7 @@ export const universalCalendarSlice = createSlice({
 });
 
 export const getResourcesList = createAsyncThunk("getResourcesList", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(), method: "GET" }).then((response) => response);
+  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(data), method: "GET" }).then((response) => response);
 });
 
 export const getEventList = createAsyncThunk("getEventList", (data) => {

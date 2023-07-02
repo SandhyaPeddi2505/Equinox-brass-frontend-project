@@ -11,7 +11,11 @@ import {
 } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 // import Grid from "@mui/material/Grid";
-import { getInitials, getTrainerPrefColors } from "@utils/appointment";
+import {
+  getInitials,
+  getTrainerPrefColors,
+  getFullName,
+} from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
 import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -33,6 +37,7 @@ import { getResourcesList } from "../../redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
+import Backdrop from "@components/loader";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -46,31 +51,37 @@ const CalenderView = () => {
   const [isPopOver, setIsPopOver] = useState(null);
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
+    setIsLoading(true);
     const tempEvents = [];
-    return () => {
-      dispatch(getResourcesList())
-        .unwrap()
-        .then((resp) => {
-          setResourceMap(resp);
-          resp?.forEach((resource) => tempEvents.push(resource.appointments));
-          tempEvents.flat().forEach((event) => {
-            event.start = new Date(event.timeSlot.start);
-            event.end = new Date(event.timeSlot.end);
-          });
-          setMyEvents(flatten(tempEvents));
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
+    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    // dispatch(getResourcesList(moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)))
+    dispatch(getResourcesList(params))
+      .unwrap()
+      .then((resp) => {
+        setResourceMap(resp);
+        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+        tempEvents?.flat().forEach((event) => {
+          event.resourceId = event?.practitionerId;
+          delete event?.practitionerId;
+          event.start = new Date(event?.timeSlot?.startTime);
+          event.end = new Date(event?.timeSlot?.endTime);
         });
-    };
+        setMyEvents(flatten(tempEvents));
+
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
   }, [defaultDate]);
 
   const eventStyleGetter = (event, start, end, isSelected) => {
@@ -89,13 +100,7 @@ const CalenderView = () => {
   };
 
   const moveEvent = useCallback(
-    ({
-      event,
-      start,
-      end,
-      resourceId,
-      isAllDay: droppedOnAllDaySlot = false,
-    }) => {
+    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
       const { allDay } = event;
       if (!allDay && droppedOnAllDaySlot) {
         event.allDay = true;
@@ -144,20 +149,24 @@ const CalenderView = () => {
   const getEventServicesFormatted = (services) => {
     return services?.map((item) => {
       const serviceName = item.name;
-      const addOnsLength = item?.adons?.length;
+      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
       return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
     });
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
     // Format start time
-    const startTime = startDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+    const startTime = startDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
 
     // Format end time
     const endTime = endDate.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
-      hour12: true
+      hour12: true,
     });
 
     // Calculate duration in minutes
@@ -177,7 +186,7 @@ const CalenderView = () => {
             "& .MuiBadge-badge": {
               color: "#fff",
               backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
-            }
+            },
           }}
         >
           <Box
@@ -192,17 +201,15 @@ const CalenderView = () => {
               border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
             }}
           >
-            {getInitials(`${resource.trainerFirstName} ${resource.trainerLastName}`)}
+            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
           </Box>
         </Badge>
 
         <Box sx={{ marginLeft: "14px" }}>
           <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource.trainerFirstName}
+            {resource?.trainerFirstName}
           </Typography>
-          <Typography sx={CalendarStyles().resourceSkills}>
-            {resource.resourceSkill}
-          </Typography>
+          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
         </Box>
       </Box>
     );
@@ -212,10 +219,13 @@ const CalenderView = () => {
     return (
       <>
         <Box component="div">
-          <Box sx={CalendarStyles().textAlignEnd}>
-            <img src={flagIconRed} />
-          </Box>
-
+          {event?.isFirstAppointment ? (
+            <Box sx={CalendarStyles().redFlag}>
+              <img src={flagIconRed} />
+            </Box>
+          ) : (
+            ""
+          )}
           <Box sx={CalendarStyles().clientNameText}>
             <Typography
               component="span"
@@ -224,22 +234,24 @@ const CalenderView = () => {
                 fontSize: "12px",
                 lineHeight: "18px",
                 textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event.trainerPref).secondaryColor
+                color: getTrainerPrefColors(event?.trainerPref).secondaryColor,
               }}
             >
-              {event.clientName}
+              {getFullName(event?.clientFirstName, event?.clientLastName)}
             </Typography>
-            <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-              {event.trainerPref}
-            </Typography>
+            {event?.trainerPref ? (
+              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                {event?.trainerPref}
+              </Typography>
+            ) : (
+              ""
+            )}
           </Box>
 
           <Typography component="span" sx={CalendarStyles().clientTypeText}>
-            {event.clientType}
+            {event?.clientType}
           </Typography>
-          <Typography sx={CalendarStyles().eventServiceText}>
-            {getEventServicesFormatted(event.services)}
-          </Typography>
+          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
           <Typography sx={CalendarStyles().eventDurationText}>
             {getTimeDurationFormatted(event.start, event.end)}
           </Typography>
@@ -267,26 +279,25 @@ const CalenderView = () => {
   const handleClose = () => {
     setIsPopOver(null);
   };
-  return (
+  const handleBeforeDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(-1, "days")));
+  };
+
+  const handleNextDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
+  };
+  return !isLoading ? (
     <>
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
-          <img
-            src={leftArrowPurple}
-            onClick={() => setDefaultDate(new Date(moment(defaultDate).add(-1, "days")))}
-            style={CalendarStyles().leftArrowImg}
-          />
+          <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
           <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
           {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
           <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
-          <img
-            src={rightArrowPurple}
-            onClick={() => setDefaultDate(new Date(moment(defaultDate).add(1, "days")))}
-            style={CalendarStyles().RightArrowImg}
-          />
+          <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
         </Box>
         <Box sx={CalendarStyles().filterContainer}>
           <Button
@@ -357,7 +368,7 @@ const CalenderView = () => {
           </Menu>
         </Box>
       </Box>
-      <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+      <Box sx={CalendarStyles().calendarContainer}>
         <DragAndDropCalendar
           defaultDate={defaultDate}
           defaultView={Views.DAY}
@@ -378,7 +389,7 @@ const CalenderView = () => {
           resizable
           onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
-            event: CustomEvent // Override the default Event component
+            event: CustomEvent, // Override the default Event component
           }}
           step={15}
           eventPropGetter={eventStyleGetter}
@@ -398,6 +409,8 @@ const CalenderView = () => {
         </Popover>
       </Box>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 

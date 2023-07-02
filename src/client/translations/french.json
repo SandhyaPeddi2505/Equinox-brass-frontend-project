@@ -357,6 +357,12 @@
   "SELECT_DATE_TIME": "Sélectionnez la date et l’heure",
   "ADD_MORE":"Ajouter plus",
   "SUB_TOTAL":"Sous-total",
-  "RECURRING_EVENT":"Événement récurrent"
+  "RECURRING_EVENT":"Événement récurrent",
+  "SERVICE_DETAILS": "Détails des services",
+  "PROFILE_DETAILS": "Détails du profil",
+  "BIRTHDATE_SMALL": "Date de naissance",
+  "SERVICE_LOCATION": "Emplacement du service"
+
+
 }
  

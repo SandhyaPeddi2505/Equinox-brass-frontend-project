@@ -147,3 +147,6 @@ export function getServicesTotalAmount(services) {
   }
   return total;
 }
+export function getFullName(firstName, lastName) {
+  return `${firstName} ${lastName}`;
+}

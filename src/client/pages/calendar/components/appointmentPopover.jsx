@@ -5,7 +5,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
-import { getTimeSlots, getInitials } from "@utils/appointment";
+import { getTimeSlots, getInitials, getFullName } from "@utils/appointment";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -44,7 +44,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
-    navigate("/appointment-details");
+    // navigate("/appointment-details");
   };
 
   return (
@@ -52,10 +52,12 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       <Box sx={CalendarStyles().popOverContainer}>
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
-            <Box sx={CalendarStyles().popOverInitials}>{getInitials(`${selectedEvent?.clientName}`)}</Box>
+            <Box sx={CalendarStyles().popOverInitials}>
+              {getInitials(`${selectedEvent?.clientFirstName} ${selectedEvent?.clientLastName}`)}
+            </Box>
             <Box>
               <Typography component="div" sx={CalendarStyles().popOverHeaderText}>
-                {selectedEvent?.clientName}{" "}
+                {getFullName(selectedEvent?.clientFirstName, selectedEvent?.clientLastName)}{" "}
                 <span style={CalendarStyles().popOverMemberText}>({selectedEvent?.clientType})</span>
               </Typography>
               <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
@@ -122,7 +124,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               {locales[language].SERVICES}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services ? selectedEvent.services.map((x) => x.name) : ""}
+              {selectedEvent?.services ? selectedEvent?.services.map((x) => x?.name) : ""}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
