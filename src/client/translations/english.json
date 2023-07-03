@@ -374,5 +374,7 @@
   "PLEASE_SELECT_CARD": "Please select to card to make payment of",
   "ADD_NEW_CARD": "Add New Card",
   "ADD_GIFT_CARD": "Add Gift Card",
-  "RECURRING_EVENT": "Recurring event"
+  "RECURRING_EVENT": "Recurring event",
+  "PRACTITIONERS":"Practitioners",
+  "CONFIRM_APPOINTMENT":"The appointment has been confirmed."
 }
