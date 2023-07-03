@@ -288,10 +288,11 @@
   "SERVICE_PACKAGE_NAME": "Nom du package de service",
   "VALID_TILL": "Valable jusqu’au",
   "SERVICE_NAME": "Nom du service",
-  "NEW_APPOINTMENT": "Nouvelle nomination",
   "BOOKING_SUMMARY": "Résumé de la réservation",
   "CURRENT_LOCATION": "Localisation actuelle",
   "DIFFERENT_LOCATION": "Emplacement différent",
+  "NEW_APPOINTMENT": "Nouveau rendez-vous",
+  "APPOINTMENTS_TODAY": "Rendez-vous aujourd'hui",
   "CUSTOM_AVAILABILITY_CREATED": "Votre disponibilité personnalisée a été créée avec succès",
   "CUSTOM_AVAILABILITY_UPDATED": "Votre disponibilité personnalisée a été mise à jour avec succès",
   "CLIENT_TYPE": "Cliente Type",
@@ -320,6 +321,9 @@
   "SELECT_LOCATION_TO_CONTINUE": "Veuillez sélectionner l'emplacement pour continuer",
   "SERVICE_FROM_PACKAGE": "Service à partir du forfait",
   "USED_FROM": "Utilisé à partir de",
+  "CUSTOMER_ID": "N ° de client",
+  "CHECK_IN": "enregistrement",
+  "VIEW_DETAILS": "Voir les détails",
   "SELECT_TIME": "Sélectionnez l’heure",
   "SELECT_TIME_TO_CONTINUE": "Veuillez sélectionner l’heure et la date pour continuer",
   "AVAILABLE_TIME_SLOTS_FOR": "Plages horaires disponibles pour",
@@ -338,8 +342,10 @@
   "CLICK_HERE": "cliquez ici",
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
+  "TIME_SLOTS": "Tranches de temps",
   "NOTE_TYPE":"Type de note",
   "NOCOUSTOMER":"Aucun client correspondant trouvé",
+  "SORT_BY":"Trier par",
   "ACTIVE":"Actifs",
   "MASTER_SERVICE": "Service principal",
   "ADD_SUB_SERVICE": "Ajouter un nouveau sous-service",
@@ -351,5 +357,12 @@
   "SELECT_DATE_TIME": "Sélectionnez la date et l’heure",
   "ADD_MORE":"Ajouter plus",
   "SUB_TOTAL":"Sous-total",
-  "RECURRING_EVENT":"Événement récurrent"
+  "RECURRING_EVENT":"Événement récurrent",
+  "SERVICE_DETAILS": "Détails des services",
+  "PROFILE_DETAILS": "Détails du profil",
+  "BIRTHDATE_SMALL": "Date de naissance",
+  "SERVICE_LOCATION": "Emplacement du service"
+
+
 }
+ 
