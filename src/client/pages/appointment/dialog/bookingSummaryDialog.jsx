@@ -169,10 +169,10 @@ const BookingSummaryDialog = ({
     },
     notes: "string",
     validationOnly: true,
-    createdOn: "2023-06-28T06:12:35.547Z",
-    modifiedOn: "2023-06-28T06:12:35.547Z",
-    createdBy: "string",
-    modifiedBy: "string",
+    createdOn: new Date().toJSON(),
+    modifiedOn: new Date().toJSON().slice(0, 10),
+    createdBy: "",
+    modifiedBy: "",
     createdByRole: 0,
     eventSeriesId: 0
   };
