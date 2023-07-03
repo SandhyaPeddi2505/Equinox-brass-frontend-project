@@ -263,15 +263,9 @@ const CalenderView = () => {
     );
   };
 
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
-  const [eventDate, setEventDate] = useState("");
   const [selectedEvent, setSelectedEvent] = useState({});
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
-    setStartTime(event.start);
-    setEndTime(event.end);
-    setEventDate(event.start);
     setIsPopOver(e.target);
   };
   const open = Boolean(isPopOver);
