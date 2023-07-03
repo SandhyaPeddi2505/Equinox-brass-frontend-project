@@ -27,7 +27,8 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
   const { language } = globalReducer;
   const formValues = {
     phoneNo: data?.phoneNumber,
-    email: data?.email
+    email: data?.email,
+    Active:!data?.accessLocked
   };
     const {
     handleSubmit,
@@ -70,8 +71,8 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
 
  
   const handleSwitchActiveState = (e) => {
-    setActive(!isActive);
-    setActiveSwitch(!data?.accessLocked)
+    setActive(e);
+    setActiveSwitch(e)
     setUserChange(true)
   }
 
@@ -105,7 +106,7 @@ const UserHeaderInfo = ({ setValidEmail, setValidPhone, setPhoneNo, setEmailAdd,
                         defaultChecked={!data?.accessLocked}
                         onChange={(event) => {
                           onChange(event);
-                          handleSwitchActiveState()
+                          handleSwitchActiveState(value)
 
                         }}
                       />
