@@ -7,6 +7,7 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
+import CalendarView from "../calendar/index.jsx";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 
@@ -102,6 +103,7 @@ const Appointment = () => {
           defaultServiceGroup={selectedService}
         />
       )}
+      <CalendarView />
     </>
   );
 };

@@ -119,7 +119,11 @@ module.exports = {
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
     DATE_DAY_FORMAT: "dddd",
-    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY"
+    DATE_MONTH_FORMAT: "MMMM",
+    DATE_YEAR_FORMAT: "yy",
+    DATE_AND_MONTH_FORMAT: "DD MMM",
+    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
+    TIME_FORMAT: "h:mm A"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -142,6 +146,7 @@ module.exports = {
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     STANDARD_AVAILABILITY: "standardAvailability",
+    UNIVERSAL_CALENDAR: "universalCalendar",
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",
@@ -367,5 +372,9 @@ module.exports = {
   USER_APPROACH: {
     NEW: "NEW",
     EXISTING: "EXISTING"
+  },
+  GRATUITY: {
+    CASH: "CASH",
+    CUSTOM: ""
   }
 };
