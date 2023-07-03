@@ -33,6 +33,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
+import CustomFirstFlag from "./components/customFirstFlag";
 import { getResourcesList } from "../../redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
@@ -221,7 +222,7 @@ const CalenderView = () => {
         <Box component="div">
           {event?.isFirstAppointment ? (
             <Box sx={CalendarStyles().redFlag}>
-              <img src={flagIconRed} />
+              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
             </Box>
           ) : (
             ""
