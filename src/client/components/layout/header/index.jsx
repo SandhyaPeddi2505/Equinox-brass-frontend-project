@@ -34,6 +34,8 @@ import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 
 import { getGroupIconURL } from "@utils/appointment";
 import CommonStyleConstants from "../../CommonStyleConstants";
+import HeaderStyleConstants from "./headerStyleConstant";
+
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -206,22 +208,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           <Autocomplete
             freeSolo
             id="free-solo-2-demo"
-            sx={
-              time
-                ? {
-                    width: { lg: "376px", md: "350px", sm: "20px" },
-                    transition: "width 0.5s",
-                    border: { sm: "none", md: "none", lg: "inherit" },
-                    ".MuiOutlinedInput-root": { padding: "0" },
-                    maxHeight: { lg: "40px", md: "40px", sm: "20px" }
-                  }
-                : {
-                    width: { lg: "40px", md: "40px", sm: "20px" },
-                    border: { sm: "none", md: "none", lg: "inherit" },
-                    ".MuiOutlinedInput-root": { padding: "0" },
-                    maxHeight: { lg: "40px", md: "40px", sm: "20px" }
-                  }
-            }
+            sx={time ? HeaderStyleConstants()?.onClickSearchBoxStyle : HeaderStyleConstants()?.defaultSearchBoxStyle}
             disableClearable
             options={[]}
             renderInput={(params) => (
