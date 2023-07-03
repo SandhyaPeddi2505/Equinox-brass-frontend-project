@@ -44,11 +44,10 @@ const SuccessPopUp = ({ open, onClose, data }) => {
                   {data.clientFirstName} {data.clientLastName}
                 </Typography>
                 <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {data.startTime}
-                  {moment(data.startTime).format(DATE_CONFIG.DATE_FORMAT, TIME_FORMAT.TIME)} -
-                  {moment(data.endTime).format(DATE_CONFIG.DATE_FORMAT, TIME_FORMAT.TIME)}
+                  {moment(data.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                  {moment(data.startTime).format(TIME_FORMAT.TIME)} - {moment(data.endTime).format(TIME_FORMAT.TIME)}
                 </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}></Typography>
+                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>{data.eventTypeName}</Typography>
                 <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                   {locales[language].PRACTITIONERS} : {data.practitionerFirstName} {data.practitionerLastName}
                 </Typography>
