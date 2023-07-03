@@ -19,10 +19,12 @@ import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import React, { useEffect, useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { getServicesTotalAmount } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
+import { createAppointment } from "@redux/slices/appointmentSlice";
+import { isEmpty } from "lodash";
 
 const BookingSummaryDialog = ({
   open,
@@ -32,6 +34,7 @@ const BookingSummaryDialog = ({
   handleRemoveService,
   serviceSelection
 }) => {
+  const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(0);
@@ -53,6 +56,120 @@ const BookingSummaryDialog = ({
 
   const calculategrandTotal = () => {
     return servicesTotalAmount + tax + gratuityAmount;
+  };
+
+  const handleSubmit = () => {
+    console.log(bookingSummaryData, "from booking summary modal");
+    dispatch(createAppointment(reqParam))
+      .unwrap.then((resp) => console.log(resp))
+      .catch((err) => console.log(err));
+  };
+  const { appointmentDate, customerDetails, location, services } = bookingSummaryData;
+
+  const reqParam = {
+    locationId: location.id,
+    appointmentDate,
+    customer: {
+      firstname: customerDetails.firstName,
+      lastname: customerDetails.lastName,
+      email: customerDetails.email,
+      phone: customerDetails.phone,
+      customerId: customerDetails.clientId ? customerDetails.clientId : 0,
+      createdBy: customerDetails.createdBy ? customerDetails.createdBy : "",
+      servicePackage: customerDetails.clientId
+        ? services &&
+          services?.map((item) => {
+            return {
+              id: item.eventGroupId,
+              services: [
+                {
+                  id: item.serviceId,
+                  name: item.serviceName,
+                  rate: item.basePrice,
+                  serviceType: item.eventServiceType,
+                  addOn: [
+                    {
+                      id: 0,
+                      name: "string",
+                      rate: 0
+                    }
+                  ],
+                  practitioner: {
+                    id: item.practitioner.id,
+                    name: item.practitioner.name,
+                    timeSlots: [
+                      {
+                        start: item.timeSlots?.start,
+                        end: item.timeSlots?.end,
+                        isRecurring: item.timeSlots?.isRecurring,
+                        recurring: {}
+                      }
+                    ]
+                  }
+                }
+              ]
+            };
+          })
+        : [],
+      serviceDetails:
+        services &&
+        services?.map((item) => {
+          return {
+            serviceGroupId: [{}],
+            serviceGroupName: item.serviceGroupName,
+            subSerivceGroup: [
+              {
+                id: 0,
+                name: "string",
+                services: [
+                  {
+                    id: 214,
+                    name: "string",
+                    rate: 0,
+                    addOn: [
+                      {
+                        id: 0,
+                        name: "string",
+                        rate: 0
+                      }
+                    ],
+
+                    practitioner: {
+                      id: item?.practitioner?.id,
+                      name: item?.practitioner?.name,
+                      timeSlots: [
+                        {
+                          start: item?.timeSlots?.start,
+                          end: item?.timeSlots?.end,
+                          isRecurring: item?.timeSlots?.isRecurring,
+                          recurring: {}
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          };
+        }),
+      paymentDetails: {
+        gratuity: {
+          paymentType: "string",
+          isInCash: true,
+          percentage: gratuityAmount
+        },
+        recurringCharges: 0,
+        grandTotal: servicesTotalAmount + gratuityAmount
+      }
+    },
+    notes: "string",
+    validationOnly: true,
+    createdOn: "2023-06-28T06:12:35.547Z",
+    modifiedOn: "2023-06-28T06:12:35.547Z",
+    createdBy: "string",
+    modifiedBy: "string",
+    createdByRole: 0,
+    eventSeriesId: 0
   };
   return (
     <>
@@ -332,7 +449,10 @@ const BookingSummaryDialog = ({
                 </Grid>
                 <Box sx={{ textAlign: "end", marginTop: "12px" }}>
                   <Button sx={AppointmentStyles().summaryBackButton}> {locales[language].BACK}</Button>
-                  <Button sx={AppointmentStyles().summarySelectButton}> {locales[language].SELECT}</Button>
+                  <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                    {" "}
+                    {locales[language].SELECT}
+                  </Button>
                 </Box>
               </Grid>
             </Grid>
