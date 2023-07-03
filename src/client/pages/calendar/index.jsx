@@ -1,21 +1,9 @@
 import "./react-big-calendar.css";
 
-import {
-  Box,
-  Typography,
-  Badge,
-  Button,
-  Menu,
-  MenuItem,
-  Checkbox,
-} from "@mui/material";
+import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 // import Grid from "@mui/material/Grid";
-import {
-  getInitials,
-  getTrainerPrefColors,
-  getFullName,
-} from "@utils/appointment";
+import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
 import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -34,7 +22,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
 import CustomFirstFlag from "./components/customFirstFlag";
-import { getResourcesList } from "../../redux/slices/universalCalendar.slice";
+import getResourcesList from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
@@ -160,14 +148,14 @@ const CalenderView = () => {
     const startTime = startDate.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
-      hour12: true,
+      hour12: true
     });
 
     // Format end time
     const endTime = endDate.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
-      hour12: true,
+      hour12: true
     });
 
     // Calculate duration in minutes
@@ -187,7 +175,7 @@ const CalenderView = () => {
             "& .MuiBadge-badge": {
               color: "#fff",
               backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
-            },
+            }
           }}
         >
           <Box
@@ -235,7 +223,7 @@ const CalenderView = () => {
                 fontSize: "12px",
                 lineHeight: "18px",
                 textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event?.trainerPref).secondaryColor,
+                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
               }}
             >
               {getFullName(event?.clientFirstName, event?.clientLastName)}
@@ -312,7 +300,7 @@ const CalenderView = () => {
             open=""
             onClose=""
             MenuListProps={{
-              "aria-labelledby": "basic-button",
+              "aria-labelledby": "basic-button"
             }}
           >
             <MenuItem sx={CalendarStyles().filterListBg}>
@@ -321,7 +309,7 @@ const CalenderView = () => {
                   sx={{
                     borderRadius: 0,
                     color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" },
+                    "&.Mui-checked": { color: "#8C71DF" }
                   }}
                 />
                 Name
@@ -384,7 +372,7 @@ const CalenderView = () => {
           resizable
           onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
-            event: CustomEvent, // Override the default Event component
+            event: CustomEvent // Override the default Event component
           }}
           step={15}
           eventPropGetter={eventStyleGetter}
