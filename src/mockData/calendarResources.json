@@ -1,0 +1,180 @@
+[
+  {
+      "messages": null,
+      "practitionerId": 1,
+      "trainerFirstName": "Charrise",
+      "trainerLastName": "Lutend",
+      "resourceSkill": null,
+      "gender": "Male",
+      "appointments": [
+          {
+              "id": 156,
+              "practitionerId": 1,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "Biden",
+              "clientLastName": "Walker",
+              "services": [
+                  {
+                      "id": 214,
+                      "name": "SERVICE#102",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": null,
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 215,
+              "isRecurring": null,
+              "isFirstAppointment": true
+          }
+      ]
+  },
+  {
+      "messages": null,
+      "practitionerId": 8,
+      "trainerFirstName": "AAAA",
+      "trainerLastName": "AAAA",
+      "resourceSkill": null,
+      "gender": "Male",
+      "appointments": [
+          {
+              "id": 149,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": null,
+              "clientFirstName": "Robert",
+              "clientLastName": "Linda",
+              "services": [
+                  {
+                      "id": 312,
+                      "name": "body treatment 1",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": null,
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 17:30:50",
+                  "endTime": "2023-07-02 18:30:50"
+              },
+              "notes": "ddddd",
+              "customerId": 212,
+              "isRecurring": false,
+              "isFirstAppointment": true
+          },
+          {
+              "id": 150,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 326,
+                      "name": "hhhhhhhhh2222222",
+                      "rate": 0,
+                      "serviceType": "REGULAR",
+                      "addOn": [
+                          {
+                              "id": 692,
+                              "name": "hhhhhhhhh2222222",
+                              "rate": 20
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": "sssss",
+              "customerId": 213,
+              "isRecurring": false,
+              "isFirstAppointment": true
+          },
+          {
+              "id": 151,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 306,
+                      "name": "massage service 1",
+                      "rate": 0,
+                      "serviceType": "REGULAR",
+                      "addOn": [
+                          {
+                              "id": 570,
+                              "name": "massage service 1",
+                              "rate": 100
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 214,
+              "isRecurring": false,
+              "isFirstAppointment": false
+          },
+          {
+              "id": 152,
+              "practitionerId": 8,
+              "type": null,
+              "trainerPref": null,
+              "clientType": "NON MEMBER",
+              "clientFirstName": "John1",
+              "clientLastName": "Walker1",
+              "services": [
+                  {
+                      "id": 312,
+                      "name": "body treatment 1",
+                      "rate": 0,
+                      "serviceType": null,
+                      "addOn": [
+                          {
+                              "id": 570,
+                              "name": "massage service 1",
+                              "rate": 100
+                          }
+                      ],
+                      "practitioner": null
+                  }
+              ],
+              "date": "2023-07-02 00:00:00",
+              "timeSlot": {
+                  "startTime": "2023-07-02 00:00:00",
+                  "endTime": "2023-07-02 00:00:00"
+              },
+              "notes": null,
+              "customerId": 214,
+              "isRecurring": false,
+              "isFirstAppointment": false
+          }
+      ]
+  }
+]

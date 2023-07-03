@@ -45,6 +45,32 @@ export const findServiceElementId = (value, data, list = []) => {
   }
   return list;
 };
+// Get IDs of all children from specific node
+// export const getAllChild = (id, data) => {
+//   return getAllIds(bfsSearch(data, id));
+// };
+
+export const getTimeSlots = (timeSlots) => {
+  const data = [];
+  timeSlots.forEach((x) => {
+    data.push(`${x.start} - ${x.end}`);
+  });
+  return data;
+};
+
+export const getInitials = (fullName) => {
+  const names = fullName.split(" ");
+  let initials = "";
+
+  for (let i = 0; i < names.length; i++) {
+    const name = names[i];
+    if (name.length > 0) {
+      initials += name[0].toUpperCase();
+    }
+  }
+
+  return initials;
+};
 
 export const renderSlot = (slot) => {
   if (slot) {
@@ -74,6 +100,23 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
     return index === firstIndex;
   });
 }
+
+export const getTrainerPrefColors = (genderPreference) => {
+  switch (genderPreference) {
+    case "Male":
+      return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
+    case "Female":
+      return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
+    case "Non Binary":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
+    case "Any":
+      return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
+    case "Request":
+      return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
+    default:
+      return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+  }
+};
 export const getSelectedKeyValue = (data, employeeId, serviceId) => {
   let value = "";
   if (data?.length) {
@@ -103,4 +146,7 @@ export function getServicesTotalAmount(services) {
     });
   }
   return total;
+}
+export function getFullName(firstName, lastName) {
+  return `${firstName} ${lastName}`;
 }
