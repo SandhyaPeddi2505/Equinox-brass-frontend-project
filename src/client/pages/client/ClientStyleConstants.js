@@ -701,7 +701,6 @@ const ClientStyles = () => {
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
-    maxHeight: "100vh",
     overflow: "auto",
     display: "flex",
     justifyContent: "space-between",
@@ -711,7 +710,11 @@ const ClientStyles = () => {
     display: "flex",
     justifyContent: "space-between"
   };
-  const grandTotalGrid = { paddingLeft: "36px", marginTop: "80px" };
+  const grandTotalGrid = {
+    paddingLeft: "36px",
+    marginTop: "50px",
+    paddingBottom: "24px"
+  };
   return {
     clientPaper,
     listItemParentBox,
