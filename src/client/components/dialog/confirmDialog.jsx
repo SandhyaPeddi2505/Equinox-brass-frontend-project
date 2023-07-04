@@ -34,7 +34,18 @@ const ConfirmDialog = ({
           {!showCancel ? <></> : <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
             {btnCancelTxt || "Cancel"}
           </Button>}
+         {isLoading ?
+       
           <Button
+            disableElevation
+            type="submit"
+            variant={variant}
+            color={color}
+            disabled={disableSave}
+            sx={CommonStyleConstants().confirmYesButton}
+          >
+            <><Box>{btnTxt}</Box>  <CircularProgress color="inherit" size={16} /></>
+          </Button>: <Button
             disableElevation
             type="submit"
             variant={variant}
@@ -43,8 +54,9 @@ const ConfirmDialog = ({
             disabled={disableSave}
             sx={CommonStyleConstants().confirmYesButton}
           >
-            {isLoading ?<>  <Box>{btnTxt}</Box>  <CircularProgress color="inherit" size={16} /></>: btnTxt || "Save"}
+            <Box>{btnTxt || "Save"}</Box> 
           </Button>
+         }
         </>
       )}
     </Box>
