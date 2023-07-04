@@ -34,13 +34,15 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+
+  /* -----Select date and time tab utils----- */
+  const [selectedSlots, setSelectedSlots] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
   const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
   const [practitionerDetails, setPractitionerDetails] = useState([]);
   const [allTabsPayload, setAllTabsPayload] = useState({});
-  const [selectedSlots, setSelectedSlots] = useState([]);
   const [bookingSummaryData, setBookingSummaryData] = useState();
-
-  const [selectedDate, setSelectedDate] = useState(new Date());
 
   const {
     register,
@@ -245,6 +247,14 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       );
     }
   };
+  const isHideNextButton = (step) => {
+    switch (step) {
+      case 0:
+        return !isShowAddAppointmentLine;
+      case 2:
+        return !serviceSelectionGrouped?.length;
+    }
+  };
   return (
     <>
       {isShowBookingSummary ? (
@@ -279,7 +289,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               handleStepOneBackButton={handleStepOneBackButton}
-              hideNextButton={currentStep === 0 && !isShowAddAppointmentLine}
+              hideNextButton={isHideNextButton(currentStep)}
               submitButtonText={locales[language].CREATE_APPOINTMENT}
             />
           </form>
