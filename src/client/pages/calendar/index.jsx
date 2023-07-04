@@ -1,17 +1,18 @@
 import "./react-big-calendar.css";
 
-import { Box, Tooltip, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
+import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
+// import Grid from "@mui/material/Grid";
+import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
+import { locales } from "@translations";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import SearchIcon from "@mui/icons-material/Search";
+import { DATE_CONFIG } from "@config/app-config";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
-import InputLabel from "@mui/material/InputLabel";
-import PropTypes from "prop-types";
+import Popover from "@mui/material/Popover";
 import moment from "moment";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -20,114 +21,57 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
-// import flagIconBlue from "@assets/images/svg/flag-icon-blue.svg";
-
+import CustomFirstFlag from "./components/customFirstFlag";
+import getResourcesList from "@redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
+import AppointmentPopover from "./components/appointmentPopover";
+import flatten from "lodash.flatten";
+import Backdrop from "@components/loader";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
-
-const events = [
-  {
-    id: 0,
-    trainerPref: "Female",
-    clientType: "Member",
-    clientName: "Hannah Busing",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 9, 0, 0),
-    end: new Date(2023, 5, 12, 10, 0, 0),
-    resourceId: 1,
-    color: "blue"
-  },
-  {
-    id: 1,
-    trainerFirstName: "Kristen",
-    trainerLastName: "Williams",
-    clientName: "Scarlet Johnson",
-    trainerPref: "Male",
-    clientType: "Non-Member",
-    services: ["Bodywork 50 min"],
-    start: new Date(2023, 5, 12, 14, 0, 0),
-    end: new Date(2023, 5, 12, 16, 30, 0),
-    resourceId: 2,
-    color: "red"
-  },
-  {
-    id: 2,
-    trainerFirstName: "John",
-    trainerLastName: "Davis",
-    clientName: "Amelia Davis",
-    trainerPref: "Male",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 8, 30, 0),
-    end: new Date(2023, 5, 12, 12, 30, 0),
-    resourceId: 3,
-    color: "blue"
-  },
-  {
-    id: 10,
-    trainerFirstName: "Maria",
-    trainerLastName: "Anderson",
-    clientName: "Isabella Smith",
-    trainerPref: "Female",
-    clientType: "Non-Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 0, 0),
-    end: new Date(2023, 5, 12, 23, 59, 0),
-    resourceId: 1
-  },
-  {
-    id: 11,
-    trainerFirstName: "Lee",
-    trainerLastName: "Taylor",
-    clientName: "Kendal Swanepoel",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 7, 0, 0),
-    end: new Date(2023, 5, 12, 10, 30, 0),
-    resourceId: 4
-  },
-  {
-    id: 12,
-    trainerFirstName: "Tara",
-    trainerLastName: "Clark",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 59, 0),
-    end: new Date(2023, 5, 12, 13, 0, 0),
-    resourceId: 1
-  },
-  {
-    id: 13,
-    trainerFirstName: "Lucy",
-    trainerLastName: "Miller",
-    clientName: "Hannah Busing",
-    trainerPref: "Female",
-    clientType: "Member",
-    services: ["Bodywork 50 min", "Addon 1", "Addon 2"],
-    start: new Date(2023, 5, 12, 23, 50, 0),
-    end: new Date(2023, 5, 12, 13, 0, 0),
-    resourceId: 2
-  }
-];
-
-const resourceMap = [
-  { resourceId: 1, trainerFirstName: "Alley", trainerLastName: "Johnson", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 2, trainerFirstName: "Kristen", trainerLastName: "Williams", resourceSkill: "LNT", gender: "Male" },
-  { resourceId: 3, trainerFirstName: "John", trainerLastName: "Davis", resourceSkill: "D", gender: "Male" },
-  { resourceId: 4, trainerFirstName: "Maria", trainerLastName: "Anderson", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 5, trainerFirstName: "Lee", trainerLastName: "Taylor", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 6, trainerFirstName: "Tara", trainerLastName: "Raynold", resourceSkill: "LE", gender: "Female" },
-  { resourceId: 7, trainerFirstName: "Joseph", trainerLastName: "Raynold", resourceSkill: "LE", gender: "Non-Binary" }
-];
 
 const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
-  const [myEvents, setMyEvents] = useState(events);
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
+  const [resourceMap, setResourceMap] = useState([]);
+  const [isPopOver, setIsPopOver] = useState(null);
+  const [defaultDate, setDefaultDate] = useState(new Date());
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  useEffect(() => {
+    setIsLoading(true);
+    const tempEvents = [];
+    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    // dispatch(getResourcesList(moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)))
+    dispatch(getResourcesList(params))
+      .unwrap()
+      .then((resp) => {
+        setResourceMap(resp);
+        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+        tempEvents?.flat().forEach((event) => {
+          event.resourceId = event?.practitionerId;
+          delete event?.practitionerId;
+          event.start = new Date(event?.timeSlot?.startTime);
+          event.end = new Date(event?.timeSlot?.endTime);
+        });
+        setMyEvents(flatten(tempEvents));
 
-  const toggleCopyEvent = useCallback(() => setCopyEvent((val) => !val), []);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
+  }, [defaultDate]);
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
@@ -191,35 +135,28 @@ const CalenderView = () => {
     []
   );
 
-  const { defaultDate, scrollToTime } = useMemo(
-    () => ({
-      defaultDate: new Date(),
-      scrollToTime: new Date()
-    }),
-    []
-  );
-
   const getEventServicesFormatted = (services) => {
-    const inputString = services.map((item) => item).join(" + ");
-
-    // Split the input string by "+"
-    const parts = inputString.split(" + ");
-
-    // Filter out the "Bodywork" and "50 min" parts
-    const mainPart = parts.filter((part) => !part.includes("Addon")).join(" + ");
-
-    // Filter out the "Addon" parts and count them
-    const addonCount = parts.filter((part) => part.includes("Addon")).length;
-
-    return `${mainPart} ${addonCount > 0 ? `+ ${addonCount} Add ons` : ""}`;
+    return services?.map((item) => {
+      const serviceName = item.name;
+      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
+      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+    });
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
     // Format start time
-    const startTime = startDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+    const startTime = startDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
 
     // Format end time
-    const endTime = endDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+    const endTime = endDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
 
     // Calculate duration in minutes
     const duration = Math.round((endDate - startDate) / 1000 / 60);
@@ -228,48 +165,16 @@ const CalenderView = () => {
     return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
   };
 
-  const getTrainerPrefColors = (genderPreference) => {
-    switch (genderPreference) {
-      case "Male":
-        return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
-      case "Female":
-        return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
-      case "Non Binary":
-        return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
-      case "Any":
-        return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
-      case "Request":
-        return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
-      default:
-        return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
-    }
-  };
-
-  const getInitials = (fullName) => {
-    const names = fullName.split(" ");
-    let initials = "";
-
-    for (let i = 0; i < names.length; i++) {
-      const name = names[i];
-      if (name.length > 0) {
-        initials += name[0].toUpperCase();
-      }
-    }
-
-    return initials;
-  };
-
   const resourceTitleAccessor = (resource) => {
-    console.log(resource);
     // Return a JSX element with the custom resource title component
     return (
-      <Box sx={{ display: "flex" }}>
+      <Box sx={CalendarStyles().resourceHeader}>
         <Badge
-          badgeContent={4}
+          badgeContent={resource?.appointments?.length}
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: "#16D5A5"
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
             }
           }}
         >
@@ -277,43 +182,23 @@ const CalenderView = () => {
             sx={{
               width: "35px",
               height: "35px",
-              background: "#F5F6FA",
-              color: "#8C71DF",
+              background: "#fff",
+              color: getTrainerPrefColors(resource?.gender).secondaryColor,
               borderRadius: "18px",
               lineHeight: "34px",
-              marginLeft: "14px"
+              marginLeft: "14px",
+              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
             }}
           >
-            {getInitials(`${resource.trainerFirstName} ${resource.trainerLastName}`)}
+            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
           </Box>
         </Badge>
 
         <Box sx={{ marginLeft: "14px" }}>
-          <Typography
-            component="div"
-            sx={{
-              width: "36px",
-              height: "16px",
-              marginTop: "3px",
-              fontWeight: "700",
-              fontSize: "12px",
-              color: "#2C2E48"
-            }}
-          >
-            {resource.trainerFirstName}
+          <Typography component="div" sx={CalendarStyles().resourceTitle}>
+            {resource?.trainerFirstName}
           </Typography>
-          <Typography
-            sx={{
-              width: "12px",
-              height: "16px",
-              marginTop: "3px",
-              fontWeight: "400",
-              fontSize: "12px",
-              color: "#A1A2AE"
-            }}
-          >
-            {resource.resourceSkill}
-          </Typography>
+          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
         </Box>
       </Box>
     );
@@ -323,11 +208,14 @@ const CalenderView = () => {
     return (
       <>
         <Box component="div">
-          <Box sx={{ textAlign: "end" }}>
-            <img src={flagIconRed} />
-          </Box>
-
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          {event?.isFirstAppointment ? (
+            <Box sx={CalendarStyles().redFlag}>
+              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+            </Box>
+          ) : (
+            ""
+          )}
+          <Box sx={CalendarStyles().clientNameText}>
             <Typography
               component="span"
               sx={{
@@ -335,96 +223,66 @@ const CalenderView = () => {
                 fontSize: "12px",
                 lineHeight: "18px",
                 textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event.trainerPref).secondaryColor
+                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
               }}
             >
-              {event.clientName}
+              {getFullName(event?.clientFirstName, event?.clientLastName)}
             </Typography>
-            <Typography
-              component="span"
-              sx={{
-                padding: "4px 9px",
-                background: "rgba(255, 255, 255, 0.5)",
-                border: "0.6px solid #FFFFFF",
-                borderRadius: "55px",
-                height: "20px",
-                color: "#737485",
-                fontSize: "10px",
-                fontWeight: "600",
-                lineHeight: "12px",
-                textTransform: "uppercase"
-              }}
-            >
-              {event.trainerPref}
-            </Typography>
+            {event?.trainerPref ? (
+              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                {event?.trainerPref}
+              </Typography>
+            ) : (
+              ""
+            )}
           </Box>
 
-          <Typography
-            component="span"
-            sx={{
-              fontWeight: "400",
-              fontSize: "10px",
-              lineHeight: "18px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#737485",
-              marginTop: "8px"
-            }}
-          >
-            {event.clientType}
+          <Typography component="span" sx={CalendarStyles().clientTypeText}>
+            {event?.clientType}
           </Typography>
-          <Typography
-            sx={{
-              fontWeight: "400",
-              fontSize: "12px",
-              lineHeight: "16px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#232429",
-              marginTop: "8px"
-            }}
-          >
-            {getEventServicesFormatted(event.services)}
-          </Typography>
-          <Typography
-            sx={{
-              fontWeight: "400",
-              fontSize: "12px",
-              lineHeight: "18px",
-              textIndent: 0, // Adjust this value based on the desired leading
-              color: "#44455D",
-              marginTop: "8px"
-            }}
-          >
+          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
+          <Typography sx={CalendarStyles().eventDurationText}>
             {getTimeDurationFormatted(event.start, event.end)}
           </Typography>
         </Box>
-        <Box sx={{ textAlign: "end", marginTop: "16px" }}>
+        <Box sx={CalendarStyles().shuffelIcon}>
           <img src={shuffleIcon} />
         </Box>
       </>
     );
   };
 
-  return (
+  const [selectedEvent, setSelectedEvent] = useState({});
+  const handleSelectedEvent = (event, e) => {
+    setSelectedEvent(event);
+    setIsPopOver(e.target);
+  };
+  const open = Boolean(isPopOver);
+  const popOverId = open ? "simple-popover" : undefined;
+  const handleClose = () => {
+    setIsPopOver(null);
+  };
+  const handleBeforeDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(-1, "days")));
+  };
+
+  const handleNextDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
+  };
+  return !isLoading ? (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "14px" }}>
-        <Typography
-          sx={{
-            fontWeight: "700",
-            fontSize: "18px",
-            lineHeight: "22px",
-            textTransform: "capitalize",
-            color: "#E56D8D"
-          }}
-        >
-          30 Appointments Today
+      <Box sx={CalendarStyles().calendarHeaderContainer}>
+        <Typography sx={CalendarStyles().totalAppointmentsText}>
+          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
-        <Box sx={{ fontFamily: "Poppins", fontWeight: "600", fontSize: "18px", lineHeight: "18px", color: "#39383B" }}>
-          <img src={leftArrowPurple} style={{ marginRight: "8px", marginTop: "8px" }} />
-          <img src={calendarIcon} style={{ marginRight: "8px", marginTop: "8px" }} />
-          10 April <span style={{ color: "#84858F" }}>2023</span>
-          <img src={rightArrowPurple} style={{ marginLeft: "8px", marginTop: "8px" }} />
+        <Box sx={CalendarStyles().calendarDateContainer}>
+          <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
+          <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
+          {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+          <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+          <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
         </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between", gap: "16px" }}>
+        <Box sx={CalendarStyles().filterContainer}>
           <Button
             id="basic-button"
             size="medium"
@@ -433,7 +291,7 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> Sort By{" "}
+            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
             <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
@@ -466,7 +324,7 @@ const CalenderView = () => {
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
           >
-            <TuneIcon sx={CalendarStyles().tuneIcon} /> Filter
+            <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
             <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
           </Button>
           <Menu
@@ -493,7 +351,7 @@ const CalenderView = () => {
           </Menu>
         </Box>
       </Box>
-      <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+      <Box sx={CalendarStyles().calendarContainer}>
         <DragAndDropCalendar
           defaultDate={defaultDate}
           defaultView={Views.DAY}
@@ -502,7 +360,7 @@ const CalenderView = () => {
           views={views}
           events={myEvents}
           localizer={localizer}
-          resourceIdAccessor="resourceId"
+          resourceIdAccessor="practitionerId"
           resources={resourceMap}
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
@@ -512,14 +370,30 @@ const CalenderView = () => {
           scrollToTime={new Date()}
           selectable
           resizable
+          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
             event: CustomEvent // Override the default Event component
           }}
           step={15}
           eventPropGetter={eventStyleGetter}
         />
+        <Popover
+          id={popOverId}
+          open={open}
+          anchorEl={isPopOver}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: "center",
+            horizontal: "right"
+          }}
+          sx={CalendarStyles().popOverMainContainer}
+        >
+          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+        </Popover>
       </Box>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 
