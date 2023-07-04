@@ -22,8 +22,10 @@ const ConfirmDialog = ({
   isLoading,
   ...rest
 }) => {
-  const renderLoadingButton = () => (
-    <Button
+  const renderSaveButton = () => {
+    if(isLoading){
+      return (
+      <Button
       disableElevation
       type="submit"
       variant={variant}
@@ -32,14 +34,12 @@ const ConfirmDialog = ({
       sx={CommonStyleConstants().confirmYesButton}
     >
       <>
-        <Box>{btnTxt}</Box>
         <CircularProgress color="inherit" size={16} />
       </>
-    </Button>
-  );
-
-  const renderNormalButton = () => (
-    <Button
+    </Button> );
+    }else{
+      return (
+      <Button
       disableElevation
       type="submit"
       variant={variant}
@@ -49,8 +49,9 @@ const ConfirmDialog = ({
       sx={CommonStyleConstants().confirmYesButton}
     >
       <Box>{btnTxt || "Save"}</Box>
-    </Button>
-  );
+    </Button>);
+    }
+  };
 
   return (
     <Dialog open={open} title={title} titleAlign={titleAlign} onClose={onClose} {...rest}>
@@ -61,7 +62,7 @@ const ConfirmDialog = ({
         ) : (
           <>
             {showCancel && <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}> {btnCancelTxt || "Cancel"} </Button>}
-              {isLoading ? renderLoadingButton() : renderNormalButton()}
+              {renderSaveButton()}
           </>
         )}
       </Box>
