@@ -67,6 +67,7 @@ const Roles = () => {
   //  DELETE DIALOGUE
   const [isOpen, setIsOpen] = useState(false);
   const [delID, setDelID] = useState(0);
+  const [newRole, setNewRole] = useState();
 
   useEffect(() => {
     setIsLoading(true);
@@ -83,7 +84,11 @@ const Roles = () => {
 
   useEffect(() => {
     setRolesCompleteList(rolesData);
-    setRole(rolesData[0]);
+    if (newRole) {
+      setRole(newRole?.role);
+    } else {
+      setRole(rolesData[0]);
+    }
     setCount(rolesData.length);
   }, [rolesData]);
 
@@ -103,6 +108,7 @@ const Roles = () => {
     rolesData?.map((item, index) => {
       if (e.target.outerText === item.roleName) {
         setRole(item);
+        setNewRole(item);
         setValue("roleName", item.roleName);
         setValue("roleDescription", item.roleDescription);
       }
@@ -212,6 +218,21 @@ const Roles = () => {
       },
       asyncRequest: true
     };
+
+    setNewRole({
+      role: {
+        roleId: selRoleID,
+        roleName: data.roleName,
+        roleDescription: data.roleDescription,
+        accessDetails: selectedPermissions,
+        applicationId: 1
+      },
+      createdBy: {
+        userId,
+        role: "MEMBER"
+      },
+      asyncRequest: true
+    });
     setIsLoading(true);
     dispatch(updateUserRolesData(payload))
       .unwrap()
