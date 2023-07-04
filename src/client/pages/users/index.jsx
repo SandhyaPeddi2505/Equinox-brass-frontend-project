@@ -291,7 +291,6 @@ const Users = () => {
         setIsLoading(false);
       })
       .catch((err) => {
-        dispatch(getUsers())
         dispatch(
           showSnackBar({
             open: true,

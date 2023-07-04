@@ -60,13 +60,7 @@ const ConfirmDialog = ({
           customFooter()
         ) : (
           <>
-            {!showCancel ? (
-              <></>
-            ) : (
-              <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}>
-                {btnCancelTxt || "Cancel"}
-              </Button>
-            )}
+            {showCancel && <Button autoFocus onClick={onClose} sx={CommonStyleConstants().confirmNoButton}> {btnCancelTxt || "Cancel"} </Button>}
               {isLoading ? renderLoadingButton() : renderNormalButton()}
           </>
         )}
