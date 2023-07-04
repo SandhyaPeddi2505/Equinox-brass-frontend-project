@@ -107,11 +107,11 @@ export function getServicesTotalAmount(services) {
 
 //BFS algorithm to find node by his ID
 export const bfsSearchName = (graph, targetName) => {
-  const queue = [...graph];
+  const queue = graph ? [...graph] : [];
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceName.includes(targetName)) {
+    if (currNode.serviceName?.toLowerCase().includes(targetName?.toLowerCase())) {
       return currNode;
     }
     if (currNode.services?.length) {
@@ -122,8 +122,10 @@ export const bfsSearchName = (graph, targetName) => {
 };
 // Retrieve all ids from node to his children's
 function getAllIds(node, idList = []) {
-  idList.push(node.serviceName);
-  if (node.services) {
+  if (node.serviceName) {
+    idList.push(node.serviceName);
+  }
+  if (node.services?.length) {
     node.services.forEach((child) => getAllIds(child, idList));
   }
   return idList;

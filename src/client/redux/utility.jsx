@@ -1,5 +1,5 @@
 export const getRoutes = (data) => {
-  const allRoutes = [];
+  const allRoutes = ["/appointment"];
   data &&
     data.map((dt) => {
       allRoutes.push(dt.route);

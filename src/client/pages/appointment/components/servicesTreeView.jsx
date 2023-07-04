@@ -66,7 +66,15 @@ function ServicesTreeView({
           </>
         }
       >
-        {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
+        {Array.isArray(nodes.services)
+          ? nodes.services.map((node) => {
+              if (
+                searchParam ? node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length : true
+              ) {
+                return renderTree(node);
+              }
+            })
+          : null}
       </TreeItem>
     );
   };
@@ -79,8 +87,7 @@ function ServicesTreeView({
       expanded={expanded}
     >
       {treeData.map((node) => {
-        console.log(node, getAllChild(node));
-        if (searchParam ? node.serviceName.includes(searchParam) : true) {
+        if (searchParam ? node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length : true) {
           return renderTree(node);
         }
       })}
