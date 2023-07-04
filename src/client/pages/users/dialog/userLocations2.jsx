@@ -57,7 +57,6 @@ const userLocations2 = (props) => {
   const [email, setEmail] = useState(props?.email);
   const [active, setActive] = useState(props?.activeSwitch);
 
-
   const [assignedLoc, setAssignedLoc] = useState(() => {
     const initialState = [];
     props?.assignedLocations?.userLocationRoles?.map((d) => {
@@ -344,7 +343,7 @@ const userLocations2 = (props) => {
     };
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
-      payload.user.accessLocked = props?.activeSwitch || props?.assignedLocations?.accessLocked;
+      payload.user.accessLocked = props?.activeSwitch ;
       payload.modifiedBy = {
         userId: getCachedUser().username,
         role: "MEMBER"

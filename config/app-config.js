@@ -13,7 +13,7 @@ module.exports = {
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /^(\+\d\s\(\d{3}\)\s\d{3}-\d{4}|\+\d{2}\s\d{2}\s\d{4}\s\d{4}|\d{2}\s\d{4}\s\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s\d{3}-\d{4}|\d{3}-\d{3}-\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4})$/,
+      /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
   },
   dayOfWeek: {
@@ -119,7 +119,11 @@ module.exports = {
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
     DATE_DAY_FORMAT: "dddd",
-    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY"
+    DATE_MONTH_FORMAT: "MMMM",
+    DATE_YEAR_FORMAT: "yy",
+    DATE_AND_MONTH_FORMAT: "DD MMM",
+    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
+    TIME_FORMAT: "h:mm A"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -142,6 +146,7 @@ module.exports = {
     SERVICE_DETAILS: "serviceDetails",
     CUSTOM_AVAIABLITY: "customAvaiablity",
     STANDARD_AVAILABILITY: "standardAvailability",
+    UNIVERSAL_CALENDAR: "universalCalendar",
     SERVICES: "services",
     TECHNICIANS: "technicians",
     CLIENT_HISTORY: "clientHistorySlice",

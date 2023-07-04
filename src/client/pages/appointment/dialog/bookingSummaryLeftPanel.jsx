@@ -79,8 +79,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
                 if (item) {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>{item.practitioner.name}</Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>{item.serviceName}</Typography>
+                      <Typography sx={AppointmentStyles().summarySubTitle}>{item?.practitioner?.name}</Typography>
+                      <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.serviceName}</Typography>
                     </Box>
                   );
                 }
