@@ -1,6 +1,6 @@
 // import packages
 import React, { lazy } from "react";
-import { Box, Button } from "@mui/material";
+import { Box, Button, CircularProgress } from "@mui/material";
 import CommonStyleConstants from "../CommonStyleConstants";
 
 // import componets
@@ -21,6 +21,7 @@ const ConfirmDialog = ({
   customFooter,
   showCancel,
   buttonAlign,
+  isLoading,
   ...rest
 }) => (
   <Dialog open={open} title={title} titleAlign={titleAlign} onClose={onClose} {...rest}>
@@ -42,7 +43,7 @@ const ConfirmDialog = ({
             disabled={disableSave}
             sx={CommonStyleConstants().confirmYesButton}
           >
-            {btnTxt || "Save"}
+            {isLoading ?<>  <Box>{btnTxt}</Box>  <CircularProgress color="inherit" size={16} /></>: btnTxt || "Save"}
           </Button>
         </>
       )}
@@ -54,8 +55,8 @@ export default ConfirmDialog;
 
 ConfirmDialog.defaultProps = {
   open: false,
-  onSave: () => {},
-  onClose: () => {},
+  onSave: () => { },
+  onClose: () => { },
   titleAlign: "left" | "center",
   btnTxt: null,
   disableSave: false,
