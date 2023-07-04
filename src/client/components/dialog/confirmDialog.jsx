@@ -22,6 +22,8 @@ const ConfirmDialog = ({
   isLoading,
   ...rest
 }) => {
+  const buttonStyles = CommonStyleConstants().getButtonStyles(buttonAlign);
+
   const renderSaveButton = () => {
     if(isLoading){
       return (
@@ -56,7 +58,7 @@ const ConfirmDialog = ({
   return (
     <Dialog open={open} title={title} titleAlign={titleAlign} onClose={onClose} {...rest}>
       {children}
-      <Box sx={{ display: "flex", justifyContent: buttonAlign === "center" ? "center" : "flex-end", mt: 4 }}>
+      <Box sx={buttonStyles}>
         {customFooter ? (
           customFooter()
         ) : (
