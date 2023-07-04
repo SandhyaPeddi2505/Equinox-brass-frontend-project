@@ -100,6 +100,7 @@ function Row(props) {
                                 onChange={(e) =>
                                   handleServicePackage(e.target.checked, {
                                     ...service,
+                                    isPackage: true,
                                     packageId: row.id,
                                     servicePackageName: row.servicePackageName
                                   })

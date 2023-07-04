@@ -30,28 +30,16 @@ function Row(props) {
           {row.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.startDate ? (
-            <>
-              {moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.startDate ? <>{moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.validTill ? (
-            <>
-              {moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}
-            </>
-          ) : (
-            "--"
-          )}
+          {row.validTill ? <>{moment(row.validTill).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          {row.totalAmount}
+          ${row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.quantity}
@@ -120,7 +108,9 @@ export default function ClientDataTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => <Row key={index} row={row} />)}
+            {servicepackage?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => (
+              <Row key={index} row={row} />
+            ))}
           </TableBody>
         </Table>
       </TableContainer>
