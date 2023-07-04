@@ -59,8 +59,9 @@ const SelectServices = ({
   }, [serviceGroupsData]);
 
   useEffect(() => {
-    if (serviceSelection?.length) {
-      let grouped_data = _.groupBy(serviceSelection, "serviceGroupName");
+    if (serviceSelection?.length || servicePackageSelection?.length) {
+      const allServices = serviceSelection.concat(servicePackageSelection);
+      let grouped_data = _.groupBy(allServices, "serviceGroupName");
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
@@ -73,7 +74,7 @@ const SelectServices = ({
   }, [serviceSelection, servicePackageSelection]);
 
   const handleServiceGroup = (event, service) => {
-    if (event) {
+    if (event?.stopPropagation) {
       event.stopPropagation();
     }
     if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
@@ -106,7 +107,6 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
-    setSearchParam(value);
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       //Collecting all parent ID's to expand the tree
@@ -114,16 +114,20 @@ const SelectServices = ({
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
     setExpanded(nodeIds);
+
+    setSearchParam(value);
   };
+
+  //searching if service is available in direct services/packages
   const isServiceAvailable = (serviceId, isPackages) => {
-    let serviceData = {};
+    let serviceData;
     if (isPackages) {
       if (servicePackagesData?.length) {
         servicePackagesData.forEach((element) => {
           if (element.services?.length) {
             element.services.forEach((item) => {
               if (item.eventTypeId === serviceId) {
-                serviceData = item;
+                serviceData = { ...item, packageId: element.id };
                 return "";
               }
             });
