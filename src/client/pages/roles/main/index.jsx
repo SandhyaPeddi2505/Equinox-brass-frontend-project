@@ -199,7 +199,7 @@ const Roles = () => {
       },
       createdBy: {
         userId,
-        role: "MEMBER"
+        role: data.roleName
       },
       asyncRequest: true
     });
@@ -214,7 +214,7 @@ const Roles = () => {
       },
       createdBy: {
         userId,
-        role: "MEMBER"
+        role: data.roleName
       },
       asyncRequest: true
     };
@@ -229,7 +229,7 @@ const Roles = () => {
       },
       createdBy: {
         userId,
-        role: "MEMBER"
+        role: data.roleName
       },
       asyncRequest: true
     });
