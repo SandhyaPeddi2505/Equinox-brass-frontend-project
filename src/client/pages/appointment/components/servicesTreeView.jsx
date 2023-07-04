@@ -21,6 +21,13 @@ function ServicesTreeView({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
+  //searching if service is available in nested services or not
+  const isNodeAvailable = (searchParam, node) => {
+    if (searchParam) {
+      return node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length;
+    }
+    return true;
+  };
   const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
       setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
@@ -68,9 +75,7 @@ function ServicesTreeView({
       >
         {Array.isArray(nodes.services)
           ? nodes.services.map((node) => {
-              if (
-                searchParam ? node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length : true
-              ) {
+              if (isNodeAvailable(searchParam, node)) {
                 return renderTree(node);
               }
             })
@@ -87,7 +92,7 @@ function ServicesTreeView({
       expanded={expanded}
     >
       {treeData.map((node) => {
-        if (searchParam ? node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length : true) {
+        if (isNodeAvailable(searchParam, node)) {
           return renderTree(node);
         }
       })}

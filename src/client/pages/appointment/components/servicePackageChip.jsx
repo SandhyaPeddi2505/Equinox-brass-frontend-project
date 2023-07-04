@@ -4,7 +4,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { ClearRounded } from "@mui/icons-material";
-function ServicePackageChip({ details, isAvailableInServices, onDelete }) {
+function ServicePackageChip({ details, handleClick, isAvailableInServices, onDelete }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -19,7 +19,7 @@ function ServicePackageChip({ details, isAvailableInServices, onDelete }) {
           {")"}
         </Typography>
         {isAvailableInServices && (
-          <Typography variant="body2" sx={AppointmentStyles().servicePackageChipLink}>
+          <Typography variant="body2" sx={AppointmentStyles().servicePackageChipLink} onClick={() => handleClick()}>
             {locales[language].REGULAR_SERVICE}
           </Typography>
         )}
