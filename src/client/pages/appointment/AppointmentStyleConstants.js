@@ -543,6 +543,12 @@ const AppointmentStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+
+  const datepickerStyle= {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -649,7 +655,8 @@ const AppointmentStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    datepickerStyle
   };
 };
 export default AppointmentStyles;

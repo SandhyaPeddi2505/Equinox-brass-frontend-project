@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 
 function AvailabilityTimeSlots({
@@ -211,6 +212,7 @@ function AvailabilityTimeSlots({
       ) : (
         ""
       )}{" "}
+      <RecurringAppointment/>
     </>
   );
 }
