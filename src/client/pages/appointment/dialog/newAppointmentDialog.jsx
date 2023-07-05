@@ -258,6 +258,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     switch (step) {
       case 0:
         return isShowAddAppointmentLine;
+      case 1:
+        return selectedStates?.location?.id;
       case 2:
         return serviceSelectionGrouped?.length;
       case 4:
@@ -279,7 +281,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           handleServiceAddMore={handleServiceAddMore}
           handleRemoveService={handleRemoveService}
           serviceSelection={serviceSelection}
-          serviceSelectionGrouped={serviceSelectionGrouped}
         />
       ) : (
         <Dialog
@@ -302,7 +303,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               handleStepOneBackButton={handleStepOneBackButton}
               isShowNextButton={isShowNextButton(currentStep)}
               currentStepInParent={currentStep}
-              submitButtonText={locales[language].CREATE_APPOINTMENT}
+              submitButtonText={locales[language].BOOKING_SUMMARY}
             />
           </form>
         </Dialog>

@@ -201,19 +201,3 @@ export function getSpecificPractioners(practitionerData, idList) {
   }
   return filteredData;
 }
-
-export const filterServicePackages = (services) => {
-  let grouped_data = [];
-  if (services.length) {
-    const packages = services.filter((e) => e.isPackage);
-    grouped_data = _.groupBy(packages, "packageId");
-  }
-  return grouped_data;
-};
-export const filterDirectServices = (serviceSelectionGrouped) => {
-  let directServices = [];
-  if (serviceSelectionGrouped.length) {
-    directServices = services.filter((e) => !e.isPackage);
-  }
-  return directServices;
-};
