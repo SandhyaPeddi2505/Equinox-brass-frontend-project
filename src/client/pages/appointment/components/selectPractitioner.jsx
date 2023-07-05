@@ -113,20 +113,20 @@ const SelectPractitioner = ({
   }, []);
 
   const anyFemalePractitioner = {
-    firstName: "Any",
+    firstName: locales[language].ANY,
     gender: "Female",
     id: -1,
     lastName: ""
   };
   const anyMalePractitioner = {
-    firstName: "Any",
+    firstName: locales[language].ANY,
     gender: "Male",
     id: -2,
     lastName: ""
   };
 
   const anyNonBinaryPractitioner = {
-    firstName: "Any",
+    firstName: locales[language].ANY,
     gender: "NA",
     id: -3,
     lastName: ""
