@@ -3,6 +3,9 @@ import { Box, Collapse, IconButton, Paper, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { useSelector } from "react-redux";
+import { locales } from "@translations";
+import { GRATUITY } from "@config/app-config";
+import { Link } from "react-router-dom";
 
 function BookingSummaryRightPanel({
   gratuity,
@@ -19,8 +22,7 @@ function BookingSummaryRightPanel({
   serviceSelection,
   isOpenGratuity,
   setIsOpenGratuity,
-  gratuityPercentages,
-  tax
+  gratuityPercentages
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;

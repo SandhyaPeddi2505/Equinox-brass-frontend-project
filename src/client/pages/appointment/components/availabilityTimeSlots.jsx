@@ -18,7 +18,11 @@ function AvailabilityTimeSlots({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [uniqueSlotsData, setUniqueSlotsData] = useState({ selectedIdTimeSlots: {}, unSelectedIdTimeSlots: {} });
+  const [uniqueSlotsData, setUniqueSlotsData] = useState({
+    selectedIdTimeSlots: {},
+    unSelectedIdTimeSlots: {},
+    any: false
+  });
 
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
@@ -70,6 +74,7 @@ function AvailabilityTimeSlots({
     if (allUnSelectedSlots?.length || allSelectedSlots?.length) {
       setUniqueSlotsData((prev) => ({
         ...prev,
+        any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1 ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime"]) : allSelectedSlots,
           "employeeName"
@@ -184,9 +189,9 @@ function AvailabilityTimeSlots({
           })}
         </>
       ) : (
-        getNoSlotsMessage()
+        !uniqueSlotsData.any && getNoSlotsMessage()
       )}{" "}
-      {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots)?.length ? (
+      {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots)?.length && !uniqueSlotsData.any ? (
         <Divider sx={AppointmentStyles().dividerText}>{locales[language].NEED_OTHER_PRACTITIONERS}</Divider>
       ) : (
         ""
@@ -214,7 +219,7 @@ function AvailabilityTimeSlots({
           })}
         </>
       ) : (
-        ""
+        uniqueSlotsData.any && getNoSlotsMessage()
       )}{" "}
     </>
   );

@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Button, Dialog, IconButton } from "@mui/material";
+import { Dialog, IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -13,6 +13,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import BookingSummaryDialog from "./bookingSummaryDialog";
+import { USER_APPROACH } from "@config/app-config";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
@@ -106,7 +107,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     getAllServices(services);
     setBookingSummaryData({
       location: selectedStates?.location,
-      customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
+      customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
       services: services,
       appointmentDate: selectedDate
     });
@@ -265,7 +266,6 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         return true;
     }
   };
-
   return (
     <>
       {isShowBookingSummary ? (

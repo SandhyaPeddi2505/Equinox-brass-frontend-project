@@ -60,8 +60,12 @@ const SelectDateTime = ({
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
             if (service?.serviceId === selectedCriteria.serviceId) {
-              if (service.practitioner?.id) {
+              if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
+              } else if (service.selectedAnyIds?.length) {
+                service.selectedAnyIds.forEach((item) => {
+                  apiPayload.selectedIds.push(item.id);
+                });
               } else {
                 apiPayload.any = true;
               }

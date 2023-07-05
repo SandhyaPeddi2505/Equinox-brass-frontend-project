@@ -19,6 +19,8 @@ import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, PRACTITIONER_VALUES } from "@config/app-config";
 import { isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
+import { getSpecificPractioners } from "@utils/appointment";
+import { ANY_PRACTITIONER_IDS } from "@config/app-config";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -44,7 +46,7 @@ function PractitionerGroupTabs({
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-  
+
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -74,13 +76,23 @@ function PractitionerGroupTabs({
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
+            const practitioner = findPractitionerById(practitionerData, parseInt(pId));
             return {
               ...service,
               any,
-              practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
-              unSelectedIds: practitionerData.filter((e) => {
-                return pId != e.id;
-              })
+              practitioner: pId !== "" && practitionerData && practitioner,
+              selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
+              unSelectedIds: !pId
+                ? practitionerData.filter((e) => {
+                    return pId != e.id;
+                  })
+                : pId < 0 &&
+                  getSpecificPractioners(
+                    practitionerData,
+                    ANY_PRACTITIONER_IDS.filter((e) => {
+                      return pId != e.id;
+                    })
+                  )
             };
           }
           return service;
