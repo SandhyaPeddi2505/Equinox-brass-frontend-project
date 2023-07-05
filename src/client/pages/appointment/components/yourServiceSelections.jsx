@@ -19,62 +19,90 @@ function ServiceSelection({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  function handleServiceChange(serviceData, isPackages) {
-    handleServiceGroup(false, serviceData);
-    handleServicePackage(!isPackages, serviceData);
+
+  //to handle switching btwn direct services and package services
+  function handleServiceSwitch(serviceData, isPackages) {
+    handleServiceGroup(isPackages, serviceData);
+    handleServicePackage(isPackages, serviceData);
   }
+  const hasDirectServices = (serviceSelectionGrouped) => {
+    const newData = serviceSelectionGrouped.map((element) => {
+      const directServices = element.services.filter((each) => !each.isPackage);
+      if (directServices?.length) {
+        return {
+          ...element,
+          services: directServices
+        };
+      }
+    });
+    return newData;
+  };
   return (
     <Grid item lg={4} md={4}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
       <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
 
-      {serviceSelectionGrouped?.length
-        ? serviceSelectionGrouped?.map((serviceGroup) => {
-            const IconURL = serviceGroup?.services?.length
-              ? getGroupIconURL(serviceGroup?.services[0]?.iconURL ? serviceGroup?.services[0]?.iconURL : "")
-              : "";
+      {serviceSelectionGrouped?.length && hasDirectServices(serviceSelectionGrouped)?.length
+        ? hasDirectServices(serviceSelectionGrouped)?.map((serviceGroup) => {
+            const IconURL =
+              (serviceGroup?.services?.length &&
+                getGroupIconURL(serviceGroup?.services[0]?.iconURL ? serviceGroup?.services[0]?.iconURL : "")) ||
+              "";
             return (
               <>
                 <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
                   {IconURL && <img src={IconURL} alt="no-icon" style={AppointmentStyles().selectedServiceIcon} />}{" "}
                   {serviceGroup?.serviceGroupName}
                 </Typography>
-                {serviceGroup?.services?.map((service, key) => {
-                  const isAvailableInServicePackage = isServiceAvailable(service.serviceId, true);
-                  return (
-                    <>
-                      <Chip
-                        key={key}
-                        label={service?.serviceName}
-                        sx={AppointmentStyles().selectedServiceDesc}
-                        onDelete={(event) => handleServiceGroup(event, service)}
-                      />{" "}
-                      {isAvailableInServicePackage && isExistingUser && (
-                        <CustomTooltip
-                          title={
-                            <React.Fragment>
-                              {locales[language].PLEASE}
-                              <span
-                                color="primary"
-                                style={AppointmentStyles().tooltipLink}
-                                // onClick={() => handleServiceChange(isAvailableInServicePackage)}
-                              >
-                                {locales[language].CLICK_HERE}
-                              </span>
-                              {locales[language].USE_FROM_SERVICE_PACKAGE}
-                            </React.Fragment>
-                          }
-                          placement="right"
-                          size="lg"
-                          variant="outline"
-                          color=""
-                          sx={AppointmentStyles().serviceToolTip}
-                        >
-                          <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
-                        </CustomTooltip>
-                      )}
-                    </>
-                  );
+                {serviceGroup?.services?.map((service) => {
+                  if (!service.isPackage) {
+                    const isAvailableInServicePackage = isServiceAvailable(service.serviceId, true);
+                    return (
+                      <>
+                        <Chip
+                          key={service.serviceId}
+                          label={service?.serviceName}
+                          sx={AppointmentStyles().selectedServiceDesc}
+                          onDelete={(event) => handleServiceGroup(event, service)}
+                        />{" "}
+                        {isAvailableInServicePackage && isExistingUser && (
+                          <CustomTooltip
+                            title={
+                              <React.Fragment>
+                                {locales[language].PLEASE}
+                                <span
+                                  color="primary"
+                                  style={AppointmentStyles().tooltipLink}
+                                  onClick={() =>
+                                    handleServiceSwitch(
+                                      {
+                                        ...isAvailableInServicePackage,
+                                        serviceGroupName: serviceGroup.serviceGroupName,
+                                        eventGroupId: serviceGroup.serviceGroupId,
+                                        serviceId: service.serviceId,
+                                        isPackage: true
+                                      },
+                                      true
+                                    )
+                                  }
+                                >
+                                  {locales[language].CLICK_HERE}
+                                </span>
+                                {locales[language].USE_FROM_SERVICE_PACKAGE}
+                              </React.Fragment>
+                            }
+                            placement="right"
+                            size="lg"
+                            variant="outline"
+                            color=""
+                            sx={AppointmentStyles().serviceToolTip}
+                          >
+                            <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
+                          </CustomTooltip>
+                        )}
+                      </>
+                    );
+                  }
                 })}
               </>
             );
@@ -93,7 +121,7 @@ function ServiceSelection({
                 <ServicePackageChip
                   key={servicePackage.eventTypeId}
                   details={servicePackage}
-                  handleClick={() => handleServiceChange(isAvailableInServices)}
+                  handleClick={() => handleServiceSwitch(isAvailableInServices)}
                   isAvailableInServices={isAvailableInServices}
                   onDelete={() => handleServicePackage(false, servicePackage)}
                 />

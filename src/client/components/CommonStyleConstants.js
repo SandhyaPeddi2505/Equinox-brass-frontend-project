@@ -164,6 +164,16 @@ const CommonStyleConstants = () => {
     marginLeft: { lg: "16px", md: "4px", sm: "4px" },
     marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
+  const getButtonStyles = (buttonAlign) => {
+    let justifyContent = buttonAlign === "center" ? "center" : "flex-end";
+    let marginTop = 4;
+  
+    return {
+      display: "flex",
+      justifyContent: justifyContent,
+      marginTop: marginTop,
+    };
+  };
   return {
     gridContainer,
     checkBoxGroupName,
@@ -189,7 +199,8 @@ const CommonStyleConstants = () => {
     confirmNoButton,
     confirmYesButton,
     headerButton,
-    headerButtonLoading
+    headerButtonLoading,
+    getButtonStyles
   };
 };
 

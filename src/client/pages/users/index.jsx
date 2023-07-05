@@ -279,6 +279,7 @@ const Users = () => {
       .unwrap()
       .then((resp) => {
         getUsersList();
+        dispatch(getUsers())
         dispatch(
           showSnackBar({
             open: true,
@@ -409,6 +410,7 @@ const Users = () => {
         onClose={closeDialog}
         showCancel={true}
         onSave={() => deleteUserRecord(rowRecord.userId)}
+        isLoading={isLoading}
       >
         <Box component="div" sx={{ mt: 2, p: 2 }}>
           Do you want to Delete this user?
