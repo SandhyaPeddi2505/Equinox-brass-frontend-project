@@ -386,5 +386,6 @@
   "CONFIRM_APPOINTMENT": "The appointment has been confirmed.",
   "SERVICE_DETAILS": "Service Details",
   "PROFILE_DETAILS": "Profile Details",
-  "SERVICE_LOCATION": "Service Location"
+  "SERVICE_LOCATION": "Service Location",
+  "NA":"NA"
 }
