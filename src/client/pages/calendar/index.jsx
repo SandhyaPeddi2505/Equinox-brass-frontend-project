@@ -20,9 +20,8 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import flagIconRed from "@assets/images/svg/flag-icon-red.svg";
 import CustomFirstFlag from "./components/customFirstFlag";
-import getResourcesList from "@redux/slices/universalCalendar.slice";
+import { getResourcesList } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
@@ -45,7 +44,6 @@ const CalenderView = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-    // dispatch(getResourcesList(moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT)))
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
