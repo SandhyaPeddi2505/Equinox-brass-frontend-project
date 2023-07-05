@@ -1,6 +1,16 @@
 import React, { useState } from "react";
 
-import { Box, Grid, Typography, Button, IconButton, Divider, TextField, Autocomplete } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Typography,
+  Button,
+  IconButton,
+  Divider,
+  TextField,
+  Autocomplete,
+  InputAdornment
+} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
 import { locales } from "@translations";
@@ -14,8 +24,11 @@ import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
+  console.log(selectedEvent)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
 
   const [timeSlot, setTimeSlot] = useState(
     `${moment(new Date(selectedEvent.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
@@ -47,6 +60,49 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     navigate("/appointment-details");
   };
 
+  const availableSlots = [
+    {
+      date: "2023-07-03",
+      timeSlots: [
+        {
+          startTime: "08:00 AM",
+          endTime: "08:30 AM"
+        },
+        {
+          startTime: "09:00 AM",
+          endTime: "09:30 AM"
+        }
+      ]
+    },
+    {
+      date: "2023-07-03",
+      _timeSlots: [
+        {
+          startTime: "00:00 AM",
+          endTime: "00:30 AM"
+        },
+        {
+          startTime: "01:00 AM",
+          endTime: "02:30 AM"
+        }
+      ]
+    }
+  ];
+
+  const getAvailableDateSlots = (slots) => {
+    const dateSlots = slots?.map((x) => moment(x.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
+    return [...new Set(dateSlots)];
+  };
+  const getTimeSlotsByDate = (date) => {
+    const timeSlots = availableSlots?.find((x) => {
+      console.log(new Date(x.date));
+      console.log(new Date(date));
+
+      return new Date(x?.date) === new Date(date);
+    })?.timeSlots;
+    console.log(timeSlots, "Time Slots");
+    return getTimeSlots(timeSlots);
+  }
   return (
     <>
       <Box sx={CalendarStyles().popOverContainer}>
@@ -85,7 +141,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2}>
             <Grid item lg={6}>
-              <Controller
+              {/* <Controller
                 name="Date"
                 control={control}
                 render={({ field: { value, ...rest } }) => (
@@ -100,12 +156,29 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                     helperText={errors.date ? errors.dob.message : null}
                   />
                 )}
+              /> */}
+               <Autocomplete
+                freeSolo
+                options={getAvailableDateSlots(availableSlots)}
+                sx={{}}
+                value={selectedDate}
+                onChange={(event, value) => {
+                  value ? setSelectedDate(value) : setSelectedDate("");
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label={locales[language].DATE}
+                    variant="outlined"
+                    sx={CalendarStyles().autoCompleteText}
+                  />
+                )}
               />
             </Grid>
             <Grid item lg={6}>
               <Autocomplete
                 freeSolo
-                options={getTimeSlots(timeSlots)}
+                options={getTimeSlotsByDate(selectedDate)}
                 sx={{}}
                 value={timeSlot}
                 renderInput={(params) => (

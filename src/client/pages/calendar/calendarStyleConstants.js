@@ -70,7 +70,7 @@ const CalendarStyles = () => {
     marginRight: "12px",
     ".MuiInputBase-root": {
       fontSize: "12px",
-    },
+    }
   };
   const popOverHeaderText = {
     fontWeight: "600",

@@ -52,8 +52,8 @@ export const findServiceElementId = (value, data, list = []) => {
 
 export const getTimeSlots = (timeSlots) => {
   const data = [];
-  timeSlots.forEach((x) => {
-    data.push(`${x.start} - ${x.end}`);
+  timeSlots?.forEach((x) => {
+    data.push(`${x.startTime} - ${x.endTime}`);
   });
   return data;
 };
