@@ -40,7 +40,7 @@ export const styleData = {
   },
   buttonClose: {
     position: "absolute",
-    left: "955px",
+    left: "1175px",
     top: "35px",
     color: (theme) => theme.palette.grey[500]
   },

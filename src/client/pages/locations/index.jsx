@@ -107,13 +107,6 @@ const Locations = () => {
     });
     setFilteredList(filterBySearch);
   };
-  const locationsTableList = () => {
-    if (filteredList.length > 0) {
-      return filteredList;
-    } else if (searchedValue !== "" && filteredList.length < 1) {
-      return [];
-    } else return listData.data;
-  };
 
   // DATA COLUMNS
   const columns = [
@@ -193,6 +186,8 @@ const Locations = () => {
         );
         dispatch(locationsList());
         setDeleteOpen(!isDeleteOpen);
+        setsearchedValue("");
+        setFilteredList([]);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -204,6 +199,8 @@ const Locations = () => {
           })
         );
         setDeleteOpen(!isDeleteOpen);
+        setsearchedValue("");
+        setFilteredList([]);
         setIsLoading(false);
       });
   };
@@ -228,7 +225,12 @@ const Locations = () => {
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
+          <Table
+            labelRowsPerPage={"Per"}
+            rows={filteredList?.length ? filteredList : listData?.data}
+            rowClickAction={viewDetails}
+            columns={columns}
+          />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading} />

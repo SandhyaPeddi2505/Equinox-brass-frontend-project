@@ -51,7 +51,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const items = JSON.parse(localStorage.getItem("app_meta"));
 
   useEffect(() => {
-    handleCountryChange({ target: { value: data.countryId } });
+    handleCountryChange({ target: { value: data?.countryId } });
   }, [data]);
 
   useEffect(() => {
@@ -116,7 +116,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       phoneNumber: data.phoneNumber,
       addressLine1: data.addressLine1,
       addressLine2: data.addressLine2,
-      countryId: data.country,
+      countryId: data.countryId,
       stateId: data.state,
       cityId: data.city,
       locationCode: data.locationCode,

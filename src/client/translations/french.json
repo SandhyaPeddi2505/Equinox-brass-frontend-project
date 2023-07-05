@@ -363,6 +363,10 @@
   "SERVICE_DETAILS": "Détails des services",
   "PROFILE_DETAILS": "Détails du profil",
   "BIRTHDATE_SMALL": "Date de naissance",
-  "SERVICE_LOCATION": "Emplacement du service"
+  "SERVICE_LOCATION": "Emplacement du service",
+  "NA":"NA",
+  "RECURRING_CHARGE":"Frais récurrents",
+  "RECURRING_EVENT_DETAILS":"Détails de l'événement récurrent",
+  "OCCURS_EVERY":"Se produit tous les"
 }
  
