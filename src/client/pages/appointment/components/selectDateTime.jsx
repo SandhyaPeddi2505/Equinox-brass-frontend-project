@@ -53,7 +53,7 @@ const SelectDateTime = ({
     if (Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
-        unSelectedIds: null,
+        unselectedIds: null,
         any: false
       };
       serviceSelectionGrouped.forEach((serviceGrp) => {
@@ -62,11 +62,12 @@ const SelectDateTime = ({
             if (service?.serviceId === selectedCriteria.serviceId) {
               if (service.practitioner?.id) {
                 apiPayload.selectedIds.push(service.practitioner.id);
+              } else {
+                apiPayload.any = true;
               }
-              apiPayload.unSelectedIds = service.unSelectedIds?.length
+              apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
-              apiPayload.any = Boolean(service.any);
               setAvailabilitiesPayload(apiPayload);
             }
           });

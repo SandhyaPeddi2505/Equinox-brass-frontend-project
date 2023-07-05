@@ -45,10 +45,6 @@ export const findServiceElementId = (value, data, list = []) => {
   }
   return list;
 };
-// Get IDs of all children from specific node
-// export const getAllChild = (id, data) => {
-//   return getAllIds(bfsSearch(data, id));
-// };
 
 export const getTimeSlots = (timeSlots) => {
   const data = [];
@@ -123,7 +119,7 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
     data.forEach((element) => {
       element.services.forEach((item) => {
         if (employeeId) {
-          if (item.practitioner?.id === employeeId) {
+          if (item.practitioner?.id === employeeId || (!item.practitioner && item.serviceId === serviceId)) {
             value = item.serviceId;
             return "";
           }

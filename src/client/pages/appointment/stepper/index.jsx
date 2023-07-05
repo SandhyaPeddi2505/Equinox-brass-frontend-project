@@ -23,8 +23,9 @@ function Stepper({
   module,
   setCurrentStepInParent,
   isLoading,
-  hideNextButton,
-  handleStepOneBackButton
+  isShowNextButton,
+  handleStepOneBackButton,
+  currentStepInParent
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
@@ -33,10 +34,10 @@ function Stepper({
   const [hideBackButton, setHideBackButton] = useState(true);
 
   useEffect(() => {
-    setCompletedStep(0);
-    setCurrentStep(0);
-    setCurrentStepInParent instanceof Function && setCurrentStepInParent(0);
-  }, []);
+    setCompletedStep(currentStepInParent);
+    setCurrentStep(currentStepInParent);
+    setCurrentStepInParent instanceof Function && setCurrentStepInParent(currentStepInParent);
+  }, [currentStepInParent]);
 
   useEffect(() => {}, [completedStep, open]);
 
@@ -142,12 +143,12 @@ function Stepper({
                   <Button sx={stepperStyle().proceedButtons}>
                     <CircularProgress color="inherit" size={22} />
                   </Button>
-                ) : currentStep === stepDefinations?.length - 1 ? (
+                ) : currentStep === stepDefinations?.length - 1 && isShowNextButton ? (
                   <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
                     {submitButtonText}
                   </Button>
                 ) : (
-                  !hideNextButton && (
+                  isShowNextButton && (
                     <Button
                       sx={stepperStyle().proceedButtons}
                       onClick={() => submitButtonCallBack(proceed)} //proceed

@@ -18,7 +18,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(0);
   const [selectedStates, setSelectedStates] = useState({});
   /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
@@ -89,15 +89,21 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
+  const getAllServices = (list = []) => {
+    if (allTabsPayload?.length) {
+      allTabsPayload.forEach((group) => {
+        if (group.services?.length) {
+          group.services.forEach((item) => {
+            list.push(item);
+          });
+        }
+      });
+    }
+    return list;
+  };
   const onSubmit = (data) => {
     const services = [];
-    allTabsPayload.forEach((group) => {
-      if (group.services?.length) {
-        group.services.forEach((item) => {
-          services.push(item);
-        });
-      }
-    });
+    getAllServices(services);
     setBookingSummaryData({
       location: selectedStates?.location,
       customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
@@ -247,14 +253,19 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       );
     }
   };
-  const isHideNextButton = (step) => {
+  const isShowNextButton = (step) => {
     switch (step) {
       case 0:
-        return !isShowAddAppointmentLine;
+        return isShowAddAppointmentLine;
       case 2:
-        return !serviceSelectionGrouped?.length;
+        return serviceSelectionGrouped?.length;
+      case 4:
+        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+      default:
+        return true;
     }
   };
+
   return (
     <>
       {isShowBookingSummary ? (
@@ -289,7 +300,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               handleStepOneBackButton={handleStepOneBackButton}
-              hideNextButton={isHideNextButton(currentStep)}
+              isShowNextButton={isShowNextButton(currentStep)}
+              currentStepInParent={currentStep}
               submitButtonText={locales[language].CREATE_APPOINTMENT}
             />
           </form>
