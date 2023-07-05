@@ -280,6 +280,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           handleServiceAddMore={handleServiceAddMore}
           serviceSelection={serviceSelection}
           handleRemoveService={handleRemoveService}
+          serviceSelectionGrouped={serviceSelectionGrouped}
         />
       ) : (
         <Dialog

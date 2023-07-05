@@ -59,6 +59,7 @@ const BookingSummaryDialog = ({
 
   const { appointmentDate, customerDetails, location, services } = bookingSummaryData;
   const packages = filterServicePackages(services);
+  const DirectServices = filterDirectServices(services);
   const reqParam = {
     locationId: location?.id,
     appointmentDate,
