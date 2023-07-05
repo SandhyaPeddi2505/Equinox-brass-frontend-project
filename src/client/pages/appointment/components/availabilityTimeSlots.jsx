@@ -19,12 +19,17 @@ function AvailabilityTimeSlots({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [uniqueSlotsData, setUniqueSlotsData] = useState({ selectedIdTimeSlots: {}, unSelectedIdTimeSlots: {} });
+  const [uniqueSlotsData, setUniqueSlotsData] = useState({
+    selectedIdTimeSlots: {},
+    unSelectedIdTimeSlots: {},
+    any: false
+  });
   const [isRecurring, setIsRecurring] = useState(false);
   const [timeslotClicked, setTimeslotClicked] = useState(false);
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
   };
+
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
@@ -61,9 +66,9 @@ function AvailabilityTimeSlots({
                 element.newSlotsList.push({
                   ...eachSlot,
                   ...availabilityData,
-                  name: getName(item),
+                  employeeName: getName(item),
                   employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId)
+                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
                 });
               }
             });
@@ -75,21 +80,26 @@ function AvailabilityTimeSlots({
     if (allUnSelectedSlots?.length || allSelectedSlots?.length) {
       setUniqueSlotsData((prev) => ({
         ...prev,
+        any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
-          allSelectedSlots.length > 1 ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime"]) : allSelectedSlots,
-          "name"
+          allSelectedSlots.length > 1
+            ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime", "employeeId"])
+            : allSelectedSlots,
+          "employeeName"
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? getUniqueObjects(allUnSelectedSlots, ["startTime", "endTime"])
+            ? getUniqueObjects(allUnSelectedSlots, ["startTime", "endTime", "employeeId"])
             : allUnSelectedSlots,
-          "name"
+          "employeeName"
         )
       }));
     }
-  }, [availabilities, selectedDate]);
+  }, [availabilities, selectedDate, selectedCriteria]);
 
   function handleSlotSelection(timeSlot) {
+    setTimeslotClicked(!timeslotClicked)
+    console.log('timeSlot', timeSlot);
     setTimeslotClicked(!timeslotClicked)
     console.log('timeSlot', timeSlot);
     let modifiedSlots = [...selectedSlots];
@@ -102,12 +112,13 @@ function AvailabilityTimeSlots({
               const timeData = {
                 start: timeSlot.startTime,
                 end: timeSlot.endTime,
-                isRecurring: false
+                isRecurring: false,
+                employeeId: timeSlot.employeeId
               };
               if (selectedSlots?.length && selectedSlots.find((e) => e.groupId === selectedCriteria.groupId)?.groupId) {
                 modifiedSlots = selectedSlots.map((item) => {
                   if (item.serviceId === selectedCriteria.serviceId) {
-                    return { ...item, timeData };
+                    return { ...item, employeeId: timeSlot.employeeId, timeData };
                   } else {
                     return { ...item };
                   }
@@ -116,11 +127,13 @@ function AvailabilityTimeSlots({
                 modifiedSlots.push({
                   groupId: serviceGrp.serviceGroupId,
                   serviceId: eachService.serviceId,
+                  employeeId: timeSlot.employeeId,
                   timeData
                 });
               }
               return {
                 ...eachService,
+                selectedPractitioner: { id: timeSlot.employeeId, name: timeSlot.employeeName },
                 timeSlots: timeData
               };
             }
@@ -134,13 +147,15 @@ function AvailabilityTimeSlots({
     setSelectedSlots(modifiedSlots);
     setAllTabsPayload(updatedTimeSlots);
   }
-
   const renderTimeSlotButtons = (timeSlot) => {
     if (timeSlot.startTime && timeSlot.endTime) {
       const slotData = selectedSlots?.length
         ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData
         : {};
-      const isSlotSelected = slotData?.start === timeSlot.startTime && slotData?.end === timeSlot.endTime;
+      const isSlotSelected =
+        slotData?.start === timeSlot.startTime &&
+        slotData?.end === timeSlot.endTime &&
+        slotData?.employeeId === timeSlot.employeeId;
       return (
         <Grid item lg={4} key={timeSlot.startTime}>
           <Button
@@ -176,7 +191,7 @@ function AvailabilityTimeSlots({
                   ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeslot, key) => {
                     return (
                       <Grid container spacing={2} mb={2} key={key}>
-                        {renderTimeSlotButtons(timeslot)}
+                        {renderTimeSlotButtons({ ...timeslot })}
                       </Grid>
                     );
                   })
@@ -186,9 +201,9 @@ function AvailabilityTimeSlots({
           })}
         </>
       ) : (
-        getNoSlotsMessage()
+        !uniqueSlotsData.any && getNoSlotsMessage()
       )}{" "}
-      {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots)?.length ? (
+      {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots)?.length && !uniqueSlotsData.any ? (
         <Divider sx={AppointmentStyles().dividerText}>{locales[language].NEED_OTHER_PRACTITIONERS}</Divider>
       ) : (
         ""
@@ -216,7 +231,7 @@ function AvailabilityTimeSlots({
           })}
         </>
       ) : (
-        ""
+        uniqueSlotsData.any && getNoSlotsMessage()
       )}
 
       {timeslotClicked && <FormGroup>
@@ -226,7 +241,7 @@ function AvailabilityTimeSlots({
         />
       </FormGroup>}
 
-      {isRecurring && timeslotClicked &&  <RecurringAppointment />}
+      {isRecurring && timeslotClicked && <RecurringAppointment />}
     </>
   );
 }

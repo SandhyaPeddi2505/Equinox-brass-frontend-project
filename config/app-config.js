@@ -376,5 +376,15 @@ module.exports = {
   GRATUITY: {
     CASH: "CASH",
     CUSTOM: ""
-  }
+  },
+  PRACTITIONER_VALUES: {
+    ANY_MALE: "anyMale",
+    ANY_FEMALE: "anyFemale",
+    ANY_NON_BINARY: "AnyNonBinary"
+  },
+  ANY_PRACTITIONER_IDS: [
+    { name: "Female", id: "-1" },
+    { name: "Male", id: "-2" },
+    { name: "NA", id: "-3" }
+  ]
 };

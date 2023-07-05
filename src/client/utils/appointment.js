@@ -1,5 +1,6 @@
 import Icons from "@assets/images/icons";
 import { find as _find } from "lodash";
+import { ANY_PRACTITIONER_IDS } from "../../../config/app-config";
 
 export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
@@ -45,10 +46,6 @@ export const findServiceElementId = (value, data, list = []) => {
   }
   return list;
 };
-// Get IDs of all children from specific node
-// export const getAllChild = (id, data) => {
-//   return getAllIds(bfsSearch(data, id));
-// };
 
 export const getTimeSlots = (timeSlots) => {
   const data = [];
@@ -93,7 +90,8 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
       (item) =>
         propertiesToCheck?.length &&
         item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
-        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]]
+        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]] &&
+        item[propertiesToCheck[2]] === obj[propertiesToCheck[2]]
     );
 
     // Return true if the current index is the same as the first index
@@ -123,7 +121,10 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
     data.forEach((element) => {
       element.services.forEach((item) => {
         if (employeeId) {
-          if (item.practitioner?.id === employeeId) {
+          if (
+            (item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
+            ((!item.practitioner || item.practitioner.id < 0) && item.serviceId === serviceId)
+          ) {
             value = item.serviceId;
             return "";
           }
@@ -180,3 +181,39 @@ export const getAllChild = (data, value) => {
 export function getFullName(firstName, lastName) {
   return `${firstName} ${lastName}`;
 }
+export function getSpecificPractioners(practitionerData, idList) {
+  let filteredData = [];
+  let genders = [];
+  if (idList?.length) {
+    ANY_PRACTITIONER_IDS.forEach((e) => {
+      if (idList.filter((item) => item.id == e.id)?.length) {
+        genders.push(e.name);
+      }
+    });
+  }
+
+  if (genders?.length && practitionerData?.length) {
+    practitionerData.forEach((element) => {
+      if (genders.includes(element.gender)) {
+        filteredData.push(element);
+      }
+    });
+  }
+  return filteredData;
+}
+
+export const filterServicePackages = (services) => {
+  let grouped_data = [];
+  if (services.length) {
+    const packages = services.filter((e) => e.isPackage);
+    grouped_data = _.groupBy(packages, "packageId");
+  }
+  return grouped_data;
+};
+export const filterDirectServices = (services) => {
+  let directServices = [];
+  if (services.length) {
+    directServices = services.filter((e) => !e.isPackage);
+  }
+  return directServices;
+};

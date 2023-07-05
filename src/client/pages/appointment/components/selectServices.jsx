@@ -228,6 +228,7 @@ const SelectServices = ({
         <Grid container sx={{ margin: "40px 0" }}>
           {servicePackagesData && (
             <ServicePackages
+              isServiceAvailable={isServiceAvailable}
               handleServicePackage={handleServicePackage}
               servicePackagesData={servicePackagesData}
               servicePackageSelection={servicePackageSelection}
