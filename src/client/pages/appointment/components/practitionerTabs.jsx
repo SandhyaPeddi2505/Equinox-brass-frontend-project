@@ -44,7 +44,7 @@ function PractitionerGroupTabs({
   const [selectedServiceData, setSelectedServiceData] = useState(null);
   const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
-  
+
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -77,7 +77,9 @@ function PractitionerGroupTabs({
             return {
               ...service,
               any,
-              practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
+              practitioner: !any
+                ? pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId))
+                : {},
               unSelectedIds: practitionerData.filter((e) => {
                 return pId != e.id;
               })
@@ -133,7 +135,7 @@ function PractitionerGroupTabs({
   }, [serviceSelectionGrouped, serviceId]);
 
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
-
+  console.log(serviceSelectionGrouped);
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>

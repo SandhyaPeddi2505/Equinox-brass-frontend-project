@@ -76,10 +76,10 @@ const BookingSummaryDialog = ({
               id: item.eventGroupId,
               services: [
                 {
-                  id: item.serviceId,
-                  name: item.serviceName,
-                  rate: item.basePrice,
-                  serviceType: item.eventServiceType,
+                  id: item?.serviceId,
+                  name: item?.serviceName,
+                  rate: item?.basePrice,
+                  serviceType: item?.eventServiceType,
                   addOn: [
                     {
                       id: 0,
@@ -88,13 +88,13 @@ const BookingSummaryDialog = ({
                     }
                   ],
                   practitioner: {
-                    id: item.practitioner.id,
-                    name: item.practitioner.name,
+                    id: item?.practitioner?.id,
+                    name: item?.practitioner?.name,
                     timeSlots: [
                       {
-                        start: item.timeSlots?.start,
-                        end: item.timeSlots?.end,
-                        isRecurring: item.timeSlots?.isRecurring,
+                        start: item?.timeSlots?.start,
+                        end: item?.timeSlots?.end,
+                        isRecurring: item?.timeSlots?.isRecurring,
                         recurring: {}
                       }
                     ]
@@ -109,7 +109,7 @@ const BookingSummaryDialog = ({
         services?.map((item) => {
           return {
             serviceGroupId: [{}],
-            serviceGroupName: item.serviceGroupName,
+            serviceGroupName: item?.serviceGroupName,
             subSerivceGroup: [
               {
                 id: 0,

@@ -132,9 +132,9 @@ const SelectPractitioner = ({
     lastName: ""
   };
 
-  female.unshift(anyFemalePractitioner);
-  male.unshift(anyMalePractitioner);
-  nonBinary.unshift(anyNonBinaryPractitioner);
+  female.length > 0 && female.unshift(anyFemalePractitioner);
+  male.length > 0 && male.unshift(anyMalePractitioner);
+  nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
 
   return (
     <Box sx={{ marginLeft: "60px" }}>
