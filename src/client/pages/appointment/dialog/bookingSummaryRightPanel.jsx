@@ -78,7 +78,7 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography sx={AppointmentStyles().descriptionLabel}>Recurring Charges</Typography>
+            <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
             <Box sx={{ display: "flex", gap: "12px" }}>
               <Typography>${recurringCharges}</Typography>
               <IconButton
@@ -92,13 +92,15 @@ function BookingSummaryRightPanel({
           </Box>
           <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
             <Box sx={AppointmentStyles().recurringCollapseBox}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>Recurring Event details</Typography>
+              <Typography sx={AppointmentStyles().recurringEventDetails}>
+                {locales[language].RECURRING_EVENT_DETAILS}
+              </Typography>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>Duration</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].DURATION}</Typography>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>04/18/2023 to 09/18/2023</Typography>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>Occurs every</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].OCCURS_EVERY}</Typography>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>Monday & Friday</Typography>
               </Box>
             </Box>
