@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount, filterServicePackages } from "@utils/appointment";
+import { getServicesTotalAmount, filterServicePackages, filterDirectServices } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
