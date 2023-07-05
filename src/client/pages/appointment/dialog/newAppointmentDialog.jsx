@@ -35,6 +35,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [anyPractitioner, setAnyPractitioner] = useState([]);
+  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
 
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
@@ -203,6 +205,10 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           selectedGender={selectedGender}
           practitionerDetails={practitionerDetails}
           setPractitionerDetails={setPractitionerDetails}
+          anyPractitioner={anyPractitioner}
+          setAnyPractitioner={setAnyPractitioner}
+          selectedPractitionerId={selectedPractitionerId}
+          setSelectedPractitionerId={setSelectedPractitionerId}
         />
       )
     },
