@@ -8,7 +8,8 @@ const RolesStyles = () => {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
     maxHeight: "500px",
-    borderRadius: "8px"
+    borderRadius: "8px",
+    overflowY: "auto"
   };
 
   const rolesBox = {
