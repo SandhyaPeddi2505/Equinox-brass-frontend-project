@@ -53,20 +53,25 @@ const SelectDateTime = ({
     if (Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
-        unSelectedIds: null,
+        unselectedIds: null,
         any: false
       };
       serviceSelectionGrouped.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
             if (service?.serviceId === selectedCriteria.serviceId) {
-              if (service.practitioner?.id) {
+              if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
+              } else if (service.selectedAnyIds?.length) {
+                service.selectedAnyIds.forEach((item) => {
+                  apiPayload.selectedIds.push(item.id);
+                });
+              } else {
+                apiPayload.any = true;
               }
-              apiPayload.unSelectedIds = service.unSelectedIds?.length
+              apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
-              apiPayload.any = Boolean(service.any);
               setAvailabilitiesPayload(apiPayload);
             }
           });

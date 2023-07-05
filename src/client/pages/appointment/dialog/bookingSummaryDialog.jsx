@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount } from "@utils/appointment";
+import { getServicesTotalAmount, filterServicePackages, filterDirectServices } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
@@ -58,9 +58,10 @@ const BookingSummaryDialog = ({
   };
 
   const { appointmentDate, customerDetails, location, services } = bookingSummaryData;
-
+  const packages = filterServicePackages(services);
+  const DirectServices = filterDirectServices(services);
   const reqParam = {
-    locationId: location.id,
+    locationId: location?.id,
     appointmentDate,
     customer: {
       firstname: customerDetails.firstName,
@@ -69,38 +70,26 @@ const BookingSummaryDialog = ({
       phone: customerDetails.phone,
       customerId: customerDetails.clientId ? customerDetails.clientId : 0,
       createdBy: customerDetails.createdBy ? customerDetails.createdBy : "",
-      servicePackage: customerDetails.clientId
-        ? services &&
-          services?.map((item) => {
+      servicePackage: packages?.length
+        ? filterServicePackages(services).map((item) => {
             return {
-              id: item.eventGroupId,
-              services: [
-                {
-                  id: item?.serviceId,
-                  name: item?.serviceName,
-                  rate: item?.basePrice,
-                  serviceType: item?.eventServiceType,
-                  addOn: [
-                    {
-                      id: 0,
-                      name: "string",
-                      rate: 0
-                    }
-                  ],
+              servicePackageId: item,
+              services: packages[item].map((service) => {
+                return {
+                  id: service.eventTypeId,
+                  name: service.serviceName,
                   practitioner: {
-                    id: item?.practitioner?.id,
-                    name: item?.practitioner?.name,
-                    timeSlots: [
-                      {
-                        start: item?.timeSlots?.start,
-                        end: item?.timeSlots?.end,
-                        isRecurring: item?.timeSlots?.isRecurring,
-                        recurring: {}
-                      }
-                    ]
+                    id: service.selectedPractitioner?.id,
+                    name: service.selectedPractitioner?.name,
+                    timeSlots: {
+                      start: service.timeSlots?.start,
+                      end: service.timeSlots?.end,
+                      isRecurring: service.timeSlots?.isRecurring,
+                      recurring: null
+                    }
                   }
-                }
-              ]
+                };
+              })
             };
           })
         : [],
@@ -108,8 +97,8 @@ const BookingSummaryDialog = ({
         services &&
         services?.map((item) => {
           return {
-            serviceGroupId: [{}],
-            serviceGroupName: item?.serviceGroupName,
+            serviceGroupId: item.eventGroupId,
+            serviceGroupName: item.serviceGroupName,
             subSerivceGroup: [
               {
                 id: 0,
@@ -128,8 +117,8 @@ const BookingSummaryDialog = ({
                     ],
 
                     practitioner: {
-                      id: item?.practitioner?.id,
-                      name: item?.practitioner?.name,
+                      id: item?.selectedPractitioner?.id,
+                      name: item?.selectedPractitioner?.name,
                       timeSlots: [
                         {
                           start: item?.timeSlots?.start,
@@ -164,6 +153,7 @@ const BookingSummaryDialog = ({
     createdByRole: 0,
     eventSeriesId: 0
   };
+
   return (
     <>
       <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />

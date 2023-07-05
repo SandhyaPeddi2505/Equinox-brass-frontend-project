@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Button, Dialog, IconButton } from "@mui/material";
+import { Dialog, IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -13,12 +13,13 @@ import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import BookingSummaryDialog from "./bookingSummaryDialog";
+import { USER_APPROACH } from "@config/app-config";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(0);
   const [selectedStates, setSelectedStates] = useState({});
   /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
@@ -89,18 +90,24 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
+  const getAllServices = (list = []) => {
+    if (allTabsPayload?.length) {
+      allTabsPayload.forEach((group) => {
+        if (group.services?.length) {
+          group.services.forEach((item) => {
+            list.push(item);
+          });
+        }
+      });
+    }
+    return list;
+  };
   const onSubmit = (data) => {
     const services = [];
-    allTabsPayload.forEach((group) => {
-      if (group.services?.length) {
-        group.services.forEach((item) => {
-          services.push(item);
-        });
-      }
-    });
+    getAllServices(services);
     setBookingSummaryData({
       location: selectedStates?.location,
-      customerDetails: selectUserApproach === "NEW" ? data : selectedCustomer,
+      customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
       services: services,
       appointmentDate: selectedDate
     });
@@ -247,12 +254,16 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       );
     }
   };
-  const isHideNextButton = (step) => {
+  const isShowNextButton = (step) => {
     switch (step) {
       case 0:
-        return !isShowAddAppointmentLine;
+        return isShowAddAppointmentLine;
       case 2:
-        return !serviceSelectionGrouped?.length;
+        return serviceSelectionGrouped?.length;
+      case 4:
+        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+      default:
+        return true;
     }
   };
   return (
@@ -269,6 +280,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           handleServiceAddMore={handleServiceAddMore}
           serviceSelection={serviceSelection}
           handleRemoveService={handleRemoveService}
+          serviceSelectionGrouped={serviceSelectionGrouped}
         />
       ) : (
         <Dialog
@@ -289,7 +301,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               handleStepOneBackButton={handleStepOneBackButton}
-              hideNextButton={isHideNextButton(currentStep)}
+              isShowNextButton={isShowNextButton(currentStep)}
+              currentStepInParent={currentStep}
               submitButtonText={locales[language].CREATE_APPOINTMENT}
             />
           </form>

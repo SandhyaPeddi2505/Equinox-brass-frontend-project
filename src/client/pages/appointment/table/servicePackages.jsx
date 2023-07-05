@@ -27,7 +27,7 @@ import { DATE_CONFIG } from "@config/app-config";
 import ClientStyles from "../../client/ClientStyleConstants";
 
 function Row(props) {
-  const { handleServicePackage, isServicesTab, row, servicePackageSelection } = props;
+  const { handleServicePackage, isServicesTab, row, servicePackageSelection, isServiceAvailable } = props;
   const [open, setOpen] = React.useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -97,14 +97,18 @@ function Row(props) {
                                 }
                                 name={service.serviceName}
                                 sx={AppointmentStyles().checkBoxLabel}
-                                onChange={(e) =>
+                                onChange={(e) => {
+                                  const isExistService = isServiceAvailable(service.eventTypeId);
                                   handleServicePackage(e.target.checked, {
                                     ...service,
                                     isPackage: true,
                                     packageId: row.id,
-                                    servicePackageName: row.servicePackageName
-                                  })
-                                }
+                                    servicePackageName: row.servicePackageName,
+                                    eventGroupId: isExistService?.eventGroupId,
+                                    serviceGroupId: isExistService?.eventGroupId,
+                                    serviceGroupName: isExistService?.serviceGroupName
+                                  });
+                                }}
                               />
                             </TableCell>
                           )}
@@ -157,7 +161,8 @@ export default function ServicePackages({
   handleServicePackage,
   isServicesTab,
   servicePackagesData,
-  servicePackageSelection
+  servicePackageSelection,
+  isServiceAvailable
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -195,6 +200,7 @@ export default function ServicePackages({
               isServicesTab={isServicesTab}
               handleServicePackage={handleServicePackage}
               servicePackageSelection={servicePackageSelection}
+              isServiceAvailable={isServiceAvailable}
             />
           ))}
         </TableBody>
