@@ -135,7 +135,7 @@ function PractitionerGroupTabs({
   }, [serviceSelectionGrouped, serviceId]);
 
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
-  console.log(serviceSelectionGrouped);
+
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
