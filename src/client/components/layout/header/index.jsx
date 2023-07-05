@@ -34,6 +34,8 @@ import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 
 import { getGroupIconURL } from "@utils/appointment";
 import CommonStyleConstants from "../../CommonStyleConstants";
+import HeaderStyleConstants from "./headerStyleConstant";
+
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -41,6 +43,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
 
   const [anchorElUser, setAnchorElUser] = useState(null);
   const [languageMenu, setLanguageMenu] = useState(null);
+  const [time, setTime] = useState(false);
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -85,6 +88,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
       action: () => dispatch(languageAction("frFR"))
     }
   ];
+
+  const searchTransition = () => {
+    setTime(true);
+  };
 
   const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
 
@@ -201,17 +208,19 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           <Autocomplete
             freeSolo
             id="free-solo-2-demo"
-            sx={{
-              border: { sm: "none", md: "none", lg: "inherit" },
-              maxWidth: { lg: "40px", md: "40px", sm: "20px" },
-              maxHeight: { lg: "40px", md: "40px", sm: "20px" },
-              ".MuiOutlinedInput-root": { padding: "0" }
-            }}
+            sx={time ? HeaderStyleConstants()?.onClickSearchBoxStyle : HeaderStyleConstants()?.defaultSearchBoxStyle}
             disableClearable
             options={[]}
             renderInput={(params) => (
               <TextField
                 {...params}
+                sx={{
+                  ".MuiFormLabel-root": {
+                    top: "-3px",
+                    lineHeight: "0",
+                    fontSize: "0"
+                  }
+                }}
                 label={
                   <>
                     <img src={searchIconBlue} />
@@ -221,6 +230,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   ...params.InputProps,
                   type: "search"
                 }}
+                onClick={searchTransition}
               />
             )}
           />

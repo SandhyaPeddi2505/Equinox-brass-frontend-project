@@ -13,7 +13,7 @@ module.exports = {
     ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /^(\+\d\s\(\d{3}\)\s\d{3}-\d{4}|\+\d{2}\s\d{2}\s\d{4}\s\d{4}|\d{2}\s\d{4}\s\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s\d{3}-\d{4}|\d{3}-\d{3}-\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4})$/,
+      /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
   },
   dayOfWeek: {
@@ -377,5 +377,15 @@ module.exports = {
   GRATUITY: {
     CASH: "CASH",
     CUSTOM: ""
-  }
+  },
+  PRACTITIONER_VALUES: {
+    ANY_MALE: "anyMale",
+    ANY_FEMALE: "anyFemale",
+    ANY_NON_BINARY: "AnyNonBinary"
+  },
+  ANY_PRACTITIONER_IDS: [
+    { name: "Female", id: "-1" },
+    { name: "Male", id: "-2" },
+    { name: "NA", id: "-3" }
+  ]
 };

@@ -425,5 +425,8 @@ export const NAVIGATIONS = {
 export const APPOINTMENTS = {
   getPractitionerTImeslots: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/employee-working-hours/practitioner/timeslotdetails`;
+  },
+  createAppointment: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   }
 };

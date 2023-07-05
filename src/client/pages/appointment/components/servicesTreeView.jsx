@@ -7,6 +7,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
+import { getAllChild } from "@utils/appointment";
 
 function ServicesTreeView({
   expanded,
@@ -20,6 +21,13 @@ function ServicesTreeView({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
+  //searching if service is available in nested services or not
+  const isNodeAvailable = (searchParam, node) => {
+    if (searchParam) {
+      return node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length;
+    }
+    return true;
+  };
   const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
       setExpanded((prevExpandedNodes) => prevExpandedNodes.filter((id) => ![serviceId].includes(id)));
@@ -65,7 +73,13 @@ function ServicesTreeView({
           </>
         }
       >
-        {Array.isArray(nodes.services) ? nodes.services.map((node) => renderTree(node)) : null}
+        {Array.isArray(nodes.services)
+          ? nodes.services.map((node) => {
+              if (isNodeAvailable(searchParam, node)) {
+                return renderTree(node);
+              }
+            })
+          : null}
       </TreeItem>
     );
   };
@@ -77,7 +91,11 @@ function ServicesTreeView({
       selected={serviceSelection}
       expanded={expanded}
     >
-      {treeData.map((node) => renderTree(node))}
+      {treeData.map((node) => {
+        if (isNodeAvailable(searchParam, node)) {
+          return renderTree(node);
+        }
+      })}
     </TreeView>
   );
 }

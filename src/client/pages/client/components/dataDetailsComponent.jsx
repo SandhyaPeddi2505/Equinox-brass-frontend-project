@@ -46,13 +46,13 @@ const DataDetailsComponent = (props) => {
                         <Typography sx={ClientStyles().collapseTableBody}>
                           {locales[language].ADD_ON_DURATION}
                         </Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.duration} m</Typography>
                       </Grid>
                       <Grid item lg={4} md={4}>
                         <Typography sx={ClientStyles().collapseTableBody}>
                           {locales[language].TOTAL_DURATION}
                         </Typography>
-                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.totalDuration}</Typography>
+                        <Typography sx={ClientStyles().collapseTableBodyData}>{data.totalDuration} m</Typography>
                       </Grid>
                     </Grid>
                     <Divider
@@ -89,9 +89,7 @@ const DataDetailsComponent = (props) => {
                           </Typography>
                         </Grid>
                         <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
-                          <Typography sx={ClientStyles().tableBody}>
-                            {servicepackage.paymentDetails.servicePackageName}
-                          </Typography>
+                          <Typography sx={ClientStyles().tableBody}>${servicepackage.totalAmount}</Typography>
                         </Grid>
                         <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                           <Typography sx={ClientStyles().collapseTablePurchaseText}>

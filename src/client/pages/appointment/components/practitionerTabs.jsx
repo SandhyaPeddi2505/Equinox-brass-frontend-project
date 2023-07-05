@@ -16,9 +16,11 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getGroupIconURL } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { PRACTITIONER_TYPES } from "@config/app-config";
+import { PRACTITIONER_TYPES, PRACTITIONER_VALUES } from "@config/app-config";
 import { isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
+import { getSpecificPractioners } from "@utils/appointment";
+import { ANY_PRACTITIONER_IDS } from "@config/app-config";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -42,8 +44,9 @@ function PractitionerGroupTabs({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
-  const [anyPractitioner, setAnyPractitioner] = useState(false);
+  const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
+
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
@@ -57,23 +60,40 @@ function PractitionerGroupTabs({
       const { firstName, lastName, id } = practitioner;
       const name = `${firstName} ${lastName}`;
       return { name, id };
+    // negative id maintaining to handling the checkbox value incase of any
+    } else if (id === -1) {
+      return { name: PRACTITIONER_VALUES.ANY_MALE, id };
+    } else if (id === -2) {
+      return { name: PRACTITIONER_VALUES.ANY_FEMALE, id };
+    } else if (id === -3) {
+      return { name: PRACTITIONER_VALUES.ANY_NON_BINARY, id };
     } else {
       return null;
     }
   };
 
-  const updatePractitionerId = (serviceId, pId, value) => {
+  const updatePractitionerId = (serviceId, any, pId) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
+            const practitioner = findPractitionerById(practitionerData, parseInt(pId));
             return {
               ...service,
-              any: value,
-              practitioner: pId !== "" && practitionerData && findPractitionerById(practitionerData, parseInt(pId)),
-              unSelectedIds: practitionerData.filter((e) => {
-                return pId != e.id;
-              })
+              any,
+              practitioner: pId !== "" && practitionerData && practitioner,
+              selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
+              unSelectedIds: !pId
+                ? practitionerData.filter((e) => {
+                    return pId != e.id;
+                  })
+                : pId < 0 &&
+                  getSpecificPractioners(
+                    practitionerData,
+                    ANY_PRACTITIONER_IDS.filter((e) => {
+                      return pId != e.id;
+                    })
+                  )
             };
           }
           return service;
@@ -90,7 +110,7 @@ function PractitionerGroupTabs({
 
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
-    updatePractitionerId(serviceId, pId);
+    updatePractitionerId(serviceId, false, pId);
   };
 
   const matchedData =
@@ -124,7 +144,9 @@ function PractitionerGroupTabs({
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
   }, [serviceSelectionGrouped, serviceId]);
+
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
+
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -149,22 +171,22 @@ function PractitionerGroupTabs({
                 if (searchParam ? item.firstName.includes(searchParam) : true) {
                   return (
                     <>
-                      {isEmpty(selectedPractitionerId) ? (
+                      {!isEmpty(selectedPractitionerId) ? (
                         <FormControlLabel
-                          disabled={anyPractitioner}
+                          disabled={anyPractitioner.includes(serviceId)}
+                          key={item.id}
+                          value={item.id}
+                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          label={item.firstName}
+                        />
+                      ) : (
+                        <FormControlLabel
+                          disabled={anyPractitioner.includes(serviceId)}
                           key={item.id}
                           value={item.id}
                           control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName}
                           checked={item.id === selectedPractitionerId}
-                        />
-                      ) : (
-                        <FormControlLabel
-                          disabled={anyPractitioner}
-                          key={item.id}
-                          value={item.id}
-                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                          label={item.firstName}
                         />
                       )}
                     </>
@@ -246,20 +268,44 @@ function PractitionerGroupTabs({
           </Tabs>
         </Box>
       </Box>
-      <FormGroup sx={AppointmentStyles().radioGroups}>
-        <FormControlLabel
-          sx={AppointmentStyles().anyPractitioner}
-          control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-          value=""
-          label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-          onChange={(e) => {
-            setAnyPractitioner(!anyPractitioner);
-            setSelectedGender("");
-            updatePractitionerId(serviceId, "", e.target.value);
-          }}
-        />
-      </FormGroup>
-      {serviceGroups?.map((item) => {
+
+      {serviceSelectionGrouped.map((group) => {
+        if (group.services) {
+          return group.services.map((service, key) => {
+            if (service.serviceId === serviceId) {
+              return (
+                <React.Fragment key={service.serviceId}>
+                  <FormGroup sx={AppointmentStyles().radioGroups}>
+                    <FormControlLabel
+                      sx={AppointmentStyles().anyPractitioner}
+                      control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                      value=""
+                      label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+                      checked={anyPractitioner.includes(serviceId)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setAnyPractitioner((prev) => [...prev, service.serviceId]);
+                          updatePractitionerId(serviceId, true, e.target.value);
+                        } else {
+                          const updateArr = anyPractitioner.filter((item) => item !== serviceId);
+                          setAnyPractitioner(updateArr);
+                          updatePractitionerId(serviceId, false, e.target.value);
+                        }
+
+                        setSelectedGender("");
+                      }}
+                    />
+                  </FormGroup>
+                </React.Fragment>
+              );
+            }
+            return null;
+          });
+        }
+        return null;
+      })}
+
+      {serviceSelectionGrouped?.map((item) => {
         if (item.serviceGroupId === selectedGroupId) {
           return (
             <Controller
