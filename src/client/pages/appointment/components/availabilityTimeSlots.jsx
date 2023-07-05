@@ -76,12 +76,14 @@ function AvailabilityTimeSlots({
         ...prev,
         any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
-          allSelectedSlots.length > 1 ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime"]) : allSelectedSlots,
+          allSelectedSlots.length > 1
+            ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime", "employeeId"])
+            : allSelectedSlots,
           "employeeName"
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? getUniqueObjects(allUnSelectedSlots, ["startTime", "endTime"])
+            ? getUniqueObjects(allUnSelectedSlots, ["startTime", "endTime", "employeeId"])
             : allUnSelectedSlots,
           "employeeName"
         )

@@ -90,7 +90,8 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
       (item) =>
         propertiesToCheck?.length &&
         item[propertiesToCheck[0]] === obj[propertiesToCheck[0]] &&
-        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]]
+        item[propertiesToCheck[1]] === obj[propertiesToCheck[1]] &&
+        item[propertiesToCheck[2]] === obj[propertiesToCheck[2]]
     );
 
     // Return true if the current index is the same as the first index
