@@ -378,8 +378,8 @@ module.exports = {
     CUSTOM: ""
   },
   PRACTITIONER_VALUES: {
-    ANY_MALE: "anyMale",
-    ANY_FEMALE: "anyFemale",
-    ANY_NON_BINARY: "AnyNonBinary"
+    ANY_MALE: "any_male",
+    ANY_FEMALE: "any_female",
+    ANY_NON_BINARY: "any_nonbinary"
   }
 };

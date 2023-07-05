@@ -58,6 +58,7 @@ function PractitionerGroupTabs({
       const { firstName, lastName, id } = practitioner;
       const name = `${firstName} ${lastName}`;
       return { name, id };
+    // negative id maintaining to handling the checkbox value incase of any
     } else if (id === -1) {
       return { name: PRACTITIONER_VALUES.ANY_MALE, id };
     } else if (id === -2) {
