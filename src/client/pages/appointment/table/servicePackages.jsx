@@ -99,7 +99,6 @@ function Row(props) {
                                 sx={AppointmentStyles().checkBoxLabel}
                                 onChange={(e) => {
                                   const isExistService = isServiceAvailable(service.eventTypeId);
-                                  console.log(isExistService);
                                   handleServicePackage(e.target.checked, {
                                     ...service,
                                     isPackage: true,
