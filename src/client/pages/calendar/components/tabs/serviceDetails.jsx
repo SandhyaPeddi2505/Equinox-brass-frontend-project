@@ -5,6 +5,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
 export default function ServiceDetails({ services }) {
+  console.log(services)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (

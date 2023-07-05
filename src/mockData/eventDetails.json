@@ -1,18 +1,25 @@
 {
   "locationId": 1,
   "customer": {
-    "customerId": 0,
+    "customerId": "000 912",
     "firstname": "soham",
     "lastname": "more",
-    "email": "soham.in@mouritech.com",
-    "alternateEmail": "soham.in@mouritech.com",
-    "phone": "(665) 5448-8999",
-    "alternatePhone": "(665) 5448-8998",
-    "defaultLocation": "Dallas Market Place",
-    "DOB": "06/28/1999",
-    "gender": "Male",
-    "personalAddress": "",
     "clientType":"Member",
+    "profileDetails":{     
+      "email": "soham.in@mouritech.com",
+      "alternateEmail": "soham.in@mouritech.com",
+      "phone": "(665) 5448-8999",
+      "alternatePhone": "(665) 5448-8998",
+      "defaultLocation": "Dallas Market Place",
+      "DOB": "06/28/1999",
+      "gender": "Male",
+      "personalAddress": ""  
+    },
+    "guestInTakeForm":{},
+    "notes": {
+      "date": "06-01-2023",
+      "notes":"Some Notes will come here"
+    },
     "serviceDetails": [
       {
         "serviceGroupId": 1,
@@ -56,9 +63,9 @@
         ]
       }
     ],
-    "paymentDetails": {
+    "servicePaymentDetails": {
       "orderId": "JK50B0129",
-      "serviceName": "",
+      "serviceName": "Waxing",
       "addOn": "",
       "extraDiscount": "",
       "gratuity": {
@@ -68,9 +75,8 @@
         "value": 40
       },
       "Tax": "73",
-      "recurringCharges": 200,
-      "grandTotal": 1000
+      "isMarkAsDone": "true"    
     },
-    "notes": "User Notes"
+    "productPaymentDetails":{}    
   }
 }

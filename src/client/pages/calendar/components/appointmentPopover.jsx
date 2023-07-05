@@ -44,7 +44,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
-    // navigate("/appointment-details");
+    navigate("/appointment-details");
   };
 
   return (
