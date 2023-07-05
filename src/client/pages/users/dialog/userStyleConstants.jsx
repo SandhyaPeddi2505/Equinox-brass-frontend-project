@@ -109,6 +109,7 @@ const UserStyles = () => {
 
   const profileImageStyle = {
     width: "55px",
+    height: "55px",
     marginRight: "12px"
   };
 
