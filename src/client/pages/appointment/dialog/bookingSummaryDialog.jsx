@@ -20,7 +20,8 @@ const BookingSummaryDialog = ({
   bookingSummaryData,
   handleServiceAddMore,
   handleRemoveService,
-  serviceSelection
+  serviceSelection,
+  serviceSelectionGrouped
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -59,7 +60,7 @@ const BookingSummaryDialog = ({
 
   const { appointmentDate, customerDetails, location, services } = bookingSummaryData;
   const packages = filterServicePackages(services);
-  const DirectServices = filterDirectServices(services);
+  const DirectServices = filterDirectServices(serviceSelectionGrouped);
   const reqParam = {
     locationId: location?.id,
     appointmentDate,

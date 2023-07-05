@@ -210,9 +210,9 @@ export const filterServicePackages = (services) => {
   }
   return grouped_data;
 };
-export const filterDirectServices = (services) => {
+export const filterDirectServices = (serviceSelectionGrouped) => {
   let directServices = [];
-  if (services.length) {
+  if (serviceSelectionGrouped.length) {
     directServices = services.filter((e) => !e.isPackage);
   }
   return directServices;
