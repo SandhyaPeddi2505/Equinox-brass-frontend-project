@@ -7,7 +7,7 @@ const RolesStyles = () => {
   const rolesPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
-    maxHeight: "500px",
+    maxHeight: "100vh",
     borderRadius: "8px",
     overflowY: "auto"
   };
@@ -33,7 +33,8 @@ const RolesStyles = () => {
 
   const rolesPaperGrid = {
     padding: "24px",
-    maxHeight: "500px",
+    height: "100%",
+    maxHeight: "100vh",
     overflowY: "auto",
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     borderRadius: "8px"
