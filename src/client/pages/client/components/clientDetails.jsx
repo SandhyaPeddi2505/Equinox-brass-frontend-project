@@ -1,4 +1,4 @@
-import { Box, Chip, Paper, Tab, Typography, Tabs } from "@mui/material";
+import { Box, Chip, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ClientHistory from "./../main/history";
@@ -10,10 +10,10 @@ import { MEMBERSHIP_TYPE, REDUX_KEYS } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
-
 import { addServicesData } from "@redux/slices/services.slice";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
 import dialogUserImg from "@assets/images/user-img.png";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import ClientPreferences from "./../preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useParams } from "react-router-dom";
@@ -64,78 +64,99 @@ const Client = (props) => {
   return (
     <>
       {!isLoading ? (
-        <Box sx={ClientStyles().tabPanelPaper}>
-          <Paper variant="outlined" sx={ClientStyles().clientPaper}>
-            <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-              <Box sx={ClientStyles().userHeaderBoxContent}>
-                <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
-                <Typography sx={ClientStyles().profileTypography}>
-                  {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
-                  <br />
-                  <Box sx={{ display: "flex", mt: 1 }}>
-                    <Typography sx={ClientStyles().userHeaderContent}>
-                      {locales[language].CLIENT_ID} -{" "}
-                      <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>{personalDetails?.clientId}</span>
-                    </Typography>
+        <>
+          <Button
+            disableRipple
+            sx={{
+              color: "#84858F",
+              fontSize: "14px",
+              fontWeight: "500",
+              cursor: "pointer",
+              textTransform: "capitalize",
+              marginLeft: "8px",
+              "&:hover": {
+                backgroundColor: "transparent"
+              }
+            }}
+          >
+            <img src={leftBackArrow} style={{ marginRight: "8px" }} />
+            Back
+          </Button>
+          <Box sx={ClientStyles().tabPanelPaper}>
+            <Paper variant="outlined" sx={ClientStyles().clientPaper}>
+              <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
+                <Box sx={ClientStyles().userHeaderBoxContent}>
+                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <Typography sx={ClientStyles().profileTypography}>
+                    {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
+                    <br />
+                    <Box sx={{ display: "flex", mt: 1 }}>
+                      <Typography sx={ClientStyles().userHeaderContent}>
+                        {locales[language].CLIENT_ID} -{" "}
+                        <span style={{ color: "rgba(35, 36, 41, 1)", marginRight: 15 }}>
+                          {personalDetails?.clientId}
+                        </span>
+                      </Typography>
 
-                    <Typography sx={ClientStyles().userHeaderContent}>
-                      {personalDetails?.status === MEMBERSHIP_TYPE.member && (
-                        <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
-                      )}
-                      {personalDetails?.status === MEMBERSHIP_TYPE.nonMember && (
-                        <Chip
-                          label={locales[language].NON_MEMBER}
-                          size="small"
-                          sx={ClientStyles().profileChipNonMember}
-                        ></Chip>
-                      )}
-                      {(personalDetails?.status === MEMBERSHIP_TYPE.expired || personalDetails?.status === null) && (
-                        <Chip
-                          label={locales[language].EXPIRED}
-                          size="small"
-                          sx={ClientStyles().profileChipExpired}
-                        ></Chip>
-                      )}
-                    </Typography>
-                  </Box>
-                </Typography>
-              </Box>
-              <TabContext value={activeTab}>
-                <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                  <Tabs value={activeTab} onChange={handleChange}>
-                    <Tab label={locales[language].PROFILE} value="1" />
-                    <Tab label={locales[language].PREFERENCES} value="2" />
-                    <Tab label={locales[language].HISTORY} value="3" />
-                    <Tab label={locales[language].SERVICE_PACKAGES} value="4" />
-                    <Tab label={locales[language].INTAKE_FORM} value="5" />
-                    <Tab label={locales[language].NOTES} value="6" />
-                  </Tabs>
+                      <Typography sx={ClientStyles().userHeaderContent}>
+                        {personalDetails?.status === MEMBERSHIP_TYPE.member && (
+                          <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
+                        )}
+                        {personalDetails?.status === MEMBERSHIP_TYPE.nonMember && (
+                          <Chip
+                            label={locales[language].NON_MEMBER}
+                            size="small"
+                            sx={ClientStyles().profileChipNonMember}
+                          ></Chip>
+                        )}
+                        {(personalDetails?.status === MEMBERSHIP_TYPE.expired || personalDetails?.status === null) && (
+                          <Chip
+                            label={locales[language].EXPIRED}
+                            size="small"
+                            sx={ClientStyles().profileChipExpired}
+                          ></Chip>
+                        )}
+                      </Typography>
+                    </Box>
+                  </Typography>
                 </Box>
-                <TabPanel value="1">
-                  <Profile />
-                </TabPanel>
-                <TabPanel value="2">
-                  <ClientPreferences currentClientId={detailsData?.clientId} setIsLoading={setIsLoading} />
-                </TabPanel>
-                <TabPanel value="3">
-                  <ClientHistory setIsLoading={setIsLoading} />
-                </TabPanel>
-                <TabPanel value="4">
-                  <ServicePackage setIsLoading={setIsLoading} />
-                </TabPanel>
-                <TabPanel value="5">Intake Form</TabPanel>
-                <TabPanel value="6">
-                  <Notes
-                    clientId={clientId}
-                    sharingOptions={sharingOptions}
-                    noteTypes={noteTypes}
-                    notesList={notesList}
-                  />
-                </TabPanel>
-              </TabContext>
-            </Box>
-          </Paper>
-        </Box>
+                <TabContext value={activeTab}>
+                  <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                    <Tabs value={activeTab} onChange={handleChange}>
+                      <Tab label={locales[language].PROFILE} value="1" />
+                      <Tab label={locales[language].PREFERENCES} value="2" />
+                      <Tab label={locales[language].HISTORY} value="3" />
+                      <Tab label={locales[language].SERVICE_PACKAGES} value="4" />
+                      <Tab label={locales[language].INTAKE_FORM} value="5" />
+                      <Tab label={locales[language].NOTES} value="6" />
+                    </Tabs>
+                  </Box>
+                  <TabPanel value="1">
+                    <Profile />
+                  </TabPanel>
+                  <TabPanel value="2">
+                    <ClientPreferences currentClientId={detailsData?.clientId} setIsLoading={setIsLoading} />
+                  </TabPanel>
+                  <TabPanel value="3">
+                    <ClientHistory setIsLoading={setIsLoading} />
+                  </TabPanel>
+                  <TabPanel value="4">
+                    <ServicePackage setIsLoading={setIsLoading} />
+                  </TabPanel>
+                  <TabPanel value="5">Intake Form</TabPanel>
+                  <TabPanel value="6">
+                    <Notes
+                      clientId={clientId}
+                      sharingOptions={sharingOptions}
+                      noteTypes={noteTypes}
+                      notesList={notesList}
+                    />
+                  </TabPanel>
+                </TabContext>
+              </Box>
+            </Paper>
+          </Box>
+        </>
       ) : (
         <Backdrop open={isLoading} />
       )}

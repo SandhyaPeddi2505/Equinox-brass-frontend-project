@@ -11,6 +11,8 @@ import {
   TablePagination,
   IconButton
 } from "@mui/material";
+// import css
+import "../index.scss";
 import ClientStyles from "../ClientStyleConstants";
 import DataDetailsComponent from "../components/dataDetailsComponent";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -95,7 +97,18 @@ export default function ClientDataTable(props) {
   return (
     <Box>
       <TableContainer>
-        <Table sx={{ minWidth: 500, margin: "0", backgroundColor: "white" }} aria-label="simple table">
+        <Table
+          sx={{
+            minWidth: 500,
+            margin: "0",
+            backgroundColor: "white",
+            "&.MuiDataGrid-root": {
+              borderTop: "none !important",
+              borderBottom: "none !important"
+            }
+          }}
+          aria-label="simple table"
+        >
           <TableHead>
             <TableRow>
               {cell.map((cellName) => {

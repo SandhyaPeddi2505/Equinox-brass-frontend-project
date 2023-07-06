@@ -9,9 +9,7 @@ import {
   ListItem,
   ListItemAvatar,
   ListItemButton,
-  ListItemText,
   Paper,
-  Switch,
   Tab,
   Tabs,
   TextField,
@@ -20,7 +18,7 @@ import {
 import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
-
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import Backdrop from "@components/loader";
@@ -186,6 +184,23 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return !isLoading ? (
     <>
+      <Button
+        disableRipple
+        sx={{
+          color: "#84858F",
+          fontSize: "14px",
+          fontWeight: "500",
+          cursor: "pointer",
+          textTransform: "capitalize",
+          paddingBottom: "24px",
+          "&:hover": {
+            backgroundColor: "transparent"
+          }
+        }}
+      >
+        <img src={leftBackArrow} style={{ marginRight: "8px" }} />
+        Back
+      </Button>
       <Grid container spacing={4}>
         <Grid item lg={4} md={4}>
           <Box
