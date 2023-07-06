@@ -1,0 +1,186 @@
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress } from "@mui/material";
+import { find as _find } from "lodash";
+import { locales } from "@translations";
+import DateCalendarNotes from "./dateCalendarNotes";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
+import AvailabilityTabs from "./availabilityTabs";
+import AvailabilityTimeSlots from "./availabilityTimeSlots";
+import { getDateISO } from "@utils/date";
+import { DATE_CONFIG } from "@config/app-config";
+import moment from "moment";
+
+const SelectDateTime = ({
+  selectedStates,
+  serviceSelectionGrouped,
+  setAllTabsPayload,
+  allTabsPayload,
+  selectedSlots,
+  setSelectedSlots,
+  selectedDate,
+  setSelectedDate
+}) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedCriteria, setSelectedCriteria] = useState({});
+  const [availabilities, setAvailabilities] = useState([]);
+  const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
+
+  //for default selection of tabs while naviagting
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      const serviceGrp = serviceSelectionGrouped[0];
+      if (serviceGrp.serviceGroupId) {
+        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+          setSelectedCriteria({
+            serviceId: serviceGrp.services[0].serviceId,
+            groupId: serviceGrp.serviceGroupId
+          });
+        }
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (Object.keys(selectedCriteria)?.length) {
+      const apiPayload = {
+        selectedIds: [],
+        unselectedIds: null,
+        any: false
+      };
+      serviceSelectionGrouped.forEach((serviceGrp) => {
+        if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
+          serviceGrp.services.forEach((service) => {
+            if (service?.serviceId === selectedCriteria.serviceId) {
+              if (service.practitioner?.id > 0) {
+                apiPayload.selectedIds.push(service.practitioner.id);
+              } else if (service.selectedAnyIds?.length) {
+                service.selectedAnyIds.forEach((item) => {
+                  apiPayload.selectedIds.push(item.id);
+                });
+              } else {
+                apiPayload.any = true;
+              }
+              apiPayload.unselectedIds = service.unSelectedIds?.length
+                ? service.unSelectedIds.map((item) => item.id)
+                : [];
+              setAvailabilitiesPayload(apiPayload);
+            }
+          });
+        }
+      });
+    }
+  }, [selectedCriteria]);
+
+  const fetchAvailabilities = (payload) => {
+    setIsLoading(true);
+    dispatch(getPractitionersAvailabilities(payload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setAvailabilities(resp);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        setAvailabilities([]);
+      });
+  };
+
+  useEffect(() => {
+    if (Object.keys(availabilitiesPayload)?.length) {
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+    }
+  }, [availabilitiesPayload, selectedDate]);
+
+  const getGroupData = (groupId, serviceId) => {
+    setSelectedCriteria({ groupId, serviceId });
+  };
+  const handleAppointmentDate = (value) => {
+    setSelectedDate(new Date(value));
+    setSelectedSlots([]);
+  };
+  const handleDateChange = (isIncrement) => {
+    const date = new Date(selectedDate);
+    date.setDate(isIncrement ? date.getDate() + 1 : date.getDate() - 1);
+    setSelectedDate(date);
+    setSelectedSlots([]);
+  };
+
+  return (
+    <>
+      <Box sx={{ margin: "60px" }}>
+        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
+        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
+
+        <Grid container spacing={2}>
+          <Grid item lg={8}>
+            <Divider sx={AppointmentStyles().dividerText}>
+              <Chip
+                sx={AppointmentStyles().appointmentDateChip}
+                label={
+                  <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <img
+                      src={leftArrowPurple}
+                      style={{ marginLeft: "8px", cursor: "pointer" }}
+                      onClick={() => handleDateChange(false)}
+                    />
+                    <span style={{ display: "flex" }}>
+                      <img src={calendarIcon} style={{ marginRight: "8px" }} />
+                      <strong> {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}</strong>
+                    </span>
+                    <img
+                      src={rightArrowPurple}
+                      style={{ marginRight: "8px", cursor: "pointer" }}
+                      onClick={() => handleDateChange(true)}
+                    />
+                  </span>
+                }
+              ></Chip>
+            </Divider>
+            <div style={{ marginTop: "20px" }}>
+              <AvailabilityTabs
+                serviceSelectionGroupedList={serviceSelectionGrouped}
+                selectedCriteria={selectedCriteria}
+                getGroupData={getGroupData}
+                isLoading={isLoading}
+              />
+              {isLoading ? (
+                <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+              ) : (
+                <AvailabilityTimeSlots
+                  availabilities={availabilities}
+                  selectedDate={selectedDate}
+                  selectedSlots={selectedSlots}
+                  selectedCriteria={selectedCriteria}
+                  setSelectedSlots={setSelectedSlots}
+                  setAllTabsPayload={setAllTabsPayload}
+                  allTabsPayload={allTabsPayload}
+                />
+              )}
+            </div>
+          </Grid>
+          <Grid item lg={4}>
+            <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
+              <DateCalendarNotes
+                locationId={selectedStates?.location?.id}
+                appointmentDate={selectedDate}
+                handleAppointmentDate={handleAppointmentDate}
+                employeeId={7}
+              />
+            </Paper>
+          </Grid>
+        </Grid>
+      </Box>
+    </>
+  );
+};
+
+export default SelectDateTime;

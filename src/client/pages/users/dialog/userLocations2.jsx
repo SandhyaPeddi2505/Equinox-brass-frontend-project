@@ -1,0 +1,665 @@
+import "./detailsDialog.scss";
+
+import {
+  Box,
+  Button,
+  Checkbox,
+  DialogContent,
+  Grid,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  Paper,
+  Typography
+} from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { createUser, updateUser,deleteUser, getUsers, } from "@redux/slices/users";
+import { useDispatch, useSelector } from "react-redux";
+
+import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import SelectUnselectChips from "../commonComponents/selectUnselectChips";
+import UserStyles from "./userStyleConstants";
+import { uniqBy as _uniqBy } from "lodash";
+import { getCachedUser } from "@config/msal-auth";
+import { getUserRolesData } from "@redux/slices/userRoleData";
+import { locales } from "@translations";
+import { locationsList } from "@redux/slices/locations.slice";
+import { showSnackBar } from "@redux/slices/global";
+import { successMessage } from "@config/app-config";
+
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
+
+const filterRoles = (assignedRoles, allRoles) => {
+  const filteredList = [];
+  if (allRoles.length > 0) {
+    allRoles.map((role) => {
+      if (!assignedRoles?.find((asrol) => asrol.key === role.key)) {
+        filteredList.push(role);
+      }
+    });
+  }
+  return filteredList;
+};
+
+const userLocations2 = (props) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [roles, setRoles] = useState([]);
+  const [phoneNo, setPhoneNo] = useState(props?.phoneNo);
+  const [email, setEmail] = useState(props?.email);
+  const [active, setActive] = useState(props?.activeSwitch);
+
+  const [assignedLoc, setAssignedLoc] = useState(() => {
+    const initialState = [];
+    props?.assignedLocations?.userLocationRoles?.map((d) => {
+      const location = {};
+      location.id = d.locationId;
+      location.name = d.locationName;
+      location.address = d?.address;
+      location.isDefault = d?.isDefault;
+      const roles = [];
+      d?.roles?.map((r) => {
+        const rol = {};
+        rol.id = r.roleId;
+        rol.name = r.roleName;
+        roles.push(rol);
+      });
+
+      initialState.push({ ...location, roles });
+    });
+    return initialState;
+  });
+  const [locations, setLocation] = useState([]);
+  const [isSetupNewLocation, setupNewLocation] = useState(false);
+  const [currentLocation, setCurrentLocation] = useState(null);
+  const [allRoles, setAllRoles] = useState([]);
+  const [formChipsState, setFormChipsState] = useState(false);
+  const [newlySelctedLocation, setNewLocation] = useState(null);
+  const [selectedRoles, setSelectedRoles] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [deleteID, setDeleteID] = useState(false);
+  const [showSaveCancel, setShowSaveCancel] = useState(false);
+  const [showSave, setShowSave] = useState(false);
+
+  useEffect(() => {
+    if (props?.userChange) {
+      setShowSaveCancel(props?.userChange)
+    }
+  }, [props.userChange])
+
+  useEffect(() => {
+    dispatch(getUserRolesData())
+      .unwrap()
+      .then((resp) => {
+        const rolesArray = [];
+        if (resp && resp.length > 0) {
+          resp.map((res) => {
+            const role = {};
+            role.key = res.roleId;
+            role.value = res.roleName;
+            rolesArray.push(role);
+          });
+        }
+        setAllRoles(rolesArray);
+      });
+  }, []);
+
+  useEffect(() => {
+    dispatch(locationsList())
+      .unwrap()
+      .then((resp) => {
+        const locationsArray = [];
+        if (resp && resp?.data?.length > 0) {
+          resp.data.map((loc) => {
+            const location = {};
+            location.id = loc.id;
+            location.name = loc.name;
+            location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.isDefault = loc.isDefault;
+            locationsArray.push(location);
+          });
+        }
+        setLocation(locationsArray);
+        let modifiedAssignedLoc = [];
+        assignedLoc.length > 0 &&
+          assignedLoc.map((asLoc) => {
+            const locDetails = locationsArray.find((loc) => loc.id === asLoc.id);
+            asLoc.roles = asssignedRolesArray(asLoc);
+            asLoc.address = locDetails?.address;
+            modifiedAssignedLoc.push(asLoc);
+          });
+        if (assignedLoc.length > 0) {
+          const rolesArray = asssignedRolesArray(modifiedAssignedLoc[0]);
+          setRoles(rolesArray);
+          setCurrentLocation({ ...modifiedAssignedLoc[0], roles: rolesArray });
+          setAssignedLoc(modifiedAssignedLoc);
+        } else {
+          setAssignedLoc([locationsArray[0]]);
+          const rolesArray = asssignedRolesArray(locationsArray[0]);
+          setRoles(rolesArray);
+          setCurrentLocation({ ...locationsArray[0], roles: rolesArray });
+        }
+      });
+  }, []);
+  const selectCurrentLocation = (obj) => {
+    const rolesModified = [];
+    obj?.roles?.map((r) => {
+      const role = { key: r.id || r.key, value: r.name || r.value };
+      rolesModified.push(role);
+    });
+    const currentLoc = {
+      id: obj.id,
+      name: obj.name,
+      isDefault: obj.isDefault,
+      address: obj?.address,
+      roles: rolesModified
+    };
+    setCurrentLocation(currentLoc);
+    if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
+  };
+
+  const handleLocationChange = (e) => {
+    const selctedLoc =
+      locations &&
+      locations.filter((loc) => {
+        if (loc.id === e.target.value) return loc;
+      });
+    const asLoc =
+      assignedLoc &&
+      assignedLoc.filter((as) => {
+        if (allRoles.id === selctedLoc) return as;
+      });
+    const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
+    setNewLocation(selctedLoc[0]);
+  };
+  const renameKeys = (obj, newKeys) => {
+    const keyValues = Object.keys(obj).map((key) => {
+      const newKey = newKeys[key] || key;
+      return { [newKey]: obj[key] };
+    });
+    return Object.assign({}, ...keyValues);
+  };
+  const homeAndDeleteIcon = (isHomeLocation, id) => {
+
+    return <>
+      {
+        isHomeLocation && <>
+          <HomeOutlinedIcon sx={UserStyles().flexEnd} />
+        </>
+      }
+      <img
+        src={DeleteBlueAction}
+        onClick={() => {
+          setIsDeleteOpen(true);
+          setDeleteID(id);
+        }}
+      />
+    </>
+
+  }
+
+  const handleAlertDeleteOpen = () => {
+    setIsDeleteOpen(!isDeleteOpen);
+  };
+
+  const handleDeleteLocation = (id) => {
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === id);
+    if (isAssignedLoc) {
+      const index = assignedLoc.indexOf(isAssignedLoc);
+      assignedLoc.splice(index, 1);
+    }
+    const current = assignedLoc.length > 0 ? assignedLoc[0] : null;
+    setCurrentLocation(current);
+    setAssignedLoc(assignedLoc);
+    setIsDeleteOpen(false);
+    setDeleteID(0);
+    saveUser();
+  };
+  const rolesArray = (data) => {
+    const newRole = [];
+    data?.map((d) => {
+      const newKeys = { id: "key", name: "value" };
+      const renamedObj = renameKeys(d, newKeys);
+      newRole.push(renamedObj);
+    });
+    return newRole;
+  };
+  const asssignedRolesArray = (loc) => {
+    const newRole = [];
+    loc?.roles?.map((d) => {
+      const newKeys = { id: "key", name: "value" };
+      const renamedObj = renameKeys(d, newKeys);
+      newRole.push(renamedObj);
+    });
+    return newRole;
+  };
+  const handleSelectRoles = (obj) => {
+    const ad = _uniqBy(obj, "key");
+    setSelectedRoles((ob) => [...ad]);
+  };
+  const filterLocations = () => {
+    const filteredList = [];
+    locations.map((loc) => {
+      if (!assignedLoc.find((assLoc) => assLoc.id === loc.id)) {
+        filteredList.push(loc);
+      }
+    });
+    setLocation(filteredList);
+  };
+  const saveChanges = () => {
+    setShowSaveCancel(true);
+    const payload = {};
+    const newRole = [];
+    selectedRoles?.map((d) => {
+      const newKeys = { key: "id", value: "name" };
+      const renamedObj = renameKeys(d, newKeys);
+      newRole.push(renamedObj);
+    });
+    const rolesArray = newRole;
+    setRoles(selectedRoles);
+    payload.roles = rolesArray;
+    payload.id = newlySelctedLocation?.id || currentLocation?.id;
+    payload.address = newlySelctedLocation?.address || currentLocation?.address;
+    payload.name = newlySelctedLocation?.name || currentLocation?.name;
+    payload.isDefault = newlySelctedLocation?.isDefault || false;
+    const currentLoc = payload;
+    currentLoc.roles = selectedRoles;
+    setCurrentLocation(currentLoc);
+    filterLocations();
+    const isAssignedLoc = assignedLoc.find((assLoc) => assLoc.id === payload.id);
+    const allLocations = assignedLoc;
+    if (isAssignedLoc) {
+      const index = assignedLoc.indexOf(isAssignedLoc);
+      allLocations.splice(index, 1, payload);
+      setAssignedLoc(allLocations);
+    } else {
+      allLocations.push(payload);
+      setAssignedLoc(allLocations);
+    }
+    if (newlySelctedLocation) {
+      setupNewLocation(!isSetupNewLocation);
+      setNewLocation(null);
+    }
+    if (formChipsState) setFormChipsState(false);
+  };
+  const saveUser = () => {
+    setIsLoading(true);
+    const { userData, getUsersList, userVals } = props;
+    const userRolesLocations = [];
+
+    if (props.validPhone) {
+      setIsLoading(false);
+      return;
+    }
+
+    if (props.validEmail) {
+      setIsLoading(false);
+      return;
+    }
+    assignedLoc.map((loc) => {
+      const userLoc = {};
+      userLoc.locationId = loc.id;
+      userLoc.isDefault = loc.isDefault;
+      userLoc.address = loc.address;
+      userLoc.locationName = loc.name;
+      const userRoles = [];
+      loc?.roles?.map((ro) => {
+        const rolesPayload = {
+          roleId: ro.key || ro.id,
+          roleName: ro.value || ro.name,
+          roleDescription: "string",
+          accessDetails: [],
+          applicationId: 1
+        };
+        userRoles.push(rolesPayload);
+      });
+      userLoc.roles = userRoles;
+      userRolesLocations.push(userLoc);
+    });
+
+    const payload = {
+      validationOnly: true,
+      ignoreWarnings: true,
+      user: {
+        externalId: userData?.employeeId || 0,
+        firstName: userData?.firstName || "",
+        lastName: userData?.lastName || "",
+        applicationId: 1,
+        email: props?.email ? props?.email : userData?.email || "",
+        phoneNumber: props?.phoneNo ? props?.phoneNo : userData?.mobileNo,
+        userLocationRoles: userRolesLocations,
+        accessLocked: props?.activeSwitch || false
+      },
+      asyncRequest: true
+    };
+    if (props.module === "editUser" || props.module === "details") {
+      payload.user.userId = userVals.userId;
+      payload.user.accessLocked = props?.activeSwitch ;
+      payload.modifiedBy = {
+        userId: getCachedUser().username,
+        role: "MEMBER"
+      };
+    }
+    if (props.module === "addUser") {
+      payload.createdBy = {
+        userId: getCachedUser().username,
+        role: "MEMBER"
+      };
+    }
+    if (props.module === "addUser") {
+      dispatch(createUser(payload))
+        .unwrap()
+        .then((response) => {
+          setIsLoading(false);
+          props.handleClose();
+          dispatch(getUsers())
+          getUsersList(true);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: successMessage.userCreated,
+              type: "success"
+            })
+          );
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          props.handleClose();
+          dispatch(getUsers())
+          getUsersList(true);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
+    if (props.module === "editUser" || props.module === "details") {
+      dispatch(updateUser(payload))
+        .unwrap()
+        .then((response) => {
+          setIsLoading(false);
+          props.handleClose();
+          getUsersList(true);
+          dispatch(getUsers())
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: successMessage.userUpdated,
+              type: "success"
+            })
+          );
+          setShowSaveCancel(false);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          props.handleClose();
+          dispatch(getUsers())
+          getUsersList(true);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setShowSaveCancel(false);
+        });
+    }
+  };
+  const handleChange = (event) => {
+    setShowSaveCancel(true)
+    let index;
+    let asLoc;
+    assignedLoc &&
+      assignedLoc.map((al, id) => {
+        if (al.isDefault) {
+          assignedLoc[id].isDefault = false;
+        }
+        if (al.id.toString() === event.target.id.toString()) {
+          index = id;
+          asLoc = al;
+        }
+      });
+    asLoc.isDefault = event.target.checked;
+    assignedLoc[index] = asLoc;
+    asLoc.roles = asssignedRolesArray(asLoc);
+    setAssignedLoc(assignedLoc);
+    setCurrentLocation(asLoc);
+  };
+  return (
+    <DialogContent sx={UserStyles().backGroundColorTheme}>
+      <Grid container spacing={3}>
+        <Grid item lg={4} md={4}>
+          <Paper variant="outlined" sx={UserStyles().locationListPaper}>
+            <List>
+              <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
+            </List>
+            {assignedLoc?.map((obj) => {
+              return (
+                <List key={obj?.id} sx={UserStyles().userLocationList}>
+                  <ListItem
+                    sx={{ padding: "0px" }}
+                    onClick={() => {
+                      selectCurrentLocation(obj);
+                    }}
+                  >
+                    <ListItemButton
+                      selected={obj?.id === currentLocation?.id}
+                      disablePadding
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        paddingLeft: "24px",
+                        paddingRight: "24px"
+                      }}
+                    // sx={UserStyles().borderBottomStyle07Solid}
+                    >
+                      <Typography>{obj?.name}</Typography>
+                      <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
+                    </ListItemButton>
+                  </ListItem>
+                </List>
+              );
+            })}
+            {
+              <List>
+                <ListItem>
+                  <Button
+                    type="button"
+                    onClick={() => setupNewLocation(!isSetupNewLocation)}
+                    disabled={isSetupNewLocation}
+                    sx={UserStyles().addNewButton}
+                  >
+                    {locales[language].ADD_NEW_LOCATION}
+                  </Button>
+                </ListItem>
+              </List>
+            }
+          </Paper>
+        </Grid>
+        <Grid item lg={8} md={8}>
+          <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
+            {isSetupNewLocation && (
+              <FormControl style={{ minWidth: 300 }}>
+                <InputLabel htmlFor="location">{locales[language].SELECT_LOCATION}</InputLabel>
+                <Select
+                  label={locales[language].SELECT_LOCATION}
+                  inputProps={{
+                    name: "location",
+                    id: "location",
+                    "data-testid": "select-input"
+                  }}
+                  onChange={handleLocationChange}
+                >
+                  {locations?.map((data) => {
+                    return <MenuItem value={data.id}>{data.name}</MenuItem>;
+                  })}
+                </Select>
+                {newlySelctedLocation && (<>
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                      {locales[language].LOCATION_NAME}{" "}
+                    </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
+
+                  </Box>
+                  <Box sx={{ display: "flex" }}>
+                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                      {locales[language].ADDRESS}
+                    </Typography>
+                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
+                  </Box>
+                </>
+
+                )}
+                <SelectUnselectChips
+                  selectText={locales[language].SELECTED_ROLES}
+                  assignedData={[]}
+                  selectData={allRoles}
+                  addForm={true}
+                  setSelectedData={handleSelectRoles}
+                  setFormChipsState={setFormChipsState}
+                  formChipsState={formChipsState}
+                  assignButtonText={locales[language].ASSIGN_ROLES}
+                  showSave={showSave}
+                  setShowSave={setShowSave}
+                />
+              </FormControl>
+            )}
+            {!isSetupNewLocation && (
+              <>
+                {currentLocation && assignedLoc.length > 0 && (
+                  <>
+                    <Box sx={{ display: "flex", marginBottom: "12px", justifyContent: "space-between" }}>
+                      <Box sx={{ display: "flex" }}>
+                        <Typography sx={UserStyles().locationDetailTitle}>
+                          {locales[language].LOCATION_NAME}{" "}
+                        </Typography>
+                        <Typography sx={UserStyles().locationDetailData}>{currentLocation?.name}</Typography>
+                      </Box>
+
+                      {currentLocation?.isDefault && (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              sx={UserStyles().checkBoxStyleLocation}
+                              id={currentLocation?.id}
+                              onChange={handleChange}
+                              defaultChecked={currentLocation?.isDefault}
+                            />
+                          }
+                          label={locales[language].ADD_AS_HOME_LOCATION}
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#D0D1D6",
+                              fontWeight: "400",
+                              fontSize: "14px",
+                              marginBottom: "8px"
+                            }
+                          }}
+                        />
+                      )}
+                      {!currentLocation?.isDefault && (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              id={currentLocation?.id}
+                              onChange={handleChange}
+                              sx={UserStyles().checkBoxStyleLocation}
+                            />
+                          }
+                          label={locales[language].ADD_AS_HOME_LOCATION}
+                          sx={{
+                            ".MuiFormControlLabel-label": {
+                              color: "#D0D1D6",
+                              fontWeight: "400",
+                              fontSize: "14px",
+                              marginBottom: "8px"
+                            }
+                          }}
+                        />
+                      )}
+                    </Box>
+                    <Box sx={UserStyles().locationsMetaData}>
+                      <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
+                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address ? currentLocation?.address : '--'}</Typography>
+                    </Box>
+                    <SelectUnselectChips
+                      assignedText={locales[language].ASSIGNED_ROLES}
+                      selectText={locales[language].SELECTED_ROLES}
+                      assignedData={currentLocation.roles}
+                      selectData={filterRoles(currentLocation?.roles, allRoles)}
+                      addForm={true}
+                      setSelectedData={handleSelectRoles}
+                      setFormChipsState={setFormChipsState}
+                      formChipsState={formChipsState}
+                      assignButtonText="Assign roles"
+                      showSave={showSave}
+                      setShowSave={setShowSave}
+                    />
+                  </>
+                )}
+              </>
+            )}
+            {(formChipsState || showSave) && (
+              <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
+                <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
+                  {locales[language].ADD}
+                </Button>
+              </Box>
+            )}
+          </Paper>
+          <Box sx={UserStyles().dialogActions}>
+            {props.module !== "details" ? (
+              <>
+                <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                  {locales[language].BACK}
+                </Button>
+                <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                  {locales[language].SAVE}
+                </Button>
+              </>
+            ) : (
+              showSaveCancel && (
+                <>
+                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                    {locales[language].CANCEL}
+                  </Button>
+                  <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
+                    Save 
+                  </Button>
+                </>
+              )
+            )}
+          </Box>
+        </Grid>
+      </Grid>
+      <ConfirmDialog
+        open={isDeleteOpen}
+        onClose={handleAlertDeleteOpen}
+        btnTxt={locales[language].YES}
+        btnCancelTxt={locales[language].NO}
+        showCancel={true}
+        onSave={() => handleDeleteLocation(deleteID)}
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          {locales[language].DELETE_RECORD}
+        </Box>
+      </ConfirmDialog>
+    </DialogContent>
+  );
+};
+
+export default userLocations2;

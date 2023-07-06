@@ -1,0 +1,398 @@
+import "./react-big-calendar.css";
+
+import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
+// import Grid from "@mui/material/Grid";
+import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
+import CalendarStyles from "./calendarStyleConstants";
+import { locales } from "@translations";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { DATE_CONFIG } from "@config/app-config";
+import TuneIcon from "@mui/icons-material/Tune";
+import { Calendar, Views, momentLocalizer } from "react-big-calendar";
+import React, { useCallback, useMemo, useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import Popover from "@mui/material/Popover";
+import moment from "moment";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import CustomFirstFlag from "./components/customFirstFlag";
+import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
+import AppointmentPopover from "./components/appointmentPopover";
+import flatten from "lodash.flatten";
+import Backdrop from "@components/loader";
+const DragAndDropCalendar = withDragAndDrop(Calendar);
+
+const localizer = momentLocalizer(moment);
+
+const CalenderView = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [myEvents, setMyEvents] = useState([]);
+  const [copyEvent, setCopyEvent] = useState(true);
+  const [resourceMap, setResourceMap] = useState([]);
+  const [isPopOver, setIsPopOver] = useState(null);
+  const [defaultDate, setDefaultDate] = useState(new Date());
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
+  useEffect(() => {
+    setIsLoading(true);
+    const tempEvents = [];
+    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    dispatch(getResourcesList(params))
+      .unwrap()
+      .then((resp) => {
+        setResourceMap(resp);
+        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+        tempEvents?.flat().forEach((event) => {
+          event.resourceId = event?.practitionerId;
+          delete event?.practitionerId;
+          event.start = new Date(event?.timeSlot?.startTime);
+          event.end = new Date(event?.timeSlot?.endTime);
+        });
+        setMyEvents(flatten(tempEvents));
+
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
+  }, [defaultDate]);
+
+  const eventStyleGetter = (event, start, end, isSelected) => {
+    const style = {
+      background: getTrainerPrefColors(event.trainerPref).primaryColor,
+      borderRadius: "4px",
+      border: "none",
+      margin: "3px",
+      padding: "0px 6px 4px 8px",
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
+    };
+
+    return {
+      style
+    };
+  };
+
+  const moveEvent = useCallback(
+    ({ event, start, end, resourceId, isAllDay: droppedOnAllDaySlot = false }) => {
+      const { allDay } = event;
+      if (!allDay && droppedOnAllDaySlot) {
+        event.allDay = true;
+      }
+
+      setMyEvents((prev) => {
+        const existing = prev.find((ev) => ev.id === event.id) ?? {};
+        const filtered = prev.filter((ev) => ev.id !== event.id);
+        return [...filtered, { ...existing, start, end, resourceId, allDay }];
+      });
+    },
+    [setMyEvents, copyEvent]
+  );
+
+  const resizeEvent = useCallback(
+    ({ event, start, end }) => {
+      setMyEvents((prev) => {
+        const existing = prev.find((ev) => ev.id === event.id) ?? {};
+        const filtered = prev.filter((ev) => ev.id !== event.id);
+        return [...filtered, { ...existing, start, end }];
+      });
+    },
+    [setMyEvents]
+  );
+
+  const { views, formats } = useMemo(
+    () => ({
+      views: {
+        month: true,
+        day: true
+      },
+      formats: {
+        // the 'date' on each day cell of the 'month' view
+        dateFormat: "D",
+        // the day of the week header in the 'month' view
+        // weekdayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
+        // the day header in the 'week' and 'day' (Time Grid) views
+        dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
+        // the time in the gutter in the Time Grid views
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+      }
+    }),
+    []
+  );
+
+  const getEventServicesFormatted = (services) => {
+    return services?.map((item) => {
+      const serviceName = item.name;
+      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
+      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+    });
+  };
+
+  const getTimeDurationFormatted = (startDate, endDate) => {
+    // Format start time
+    const startTime = startDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+
+    // Format end time
+    const endTime = endDate.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+
+    // Calculate duration in minutes
+    const duration = Math.round((endDate - startDate) / 1000 / 60);
+
+    // Construct the final output string
+    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+  };
+
+  const resourceTitleAccessor = (resource) => {
+    // Return a JSX element with the custom resource title component
+    return (
+      <Box sx={CalendarStyles().resourceHeader}>
+        <Badge
+          badgeContent={resource?.appointments?.length}
+          sx={{
+            "& .MuiBadge-badge": {
+              color: "#fff",
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+            }
+          }}
+        >
+          <Box
+            sx={{
+              width: "35px",
+              height: "35px",
+              background: "#fff",
+              color: getTrainerPrefColors(resource?.gender).secondaryColor,
+              borderRadius: "18px",
+              lineHeight: "34px",
+              marginLeft: "14px",
+              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+            }}
+          >
+            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
+          </Box>
+        </Badge>
+
+        <Box sx={{ marginLeft: "14px" }}>
+          <Typography component="div" sx={CalendarStyles().resourceTitle}>
+            {resource?.trainerFirstName}
+          </Typography>
+          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+        </Box>
+      </Box>
+    );
+  };
+
+  const CustomEvent = ({ event }) => {
+    return (
+      <>
+        <Box component="div">
+          {event?.isFirstAppointment ? (
+            <Box sx={CalendarStyles().redFlag}>
+              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+            </Box>
+          ) : (
+            ""
+          )}
+          <Box sx={CalendarStyles().clientNameText}>
+            <Typography
+              component="span"
+              sx={{
+                fontWeight: "600",
+                fontSize: "12px",
+                lineHeight: "18px",
+                textIndent: 0, // Adjust this value based on the desired leading
+                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+              }}
+            >
+              {getFullName(event?.clientFirstName, event?.clientLastName)}
+            </Typography>
+            {event?.trainerPref ? (
+              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                {event?.trainerPref}
+              </Typography>
+            ) : (
+              ""
+            )}
+          </Box>
+
+          <Typography component="span" sx={CalendarStyles().clientTypeText}>
+            {event?.clientType}
+          </Typography>
+          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
+          <Typography sx={CalendarStyles().eventDurationText}>
+            {getTimeDurationFormatted(event.start, event.end)}
+          </Typography>
+        </Box>
+        <Box sx={CalendarStyles().shuffelIcon}>
+          <img src={shuffleIcon} />
+        </Box>
+      </>
+    );
+  };
+
+  const [selectedEvent, setSelectedEvent] = useState({});
+  const handleSelectedEvent = (event, e) => {
+    setSelectedEvent(event);
+    setIsPopOver(e.target);
+  };
+  const open = Boolean(isPopOver);
+  const popOverId = open ? "simple-popover" : undefined;
+  const handleClose = () => {
+    setIsPopOver(null);
+  };
+  const handleBeforeDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(-1, "days")));
+  };
+
+  const handleNextDay = () => {
+    setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
+  };
+  return !isLoading ? (
+    <>
+      <Box sx={CalendarStyles().calendarHeaderContainer}>
+        <Typography sx={CalendarStyles().totalAppointmentsText}>
+          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+        </Typography>
+        <Box sx={CalendarStyles().calendarDateContainer}>
+          <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
+          <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
+          {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+          <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+          <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
+        </Box>
+        <Box sx={CalendarStyles().filterContainer}>
+          <Button
+            id="basic-button"
+            size="medium"
+            aria-controls=""
+            aria-haspopup="true"
+            aria-expanded=""
+            sx={CommonStyleConstants().filterButton}
+          >
+            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
+            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl=""
+            open=""
+            onClose=""
+            MenuListProps={{
+              "aria-labelledby": "basic-button"
+            }}
+          >
+            <MenuItem sx={CalendarStyles().filterListBg}>
+              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                <Checkbox
+                  sx={{
+                    borderRadius: 0,
+                    color: "#E4E4E4",
+                    "&.Mui-checked": { color: "#8C71DF" }
+                  }}
+                />
+                Name
+              </Box>
+            </MenuItem>
+          </Menu>
+          <Button
+            id="basic-button"
+            size="medium"
+            aria-controls=""
+            aria-haspopup="true"
+            aria-expanded=""
+            sx={CommonStyleConstants().filterButton}
+          >
+            <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
+            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+          </Button>
+          <Menu
+            id="basic-menu"
+            anchorEl=""
+            open=""
+            onClose=""
+            MenuListProps={{
+              "aria-labelledby": "basic-button"
+            }}
+          >
+            <MenuItem sx={CalendarStyles().filterListBg}>
+              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                <Checkbox
+                  sx={{
+                    borderRadius: 0,
+                    color: "#E4E4E4",
+                    "&.Mui-checked": { color: "#8C71DF" }
+                  }}
+                />
+                Name
+              </Box>
+            </MenuItem>
+          </Menu>
+        </Box>
+      </Box>
+      <Box sx={CalendarStyles().calendarContainer}>
+        <DragAndDropCalendar
+          defaultDate={defaultDate}
+          defaultView={Views.DAY}
+          onEventDrop={moveEvent}
+          onEventResize={resizeEvent}
+          views={views}
+          events={myEvents}
+          localizer={localizer}
+          resourceIdAccessor="practitionerId"
+          resources={resourceMap}
+          resourceTitleAccessor={resourceTitleAccessor}
+          startAccessor="start"
+          endAccessor="end"
+          toolbar={false}
+          formats={formats}
+          scrollToTime={new Date()}
+          selectable
+          resizable
+          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+          components={{
+            event: CustomEvent // Override the default Event component
+          }}
+          step={15}
+          eventPropGetter={eventStyleGetter}
+        />
+        <Popover
+          id={popOverId}
+          open={open}
+          anchorEl={isPopOver}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: "center",
+            horizontal: "right"
+          }}
+          sx={CalendarStyles().popOverMainContainer}
+        >
+          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+        </Popover>
+      </Box>
+    </>
+  ) : (
+    <Backdrop open={isLoading} />
+  );
+};
+
+export default CalenderView;

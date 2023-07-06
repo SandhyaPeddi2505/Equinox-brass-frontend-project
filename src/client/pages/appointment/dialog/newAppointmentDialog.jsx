@@ -1,0 +1,314 @@
+import "../index.scss";
+import React, { useRef, useState, useEffect } from "react";
+import { Dialog, IconButton } from "@mui/material";
+import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
+import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
+import SelectPractitioner from "../components/selectPractitioner";
+import SelectServices from "../components/selectServices";
+import Stepper from "../stepper";
+import dialogStyle from "../AppointmentStyleConstants";
+import { useForm } from "react-hook-form";
+import CloseIcon from "@mui/icons-material/Close";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+import BookingSummaryDialog from "./bookingSummaryDialog";
+import { USER_APPROACH } from "@config/app-config";
+
+const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
+  const formRef = useRef();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [currentStep, setCurrentStep] = useState(0);
+  const [selectedStates, setSelectedStates] = useState({});
+  /* -----customer tab utils----- */
+  const [customerId, setCustomerId] = useState(null);
+  const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);
+  const [isShowBackButton, setIsShowBackButton] = useState(false);
+  const [selectUserApproach, setSelectUserApproach] = useState(null);
+  const [customers, setCustomers] = useState([]);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  /* -----services tab utils----- */
+  const [selectedGroupId, setSelectedGroupId] = useState();
+  const [serviceSelection, setServiceSelection] = useState([]);
+  const [servicePackageSelection, setServicePackageSelection] = useState([]);
+  const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
+  /* -----Practitioner tab utils----- */
+  const [selectedGender, setSelectedGender] = useState({});
+
+  /* -----Select date and time tab utils----- */
+  const [selectedSlots, setSelectedSlots] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  const [isShowBookingSummary, setIsShowBookingSummary] = useState(false);
+  const [practitionerDetails, setPractitionerDetails] = useState([]);
+  const [allTabsPayload, setAllTabsPayload] = useState({});
+  const [bookingSummaryData, setBookingSummaryData] = useState();
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+    getValues,
+    setValue,
+    watch,
+    trigger,
+    clearErrors
+  } = useForm({
+    defaultValues: {
+      name: "",
+      serviceGroupId: "",
+      description: "",
+      serviceType: "regular",
+      basePrice: null,
+      serviceCode: "",
+      isPricingByLocation: null,
+      duration: null,
+      preparationTime: null,
+      cleanUpTime: null,
+      instructions: "",
+      locationDefault: null,
+      addOns: null,
+      complementaryServices: null,
+      customerName: ""
+    }
+  });
+
+  useEffect(() => {
+    if (serviceSelectionGrouped?.length) {
+      setAllTabsPayload(serviceSelectionGrouped);
+    }
+  }, [serviceSelectionGrouped]);
+
+  useEffect(() => {
+    clearErrors();
+  }, [currentStep]);
+
+  useEffect(() => {
+    setIsShowAddAppointmentLine(Boolean(customerId));
+  }, [customerId]);
+
+  const getAllServices = (list = []) => {
+    if (allTabsPayload?.length) {
+      allTabsPayload.forEach((group) => {
+        if (group.services?.length) {
+          group.services.forEach((item) => {
+            list.push(item);
+          });
+        }
+      });
+    }
+    return list;
+  };
+  const onSubmit = (data) => {
+    const services = [];
+    getAllServices(services);
+    setBookingSummaryData({
+      location: selectedStates?.location,
+      customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
+      services: services,
+      appointmentDate: selectedDate
+    });
+    setIsShowBookingSummary(true);
+  };
+
+  const handleStepOneBackButton = () => {
+    setIsShowAddAppointmentLine(false);
+    setCustomerId(null);
+    setSelectedCustomer(null);
+    setCustomers([]);
+    setSelectUserApproach(false);
+    setIsShowBackButton(false);
+    reset();
+  };
+
+  const stepDefinations = [
+    {
+      stepCount: 0,
+      caption: locales[language].SEARCH_CUSTOMER_HEADER,
+      renderComponent: (
+        <NewAppointment
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          watch={watch}
+          register={register}
+          customerId={customerId}
+          setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+          setCustomerId={setCustomerId}
+          setIsShowBackButton={setIsShowBackButton}
+          selectUserApproach={selectUserApproach}
+          setSelectUserApproach={setSelectUserApproach}
+          setCustomers={setCustomers}
+          customers={customers}
+          selectedCustomer={selectedCustomer}
+          setSelectedCustomer={setSelectedCustomer}
+          handleStepOneBackButton={handleStepOneBackButton}
+        />
+      )
+    },
+    {
+      stepCount: 1,
+      caption: locales[language].SELECT_LOCATION,
+      renderComponent: (
+        <SelectLocation
+          selectedCustomer={selectedCustomer}
+          setSelectedStates={setSelectedStates}
+          selectedStates={selectedStates}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+        />
+      )
+    },
+    {
+      stepCount: 2,
+      caption: locales[language].SELECT_SERVICES,
+      renderComponent: (
+        <SelectServices
+          defaultServiceGroup={defaultServiceGroup}
+          clientId={customerId}
+          selectUserApproach={selectUserApproach}
+          selectedGroupId={selectedGroupId}
+          setSelectedGroupId={setSelectedGroupId}
+          setServiceSelection={setServiceSelection}
+          serviceSelection={serviceSelection}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          setServicePackageSelection={setServicePackageSelection}
+          servicePackageSelection={servicePackageSelection}
+        />
+      )
+    },
+    {
+      stepCount: 3,
+      caption: locales[language].SELECT_PRACTITIONER,
+      renderComponent: (
+        <SelectPractitioner
+          selectedGroupId={selectedGroupId}
+          setSelectedGroupId={setSelectedGroupId}
+          serviceSelection={serviceSelection}
+          setServiceSelection={setServiceSelection}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setServiceSelectionGrouped={setServiceSelectionGrouped}
+          getValues={getValues}
+          control={control}
+          errors={errors}
+          register={register}
+          watch={watch}
+          setSelectedGender={setSelectedGender}
+          selectedGender={selectedGender}
+          practitionerDetails={practitionerDetails}
+          setPractitionerDetails={setPractitionerDetails}
+        />
+      )
+    },
+    {
+      stepCount: 4,
+      caption: locales[language].SELECT_DATE_TIME,
+      renderComponent: (
+        <SelectDateTime
+          allTabsPayload={allTabsPayload}
+          selectedStates={selectedStates}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+          setAllTabsPayload={setAllTabsPayload}
+          setSelectedSlots={setSelectedSlots}
+          selectedSlots={selectedSlots}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+        />
+      )
+    }
+  ];
+  const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
+
+  async function validateFields(proceed) {
+    const fieldsToBeValidated = ["firstName", "lastName", "email"];
+    const result = await trigger(fieldsToBeValidated);
+    if (result) {
+      if (currentStep < maxStepsCount) {
+        typeof proceed === "function" && proceed();
+      } else {
+        formRef.current.requestSubmit();
+      }
+    }
+  }
+  const onSubmitCallBack = (proceed) => {
+    validateFields(proceed);
+  };
+  const handleServiceAddMore = () => {
+    setCurrentStep(2);
+    setIsShowBookingSummary(false);
+  };
+
+  const handleRemoveService = (service) => {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+      if (serviceSelection?.length === 1) {
+        setServiceSelectionGrouped([]);
+      }
+      setServiceSelection((prevSelectedNodes) =>
+        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
+      );
+    }
+  };
+  const isShowNextButton = (step) => {
+    switch (step) {
+      case 0:
+        return isShowAddAppointmentLine;
+      case 2:
+        return serviceSelectionGrouped?.length;
+      case 4:
+        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+      default:
+        return true;
+    }
+  };
+  return (
+    <>
+      {isShowBookingSummary ? (
+        <BookingSummaryDialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isShowBookingSummary}
+          onClose={() => setIsShowBookingSummary(false)}
+          allTabsPayload={allTabsPayload}
+          bookingSummaryData={bookingSummaryData}
+          handleServiceAddMore={handleServiceAddMore}
+          serviceSelection={serviceSelection}
+          handleRemoveService={handleRemoveService}
+          serviceSelectionGrouped={serviceSelectionGrouped}
+        />
+      ) : (
+        <Dialog
+          maxWidth={dialogStyle().dialogBoxMaxWidth}
+          PaperProps={dialogStyle().dialogBoxPaperProps}
+          fullWidth
+          open={isOpen}
+          onClose={onClose}
+        >
+          <IconButton sx={{ justifyContent: "end" }} size="small" aria-label="close" color="inherit" onClick={onClose}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
+          <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
+            <Stepper
+              stepDefinations={stepDefinations}
+              handleClose={handleClose}
+              showBackButton={isShowBackButton}
+              submitButtonCallBack={onSubmitCallBack}
+              setCurrentStepInParent={setCurrentStep}
+              handleStepOneBackButton={handleStepOneBackButton}
+              isShowNextButton={isShowNextButton(currentStep)}
+              currentStepInParent={currentStep}
+              submitButtonText={locales[language].CREATE_APPOINTMENT}
+            />
+          </form>
+        </Dialog>
+      )}
+    </>
+  );
+};
+export default NewAppointmentDialog;

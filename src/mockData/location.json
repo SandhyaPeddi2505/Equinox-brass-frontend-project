@@ -1,0 +1,88 @@
+{
+  "locations": [
+    {
+      "id": 0,
+      "name": "Select All Location"
+    },
+    {
+      "id": 1,
+      "name": "California",
+      "address": "California, Address Line 1, Address Line 2",
+      "isDefault": true,
+      "roles": [
+        {
+          "key": 1,
+          "value": "Provider1",
+          "description": "Trainer Role1"
+        },
+        {
+          "key": 2,
+          "value": "Provider2",
+          "description": "Trainer Role2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Texas",
+      "address": "Texas, Address Line 1, Address Line 2",
+      "roles": [
+        {
+          "key": 2,
+          "value": "Provider2",
+          "description": "Trainer Role2"
+        },
+        {
+          "key": 3,
+          "value": "Provider3",
+          "description": "Trainer Role3"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dallas",
+      "address": "dallas, Address Line 1, Address Line 2",
+      "roles": [
+        {
+          "key": 5,
+          "value": "Provider5",
+          "description": "Trainer Role2"
+        },
+        {
+          "key": 4,
+          "value": "Provider4",
+          "description": "Trainer Role3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Austin",
+      "address": "Austin, Address Line 1, Address Line 2",
+      "roles": [
+        {
+          "key": 6,
+          "value": "Provider6",
+          "description": "Trainer Role2"
+        },
+        {
+          "key": 7,
+          "value": "Provider7",
+          "description": "Trainer Role3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Washington",
+      "address": "Washington, Address Line 1, Address Line 2",
+      "roles": [
+        {
+          "key": 99,
+          "value": "Provider99",
+          "description": "Trainer Role2"
+        }
+      ]
+    }
+  ]}

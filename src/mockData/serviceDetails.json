@@ -1,0 +1,56 @@
+[
+  {
+  "id": 1,
+  "name": "BodyScrub#0",
+  "serviceGroupName": "Body Work#1",
+  "description": "BodyScrub Description",
+  "serviceType": "regular",
+  "profile": {
+    "basePrice": 50,
+    "serviceCode": "T-1",
+    "isPricingByLocation": null,
+    "duration": 40,
+    "preparationTime": 30,
+    "cleanUpTime": 20,
+    "instructions": "Instruction One"
+  },
+  "locationDefault": null,
+  "addOns": [1,3],
+  "complementaryServices": [2]
+},
+{
+  "id": 2,
+  "name": "Facial",
+  "description": "Facial Description",
+  "serviceType": "regular",
+  "profile": {
+    "basePrice": 200,
+    "serviceCode": "BW1456",
+    "isPricingByLocation": true,
+    "duration": 45,
+    "preparationTime": 15,
+    "cleanUpTime": 20,
+    "instructions": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+  },
+  "locationDefault": [],
+  "addOns": [5,7],
+  "complementaryServices": [4]
+},
+{
+  "id": 936,
+  "name": "Chiro Massage",
+  "description": "The best massage in world :)",
+  "serviceType": "regular",
+  "profile": {
+    "basePrice": 200,
+    "serviceCode": "BW1456",
+    "isPricingByLocation": true,
+    "duration": 45,
+    "preparationTime": 15,
+    "cleanUpTime": 20,
+    "instructions": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+  },
+  "locationDefault": [],
+  "addOns": [],
+  "complementaryServices": []
+}]

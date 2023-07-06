@@ -1,0 +1,59 @@
+@import "@assets/scss/abstracts/colors";
+
+.mui-sidebar {
+  .MuiDrawer-paper {
+    color: $white;
+    .MuiTreeItem-root {
+      position: relative;
+      .MuiTreeItem-content {
+        padding: 18px 2rem;
+        &:hover {
+          background-color: rgba($white, 0.3);
+        }
+        .MuiTreeItem-iconContainer {
+          position: absolute;
+          right: 20px;
+        }
+      }
+      .MuiTreeItem-group {
+        margin: 0;
+      }
+      .submenu {
+        .MuiTreeItem-content {
+          padding-left: 60px;
+          border-left: 3px solid transparent;
+          &.Mui-selected {
+            background-color: #fff;
+            border-left: 3px solid $white;
+          }
+        }
+      }
+    }
+  }
+}
+
+.MuiTabPanel-root {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.MuiTab-textColorPrimary {
+  &.Mui-selected {
+    color: #8c71df;
+  }
+}
+.MuiTabs-indicator {
+  background-color: #8c71df;
+}
+.MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root {
+  min-width: auto;
+  margin-right: 42px;
+  padding: 0;
+  text-transform: capitalize;
+}
+.MuiDialog-paper {
+  background-color: #fff;
+}
+.MuiFormHelperText-root {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}

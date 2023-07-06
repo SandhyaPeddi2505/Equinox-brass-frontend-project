@@ -1,0 +1,317 @@
+// import packages
+import React, { useState, useSyncExternalStore } from "react";
+import { useDispatch } from "react-redux";
+import { rootPath } from "@routes/routePaths";
+import {
+  MenuItem,
+  Menu,
+  Button,
+  Typography,
+  IconButton,
+  Toolbar,
+  Box,
+  AppBar,
+  Autocomplete,
+  TextField,
+  CircularProgress
+} from "@mui/material";
+import { MenuRounded } from "@mui/icons-material";
+import { useTheme } from "@mui/material/styles";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import LocationPin from "@assets/images/svg/location-pin.svg";
+import TranslateIcon from "@mui/icons-material/Translate";
+
+import { emitter } from "@utils/emitter";
+
+// import msal hook action
+import { triggerLogout } from "@config/msal-auth";
+
+// import redux actions
+import { darkModeAction, languageAction } from "@redux/slices/global";
+import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
+import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+
+import { getGroupIconURL } from "@utils/appointment";
+import CommonStyleConstants from "../../CommonStyleConstants";
+import HeaderStyleConstants from "./headerStyleConstant";
+
+const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const theme = useTheme();
+  const dispatch = useDispatch();
+  const { name } = user;
+
+  const [anchorElUser, setAnchorElUser] = useState(null);
+  const [languageMenu, setLanguageMenu] = useState(null);
+  const [time, setTime] = useState(false);
+
+  const handleOpenUserMenu = (event) => {
+    setAnchorElUser(event.currentTarget);
+  };
+
+  const handleOpenLanguageMenu = (event) => {
+    setLanguageMenu(event.currentTarget);
+  };
+
+  const handleCloseUserMenu = () => {
+    setAnchorElUser(null);
+  };
+
+  const handleCloseLanguageMenu = () => {
+    setLanguageMenu(null);
+  };
+
+  const settings = [
+    {
+      name: `Light Theme`,
+      action: () => dispatch(darkModeAction(theme("LIGHT")))
+    },
+    {
+      name: `Dark Theme`,
+      action: () => dispatch(darkModeAction(theme("EQUINOX")))
+    },
+    {
+      name: "Logout",
+      action: triggerLogout
+    }
+  ];
+
+  const languages = [
+    {
+      name: `en-US`,
+      action: () => {
+        dispatch(languageAction("enUS"));
+      }
+    },
+    {
+      name: `fr-FR`,
+      action: () => dispatch(languageAction("frFR"))
+    }
+  ];
+
+  const searchTransition = () => {
+    setTime(true);
+  };
+
+  const headerBtnAttr = useSyncExternalStore(emitter.subscribe, emitter.getSnapshot);
+
+  if (IsHidden) {
+    return null;
+  }
+  return (
+    <AppBar
+      position="relative"
+      sx={{
+        zIndex: (theme) => theme.zIndex.drawer + 1,
+        bgcolor: (theme) => theme.palette.header.main,
+        color: (theme) => theme.palette.header.contrastText,
+        boxShadow: "none",
+        paddingTop: "24px",
+        paddingBottom: "12px",
+        borderBottom: "1px solid #eee",
+        paddingRight: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "100px" },
+        paddingLeft: { sm: "12px", md: "12px", lg: location.pathname === rootPath ? "0px" : "32px" }
+      }}
+    >
+      <Toolbar disableGutters pr={0} sx={{ paddingRight: "0", justifyContent: "space-between" }}>
+        <Box sx={{ display: { lg: "none", md: "flex", sm: "flex" } }}>
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="end"
+            onClick={handleDrawerToggle}
+            sx={{ marginRight: "24px", marginLeft: "26px", verticalAlign: "top" }}
+          >
+            <img src={toolbarMenuIcon}></img>
+          </IconButton>
+          <Box sx={{ margin: "12px 26px 0 24px" }}>
+            <img src={dtResponsiveLogo} />
+          </Box>
+
+          <Typography
+            sx={{
+              fontWeight: 700,
+              fontSize: "18px",
+              color: (theme) => theme.palette.header.contrastText
+            }}
+          >
+            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            <br></br>
+
+            <Box sx={{ mt: 1 }}>
+              <img
+                src={LocationPin}
+                style={{
+                  height: "18px",
+                  width: "14px",
+                  marginRight: "8px",
+                  verticalAlign: "middle"
+                }}
+              />
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.secondary.main,
+                  fontWeight: "400",
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
+                }}
+                component={"span"}
+              >
+                Dallas Market Place
+              </Typography>
+              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
+                <KeyboardArrowDownOutlinedIcon />
+              </IconButton>
+            </Box>
+          </Typography>
+        </Box>
+        <Box sx={{ display: { lg: "block", md: "none", sm: "none" } }}>
+          <Typography
+            component="span"
+            sx={{
+              display: { xs: "block", md: "block" },
+              fontWeight: 700,
+              fontSize: "18px",
+              color: (theme) => theme.palette.header.contrastText
+            }}
+          >
+            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            <br></br>
+
+            <Box sx={{ mt: 1 }}>
+              <img
+                src={LocationPin}
+                style={{
+                  height: "18px",
+                  width: "14px",
+                  marginRight: "8px",
+                  verticalAlign: "middle"
+                }}
+              />
+              <Typography
+                variant="body2"
+                sx={{
+                  color: (theme) => theme.palette.secondary.main,
+                  fontWeight: "400",
+                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
+                }}
+                component={"span"}
+              >
+                Dallas Market Place
+              </Typography>
+              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
+                <KeyboardArrowDownOutlinedIcon />
+              </IconButton>
+            </Box>
+          </Typography>
+        </Box>
+        <Box sx={{ display: "flex", justifyContent: "end" }}>
+          <Autocomplete
+            freeSolo
+            id="free-solo-2-demo"
+            sx={time ? HeaderStyleConstants()?.onClickSearchBoxStyle : HeaderStyleConstants()?.defaultSearchBoxStyle}
+            disableClearable
+            options={[]}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                sx={{
+                  ".MuiFormLabel-root": {
+                    top: "-3px",
+                    lineHeight: "0",
+                    fontSize: "0"
+                  }
+                }}
+                label={
+                  <>
+                    <img src={searchIconBlue} />
+                  </>
+                }
+                InputProps={{
+                  ...params.InputProps,
+                  type: "search"
+                }}
+                onClick={searchTransition}
+              />
+            )}
+          />
+          <Box ml={"auto"} sx={{ display: theme.translationSupport ? "flex" : "none", alignItems: "left" }}>
+            <TranslateIcon onClick={handleOpenLanguageMenu} sx={{ p: 0 }} />
+            <Menu
+              sx={{ mt: "45px" }}
+              id="menu-appbar"
+              anchorEl={languageMenu}
+              anchorOrigin={{
+                vertical: "top",
+                horizontal: "right"
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: "top",
+                horizontal: "right"
+              }}
+              open={Boolean(languageMenu)}
+              onClose={handleCloseLanguageMenu}
+            >
+              {languages.map(({ name, action }) => (
+                <MenuItem key={name} onClick={action}>
+                  <Typography component="span" textAlign="center">
+                    {name}
+                  </Typography>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
+
+          <Box>
+            {headerBtnAttr && headerBtnAttr?.title && (
+              <Button
+                disableElevation
+                type="submit"
+                variant="contained"
+                onClick={headerBtnAttr?.onClickMethod}
+                id={headerBtnAttr?.id}
+                aria-controls={headerBtnAttr?.ariaControls}
+                aria-haspopup={headerBtnAttr?.ariaHaspopup}
+                aria-expanded={headerBtnAttr?.ariaExpanded}
+                sx={{ ...CommonStyleConstants().headerButton, display: headerBtnAttr?.isVisible ? "block" : "none" }}
+              >
+                + {headerBtnAttr?.title}
+              </Button>
+            )}
+            {headerBtnAttr?.showMenu && (
+              <Menu
+                id="basic-menu"
+                anchorEl={headerBtnAttr.anchorEl}
+                open={headerBtnAttr.open}
+                onClose={headerBtnAttr.handleClose}
+                MenuListProps={{
+                  "aria-labelledby": "basic-button"
+                }}
+              >
+                {headerBtnAttr.isLoading ? (
+                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
+                ) : (
+                  headerBtnAttr.options?.map((option) => {
+                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                    return (
+                      <MenuItem
+                        key={option.id}
+                        onClick={() => {
+                          headerBtnAttr.menuItemClick(option);
+                        }}
+                      >
+                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                        {option.label}
+                      </MenuItem>
+                    );
+                  })
+                )}
+              </Menu>
+            )}
+          </Box>
+        </Box>
+      </Toolbar>
+    </AppBar>
+  );
+};
+export default Header;

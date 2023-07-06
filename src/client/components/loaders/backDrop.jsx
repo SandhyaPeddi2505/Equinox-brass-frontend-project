@@ -1,0 +1,25 @@
+import React from "react";
+import PropTypes from "prop-types";
+import { Backdrop, CircularProgress } from "@mui/material";
+import loaderIcon from "@assets/images/LoaderIcon.gif";
+
+const BackDropLoader = ({ open }) => {
+  return (
+    <Backdrop
+      sx={{ color: (theme) => theme.palette.secondary.lightGrey, zIndex: (theme) => theme.zIndex.drawer + 1 }}
+      open={open}
+    >
+      <CircularProgress sx={{ color: (theme) => theme.palette.secondary.main }} />
+    </Backdrop>
+  );
+};
+
+BackDropLoader.defaultProps = {
+  open: false
+};
+
+BackDropLoader.prototype = {
+  open: PropTypes.bool
+};
+
+export default BackDropLoader;

@@ -1,0 +1,157 @@
+import React, { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { Controller } from "react-hook-form";
+import {
+  Autocomplete,
+  Typography,
+  TextField,
+  Box,
+  Paper,
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup
+} from "@mui/material";
+import { isEmpty } from "lodash";
+import { locales } from "@translations";
+import { masterLocationsById, masterAllLocations } from "@redux/slices/master.slice";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import { constants } from "@config/app-config";
+
+const SelectLocation = ({
+  selectedCustomer,
+  selectedStates,
+  setSelectedStates,
+  formSelected,
+  setLoading,
+  formEditMode,
+  control
+}) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [locationData, setLocationData] = useState(null);
+  const [allLocation, setAllLocation] = useState(null);
+  const [preferredLocationName, setPreferredLocationName] = useState("");
+  const [showUserLocation, setShowUserLocation] = useState(true);
+  const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
+
+  useEffect(() => {
+    if (formEditMode) {
+      setPreferredLocationName(formSelected.location);
+    }
+  }, [formEditMode]);
+
+  useEffect(() => {
+    if (clientID) {
+      dispatch(masterLocationsById(clientID)).then((resp) => {
+        setLocationData(resp?.payload?.data);
+        if (resp?.payload?.data) {
+          const data = resp?.payload?.data?.find((item) => item.type === constants.locationType);
+          const defaultLocation = data || null;
+          setSelectedStates({
+            ...selectedStates,
+            location: defaultLocation
+          });
+        }
+      });
+    }
+  }, [clientID]);
+
+  useEffect(() => {
+    dispatch(masterAllLocations()).then((resp) => {
+      setAllLocation(resp?.payload?.data);
+    });
+  }, []);
+
+  return (
+    <>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_LOCATION}</Typography>
+        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_LOCATION_TO_CONTINUE}</Typography>
+        <Controller
+          name="selectedLocation"
+          control={control}
+          defaultValue={null}
+          render={({ field }) => (
+            <Autocomplete
+              {...field}
+              id="disabled-options-demo"
+              freeSolo
+              clearIcon={""}
+              options={allLocation}
+              getOptionLabel={(option) => option.name}
+              sx={{ width: 540, marginRight: "12px" }}
+              value={preferredLocationName.id}
+              onChange={(e, location, reason) => {
+                if (location) {
+                  setSelectedStates({ ...selectedStates, location });
+                  setPreferredLocationName(location);
+                  setShowUserLocation(false);
+                }
+                if (reason === "clear") {
+                  setPreferredLocationName({});
+                  setShowUserLocation(true);
+                }
+              }}
+              renderOption={(props, option) => (
+                <li {...props} key={option.id}>
+                  {option.name}
+                </li>
+              )}
+              renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
+            />
+          )}
+        />
+        {preferredLocationName.notes && (
+          <Typography
+            sx={AppointmentStyles().selectLocDesc}
+            dangerouslySetInnerHTML={{
+              __html: `Notes: ${preferredLocationName && preferredLocationName.notes}`
+            }}
+          />
+        )}
+        {showUserLocation && clientID && (
+          <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
+            <FormControl sx={AppointmentStyles().widthFull}>
+              <Controller
+                name="selectedLocation"
+                control={control}
+                defaultValue=""
+                render={({ field }) => (
+                  <RadioGroup
+                    aria-labelledby="demo-radio-buttons-group-label"
+                    defaultValue=""
+                    name="radio-buttons-group"
+                  >
+                    {!isEmpty(locationData) ? (
+                      locationData.map((item) => (
+                        <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
+                          <FormControlLabel
+                            value={item.id}
+                            name="location"
+                            control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                            label={item.locationName}
+                            checked={item.id === selectedStates.location.id}
+                            onChange={() => setSelectedStates({ ...selectedStates, location: item })}
+                          />
+                          <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
+                        </Box>
+                      ))
+                    ) : (
+                      <Typography sx={AppointmentStyles().locationRadioInfo}>
+                        {locales[language].NO_LOCATION}
+                      </Typography>
+                    )}
+                  </RadioGroup>
+                )}
+              />
+            </FormControl>
+          </Paper>
+        )}
+      </Box>
+    </>
+  );
+};
+
+export default SelectLocation;

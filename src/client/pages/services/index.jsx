@@ -1,0 +1,314 @@
+import React, { useEffect, useState, lazy } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { REDUX_KEYS } from "@config/app-config";
+import ServiceGroup from "./main/serviceGroup";
+import ServicesList from "./main/ServicesList";
+import ServiceMeta from "./main/ServiceMeta";
+import AddNewServiceDialog from "./dialog/addNewService";
+import serviceManagerStyle from "./ServicesStyleConstants";
+import { Box } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { setServicesData, getServicesData } from "@redux/slices/services.slice";
+import { showSnackBar } from "@redux/slices/global";
+import { locales } from "@translations";
+import "./index.scss";
+import { emitter } from "@utils/emitter";
+import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { find as _find } from "lodash";
+import Backdrop from "@components/loader";
+
+const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
+
+const Services = (props) => {
+  const dispatch = useDispatch();
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
+  const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
+  const [selectedGroupId, setSelectedGroupId] = useState();
+  const [selectedGroupName, setSelectedGroupName] = useState();
+  const [selectedServiceData, setSelectedServiceData] = useState();
+  const [selectedService, setSelectedService] = useState();
+  const [serviceGroup, setServiceGroup] = useState();
+  const [isOpen, setIsOpen] = useState(false);
+  const [refreshServiceGroup, setRefreshServiceGroup] = useState(false);
+  const [refreshParent, setRefreshParent] = useState(false);
+  const [refreshKey, setRefreshKey] = useState();
+  const [newlyAddedServiceId, setNewlyAddedServiceId] = useState(0);
+  const [statusDel, setStatusDel] = useState(false);
+  const [recodeAddedSuccessfully, setRecodeAddedSuccessfully] = useState(false);
+  const [newRecordDetails, setNewRecordDetails] = useState();
+  const [isAddOn, setIsAddOn] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [groupData, setGroupData] = useState();
+
+  const setDataForGroupDetails = (groupID = "") => {
+    setIsLoading(true);
+    dispatch(getServiceGroups(groupID))
+      .unwrap()
+      .then((resp) => {
+        setServiceGroup(groupID ? { data: [resp.data] } : resp);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
+  };
+  useEffect(() => {
+    const btnAttr = {
+      pageHeader: locales[language].SERVICES,
+      isVisible: false
+    };
+    emitter.setHeaderButtonAttr(btnAttr);
+  }, []);
+  useEffect(() => {
+    // Component Load fetch data
+    setDataForGroupDetails();
+  }, [refreshServiceGroup]);
+
+  useEffect(() => {
+    dispatch(getServicesData())
+      .unwrap()
+      .then((resp) => {
+        dispatch(setServicesData(resp.data));
+      });
+  }, []);
+
+  useEffect(() => {
+    // Update on isOpen Change
+    setIsAddOn(false);
+  }, [isOpen]);
+
+  useEffect(() => {
+    setRefreshKey(Math.random());
+    return () => {
+      setRefreshParent(false);
+    };
+  }, [refreshParent]);
+
+  useEffect(() => {
+    if (selectedService && selectedService?.serviceId) {
+      dispatch(fetchLocationDetails(selectedService?.serviceId));
+    }
+  }, [selectedService]);
+
+  useEffect(() => {}, [serviceDetails]);
+
+  useEffect(() => {
+    const initialSelectedService = selectedGroupId && getAllServicesByGroupId(selectedGroupId);
+    const _selectedService = initialSelectedService && initialSelectedService?.length && initialSelectedService[0];
+    setSelectedService(_selectedService);
+    newlyAddedServiceId && setNewlyAddedServiceId(0);
+  }, [selectedGroupId]);
+
+  const [listData, setListData] = useState();
+
+  useEffect(() => {
+    if (serviceGroup?.data) {
+      if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+        const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
+        setListData(serviceGrpObj.services);
+        setSelectedService(serviceGrpObj.services?.[0]);
+      } else {
+        setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
+        setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
+        setListData(serviceGroup.data[0].services);
+      }
+    }
+  }, [serviceGroup]);
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
+  const handleSelectedService = (e) => {
+    dispatch(getServiceDetailsById(e?.serviceId));
+    setSelectedService(e);
+  };
+
+  const getSelectedGroupId = (groupId) => {
+    setSelectedGroupId(groupId);
+  };
+
+  const getSelectedGroupName = (groupName) => {
+    setSelectedGroupName(groupName);
+  };
+
+  // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
+  useEffect(() => {
+    if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+      setDataForGroupDetails();
+    }
+  }, [serviceCurrentState]);
+
+  const getAllServicesByGroupId = (currentGroupID = selectedGroupId) => {
+    const listDt =
+      serviceGroup &&
+      serviceGroup?.data?.length &&
+      serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+
+    setListData(listDt);
+    return listDt;
+  };
+
+  useEffect(() => {
+    let data = [];
+    groupData?.map((item) => {
+      if (item?.serviceGroupId === selectedGroupId) {
+        data = [...item?.services];
+      }
+    });
+    data?.length && setListData(data);
+  }, [groupData]);
+
+  const handleInfoPopupModalClose = () => {
+    setRecodeAddedSuccessfully(false);
+  };
+
+  useEffect(() => {
+    if (statusDel === true) {
+      setIsLoading(true);
+      dispatch(getServiceGroups())
+        .unwrap()
+        .then((resp) => {
+          resp?.data?.map((serviceGroup) => {
+            if (serviceGroup.serviceGroupId === selectedGroupId) {
+              if (serviceGroup?.services?.length) {
+                setSelectedService(serviceGroup?.services[0]);
+              }
+            }
+          });
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
+        });
+      setStatusDel(false);
+    }
+  }, [statusDel]);
+  return (
+    <>
+      {!isLoading ? (
+        <>
+          {serviceGroup && serviceGroup?.data && (
+            <ServiceGroup
+              serviceData={serviceGroup?.data}
+              getSelectedGroupId={getSelectedGroupId}
+              getSelectedGroupName={getSelectedGroupName}
+              setRefreshServiceGroup={setRefreshServiceGroup}
+              setSelectedGroupId={setSelectedGroupId}
+              selectedGroupId={selectedGroupId}
+            />
+          )}
+          {serviceGroup && serviceGroup.data?.length ? (
+            <Box sx={serviceManagerStyle().serviceManagerMidSection}>
+              <ServicesList
+                servicesListData={listData}
+                openAddNewService={setIsOpen}
+                setSelectedService={handleSelectedService}
+                selectedService={selectedService}
+                setSelectedGroupName={setSelectedGroupName}
+                updatedServiceData={selectedServiceData}
+                setRefreshServiceGroup={setRefreshServiceGroup}
+                newlyAddedServiceId={newlyAddedServiceId}
+                selectedGroupId={selectedGroupId}
+                setNewlyAddedServiceId={setNewlyAddedServiceId}
+              />
+              <ServiceMeta
+                selectedService={selectedService}
+                selectedGroupId={selectedGroupId}
+                serviceGroupData={serviceGroup}
+                selectedGroupName={selectedGroupName}
+                setSelectedServiceData={setSelectedServiceData}
+                setstatus={setStatusDel}
+                isAddOn={isAddOn}
+                setIsAddOn={setIsAddOn}
+                serviceGroup={serviceGroup?.data}
+                setRefreshParent={setRefreshParent}
+                setNewlyAddedServiceId={setNewlyAddedServiceId}
+                setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+                setNewRecordDetails={setNewRecordDetails}
+                setSelectedGroupId={setSelectedGroupId}
+                setGroupData={setGroupData}
+                setDataForGroupDetails={setDataForGroupDetails}
+                setIsLoading={setIsLoading}
+              ></ServiceMeta>
+            </Box>
+          ) : null}
+        </>
+      ) : (
+        <Backdrop open={isLoading} />
+      )}
+      <AddNewServiceDialog
+        open={isOpen}
+        handleClose={handleClose}
+        selectedGroupId={selectedGroupId}
+        serviceGroup={serviceGroup?.data}
+        setRefreshParent={setRefreshParent}
+        setNewlyAddedServiceId={setNewlyAddedServiceId}
+        setRecodeAddedSuccessfully={setRecodeAddedSuccessfully}
+        setNewRecordDetails={setNewRecordDetails}
+        isAddOn={isAddOn}
+        setIsAddOn={setIsAddOn}
+        setGroupData={setGroupData}
+        setSelectedGroupId={setSelectedGroupId}
+        setDataForGroupDetails={setDataForGroupDetails}
+        setIsLoading={setIsAddOn}
+      ></AddNewServiceDialog>
+      <ConfirmDialog
+        open={recodeAddedSuccessfully}
+        onClose={handleInfoPopupModalClose}
+        btnTxt={locales[language].OKAY}
+        showCancel={false}
+        onSave={() => setRecodeAddedSuccessfully(false)}
+        buttonAlign="center"
+      >
+        <Box component="div" sx={{ mt: 2, p: 2 }}>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
+              <CheckCircleIcon sx={{ color: "#5DCFB3", fontSize: 60 }}></CheckCircleIcon>
+            </Grid>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
+              <h2>{locales[language].AWESOME}</h2>
+            </Grid>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
+              <h3>{locales[language].SERVICE_CREATED}</h3>
+            </Grid>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
+              <h4>{newRecordDetails?.displayName}</h4>
+            </Grid>
+            <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
+              <h4>
+                {newRecordDetails?.addOnEventTypeIds?.length > 0
+                  ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + " " + locales[language].ADDONS} `
+                  : ""}
+                {newRecordDetails?.complementoryEventTypeIds?.length > 0
+                  ? ` + ${newRecordDetails?.complementoryEventTypeIds?.length + " " + locales[language].COMPLIMENTARY}`
+                  : ""}
+              </h4>
+            </Grid>
+          </Grid>
+        </Box>
+      </ConfirmDialog>
+    </>
+  );
+};
+
+export default Services;

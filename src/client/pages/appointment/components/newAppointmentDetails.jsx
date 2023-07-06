@@ -1,0 +1,83 @@
+import React, { useState, useEffect, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
+import { locales } from "@translations";
+import TabPanel from "@mui/lab/TabPanel";
+import TabContext from "@mui/lab/TabContext";
+import { appointmentHistoryList } from "@redux/slices/client/clientHistory.slice";
+import { getClientDetails } from "@redux/slices/client/details.slice";
+import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import ClientDetails from "./clientDetails";
+import AppointmentHistoryTable from "../table/appointmentHistory";
+import ServicePackagesTable from "../table/servicePackages";
+import { REDUX_KEYS } from "@config/app-config";
+import AppointmentStyles from "../AppointmentStyleConstants";
+
+const NewAppointmentDetails = ({ customerId }) => {
+  const dispatch = useDispatch();
+  const [activeTab, setActiveTab] = useState("1");
+
+  const handleChange = (event, newValue) => {
+    setActiveTab(newValue);
+  };
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  const detailsDataLoading = useSelector((state) => state.clientDetails?.loading);
+  const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data.data;
+  const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const { language } = globalReducer;
+  const AppointmentHistoryTableCells = [
+    locales[language].SERVICES,
+    locales[language].DATE_TIME,
+    locales[language].LOCATION,
+    locales[language].TOTAL_AMOUNT,
+    locales[language].STATUS
+  ];
+
+  const isFirstRun = useRef(true);
+  useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false;
+      return;
+    }
+    if (customerId) {
+      dispatch(getClientDetails(customerId));
+      dispatch(appointmentHistoryList(customerId));
+      dispatch(getServicePackageGroups(customerId));
+    }
+  }, [customerId]);
+
+  return (
+    <>
+      <>
+        {detailsDataLoading ? (
+          <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+        ) : (
+          <>
+            <ClientDetails detailsData={detailsData} />
+            <TabContext value={activeTab}>
+              <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                <Tabs value={activeTab} onChange={handleChange}>
+                  <Tab label={locales[language].APPOINTMENT_HISTORY} value="1" />
+                  <Tab label={locales[language].SERVICE_PACKAGES} value="2" />
+                </Tabs>
+              </Box>
+              <TabPanel value="1">
+                {" "}
+                <AppointmentHistoryTable
+                  cell={AppointmentHistoryTableCells}
+                  appointmentHistoryData={appointmentHistoryData}
+                />
+              </TabPanel>
+              <TabPanel value="2">
+                <ServicePackagesTable servicePackagesData={servicePackagesData} />
+              </TabPanel>
+            </TabContext>
+          </>
+        )}
+      </>
+    </>
+  );
+};
+
+export default NewAppointmentDetails;

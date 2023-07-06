@@ -1,0 +1,155 @@
+import { Box, Chip, Divider, FormLabel, Grid, Typography } from "@mui/material";
+
+import React from "react";
+import ServiceStyles from "./ServicesStyleConstants";
+import { locales } from "@translations";
+import { experimentalStyled as styled } from "@mui/material/styles";
+import { useSelector } from "react-redux";
+
+const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList, isAddOn, groupName }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const servicesData = useSelector((state) => state.services);
+
+  const selectedAdOns = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+    service?.services?.map((addOns) => {
+      selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
+    });
+  });
+
+  const selectedComple = [];
+  servicesData?.addOnsData?.data?.data?.map((service) => {
+    service?.services?.map((addOns) => {
+      selectedComplList.includes(addOns.serviceId) && selectedComple.push(addOns.serviceName);
+    });
+  });
+
+  const { language } = globalReducer;
+  const summary = getValues();
+  const Item = styled(Grid)(({ theme }) => ({
+    ...theme.typography.body1,
+    padding: theme.spacing(2),
+    textAlign: "left",
+    color: theme.palette.text.secondary
+  }));
+
+  const getSelectedServices = (selectedServices) => {
+    const serviceNameList = [];
+    addOnsData.map((item) => {
+      item?.subGroup?.map((subItem) => {
+        serviceNameList.push(selectedServices?.includes(subItem.id) ? subItem.name : null);
+      });
+    });
+    return serviceNameList?.filter(Boolean)?.join(", ");
+  };
+
+  return (
+    <Box>
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <Typography
+            sx={{
+              fontWeight: "700",
+              fontSize: "14px",
+              color: (theme) => theme.palette.header.titleColor,
+              marginBottom: "8px"
+            }}
+            gutterBottom
+          >
+            {summary?.name} <Chip label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR} />
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography
+            sx={{ fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText }}
+            gutterBottom
+          >
+            {summary?.description}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].BASE_PRICE}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              $ {summary?.basePrice}
+            </Typography>
+          </Item>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].SERVICE_GROUP}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {groupName}
+            </Typography>
+          </Item>
+
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].DURATION}
+            </FormLabel>
+            <Typography variant="body1" sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.duration} Min
+            </Typography>
+          </Item>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].PREPARATION_TIME}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.preparationTime} Min
+            </Typography>
+          </Item>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].CLEANUP_TIME}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.cleanUpTime} Min
+            </Typography>
+          </Item>
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          <Item>
+            <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+              {locales[language].INSTRUCTIONS}
+            </FormLabel>
+            <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+              {summary?.instructions}
+            </Typography>
+          </Item>
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          {!isAddOn && (
+            <Item>
+              <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+                {locales[language].ADDONS}
+              </FormLabel>
+              <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+                {selectedAdOns?.join()}
+              </Typography>
+            </Item>
+          )}
+        </Grid>
+        <Grid item xs={12} container spacing={2}>
+          {!isAddOn && (
+            <Item>
+              <FormLabel id="demo-radio-buttons-group-label" sx={ServiceStyles().serviceSummaryLabelInfo}>
+                {locales[language].COMPLIMENTARY}
+              </FormLabel>
+              <Typography sx={ServiceStyles().serviceSummaryLabel} gutterBottom>
+                {selectedComple?.join()}
+              </Typography>
+            </Item>
+          )}
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};
+
+export default AddNewServiceSummary;

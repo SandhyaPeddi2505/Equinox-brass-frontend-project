@@ -1,0 +1,47 @@
+ [
+    {
+      "id": 1,
+      "locationId": 1,
+      "avaiablity": [
+        {
+          "id": 1,
+          "fromDate": "2023-05-01T18:30:00.000Z",
+          "toDate": "2023-05-04T18:30:00.000Z",
+          "isDayOff": true,
+          "note": "this are ",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        },
+        {
+          "id": 2,
+          "fromDate": "2023-05-06T18:30:00.000Z",
+          "toDate": "2023-05-20T18:30:00.000Z",
+          "isDayOff": false,
+          "note": "new note ",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "locationId": 2,
+      "avaiablity": [
+        {
+          "id": 3,
+          "fromDate": "2023-20-5",
+          "toDate": "2023-30-5",
+          "isDayOff": false,
+          "note": "new note",
+          "timeSlots": {
+            "start": "09:00 AM",
+            "end": "12:00 PM"
+          }
+        }
+      ]
+    }
+  ]

@@ -1,0 +1,11 @@
+li.selectedLocation {
+  background-color: #f3f1fc;
+  svg {
+    fill: #beafed;
+  }
+
+  div.MuiListItemButton-root {
+    border-bottom: none;
+    justify-content: space-between;
+  }
+}

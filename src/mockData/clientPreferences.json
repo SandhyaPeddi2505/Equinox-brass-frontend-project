@@ -1,0 +1,137 @@
+{
+  "mainList": [
+    {
+      "id": 1,
+      "locationName": "Dallas Market Place",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Bodycare",
+          "practitionerName": "Kristen Williams"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Ryan Reynolds"
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Specilities",
+          "practitionerName": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "locationName": "Princeton",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Accupuncture",
+          "practitionerName": "Jim Parker"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Infrared Technology",
+          "practitionerName": ""
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Wendi Blake"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "locationName": "Highland Park Dallas",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Hair Salon",
+          "practitionerName": "Kristen Williams"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Nail Treatments",
+          "practitionerName": "Sophia Ran"
+        },
+        {
+          "id": 3,
+          "serviceGroup": "Cryotherapy",
+          "practitionerName": "Brevin Dice"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "locationName": "Austin",
+      "preferences": [
+        {
+          "id": 1,
+          "serviceGroup": "Bodycare",
+          "practitionerName": "Stephan Lai"
+        },
+        {
+          "id": 2,
+          "serviceGroup": "Skincare",
+          "practitionerName": "Brevin Dice"
+        }
+      ]
+    }
+  ],
+  "allLocations": [
+    {
+      "id": 1,
+      "locationName": "Dallas Market Place",
+      "extraInfo": "Default Location"
+    },
+    {
+      "id": 2,
+      "locationName": "Princeton",
+      "extraInfo": "Last visited location"
+    },
+    {
+      "id": 3,
+      "locationName": "Highland Park Dallas",
+      "extraInfo": "Frequently visited location"
+    },
+    {
+      "id": 4,
+      "locationName": "Austin",
+      "extraInfo": "Frequently visited location"
+    }
+  ],
+  "groupwisePractitioners": [
+    {
+      "id": 1,
+      "serviceGroupName": "Bodywork",
+      "practitioners": [
+        { "id": 1, "name": "Martin", "gender": "male" },
+        { "id": 2, "name": "Justin", "gender": "male" },
+        { "id": 3, "name": "Jane", "gender": "female" },
+        { "id": 4, "name": "Alexandra", "gender": "female" },
+        { "id": 5, "name": "Olivia", "gender": "female" }
+      ]
+    },
+    {
+      "id": 2,
+      "serviceGroupName": "Skincare",
+      "practitioners": [
+        { "id": 6, "name": "Lois", "gender": "male" },
+        { "id": 7, "name": "Bryan", "gender": "male" },
+        { "id": 8, "name": "Vendy", "gender": "female" }
+      ]
+    },
+    {
+      "id": 3,
+      "serviceGroupName": "Specialities",
+      "practitioners": [
+        { "id": 9, "name": "Christine", "gender": "female" },
+        { "id": 10, "name": "Xevier", "gender": "male" },
+        { "id": 11, "name": "Andy", "gender": "male" }
+      ]
+    }
+  ]
+  
+}

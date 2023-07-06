@@ -1,0 +1,390 @@
+// App Config
+module.exports = {
+  MOCK_MODE: "success", // success | failure | false
+  MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
+  REGEX: {
+    ALPHABATES: /^[A-Za-z\s]*$/,
+    NUMERIC: /\/([0-9]+)/,
+    NUMERICVALUE: /^\d+(\.\d{0,2})?$/,
+    LEADING_SLASH: /^\/+/,
+    ALL_SLASHES: /\//g,
+    EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+    EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+    ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
+    NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
+    PHONE_NUMBER:
+      /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
+  },
+  dayOfWeek: {
+    MONDAY: "Monday",
+    TUESDAY: "Tuesday",
+    WEDNESDAY: "Wednesday",
+    THRUSDAY: "Thursday",
+    FRIDAY: "Friday",
+    SATURDAY: "Saturday",
+    SUNDAY: "Sunday"
+  },
+  errorMessage: {
+    Required: "This field is required",
+    validText: "Please enter valid text",
+    validEmail: "Please enter valid email address.",
+    validPhoneNumber: "Please enter valid phone number.",
+    validZipCode: "Please enter valid Zip Code.",
+    validPassword: "Password must contain 1 number and be at least 6 characters long.",
+    validLastName: "Please enter valid name.",
+    selectGender: "Please select the gender.",
+    notAvailable: "not available"
+  },
+  successMessage: {
+    userCreated: "User Created Successfully!",
+    userUpdated: "User Updated Successfully!",
+    locationCreated: "Location Created Successfully!",
+    locationUpdated: "Location Updated Successfully!",
+    locationDeleted: "Location Deleted Successfully!",
+    userDeleted: "User Deleted Successfully!",
+    avaiablityCreated: "Avaiablity Created Successfully",
+    genericDelete: "Deleted Successfully!",
+    employeeDetailsUpdate: "Employee Details Updated Successfully!",
+    avaliablityCreated: "Availbility Created Successfully",
+    availabilityUpdated: "Availbility Updated Successfully"
+  },
+  sampleCrudMssage: {
+    memberSuccess: "Member Details Updated Successfully"
+  },
+  prefixes: [
+    { key: "1", value: "mr", label: "Mr" },
+    { key: "2", value: "mrs", label: "Mrs" },
+    { key: "3", value: "ms", label: "Miss" }
+  ],
+  genders: [
+    { key: "1", value: "male", label: "Male" },
+    { key: "2", value: "female", label: "Female" },
+    { key: "3", value: "other", label: "Other" }
+  ],
+  FilterAllTypes: [
+    { id: 0, name: "All Notes" },
+    { id: 1, name: "SOAP Notes" },
+    { id: 2, name: "General Notes" }
+  ],
+  TaxGroup: [
+    {
+      id: 1,
+      name: "CA Tax"
+    },
+    {
+      id: 2,
+      name: "DC TAX"
+    },
+    {
+      id: 3,
+      name: "No Tax"
+    },
+    {
+      id: 4,
+      name: "NY Sales Tax"
+    }
+  ],
+  sampleCrudRoutes: {
+    root: "/sample-crud/",
+    mainPage: "/sample-crud/main-list",
+    edit: "/sample-crud/edit/",
+    details: "/sample-crud/details/",
+    register: "/sample-crud/register"
+  },
+  recursiveOptions: {
+    REPEAT_ON: "repeat_on",
+    WORK_WEEK: "work_week",
+    REPEAT_DAILY: "repeat_daily"
+  },
+  practitioner: {
+    details: "/practitioner/details"
+  },
+  eventTypesRoutes: {
+    root: "/event-types/",
+    mainPage: "/event-types/event-view",
+    edit: "/event-types/edit/",
+    details: "/event-types/details/",
+    register: "/event-types/register"
+  },
+  locationDefault: {
+    AVAILABLE: "AVAILABLE",
+    UNAVAILABLE: "UNAVAILABLE",
+    SUCCESS_MESSAGE: "Record edited Successfully !",
+    AVAILABILITY: "Availability"
+  },
+  DATE_CONFIG: {
+    FORMAT: "MM/DD/yyyy",
+    DATE_FORMAT: "MM/DD/YYYY",
+    YEAR_DATE_FORMAT: "YYYY-MM-DD",
+    DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
+    DATE_DAY_FORMAT: "dddd",
+    DATE_MONTH_FORMAT: "MMMM",
+    DATE_YEAR_FORMAT: "yy",
+    DATE_AND_MONTH_FORMAT: "DD MMM",
+    DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
+    TIME_FORMAT: "h:mm A"
+  },
+  REDUX_KEYS: {
+    REDUX_AUTH: "eqx-aux",
+    REGISTER_MEMBER: "registerMember",
+    CYCLING_AND_BOOKING_COMMON: "cyc-book",
+    PRINT_SIGNUP_CLASSES: "cyc-prt-cls",
+    CYCLING_AND_BOOKING_MANAGE_BOOKING: "cyc-mb",
+    CYCLING_AND_BOOKING_UPDATE_BOOKING_INFO: "cyc-ubi",
+    CYCLING_AND_BOOKING_STUDIO_LAYOUT: "cyc-sl",
+    SAMPLE_CRUD: "sampleCrud",
+    CREATE_MEMBER: "createMember",
+    SAMPLE_CRUD_Details: "sampleCrudDetails",
+    UPDATE_MEMBER: "updateMember",
+    USER_PERMISSIONS: "userPermissions",
+    USER_ROLE_DATA: "userRolesData",
+    USERS: "usersSlice",
+    LOCATIONS: "locationsSlice",
+    MASTER: "masterSlice",
+    SERVICE_GROUP: "serviceGroupDetails",
+    SERVICE_DETAILS: "serviceDetails",
+    CUSTOM_AVAIABLITY: "customAvaiablity",
+    STANDARD_AVAILABILITY: "standardAvailability",
+    UNIVERSAL_CALENDAR: "universalCalendar",
+    SERVICES: "services",
+    TECHNICIANS: "technicians",
+    CLIENT_HISTORY: "clientHistorySlice",
+    SERVICE_PACKAGE: "servicePackage",
+    CLIENT_DETAILS: "clientDetails",
+    CLIENT_PREFERENCE: "clientPreference",
+    USERS_ROLES: "usersRolesSlice",
+    NAVIGATIONS: "navigationMenus",
+    APPOINTMENT: "appointment"
+  },
+  ACTION_OPTIONS: {
+    EDIT: "Edit",
+    DELETE: "Delete",
+    CREATE: "Create",
+    PRINT: "Print",
+    LOADING: "Loading"
+  },
+  STATES: {
+    LOADING: "Loading"
+  },
+  genderConstants: {
+    male: "Male",
+    female: "Female"
+  },
+  constants: {
+    memberId: "Member ID",
+    barcode: "Barcode",
+    email: "Email",
+    name: "Name",
+    securityid: "Security ID",
+    available: "Available",
+    unavailable: "Unavailable",
+    error: "Error something went wrong",
+    locationType: "Default Location"
+  },
+  bookingReportConstants: {
+    all: "All",
+    attended: "Attended",
+    penalties: "Penalties & Overriden"
+  },
+  serviceConstant: {
+    all: "all"
+  },
+  thirtyMinPackSizeOptions: [
+    { label: "0 Sessions - Off", value: "0" },
+    { label: "1 Session", value: "1" },
+    { label: "8 Sessions", value: "8" }
+  ],
+  sixtyMinPackSizeOptions: [
+    { label: "0 Sessions - Off", value: "0" },
+    { label: "1 Session", value: "1" },
+    { label: "6 Sessions", value: "6" },
+    { label: "12 Sessions", value: "12" },
+    { label: "24 Sessions", value: "24" },
+    { label: "48 Sessions", value: "48" }
+  ],
+  pilatesPrivatePackSizeOptions: [
+    { label: "0 Sessions - Off", value: "0" },
+    { label: "1 Session", value: "1" },
+    { label: "6 Sessions", value: "6" },
+    { label: "12 Sessions", value: "12" },
+    { label: "24 Sessions", value: "24" },
+    { label: "48 Sessions", value: "48" }
+  ],
+  duetSizePackOptions: [{ label: "0 Sessions - Off", value: "0" }],
+  USER_STATUS: [
+    { key: 0, value: "Active User" },
+    { key: 1, value: "Locked By Admin" },
+    { key: 2, value: "New Registration But Not Verified" },
+    { key: 3, value: "Email Changed But Not Verified" },
+    { key: 4, value: "Retry Count Exceeded" }
+  ],
+  MANAGE_BOOKING_MEMBER: {
+    name: "Name",
+    barcodeId: "Barcode ID",
+    memberId: "Member ID",
+    email: "Username/Email"
+  },
+  MEMBERSHIP_TYPE: {
+    member: "Member",
+    nonMember: "Non Member",
+    expired: "Expired"
+  },
+  EVENT_TYPE_VALIDATION: {
+    name: "Name is required",
+    namePattern: "Invalid Name",
+    displayName: "Display Name is required",
+    displayNamePattern: "Invalid Display Name",
+    basePrice: "Base Price is required",
+    basePricePattern: "Enter inbetween (0-999)",
+    basePriceMinLength: "Base Price must be at least 0",
+    basePriceMaxLength: "Base Price cannot exceed 999",
+    minClient: "Min Client is required",
+    minClientPattern: "Enter inbetween (0-99)",
+    minClientMinLength: "Min Client must be at least 0",
+    minClientMaxLength: "Min Client cannot exceed 99",
+    maxClient: "Max Client is required",
+    maxClientPattern: "Enter inbetween (0-99)",
+    maxClientMinLength: "Max Client must be at least 0",
+    maxClientMaxLength: "Max Client must be at least 99",
+    event_service_type: "Event Service Type is required",
+    event_service_typePattern: "Invalid Event Service Type",
+    eventCategory: "event Category is required",
+    eventCategoryPattern: "Invalid Event Category",
+    eventSubCategory: "Event SubCategory is required",
+    eventSubCategoryPattern: "Invalid Event SubCategory",
+    evetClassification: "Event Classification is required",
+    evetClassificationPattern: "Invalid Event Classification",
+    prepTime: "Preparation Time is required",
+    prepTimePattern: "Enter inbetween (0-99)",
+    prepTimeMinLength: "Preparation Time must be at least 1 ",
+    prepTimetMaxLength: "Preparation Time cannot exceed 99 ",
+    duration: "Duration is required",
+    durationPattern: "Enter inbetween (0-99)",
+    durationMinLength: "Duration must be at least 0 ",
+    durationtMaxLength: "Duration cannot exceed 99 ",
+    cleanUpTime: "Cleanup Time is required",
+    cleanUpTimePattern: "Enter inbetween (0-99)",
+    cleanUpTimeMinLength: "Cleanup Time must be at least 0 ",
+    cleanUpTimetMaxLength: "Cleanup Time cannot exceed 99 ",
+    instructions: "Instructions is required",
+    instructionsMinLength: "Instructions must be at least 5 characters long ",
+    instructionstMaxLength: "Instructions cannot exceed 100 characters ",
+    remarks: "Remarks is required",
+    remarksMinLength: "Remarks must be at least 5 characters long ",
+    remarksMaxLength: "Remarks cannot exceed 100 characters",
+    description: "Description is required",
+    descriptionMinLength: "Description must be at least 10 characters long",
+    descriptionMaxLength: "Description cannot exceed 200 characters"
+  },
+  ADD_CLIENT_TYPE_VALIDATION: {
+    firstName: "First Name is required",
+    firstNamePattern: "Invalid First Name",
+    minFirstNamePattern: "First Name must be at least 3 characters",
+    maxFirstNamePattern: "First Name must not exceed 20 characters",
+    lastName: "Last Name is required",
+    lastNamePattern: "Last Name Invalid Name",
+    minLastNamePattern: "Last Name must be at least 3 characters",
+    maxLastNamePattern: "Last Name must not exceed 20 characters",
+    defaultLocation: "Default Location is required",
+    Gender: "Gender is required",
+    birthDate: "Date of Birth is required",
+    address: "Address is required",
+    country: "Country is required",
+    state: "State is required",
+    city: "City is required",
+    zip: "Zip is required",
+    validPhoneNumber: "Please enter valid phone number.",
+    phoneNumber: "Phone Number is required",
+    emailPattern: "Invalid email address",
+    email: "Email is required",
+    alternateEmail: "Alternate Email is required",
+    alternateSameEmail: "Alternate email cannot be the same as the existing email",
+    alternateSamePhone: "Alternate phone cannot be the same as the existing phone",
+    alternetPhoneNumber: "Alternet Phone Number is required",
+    maxZipPattern: "Zip code must be in betwen 1 to 15",
+    membered: "MEMBER",
+    non_membered: "NON MEMBER",
+    expeired: "EXPIRED"
+  },
+  TimeZones: [
+    { label: "Eastern Standard Time", value: "Eastern Standard Time" },
+    { label: "GMT Standard Time", value: "GMT Standard Time" },
+    { label: "Pacific Standard Time", value: "Pacific Standard Time" },
+    { label: "Canada Central Standard Time", value: "Canada Central Standard Time" },
+    { label: "Central Standard Time", value: "Central Standard Time" }
+  ],
+  CLASS_ATTENDED_STATUS: [
+    { value: "Active", key: 0 },
+    { value: "Attended", key: 1 },
+    { value: "Cancelled", key: 2 },
+    { value: "Penalty", key: 3 },
+    { value: "Override", key: 4 },
+    { value: "Penalty (Expired)", key: 5 }
+  ],
+  getActiveMenu: (location) => {
+    const menuPathName = location?.pathname || "";
+    const hasDynamicRoute = /([^/]*\/){3}/.test(menuPathName); // TRUE IF ROUTE HAS 3 / ELSE FALSE
+    const lastIndex = hasDynamicRoute && menuPathName?.lastIndexOf("/"); // CHECKS LAST SLASH INDEX
+    const activeMenu = lastIndex ? menuPathName?.substring(0, lastIndex) : location?.pathname;
+    return activeMenu;
+  },
+  CONSTANTS: {
+    EDIT: "edit",
+    DELETE: "delete"
+  },
+  CARD_TYPES: {
+    VISA: "VISA",
+    MASTER: "MASTER",
+    DISCOVER: "DISCOVER",
+    AMEX: "AMEX"
+  },
+  ERROR_STATUS_CODE: {
+    CODE_400: 400,
+    CODE_401: 401,
+    CODE_500: 500
+  },
+  CLIENT_HISTORY: {
+    SERVICE_PACKAGES: "Service packages",
+    SERVICE: "Sevice",
+    PRODUCT: "Product"
+  },
+  TIME_FORMAT: {
+    TIME: "hh:mm A",
+    TIME_PATTERN: "HHmmss"
+  },
+  SERVICE_TYPES: {
+    ADDONS: "ADDON",
+    REGULAR: "REGULAR"
+  },
+  PRACTITIONER_TYPES: {
+    MALE_LABEL: "male",
+    FEMALE_LABEL: "female",
+    NON_BINARY_LABEL: "nonBinary",
+    MALE: "Male",
+    FEMALE: "Female",
+    NA: "NA"
+  },
+  APPOINTMENT_STATUS: {
+    COMPLETED: "Completed",
+    NO_SHOW: "No Show"
+  },
+  USER_APPROACH: {
+    NEW: "NEW",
+    EXISTING: "EXISTING"
+  },
+  GRATUITY: {
+    CASH: "CASH",
+    CUSTOM: ""
+  },
+  PRACTITIONER_VALUES: {
+    ANY_MALE: "anyMale",
+    ANY_FEMALE: "anyFemale",
+    ANY_NON_BINARY: "AnyNonBinary"
+  },
+  ANY_PRACTITIONER_IDS: [
+    { name: "Female", id: "-1" },
+    { name: "Male", id: "-2" },
+    { name: "NA", id: "-3" }
+  ]
+};

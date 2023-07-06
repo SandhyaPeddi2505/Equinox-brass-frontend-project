@@ -1,0 +1,140 @@
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { Typography, Box, Button } from "@mui/material";
+import { locales } from "@translations";
+import customerServices from "@assets/images/customer-services.jpg";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import NewAppointmentDetails from "./newAppointmentDetails";
+import { showSnackBar } from "@redux/slices/global";
+import { fetchSearchClientList } from "@redux/slices/addNewClient";
+import AddNewUser from "./addNewUser";
+import SearchField from "./searchField";
+import { USER_APPROACH } from "@config/app-config";
+
+const NewAppointment = ({
+  control,
+  watch,
+  customerId,
+  customers,
+  errors,
+  getValues,
+  register,
+  setCustomerId,
+  setCustomers,
+  selectedCustomer,
+  setSelectedCustomer,
+  setIsShowAddAppointmentLine,
+  setSelectUserApproach,
+  selectUserApproach,
+  setIsShowBackButton
+}) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+
+  const getSuggestions = async (e) => {
+    const word = e?.target?.value;
+    const paginationData = {
+      searchData: word || "*",
+      page: 0,
+      pageSize: 0
+    };
+    if (word && typeof word === "string") {
+      setLoading(true);
+      dispatch(fetchSearchClientList(paginationData))
+        .unwrap()
+        .then((resp) => {
+          setLoading(false);
+          if (resp?.data?.filteredClient?.length) {
+            const modifiedData = resp.data.filteredClient.map((item) => {
+              return {
+                ...item,
+                value: item.clientId,
+                name: `${item.firstName} ${item.lastName}`
+              };
+            });
+            setCustomers(modifiedData);
+          }
+        })
+        .catch((err) => {
+          setLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
+    }
+  };
+
+  return (
+    <>
+      {selectUserApproach !== USER_APPROACH.NEW ? (
+        <Box sx={AppointmentStyles().newAppointmentBox}>
+          <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
+          <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
+          <SearchField
+            id="disabled-options-demo"
+            loading={loading}
+            onChange={(event, value) => {
+              if (event.target.value) {
+                setSelectUserApproach(USER_APPROACH.EXISTING);
+                setIsShowBackButton(true);
+                setSelectedCustomer(value);
+                setCustomerId(value.clientId);
+              }
+            }}
+            resetField={() => {
+              setCustomers([]);
+            }}
+            getSuggestions={getSuggestions}
+            value={selectedCustomer}
+            options={customers}
+            optionId={"clientId"}
+            optionLabel={"name"}
+            noOptionsText={locales[language].NOCOUSTOMER}
+          />
+          {selectUserApproach === USER_APPROACH.EXISTING ? (
+            <NewAppointmentDetails customerId={customerId} />
+          ) : (
+            !selectUserApproach && (
+              <>
+                <img src={customerServices} />
+                <Typography sx={AppointmentStyles().customerServiceContent} mb={2}>
+                  {locales[language].SCHEDULE_APPOINTMENT}
+                </Typography>
+                <Button
+                  sx={CommonStyleConstants().borderBlueButtons}
+                  onClick={() => {
+                    setSelectUserApproach(USER_APPROACH.NEW);
+                    setIsShowBackButton(true);
+                  }}
+                >
+                  {locales[language]._ADD_NEW}
+                </Button>
+              </>
+            )
+          )}
+        </Box>
+      ) : (
+        selectUserApproach === USER_APPROACH.NEW && (
+          <AddNewUser
+            control={control}
+            watch={watch}
+            errors={errors}
+            register={register}
+            getValues={getValues}
+            setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+          />
+        )
+      )}
+    </>
+  );
+};
+
+export default NewAppointment;

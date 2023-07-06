@@ -1,0 +1,933 @@
+const CalendarStyles = () => {
+  const borderColor = (theme) => theme.palette.button.main;
+  const bgcolor = (theme) => theme.palette.button.contrastText;
+  const color = (theme) => theme.palette.button.main;
+  const backgroundColor = (theme) => theme.palette.primary.contrastText;
+  const dialogBoxMaxWidth = "lg";
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
+  const collapseTableTitle = {
+    color: (theme) => theme.palette.dark.titleColor,
+    fontWeight: "600",
+    fontSize: "15px"
+  };
+  const collapseTableBody = {
+    color: (theme) => theme.palette.info.greyText,
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const collapseTableBodyData = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseBold = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "700",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTablePurchaseTotal = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "600",
+    fontSize: "16px"
+  };
+  const popOverContainer = {
+    padding: "18px",
+    maxWidth: "428px",
+  };
+  const popOverContent = {
+    display: "flex",
+    justifyContent: "space-between",
+  };
+  const popOverHeader = {
+    display: "flex",
+    marginTop: "8px",
+  };
+  const popOverInitials = {
+    width: "35px",
+    height: "35px",
+    background: "#F5F6FA",
+    color: "#8C71DF",
+    borderRadius: "18px",
+    lineHeight: "34px",
+    textAlign: "center",
+    marginRight: "8px",
+  };
+  const divider = { mt: 2, mb: 2 };
+  const datePicker = {
+    width: "100%",
+    ".MuiInputBase-root": {
+      flexDirection: "row-reverse",
+      fontSize: "12px",
+    },
+  };
+  const autoCompleteText = {
+    width: 180,
+    marginRight: "12px",
+    ".MuiInputBase-root": {
+      fontSize: "12px",
+    },
+  };
+  const popOverHeaderText = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: "#232429",
+  };
+
+  const popOverMemberText = {
+    color: "gray",
+    fontSize: "10px",
+    fontWeight: "300",
+  };
+
+  const popOverCustomerIdText = {
+    color: "#84858F",
+    fontWeight: "400",
+    fontSize: "12px",
+  };
+  const popOverCustomerIdSpan = {
+    color: "gray",
+    fontSize: "12px",
+    fontWeight: "300",
+  };
+
+  const closeIcon = {
+    fontSize: "14px",
+    color: "#84858F",
+  };
+
+  const popOverCheckInText = {
+    color: "#8C71DF",
+    fontSize: "14px",
+    fontWeight: "500",
+  };
+
+  const serviceContainer = { marginTop: "24px" };
+  const eventServiceText = {
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+  };
+  const eventDurationText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    lineHeight: "18px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#44455D",
+    marginTop: "8px"
+  };
+  const shuffelIcon = {
+    position: "absolute",
+    right: "10px",
+    bottom: "10px"
+  };
+  const popOverMainContainer = { width: "100%", height: "100%" };
+  const serviceTitles = {
+    fontWeight: "400",
+    color: (theme) => theme.palette.header.groupText,
+    fontSize: "12px",
+  };
+  const footerButtons = {
+    display: "flex",
+    justifyContent: "right",
+    marginTop: "8px",
+  };
+  const viewDetails = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    textTransform: "capitalize",
+    marginRight: "8px",
+  };
+  const loginIcon = { color: "rgb(140 113 223)" };
+
+  const calendarHeaderContainer = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "14px",
+  };
+
+  const totalAppointmentsText = {
+    fontWeight: "700",
+    fontSize: "18px",
+    lineHeight: "22px",
+    textTransform: "capitalize",
+    color: "#E56D8D",
+  };
+
+  const calendarDateContainer = {
+    fontFamily: "Poppins",
+    fontWeight: "600",
+    fontSize: "18px",
+    lineHeight: "18px",
+    color: "#39383B",
+  };
+
+  const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
+  const RightArrowImg = { marginLeft: "8px", marginTop: "8px" };
+
+  const customerIdContainer = { display: "flex", mt: 1 };
+  const customerIdText = { color: "rgba(35, 36, 41, 1)" };
+  const yearText = { color: "#84858F" };
+  const filterContainer = {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: "16px",
+  };
+  const resourceHeader = { display: "flex" };
+  const resourceTitle = {
+    width: "36px",
+    height: "16px",
+    marginTop: "3px",
+    fontWeight: "700",
+    fontSize: "12px",
+    color: "#2C2E48",
+  };
+  const resourceSkills = {
+    width: "12px",
+    height: "16px",
+    marginTop: "3px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#A1A2AE",
+  };
+  const textAlignEnd = { textAlign: "end" };
+  const redFlag = { position: "absolute", right: "5px" };
+  const clientNameText = {
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "5px 0px"
+  };
+  const calendarContainer = { width: "100%", backgroundColor: "#fff" };
+  const trainerPrefText = {
+    padding: "4px 9px",
+    background: "rgba(255, 255, 255, 0.5)",
+    border: "0.6px solid #FFFFFF",
+    borderRadius: "55px",
+    height: "20px",
+    color: "#737485",
+    fontSize: "10px",
+    fontWeight: "600",
+    lineHeight: "12px",
+    textTransform: "uppercase",
+  };
+  const clientTypeText = {
+    fontWeight: "400",
+    fontSize: "10px",
+    lineHeight: "18px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#737485",
+    marginTop: "8px",
+  };
+  const serviceText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    lineHeight: "16px",
+    textIndent: 0, // Adjust this value based on the desired leading
+    color: "#232429",
+    marginTop: "8px"
+  }
+  const clientPaper = {
+    backgroundColor,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    padding: (theme) => theme.spacing(3, 3),
+    postition: "absolute",
+    borderRadius: "8px"
+  };
+  const paymentSummaryText = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const noteButtonSection = {
+    textAlign: "end"
+  };
+  const notesPaper = {
+    backgroundColor,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    padding: 0,
+    postition: "absolute"
+  };
+  const notesListPaper = {
+    backgroundColor,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+
+    postition: "absolute"
+  };
+
+  const root = {
+    "flex-direction": "row-reverse"
+  };
+  const datepickerStyle = {
+    width: "100%",
+    mt: 2
+  };
+  const parentBoxList = {
+    width: "30%",
+    marginRight: "24px"
+  };
+
+  const parentBoxMeta = {
+    width: "100%",
+    marginTop: "15px"
+  };
+  const errorMessage = {
+    color: (theme) => theme.palette.error.main,
+    fontWight: "400",
+    fontSize: "0.75rem"
+  };
+
+  const listItemParentBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    paddingBottom: "12px"
+  };
+
+  const profileDataContainer = { marginTop: "16px" };
+  const emailDataContainer = { marginTop: "14px" };
+  const dateAndTimeText = { display: "flex", justifyContent: "space-between" };
+  const listHeaderTypograph = {
+    color,
+    fontWeight: "400",
+    paddingLeft: "12px"
+  };
+
+  const serviceAutoComplete = {
+    maxWidth: "100%",
+    width: "100%",
+    marginTop: "12px"
+  };
+
+  const serviceList = {
+    justifyContent: "space-around",
+    bgcolor: (theme) => theme.palette.background.paper,
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    height: "100%",
+    overflow: "auto"
+  };
+  const notesDialogText = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.main
+  };
+  const rolesList = {
+    display: "flex",
+    justifyContent: "space-around",
+    marginLeft: 0,
+    marginRight: 0,
+    height: "60px",
+    fontWeight: "600",
+    color: (theme) => theme.palette.secondary.main,
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
+  };
+  const listButtonStyle = {
+    padding: 0,
+    display: "flex",
+    justifyContent: "space-between",
+    padding: "0 28px",
+    "&:hover": {
+      cursor: "pointer",
+      color: (theme) => theme.palette.dark.main,
+      backgroundColor: "transparent"
+    }
+  };
+  const notesData = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "rgba(116, 116, 116, 0.6)"
+  };
+  const notesListTitle = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main
+  };
+  const notesTimeDate = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const notesView = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "24px"
+  };
+  const addNote = {
+    border: 1,
+    borderRadius: "8px 8px 0 8px",
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    width: "320px",
+    fontSize: "0.875rem",
+    fontWeight: "400",
+    padding: "12px",
+    color: (theme) => theme.palette.secondary.lightGrey,
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const listItemButton = {
+    "&:hover": {
+      bgcolor: "transparent",
+      cursor: "pointer"
+    }
+  };
+
+  const addServiceButton = {
+    borderColor,
+    borderRadius: "4px",
+    border: 1,
+    bgcolor,
+    color,
+    borderWidth: "1px",
+    width: "100%"
+  };
+  const memberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const nonMemberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const expiredChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const product = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const service = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const servicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    width: "100px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const serviceBalanceChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "130px",
+    height: "100%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3,
+    mr: 4
+  };
+  const serviceAvailedChip = {
+    backgroundColor: "transparent",
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "130px",
+    height: "100%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3,
+    mr: 4
+  };
+  const purchaseServicePackage = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.darkRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.darkRed,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseProduct = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticYellow,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticYellow,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const purchaseService = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.semanticBlue,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.semanticBlue,
+    width: "150px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+
+  const reorderButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 1,
+    mt: 1,
+    mb: 1
+  };
+
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start"
+  };
+
+  const userHeaderBoxContentEdit = {
+    display: "flex",
+    justifyContent: "space-around"
+  };
+
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+
+  const tableHead = {
+    fontWeight: "700"
+  };
+
+  const tableBody = {
+    color: "#737485",
+    fontWeight: "500"
+  };
+  const profileDataTitle = {
+    fontSize: "14px",
+    fontWeight: "600",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const profileDataLabel = {
+    color: (theme) => theme.palette.secondary.grey,
+    mb: 1,
+    fontWeight: "400"
+  };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
+  const checkInText = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: "#8C71DF",
+    marginTop: "24px"
+  };
+  const checkInIcon = {
+    marginRight: "4px"
+  };
+  const profileChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const profileChipNonMember = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const profileChipExpired = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.main,
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const notesPaperDetails = {
+    backgroundColor,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    padding: (theme) => theme.spacing(2, 2),
+    postition: "absolute"
+  };
+  const filterButton = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "145px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    marginRight: "8px"
+  };
+  const filterListBg = {
+    backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+  };
+  const roleListNewNote = {
+    display: "flex",
+    justifyContent: "space-around",
+    marginLeft: 0,
+    marginRight: 0,
+    height: "60px",
+    fontWeight: "600",
+    color: (theme) => theme.palette.secondary.main,
+    borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
+    backgroundColor: "rgba(140, 113, 223, 0.1)"
+  };
+  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const blueChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: "#6391FC",
+    border: 1,
+    borderColor: "#6391FC",
+    height: "90%",
+    fontWeight: "600",
+    fontSize: "10px",
+    p: 0.3
+  };
+  const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
+  const visaTextField = { width: "90%" };
+  const profileData = { fontWeight: "400" };
+  const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
+  const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
+  const dialogTextField = { width: "100%" };
+  const cardTitle = { fontWeight: "600", fontSize: "15px", color: (theme) => theme.palette.header.groupText };
+  const cardSubTitle = { marginTop: "24px", fontWeight: "600", fontSize: "14px" };
+  const preferencesDataLabel = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontWeight: "400",
+    fontSize: "12px",
+    marginTop: "8px"
+  };
+  const tabPanelPaper = {
+    marginLeft: "15px",
+    marginTop: "15px"
+  };
+  const homeIcon = { height: "25px", width: "25px", marginLeft: "2px", paddingBottom: 7 };
+
+  const activeServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px",
+    marginRight: "8px",
+    color: "#545454",
+    bgcolor: (theme) => theme.palette.button.active
+  };
+
+  const deactiveServiceGroup = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.button.active,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+
+  const preferencesData = { fontWeight: "500", fontSize: "12px", mt: 1 };
+  const addNotesTitle = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const addNotesDesc = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "18px",
+    marginLeft: "24px",
+    marginBottom: "18px"
+  };
+  const notesDialogBox = { width: "520px", margin: "auto" };
+
+  const addNewCloseButton = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 4 };
+
+  const notesCloseButton = { color: (theme) => theme.palette.secondary.main, marginTop: "15px", marginRight: "20px" };
+  const notesDevider = { marginLeft: "24px", marginRight: "24px" };
+  const preferenceDialogTitle = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const selectLocDesc = {
+    marginBottom: "50px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const selectPractitionerDesc = {
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const anyPractitioner = { fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const radioGroupTitle = {
+    fontWeight: "700",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    marginBottom: "10px"
+  };
+  const preferenceRadioLabel = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const radioButtonStyle = {
+    color: "#BBBBBB",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const doneSuccessModuleButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    marginBottom: "25px",
+    marginRight: "5px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const operationDialogMsg = {
+    marginTop: "30px",
+    marginBottom: "30px",
+    fontWeight: "600",
+    fontSize: "18px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const notesSaveButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    marginLeft: "190px",
+    marginBottom: "24px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const notesBorder = {
+    borderBottom: "1px solid #EDEDED",
+    width: "100%"
+  };
+
+  const saveButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    backgroundColor: "#D0D1D6",
+    border: 1,
+    textTransform: "capitalize"
+  };
+  return {
+    popOverContainer,
+    popOverContent,
+    popOverHeader,
+    popOverInitials,
+    popOverCustomerIdSpan,
+    popOverMemberText,
+    popOverCustomerIdText,
+    popOverHeaderText,
+    paymentSummaryText,
+    clientPaper,
+    listItemParentBox,
+    listHeaderTypograph,
+    serviceList,
+    serviceAutoComplete,
+    collapseTableTitle,
+    collapseTableBody,
+    collapseTableBodyData,
+    collapseTablePurchaseBold,
+    collapseTablePurchaseText,
+    collapseTablePurchaseTotal,
+    notesDialogText,
+    noteButtonSection,
+    anyPractitioner,
+    notesListPaper,
+    rolesList,
+    notesView,
+    roleListNewNote,
+    filterButton,
+    tuneIcon,
+    blueChip,
+    keyBoardArrowDown,
+    notesPaperDetails,
+    notesData,
+    notesListTitle,
+    notesTimeDate,
+    listButtonStyle,
+    listItemButton,
+    addServiceButton,
+    parentBoxList,
+    notesPaper,
+    parentBoxMeta,
+    memberChip,
+    userHeaderBoxContent,
+    profileImageStyle,
+    userHeaderContent,
+    nonMemberChip,
+    expiredChip,
+    serviceBalanceChip,
+    serviceAvailedChip,
+    tableHead,
+    tableBody,
+    dialogBox,
+    dialogTitle,
+    dialogTextField,
+    dialogBoxMaxWidth,
+    dialogBoxPaperProps,
+    datepickerStyle,
+    addNote,
+    profileDataTitle,
+    profileDataLabel,
+    profileData,
+    visaTextField,
+    cardTitle,
+    cardSubTitle,
+    preferencesDataLabel,
+    preferencesData,
+    tabPanelPaper,
+    profileTypography,
+    checkInText,
+    checkInIcon,
+    profileChip,
+    homeIcon,
+    errorMessage,
+    product,
+    service,
+    servicePackage,
+    userHeaderBoxContentEdit,
+    addNotesTitle,
+    addNotesDesc,
+    notesDialogBox,
+    checkBoxStyle,
+    activeServiceGroup,
+    deactiveServiceGroup,
+    profileChipNonMember,
+    profileChipExpired,
+    addNewCloseButton,
+    notesCloseButton,
+    notesDevider,
+    purchaseServicePackage,
+    purchaseProduct,
+    purchaseService,
+    reorderButton,
+    preferenceDialogTitle,
+    selectLocDesc,
+    selectPractitionerDesc,
+    radioGroupTitle,
+    preferenceRadioLabel,
+    radioButtonStyle,
+    doneSuccessModuleButton,
+    operationDialogMsg,
+    notesSaveButton,
+    notesBorder,
+    filterListBg,
+    popOverCheckInText,
+    closeIcon,
+    loginIcon,
+    divider,
+    autoCompleteText,
+    datePicker,
+    serviceContainer,
+    serviceText,
+    serviceTitles,
+    footerButtons,
+    viewDetails,
+    calendarHeaderContainer,
+    totalAppointmentsText,
+    calendarDateContainer,
+    leftArrowImg,
+    yearText,
+    filterContainer,
+    resourceHeader,
+    resourceTitle,
+    resourceSkills,
+    textAlignEnd,
+    clientNameText,
+    trainerPrefText,
+    clientTypeText,
+    eventServiceText,
+    eventDurationText,
+    shuffelIcon,
+    popOverMainContainer,
+    saveButton,
+    RightArrowImg,
+    customerIdText,
+    customerIdContainer,
+    profileDataContainer,
+    emailDataContainer,
+    dateAndTimeText,
+    redFlag,
+    calendarContainer
+  };
+};
+
+export default CalendarStyles;

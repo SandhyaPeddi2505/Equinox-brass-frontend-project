@@ -1,0 +1,200 @@
+import React, { useEffect, useState } from "react";
+import Badge from "@mui/material/Badge";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { PickersDay } from "@mui/x-date-pickers/PickersDay";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
+import { Paper, Typography, Divider, Grid, Box } from "@mui/material";
+import map from "lodash.map";
+import filter from "lodash.filter";
+import { useDispatch, useSelector } from "react-redux";
+import { calanderNotesList } from "@redux/slices/customAvaiablity.slice";
+import { getDayFromDates, getMonthFromDate, getYearFromDate } from "@utils/date";
+import { locales } from "@translations";
+import PropTypes from "prop-types";
+import dayjs from "dayjs";
+import { DATE_CONFIG } from "@config/app-config";
+import AppointmentStyles from "../AppointmentStyleConstants";
+
+const moment = require("moment");
+
+function ServerDay(props) {
+  const { highlightedDays = [], day, ...other } = props;
+  const isSelected = !props.outsideCurrentMonth && highlightedDays.indexOf(props.day.date()) >= 0;
+  return (
+    <Badge
+      key={props.day.toString()}
+      anchorOrigin={{
+        vertical: "bottom",
+        horizontal: "right"
+      }}
+      color="primary"
+      overlap="circular"
+      sx={AppointmentStyles().badgeCircle}
+      variant={isSelected ? "dot" : ""}
+    >
+      <PickersDay {...other} day={day} />
+    </Badge>
+  );
+}
+
+ServerDay.propTypes = {
+  /**
+   * The date to show.
+   */
+  day: PropTypes.object.isRequired,
+  highlightedDays: PropTypes.arrayOf(PropTypes.number),
+  /**
+   * If `true`, day is outside of month and will be hidden.
+   */
+  outsideCurrentMonth: PropTypes.bool.isRequired
+};
+
+export default function DateCalendarNotes({ appointmentDate, employeeId, handleAppointmentDate, locationId }) {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+  const [highlightedDays, setHighlightedDays] = useState([]);
+  const [notesRecord, setNotesRecord] = useState();
+  const [note, setNote] = useState("");
+  const [availableTimeSlot, setAvailableTimeSlot] = useState([]);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [initialValue, setInitialValue] = useState(dayjs(new Date()));
+  const dispatch = useDispatch();
+  useEffect(() => {
+    if (appointmentDate) {
+      setInitialValue(dayjs(appointmentDate));
+    }
+  }, [appointmentDate]);
+
+  useEffect(() => {
+    dispatch(
+      calanderNotesList({
+        locationId,
+        employeeId,
+        month: getMonthFromDate(new Date()),
+        year: getYearFromDate(new Date())
+      })
+    )
+      .unwrap()
+      .then((response) => {
+        if (response.length > 0) {
+          setCalenderDates(response[0]);
+        } else {
+          setHighlightedDays([]);
+        }
+      });
+  }, []);
+
+  const setCalenderDates = (calendarList) => {
+    setNotesRecord(calendarList.notes);
+    if (calendarList?.notes) {
+      const dayArray = getDayFromDates(calendarList?.notes);
+      setHighlightedDays(dayArray);
+    }
+  };
+  const handleMonthChange = (date) => {
+    setNote("");
+    setAvailableTimeSlot([]);
+    const month = getMonthFromDate(date.$d);
+    dispatch(calanderNotesList({ locationId: 1, employeeId, month }))
+      .unwrap()
+      .then((response) => {
+        if (response.length > 0) {
+          setCalenderDates(response[0]);
+        } else {
+          setHighlightedDays([]);
+        }
+      });
+  };
+  const handleDateClick = (newValue) => {
+    setInitialValue(newValue);
+    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+    handleAppointmentDate(newValue.$d);
+    const noteRecord = filter(notesRecord, (value, key) => {
+      if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
+        if (value.note) {
+          return { note: value.note, timeSlots: value.timeSlots };
+        }
+      }
+    });
+    if (noteRecord.length > 0) {
+      setNote(noteRecord[0]?.note);
+      setAvailableTimeSlot(noteRecord[0]?.timeSlots);
+    } else {
+      setNote("");
+      setAvailableTimeSlot([]);
+    }
+  };
+  const renderTimeSlot = () => {
+    return map(availableTimeSlot, (value, key) => {
+      return (
+        <p>
+          {value.start} - {value.end}
+        </p>
+      );
+    });
+  };
+  return (
+    <>
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <DateCalendar
+          defaultValue={initialValue}
+          value={initialValue}
+          onMonthChange={handleMonthChange}
+          renderLoading={() => <DayCalendarSkeleton />}
+          sx={{
+            width: "276px",
+            maxHeight: "290px",
+            "& .MuiDateCalendar-root": {}
+          }}
+          slots={{
+            day: ServerDay
+          }}
+          slotProps={{
+            day: {
+              highlightedDays
+            }
+          }}
+          onChange={(newValue) => handleDateClick(newValue)}
+        />
+      </LocalizationProvider>
+      {(availableTimeSlot?.length || note) && (
+        <Paper elevation={0} sx={{ padding: 1, margin: "16px", backgroundColor: "#F7F5FD" }}>
+          <Box sx={{ display: "flex" }}>
+            <Badge
+              color="primary"
+              variant="dot"
+              anchorOrigin={{
+                vertical: "center",
+                horizontal: "center"
+              }}
+              sx={{ marginRight: "12px" }}
+            ></Badge>
+            <Typography sx={{ fontWeight: "700", fontSize: "12px" }}>{selectedDate || ""}</Typography>
+          </Box>
+
+          <Divider sx={{ mt: 1, mb: 1 }} />
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Typography sx={AppointmentStyles().calendarnotesTitle}>
+              {availableTimeSlot?.length ? locales[language].AVAILABLE_TIME : ""}
+            </Typography>
+            <Typography sx={AppointmentStyles().calendarnotesSubtitle}>
+              {availableTimeSlot?.length > 0 ? renderTimeSlot() : ""}
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex" }}>
+            <Typography sx={AppointmentStyles().calendarnotesTitle}>{note ? locales[language].NOTES : ""}</Typography>
+            <Typography sx={AppointmentStyles().calendarnotesSubtitle}>{note || ""}</Typography>
+          </Box>
+          <Grid container>
+            <Grid item lg={6} md={6}></Grid>
+            <Grid item lg={6} md={6}>
+              <Typography sx={{ fontWeight: "500" }}></Typography>
+            </Grid>
+          </Grid>
+        </Paper>
+      )}
+    </>
+  );
+}

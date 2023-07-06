@@ -1,0 +1,366 @@
+import "../../practitioner/index.scss";
+
+import {
+  Avatar,
+  Box,
+  Button,
+  Grid,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemButton,
+  ListItemText,
+  Paper,
+  Switch,
+  Tab,
+  Tabs,
+  TextField,
+  Typography
+} from "@mui/material";
+import React, { lazy, useEffect, useState } from "react";
+import { getDataBasedOnLocations, searchLocation } from "./../utility";
+import { useDispatch, useSelector } from "react-redux";
+
+import { ArrowForwardIosOutlined } from "@mui/icons-material";
+import AttachMoneyIcon from "@mui/icons-material/Search";
+import Backdrop from "@components/loader";
+import CreateCustomAvaliablity from "./avaliablity/custom/createCustomAvaliablity";
+import CustomAvaliablity from "./avaliablity/custom/customAvaliablity";
+import InputAdornment from "@mui/material/InputAdornment";
+import PropTypes from "prop-types";
+import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
+import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
+import { emitter } from "@utils/emitter";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { locales } from "@translations";
+import { styleData } from "../practitionerStyles";
+import { useParams } from "react-router-dom";
+
+const ProfileDetails = lazy(() => import("./profileDetails"));
+const PractitionerServices = lazy(() => import("./services"));
+const TabPanel = (props) => {
+  const { children, value, index, ...other } = props;
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+};
+TabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`
+  };
+}
+
+const PractitionerEdit = () => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
+
+  // SETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({
+      onClickMethod: null,
+      isVisible: true,
+      pageHeader: locales[language].PRACTITIONER
+    });
+  }, [language]);
+
+  const [tab, setTab] = React.useState(0);
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [employeeDetails, setEmployeeDetails] = useState(false);
+  const dispatch = useDispatch();
+  const [technicianDetails, setTechnicianDetails] = useState({});
+  const [searchedValue, setSearchedValue] = useState("");
+  const [filteredList, setFilteredList] = useState(technicianDetails?.locations);
+  const [isCustomCreateView, setCustomCreateView] = useState(() => false);
+  const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
+  const { employeeId } = useParams();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const getTechniciansData = (loading) => {
+    if (!loading) setIsLoading(true);
+    dispatch(getTechnicianDetails(employeeId))
+      .unwrap()
+      .then((response) => {
+        setTechnicianDetails(response.data);
+        setSelectedLocation(response?.data?.locations[0]?.id);
+        if (!loading) setIsLoading(false);
+      });
+  };
+  useEffect(() => {
+    getTechniciansData();
+  }, []);
+
+  const handleChange = (event, newValue) => {
+    setTab(newValue);
+  };
+  function renderOperationalView() {
+    if (isCustomCreateView) {
+      return (
+        <CreateCustomAvaliablity
+          setCustomCreateView={setCustomCreateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else if (customUpdateView.viewState) {
+      return (
+        <UpdateCustomAvaliablity
+          setCustomUpdateView={setCustomUpdateView}
+          customUpdateView={customUpdateView}
+          locationId={selectedLocation}
+          employeeId={employeeId}
+        />
+      );
+    } else {
+      return (
+        <>
+          <Box display="flex" sx={{ justifyContent: "end" }}>
+            <Button
+              sx={{
+                textTransform: "capitalize",
+                padding: "8px 28px",
+                bgcolor: (theme) => theme.palette.button.main,
+                color: (theme) => theme.palette.button.contrastText,
+                "&:hover": {
+                  bgcolor: (theme) => theme.palette.button.main
+                },
+                marginBottom: "12px"
+              }}
+              onClick={() => setCustomCreateView(!isCustomCreateView)}
+            >
+              {locales[language].ADD_NEW}
+            </Button>
+          </Box>
+          <CustomAvaliablity
+            setCustomUpdateView={setCustomUpdateView}
+            locationId={selectedLocation}
+            employeeId={employeeId}
+          />
+        </>
+      );
+    }
+  }
+
+  const getLocation = (e) => {
+    if (employeeDetails === true) {
+      setEmployeeDetails(!employeeDetails);
+    }
+    setSelectedLocation(e.target.id);
+  };
+  const openEmployeeDetails = () => {
+    setEmployeeDetails(!employeeDetails);
+  };
+  const searchValue = (event) => {
+    searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
+  };
+  const locationsList = () => {
+    if (filteredList?.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList?.length < 1) {
+      return [];
+    } else return technicianDetails?.locations || [];
+  };
+  const locations = locationsList() || [];
+  const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
+  return !isLoading ? (
+    <>
+      <Grid container spacing={4}>
+        <Grid item lg={4} md={4}>
+          <Box
+            sx={!employeeDetails ? styleData.profileTabBox : styleData.profileTabBoxSelected}
+            onClick={openEmployeeDetails}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                gap: "0.5rem",
+                margin: "7px 18px"
+              }}
+            >
+              <List sx={{ pt: "0px" }}>
+                <ListItem sx={{ paddingLeft: "0px" }}>
+                  <ListItemAvatar>
+                    {!technicianDetails.profileImage ? (
+                      <Avatar sx={styleData.avatarStyle}></Avatar>
+                    ) : (
+                      <Avatar sx={styleData.avatarStyle}>
+                        <img src={technicianDetails.profileImage} alt="dashboard-icon" height="154" />
+                      </Avatar>
+                    )}
+                  </ListItemAvatar>
+                  <Box sx={{ marginLeft: "5px", paddingTop: "12px" }}>
+                    <Typography sx={{ fontWeight: "700", marginBottom: "7px" }}>{`${
+                      technicianDetails?.firstName || "--"
+                    } ${technicianDetails?.lastName || "--"}`}</Typography>
+
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
+                    </Box>
+                  </Box>
+                </ListItem>
+              </List>
+              <ArrowForwardIosOutlined sx={styleData.arrowIcon} />{" "}
+            </Box>
+          </Box>
+
+          <Paper variant="outlined" sx={styleData.listPaper}>
+            <List>
+              <Box sx={styleData.listHeaderBox}>
+                <Typography sx={styleData.listTypography}>{locales[language].LOCATIONS}</Typography>
+                <Typography sx={styleData.listBadge}>{technicianDetails?.locations?.length || 0}</Typography>
+              </Box>
+
+              <Box sx={styleData.textfieldBox}>
+                <TextField
+                  label={locales[language].SEARCH_LOCATIONS}
+                  onChange={searchValue}
+                  fullWidth
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end" sx={{ size: "2px" }}>
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                />
+              </Box>
+            </List>
+            <List sx={styleData.listStyle}>
+              {locations?.map((loc) => {
+                return (
+                  <ListItem
+                    sx={
+                      String(selectedLocation) === String(loc.id) && !employeeDetails
+                        ? { backgroundColor: "#f7f5fd", fontWeight: 600, borderBottom: "none" }
+                        : {
+                            borderColor: (theme) => theme.palette.button.main,
+                            backgroundColor: (theme) => theme.palette.button.contrastText,
+                            "&::after": {
+                              content: '""',
+                              position: "absolute",
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: "1px",
+                              width: "90%",
+                              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+                              marginLeft: "24px"
+                            }
+                          }
+                    }
+                  >
+                    <ListItemButton
+                      onClick={getLocation}
+                      disablePadding
+                      disableRipple
+                      disableFocusRipple
+                      id={loc.id}
+                      sx={{
+                        paddingLeft: "11px",
+                        "&:hover": {
+                          cursor: "pointer",
+                          color: (theme) => theme.palette.dark.main,
+                          backgroundColor: "transparent"
+                        }
+                      }}
+                    >
+                      {loc.name}
+                    </ListItemButton>
+                  </ListItem>
+                );
+              })}
+            </List>
+          </Paper>
+        </Grid>
+        <Grid item lg={8} md={8}>
+          {!employeeDetails ? (
+            <Paper
+              variant="outlined"
+              sx={{
+                padding: "24px",
+                height: "100%",
+                maxHeight: "100vh",
+                overflow: "auto",
+                backgroundColor: (theme) => theme.palette.primary.contrastText,
+                border: "1px solid",
+                borderColor: (theme) => theme.palette.secondary.lightGrey,
+                borderRadius: "8px"
+              }}
+            >
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={{ fontWeight: "bold" }}>{locationData?.name}</Typography>
+              </Box>
+              <Box>
+                <Box sx={{ width: "100%" }}>
+                  <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+                    <Tabs value={tab} onChange={handleChange} aria-label="basic tabs example">
+                      <Tab label="Services" {...a11yProps(0)} sx={{ paddingLeft: "0", alignItems: "start" }} />
+                      <Tab
+                        label="Standard Availability"
+                        {...a11yProps(1)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
+                      <Tab
+                        label="Custom Availability"
+                        {...a11yProps(2)}
+                        sx={{ paddingLeft: "0", alignItems: "start" }}
+                      />
+                    </Tabs>
+                  </Box>
+                  <TabPanel value={tab} index={0}>
+                    <PractitionerServices
+                      sx={{ padding: "0" }}
+                      technicianDetails={technicianDetails}
+                      selectedLocation={selectedLocation}
+                      getTechniciansData={getTechniciansData}
+                      isLoading={isLoading}
+                      setIsLoading={setIsLoading}
+                    />
+                  </TabPanel>
+                  <TabPanel value={tab} index={1}>
+                    <StandardAvaliablity
+                      sx={{ padding: "0" }}
+                      locationId={selectedLocation}
+                      employeeId={employeeId}
+                      isLoading={isLoading}
+                      setIsLoading={setIsLoading}
+                    />
+                  </TabPanel>
+                  <TabPanel value={tab} index={2}>
+                    {renderOperationalView()}
+                  </TabPanel>
+                </Box>
+              </Box>
+            </Paper>
+          ) : (
+            <ProfileDetails technicianDetails={technicianDetails} getData={getTechniciansData} />
+          )}
+        </Grid>
+      </Grid>
+    </>
+  ) : (
+    <Backdrop open={isLoading} />
+  );
+};
+
+export default PractitionerEdit;

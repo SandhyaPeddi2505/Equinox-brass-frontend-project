@@ -1,0 +1,655 @@
+const AppointmentStyles = () => {
+  const dialogBoxMaxWidth = "xl";
+  const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
+  const preferenceDialogTitle = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+
+  const selectLocDesc = {
+    marginBottom: "50px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const dateTimeText = {
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const customerServiceContent = {
+    fontWeight: "500",
+    fontSize: "16px",
+    color: "#55565E"
+  };
+  const tabsButton = {
+    display: "flex",
+    justifyContent: "end",
+    border: "1px solid #EEE",
+    padding: "10px",
+    borderRadius: "12px"
+  };
+  const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
+  const dialogTitle = { fontWeight: "600", fontSize: "16px", color: (theme) => theme.palette.header.groupText };
+  const dialogTitleDesc = {
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const servicePackageButton = {
+    marginLeft: "30px",
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    height: "80%",
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize"
+  };
+  const checkBoxTitle = {
+    fontWeight: "700",
+    fontSize: "13px",
+    color: (theme) => theme.palette.header.groupText,
+    marginBottom: "12px"
+  };
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const yourSelection = {
+    marginBottom: "12px",
+    marginLeft: "12px",
+    fontWeight: "700",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const yourSelectionDesc = {
+    marginLeft: "12px",
+    fontWeight: "400",
+    fontSize: "12px",
+    fontStyle: "italic",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const checkBoxLabel = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const anyPractitioner = { fontWeight: "500", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
+  const serviceBalanceChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    width: "140px",
+    height: "100%",
+    pt: 0.3,
+    pb: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const serviceAvailedChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    width: "140px",
+    height: "100%",
+    p: 0.3,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const collapseTableBody = {
+    paddingBottom: 0,
+    paddingTop: 0,
+    backgroundColor: "#F3F1FC"
+  };
+  const tableBody = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    marginTop: "0px",
+    width: "800px"
+  };
+  const tableHead = { fontWeight: "700", fontSize: "12px", color: (theme) => theme.palette.header.titleColor };
+  const paperForDateCalender = {
+    bgcolor: (theme) => theme.palette.background.paper,
+    borderRadius: "10px",
+    width: "110%"
+  };
+  const calendarnotesTitle = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingRight: "12px"
+  };
+  const calendarnotesSubtitle = {
+    fontWeight: "500",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.darkBlue
+  };
+  const badgeCircle = {
+    "& .MuiBadge-anchorOriginBottomRightCircular": {
+      right: "19px"
+    }
+  };
+  const dividerText = {
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const profileSummaryBox = {
+    padding: "24px",
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%"
+  };
+  const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
+  const summaryDataLabel = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const bookingSummaryTitle = {
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const summaryClose = { paddingLeft: "80px", "&:hover": { backgroundColor: "transparent" } };
+  const descriptionPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const descriptionTitle = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const microdermabrasionBox = { backgroundColor: "#F9FAFD", padding: "8px" };
+  const microdermabrasionRate = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const addOnOxygen = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main, cursor: "pointer" };
+  const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
+  const descriptionLabel = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const gratuityCollapseBox = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const gratuityCustomBox = {
+    width: "10%",
+    paddingLeft: "5px",
+    paddingRight: "60px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const recurringCollapseBox = {
+    backgroundColor: "#F7F5FD",
+    paddingTop: "12px",
+    paddingLeft: "12px",
+    paddingRight: "12px"
+  };
+  const recurringEventDetails = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const recurringCollapseText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const paymentCardPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const summaryTotal = {
+    fontWeight: "600",
+    fontSize: "16px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const paymentCardDescription = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    textAlign: "center"
+  };
+  const addNewGiftCard = {
+    border: "1px solid",
+    padding: 1,
+    marginTop: "24px",
+    marginBottom: "24px",
+    fontWeight: "400",
+    fontSize: "12px",
+    textAlign: "center",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const notesSummaryPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText,
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    border: 1,
+    borderColor: (theme) => theme.palette.secondary.lightGrey,
+    borderRadius: "8px"
+  };
+  const notesTitle = {
+    fontWeight: "400",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const notesDescription = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey
+  };
+  const summaryBackButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.main,
+    border: 1,
+    bordercolor: (theme) => theme.palette.button.main,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    mr: 2,
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const summarySelectButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    }
+  };
+  const locationRadioInfo = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: "#A1A2AE",
+    paddingTop: "9px"
+  };
+  const userHeaderBoxContent = {
+    display: "flex",
+    justifyContent: "start",
+    marginTop: "28px"
+  };
+  const profileImageStyle = {
+    width: "65px",
+    marginRight: "12px"
+  };
+  const profileDetailsImageStyle = {
+    width: "16px",
+    marginRight: "6px",
+    verticalAlign: "middle"
+  };
+  const visaIconStyle = {
+    marginRight: "8px",
+    verticalAlign: "sub"
+  };
+  const newAppointmentBox = { margin: "60px" };
+  const dividerStyle = { margin: "18px 0" };
+  const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
+  const widthFull = { width: "100%" };
+  const selectLocationPaper = { p: 2, marginTop: "42px", width: "536px" };
+  const userHeaderContent = {
+    color: "rgba(132, 133, 143, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const userHeaderSubContent = {
+    color: "rgba(35, 36, 41, 1)",
+    paddingRight: "8px",
+    fontWeight: "400",
+    fontSize: "12px"
+  };
+  const linkStyle = {
+    textDecoration: "none",
+    fontWeight: "600",
+    fontSize: "12px",
+    color: "#8C71DF"
+  };
+  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const userDialogContainerWidth = {
+    maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
+    backgroundColor: "#fff"
+  };
+  const selectedServiceHeader = {
+    marginTop: "12px",
+    marginBottom: "6px",
+    marginLeft: "12px",
+    fontWeight: "700",
+    fontSize: "14px",
+    display: "flex",
+    color: (theme) => theme.palette.primary.main
+  };
+  const selectedServiceIcon = {
+    width: "20px"
+  };
+  const selectedServiceDesc = {
+    marginBottom: "6px",
+    marginLeft: "12px",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const activeServicePackageButton = {
+    marginLeft: "30px",
+    backgroundColor: (theme) => theme.palette.button.active,
+    color: (theme) => theme.palette.dark.main,
+    height: "80%",
+    "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
+    borderRadius: "4px"
+  };
+  const appointmentLoader = {
+    display: "flex",
+    margin: "20px auto"
+  };
+  const appointmentDateChip = {
+    minWidth: "244px",
+    height: "42px",
+    borderRadius: "40px",
+    display: "flex",
+    "& .MuiChip-label": {
+      width: "100%",
+      lineHeight: "18px"
+    }
+  };
+  const servicePackageChip = {
+    backgroundColor: "#00000014",
+    padding: "10px",
+    margin: "20px 0 20px 18px",
+    display: "flex",
+    borderRadius: "8px",
+    justifyContent: "space-between"
+  };
+  const servicePackageChipHeader = {
+    fontSize: "15px",
+    fontWeight: 600
+  };
+  const servicePackageChipSubHeader = {
+    color: (theme) => theme.palette.secondary.grey,
+    fontSize: "14px",
+    paddingTop: "3px"
+  };
+  const servicePackageChipDelete = {
+    backgroundColor: "rgba(0, 0, 0, 0.26)",
+    color: "#fff",
+    borderRadius: "40px",
+    width: "0.7em",
+    height: "0.7em",
+    padding: "2px",
+    "&:hover": { bgcolor: "rgba(0, 0, 0, 0.4)", cursor: "pointer" }
+  };
+  const servicePackageChipLink = {
+    color: (theme) => theme.palette.error.main,
+    marginTop: "12px",
+    textDecoration: "underline",
+    fontSize: "13px",
+    "&:hover": { cursor: "pointer" }
+  };
+  const serviceNoteText = {
+    color: (theme) => theme.palette.secondary.grey,
+    display: "flex",
+    alignItems: "flexStart",
+    fontSize: "15px",
+    fontStyle: "italic"
+  };
+  const serviceNoteToolTip = {
+    width: "35px",
+    marginRight: "5px"
+  };
+  const serviceToolTipIcon = {
+    marginLeft: "5px",
+    width: "15px"
+  };
+  const tooltipLink = {
+    fontSize: "14px",
+    color: (theme) => theme.palette.button.active,
+    textDecoration: "underline",
+    cursor: "pointer",
+    padding: "0 5px"
+  };
+
+  const practitionerTabs = {
+    flexGrow: 1,
+    maxWidth: { xs: 700, sm: 700, lg: "100%" },
+    paddingTop: "0",
+    paddingBottom: "0",
+    [`& .MuiTabs-scrollButtons`]: {
+      color: "#FFF",
+      width: "20px",
+      height: "20px",
+      marginBottom: "13px",
+      borderRadius: "50%",
+      backgroundColor: "#8C71DF",
+      "&.Mui-disabled": { opacity: 0 }
+    }
+  };
+  const radioGroups = { marginTop: "18px", marginBottom: "18px" };
+  const practitionerTabsBox = { marginBottom: "24px" };
+  const subTabsButton = {
+    display: "flex",
+    justifyContent: "end",
+    border: "unset",
+    padding: "10px"
+  };
+  const availabiltyTabs = {
+    ...practitionerTabs,
+    borderBottom: "1px solid #EEE"
+  };
+  const activeTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    borderBottom: 3,
+    borderColor: (theme) => theme.palette.primary.main,
+    marginRight: "8px",
+    color: (theme) => theme.palette.primary.main
+  };
+
+  const deactiveTabGroup = {
+    minWidth: "40px",
+    border: "unset",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText
+  };
+  const activeSlotButton = {
+    backgroundColor: "#6391FC",
+    color: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 20px",
+    fontSize: "12px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
+  const gratuitySelected = {
+    width: "10%",
+    paddingLeft: "12px",
+    paddingRight: "40px",
+    paddingTop: "6px",
+    paddingBottom: "6px",
+    border: "1px solid #6391FC"
+  };
+  const appointmentDialogContent = { paddingLeft: "0px", paddingTop: "0px" };
+  const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
+  const appointmentDialogWrapper = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginTop: "4px",
+    marginLeft: "8px"
+  };
+  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 }
+  const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
+  const appointmentDoneTypography = { marginBottom: "16px", color: "#232429", fontSize: 18, fontWeight: "600" };
+  const appointmentContentTypography = { marginBottom: "16px", color: "#84858F", fontSize: 14, fontWeight: "400" };
+  const appointmentDataBox = {
+    ml: 3,
+    mr: 3,
+    mt: 2,
+    mb: 2,
+    textAlign: "center",
+    border: "1px #8C71DF solid",
+    borderRadius: "4px"
+  };
+  const appointmentClientName = {
+    marginTop: "32px",
+    marginBottom: "32px",
+    color: "#232429",
+    fontSize: "16px",
+    fontWeight: "600"
+  };
+  const appointmentDataboxTypography = {
+    marginBottom: "24px",
+    color: "#232429",
+    opacity: 0.7,
+    fontSize: "14px",
+    fontWeight: "500"
+  };
+  const appointmentDoneBtn = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    display: "flex",
+    marginLeft: "auto",
+    marginRight: "auto"
+  };
+  return {
+    dialogBoxMaxWidth,
+    dialogBoxPaperProps,
+    preferenceDialogTitle,
+    customerServiceContent,
+    selectLocDesc,
+    tabsButton,
+    tabsTypography,
+    dialogTitle,
+    dialogTitleDesc,
+    servicePackageButton,
+    checkBoxTitle,
+    checkBoxStyle,
+    checkBoxLabel,
+    yourSelection,
+    yourSelectionDesc,
+    anyPractitioner,
+    serviceBalanceChip,
+    serviceAvailedChip,
+    collapseTableBody,
+    tableBody,
+    tableHead,
+    paperForDateCalender,
+    calendarnotesTitle,
+    calendarnotesSubtitle,
+    badgeCircle,
+    dateTimeText,
+    dividerText,
+    profileSummaryBox,
+    profileName,
+    summarySubTitle,
+    summaryDataLabel,
+    bookingSummaryTitle,
+    summaryClose,
+    descriptionPaper,
+    descriptionTitle,
+    microdermabrasionBox,
+    microdermabrasionRate,
+    addOnOxygen,
+    rateCloseButton,
+    addMoreLink,
+    descriptionLabel,
+    gratuityCollapseBox,
+    gratuityCustomBox,
+    recurringCollapseBox,
+    recurringEventDetails,
+    recurringCollapseText,
+    summaryTotal,
+    paymentCardPaper,
+    paymentCardDescription,
+    addNewGiftCard,
+    notesSummaryPaper,
+    notesTitle,
+    notesDescription,
+    summaryBackButton,
+    summarySelectButton,
+    locationRadioInfo,
+    dividerText,
+    userDialogContainerWidth,
+    userHeaderBoxContent,
+    userHeaderSubContent,
+    profileImageStyle,
+    profileDetailsImageStyle,
+    visaIconStyle,
+    newAppointmentBox,
+    dividerStyle,
+    flexSpaceBetween,
+    widthFull,
+    selectLocationPaper,
+    profileTypography,
+    userHeaderContent,
+    linkStyle,
+    selectedServiceHeader,
+    selectedServiceDesc,
+    activeServicePackageButton,
+    selectedServiceIcon,
+    appointmentLoader,
+    appointmentDateChip,
+    servicePackageChip,
+    servicePackageChipHeader,
+    servicePackageChipSubHeader,
+    servicePackageChipDelete,
+    servicePackageChipLink,
+    serviceNoteText,
+    serviceToolTipIcon,
+    serviceNoteToolTip,
+    tooltipLink,
+    practitionerTabs,
+    radioGroups,
+    practitionerTabsBox,
+    subTabsButton,
+    availabiltyTabs,
+    activeTabGroup,
+    deactiveTabGroup,
+    activeSlotButton,
+    gratuitySelected,
+    appointmentDialogContent,
+    appointmentBox,
+    appointmentDialogWrapper,
+    appointmentTypographyWrapper,
+    appointmentDoneTypography,
+    appointmentContentTypography,
+    appointmentDataBox,
+    appointmentDataboxTypography,
+    appointmentDoneBtn,
+    appointmentCloseBtn,
+    appointmentClientName
+  };
+};
+export default AppointmentStyles;
