@@ -504,7 +504,7 @@ const AppointmentStyles = () => {
     marginTop: "4px",
     marginLeft: "8px"
   };
-  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 }
+  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
   const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
   const appointmentDoneTypography = { marginBottom: "16px", color: "#232429", fontSize: 18, fontWeight: "600" };
   const appointmentContentTypography = { marginBottom: "16px", color: "#84858F", fontSize: 14, fontWeight: "400" };
@@ -543,6 +543,7 @@ const AppointmentStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const leftSpace = { marginLeft: "60px" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -649,7 +650,8 @@ const AppointmentStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    leftSpace
   };
 };
 export default AppointmentStyles;

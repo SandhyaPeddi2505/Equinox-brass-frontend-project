@@ -187,7 +187,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     {
       stepCount: 3,
 
-      caption: locales[language].SELECT_ADD_ONS,
+      caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
       renderComponent: <SelectAddons />
     },
     {

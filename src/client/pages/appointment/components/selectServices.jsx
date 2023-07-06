@@ -157,7 +157,7 @@ const SelectServices = ({
     return serviceData;
   };
   return (
-    <Box sx={{ marginLeft: "60px" }}>
+    <Box sx={AppointmentStyles().leftSpace}>
       <Typography sx={AppointmentStyles().dialogTitle}>
         {locales[language].SELECT.concat(" ", locales[language].SERVICES)}
       </Typography>

@@ -10,7 +10,16 @@ function YourAddOnSelection({ selectedAddons }) {
   return (
     <>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
-      <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
+      <Typography sx={AppointmentStyles().yourSelectionDesc}>
+        {locales[language].PLEASE.concat(
+          " ",
+          locales[language].SELECT,
+          " ",
+          locales[language].ADDONS,
+          " ",
+          locales[language].TO_CONTINUE
+        )}
+      </Typography>
       {selectedAddons?.length
         ? selectedAddons.map((item) => {
             return (
