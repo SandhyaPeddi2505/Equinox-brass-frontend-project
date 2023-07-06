@@ -59,6 +59,7 @@ export const triggerLogin = () => {
 
 export const triggerLogout = () => {
   sessionStorage.clear();
+  localStorage.clear();
   window.location = "/";
 };
 

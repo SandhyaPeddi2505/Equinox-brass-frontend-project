@@ -11,15 +11,15 @@ const ServiceStyles = () => {
   const dialogBoxPaperProps = {
     sx: {
       minHeight: "80vh",
-      maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
-      minWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "113px" },
-      left: { xl: "74px", lg: "74px", md: "74px", sm: "74px" },
+      maxWidth: { xl: "1214px", lg: "1214px", md: "100px", sm: "113px" },
+      minWidth: { xl: "1214px", lg: "1214px", md: "885px", sm: "113px" },
+      left: { xl: "74px", lg: "74px", md: "-94px", sm: "74px" },
       backgroundColor: (theme) => theme.palette.background.default
     }
   };
   const serviceManagerMidSection = { display: "flex", height: "650px" };
   const userDialogContainerWidth = {
-    maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
+    maxWidth: { xl: "1214px", lg: "1214px", md: "1019px", sm: "500px" },
     backgroundColor: "#fff"
   };
   const servicePaper = {

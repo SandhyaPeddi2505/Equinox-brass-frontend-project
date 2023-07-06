@@ -42,6 +42,8 @@ const NewAppointmentDialog = ({
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
+  const [anyPractitioner, setAnyPractitioner] = useState([]);
+  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
 
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
@@ -210,6 +212,10 @@ const NewAppointmentDialog = ({
           selectedGender={selectedGender}
           practitionerDetails={practitionerDetails}
           setPractitionerDetails={setPractitionerDetails}
+          anyPractitioner={anyPractitioner}
+          setAnyPractitioner={setAnyPractitioner}
+          selectedPractitionerId={selectedPractitionerId}
+          setSelectedPractitionerId={setSelectedPractitionerId}
         />
       )
     },
@@ -261,6 +267,15 @@ const NewAppointmentDialog = ({
       );
     }
   };
+
+  const hasPractitionerData = serviceSelectionGrouped?.some((group) => {
+    if (group.services) {
+      return group.services?.some((service) => {
+        return service.practitioner;
+      });
+    }
+  });
+
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -271,6 +286,8 @@ const NewAppointmentDialog = ({
         return serviceSelectionGrouped?.length;
       case 4:
         return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+      case 3:
+        return anyPractitioner.length > 0 || hasPractitionerData;
       default:
         return true;
     }

@@ -22,7 +22,7 @@ const Appointment = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
 
-  /*-----new appointment dropdown utils-----*/
+  /* -----new appointment dropdown utils----- */
   const { language } = globalReducer;
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
@@ -48,7 +48,7 @@ const Appointment = () => {
       ariaControls: anchorEl ? "basic-menu" : undefined,
       ariaHaspopup: "true",
       ariaExpanded: anchorEl ? "true" : undefined,
-      handleClose: handleClose,
+      handleClose,
       id: "basic-button",
       isVisible: true,
       isLoading,
