@@ -46,7 +46,11 @@ const SelectPractitioner = ({
   setSelectedGender,
   selectedGender,
   practitionerDetails,
-  setPractitionerDetails
+  setPractitionerDetails,
+  anyPractitioner,
+  setAnyPractitioner,
+  selectedPractitionerId,
+  setSelectedPractitionerId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -188,6 +192,10 @@ const SelectPractitioner = ({
               setPractitionerDetails={setPractitionerDetails}
               selectedCriteria={selectedCriteria}
               getGroupData={getGroupData}
+              anyPractitioner={anyPractitioner}
+              setAnyPractitioner={setAnyPractitioner}
+              selectedPractitionerId={selectedPractitionerId}
+              setSelectedPractitionerId={setSelectedPractitionerId}
             />
           </Grid>
         </>
