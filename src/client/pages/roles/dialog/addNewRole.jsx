@@ -187,7 +187,7 @@ export default function AddNewRoleDialog(props) {
                   assignButtonText="Assign Permission"
                 />
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
+              <DialogActions sx={{ display: "flex", justifyContent: "center", gap: "3px" }}>
                 <Button autoFocus onClick={closeDialog} sx={RolesStyles().cancelRoleButton}>
                   {locales[language].CANCEL}
                 </Button>
