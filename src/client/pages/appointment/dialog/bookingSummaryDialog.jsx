@@ -79,8 +79,8 @@ const BookingSummaryDialog = ({
         ? services.map((service) => {
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
-              serviceId: service.isPackage ? service.eventTypeId : service.serviceId,
-              serviceName: service.serviceName,
+              id: service.isPackage ? service.eventTypeId : service.serviceId,
+              name: service.serviceName,
               rate: service.basePrice,
               practitioner: {
                 id: service.selectedPractitioner?.id,
