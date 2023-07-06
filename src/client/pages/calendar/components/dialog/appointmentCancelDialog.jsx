@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
@@ -15,13 +15,35 @@ import FormLabel from "@mui/material/FormLabel";
 
 const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  // handling penalty
+  const targetDate = "2023-07-06T20:57:00"; // date props
+  const [isCrossed, setIsCrossed] = useState(isDateCrossed(targetDate));
+
   const { language } = globalReducer;
   const theme = useTheme();
   const { control, handleSubmit } = useForm();
+
+  function isDateCrossed(dateString) {
+    const currentDate = new Date();
+    const targetDate = new Date(dateString);
+    return currentDate > targetDate;
+  }
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsCrossed(isDateCrossed(targetDate));
+    }, 1000); // Update every second
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [targetDate]);
+
   const onSubmit = (data) => {
     console.log(data);
     setAppointmentSuccess(true);
   };
+  console.log(isCrossed);
   return (
     <>
       <Dialog
