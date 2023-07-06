@@ -7,6 +7,8 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -25,6 +27,8 @@ function AvailabilityTimeSlots({
     any: false
   });
   const [isRecurring, setIsRecurring] = useState(false);
+  const [selectedSlotDate, setSelectedSlotDate] = useState();
+  const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
@@ -98,10 +102,18 @@ function AvailabilityTimeSlots({
   }, [availabilities, selectedDate, selectedCriteria]);
 
   function handleSlotSelection(timeSlot) {
-    setTimeslotClicked(!timeslotClicked)
-    console.log('timeSlot', timeSlot);
-    setTimeslotClicked(!timeslotClicked)
-    console.log('timeSlot', timeSlot);
+    setTimeslotClicked(true)
+    console.log('timeSlot.activeFromDate', timeSlot.activeFromDate);
+    const data = moment(new Date(selectedDate)).format('L');
+    console.log('timeSlot.data', data);
+    const SlotDate= {
+      year: moment(data).year(),
+      month: moment(data).month()+1,
+      date: moment(data).date(),
+    }
+    setTimeSlot(timeSlot)
+    setSelectedSlotDate(SlotDate);
+    
     let modifiedSlots = [...selectedSlots];
     const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
       if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
@@ -241,7 +253,7 @@ function AvailabilityTimeSlots({
         />
       </FormGroup>}
 
-      {isRecurring && timeslotClicked && <RecurringAppointment />}
+      {isRecurring && timeslotClicked && <RecurringAppointment selectedDate={selectedDate} timesSlot={timesSlot}  selectedSlotDate={selectedSlotDate}/>}
     </>
   );
 }

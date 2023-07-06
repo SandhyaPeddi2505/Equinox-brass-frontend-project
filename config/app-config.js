@@ -14,7 +14,9 @@ module.exports = {
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
       /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
-    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
+    oneToThirtyOne: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
+    oneToNineNine: /^(?:[1-9]|[1-9][0-9])$/,
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -25,6 +27,42 @@ module.exports = {
     SATURDAY: "Saturday",
     SUNDAY: "Sunday"
   },
+  days: [
+   { value: "Monday",label:"Monday"},
+   { value: "Tuesday",label:"Tuesday"},
+   { value: "Wednesday",label:"Wednesday"},
+   { value: "Thursday",label:"Thursday"},
+   { value: "Friday",label:"Friday"},
+   { value: "Saturday",label:"Saturday"},
+   { value: "Sunday",label:"Sunday"}
+  ],
+  calenderInverval: [
+   { value: "day",label:"Day"},
+   { value: "week",label:"Week"},
+   { value: "month",label:"Month"},
+   { value: "year",label:"Year"}
+  ],
+  week: [
+   { value: "First",label:"First"},
+   { value: "Second",label:"Second"},
+   { value: "Third",label:"Third"},
+   { value: "Fourth",label:"Fourth"},
+   { value: "Last",label:"Last"},
+  ],
+  month: [
+   { value: "1",label:"January"},
+   { value: "2",label:"February"},
+   { value: "3",label:"March"},
+   { value: "4",label:"April"},
+   { value: "5",label:"May"},
+   { value: "6",label:"June"},
+   { value: "7",label:"July"},
+   { value: "8",label:"August"},
+   { value: "9",label:"September"},
+   { value: "10",label:"October"},
+   { value: "11",label:"November"},
+   { value: "12",label:"December"},
+  ],
   errorMessage: {
     Required: "This field is required",
     validText: "Please enter valid text",
