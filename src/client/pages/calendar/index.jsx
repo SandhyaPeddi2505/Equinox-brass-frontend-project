@@ -26,6 +26,8 @@ import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
 import Backdrop from "@components/loader";
+import AppointmentCancelDialog from "./components/dialog/appointmentSuccessDialog";
+import AppointmentSuccessDialog from "./components/dialog/appointmentCancelDialog";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -251,6 +253,8 @@ const CalenderView = () => {
   };
 
   const [selectedEvent, setSelectedEvent] = useState({});
+  const [appointmentCancel, setAppointmentCancel] = useState(false);
+  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
     setIsPopOver(e.target);
@@ -269,6 +273,8 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
+      <AppointmentCancelDialog open={appointmentCancel} onClose={() => setAppointmentCancel(false)} />
+      {/* <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} /> */}
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -288,6 +294,10 @@ const CalenderView = () => {
             aria-haspopup="true"
             aria-expanded=""
             sx={CommonStyleConstants().filterButton}
+            onClick={() => {
+              setAppointmentCancel(true);
+              setAppointmentSuccess(true);
+            }}
           >
             <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
             <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />

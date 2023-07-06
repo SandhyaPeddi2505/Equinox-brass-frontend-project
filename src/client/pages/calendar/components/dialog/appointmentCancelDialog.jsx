@@ -3,7 +3,7 @@ import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mu
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import moment from "moment";
@@ -41,15 +41,16 @@ const AppointmentCancelDialog = ({ open, onClose, data }) => {
 
               <Box sx={AppointmentStyles().appointmentDataBox}>
                 <Typography sx={AppointmentStyles().appointmentClientName}>
-                  {data.clientFirstName} {data.clientLastName}
+                  Lorem, ipsum dolor sit amet consectetur
                 </Typography>
                 <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {moment(data.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-                  {moment(data.startTime).format(TIME_FORMAT.TIME)} - {moment(data.endTime).format(TIME_FORMAT.TIME)}
+                  Lorem, ipsum dolor sit amet consectetur
                 </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>{data.eventTypeName}</Typography>
                 <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {locales[language].PRACTITIONERS} : {data.practitionerFirstName} {data.practitionerLastName}
+                  Lorem, ipsum dolor sit amet consectetur
+                </Typography>
+                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                  Lorem, ipsum dolor sit amet consectetur
                 </Typography>
               </Box>
               <Button autoFocus onClick={onClose} sx={AppointmentStyles().appointmentDoneBtn}>
