@@ -85,6 +85,9 @@ const SelectServices = ({
         prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
       );
     } else {
+      if (service.services) {
+        delete service.services;
+      }
       setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
     }
   };
