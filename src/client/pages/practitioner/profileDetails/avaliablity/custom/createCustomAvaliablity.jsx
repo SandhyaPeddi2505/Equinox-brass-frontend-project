@@ -120,7 +120,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
     <>
       <Grid container spacing={2}>
         <Grid item xl={6} lg={6} md={6}>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit(onSubmit)} style={{ marginRight: "18px" }}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].SELECT_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
               <Controller
@@ -147,7 +147,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={styleData.datepickerStyle}
+                      sx={styleData.datepickerStyle2}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -163,7 +163,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                 name={"isDayOff"}
                 control={control}
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <>
+                  <Box sx={styleData.switchLabel}>
                     Day off
                     <Switch
                       label={locales[language].DAY_OFF}
@@ -173,7 +173,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                         setDayOff(!isDayOff);
                       }}
                     />
-                  </>
+                  </Box>
                 )}
               />
             </Paper>
@@ -253,8 +253,14 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
               </>
             )}
             {((isStartTimeSet && isEndTimeSet) || isDayOff) && (
-              <Box sx={styleData.availabilityStyles}>
-                <TextFieldInput type={"text"} id={"note"} label={locales[language].NOTES} control={control} />
+              <Box>
+                <TextFieldInput
+                  type={"text"}
+                  id={"note"}
+                  label={locales[language].NOTES}
+                  control={control}
+                  sx={{ ".MuiInputBase-root": { width: "96% !important" } }}
+                />
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>
