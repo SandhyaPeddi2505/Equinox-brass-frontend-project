@@ -105,7 +105,7 @@ const Appointment = () => {
       {isOpenSuccessPopup && (
         <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
       )}
-      {isAppointmentOpen && (
+      {isAppointmentOpen ? (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
           onClose={handleDialogOpen}
@@ -113,8 +113,9 @@ const Appointment = () => {
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
         />
+      ) : (
+        <CalendarView />
       )}
-      <CalendarView />
     </>
   );
 };
