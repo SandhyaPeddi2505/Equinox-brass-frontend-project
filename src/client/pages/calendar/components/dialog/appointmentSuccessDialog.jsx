@@ -20,7 +20,7 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
         open={open}
         onClose={onClose}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
         PaperProps={AppointmentStyles().dialogBoxPaperProps}
       >
         <DialogContent sx={AppointmentStyles().appointmentDialogContent}>
@@ -33,28 +33,17 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
 
               <Box sx={AppointmentStyles().appointmentTypographyWrapper}>
                 <img src={successDialogIcon} height="150" />
-                <Typography sx={AppointmentStyles().appointmentDoneTypography}>{locales[language].DONE}!</Typography>
+                <Typography sx={AppointmentStyles().appointmentDoneTypography}>Success</Typography>
                 <Typography sx={AppointmentStyles().appointmentContentTypography}>
-                  {locales[language].CONFIRM_APPOINTMENT}
+                  Your appointment has been cancelled
+                </Typography>
+                <Typography sx={AppointmentStyles().appointmentClientName}>
+                  We will promptly initiate the refund process for your payment. You can expect refund within 3 to 4 working days.
                 </Typography>
               </Box>
 
-              <Box sx={AppointmentStyles().appointmentDataBox}>
-                <Typography sx={AppointmentStyles().appointmentClientName}>
-                  Lorem, ipsum dolor sit amet consectetur
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  Lorem, ipsum dolor sit amet consectetur
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  Lorem, ipsum dolor sit amet consectetur
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  Lorem, ipsum dolor sit amet consectetur
-                </Typography>
-              </Box>
               <Button autoFocus onClick={onClose} sx={AppointmentStyles().appointmentDoneBtn}>
-                {locales[language].DONE}
+              Okay
               </Button>
             </Box>
           </Box>
