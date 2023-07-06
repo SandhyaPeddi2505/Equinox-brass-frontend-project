@@ -392,5 +392,6 @@
   "RECURRING_EVENT_DETAILS": "Recurring Event details ",
   "OCCURS_EVERY": "Occurs every",
   "SELECT_ADD_ONS": "Select Add-Ons",
-  "OPTIONAL": "(optional)"
+  "OPTIONAL": "(optional)",
+  "NO_ADDONS_FOUND": "No add-ons found"
 }

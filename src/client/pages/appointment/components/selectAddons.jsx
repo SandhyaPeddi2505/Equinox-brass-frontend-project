@@ -1,45 +1,44 @@
-import { Box, Checkbox, Divider, FormControlLabel, Grid, Typography } from "@mui/material";
+import { Box, Checkbox, CircularProgress, Divider, FormControlLabel, Grid, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import SearchInput from "@pages/appointment/components/searchInput";
 import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
+import { showSnackBar } from "@redux/slices/global";
 
-function SelectAddons({ serviceIdsList }) {
+function SelectAddons({ selectedServicesList }) {
   const [searchParam, setSearchParam] = useState("");
+  const [addonsByServices, setAddonsByServices] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const dispatch = useDispatch();
+  console.log({ selectedServicesList });
+  useEffect(() => {
+    const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.serviceId) : [];
+    setIsLoading(true);
+    dispatch(fetchAddonsByServices(serviceIdsList))
+      .unwrap()
+      .then((resp) => {
+        if (resp?.data?.length) {
+          setAddonsByServices(resp?.data);
+        }
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
 
-  const addonsByServices = [
-    {
-      serviceName: "Keratin treatment",
-      serviceId: 326,
-      addons: [
-        {
-          id: 304,
-          name: "Eye brow shaping",
-          rate: 120
-        }
-      ]
-    },
-    {
-      serviceName: "Hair Spa",
-      serviceId: 327,
-      addons: [
-        {
-          id: 304,
-          name: "Foot massage",
-          rate: 120
-        },
-        {
-          id: 304,
-          name: "Salt scrub",
-          rate: 120
-        }
-      ]
-    }
-  ];
   const handleSearch = (value) => {
     setSearchParam(value.toLowerCase());
   };
@@ -66,32 +65,33 @@ function SelectAddons({ serviceIdsList }) {
       <Grid container sx={{ marginTop: "40px" }}>
         <Grid item lg={7} md={7}>
           <Grid container>
-            {addonsByServices?.length
+            {isLoading && <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />}
+            {!isLoading && addonsByServices?.length
               ? addonsByServices.map((service) => {
-                  return (
-                    <Grid item lg={6} md={6}>
-                      <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
-                        {service.serviceName}{" "}
-                      </Typography>
+                  if (service.addons?.length) {
+                    return (
+                      <Grid item lg={6} md={6}>
+                        <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
+                          {service.serviceName}{" "}
+                        </Typography>
 
-                      {service.addons?.length
-                        ? service.addons.map((item) => {
-                            if (item.name.toLowerCase().includes(searchParam)) {
-                              return (
-                                <FormControlLabel
-                                  key={item.id}
-                                  sx={AppointmentStyles().anyPractitioner}
-                                  control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-                                  label={item.name}
-                                />
-                              );
-                            }
-                          })
-                        : ""}
-                    </Grid>
-                  );
+                        {service.addons.map((item) => {
+                          if (item.name.toLowerCase().includes(searchParam)) {
+                            return (
+                              <FormControlLabel
+                                key={item.id}
+                                sx={AppointmentStyles().anyPractitioner}
+                                control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                                label={item.name}
+                              />
+                            );
+                          }
+                        })}
+                      </Grid>
+                    );
+                  }
                 })
-              : ""}
+              : locales[language].NO_ADDONS_FOUND}
           </Grid>
         </Grid>
         <Divider orientation="vertical" flexItem></Divider>

@@ -60,5 +60,7 @@ export const getPractitionersAvailabilities = createAsyncThunk("practitionerTime
 export const createAppointment = createAsyncThunk("createAppointment", (data) => {
   return apiCall({ url: APPOINTMENTS.createAppointment(), method: "POST", data }).then((response) => response);
 });
-
+export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
+  return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
+});
 export default appointmentSlice.reducer;
