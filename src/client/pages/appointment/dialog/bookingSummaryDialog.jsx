@@ -1,4 +1,15 @@
-import { Box, Button, Dialog, DialogContent, Grid, InputAdornment, Paper, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Dialog,
+  DialogContent,
+  Grid,
+  InputAdornment,
+  Paper,
+  TextField,
+  Typography
+} from "@mui/material";
 import { Close } from "@mui/icons-material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -14,6 +25,7 @@ import SuccessPopUp from "./successPopup";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
+import { showSnackBar } from "@redux/slices/global";
 
 const BookingSummaryDialog = ({
   open,
@@ -27,6 +39,7 @@ const BookingSummaryDialog = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [gratuity, setGratuity] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [tax, setTax] = useState(0);
   const [recurringCharges, setRecurringCharges] = useState(0);
@@ -72,12 +85,14 @@ const BookingSummaryDialog = ({
               practitioner: {
                 id: service.selectedPractitioner?.id,
                 name: service.selectedPractitioner?.name,
-                timeSlots: {
-                  start: service.timeSlots?.start,
-                  end: service.timeSlots?.end,
-                  isRecurring: service.timeSlots?.isRecurring,
-                  recurring: null
-                }
+                timeSlots: [
+                  {
+                    start: service.timeSlots?.start,
+                    end: service.timeSlots?.end,
+                    isRecurring: service.timeSlots?.isRecurring,
+                    recurring: null
+                  }
+                ]
               }
             };
           })
@@ -98,11 +113,23 @@ const BookingSummaryDialog = ({
     modifiedBy: createdBy
   };
   const handleSubmit = () => {
+    setIsLoading(true);
     dispatch(createAppointment(appointmentPayload))
       .unwrap()
       .then((resp) => {
+        setIsLoading(false);
         setSuccessData(resp);
         setIsOpenSuccessPopup(true);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
       });
   };
 
@@ -181,6 +208,7 @@ const BookingSummaryDialog = ({
                     <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                       {" "}
                       {locales[language].CREATE_APPOINTMENT}
+                      {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
                     </Button>
                   )}
                 </Box>
