@@ -8,6 +8,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
 import CalendarView from "../calendar/index.jsx";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 
 const NewAppointmentDialog = lazy(() => import("./dialog/newAppointmentDialog"));
 
@@ -18,6 +19,8 @@ const Appointment = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
 
   /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
@@ -93,14 +96,22 @@ const Appointment = () => {
         );
       });
   }, []);
-
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setAppointmentOpen(false);
+  };
   return (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+      )}
       {isAppointmentOpen && (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
           onClose={handleDialogOpen}
           defaultServiceGroup={selectedService}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
         />
       )}
       <CalendarView />

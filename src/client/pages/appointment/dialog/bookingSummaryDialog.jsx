@@ -21,7 +21,6 @@ import { getServicesTotalAmount } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
-import SuccessPopUp from "./successPopup";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
@@ -33,7 +32,9 @@ const BookingSummaryDialog = ({
   bookingSummaryData,
   handleServiceAddMore,
   handleRemoveService,
-  serviceSelection
+  serviceSelection,
+  setSuccessData,
+  handleAppointmentSuccess
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -44,8 +45,6 @@ const BookingSummaryDialog = ({
   const [tax, setTax] = useState(0);
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
-  const [successData, setSuccessData] = useState({});
-  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const gratuityPercentages = [15, 18, 20];
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
@@ -119,7 +118,7 @@ const BookingSummaryDialog = ({
       .then((resp) => {
         setIsLoading(false);
         setSuccessData(resp);
-        setIsOpenSuccessPopup(true);
+        handleAppointmentSuccess(true);
       })
       .catch((err) => {
         setIsLoading(false);
@@ -135,7 +134,6 @@ const BookingSummaryDialog = ({
 
   return (
     <>
-      <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
       <Dialog
         disableEscapeKeyDown
         open={open}

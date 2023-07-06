@@ -15,7 +15,14 @@ import { useSelector } from "react-redux";
 import BookingSummaryDialog from "./bookingSummaryDialog";
 import { USER_APPROACH } from "@config/app-config";
 
-const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
+const NewAppointmentDialog = ({
+  isOpen,
+  onClose,
+  handleClose,
+  defaultServiceGroup,
+  handleAppointmentSuccess,
+  setSuccessData
+}) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -281,6 +288,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           handleServiceAddMore={handleServiceAddMore}
           handleRemoveService={handleRemoveService}
           serviceSelection={serviceSelection}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={setSuccessData}
         />
       ) : (
         <Dialog
