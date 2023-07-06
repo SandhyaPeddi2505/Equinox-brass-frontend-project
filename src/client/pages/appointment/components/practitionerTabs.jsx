@@ -39,13 +39,15 @@ function PractitionerGroupTabs({
   practitionerDetails,
   setPractitionerDetails,
   selectedCriteria,
-  getGroupData
+  getGroupData,
+  anyPractitioner,
+  setAnyPractitioner,
+  selectedPractitionerId,
+  setSelectedPractitionerId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedServiceData, setSelectedServiceData] = useState(null);
-  const [anyPractitioner, setAnyPractitioner] = useState([]);
-  const [selectedPractitionerId, setSelectedPractitionerId] = useState(null);
 
   useEffect(() => {
     if (selectedGroupId && serviceGroups.length !== 0) {
