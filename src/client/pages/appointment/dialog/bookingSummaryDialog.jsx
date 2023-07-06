@@ -5,9 +5,8 @@ import {
   Dialog,
   DialogContent,
   Grid,
-  InputAdornment,
   Paper,
-  TextField,
+  TextareaAutosize,
   Typography
 } from "@mui/material";
 import { Close } from "@mui/icons-material";
@@ -21,7 +20,6 @@ import { getServicesTotalAmount } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
-import SuccessPopUp from "./successPopup";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
@@ -33,7 +31,9 @@ const BookingSummaryDialog = ({
   bookingSummaryData,
   handleServiceAddMore,
   handleRemoveService,
-  serviceSelection
+  serviceSelection,
+  setSuccessData,
+  handleAppointmentSuccess
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -42,10 +42,9 @@ const BookingSummaryDialog = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [tax, setTax] = useState(0);
+  const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
-  const [successData, setSuccessData] = useState({});
-  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const gratuityPercentages = [15, 18, 20];
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
@@ -74,17 +73,19 @@ const BookingSummaryDialog = ({
       email: customerDetails.email,
       phone: customerDetails.phone,
       customerId: customerDetails.clientId || 0,
+      isGuest: !Boolean(customerDetails.clientId),
       createdBy: createdBy,
       serviceDetails: services?.length
         ? services.map((service) => {
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
-              serviceId: service.isPackage ? service.eventTypeId : service.serviceId,
-              serviceName: service.serviceName,
+              id: service.isPackage ? service.eventTypeId : service.serviceId,
+              name: service.serviceName,
               rate: service.basePrice,
               practitioner: {
                 id: service.selectedPractitioner?.id,
                 name: service.selectedPractitioner?.name,
+                trainerPref: service.trainerPref,
                 timeSlots: [
                   {
                     start: service.timeSlots?.start,
@@ -108,7 +109,7 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes: "",
+    notes: notes,
     createdBy: createdBy,
     modifiedBy: createdBy
   };
@@ -119,7 +120,7 @@ const BookingSummaryDialog = ({
       .then((resp) => {
         setIsLoading(false);
         setSuccessData(resp);
-        setIsOpenSuccessPopup(true);
+        handleAppointmentSuccess(true);
       })
       .catch((err) => {
         setIsLoading(false);
@@ -135,7 +136,6 @@ const BookingSummaryDialog = ({
 
   return (
     <>
-      <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
       <Dialog
         disableEscapeKeyDown
         open={open}
@@ -187,9 +187,13 @@ const BookingSummaryDialog = ({
                           <img src={NotesIcon} />
                           <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
                         </Box>
-                        <Typography sx={AppointmentStyles().notesDescription}>
-                          Customer has a sensitive skin.
-                        </Typography>
+                        <TextareaAutosize
+                          fullWidth
+                          minRows={3}
+                          placeholder={locales[language].NOTES_ENTER}
+                          style={AppointmentStyles().notesDescription}
+                          onChange={(e) => setNotes(e.target.value)}
+                        />
                       </Box>
                     </Paper>
                   </Grid>
