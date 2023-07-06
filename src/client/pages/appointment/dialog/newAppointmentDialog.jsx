@@ -4,16 +4,17 @@ import { Dialog, IconButton } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
-import SelectPractitioner from "../components/selectPractitioner";
-import SelectServices from "../components/selectServices";
-import Stepper from "../stepper";
-import dialogStyle from "../AppointmentStyleConstants";
+import SelectPractitioner from "@pages/appointment/components/selectPractitioner";
+import SelectServices from "@pages/appointment/components/selectServices";
+import Stepper from "@pages/appointment/stepper";
+import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import BookingSummaryDialog from "./bookingSummaryDialog";
+import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH } from "@config/app-config";
+import SelectAddons from "@pages/appointment/components/selectAddons";
 
 const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
   const formRef = useRef();
@@ -185,6 +186,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     },
     {
       stepCount: 3,
+
+      caption: locales[language].SELECT_ADD_ONS,
+      renderComponent: <SelectAddons />
+    },
+    {
+      stepCount: 4,
       caption: locales[language].SELECT_PRACTITIONER,
       renderComponent: (
         <SelectPractitioner
@@ -207,7 +214,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
       )
     },
     {
-      stepCount: 4,
+      stepCount: 5,
       caption: locales[language].SELECT_DATE_TIME,
       renderComponent: (
         <SelectDateTime
@@ -262,7 +269,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
         return selectedStates?.location?.id;
       case 2:
         return serviceSelectionGrouped?.length;
-      case 4:
+      case 5:
         return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
       default:
         return true;

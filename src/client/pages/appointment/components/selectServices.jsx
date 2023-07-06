@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Divider, Grid, InputAdornment, TextField, Typography } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
+import { Box, Button, Divider, Grid, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
@@ -11,6 +10,7 @@ import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
 
 const SelectServices = ({
   clientId,
@@ -171,20 +171,10 @@ const SelectServices = ({
           locales[language].TO_CONTINUE
         )}
       </Typography>
-      <TextField
-        size="small"
-        fullWidth
+      <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
-        sx={{ justifyContent: "end", width: "32%" }}
         label={locales[language].SEARCH}
         onChange={(e) => handleSearch(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
       />
       <Button
         sx={
