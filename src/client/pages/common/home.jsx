@@ -14,11 +14,11 @@ import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
-import { closeSnackBar } from "@redux/slices/global";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
 
@@ -67,6 +67,8 @@ const Home = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
 
   /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
@@ -168,13 +170,22 @@ const Home = () => {
         );
       });
   }, []);
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setAppointmentOpen(false);
+  };
   return (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+      )}
       {isAppointmentOpen && (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
           onClose={handleDialogOpen}
           defaultServiceGroup={selectedService}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
         />
       )}
       <Grid container spacing={4}>

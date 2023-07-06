@@ -262,9 +262,15 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
-    fontWeight: "400",
-    fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey
+    color: (theme) => theme.palette.secondary.grey,
+    width: "100%",
+    border: "none",
+    "& .MuiOutlinedInput-notchedOutline": {
+      border: "none"
+    },
+    "& .MuiInputBase-input": {
+      border: "none"
+    }
   };
   const summaryBackButton = {
     borderColor: (theme) => theme.palette.button.main,
