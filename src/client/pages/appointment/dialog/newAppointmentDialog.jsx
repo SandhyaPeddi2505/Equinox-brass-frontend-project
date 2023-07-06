@@ -15,7 +15,14 @@ import { useSelector } from "react-redux";
 import BookingSummaryDialog from "./bookingSummaryDialog";
 import { USER_APPROACH } from "@config/app-config";
 
-const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGroup }) => {
+const NewAppointmentDialog = ({
+  isOpen,
+  onClose,
+  handleClose,
+  defaultServiceGroup,
+  handleAppointmentSuccess,
+  setSuccessData
+}) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -273,6 +280,8 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
     switch (step) {
       case 0:
         return isShowAddAppointmentLine;
+      case 1:
+        return selectedStates?.location?.id;
       case 2:
         return serviceSelectionGrouped?.length;
       case 4:
@@ -292,12 +301,12 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
           fullWidth
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
-          allTabsPayload={allTabsPayload}
           bookingSummaryData={bookingSummaryData}
           handleServiceAddMore={handleServiceAddMore}
-          serviceSelection={serviceSelection}
           handleRemoveService={handleRemoveService}
-          serviceSelectionGrouped={serviceSelectionGrouped}
+          serviceSelection={serviceSelection}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={setSuccessData}
         />
       ) : (
         <Dialog
@@ -320,7 +329,7 @@ const NewAppointmentDialog = ({ isOpen, onClose, handleClose, defaultServiceGrou
               handleStepOneBackButton={handleStepOneBackButton}
               isShowNextButton={isShowNextButton(currentStep)}
               currentStepInParent={currentStep}
-              submitButtonText={locales[language].CREATE_APPOINTMENT}
+              submitButtonText={locales[language].BOOKING_SUMMARY}
             />
           </form>
         </Dialog>
