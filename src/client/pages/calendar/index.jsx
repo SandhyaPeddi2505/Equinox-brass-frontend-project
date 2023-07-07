@@ -34,7 +34,6 @@ const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
   const currentRoute = window.location.pathname;
-  console.log(currentRoute);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
@@ -342,7 +341,7 @@ const CalenderView = () => {
           <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
         </Box>
         <Box sx={CalendarStyles().filterContainer}>
-          {currentRoute === "/trainer-calendar" && (
+          {currentRoute === "/trainer-appointment" && (
             <Button
               id="basic-button"
               size="medium"
@@ -356,7 +355,7 @@ const CalenderView = () => {
             </Button>
           )}
           <Box sx={CalendarStyles().filterContainer}>
-            {currentRoute !== "/trainer-calendar" && (
+            {currentRoute !== "/trainer-appointment" && (
               <>
                 <Button
                   id="basic-button"
@@ -427,7 +426,7 @@ const CalenderView = () => {
               </MenuItem>
             </Menu>
           </Box>
-          {currentRoute === "/trainer-calendar" && (
+          {currentRoute === "/trainer-appointment" && (
             <Select
               sx={CommonStyleConstants().filterButton}
               disabled={!showMyCalendar}

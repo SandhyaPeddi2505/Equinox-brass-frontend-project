@@ -95,4 +95,4 @@ export const tmpClientPref = "/tmpClientPref";
 export const tmpProfile = "/tmpProfile";
 
 //staff Calendar
-export const staffCalendar = "/trainer-calendar"
+export const staffCalendar = "/trainer-appointment";
