@@ -132,7 +132,11 @@ const PractitionerEdit = () => {
     } else {
       return (
         <>
-          <Box display="flex" sx={{ justifyContent: "end" }}>
+          <Box display="flex" sx={{ justifyContent: "space-between" }}>
+            <Typography sx={{ color: "#737485", fontSize: "12px", fontWeight: "500", marginTop: "12px" }}>
+              {" "}
+              Add a customer availability to override on standard avaliability{" "}
+            </Typography>
             <Button
               sx={{
                 textTransform: "capitalize",
