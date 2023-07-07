@@ -5,13 +5,11 @@ import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
-import { useTheme } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
-import FormLabel from "@mui/material/FormLabel";
 import Alert from "@mui/material/Alert";
 
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
@@ -22,27 +20,23 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
   const [appointmentDetails, setAppointmentDetails] = useState([]);
   // handling penalty
   const targetDate = appointmentDetails?.serviceDetails?.date_and_time; // date props
-  const [isCrossed, setIsCrossed] = useState(isDateCrossed(targetDate));
 
   const { language } = globalReducer;
-  const theme = useTheme();
   const { control, handleSubmit } = useForm();
 
-  function isDateCrossed(dateString) {
+  const isWithin24Hours = (dateString) => {
     const currentDate = new Date();
-    const appointmentDate = new Date(dateString);
-    return currentDate > appointmentDate;
-  }
+    const targetDate = new Date(dateString);
+    // Calculate the difference in milliseconds between the current date and the target date
+    const differenceInMilliseconds = currentDate - targetDate;
+    // Calculate the number of milliseconds in 24 hours
+    const millisecondsIn24Hours = 24 * 60 * 60 * 1000;
+    // Check if the difference is less than 24 hours
+    const isWithin24Hours = differenceInMilliseconds >= 0 && differenceInMilliseconds < millisecondsIn24Hours;
+    return isWithin24Hours;
+  };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsCrossed(isDateCrossed(targetDate));
-    }, 1000); // Update every second
-
-    return () => {
-      clearInterval(interval);
-    };
-  }, [targetDate]);
+  const isDateCrossed = isWithin24Hours(targetDate);
 
   const onSubmit = (data) => {
     console.log(data);
