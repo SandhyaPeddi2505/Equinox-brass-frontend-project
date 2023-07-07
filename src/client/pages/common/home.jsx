@@ -14,14 +14,15 @@ import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
-import { closeSnackBar } from "@redux/slices/global";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
-
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
+import { getCachedUser } from "@config/msal-auth";
+import { encryptJSONArrayToBase64 } from "@utils/common.js";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
@@ -67,7 +68,7 @@ const Home = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
-
+  
   /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
   const [anchorEl, setAnchorEl] = useState(null);
@@ -163,6 +164,91 @@ const Home = () => {
           closeSnackBar({
             open: true,
             message: err,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+
+  // get Roles 
+  useEffect(() => {
+    console.log(getCachedUser().username?.toLowerCase());
+    const username = getCachedUser().username?.toLowerCase();
+    console.log(username)
+    setLoading(true);
+    dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        const locations = [
+          {
+            "locationId": 7,
+            "locationName": "Armonk",
+            "isDefault": true,
+            "roles": [
+              {
+                "roleId": 42,
+                "roleName": "admin",
+                "roleDescription": "admin",
+                "accessDetails": [
+                  {
+                    "accessId": 1,
+                    "accessName": "Administration.LocationManagement",
+                    "accessDescription": "Administration.LocationManagement",
+                    "applicationId": 1,
+                    "active": true
+                  },
+                  {
+                    "accessId": 2,
+                    "accessName": "Administration.StaffManagement",
+                    "accessDescription": "Administration.StaffManagement",
+                    "applicationId": 1,
+                    "active": true
+                  },
+                  {
+                    "accessId": 4,
+                    "accessName": "Administration.UserAccessManagement",
+                    "accessDescription": "Administration.UserAccessManagement",
+                    "applicationId": 1,
+                    "active": true
+                  }
+                ],
+                "applicationId": null
+              }
+            ]
+          },
+          {
+            "locationId": 1,
+            "locationName": "Dallas",
+            "isDefault": false,
+            "roles": [
+              {
+                "roleId": 43,
+                "roleName": "spa-manager",
+                "roleDescription": "manager",
+                "accessDetails": [
+                  {
+                    "accessId": 1,
+                    "accessName": "Administration.LocationManagement",
+                    "accessDescription": "Administration.LocationManagement",
+                    "applicationId": 1,
+                    "active": true
+                  }
+                ],
+                "applicationId": null
+              }
+            ]
+          }
+        ];
+       
+        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(locations));
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
             type: "error"
           })
         );

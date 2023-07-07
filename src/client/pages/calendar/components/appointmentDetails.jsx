@@ -156,9 +156,11 @@ const AppointmentDetails = (props) => {
         </Grid>
         <Grid item lg={4} md={4}>
           <PaymentDetails
+            customerDetails={customerData}
             serviceDetails={customerData?.serviceDetails}
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
+            selectedEvent={selectedEvent}
           />
           <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
             <Typography sx={CalendarStyles().paymentSummaryText}>PAYMENT SUMMARY</Typography>

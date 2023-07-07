@@ -106,6 +106,15 @@ const CalendarStyles = () => {
     fontWeight: "300"
   };
 
+  const updateDialog = {
+    ".MuiDialog-container": { ".MuiPaper-root": { padding: "12px 24px" } }
+  };
+
+  const fullWidth = { width: "100%" };
+  const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
+  const flexStart = { display: "flex", justifyContent: "start" };
+  const userProfileImg = { marginRight: "16px" };
+  const dialogTitleText = { color: "#84858F", fontSize: "14px", fontWeight: "600", textTransform: "capitalize" };
   const closeIcon = {
     fontSize: "14px",
     color: "#84858F"
@@ -1019,7 +1028,13 @@ const CalendarStyles = () => {
     gridAlignStart,
     gridAlignEnd,
     editIcon,
-    gratuityText
+    gratuityText,
+    updateDialog,
+    fullWidth,
+    flexSpaceBetween,
+    flexStart,
+    userProfileImg,
+    dialogTitleText
   };
 };
 

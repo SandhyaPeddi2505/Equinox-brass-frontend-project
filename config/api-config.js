@@ -164,6 +164,9 @@ export const USERS = {
   },
   deleteUser: (userId) => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
+  },
+  userRoles: (data) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/getRoles/${data}`;
   }
 };
 
@@ -436,3 +439,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
   }
 };
+
+export const User = {
+
+}

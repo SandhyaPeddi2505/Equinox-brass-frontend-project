@@ -20,50 +20,64 @@ import {
   FormControl
 } from "@mui/material";
 import { successMessage, DATE_CONFIG } from "@config/app-config";
-import { Controller, useForm } from "react-hook-form";
-import SelectDropdown from "../../../components/select-dropdown";
-import TextFieldInput from "@components/textField";
+import { useForm } from "react-hook-form";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import { locales } from "@translations";
-import WarningIcon from "@mui/icons-material/Warning";
 import { useDispatch, useSelector } from "react-redux";
-import ConfirmDialog from "@components/dialog/confirmDialog";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import CloseIcon from "@mui/icons-material/Close";
-
-export default function PaymentDetails({ servicePaymentDetails, serviceDetails }) {
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getCachedUser } from "@config/msal-auth";
+import { getFullName } from "@utils/appointment.js";
+export default function PaymentDetails({ servicePaymentDetails, serviceDetails, customerDetails, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isMarkPopUpOpen, setIsMarkUpOpen] = useState(false);
   const [isUpdateForm, setIsUpdateForm] = useState(false);
-  // const [isAdmin, setIsAdmin] = useState(false);
   const [isServicePaymentExpanded, setIsServicePaymentExpanded] = useState(false);
   const [updatedBy, setUpdatedBy] = useState("");
   const [invoiceId, setInvoiceId] = useState("");
-  const isAdmin = false;
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
+  const [isMarkAsPaid, setIsMarkAsPaid] = useState(false);
+  /* This is for temporary purpose, once we are good with the data then we are going to change */
 
+  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+ 
+  const isAdminTrue = (defaulLocation) => {
+    if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
+      return true;
+    } else return false;
+  };
+
+  const isAdmin = isAdminTrue(defaulLocation);
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
-
   const { handleSubmit, control, reset } = useForm();
   const handleClickClose = () => {
     setIsMarkUpOpen(false);
   };
 
+  const validateUpdateForm = () => {
+    if (updatedBy && invoiceId) return true;
+    else return false;
+  };
   const handleUpdateClose = () => {
+    setUpdatedBy("");
     setIsUpdateForm(false);
+    setInvoiceId("");
   };
 
   const handleYesButton = () => {
     setIsMarkUpOpen(false);
     setIsUpdateForm(true);
+    setUpdatedBy(isAdmin ? getCachedUser().username : updatedBy);
   };
 
   const onChageInvoice = (event) => {
@@ -83,25 +97,32 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
     return subTotal;
   };
 
+  const getUserName = () => {
+    return getCachedUser().username;
+  };
+
   const calculateGrandTotal = () => {
-    return calculateSubTotal() + servicePaymentDetails?.tax ? parseInt(servicePaymentDetails?.tax) : 0;
+    return calculateSubTotal() + (parseInt(servicePaymentDetails?.tax) ? parseInt(servicePaymentDetails?.tax) : 0);
   };
 
   const handleExpand = () => {
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
 
-  const options = ["Desk Staff", "Practner", "Others"]
+  const options = ["Desk Staff", "Practner", "Others"];
   const handleSave = () => {
     setLoading(true);
     if (invoiceId && updatedBy) {
       const payLoad = {
         updatedBy,
-        invoiceId
+        invoiceId,
+        customerId: selectedEvent?.customerId,
+        appointmentId: selectedEvent?.id
       };
       dispatch(updateMarkAsPaid(payLoad))
         .unwrap()
         .then((resp) => {
+          setIsMarkAsPaid(resp?.isMarkAsPaid);
           dispatch(
             showSnackBar({
               open: true,
@@ -123,7 +144,6 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
           setLoading(false);
           handleUpdateClose();
         });
-      console.log(payLoad);
     }
   };
 
@@ -182,17 +202,19 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
         </Box>
       </Dialog>
       {/* Update Form Dialog */}
-      <Dialog open={isUpdateForm} sx={{ ".MuiDialog-container": { ".MuiPaper-root": { padding: "12px 24px" } } }}>
-        <form style={{ width: "100%" }}>
+      <Dialog open={isUpdateForm} sx={CalendarStyles().updateDialog}>
+        <form style={CalendarStyles().fullWidth}>
           <Box>
             <br />
-            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-              <Box sx={{ display: "flex", justifyContent: "start" }}>
-                <img src={userProfileImg} style={{ marginRight: "16px" }} />
+            <Box sx={CalendarStyles().flexSpaceBetween}>
+              <Box sx={CalendarStyles().flexStart}>
+                <img src={userProfileImg} style={CalendarStyles().userProfileImg} />
                 <Box>
-                  <Typography sx={{ color: "#84858F", fontSize: "14px", fontWeight: "600" }}>Hannah Busing</Typography>
+                  <Typography sx={CalendarStyles().dialogTitleText}>
+                    {getFullName(customerDetails?.firstname, customerDetails?.lastname)}
+                  </Typography>
                   <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "600" }}>
-                    Grand Total - $ 176.00
+                    {locales[language].GRAND_TOTAL}- {`$${calculateGrandTotal()}`}
                   </Typography>
                 </Box>
               </Box>
@@ -209,7 +231,12 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             <br />
             {isAdmin ? (
               <Box>
-                <Typography variant="div"> {locales[language].UPDATED_BY} - John Doe </Typography>
+                <Typography variant="div">
+                  {" "}
+                  {locales[language].UPDATED_BY} - {getUserName()}{" "}
+                </Typography>
+                <br />
+                <br />
                 <FormControl>
                   <TextField
                     size="small"
@@ -224,10 +251,10 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             ) : (
               <Box>
                 <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">Updated By</InputLabel>
+                  <InputLabel id="demo-simple-select-label">{locales[language].UPDATED_BY}</InputLabel>
                   <Select
                     value={updatedBy}
-                    label="{Updated By}"
+                    label="{locales[language].UPDATED_BY}"
                     onChange={(e) => {
                       setUpdatedBy(e.target.value);
                     }}
@@ -276,6 +303,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
           </Button>
           <Button
             onClick={handleSave}
+            disabled={!validateUpdateForm}
             sx={{
               bgcolor: (theme) => theme.palette.button.main,
               color: (theme) => theme.palette.button.contrastText,
@@ -353,13 +381,13 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              <img src={EditIconBlue} style={CalendarStyles().editIcon} />
-              <img src={DeleteAction} style={CalendarStyles().editIcon} />
+              {isMarkAsPaid ? <img src={EditIconBlue} style={CalendarStyles().editIcon} /> : ""}
+              {isMarkAsPaid ? <img src={DeleteAction} style={CalendarStyles().editIcon} /> : ""}
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography
-                sx={CalendarStyles().paymentValue}
-              >{`(${servicePaymentDetails?.gratuity?.percentage}%) $${servicePaymentDetails?.gratuity?.value}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`(${servicePaymentDetails?.gratuity?.percentage}%) $${
+                servicePaymentDetails?.gratuity?.value ? servicePaymentDetails?.gratuity?.value : 0
+              }`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
