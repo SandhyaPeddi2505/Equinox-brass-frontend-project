@@ -4,6 +4,7 @@ import CalendarStyles from "../calendarStyleConstants";
 import {
   Box,
   Chip,
+  Dialog,
   Paper,
   Tab,
   Typography,
@@ -21,14 +22,15 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import SelectDropdown from "../../../components/select-dropdown";
 import TextFieldInput from "@components/textField";
-
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+import userProfileImg from "@assets/images/svg/user-mini-profile-pic.svg";
 import { locales } from "@translations";
 import WarningIcon from "@mui/icons-material/Warning";
 import { useSelector } from "react-redux";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
-
+import CloseIcon from "@mui/icons-material/Close";
 export default function PaymentDetails({ servicePaymentDetails, serviceDetails }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -60,12 +62,12 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
   const onChageInvoice = (event) => {
     console.log(event.target.value);
     setInvoiceId(event.target.value);
-  }
+  };
   const getAddOnsRate = () => {
     return serviceDetails?.addOns?.reduce((sum, x) => sum + parseInt(x?.rate), 0);
   };
   const calculateSubTotal = () => {
-    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0
+    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
     console.log(servicePaymentDetails?.extraDiscount);
     const subTotal =
       parseInt(serviceDetails?.rate) +
@@ -80,7 +82,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
   const handleExpand = () => {
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
-  const options = ["Desk Staff", "Practner", "Others"]
+  const options = ["Desk Staff", "Practner", "Others"];
   const handleSave = (data) => {
     if (invoiceId && updatedBy) {
       const payLoad = {
@@ -94,57 +96,80 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
   return (
     <>
       {/* Warning Confirm Dialog */}
-      <ConfirmDialog
+      <Dialog
         open={isMarkPopUpOpen}
         onClose={handleClickClose}
-        btnTxt={locales[language].YES}
-        btnCancelTxt={locales[language].NO}
-        showCancel={true}
-        buttonAlign="center"
-        onSave={handleYesButton}
-        sx={{
-          "& .MuiButtonBase-root-MuiIconButton-root": {
-            fontSize: "5px !important",
-            background: "white",
-            padding: "0px !important"
-          }
-        }}
+        sx={{ ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } }}
       >
+        <Box sx={{ textAlign: "end" }}>
+          <CloseIcon onClick={handleClickClose} sx={{ color: "rgba(132, 133, 143, 1)", cursor: "pointer" }}></CloseIcon>
+        </Box>
         <Box component="div" sx={CalendarStyles().confirmDialog}>
-          <Box component="div" sx={CalendarStyles().warningIconContainer}>
-            <WarningIcon sx={CalendarStyles().warningIcon} />
-          </Box>
-          <Box component="div" sx={CalendarStyles().warningIconContainer}>
+          <img src={warningIcon} />
+          <Box component="div" sx={CalendarStyles().warningTitle}>
             {locales[language].ARE_YOU_SURE}
           </Box>
           <Box component="div" sx={CalendarStyles().warningText}>
             {locales[language].PAID_CONFIRM_TEXT}
           </Box>
         </Box>
-
-      </ConfirmDialog>
+        <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+          <Button
+            onClick={handleClickClose}
+            sx={{
+              borderColor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.main,
+              border: 1,
+              bordercolor: (theme) => theme.palette.button.main,
+              padding: "8px 28px",
+              textTransform: "capitalize",
+              mr: 2,
+              width: "136px",
+              "&:hover": { backgroundColor: "transparent" }
+            }}
+          >
+            {locales[language].NO}
+          </Button>
+          <Button
+            onClick={handleYesButton}
+            sx={{
+              bgcolor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.contrastText,
+              padding: "8px 28px",
+              textTransform: "capitalize",
+              width: "136px",
+              "&:hover": {
+                bgcolor: (theme) => theme.palette.button.main
+              }
+            }}
+          >
+            {locales[language].YES}
+          </Button>
+        </Box>
+      </Dialog>
       {/* Update Form Dialog */}
-      <ConfirmDialog
-        open={isUpdateForm}
-        onClose={handleUpdateClose}
-        btnTxt={locales[language].YES}
-        btnCancelTxt={locales[language].NO}
-        showCancel={true}
-        buttonAlign="center"
-        onSave={handleSave}
-        sx={{
-          "& .MuiButtonBase-root-MuiIconButton-root": {
-            fontSize: "5px !important",
-            background: "white",
-            padding: "0px !important"
-          }
-        }}
-      >
-        <form>
+      <Dialog open={isUpdateForm} sx={{ ".MuiDialog-container": { ".MuiPaper-root": { padding: "12px 24px" } } }}>
+        <form style={{ width: "100%" }}>
           <Box>
             <br />
-            <br />
-            <Typography variant="div">
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box sx={{ display: "flex", justifyContent: "start" }}>
+                <img src={userProfileImg} style={{ marginRight: "16px" }} />
+                <Box>
+                  <Typography sx={{ color: "#84858F", fontSize: "14px", fontWeight: "600" }}>Hannah Busing</Typography>
+                  <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "600" }}>
+                    Grand Total - $ 176.00
+                  </Typography>
+                </Box>
+              </Box>
+              <CloseIcon
+                onClick={handleUpdateClose}
+                sx={{ color: "rgba(132, 133, 143, 1)", cursor: "pointer" }}
+              ></CloseIcon>
+            </Box>
+
+            <Divider sx={{ marginBottom: "24px", marginTop: "24px" }} />
+            <Typography sx={{ color: "#84858F", fontSize: "12px", fontWeight: "600" }}>
               {locales[language].DATE_TIME} - {serviceDetails?.date_and_time}
             </Typography>
             <br />
@@ -184,11 +209,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
                     })}
                   </Select>
                 </FormControl>
-                <FormControl>
+                <FormControl fullWidth sx={{ marginTop: "24px" }}>
                   <TextField
                     size="small"
                     placeholder={locales[language].INVOICE_ID}
-                    sx={{ justifyContent: "end", width: "100%" }}
+                    sx={{ width: "100%", height: "44px" }}
                     label={locales[language].INVOICE_ID}
                     onChange={onChageInvoice}
                     required="true"
@@ -198,31 +223,64 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             )}
           </Box>
         </form>
-      </ConfirmDialog>
+        <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+          <Button
+            onClick={handleUpdateClose}
+            sx={{
+              borderColor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.main,
+              border: 1,
+              bordercolor: (theme) => theme.palette.button.main,
+              padding: "8px 28px",
+              textTransform: "capitalize",
+              mr: 2,
+              width: "136px",
+              "&:hover": { backgroundColor: "transparent" }
+            }}
+          >
+            {locales[language].NO}
+          </Button>
+          <Button
+            onClick={handleSave}
+            sx={{
+              bgcolor: (theme) => theme.palette.button.main,
+              color: (theme) => theme.palette.button.contrastText,
+              padding: "8px 28px",
+              textTransform: "capitalize",
+              width: "136px",
+              "&:hover": {
+                bgcolor: (theme) => theme.palette.button.main
+              }
+            }}
+          >
+            {locales[language].YES}
+          </Button>
+        </Box>
+      </Dialog>
 
-      <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
-        <Grid container spacing={2}>
-          <Grid item lg={7}>
-            <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
-          </Grid>
-          <Grid item lg={5}>
-            <ExpandMoreIcon onClick={handleExpand} />
-          </Grid>
-        </Grid>
-        <Grid container spacing={2}>
-          <Grid item lg={7}>
-            <Typography sx={CalendarStyles().collapseTableBody}>
-              {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
-            </Typography>
-          </Grid>
-          <Grid item lg={5}>
-            <Button onClick={handleMarkAsDone} sx={CalendarStyles().markAsPaidButton}>
-              {locales[language].MARK_AS_PAID}
-            </Button>
-          </Grid>
-        </Grid>
-        <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+      <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
+        <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+          <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
+          <ExpandMoreIcon
+            onClick={handleExpand}
+            style={{
+              cursor: "pointer",
+              transform: isServicePaymentExpanded ? "rotate(-180deg)" : "rotate(0)",
+              transition: "0.2s"
+            }}
+          />
+        </Box>
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography sx={CalendarStyles().collapseTableBody}>
+            {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
+          </Typography>
+          <Button onClick={handleMarkAsDone} sx={CalendarStyles().markAsPaidButton}>
+            {locales[language].MARK_AS_PAID}
+          </Button>
+        </Box>
+
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
+          <Divider sx={{ mt: 2, mb: 2 }}></Divider>
           <Grid container spacing={2}>
             <Grid item lg={6} md={6} sx={{ pl: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
@@ -230,7 +288,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
               </Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().tableBody}>{`$${serviceDetails?.rate}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`$${serviceDetails?.rate}`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignStart}>
               <Typography sx={CalendarStyles().collapseTableBody}>
@@ -255,7 +313,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
               </Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().tableBody}>
+              <Typography sx={CalendarStyles().paymentValue}>
                 {`$${servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0}`}
               </Typography>
             </Grid>
@@ -266,20 +324,20 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography
-                sx={CalendarStyles().tableBody}
+                sx={CalendarStyles().paymentValue}
               >{`(${servicePaymentDetails?.gratuity?.percentage}%) $${servicePaymentDetails?.gratuity?.value}`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().tableBody}>{`$${calculateSubTotal()}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`$${calculateSubTotal()}`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().tableBody}>{`$${servicePaymentDetails?.tax}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`$${servicePaymentDetails?.tax}`}</Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
               <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
@@ -292,7 +350,6 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
             </Grid>
           </Grid>
         </Collapse>
-
       </Paper>
     </>
   );
