@@ -132,7 +132,7 @@ const SelectLocation = ({
                             name="location"
                             control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
-                            checked={item.id === selectedStates.location.id}
+                            checked={item.id === selectedStates?.location?.id}
                             onChange={() => setSelectedStates({ ...selectedStates, location: item })}
                           />
                           <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>

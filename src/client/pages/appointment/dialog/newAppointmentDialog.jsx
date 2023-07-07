@@ -41,6 +41,8 @@ const NewAppointmentDialog = ({
   const [serviceSelection, setServiceSelection] = useState([]);
   const [servicePackageSelection, setServicePackageSelection] = useState([]);
   const [serviceSelectionGrouped, setServiceSelectionGrouped] = useState([]);
+  /* -----Select date and time tab utils----- */
+  const [serviceAddOns, setServiceAddOns] = useState([]);
   /* -----Practitioner tab utils----- */
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
@@ -113,15 +115,18 @@ const NewAppointmentDialog = ({
     return list;
   };
   const onSubmit = (data) => {
-    const services = [];
-    getAllServices(services);
-    setBookingSummaryData({
-      location: selectedStates?.location,
-      customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-      services: services,
-      appointmentDate: selectedDate
-    });
-    setIsShowBookingSummary(true);
+    if (currentStep === 5 && isShowNextButton(currentStep)) {
+      const services = [];
+      getAllServices(services);
+      setBookingSummaryData({
+        location: selectedStates?.location,
+        customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
+        services: services,
+        serviceAddOns: serviceAddOns,
+        appointmentDate: selectedDate
+      });
+      setIsShowBookingSummary(true);
+    }
   };
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
@@ -195,7 +200,13 @@ const NewAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      renderComponent: <SelectAddons selectedServicesList={getAllServices()} />
+      renderComponent: (
+        <SelectAddons
+          selectedServicesList={getAllServices()}
+          setServiceAddOns={setServiceAddOns}
+          serviceAddOns={serviceAddOns}
+        />
+      )
     },
     {
       stepCount: 4,

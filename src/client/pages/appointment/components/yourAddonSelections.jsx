@@ -4,7 +4,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-function YourAddOnSelection({ selectedAddons }) {
+function YourAddOnSelection({ selectedAddons, handleAddOnChange }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -27,7 +27,7 @@ function YourAddOnSelection({ selectedAddons }) {
                 key={item.id}
                 label={item?.name}
                 sx={AppointmentStyles().selectedServiceDesc}
-                //   onDelete={(event) => handleServiceGroup(event, service)}
+                onDelete={() => handleAddOnChange(item)}
               />
             );
           })
