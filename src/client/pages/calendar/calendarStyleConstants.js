@@ -33,7 +33,8 @@ const CalendarStyles = () => {
   };
   const editIcon = {
     padding: "0px 5px",
-    width: "20px"
+    width: "20px",
+    cursor: "pointer"
   };
   const collapseTablePurchaseText = {
     color: (theme) => theme.palette.header.groupText,
@@ -47,15 +48,15 @@ const CalendarStyles = () => {
   };
   const popOverContainer = {
     padding: "18px",
-    maxWidth: "428px",
+    maxWidth: "428px"
   };
   const popOverContent = {
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "space-between"
   };
   const popOverHeader = {
     display: "flex",
-    marginTop: "8px",
+    marginTop: "8px"
   };
   const popOverInitials = {
     width: "35px",
@@ -65,62 +66,62 @@ const CalendarStyles = () => {
     borderRadius: "18px",
     lineHeight: "34px",
     textAlign: "center",
-    marginRight: "8px",
+    marginRight: "8px"
   };
   const divider = { mt: 2, mb: 2 };
   const datePicker = {
     width: "100%",
     ".MuiInputBase-root": {
       flexDirection: "row-reverse",
-      fontSize: "12px",
-    },
+      fontSize: "12px"
+    }
   };
   const autoCompleteText = {
     width: 180,
     marginRight: "12px",
     ".MuiInputBase-root": {
-      fontSize: "12px",
+      fontSize: "12px"
     }
   };
   const popOverHeaderText = {
     fontWeight: "600",
     fontSize: "14px",
-    color: "#232429",
+    color: "#232429"
   };
 
   const popOverMemberText = {
     color: "gray",
     fontSize: "10px",
-    fontWeight: "300",
+    fontWeight: "300"
   };
 
   const popOverCustomerIdText = {
     color: "#84858F",
     fontWeight: "400",
-    fontSize: "12px",
+    fontSize: "12px"
   };
   const popOverCustomerIdSpan = {
     color: "gray",
     fontSize: "12px",
-    fontWeight: "300",
+    fontWeight: "300"
   };
 
   const closeIcon = {
     fontSize: "14px",
-    color: "#84858F",
+    color: "#84858F"
   };
 
   const popOverCheckInText = {
     color: "#8C71DF",
     fontSize: "14px",
-    fontWeight: "500",
+    fontWeight: "500"
   };
 
   const serviceContainer = { marginTop: "24px" };
   const eventServiceText = {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey,
-    fontWeight: "400",
+    fontWeight: "400"
   };
   const eventDurationText = {
     fontWeight: "400",
@@ -139,26 +140,26 @@ const CalendarStyles = () => {
   const serviceTitles = {
     fontWeight: "400",
     color: (theme) => theme.palette.header.groupText,
-    fontSize: "12px",
+    fontSize: "12px"
   };
   const footerButtons = {
     display: "flex",
     justifyContent: "right",
-    marginTop: "8px",
+    marginTop: "8px"
   };
   const viewDetails = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
     border: 1,
     textTransform: "capitalize",
-    marginRight: "8px",
+    marginRight: "8px"
   };
   const markAsPaidButton = {
     background: "#8c71df",
     color: "white",
     fontSize: "10px",
     height: "24px",
-    width: "100%",
+    width: "100px",
     textTransform: "capitalize",
     "&:hover": {
       cursor: "pointer",
@@ -170,20 +171,27 @@ const CalendarStyles = () => {
     color: "#ffb400"
   };
   const gridAlignEnd = {
-     paddingLeft: "0",
+    paddingLeft: "0",
     textAlign: "end"
-  }
+  };
   const gridAlignStart = {
     paddingLeft: "0",
-   textAlign: "start"
- }
+    textAlign: "start"
+  };
   const warningIconContainer = {
-    padding: "5px",
     textAlign: "center"
+  };
+  const warningTitle = {
+    color: "#232429",
+    fontSize: "19px",
+    fontWeight: "600",
+    marginTop: "32px",
+    marginBottom: "32px"
   };
   const confirmDialog = {
     width: "100%",
-    textAlign: "center"
+    textAlign: "center",
+    padding: "0 32px"
   };
   const warningText = {
     fontSize: "12px",
@@ -199,7 +207,7 @@ const CalendarStyles = () => {
   const calendarHeaderContainer = {
     display: "flex",
     justifyContent: "space-between",
-    marginBottom: "14px",
+    marginBottom: "14px"
   };
 
   const totalAppointmentsText = {
@@ -207,7 +215,7 @@ const CalendarStyles = () => {
     fontSize: "18px",
     lineHeight: "22px",
     textTransform: "capitalize",
-    color: "#E56D8D",
+    color: "#E56D8D"
   };
 
   const calendarDateContainer = {
@@ -215,7 +223,7 @@ const CalendarStyles = () => {
     fontWeight: "600",
     fontSize: "18px",
     lineHeight: "18px",
-    color: "#39383B",
+    color: "#39383B"
   };
 
   const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
@@ -227,7 +235,7 @@ const CalendarStyles = () => {
   const filterContainer = {
     display: "flex",
     justifyContent: "space-between",
-    gap: "16px",
+    gap: "16px"
   };
   const resourceHeader = { display: "flex" };
   const resourceTitle = {
@@ -236,7 +244,7 @@ const CalendarStyles = () => {
     marginTop: "3px",
     fontWeight: "700",
     fontSize: "12px",
-    color: "#2C2E48",
+    color: "#2C2E48"
   };
   const resourceSkills = {
     width: "12px",
@@ -244,7 +252,7 @@ const CalendarStyles = () => {
     marginTop: "3px",
     fontWeight: "400",
     fontSize: "12px",
-    color: "#A1A2AE",
+    color: "#A1A2AE"
   };
   const textAlignEnd = { textAlign: "end" };
   const redFlag = { position: "absolute", right: "5px" };
@@ -264,7 +272,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "uppercase",
+    textTransform: "uppercase"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -272,7 +280,7 @@ const CalendarStyles = () => {
     lineHeight: "18px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#737485",
-    marginTop: "8px",
+    marginTop: "8px"
   };
   const serviceText = {
     fontWeight: "400",
@@ -281,7 +289,7 @@ const CalendarStyles = () => {
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#232429",
     marginTop: "8px"
-  }
+  };
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -291,11 +299,19 @@ const CalendarStyles = () => {
     postition: "absolute",
     borderRadius: "8px"
   };
+  const paymentPaper = {
+    backgroundColor,
+    padding: (theme) => theme.spacing(3, 3),
+    postition: "absolute",
+    borderRadius: "8px",
+    marginBottom: "16px"
+  };
   const paymentSummaryText = {
     fontWeight: "500",
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey,
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    marginBottom: "12px"
   };
   const noteButtonSection = {
     textAlign: "end"
@@ -608,6 +624,11 @@ const CalendarStyles = () => {
     color: "#737485",
     fontWeight: "500"
   };
+  const paymentValue = {
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "400"
+  };
   const profileDataTitle = {
     fontSize: "14px",
     fontWeight: "600",
@@ -620,6 +641,12 @@ const CalendarStyles = () => {
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
   const checkInText = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: "#8C71DF",
+    marginTop: "24px"
+  };
+  const checkedInText = {
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
@@ -849,6 +876,9 @@ const CalendarStyles = () => {
     popOverHeaderText,
     paymentSummaryText,
     clientPaper,
+    paymentPaper,
+    paymentValue,
+    checkedInText,
     listItemParentBox,
     listHeaderTypograph,
     serviceList,
@@ -982,6 +1012,7 @@ const CalendarStyles = () => {
     markAsPaidButton,
     expandIcon,
     warningIcon,
+    warningTitle,
     warningIconContainer,
     confirmDialog,
     warningText,

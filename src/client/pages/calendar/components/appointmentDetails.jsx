@@ -124,6 +124,10 @@ const AppointmentDetails = (props) => {
                   <img src={CheckInIcon} style={CalendarStyles().checkInIcon}  />
                   {locales[language].CHECK_IN}
                 </Typography>
+                {/* <Typography sx={CalendarStyles().checkedInText}>
+                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                  {locales[language].CHECK_IN}
+                </Typography> */}
               </Box>
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -156,7 +160,7 @@ const AppointmentDetails = (props) => {
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
           />
-          <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
+          <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
             <Typography sx={CalendarStyles().paymentSummaryText}>PAYMENT SUMMARY</Typography>
             <Typography sx={CalendarStyles().collapseTableBody}>
               Order ID <span>JK50B0129</span>
@@ -167,7 +171,7 @@ const AppointmentDetails = (props) => {
                 <Typography sx={CalendarStyles().collapseTablePurchaseBold}>BODY SCRUB</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$38.00</Typography>
+                <Typography sx={CalendarStyles().paymentValue}>$38.00</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "start" }}>
                 <Typography sx={CalendarStyles().collapseTableBody}>
@@ -183,25 +187,25 @@ const AppointmentDetails = (props) => {
                 </Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>-$5.00</Typography>
+                <Typography sx={CalendarStyles().paymentValue}>-$5.00</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].GRATUITY}</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$40 (15%)</Typography>
+                <Typography sx={CalendarStyles().paymentValue}>$40 (15%)</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>Sub Total</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$73.00</Typography>
+                <Typography sx={CalendarStyles().paymentValue}>$73.00</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
                 <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
               </Grid>
               <Grid item lg={6} md={6} sx={{ paddingLeft: "0", textAlign: "end" }}>
-                <Typography sx={CalendarStyles().tableBody}>$76.00</Typography>
+                <Typography sx={CalendarStyles().paymentValue}>$76.00</Typography>
               </Grid>
               <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
                 <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
