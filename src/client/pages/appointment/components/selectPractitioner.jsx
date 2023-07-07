@@ -29,6 +29,7 @@ import PractitionerGroupTabs from "./practitionerTabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -46,7 +47,11 @@ const SelectPractitioner = ({
   setSelectedGender,
   selectedGender,
   practitionerDetails,
-  setPractitionerDetails
+  setPractitionerDetails,
+  anyPractitioner,
+  setAnyPractitioner,
+  selectedPractitionerId,
+  setSelectedPractitionerId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -151,20 +156,10 @@ const SelectPractitioner = ({
           locales[language].TO_CONTINUE
         )}
       </Typography>
-      <TextField
-        size="small"
-        fullWidth
+      <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        sx={{ justifyContent: "end", width: "75%" }}
         label={locales[language].SEARCH}
         onChange={(e) => setSearchParam(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
       />
       <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>
@@ -188,6 +183,10 @@ const SelectPractitioner = ({
               setPractitionerDetails={setPractitionerDetails}
               selectedCriteria={selectedCriteria}
               getGroupData={getGroupData}
+              anyPractitioner={anyPractitioner}
+              setAnyPractitioner={setAnyPractitioner}
+              selectedPractitionerId={selectedPractitionerId}
+              setSelectedPractitionerId={setSelectedPractitionerId}
             />
           </Grid>
         </>

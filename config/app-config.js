@@ -361,10 +361,12 @@ module.exports = {
   PRACTITIONER_TYPES: {
     MALE_LABEL: "male",
     FEMALE_LABEL: "female",
-    NON_BINARY_LABEL: "nonBinary",
+    NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "NA"
+    NA: "NA",
+    ANY: "any",
+    REQUEST: "request"
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
@@ -378,14 +380,15 @@ module.exports = {
     CASH: "CASH",
     CUSTOM: ""
   },
-  PRACTITIONER_VALUES: {
-    ANY_MALE: "anyMale",
-    ANY_FEMALE: "anyFemale",
-    ANY_NON_BINARY: "AnyNonBinary"
-  },
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
     { name: "NA", id: "-3" }
-  ]
+  ],
+  API_RESPONSE_TYPE: {
+    USER_DETAILS_REJECTED: "userDetails/rejected",
+    USER_DETAILS_PENDING: "userDetails/pending",
+    NAVIGATIONS_REJECTED: "navigations/rejected",
+    NAVIGATIONS_PENDING: "navigations/pending"
+  }
 };

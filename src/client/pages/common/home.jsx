@@ -18,6 +18,7 @@ import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getServiceGroups } from "@redux/slices/serviceGroup";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
@@ -68,7 +69,9 @@ const Home = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
-  
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+
   /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
   const [anchorEl, setAnchorEl] = useState(null);
@@ -240,7 +243,6 @@ const Home = () => {
             ]
           }
         ];
-       
         localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(locations));
       })
       .catch((err) => {
@@ -254,13 +256,22 @@ const Home = () => {
         );
       });
   }, []);
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setAppointmentOpen(false);
+  };
   return (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+      )}
       {isAppointmentOpen && (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
           onClose={handleDialogOpen}
           defaultServiceGroup={selectedService}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
         />
       )}
       <Grid container spacing={4}>

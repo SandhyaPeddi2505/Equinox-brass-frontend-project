@@ -2,6 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { Backdrop, CircularProgress } from "@mui/material";
 import loaderIcon from "@assets/images/LoaderIcon.gif";
+
 const BackDropLoader = ({ open }) => {
   return (
     <Backdrop

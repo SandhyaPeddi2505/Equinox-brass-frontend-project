@@ -3,3 +3,21 @@
     padding: 24px 0;
   }
 }
+.MuiDataGrid-root {
+  border-top: none;
+  border-bottom: none;
+}
+.MuiDataGrid-columnHeaderTitle {
+color: #44455D;
+font-size: 13px;
+font-style: normal;
+font-weight: 600;
+text-transform: capitalize;
+}
+.MuiDataGrid-cellContent {
+color:  #737485;
+font-size: 13px;
+font-style: normal;
+font-weight: 500;
+line-height: normal;
+}
