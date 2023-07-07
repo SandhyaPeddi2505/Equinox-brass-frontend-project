@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
+
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
@@ -20,7 +21,7 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
         open={open}
         onClose={onClose}
         fullWidth
-        maxWidth="xs"
+        maxWidth="sm"
         PaperProps={DialogStyles().dialogBoxPaperProps}
       >
         <DialogContent sx={DialogStyles().appointmentDialogContent}>

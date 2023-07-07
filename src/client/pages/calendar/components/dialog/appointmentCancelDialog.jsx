@@ -12,6 +12,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
+import Alert from '@mui/material/Alert';
 
 const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -43,7 +44,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
     console.log(data);
     setAppointmentSuccess(true);
   };
-  console.log(isCrossed);
+  console.log(!isCrossed, "under 24 hrs from given time");
   return (
     <>
       <Dialog
@@ -51,7 +52,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         open={open}
         onClose={onClose}
         fullWidth
-        maxWidth="xs"
+        maxWidth="sm"
         PaperProps={DialogStyles().dialogBoxPaperProps}
       >
         <DialogContent sx={DialogStyles().appointmentDialogContent}>
@@ -63,13 +64,16 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
               </Box>
 
               <Box sx={DialogStyles().appointmentTypographyWrapper}>
-                <img src={successDialogIcon} height="150" />
+                {/* <img src={successDialogIcon} height="150" /> */}
                 <Typography sx={DialogStyles().appointmentDoneTypography}>Cancel Appointment</Typography>
                 <Typography sx={DialogStyles().appointmentDoneTypography}>Allean Brewer</Typography>
                 <Typography sx={DialogStyles().appointmentClientName}>Date | Time</Typography>
                 <Typography sx={DialogStyles().appointmentDataboxTypography}>Service to take</Typography>
               </Box>
               <hr />
+              <Box sx={DialogStyles().appointmentTypographyWrapper}>
+              <Alert severity="error">This is a warning alert — check it out!</Alert>
+              </Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <FormControl>
                   <Controller
