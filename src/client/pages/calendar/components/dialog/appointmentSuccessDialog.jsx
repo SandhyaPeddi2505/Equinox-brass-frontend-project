@@ -44,7 +44,7 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
               </Box>
 
               <Button autoFocus onClick={onClose} sx={DialogStyles().appointmentDoneBtn}>
-              Okay
+                Okay
               </Button>
             </Box>
           </Box>

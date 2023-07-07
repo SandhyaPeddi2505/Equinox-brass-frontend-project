@@ -1,64 +1,52 @@
 {
   "locationId": 1,
   "customer": {
-    "customerId": 0,
+    "customerId": "000 912",
     "firstname": "soham",
     "lastname": "more",
-    "email": "soham.in@mouritech.com",
-    "alternateEmail": "soham.in@mouritech.com",
-    "phone": "(665) 5448-8999",
-    "alternatePhone": "(665) 5448-8998",
-    "defaultLocation": "Dallas Market Place",
-    "DOB": "06/28/1999",
-    "gender": "Male",
-    "personalAddress": "",
-    "clientType":"Member",
-    "serviceDetails": [
-      {
-        "serviceGroupId": 1,
-        "serviceGroupName": "SkinCare",
-        "services": [
-          {
-            "serviceId": 1,
-            "serviceName": "Hydra Facial",
-            "rate": 100,
-            "totalDuration": "50m",
-            "addOnDuration": "25m",
-            "serviceLocation": "Princeton",
-            "date_and_time": "Monday, 06/12/2023 8:00 AM - 8: 50 AM",
-            "products": [],
-            "addons": [
-              {
-                "id": 1,
-                "name": "Salt scrub",
-                "rate": 50
-              }
-            ],
-            "Pracittioner": ""
-          },
-          {
-            "serviceId": 2,
-            "serviceName": "Waxing",
-            "rate": 100,
-            "totalDuration": "50m",
-            "addOnDuration": "25m",
-            "serviceLocation": "Princeton",
-            "date_and_time": "Tuesday, 06/13/2023 8:00 AM - 8: 50 AM",
-            "products": [],
-            "addons": [
-              {
-                "id": 1,
-                "name": "Salt scrub",
-                "rate": 50
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "paymentDetails": {
+    "clientType": "Member",
+    "profileDetails": {
+      "email": "soham.in@mouritech.com",
+      "alternateEmail": "soham.in@mouritech.com",
+      "phone": "(665) 5448-8999",
+      "alternatePhone": "(665) 5448-8998",
+      "defaultLocation": "Dallas Market Place",
+      "DOB": "06/28/1999",
+      "gender": "Male",
+      "personalAddress": ""
+    },
+    "guestInTakeForm": {},
+    "notes": {
+      "date": "06-01-2023",
+      "notes": "Some Notes will come here"
+    },
+    "serviceDetails": {
+      "serviceId": 1,
+      "serviceName": "Waxing",
+      "rate": 100,
+      "totalDuration": "50m",
+      "serviceLocation": "Princeton",
+      "date_and_time": "Monday, 06/12/2023 8:00 AM - 8: 50 AM",
+      "products": [],
+      "addOns": [
+        {
+          "id": 1,
+          "name": "Salt scrub",
+          "rate": 50,
+          "duration": "20m"
+        },
+        {
+          "id": 2,
+          "name": "Salt scrub",
+          "rate": 50,
+          "duration": "20m"
+        }
+      ],
+      "Pracittioner": ""
+    },
+    "servicePaymentDetails": {
       "orderId": "JK50B0129",
-      "serviceName": "",
+      "serviceName": "Waxing",
       "addOn": "",
       "extraDiscount": "",
       "gratuity": {
@@ -67,10 +55,9 @@
         "percentage": 15,
         "value": 40
       },
-      "Tax": "73",
-      "recurringCharges": 200,
-      "grandTotal": 1000
+      "tax": "73",
+      "isMarkAsDone": "true"
     },
-    "notes": "User Notes"
+    "productPaymentDetails": {}
   }
 }

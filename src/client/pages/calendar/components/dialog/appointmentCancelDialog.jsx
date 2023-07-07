@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Box, Button, Dialog, DialogContent, DialogTitle, Typography, Divider, TextField } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { useTheme } from "@mui/material/styles";
@@ -14,8 +14,12 @@ import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
 import Alert from "@mui/material/Alert";
 
+import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+
 const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const dispatch = useDispatch();
+  const [appointmentDetails, setAppointmentDetails] = useState([]);
   // handling penalty
   const targetDate = "2023-07-06T20:57:00"; // date props
   const [isCrossed, setIsCrossed] = useState(isDateCrossed(targetDate));
@@ -44,7 +48,17 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
     console.log(data);
     setAppointmentSuccess(true);
   };
-  console.log(!isCrossed, "under 24 hrs from given time");
+
+  useEffect(() => {
+    return () => {
+      dispatch(getEventDetails())
+        .unwrap()
+        .then((resp) => {
+          setAppointmentDetails(resp?.customer);
+        });
+    };
+  }, []);
+
   return (
     <>
       <Dialog
