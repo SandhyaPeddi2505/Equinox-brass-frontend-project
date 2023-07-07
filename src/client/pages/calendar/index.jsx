@@ -1,6 +1,8 @@
 import "./react-big-calendar.css";
 
-import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox } from "@mui/material";
+import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox, Select } from "@mui/material";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import dayjs from "dayjs";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 // import Grid from "@mui/material/Grid";
 import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
@@ -33,8 +35,11 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
+  const currentRoute = window.location.pathname;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigations = useSelector((state) => state.navigationMenus);
+  const currentUserId = navigations?.data?.employeeId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -42,6 +47,9 @@ const CalenderView = () => {
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
+  const [showMyCalendar, setShowMyCalendar] = useState(false);
+  const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
+  const [calendarView, setView] = useState("day");
   useEffect(() => {
     setIsLoading(true);
     const tempEvents = [];
@@ -58,7 +66,10 @@ const CalenderView = () => {
           event.end = new Date(event?.timeSlot?.endTime);
         });
         setMyEvents(flatten(tempEvents));
-
+        const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
+          if (eve.resourceId === Number(currentUserId)) return eve;
+        });
+        setOnlyMyAppointments(onlyMyAppointments);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -119,7 +130,8 @@ const CalenderView = () => {
     () => ({
       views: {
         month: true,
-        day: true
+        day: true,
+        week: true
       },
       formats: {
         // the 'date' on each day cell of the 'month' view
@@ -271,6 +283,35 @@ const CalenderView = () => {
   const handleNextDay = () => {
     setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
   };
+
+  const showOnlyMyCalendar = () => {
+    if (calendarView === "week") {
+      setView("day");
+    }
+    setShowMyCalendar(!showMyCalendar);
+  };
+  const changeCalendarView = (e) => {
+    setView(e.target.value);
+  };
+
+  const startOfWeek = moment(defaultDate).startOf("week");
+  const endOfWeek = moment(defaultDate).endOf("week");
+  const CustomHeader = (data) => {
+    return (
+      <>
+        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
+        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
+      </>
+    );
+  };
+  const setValue = (val) => {
+    setDefaultDate(new Date(val));
+    setShowDatePicker(!showDatePicker);
+  };
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const showDatePickerFun = () => {
+    setShowDatePicker(!showDatePicker);
+  };
   return !isLoading ? (
     <>
       <AppointmentCancelDialog
@@ -281,127 +322,259 @@ const CalenderView = () => {
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
-          <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
-          {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
-          <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+          <Box onClick={showDatePickerFun}>
+            {calendarView === "day" ? (
+              <>
+                <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
+                {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+                <span style={CalendarStyles().yearText}>
+                  {moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}
+                </span>
+              </>
+            ) : (
+              <>
+                <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
+                {moment(startOfWeek).format("DD")}
+                {"-"}
+                {moment(endOfWeek).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
+                <span style={CalendarStyles().yearText}>{moment(endOfWeek).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
+              </>
+            )}
+          </Box>
           <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
         </Box>
+        <Box sx={{ display: showDatePicker ? "block" : "none" }}>
+          <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
+        </Box>
         <Box sx={CalendarStyles().filterContainer}>
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls=""
-            aria-haspopup="true"
-            aria-expanded=""
-            sx={CommonStyleConstants().filterButton}
-            onClick={() => {
-              setAppointmentCancel(true);
-            }}
-          >
-            <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
-            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
-          </Button>
-          <Menu
-            id="basic-menu"
-            anchorEl=""
-            open=""
-            onClose=""
-            MenuListProps={{
-              "aria-labelledby": "basic-button"
-            }}
-          >
-            <MenuItem sx={CalendarStyles().filterListBg}>
-              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                <Checkbox
-                  sx={{
-                    borderRadius: 0,
-                    color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" }
+          {currentRoute === "/trainer-appointment" && (
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              sx={CommonStyleConstants().filterButton}
+              onClick={showOnlyMyCalendar}
+            >
+              {locales[language].ONLY_MY_CALENDAR}
+            </Button>
+          )}
+          <Box sx={CalendarStyles().filterContainer}>
+            {currentRoute !== "/trainer-appointment" && (
+              <>
+                <Button
+                  id="basic-button"
+                  size="medium"
+                  aria-controls=""
+                  aria-haspopup="true"
+                  aria-expanded=""
+                  sx={CommonStyleConstants().filterButton}
+                >
+                  <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
+                  <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+                </Button>
+                <Menu
+                  id="basic-menu"
+                  anchorEl=""
+                  open=""
+                  onClose=""
+                  MenuListProps={{
+                    "aria-labelledby": "basic-button"
                   }}
-                />
-                Name
-              </Box>
-            </MenuItem>
-          </Menu>
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls=""
-            aria-haspopup="true"
-            aria-expanded=""
-            sx={CommonStyleConstants().filterButton}
-          >
-            <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
-            <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
-          </Button>
-          <Menu
-            id="basic-menu"
-            anchorEl=""
-            open=""
-            onClose=""
-            MenuListProps={{
-              "aria-labelledby": "basic-button"
-            }}
-          >
-            <MenuItem sx={CalendarStyles().filterListBg}>
-              <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                <Checkbox
-                  sx={{
-                    borderRadius: 0,
-                    color: "#E4E4E4",
-                    "&.Mui-checked": { color: "#8C71DF" }
-                  }}
-                />
-                Name
-              </Box>
-            </MenuItem>
-          </Menu>
+                >
+                  <MenuItem sx={CalendarStyles().filterListBg}>
+                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                      <Checkbox
+                        sx={{
+                          borderRadius: 0,
+                          color: "#E4E4E4",
+                          "&.Mui-checked": { color: "#8C71DF" }
+                        }}
+                      />
+                      {locales[language].NAME}
+                    </Box>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              sx={CommonStyleConstants().filterButton}
+            >
+              <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
+              <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl=""
+              open=""
+              onClose=""
+              MenuListProps={{
+                "aria-labelledby": "basic-button"
+              }}
+            >
+              <MenuItem sx={CalendarStyles().filterListBg}>
+                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                  <Checkbox
+                    sx={{
+                      borderRadius: 0,
+                      color: "#E4E4E4",
+                      "&.Mui-checked": { color: "#8C71DF" }
+                    }}
+                  />
+                  {locales[language].NAME}
+                </Box>
+              </MenuItem>
+            </Menu>
+          </Box>
+          {currentRoute === "/trainer-appointment" && (
+            <Select
+              sx={CommonStyleConstants().filterButton}
+              disabled={!showMyCalendar}
+              value={calendarView}
+              onChange={changeCalendarView}
+            >
+              <MenuItem value={"day"}>{locales[language].DAY_VIEW}</MenuItem>
+              <MenuItem value={"week"}>{locales[language].WEEK_VIEW}</MenuItem>
+            </Select>
+          )}
         </Box>
       </Box>
-      <Box sx={CalendarStyles().calendarContainer}>
-        <DragAndDropCalendar
-          defaultDate={defaultDate}
-          defaultView={Views.DAY}
-          onEventDrop={moveEvent}
-          onEventResize={resizeEvent}
-          views={views}
-          events={myEvents}
-          localizer={localizer}
-          resourceIdAccessor="practitionerId"
-          resources={resourceMap}
-          resourceTitleAccessor={resourceTitleAccessor}
-          startAccessor="start"
-          endAccessor="end"
-          toolbar={false}
-          formats={formats}
-          scrollToTime={new Date()}
-          selectable
-          resizable
-          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-          components={{
-            event: CustomEvent // Override the default Event component
-          }}
-          step={15}
-          eventPropGetter={eventStyleGetter}
-        />
-        <Popover
-          id={popOverId}
-          open={open}
-          anchorEl={isPopOver}
-          onClose={handleClose}
-          anchorOrigin={{
-            vertical: "center",
-            horizontal: "right"
-          }}
-          sx={CalendarStyles().popOverMainContainer}
-        >
-          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
-        </Popover>
-      </Box>
+      {myEvents.length > 0 && !showMyCalendar && (
+        <Box sx={CalendarStyles().calendarContainer}>
+          <DragAndDropCalendar
+            defaultDate={defaultDate}
+            defaultView={Views.DAY}
+            onEventDrop={moveEvent}
+            onEventResize={resizeEvent}
+            views={views}
+            events={myEvents}
+            localizer={localizer}
+            resourceIdAccessor={"practitionerId"}
+            resources={resourceMap}
+            resourceTitleAccessor={resourceTitleAccessor}
+            startAccessor="start"
+            endAccessor="end"
+            toolbar={false}
+            formats={formats}
+            scrollToTime={new Date()}
+            selectable
+            resizable
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            components={{
+              event: CustomEvent // Override the default Event component
+            }}
+            step={15}
+            eventPropGetter={eventStyleGetter}
+          />
+          <Popover
+            id={popOverId}
+            open={open}
+            anchorEl={isPopOver}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "center",
+              horizontal: "right"
+            }}
+            sx={CalendarStyles().popOverMainContainer}
+          >
+            <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          </Popover>
+        </Box>
+      )}
+      {myEvents.length === 0 && !showMyCalendar && (
+        <Box sx={CalendarStyles().calendarContainer}>
+          <DragAndDropCalendar
+            defaultDate={defaultDate}
+            defaultView={Views.DAY}
+            view={calendarView.toLocaleLowerCase()}
+            onEventDrop={moveEvent}
+            onEventResize={resizeEvent}
+            views={views}
+            events={[]}
+            localizer={localizer}
+            startAccessor="start"
+            endAccessor="end"
+            toolbar={false}
+            formats={formats}
+            scrollToTime={new Date()}
+            selectable
+            resizable
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            components={{
+              event: CustomEvent // Override the default Event component
+            }}
+            step={15}
+            eventPropGetter={eventStyleGetter}
+          />
+          <Popover
+            id={popOverId}
+            open={open}
+            anchorEl={isPopOver}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "center",
+              horizontal: "right"
+            }}
+            sx={CalendarStyles().popOverMainContainer}
+          >
+            <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          </Popover>
+        </Box>
+      )}
+      {showMyCalendar && (
+        <Box sx={CalendarStyles().calendarContainer}>
+          <DragAndDropCalendar
+            defaultDate={defaultDate}
+            defaultView={Views.DAY}
+            view={calendarView}
+            onEventDrop={moveEvent}
+            onEventResize={resizeEvent}
+            views={views}
+            events={onlyMyAppointments}
+            localizer={localizer}
+            startAccessor="start"
+            endAccessor="end"
+            toolbar={false}
+            formats={formats}
+            scrollToTime={new Date()}
+            selectable
+            resizable
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            components={{
+              event: CustomEvent, // Override the default Event component
+
+              week: {
+                header: CustomHeader
+              }
+            }}
+            step={15}
+            eventPropGetter={eventStyleGetter}
+          />
+          <Popover
+            id={popOverId}
+            open={open}
+            anchorEl={isPopOver}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "center",
+              horizontal: "right"
+            }}
+            sx={CalendarStyles().popOverMainContainer}
+          >
+            <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          </Popover>
+        </Box>
+      )}
     </>
   ) : (
     <Backdrop open={isLoading} />
