@@ -106,9 +106,9 @@ const AppointmentDetails = (props) => {
                 </Box>
                 <TabPanel value="1">
                   <Typography sx={CalendarStyles().notesListTitle}>
-                    {customerData?.serviceDetails?.serviceGroupName}
+                    {customerData?.serviceDetails?.serviceName}
                   </Typography>
-                  <ServiceDetails services={serviceDetails?.services} />
+                  <ServiceDetails service={customerData?.serviceDetails} />
                 </TabPanel>
                 <TabPanel value="2">
                   <Typography sx={CalendarStyles().notesListTitle}>{locales[language].PERSONAL_DETAILS}</Typography>
@@ -123,6 +123,7 @@ const AppointmentDetails = (props) => {
         </Grid>
         <Grid item lg={4} md={4}>
           <PaymentDetails
+            serviceDetails={customerData?.serviceDetails}
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
           />

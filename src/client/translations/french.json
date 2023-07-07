@@ -367,6 +367,12 @@
   "NA":"NA",
   "RECURRING_CHARGE":"Frais récurrents",
   "RECURRING_EVENT_DETAILS":"Détails de l'événement récurrent",
-  "OCCURS_EVERY":"Se produit tous les"
+  "OCCURS_EVERY":"Se produit tous les",
+  "MARK_AS_PAID": "Marquer comme payé",
+  "ORDER_ID": "numéro de commande",
+  "PAID_CONFIRM_TEXT": "La totalité du paiement a été collectée dans MoSo ?",
+  "PAYMENT_SUMMARY" : "Résumé de paiement",
+  "UPDATED_BY":"Mis à jour par"
+
 }
  

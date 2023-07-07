@@ -390,5 +390,10 @@
   "NA":"NA",
   "RECURRING_CHARGE":"Recurring Charges",
   "RECURRING_EVENT_DETAILS":"Recurring Event details ",
-  "OCCURS_EVERY":"Occurs every"
+  "OCCURS_EVERY":"Occurs every",
+  "MARK_AS_PAID": "Mark as paid",
+  "ORDER_ID": "Order ID",
+  "PAID_CONFIRM_TEXT": "The whole payment was colleted in MoSo?",
+  "PAYMENT_SUMMARY" : "Payment Summary",
+  "UPDATED_BY": "Updated By"
 }

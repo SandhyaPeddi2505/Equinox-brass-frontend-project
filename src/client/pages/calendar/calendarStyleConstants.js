@@ -25,6 +25,16 @@ const CalendarStyles = () => {
     fontWeight: "700",
     fontSize: "12px"
   };
+  const gratuityText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px",
+    display: "inline-block"
+  };
+  const editIcon = {
+    padding: "0px 5px",
+    width: "20px"
+  };
   const collapseTablePurchaseText = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -143,6 +153,47 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px",
   };
+  const markAsPaidButton = {
+    background: "#8c71df",
+    color: "white",
+    fontSize: "10px",
+    height: "24px",
+    width: "100%",
+    textTransform: "capitalize",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#8c71df"
+    }
+  };
+  const warningIcon = {
+    fontSize: "50px",
+    color: "#ffb400"
+  };
+  const gridAlignEnd = {
+     paddingLeft: "0",
+    textAlign: "end"
+  }
+  const gridAlignStart = {
+    paddingLeft: "0",
+   textAlign: "start"
+ }
+  const warningIconContainer = {
+    padding: "5px",
+    textAlign: "center"
+  };
+  const confirmDialog = {
+    width: "100%",
+    textAlign: "center"
+  };
+  const warningText = {
+    fontSize: "12px",
+    color: "gray"
+  };
+  const expandIcon = {
+    // position: "absolute",
+    // bottom: "10px",
+    // right: "5px"
+  };
   const loginIcon = { color: "rgb(140 113 223)" };
 
   const calendarHeaderContainer = {
@@ -243,7 +294,8 @@ const CalendarStyles = () => {
   const paymentSummaryText = {
     fontWeight: "500",
     fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey
+    color: (theme) => theme.palette.secondary.grey,
+    textTransform: "uppercase"
   };
   const noteButtonSection = {
     textAlign: "end"
@@ -926,7 +978,17 @@ const CalendarStyles = () => {
     emailDataContainer,
     dateAndTimeText,
     redFlag,
-    calendarContainer
+    calendarContainer,
+    markAsPaidButton,
+    expandIcon,
+    warningIcon,
+    warningIconContainer,
+    confirmDialog,
+    warningText,
+    gridAlignStart,
+    gridAlignEnd,
+    editIcon,
+    gratuityText
   };
 };
 
