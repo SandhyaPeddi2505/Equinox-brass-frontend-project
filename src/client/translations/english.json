@@ -393,5 +393,7 @@
   "OCCURS_EVERY":"Occurs every",
   "ONLY_MY_CALENDAR": "Only my Calendar",
   "DAY_VIEW": "Day View",
-  "WEEK_VIEW": "Week View"
+  "WEEK_VIEW": "Week View",
+  "NO_USER_FOUND": "No User Found",
+  "NAVIGATIONS_NOT_FOUND": "Navigations are not available"
 }

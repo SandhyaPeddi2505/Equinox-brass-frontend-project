@@ -280,6 +280,9 @@ const CalenderView = () => {
   };
 
   const showOnlyMyCalendar = () => {
+    if (calendarView === "week") {
+      setView("day");
+    }
     setShowMyCalendar(!showMyCalendar);
   };
   const changeCalendarView = (e) => {
@@ -292,7 +295,7 @@ const CalenderView = () => {
     return (
       <>
         <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
-        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
+        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
       </>
     );
   };
@@ -313,7 +316,7 @@ const CalenderView = () => {
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
           <Box onClick={showDatePickerFun}>
-            {calendarView === "DAY" ? (
+            {calendarView === "day" ? (
               <>
                 <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
                 {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
