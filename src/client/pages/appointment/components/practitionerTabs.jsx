@@ -59,18 +59,18 @@ function PractitionerGroupTabs({
   const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
-      const { firstName, lastName, id } = practitioner;
+      const { firstName, lastName, id, gender } = practitioner;
       const name = `${firstName} ${lastName}`;
-      return { name, id };
-    // negative id maintaining to handling the checkbox value incase of any
+      return { name, id, trainerPref: PRACTITIONER_TYPES.REQUEST };
+      // negative id maintaining to handling the checkbox value incase of any
     } else if (id === -1) {
-      return { name: PRACTITIONER_VALUES.ANY_MALE, id };
+      return { trainerPref: PRACTITIONER_TYPES.FEMALE_LABEL, id };
     } else if (id === -2) {
-      return { name: PRACTITIONER_VALUES.ANY_FEMALE, id };
+      return { trainerPref: PRACTITIONER_TYPES.MALE_LABEL, id };
     } else if (id === -3) {
-      return { name: PRACTITIONER_VALUES.ANY_NON_BINARY, id };
+      return { trainerPref: PRACTITIONER_TYPES.NON_BINARY_LABEL, id };
     } else {
-      return null;
+      return { trainerPref: PRACTITIONER_TYPES.ANY };
     }
   };
 
@@ -79,11 +79,12 @@ function PractitionerGroupTabs({
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.serviceId === serviceId) {
-            const practitioner = findPractitionerById(practitionerData, parseInt(pId));
+            const practitioner = practitionerData && findPractitionerById(practitionerData, parseInt(pId));
             return {
               ...service,
               any,
-              practitioner: pId !== "" && practitionerData && practitioner,
+              trainerPref: practitioner?.trainerPref,
+              practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
               unSelectedIds: !pId
                 ? practitionerData.filter((e) => {

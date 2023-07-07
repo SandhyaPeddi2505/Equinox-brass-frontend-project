@@ -122,7 +122,6 @@ const NewAppointmentDialog = ({
     });
     setIsShowBookingSummary(true);
   };
-
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
     setCustomerId(null);
@@ -284,10 +283,10 @@ const NewAppointmentDialog = ({
         return selectedStates?.location?.id;
       case 2:
         return serviceSelectionGrouped?.length;
-      case 4:
-        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
       case 3:
         return anyPractitioner.length > 0 || hasPractitionerData;
+      case 4:
+        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
       default:
         return true;
     }
