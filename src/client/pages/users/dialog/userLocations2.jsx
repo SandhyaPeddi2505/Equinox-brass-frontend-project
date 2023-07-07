@@ -14,7 +14,7 @@ import {
   Typography
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
-import { createUser, updateUser,deleteUser, getUsers, } from "@redux/slices/users";
+import { createUser, updateUser, deleteUser, getUsers } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
@@ -92,9 +92,9 @@ const userLocations2 = (props) => {
 
   useEffect(() => {
     if (props?.userChange) {
-      setShowSaveCancel(props?.userChange)
+      setShowSaveCancel(props?.userChange);
     }
-  }, [props.userChange])
+  }, [props.userChange]);
 
   useEffect(() => {
     dispatch(getUserRolesData())
@@ -189,23 +189,23 @@ const userLocations2 = (props) => {
     return Object.assign({}, ...keyValues);
   };
   const homeAndDeleteIcon = (isHomeLocation, id) => {
-
-    return <>
-      {
-        isHomeLocation && <>
-          <HomeOutlinedIcon sx={UserStyles().flexEnd} />
-        </>
-      }
-      <img
-        src={DeleteBlueAction}
-        onClick={() => {
-          setIsDeleteOpen(true);
-          setDeleteID(id);
-        }}
-      />
-    </>
-
-  }
+    return (
+      <>
+        {isHomeLocation && (
+          <>
+            <HomeOutlinedIcon sx={UserStyles().flexEnd} />
+          </>
+        )}
+        <img
+          src={DeleteBlueAction}
+          onClick={() => {
+            setIsDeleteOpen(true);
+            setDeleteID(id);
+          }}
+        />
+      </>
+    );
+  };
 
   const handleAlertDeleteOpen = () => {
     setIsDeleteOpen(!isDeleteOpen);
@@ -343,7 +343,7 @@ const userLocations2 = (props) => {
     };
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
-      payload.user.accessLocked = props?.activeSwitch ;
+      payload.user.accessLocked = props?.activeSwitch;
       payload.modifiedBy = {
         userId: getCachedUser().username,
         role: "MEMBER"
@@ -361,7 +361,7 @@ const userLocations2 = (props) => {
         .then((response) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers())
+          dispatch(getUsers());
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -374,7 +374,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers())
+          dispatch(getUsers());
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -392,7 +392,7 @@ const userLocations2 = (props) => {
           setIsLoading(false);
           props.handleClose();
           getUsersList(true);
-          dispatch(getUsers())
+          dispatch(getUsers());
           dispatch(
             showSnackBar({
               open: true,
@@ -405,7 +405,7 @@ const userLocations2 = (props) => {
         .catch((err) => {
           setIsLoading(false);
           props.handleClose();
-          dispatch(getUsers())
+          dispatch(getUsers());
           getUsersList(true);
           dispatch(
             showSnackBar({
@@ -419,7 +419,7 @@ const userLocations2 = (props) => {
     }
   };
   const handleChange = (event) => {
-    setShowSaveCancel(true)
+    setShowSaveCancel(true);
     let index;
     let asLoc;
     assignedLoc &&
@@ -464,7 +464,7 @@ const userLocations2 = (props) => {
                         paddingLeft: "24px",
                         paddingRight: "24px"
                       }}
-                    // sx={UserStyles().borderBottomStyle07Solid}
+                      // sx={UserStyles().borderBottomStyle07Solid}
                     >
                       <Typography>{obj?.name}</Typography>
                       <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
@@ -507,22 +507,21 @@ const userLocations2 = (props) => {
                     return <MenuItem value={data.id}>{data.name}</MenuItem>;
                   })}
                 </Select>
-                {newlySelctedLocation && (<>
-                  <Box sx={{ display: "flex" }}>
-                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
-                      {locales[language].LOCATION_NAME}{" "}
-                    </Typography>
-                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
-
-                  </Box>
-                  <Box sx={{ display: "flex" }}>
-                    <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
-                      {locales[language].ADDRESS}
-                    </Typography>
-                    <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
-                  </Box>
-                </>
-
+                {newlySelctedLocation && (
+                  <>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                        {locales[language].LOCATION_NAME}{" "}
+                      </Typography>
+                      <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
+                    </Box>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                        {locales[language].ADDRESS}
+                      </Typography>
+                      <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
+                    </Box>
+                  </>
                 )}
                 <SelectUnselectChips
                   selectText={locales[language].SELECTED_ROLES}
@@ -594,7 +593,9 @@ const userLocations2 = (props) => {
                     </Box>
                     <Box sx={UserStyles().locationsMetaData}>
                       <Typography sx={UserStyles().locationDetailTitle}>{locales[language].ADDRESS}</Typography>
-                      <Typography sx={UserStyles().userAddress}>{currentLocation?.address ? currentLocation?.address : '--'}</Typography>
+                      <Typography sx={UserStyles().userAddress}>
+                        {currentLocation?.address ? currentLocation?.address : "--"}
+                      </Typography>
                     </Box>
                     <SelectUnselectChips
                       assignedText={locales[language].ASSIGNED_ROLES}
@@ -634,11 +635,11 @@ const userLocations2 = (props) => {
             ) : (
               showSaveCancel && (
                 <>
-                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                  <Button autoFocus disabled={isLoading} onClick={props.handleClose} sx={UserStyles().cancelButton}>
                     {locales[language].CANCEL}
                   </Button>
                   <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                    Save 
+                    Save
                   </Button>
                 </>
               )
