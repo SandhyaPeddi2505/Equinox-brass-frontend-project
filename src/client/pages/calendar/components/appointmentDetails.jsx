@@ -4,6 +4,7 @@ import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider } from "@mui/mat
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
+import { useLocation } from "react-router-dom";
 
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
@@ -15,22 +16,27 @@ import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import ProfileDetails from "./tabs/profileDetails";
 import PaymentDetails from "./paymentDetails";
+import { getCapitalizedText } from "@utils/appointment"
+import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
+import { getCachedUser } from "@config/msal-auth";
 
 const AppointmentDetails = (props) => {
+  console.log(getCachedUser());
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const dispatch = useDispatch();
-  const [serviceDetails, setServiceDetails] = useState({});
   const [customerData, setCusomerData] = useState({});
-
+  const [isCheckIn, setIsCheckIn] = useState(false);
+  const location = useLocation();
+  const selectedEvent = location?.state?.selectedEvent;
+  console.log(selectedEvent);
   useEffect(() => {
     return () => {
       dispatch(getEventDetails())
         .unwrap()
         .then((resp) => {
           setCusomerData(resp?.customer);
-          setServiceDetails(resp?.customer?.serviceDetails[0]);
         })
         .catch((err) => {
           dispatch(
@@ -42,15 +48,38 @@ const AppointmentDetails = (props) => {
           );
         });
     };
-  }, []);
-
+  }, [isCheckIn]);
   
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
 
-  function getCapitalizedText(text) {
-    return text?.replace(text[0], text[0].toUpperCase());
+ 
+  const handleCheckIn = () => {
+    console.log(isCheckIn);
+    // setIsCheckIn(!isCheckIn);
+    const payload = {
+      isCheckIn: !customerData?.isCheckIn,
+      customerId: selectedEvent?.customerId,
+      appointmentId: selectedEvent?.id
+    };
+    console.log(payload);
+    dispatch(updateCheckIn(payload))
+      .unwrap()
+      .then((resp) => {
+        console.log(resp);
+        setIsCheckIn(true);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+
   }
   return (
     <>
@@ -91,8 +120,8 @@ const AppointmentDetails = (props) => {
                     </Box>
                   </Typography>
                 </Box>
-                <Typography sx={CalendarStyles().checkInText}>
-                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon}  />
                   {locales[language].CHECK_IN}
                 </Typography>
               </Box>

@@ -5,6 +5,7 @@
     "firstname": "soham",
     "lastname": "more",
     "clientType": "Member",
+    "isCheckedIn": false,
     "profileDetails": {
       "email": "soham.in@mouritech.com",
       "alternateEmail": "soham.in@mouritech.com",

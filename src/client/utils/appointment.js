@@ -217,3 +217,10 @@ export const filterDirectServices = (services) => {
   }
   return directServices;
 };
+export const getSumOfDuration = (addOns) => {
+  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration?.substring(0, x?.duration?.length - 1)), 0)}m `;
+};
+
+export const getCapitalizedText = (text) => {
+  return text?.replace(text[0], text[0].toUpperCase());
+};

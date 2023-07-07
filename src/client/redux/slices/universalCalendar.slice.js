@@ -8,7 +8,9 @@ const initialState = {
   addEvent: { loading: false, data: [], error: "" },
   editEvent: { loading: false, data: [], error: "" },
   resourceList: { loading: false, data: [], error: "" },
-  eventDetails: { loading: false, data: [], error: "" }
+  eventDetails: { loading: false, data: [], error: "" },
+  updateMarkAsPaid: { loading: false, data: [], error: "" },
+  updateCheckIn: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -45,6 +47,26 @@ export const universalCalendarSlice = createSlice({
       state.eventDetails.error = ""; // action.error.message;
       state.eventDetails.data = [];
     },
+    registerUpdateMarkAsPaid: (state, { payload }) => {
+      state.updateMarkAsPaid.data = { ...payload.data };
+      payload.callBack();
+    },
+    clearRegisterUpdateMarkAsPaid: (state) => {
+      state.updateMarkAsPaid.loading = false;
+      state.updateMarkAsPaid.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
+      state.updateMarkAsPaid.error = ""; // action.error.message;
+      state.updateMarkAsPaid.data = [];
+    },
+    registerUpdateCheckIn: (state, { payload }) => {
+      state.updateCheckIn.data = { ...payload.data };
+      payload.callBack();
+    },
+    clearRegisterUpdateCheckIn: (state) => {
+      state.updateCheckIn.loading = false;
+      state.updateCheckIn.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
+      state.updateCheckIn.error = ""; // action.error.message;
+      state.updateCheckIn.data = [];
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getResourcesList.pending, (state) => {
@@ -101,6 +123,42 @@ export const universalCalendarSlice = createSlice({
       state.eventDetails.error = ""; // action.error.message;
       state.eventDetails.data = [];
     });
+    builder.addCase(updateMarkAsPaid.pending, (state) => {
+      state.updateMarkAsPaid.loading = true;
+      state.updateMarkAsPaid.error = "";
+      state.updateMarkAsPaid.success = "";
+      state.updateMarkAsPaid.data = [];
+    });
+    builder.addCase(updateMarkAsPaid.fulfilled, (state, action) => {
+      state.updateMarkAsPaid.loading = false;
+      state.updateMarkAsPaid.success = "success";
+      state.updateMarkAsPaid.data = [action.payload];
+      state.updateMarkAsPaid.error = "";
+    });
+    builder.addCase(updateMarkAsPaid.rejected, (state, action) => {
+      state.updateMarkAsPaid.eventDetails.loading = false;
+      state.updateMarkAsPaid.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateMarkAsPaid.eventDetails.error = ""; // action.error.message;
+      state.updateMarkAsPaid.eventDetails.data = [];
+    });
+    builder.addCase(updateCheckIn.pending, (state) => {
+      state.updateCheckIn.loading = true;
+      state.updateCheckIn.error = "";
+      state.updateCheckIn.success = "";
+      state.updateCheckIn.data = [];
+    });
+    builder.addCase(updateCheckIn.fulfilled, (state, action) => {
+      state.updateCheckIn.loading = false;
+      state.updateCheckIn.success = "success";
+      state.updateCheckIn.data = [action.payload];
+      state.updateCheckIn.error = "";
+    });
+    builder.addCase(updateCheckIn.rejected, (state, action) => {
+      state.updateCheckIn.eventDetails.loading = false;
+      state.updateCheckIn.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateCheckIn.eventDetails.error = ""; // action.error.message;
+      state.updateCheckIn.eventDetails.data = [];
+    });
   }
 });
 
@@ -118,4 +176,14 @@ export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
 
 export const { registerResources, clearRegisterResources } = universalCalendarSlice.actions;
 
+export const updateMarkAsPaid = createAsyncThunk("updateAvailability", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
+export const updateCheckIn = createAsyncThunk("updateAvailability", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
 export default universalCalendarSlice.reducer;

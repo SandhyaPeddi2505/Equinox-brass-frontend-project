@@ -211,6 +211,12 @@ export const UNIVERSAL_CALENDAR = {
   },
   getEventDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+  },
+  updateMarkAsPaid: () => {
+    return `${BASE_URI_LOCAL_TEST}/updateMarkAsPaid`;
+  },
+  updateCheckIn: () => {
+    return `${BASE_URI_LOCAL_TEST}/updateCheckIn`;
   }
 };
 export const PERMISSIONS = {

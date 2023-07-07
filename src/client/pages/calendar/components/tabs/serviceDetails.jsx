@@ -3,14 +3,11 @@ import CalendarStyles from "../../calendarStyleConstants";
 import { Box, Typography, Grid, Divider } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-
+import { getSumOfDuration } from "@utils/appointment";
 export default function ServiceDetails({ service }) {
-  console.log(service)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const getSumOfDuration = (addOns) => {
-    return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration?.substring(0, x?.duration?.length - 1)), 0)}m `;
-  };
+
   return (
     <>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
