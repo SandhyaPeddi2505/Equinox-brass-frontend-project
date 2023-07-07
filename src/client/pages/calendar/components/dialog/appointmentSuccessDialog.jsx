@@ -3,7 +3,7 @@ import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mu
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import moment from "moment";
@@ -21,28 +21,28 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
         onClose={onClose}
         fullWidth
         maxWidth="xs"
-        PaperProps={AppointmentStyles().dialogBoxPaperProps}
+        PaperProps={DialogStyles().dialogBoxPaperProps}
       >
-        <DialogContent sx={AppointmentStyles().appointmentDialogContent}>
-          <Box sx={AppointmentStyles().appointmentBox}>
+        <DialogContent sx={DialogStyles().appointmentDialogContent}>
+          <Box sx={DialogStyles().appointmentBox}>
             <Box>
-              <Box sx={AppointmentStyles().appointmentDialogWrapper}>
+              <Box sx={DialogStyles().appointmentDialogWrapper}>
                 <DialogTitle id="customized-dialog-title"></DialogTitle>
-                <Close sx={AppointmentStyles().appointmentCloseBtn} onClick={onClose}></Close>
+                <Close sx={DialogStyles().appointmentCloseBtn} onClick={onClose}></Close>
               </Box>
 
-              <Box sx={AppointmentStyles().appointmentTypographyWrapper}>
+              <Box sx={DialogStyles().appointmentTypographyWrapper}>
                 <img src={successDialogIcon} height="150" />
-                <Typography sx={AppointmentStyles().appointmentDoneTypography}>Success</Typography>
-                <Typography sx={AppointmentStyles().appointmentContentTypography}>
+                <Typography sx={DialogStyles().appointmentDoneTypography}>Success</Typography>
+                <Typography sx={DialogStyles().appointmentContentTypography}>
                   Your appointment has been cancelled
                 </Typography>
-                <Typography sx={AppointmentStyles().appointmentClientName}>
+                <Typography sx={DialogStyles().appointmentClientName}>
                   We will promptly initiate the refund process for your payment. You can expect refund within 3 to 4 working days.
                 </Typography>
               </Box>
 
-              <Button autoFocus onClick={onClose} sx={AppointmentStyles().appointmentDoneBtn}>
+              <Button autoFocus onClick={onClose} sx={DialogStyles().appointmentDoneBtn}>
               Okay
               </Button>
             </Box>

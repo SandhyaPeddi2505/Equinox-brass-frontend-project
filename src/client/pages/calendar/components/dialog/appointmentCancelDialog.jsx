@@ -3,7 +3,7 @@ import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mu
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
@@ -52,22 +52,22 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         onClose={onClose}
         fullWidth
         maxWidth="xs"
-        PaperProps={AppointmentStyles().dialogBoxPaperProps}
+        PaperProps={DialogStyles().dialogBoxPaperProps}
       >
-        <DialogContent sx={AppointmentStyles().appointmentDialogContent}>
-          <Box sx={AppointmentStyles().appointmentBox}>
+        <DialogContent sx={DialogStyles().appointmentDialogContent}>
+          <Box sx={DialogStyles().appointmentBox}>
             <Box>
-              <Box sx={AppointmentStyles().appointmentDialogWrapper}>
+              <Box sx={DialogStyles().appointmentDialogWrapper}>
                 <DialogTitle id="customized-dialog-title"></DialogTitle>
-                <Close sx={AppointmentStyles().appointmentCloseBtn} onClick={onClose}></Close>
+                <Close sx={DialogStyles().appointmentCloseBtn} onClick={onClose}></Close>
               </Box>
 
-              <Box sx={AppointmentStyles().appointmentTypographyWrapper}>
+              <Box sx={DialogStyles().appointmentTypographyWrapper}>
                 <img src={successDialogIcon} height="150" />
-                <Typography sx={AppointmentStyles().appointmentDoneTypography}>Cancel Appointment</Typography>
-                <Typography sx={AppointmentStyles().appointmentDoneTypography}>Allean Brewer</Typography>
-                <Typography sx={AppointmentStyles().appointmentClientName}>Date | Time</Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>Service to take</Typography>
+                <Typography sx={DialogStyles().appointmentDoneTypography}>Cancel Appointment</Typography>
+                <Typography sx={DialogStyles().appointmentDoneTypography}>Allean Brewer</Typography>
+                <Typography sx={DialogStyles().appointmentClientName}>Date | Time</Typography>
+                <Typography sx={DialogStyles().appointmentDataboxTypography}>Service to take</Typography>
               </Box>
               <hr />
               <form onSubmit={handleSubmit(onSubmit)}>
@@ -95,7 +95,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   onClick={() => {
                     onClose();
                   }}
-                  sx={AppointmentStyles().appointmentDoneBtn}
+                  sx={DialogStyles().appointmentDoneBtn}
                 >
                   Cancel Appointment
                 </Button>
