@@ -12,10 +12,14 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
-import Alert from '@mui/material/Alert';
+import Alert from "@mui/material/Alert";
+import { useDispatch } from "react-redux";
+import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 
 const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const dispatch = useDispatch();
+  const [ appointmentDetails, setAppointmentDetails] = useState([]);
   // handling penalty
   const targetDate = "2023-07-06T20:57:00"; // date props
   const [isCrossed, setIsCrossed] = useState(isDateCrossed(targetDate));
@@ -44,7 +48,17 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
     console.log(data);
     setAppointmentSuccess(true);
   };
-  console.log(!isCrossed, "under 24 hrs from given time");
+
+  useEffect(() => {
+    return () => {
+      dispatch(getEventDetails())
+        .unwrap()
+        .then((resp) => {
+          setAppointmentDetails(resp?.customer);
+        });
+    };
+  }, []);
+
   return (
     <>
       <Dialog
@@ -72,7 +86,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
               </Box>
               <hr />
               <Box sx={DialogStyles().appointmentTypographyWrapper}>
-              <Alert severity="error">This is a warning alert — check it out!</Alert>
+                <Alert severity="error">This is a warning alert — check it out!</Alert>
               </Box>
               <form onSubmit={handleSubmit(onSubmit)}>
                 <FormControl>
@@ -92,7 +106,6 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                     )}
                   />
                 </FormControl>
-                {/* <button type="submit">Submit</button> */}
                 <Button
                   type="submit"
                   autoFocus
