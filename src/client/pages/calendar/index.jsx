@@ -33,6 +33,8 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
+  const currentRoute = window.location.pathname;
+  console.log(currentRoute);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
@@ -340,27 +342,7 @@ const CalenderView = () => {
           <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
         </Box>
         <Box sx={CalendarStyles().filterContainer}>
-          <Button
-            id="basic-button"
-            size="medium"
-            aria-controls=""
-            aria-haspopup="true"
-            aria-expanded=""
-            sx={CommonStyleConstants().filterButton}
-            onClick={showOnlyMyCalendar}
-          >
-            {locales[language].ONLY_MY_CALENDAR}
-          </Button>
-          <Select
-            sx={CommonStyleConstants().filterButton}
-            disabled={!showMyCalendar}
-            value={calendarView}
-            onChange={changeCalendarView}
-          >
-            <MenuItem value={"day"}>{locales[language].DAY_VIEW}</MenuItem>
-            <MenuItem value={"week"}>{locales[language].WEEK_VIEW}</MenuItem>
-          </Select>
-          <Box sx={CalendarStyles().filterContainer}>
+          {currentRoute === "/trainer-calendar" && (
             <Button
               id="basic-button"
               size="medium"
@@ -368,32 +350,49 @@ const CalenderView = () => {
               aria-haspopup="true"
               aria-expanded=""
               sx={CommonStyleConstants().filterButton}
+              onClick={showOnlyMyCalendar}
             >
-              <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
-              <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+              {locales[language].ONLY_MY_CALENDAR}
             </Button>
-            <Menu
-              id="basic-menu"
-              anchorEl=""
-              open=""
-              onClose=""
-              MenuListProps={{
-                "aria-labelledby": "basic-button"
-              }}
-            >
-              <MenuItem sx={CalendarStyles().filterListBg}>
-                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                  <Checkbox
-                    sx={{
-                      borderRadius: 0,
-                      color: "#E4E4E4",
-                      "&.Mui-checked": { color: "#8C71DF" }
-                    }}
-                  />
-                  {locales[language].NAME}
-                </Box>
-              </MenuItem>
-            </Menu>
+          )}
+          <Box sx={CalendarStyles().filterContainer}>
+            {currentRoute !== "/trainer-calendar" && (
+              <>
+                <Button
+                  id="basic-button"
+                  size="medium"
+                  aria-controls=""
+                  aria-haspopup="true"
+                  aria-expanded=""
+                  sx={CommonStyleConstants().filterButton}
+                >
+                  <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
+                  <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+                </Button>
+                <Menu
+                  id="basic-menu"
+                  anchorEl=""
+                  open=""
+                  onClose=""
+                  MenuListProps={{
+                    "aria-labelledby": "basic-button"
+                  }}
+                >
+                  <MenuItem sx={CalendarStyles().filterListBg}>
+                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                      <Checkbox
+                        sx={{
+                          borderRadius: 0,
+                          color: "#E4E4E4",
+                          "&.Mui-checked": { color: "#8C71DF" }
+                        }}
+                      />
+                      {locales[language].NAME}
+                    </Box>
+                  </MenuItem>
+                </Menu>
+              </>
+            )}
             <Button
               id="basic-button"
               size="medium"
@@ -428,6 +427,17 @@ const CalenderView = () => {
               </MenuItem>
             </Menu>
           </Box>
+          {currentRoute === "/trainer-calendar" && (
+            <Select
+              sx={CommonStyleConstants().filterButton}
+              disabled={!showMyCalendar}
+              value={calendarView}
+              onChange={changeCalendarView}
+            >
+              <MenuItem value={"day"}>{locales[language].DAY_VIEW}</MenuItem>
+              <MenuItem value={"week"}>{locales[language].WEEK_VIEW}</MenuItem>
+            </Select>
+          )}
         </Box>
       </Box>
       {myEvents.length > 0 && !showMyCalendar && (
