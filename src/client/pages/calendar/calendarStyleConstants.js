@@ -175,6 +175,19 @@ const CalendarStyles = () => {
       background: "#8c71df"
     }
   };
+  const paidButton = {
+    background: "white",
+    color: "lightgreen",
+    fontSize: "10px",
+    height: "24px",
+    width: "auto",
+    textTransform: "capitalize",
+    borderRadius: "5px",
+    border: "1px solid ligthgreen",
+    "&:hover": {
+      cursor: "pointer"
+    }
+  };
   const warningIcon = {
     fontSize: "50px",
     color: "#ffb400"
@@ -1034,7 +1047,8 @@ const CalendarStyles = () => {
     flexSpaceBetween,
     flexStart,
     userProfileImg,
-    dialogTitleText
+    dialogTitleText,
+    paidButton
   };
 };
 

@@ -43,7 +43,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [invoiceId, setInvoiceId] = useState("");
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isMarkAsPaid, setIsMarkAsPaid] = useState(false);
+  const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isMarkAsPaid);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
@@ -336,9 +336,15 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
           <Typography sx={CalendarStyles().collapseTableBody}>
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
-          <Button onClick={handleMarkAsDone} sx={CalendarStyles().markAsPaidButton}>
-            {locales[language].MARK_AS_PAID}
-          </Button>
+          {isMarkAsPaid ? (
+            <Button onClick={handleMarkAsDone} sx={CalendarStyles().paidButton}>
+              {locales[language].PAID}
+            </Button>
+          ) : (
+            <Button onClick={handleMarkAsDone} sx={CalendarStyles().markAsPaidButton}>
+              {locales[language].MARK_AS_PAID}
+            </Button>
+          )}
         </Box>
 
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>

@@ -372,7 +372,7 @@
   "ORDER_ID": "numéro de commande",
   "PAID_CONFIRM_TEXT": "La totalité du paiement a été collectée dans MoSo ?",
   "PAYMENT_SUMMARY" : "Résumé de paiement",
-  "UPDATED_BY":"Mis à jour par"
-
+  "UPDATED_BY":"Mis à jour par",
+  "PAID": "Payé"
 }
  

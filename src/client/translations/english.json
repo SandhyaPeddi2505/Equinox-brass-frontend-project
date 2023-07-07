@@ -395,5 +395,6 @@
   "ORDER_ID": "Order ID",
   "PAID_CONFIRM_TEXT": "The whole payment was colleted in MoSo?",
   "PAYMENT_SUMMARY" : "Payment Summary",
-  "UPDATED_BY": "Updated By"
+  "UPDATED_BY": "Updated By",
+  "PAID": "Paid"
 }
