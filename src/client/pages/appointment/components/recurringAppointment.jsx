@@ -40,15 +40,12 @@ import {
 } from "@mui/material";
 
 const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => {
-    console.log('selectedSlotDate', selectedSlotDate);
-    console.log('timesSlot', timesSlot);
-
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
     const [repeatInterval, setRepeatInterval] = useState("week");
     const [customInterval, setCustomInterval] = useState(1);
     const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
-    const [endDate, setEndDate] = useState(null);
+    const [endDate, setEndDate] = useState();
     const [startDate, setStartDate] = useState(new Date(selectedDate));
     const [radioValue, setRadioValue] = useState("OnDay");
     const [dayChange, SetDayChange] = useState("Sunday");
@@ -58,6 +55,14 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
     const formattedStartDate = moment(startDate).format("MM/DD/YYYY");
     const formattedEndDate = endDate ? moment(endDate).format("MM/DD/YYYY") : "";
+    const [customIntervalError, setCustomIntervalError] = useState(false);
+    const [dayInputError, setDayInputError] = useState(false);
+    const [monthIntervalError, setMonthIntervalError] = useState(false);
+    const [ontheDisabled, setOntheDisabled] = useState(false);
+    const [datePickerError, setDatePickerError] = useState(false);
+    const [endDateError, setEndDateError] = useState(false);
+    const [checkboxError, setCheckboxError] = useState(false);
+    const [isAvailablity, setIsAvailablity] = useState(true);
 
     const daysCheckBoxes = [
         {
@@ -118,342 +123,440 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
         }
     ];
     const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheckBoxes);
-
-    console.log('daysCheckBoxesData', daysCheckBoxesData);
-    const handleRepeatIntervalChange = (event) => {
-        setRepeatInterval(event.target.value);
-        setDaysCheckBoxesData(daysCheckBoxes);
-    };
-
-    const handelMonthChange = (event) => {
-        SetMonthChange(event.target.value);
-    };
-
-    const handelOnDayInputChange = (event) => {
-        const value = event.target.value;
-        // const regex = REGEX?.oneToThirtyOne// Regex pattern to match values between 1 and 31
-        const regex = /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/;
-
-        if (value === "" || regex.test(value)) {
-            setOnDayInput(value);
+    const checkFieldsEmpty = () => {
+        if (
+            !startDate ||
+            (repeatInterval !== "year" && !customInterval) ||
+            (repeatInterval === "month" && radioValue === "OnDay" && !onDayInput) ||
+            (repeatInterval === "month" && radioValue === "OnThe" && (!weekChange || !dayChange)) ||
+            (repeatInterval === "year" && (!monthChange || !onDayInput)) ||
+            !endDate ||
+            customIntervalError ||
+            dayInputError ||
+            monthIntervalError ||
+            datePickerError ||
+            endDateError ||
+            checkboxError
+        ) {
+            setIsAvailablity(true);
+        } else {
+            setIsAvailablity(false);
         }
     };
-    console.log('days', days);
-    const handleCustomIntervalChange = (event) => {
-        const value = event.target.value;
+
+useEffect(() => {
+    checkFieldsEmpty();
+}, [startDate, repeatInterval, customInterval, radioValue, onDayInput, weekChange, dayChange, monthChange, endDate, customIntervalError, dayInputError, monthIntervalError, datePickerError, endDateError, checkboxError]);
+
+
+const handleRepeatIntervalChange = (event) => {
+    if (event.target.value === "month") {
+        setCustomInterval(1);
+    }
+    setRepeatInterval(event.target.value);
+    setDaysCheckBoxesData(daysCheckBoxes);
+};
+
+const handelMonthChange = (event) => {
+    SetMonthChange(event.target.value);
+};
+
+const handelOnDayInputChange = (event) => {
+    const value = event.target.value;
+    // const regex = REGEX?.oneToThirtyOne// Regex pattern to match values between 1 and 31
+    const regex = /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/;
+    if (value === "" || value === null) {
+        setDayInputError(true);
+        setIsAvailablity(true)
+        setOnDayInput(value);
+        setOntheDisabled(true)
+    }
+    else if (regex.test(value)) {
+        setOnDayInput(value);
+        setDayInputError(false)
+        setIsAvailablity(false)
+        setOntheDisabled(false)
+    }
+};
+const handleCustomIntervalChange = (event) => {
+    const value = event.target.value;
+    if (repeatInterval === 'month') {
+        const regex = /^[1-6]$/;
+        // const regex = regex?.oneToNineNine;
+        if (value === "" || value === null) {
+            setCustomIntervalError(true);
+            setCustomInterval(value);
+            setMonthIntervalError(false)
+            setIsAvailablity(true)
+        }
+        else if (value > 6) {
+            setMonthIntervalError(true)
+        }
+        else if (regex.test(value)) {
+            setCustomInterval(value);
+            setCustomIntervalError(false);
+            setMonthIntervalError(false);
+            setIsAvailablity(false)
+        }
+    } else {
         const regex = /^(?:[1-9]|[1-9][0-9])$/;
         // const regex = regex?.oneToNineNine;
-        if (value === "" || regex.test(value)) {
+        if (value === "" || value === null) {
+            setCustomIntervalError(true);
             setCustomInterval(value);
+            setIsAvailablity(true)
+        } else if (regex.test(value)) {
+            setCustomInterval(value);
+            setCustomIntervalError(false);
+            setIsAvailablity(false)
         }
-    };
+    }
 
-    const handleEndDateChange = (date) => {
-        setEndDate(date);
-    };
+};
 
-    const handleCheckAvailability = () => {
-        // Perform availability check logic here
-    };
-    const handelDayChange = (event) => {
-        console.log("handelDayChange", event);
-        SetDayChange(event.target.value);
-    };
-    const handelWeekChange = (event) => {
-        console.log("handelWeekChange", event);
-        SetWeekChange(event.target.value);
-    };
+const handleEndDateChange = (date) => {
+    if (!date) {
+        setEndDateError(true);
+        setIsAvailablity(true)
+    } else {
+        setEndDateError(false);
+        setIsAvailablity(false)
+    }
+    setEndDate(date);
+};
 
-    const handleDayCheck = (checkboxName) => {
-        setDaysCheckBoxesData(
-            daysCheckBoxesData.map((checkboxData) => {
-                if (checkboxName === checkboxData.name) {
-                    checkboxData.isChecked = !checkboxData.isChecked;
-                }
-                return checkboxData;
-            })
-        );
-    };
+const handleCheckAvailability = () => {
+    // Perform availability check logic here
+};
+const handelDayChange = (event) => {
+    SetDayChange(event.target.value);
+};
+const handelWeekChange = (event) => {
+    SetWeekChange(event.target.value);
+};
 
-    const handleRadioChange = (event) => {
-        const selectedValue = event.target.value;
+const handleDayCheck = (checkboxName) => {
+    setDaysCheckBoxesData((prevData) => {
+        const updatedData = prevData.map((checkboxData) => {
+            if (checkboxName === checkboxData.name) {
+                checkboxData.isChecked = !checkboxData.isChecked;
+            }
+            return checkboxData;
+        });
 
-        if (selectedValue === "OnDay") {
-            setRadioValue(selectedValue);
-            setDisableOnThe(true);
-            setDisableOnDay(false);
-
-        } else if (selectedValue === "OnThe") {
-            setRadioValue(selectedValue);
-            setDisableOnDay(true);
-            setDisableOnThe(false);
-        }
-    };
-
-    const renderRadioButtons = () => {
-
-        if (repeatInterval === "week") {
-            return (
-                <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
-                    {daysCheckBoxesData.map((dayCheckBox, idx) => {
-                        return (
-                            <>
-                                <Checkbox
-                                    icon={<img src={dayCheckBox.icon} />}
-                                    checkedIcon={<img src={dayCheckBox.iconChecked} />}
-                                    checked={dayCheckBox.isChecked}
-                                    onChange={() => handleDayCheck(dayCheckBox.name)}
-                                    disabled={dayCheckBox.readOnly}
-                                />
-                            </>
-                        );
-                    })}
-                </Grid>
-            );
-        }
-        else if (repeatInterval === "month") {
-
-            return (
-                <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
-                    <FormLabel component="legend"></FormLabel>
-                    <RadioGroup value={radioValue} onChange={handleRadioChange}>
-                        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                            <FormControlLabel value="OnDay" control={<Radio />} label="On" />
-
-                            <Input
-                                type="number"
-                                value={onDayInput}
-                                onChange={handelOnDayInputChange}
-                                placeholder="Day"
-                                disabled={disableOnDay}
-                            />
-                        </Box>
-                        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                            <FormControlLabel value="OnThe" control={<Radio />} label="On The" />
-
-                            <FormControl>
-                                <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
-                                    {week &&
-                                        week?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-
-                            <FormControl>
-                                <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
-                                    {days &&
-                                        days?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-                        </Box>
-                    </RadioGroup>
-                </FormControl>
-            );
-        } else if (repeatInterval === "year") {
-
-            return (
-                <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
-                    <FormLabel component="legend"></FormLabel>
-                    <RadioGroup value={radioValue} onChange={handleRadioChange}>
-                        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                            <FormControlLabel value="OnDay" control={<Radio />} label="On" />
-                            <FormControl>
-                                <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnDay}>
-                                    {month &&
-                                        month?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-                            <Input
-                                type="number"
-                                value={onDayInput}
-                                onChange={handelOnDayInputChange}
-                                placeholder="Day"
-                            />
-
-
-                        </Box>
-                        <br></br>
-                        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                            <FormControlLabel value="OnThe" control={<Radio />} label="On The" />
-
-                            <FormControl>
-                                <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
-                                    {week &&
-                                        week?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-                            <FormControl>
-                                <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
-                                    {days &&
-                                        days?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-
-                            <FormControl>
-                                <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnThe}>
-                                    {month &&
-                                        month?.map((option) => (
-                                            <MenuItem key={option.label} value={option.value} >
-                                                {option.label}
-                                            </MenuItem>
-                                        ))}
-                                </Select>
-                            </FormControl>
-                        </Box>
-                    </RadioGroup>
-                </FormControl>
-            );
-        }
-
-        return null;
-    };
-    const renderselectedLine = () => {
-
-        const checkDetails = daysCheckBoxesData
-            .filter((dayCheckBox) => dayCheckBox.isChecked);
-
-        var str = "";
-        if (checkDetails.length === 7) {
-            str = "everyDay"
+        const isAtLeastOneChecked = updatedData.some((checkboxData) => checkboxData.isChecked);
+        if (isAtLeastOneChecked) {
+            setIsAvailablity(false)
         } else {
-            str = checkDetails.map((dayCheckBox, idx) => (
-                (idx > 0 ? ", " : "") + dayCheckBox.name
-            )).join('');
+            setIsAvailablity(true)
         }
+        setCheckboxError(!isAtLeastOneChecked);
+
+        return updatedData;
+    });
+};
+
+const handleRadioChange = (event) => {
+    const selectedValue = event.target.value;
+
+    if (selectedValue === "OnDay") {
+        setRadioValue(selectedValue);
+        setDisableOnThe(true);
+        setDisableOnDay(false);
+
+    } else if (selectedValue === "OnThe") {
+        setRadioValue(selectedValue);
+        setDisableOnDay(true);
+        setDisableOnThe(false);
+    }
+};
+
+const renderRadioButtons = () => {
+
+    if (repeatInterval === "week") {
+        return (
+            <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
+                {daysCheckBoxesData.map((dayCheckBox, idx) => {
+                    return (
+                        <>
+                            <Checkbox
+                                icon={<img src={dayCheckBox.icon} />}
+                                checkedIcon={<img src={dayCheckBox.iconChecked} />}
+                                checked={dayCheckBox.isChecked}
+                                onChange={() => handleDayCheck(dayCheckBox.name)}
+                                disabled={dayCheckBox.readOnly}
+                                error={checkboxError}
+                            />
+                        </>
+                    );
+                })}
+                {checkboxError && <Box sx={{ color: "red" }}>day is required</Box>}
+            </Grid>
+
+        );
+    }
+    else if (repeatInterval === "month") {
+
+        return (
+            <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
+                <FormLabel component="legend"></FormLabel>
+                <RadioGroup value={radioValue} onChange={handleRadioChange}>
+                    <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+                        <FormControlLabel value="OnDay" control={<Radio />} label="On" />
+
+                        <Input
+                            type="number"
+                            value={onDayInput}
+                            onChange={handelOnDayInputChange}
+                            placeholder="Day"
+                            disabled={disableOnDay}
+                        />
+                    </Box>
+                    <Box sx={{ color: "red" }}>{dayInputError ? "This field is required" : ""}</Box>
+                    <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+                        <FormControlLabel disabled={ontheDisabled} value="OnThe" control={<Radio />} label="On The" />
+
+                        <FormControl>
+                            <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
+                                {week &&
+                                    week?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+
+                        <FormControl>
+                            <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
+                                {days &&
+                                    days?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+                    </Box>
+                </RadioGroup>
+            </FormControl>
+        );
+    } else if (repeatInterval === "year") {
+
+        return (
+            <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
+                <FormLabel component="legend"></FormLabel>
+                <RadioGroup value={radioValue} onChange={handleRadioChange}>
+                    <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+                        <FormControlLabel value="OnDay" control={<Radio />} label="On" />
+                        <FormControl>
+                            <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnDay}>
+                                {month &&
+                                    month?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+                        <Input
+                            type="number"
+                            value={onDayInput}
+                            onChange={handelOnDayInputChange}
+                            placeholder="Day"
+                        />
 
 
-        if (repeatInterval === "week") {
-            return (
-                <Typography>
-                    Occurs {str === "everyDay" ? '' : 'every'} {customInterval == "1" ? '' : `${customInterval} weeks on`}{" "}
-                    {str}{" "}
-                    starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
-                </Typography>
-            );
-        }
-        else if (repeatInterval === "month") {
+                    </Box>
+                    <br></br>
+                    <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+                        <FormControlLabel value="OnThe" control={<Radio />} label="On The" />
 
-            return (
-                <Typography>
-                    Occurs every {customInterval == "1" ? "month" : `${customInterval} months`} {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange}` : `on day ${onDayInput}`}  starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
-                </Typography>
-            );
-        } else if (repeatInterval === "year") {
-            const monthName = moment(parseInt(monthChange), 'M').format('MMMM')
-            return (
-                <Typography>
-                    Occurs every year {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange} of ${monthName}` : `on day ${onDayInput} of 
-                ${monthName}`} {formattedEndDate && `until ${formattedEndDate}`}
-                </Typography>
-            );
-        }
+                        <FormControl>
+                            <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
+                                {week &&
+                                    week?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+                        <FormControl>
+                            <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
+                                {days &&
+                                    days?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+
+                        <FormControl>
+                            <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnThe}>
+                                {month &&
+                                    month?.map((option) => (
+                                        <MenuItem key={option.label} value={option.value} >
+                                            {option.label}
+                                        </MenuItem>
+                                    ))}
+                            </Select>
+                        </FormControl>
+                    </Box>
+                </RadioGroup>
+            </FormControl>
+        );
+    }
+
+    return null;
+};
+const renderselectedLine = () => {
+
+    const checkDetails = daysCheckBoxesData
+        .filter((dayCheckBox) => dayCheckBox.isChecked);
+
+    var str = "";
+    if (checkDetails.length === 7) {
+        str = "everyDay"
+    } else {
+        str = checkDetails.map((dayCheckBox, idx) => (
+            (idx > 0 ? ", " : "") + dayCheckBox.name
+        )).join('');
+    }
+
+
+    if (repeatInterval === "week") {
+        return (
+            <Typography>
+                Occurs {str === "everyDay" ? '' : 'every'} {customInterval == "1" ? '' : `${customInterval} weeks on`}{" "}
+                {str}{" "}
+                starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
+            </Typography>
+        );
+    }
+    else if (repeatInterval === "month") {
 
         return (
             <Typography>
-                Occurs every {customInterval} days starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
+                Occurs every {customInterval == "1" ? "month" : `${customInterval} months`} {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange}` : `on day ${onDayInput}`}  starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
             </Typography>
         );
-    };
+    } else if (repeatInterval === "year") {
+        const monthName = moment(parseInt(monthChange), 'M').format('MMMM')
+        return (
+            <Typography>
+                Occurs every year {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange} of ${monthName}` : `on day ${onDayInput} of 
+                ${monthName}`} {formattedEndDate && `until ${formattedEndDate}`}
+            </Typography>
+        );
+    }
 
-    const handleStartDateChange = (date) => {
-        setStartDate(date);
-    };
     return (
-        <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
-            <Typography variant="h5">Repeat</Typography>
-            <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                <Typography>Start:</Typography>
+        <Typography>
+            Occurs every {customInterval} days starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
+        </Typography>
+    );
+};
 
+const handleStartDateChange = (date) => {
+    if (!date) {
+        setDatePickerError(true);
+        setIsAvailablity(true)
+    } else {
+        setDatePickerError(false);
+        setIsAvailablity(false)
+    }
+    setStartDate(date);
+};
+return (
+    <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
+        <Typography variant="h5">Repeat</Typography>
+        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+            <Typography>Start:</Typography>
+
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <DatePicker
+                    label={locales[language].START_DATE}
+                    value={startDate}
+                    onChange={handleStartDateChange}
+                    renderInput={(params) => <TextField {...params} />}
+                    minDate={new Date()}
+                    error={datePickerError}
+                />
+            </LocalizationProvider>
+        </Box>
+        {datePickerError && <Box sx={{ color: "red" }}>Start date is required</Box>}
+
+        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+            <Typography>Repeat Every:</Typography>
+            <Box>
+                <Input
+                    type="number"
+                    value={customInterval}
+                    onChange={handleCustomIntervalChange}
+                    placeholder="Custom Interval"
+                    sx={{ marginRight: "8px" }}
+                    disabled={repeatInterval === "year"}
+                    error={customIntervalError}
+                />
+
+                <FormControl>
+                    <Select disabled={customIntervalError} value={repeatInterval} onChange={handleRepeatIntervalChange}>
+                        {calenderInverval &&
+                            calenderInverval?.map((option) => (
+                                <MenuItem key={option.label} value={option.value} >
+                                    {option.label}
+                                </MenuItem>
+                            ))}
+                    </Select>
+
+                </FormControl>
+                <Box sx={{ color: "red" }}>{customIntervalError ? "This field is required" : ""}</Box>
+                <Box sx={{ color: "red" }}>{monthIntervalError ? "please enter in between 1-6 " : ""}</Box>
+            </Box>
+        </Box>
+
+        {renderRadioButtons()}
+        <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
+            <Typography>End:</Typography>
+            <Box>
                 <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
-                        label={locales[language].START_DATE}
-                        value={startDate}
-                        onChange={handleStartDateChange}
+                        label={locales[language].END_DATE}
+                        value={endDate}
+                        onChange={handleEndDateChange}
                         renderInput={(params) => <TextField {...params} />}
+                        minDate={new Date()}
+                        error={endDateError}
                     />
                 </LocalizationProvider>
             </Box>
-            <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                <Typography>Repeat Every:</Typography>
-                <Box>
-                    <Input
-                        type="number"
-                        value={customInterval}
-                        onChange={handleCustomIntervalChange}
-                        placeholder="Custom Interval"
-                        sx={{ marginRight: "8px" }}
-                        disabled={repeatInterval === "year"}
-                    />
-
-                    <FormControl>
-                        <Select value={repeatInterval} onChange={handleRepeatIntervalChange}>
-                            {calenderInverval &&
-                                calenderInverval?.map((option) => (
-                                    <MenuItem key={option.label} value={option.value} >
-                                        {option.label}
-                                    </MenuItem>
-                                ))}
-                        </Select>
-
-                    </FormControl>
-                </Box>
-            </Box>
-
-            {renderRadioButtons()}
-            <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                <Typography>End:</Typography>
-                <Box>
-                    <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <DatePicker
-                            label={locales[language].END_DATE}
-                            value={endDate}
-                            onChange={handleEndDateChange}
-                            renderInput={(params) => <TextField {...params} />}
-                        />
-                    </LocalizationProvider>
-                </Box>
-            </Box>
-            <Box sx={{ textAlign: "end", margin: "8px 0" }}>
-                {renderselectedLine()}
-            </Box>
-            <Box sx={{ textAlign: "end", margin: "8px 0" }}>
-                <Button
-                    variant="contained"
-                    onClick={handleCheckAvailability}
-                    sx={{
-                        bgcolor: (theme) => theme.palette.button.main,
-                        color: (theme) => theme.palette.button.contrastText,
-                        padding: "8px 28px",
-                        "&:hover": {
-                            bgcolor: (theme) => theme.palette.button.main
-                        },
-                        textTransform: "capitalize"
-                    }}
-                >
-                    Check Availability
-                </Button>
-            </Box>
-        </Paper>
-    );
+            {endDateError && <Box sx={{ color: "red" }}>End date is required</Box>}
+        </Box>
+        <Box sx={{ textAlign: "end", margin: "8px 0" }}>
+            {renderselectedLine()}
+        </Box>
+        <Box sx={{ textAlign: "end", margin: "8px 0" }}>
+            <Button
+                variant="contained"
+                onClick={handleCheckAvailability}
+                sx={{
+                    bgcolor: (theme) => theme.palette.button.main,
+                    color: (theme) => theme.palette.button.contrastText,
+                    padding: "8px 28px",
+                    "&:hover": {
+                        bgcolor: (theme) => theme.palette.button.main
+                    },
+                    textTransform: "capitalize"
+                }}
+                disabled={isAvailablity}
+            >
+                Check Availability
+            </Button>
+        </Box>
+    </Paper>
+);
 };
 
 export default RecurringAppointment;

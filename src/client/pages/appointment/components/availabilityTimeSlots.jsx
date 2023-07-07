@@ -103,9 +103,7 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot) {
     setTimeslotClicked(true)
-    console.log('timeSlot.activeFromDate', timeSlot.activeFromDate);
     const data = moment(new Date(selectedDate)).format('L');
-    console.log('timeSlot.data', data);
     const SlotDate= {
       year: moment(data).year(),
       month: moment(data).month()+1,
