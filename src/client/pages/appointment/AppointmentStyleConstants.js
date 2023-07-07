@@ -549,6 +549,7 @@ const AppointmentStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const leftSpace = { marginLeft: "60px" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -655,7 +656,8 @@ const AppointmentStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    leftSpace
   };
 };
 export default AppointmentStyles;

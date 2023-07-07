@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect } from "react";
 import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";

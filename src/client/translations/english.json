@@ -397,5 +397,9 @@
   "REFUND_TEXT":"We will promptly initiate the refund process for your payment. You can expect refund within 3 to 4 working days.",
   "CANCELLATION_REASON":"Reason for cancelling the appointment...",
   "CANCEL_RECURRING":"Cancel the entire recurring appointment",
-  "CANCEL_CURRENT":"Cancel current appointment"
+  "CANCEL_CURRENT":"Cancel current appointment",
+  "SELECT_ADD_ONS": "Select Add-Ons",
+  "OPTIONAL": "(optional)",
+  "NO_ADDONS_FOUND": "No add-ons found",
+  "FOR": "for"
 }

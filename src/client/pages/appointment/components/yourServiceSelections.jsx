@@ -1,5 +1,5 @@
 import React from "react";
-import { Chip, Divider, Grid, Tooltip, Typography, tooltipClasses } from "@mui/material";
+import { Chip, Divider, Grid, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
