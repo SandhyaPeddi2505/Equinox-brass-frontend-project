@@ -372,5 +372,9 @@
   "DAY_VIEW": "Vue quotidienne",
   "WEEK_VIEW": "Vue hebdomadaire",
   "NO_USER_FOUND": "Aucun utilisateur trouvé",
-  "NAVIGATIONS_NOT_FOUND": "Les navigations ne sont pas disponibles"
+  "NAVIGATIONS_NOT_FOUND": "Les navigations ne sont pas disponibles",
+  "SELECT_ADD_ONS": "Sélectionnez Add-Ons",
+  "OPTIONAL": "(facultatif)",
+  "NO_ADDONS_FOUND": "Aucun add-ons trouvés",
+  "FOR": "pour"
 }
