@@ -390,5 +390,8 @@
   "NA":"NA",
   "RECURRING_CHARGE":"Recurring Charges",
   "RECURRING_EVENT_DETAILS":"Recurring Event details ",
-  "OCCURS_EVERY":"Occurs every"
+  "OCCURS_EVERY":"Occurs every",
+  "ONLY_MY_CALENDAR": "Only my Calendar",
+  "DAY_VIEW": "Day View",
+  "WEEK_VIEW": "Week View"
 }

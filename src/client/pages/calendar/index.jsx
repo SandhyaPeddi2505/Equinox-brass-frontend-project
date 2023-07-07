@@ -46,7 +46,7 @@ const CalenderView = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(false);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
-  const [calendarView, setView] = useState("DAY");
+  const [calendarView, setView] = useState("day");
   useEffect(() => {
     setIsLoading(true);
     const tempEvents = [];
@@ -127,7 +127,8 @@ const CalenderView = () => {
     () => ({
       views: {
         month: true,
-        day: true
+        day: true,
+        week: true
       },
       formats: {
         // the 'date' on each day cell of the 'month' view
@@ -290,8 +291,8 @@ const CalenderView = () => {
   const CustomHeader = (data) => {
     return (
       <>
-        <Typography>{moment(data?.date).format("dddd")}</Typography>
-        <Typography>{moment(data?.date).format("DD MMM")}</Typography>
+        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
+        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
       </>
     );
   };
@@ -303,7 +304,6 @@ const CalenderView = () => {
   const showDatePickerFun = () => {
     setShowDatePicker(!showDatePicker);
   };
-
   return !isLoading ? (
     <>
       <Box sx={CalendarStyles().calendarHeaderContainer}>
@@ -346,7 +346,7 @@ const CalenderView = () => {
             sx={CommonStyleConstants().filterButton}
             onClick={showOnlyMyCalendar}
           >
-            {"Only my Calendar"}
+            {locales[language].ONLY_MY_CALENDAR}
           </Button>
           <Select
             sx={CommonStyleConstants().filterButton}
@@ -354,8 +354,8 @@ const CalenderView = () => {
             value={calendarView}
             onChange={changeCalendarView}
           >
-            <MenuItem value={"DAY"}>Day View</MenuItem>
-            <MenuItem value={"WEEK"}>Week View</MenuItem>
+            <MenuItem value={"day"}>{locales[language].DAY_VIEW}</MenuItem>
+            <MenuItem value={"week"}>{locales[language].WEEK_VIEW}</MenuItem>
           </Select>
           <Box sx={CalendarStyles().filterContainer}>
             <Button
@@ -514,7 +514,7 @@ const CalenderView = () => {
           <DragAndDropCalendar
             defaultDate={defaultDate}
             defaultView={Views.DAY}
-            view={calendarView.toLocaleLowerCase()}
+            view={calendarView}
             onEventDrop={moveEvent}
             onEventResize={resizeEvent}
             views={views}
