@@ -184,20 +184,7 @@ const PractitionerEdit = () => {
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
   return !isLoading ? (
     <>
-      <Button
-        disableRipple
-        sx={{
-          color: "#84858F",
-          fontSize: "14px",
-          fontWeight: "500",
-          cursor: "pointer",
-          textTransform: "capitalize",
-          paddingBottom: "24px",
-          "&:hover": {
-            backgroundColor: "transparent"
-          }
-        }}
-      >
+      <Button disableRipple sx={styleData.backButton}>
         <img src={leftBackArrow} style={{ marginRight: "8px" }} />
         Back
       </Button>

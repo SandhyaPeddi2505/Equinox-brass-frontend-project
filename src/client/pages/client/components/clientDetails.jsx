@@ -65,20 +65,7 @@ const Client = (props) => {
     <>
       {!isLoading ? (
         <>
-          <Button
-            disableRipple
-            sx={{
-              color: "#84858F",
-              fontSize: "14px",
-              fontWeight: "500",
-              cursor: "pointer",
-              textTransform: "capitalize",
-              marginLeft: "8px",
-              "&:hover": {
-                backgroundColor: "transparent"
-              }
-            }}
-          >
+          <Button disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             Back
           </Button>

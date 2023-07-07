@@ -211,34 +211,8 @@ const Users = () => {
       renderCell: (params) => {
         return (
           <Box>
-            {!params.row.accessLocked && (
-              <Chip
-                label={"ACTIVE"}
-                sx={{
-                  height: "20px",
-                  width: "80px",
-                  lineHeight: "10px",
-                  backgroundColor: (theme) => theme.palette.success.contrastText,
-                  color: (theme) => theme.palette.success.main,
-                  border: 1,
-                  borderColor: (theme) => theme.palette.success.main
-                }}
-              ></Chip>
-            )}
-            {params.row.accessLocked && (
-              <Chip
-                label={"INACTIVE"}
-                sx={{
-                  height: "20px",
-                  width: "80px",
-                  lineHeight: "10px",
-                  backgroundColor: (theme) => theme.palette.error.contrastText,
-                  color: (theme) => theme.palette.error.main,
-                  border: 1,
-                  borderColor: (theme) => theme.palette.error.main
-                }}
-              ></Chip>
-            )}
+            {!params.row.accessLocked && <Chip label={"ACTIVE"} sx={UserStyles().activeChip}></Chip>}
+            {params.row.accessLocked && <Chip label={"INACTIVE"} sx={UserStyles().inactiveChip}></Chip>}
           </Box>
         );
       }

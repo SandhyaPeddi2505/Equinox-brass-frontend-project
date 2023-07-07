@@ -11,7 +11,6 @@ import {
   TablePagination,
   IconButton
 } from "@mui/material";
-// import css
 import "../index.scss";
 import ClientStyles from "../ClientStyleConstants";
 import DataDetailsComponent from "../components/dataDetailsComponent";
