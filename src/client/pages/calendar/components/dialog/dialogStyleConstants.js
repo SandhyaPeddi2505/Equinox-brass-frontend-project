@@ -77,7 +77,9 @@ const DialogStyles = () => {
   };
   const commentTextBox = { marginBottom: "21px", marginTop: "24px", bgcolor: "#fff" };
   const radioLabel = { ".MuiFormControlLabel-label": { color: "#44455D", fontSize: "12", fontWeight: "500" } };
+  const appointmentDivider = { ml: 3, mr: 3 };
   return {
+    appointmentDivider,
     dialogBoxPaperProps,
     appointmentDialogContent,
     appointmentBox,

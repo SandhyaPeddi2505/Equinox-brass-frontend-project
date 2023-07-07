@@ -58,7 +58,6 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         });
     };
   }, []);
-
   return (
     <>
       <Dialog
@@ -79,19 +78,22 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
 
               <Box sx={DialogStyles().appointmentTypographyWrapper}>
                 <img src={cancelAppointmentIcon} height="50" />
-                <Typography sx={DialogStyles().appointmentDoneTypography}>Cancel Appointment</Typography>
-                <Typography sx={DialogStyles().appointmentnameTypography}>Allean Brewer</Typography>
-                <Typography sx={DialogStyles().appointmentClientName}>03/18/2023 | 8:00 AM - 9:30 AM</Typography>
+                <Typography sx={DialogStyles().appointmentDoneTypography}>
+                  {locales[language].CANCEL_APPOINTMENT}
+                </Typography>
+                <Typography sx={DialogStyles().appointmentnameTypography}>
+                  {appointmentDetails?.firstname} {appointmentDetails?.lastname}
+                </Typography>
+                <Typography sx={DialogStyles().appointmentClientName}>
+                  {appointmentDetails?.serviceDetails?.date_and_time}
+                </Typography>
                 <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                  Microdermabrasion Face + The ultimate + ADD ON Oxygen Therapy
+                  {appointmentDetails?.serviceDetails?.serviceName}
                 </Typography>
               </Box>
-              <Divider sx={{ ml: 3, mr: 3 }}></Divider>
+              <Divider sx={DialogStyles().appointmentDivider}></Divider>
               <Box sx={DialogStyles().appointmentAlertWrapper}>
-                <Alert severity="error">
-                  Your appointment is going to be held after 24 hours; cancelling it during this time frame will cause
-                  you a penalty.
-                </Alert>
+                <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
               </Box>
               <form onSubmit={handleSubmit(onSubmit)} style={{ margin: "24px" }}>
                 <FormControl fullWidth>
@@ -127,7 +129,6 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   variant="outlined"
                   placeholder="Reason for cancelling the appointment..."
                 />
-                {/* <button type="submit">Submit</button> */}
                 <Button
                   type="submit"
                   autoFocus
@@ -136,7 +137,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   }}
                   sx={DialogStyles().appointmentCancelBtn}
                 >
-                  Cancel Appointment
+                  {locales[language].CANCEL_APPOINTMENT}
                 </Button>
               </form>
             </Box>
