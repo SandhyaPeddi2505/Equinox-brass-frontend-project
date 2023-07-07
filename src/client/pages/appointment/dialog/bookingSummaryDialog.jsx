@@ -24,6 +24,7 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
+import { getDateISO } from "@utils/date";
 
 const BookingSummaryDialog = ({
   open,
@@ -62,11 +63,11 @@ const BookingSummaryDialog = ({
     return servicesTotalAmount + tax + gratuityAmount;
   };
 
-  const { appointmentDate, customerDetails, location, services } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, services, serviceAddOns } = bookingSummaryData;
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate,
+    appointmentDate: getDateISO(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -77,11 +78,22 @@ const BookingSummaryDialog = ({
       createdBy: createdBy,
       serviceDetails: services?.length
         ? services.map((service) => {
+            const serviceId = service.isPackage ? service.eventTypeId : service.serviceId;
+            const addOns = serviceAddOns?.length && serviceAddOns.filter((e) => e.serviceId === serviceId);
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
-              id: service.isPackage ? service.eventTypeId : service.serviceId,
+              id: serviceId,
               name: service.serviceName,
               rate: service.basePrice,
+              addons: addOns?.length
+                ? addOns.map((item) => {
+                    return {
+                      id: item.id,
+                      name: item.name,
+                      rate: item.rate
+                    };
+                  })
+                : [],
               practitioner: {
                 id: service.selectedPractitioner?.id,
                 name: service.selectedPractitioner?.name,

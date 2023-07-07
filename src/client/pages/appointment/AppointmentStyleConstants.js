@@ -555,6 +555,7 @@ const AppointmentStyles = () => {
     marginRight: "12px",
     svg: { color: "#8C71DF" }
   };
+  const leftSpace = { marginLeft: "60px" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -662,7 +663,8 @@ const AppointmentStyles = () => {
     appointmentDoneBtn,
     appointmentCloseBtn,
     appointmentClientName,
-    datepickerStyle
+    datepickerStyle,
+    leftSpace
   };
 };
 export default AppointmentStyles;
