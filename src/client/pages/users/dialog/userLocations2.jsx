@@ -464,7 +464,6 @@ const userLocations2 = (props) => {
                         paddingLeft: "24px",
                         paddingRight: "24px"
                       }}
-                      // sx={UserStyles().borderBottomStyle07Solid}
                     >
                       <Typography>{obj?.name}</Typography>
                       <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
