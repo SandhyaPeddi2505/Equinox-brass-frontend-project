@@ -21,7 +21,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
   const dispatch = useDispatch();
   const [appointmentDetails, setAppointmentDetails] = useState([]);
   // handling penalty
-  const targetDate = "2023-07-06T20:57:00"; // date props
+  const targetDate = appointmentDetails?.serviceDetails?.date_and_time; // date props
   const [isCrossed, setIsCrossed] = useState(isDateCrossed(targetDate));
 
   const { language } = globalReducer;
@@ -30,8 +30,8 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
 
   function isDateCrossed(dateString) {
     const currentDate = new Date();
-    const targetDate = new Date(dateString);
-    return currentDate > targetDate;
+    const appointmentDate = new Date(dateString);
+    return currentDate > appointmentDate;
   }
 
   useEffect(() => {
@@ -58,6 +58,15 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         });
     };
   }, []);
+
+  const requestPaylaod = {
+    eventInstanceId: appointmentDetails?.id,
+    clientId: appointmentDetails?.customerId,
+    cancelledBy: null,
+    cancellationReason: "",
+    isRecurring: false
+  };
+
   return (
     <>
       <Dialog
@@ -65,7 +74,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         open={open}
         onClose={onClose}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
         PaperProps={DialogStyles().dialogBoxPaperProps}
       >
         <DialogContent sx={DialogStyles().appointmentDialogContent}>
@@ -91,11 +100,11 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   {appointmentDetails?.serviceDetails?.serviceName}
                 </Typography>
               </Box>
-              <Divider sx={DialogStyles().appointmentDivider}></Divider>
+              <Divider></Divider>
               <Box sx={DialogStyles().appointmentAlertWrapper}>
                 <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
               </Box>
-              <form onSubmit={handleSubmit(onSubmit)} style={{ margin: "24px" }}>
+              <form onSubmit={handleSubmit(onSubmit)}>
                 <FormControl fullWidth>
                   <Controller
                     name="appointment"
@@ -107,13 +116,13 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                           sx={DialogStyles().radioLabel}
                           value="female"
                           control={<Radio sx={DialogStyles().checkBoxStyle} />}
-                          label="Cancel current appointment"
+                          label={locales[language].CANCEL_CURRENT}
                         />
                         <FormControlLabel
                           sx={DialogStyles().radioLabel}
                           value="male"
                           control={<Radio sx={DialogStyles().checkBoxStyle} />}
-                          label="Cancel the entire recurring appointment"
+                          label={locales[language].CANCEL_RECURRING}
                         />
                       </RadioGroup>
                     )}
@@ -127,7 +136,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   id="outlined-basic"
                   label="Comments"
                   variant="outlined"
-                  placeholder="Reason for cancelling the appointment..."
+                  placeholder={locales[language].CANCELLATION_REASON}
                 />
                 <Button
                   type="submit"

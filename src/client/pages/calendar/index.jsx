@@ -300,7 +300,6 @@ const CalenderView = () => {
             sx={CommonStyleConstants().filterButton}
             onClick={() => {
               setAppointmentCancel(true);
-              // setAppointmentSuccess(true);
             }}
           >
             <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}

@@ -1,16 +1,18 @@
 const DialogStyles = () => {
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
+  const dialogSuccessBoxPaperProps = { sx: { minHeight: "40vh" } };
   const appointmentDialogContent = { paddingTop: "0px" };
-  const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
+  const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10, marginLeft: "0", marginRight: "0" };
   const appointmentDialogWrapper = {
     display: "flex",
     justifyContent: "space-between",
     marginTop: "4px",
-    marginLeft: "8px"
+    marginLeft: "0",
+    marginRight: "0"
   };
   const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
-  const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
-  const appointmentAlertWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "left" };
+  const appointmentTypographyWrapper = { mt: 2, mb: 2, textAlign: "center" };
+  const appointmentAlertWrapper = { mt: 2, mb: 2, textAlign: "left" };
   const appointmentDoneTypography = {
     marginTop: "16px",
     marginBottom: "32px",
@@ -21,8 +23,6 @@ const DialogStyles = () => {
   const appointmentnameTypography = { marginBottom: "24px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const appointmentContentTypography = { marginBottom: "12px", color: "#84858F", fontSize: "14px", fontWeight: "400" };
   const appointmentDataBox = {
-    ml: 3,
-    mr: 3,
     mt: 2,
     mb: 2,
     textAlign: "center",
@@ -33,6 +33,18 @@ const DialogStyles = () => {
     marginBottom: "24px",
     color: "#232429",
     opacity: "0.70",
+    fontSize: "14px",
+    fontWeight: "500"
+  };
+  const appointmentSuccessData = {
+    marginBottom: "24px",
+    color: "#737485",
+    fontSize: "14px",
+    fontWeight: "500"
+  };
+  const appointmentSuccessSubtitle = {
+    marginBottom: "16px",
+    color: "#44455D",
     fontSize: "14px",
     fontWeight: "500"
   };
@@ -80,6 +92,7 @@ const DialogStyles = () => {
   const appointmentDivider = { ml: 3, mr: 3 };
   return {
     appointmentDivider,
+    dialogSuccessBoxPaperProps,
     dialogBoxPaperProps,
     appointmentDialogContent,
     appointmentBox,
@@ -90,6 +103,8 @@ const DialogStyles = () => {
     radioLabel,
     commentTextBox,
     appointmentAlertWrapper,
+    appointmentSuccessData,
+    appointmentSuccessSubtitle,
     appointmentnameTypography,
     appointmentContentTypography,
     appointmentDataBox,

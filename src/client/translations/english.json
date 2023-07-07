@@ -393,5 +393,9 @@
   "OCCURS_EVERY":"Occurs every",
   "CANCELLATION_WARNING":"Your appointment is going to be held after 24 hours; cancelling it during this time frame will cause you a penalty.",
   "CANCEL_APPOINTMENT":" Cancel Appointment",
-  "REFUND_TEXT":"We will promptly initiate the refund process for your payment. You can expect refund within 3 to 4 working days."
+  "CANCELLED_APPOINTMENT":"Your appointment has been cancelled",
+  "REFUND_TEXT":"We will promptly initiate the refund process for your payment. You can expect refund within 3 to 4 working days.",
+  "CANCELLATION_REASON":"Reason for cancelling the appointment...",
+  "CANCEL_RECURRING":"Cancel the entire recurring appointment",
+  "CANCEL_CURRENT":"Cancel current appointment"
 }
