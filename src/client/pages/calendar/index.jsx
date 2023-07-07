@@ -390,7 +390,7 @@ const CalenderView = () => {
                       "&.Mui-checked": { color: "#8C71DF" }
                     }}
                   />
-                  Name
+                  {locales[language].NAME}
                 </Box>
               </MenuItem>
             </Menu>
@@ -423,7 +423,7 @@ const CalenderView = () => {
                       "&.Mui-checked": { color: "#8C71DF" }
                     }}
                   />
-                  Name
+                  {locales[language].NAME}
                 </Box>
               </MenuItem>
             </Menu>
