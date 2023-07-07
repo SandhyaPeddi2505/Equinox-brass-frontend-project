@@ -66,7 +66,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
         open={open}
         onClose={onClose}
         fullWidth
-        maxWidth="sm"
+        maxWidth="xs"
         PaperProps={DialogStyles().dialogBoxPaperProps}
       >
         <DialogContent sx={DialogStyles().appointmentDialogContent}>
@@ -86,14 +86,14 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   Microdermabrasion Face + The ultimate + ADD ON Oxygen Therapy
                 </Typography>
               </Box>
-              <Divider sx={{ ml: 3, mr: 3 }}></Divider>
+              <Divider></Divider>
               <Box sx={DialogStyles().appointmentAlertWrapper}>
                 <Alert severity="error">
                   Your appointment is going to be held after 24 hours; cancelling it during this time frame will cause
                   you a penalty.
                 </Alert>
               </Box>
-              <form onSubmit={handleSubmit(onSubmit)} style={{ margin: "24px" }}>
+              <form onSubmit={handleSubmit(onSubmit)}>
                 <FormControl fullWidth>
                   <Controller
                     name="appointment"
