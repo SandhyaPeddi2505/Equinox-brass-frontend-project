@@ -18,16 +18,16 @@ import {
   InputLabel,
   FormControl
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
-import SelectDropdown from "../../../components/select-dropdown";
-import TextFieldInput from "@components/textField";
-
+import { successMessage, DATE_CONFIG } from "@config/app-config";
+import { useForm } from "react-hook-form";
 import { locales } from "@translations";
 import WarningIcon from "@mui/icons-material/Warning";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import EditIconBlue from "@assets/images/svg/edit-icon-blue.svg";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
+import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
 
 export default function PaymentDetails({ servicePaymentDetails, serviceDetails }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -39,6 +39,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
   const [updatedBy, setUpdatedBy] = useState("");
   const [invoiceId, setInvoiceId] = useState("");
   const isAdmin = false;
+  const dispatch = useDispatch();
+  const [isLoading, setLoading] = useState(false);
+
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
@@ -58,15 +61,14 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
   };
 
   const onChageInvoice = (event) => {
-    console.log(event.target.value);
     setInvoiceId(event.target.value);
-  }
+  };
   const getAddOnsRate = () => {
     return serviceDetails?.addOns?.reduce((sum, x) => sum + parseInt(x?.rate), 0);
   };
+
   const calculateSubTotal = () => {
-    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0
-    console.log(servicePaymentDetails?.extraDiscount);
+    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
     const subTotal =
       parseInt(serviceDetails?.rate) +
       getAddOnsRate() +
@@ -74,19 +76,47 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
       parseInt(servicePaymentDetails?.gratuity.value);
     return subTotal;
   };
+
   const calculateGrandTotal = () => {
-    return calculateSubTotal() + parseInt(servicePaymentDetails?.tax);
+    return calculateSubTotal() + servicePaymentDetails?.tax ? parseInt(servicePaymentDetails?.tax) : 0;
   };
+
   const handleExpand = () => {
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
+
   const options = ["Desk Staff", "Practner", "Others"]
-  const handleSave = (data) => {
+  const handleSave = () => {
+    setLoading(true);
     if (invoiceId && updatedBy) {
       const payLoad = {
         updatedBy,
         invoiceId
       };
+      dispatch(updateMarkAsPaid(payLoad))
+        .unwrap()
+        .then((resp) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: successMessage.availabilityUpdated,
+              type: "success"
+            })
+          );
+          setLoading(false);
+          handleUpdateClose();
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setLoading(false);
+          handleUpdateClose();
+        });
       console.log(payLoad);
     }
   };
@@ -124,6 +154,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails }
 
       </ConfirmDialog>
       {/* Update Form Dialog */}
+
       <ConfirmDialog
         open={isUpdateForm}
         onClose={handleUpdateClose}
