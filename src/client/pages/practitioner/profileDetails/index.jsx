@@ -35,6 +35,7 @@ import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
+import { getServicesData } from "@redux/slices/services.slice";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -93,6 +94,7 @@ const PractitionerEdit = () => {
   const [customUpdateView, setCustomUpdateView] = useState({ viewState: false, data: {} });
   const { employeeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
+  const [data, setData] = useState([]);
 
   const getTechniciansData = (loading) => {
     if (!loading) setIsLoading(true);
@@ -101,7 +103,15 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
-        if (!loading) setIsLoading(false);
+        dispatch(getServicesData())
+          .unwrap()
+          .then((resp) => {
+            setData(resp);
+            if (!loading) setIsLoading(false);
+          })
+          .catch(() => {
+            if (!loading) setIsLoading(false);
+          });
       });
   };
   useEffect(() => {
@@ -335,6 +345,7 @@ const PractitionerEdit = () => {
                       getTechniciansData={getTechniciansData}
                       isLoading={isLoading}
                       setIsLoading={setIsLoading}
+                      data={data}
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
