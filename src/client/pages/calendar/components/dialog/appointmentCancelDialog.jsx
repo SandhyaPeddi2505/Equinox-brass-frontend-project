@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, DialogTitle, Typography, Divider, TextField } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
+import cancelAppointmentIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { useTheme } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import Radio from "@mui/material/Radio";
@@ -12,7 +12,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
-import Alert from '@mui/material/Alert';
+import Alert from "@mui/material/Alert";
 
 const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -64,34 +64,55 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
               </Box>
 
               <Box sx={DialogStyles().appointmentTypographyWrapper}>
-                {/* <img src={successDialogIcon} height="150" /> */}
+                <img src={cancelAppointmentIcon} height="50" />
                 <Typography sx={DialogStyles().appointmentDoneTypography}>Cancel Appointment</Typography>
-                <Typography sx={DialogStyles().appointmentDoneTypography}>Allean Brewer</Typography>
-                <Typography sx={DialogStyles().appointmentClientName}>Date | Time</Typography>
-                <Typography sx={DialogStyles().appointmentDataboxTypography}>Service to take</Typography>
+                <Typography sx={DialogStyles().appointmentnameTypography}>Allean Brewer</Typography>
+                <Typography sx={DialogStyles().appointmentClientName}>03/18/2023 | 8:00 AM - 9:30 AM</Typography>
+                <Typography sx={DialogStyles().appointmentDataboxTypography}>
+                  Microdermabrasion Face + The ultimate + ADD ON Oxygen Therapy
+                </Typography>
               </Box>
-              <hr />
-              <Box sx={DialogStyles().appointmentTypographyWrapper}>
-              <Alert severity="error">This is a warning alert — check it out!</Alert>
+              <Divider sx={{ ml: 3, mr: 3 }}></Divider>
+              <Box sx={DialogStyles().appointmentAlertWrapper}>
+                <Alert severity="error">
+                  Your appointment is going to be held after 24 hours; cancelling it during this time frame will cause
+                  you a penalty.
+                </Alert>
               </Box>
-              <form onSubmit={handleSubmit(onSubmit)}>
-                <FormControl>
+              <form onSubmit={handleSubmit(onSubmit)} style={{ margin: "24px" }}>
+                <FormControl fullWidth>
                   <Controller
                     name="appointment"
                     control={control}
                     defaultValue="female"
                     render={({ field }) => (
                       <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
-                        <FormControlLabel value="female" control={<Radio />} label="Cancel current appointment" />
                         <FormControlLabel
+                          sx={DialogStyles().radioLabel}
+                          value="female"
+                          control={<Radio sx={DialogStyles().checkBoxStyle} />}
+                          label="Cancel current appointment"
+                        />
+                        <FormControlLabel
+                          sx={DialogStyles().radioLabel}
                           value="male"
-                          control={<Radio />}
+                          control={<Radio sx={DialogStyles().checkBoxStyle} />}
                           label="Cancel the entire recurring appointment"
                         />
                       </RadioGroup>
                     )}
                   />
                 </FormControl>
+                <TextField
+                  sx={DialogStyles().commentTextBox}
+                  maxRows={5}
+                  multiline
+                  fullWidth
+                  id="outlined-basic"
+                  label="Comments"
+                  variant="outlined"
+                  placeholder="Reason for cancelling the appointment..."
+                />
                 {/* <button type="submit">Submit</button> */}
                 <Button
                   type="submit"
@@ -99,7 +120,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   onClick={() => {
                     onClose();
                   }}
-                  sx={DialogStyles().appointmentDoneBtn}
+                  sx={DialogStyles().appointmentCancelBtn}
                 >
                   Cancel Appointment
                 </Button>

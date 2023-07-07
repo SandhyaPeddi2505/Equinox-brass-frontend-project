@@ -1,6 +1,6 @@
 const DialogStyles = () => {
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
-  const appointmentDialogContent = { paddingLeft: "0px", paddingTop: "0px" };
+  const appointmentDialogContent = { paddingTop: "0px" };
   const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
   const appointmentDialogWrapper = {
     display: "flex",
@@ -10,8 +10,16 @@ const DialogStyles = () => {
   };
   const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
   const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
-  const appointmentDoneTypography = { marginBottom: "12px", color: "#232429", fontSize: 18, fontWeight: "600" };
-  const appointmentContentTypography = { marginBottom: "12px", color: "#84858F", fontSize: 14, fontWeight: "400" };
+  const appointmentAlertWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "left" };
+  const appointmentDoneTypography = {
+    marginTop: "16px",
+    marginBottom: "32px",
+    color: "#232429",
+    fontSize: "18px",
+    fontWeight: "600"
+  };
+  const appointmentnameTypography = { marginBottom: "24px", color: "#232429", fontSize: "16px", fontWeight: "600" };
+  const appointmentContentTypography = { marginBottom: "12px", color: "#84858F", fontSize: "14px", fontWeight: "400" };
   const appointmentDataBox = {
     ml: 3,
     mr: 3,
@@ -22,11 +30,11 @@ const DialogStyles = () => {
     borderRadius: "4px"
   };
   const appointmentClientName = {
-    marginTop: "32px",
-    marginBottom: "32px",
+    marginBottom: "24px",
     color: "#232429",
-    fontSize: "16px",
-    fontWeight: "600"
+    opacity: "0.70",
+    fontSize: "14px",
+    fontWeight: "500"
   };
   const appointmentDataboxTypography = {
     marginBottom: "24px",
@@ -47,6 +55,28 @@ const DialogStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const appointmentCancelBtn = {
+    bgcolor: "#DF4970",
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 26px",
+    fontSize: "14px",
+    fontWeight: "500",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: "#DF4970"
+    },
+    display: "flex",
+    marginLeft: "auto",
+    marginRight: "auto"
+  };
+  const checkBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    }
+  };
+  const commentTextBox = { marginBottom: "21px", marginTop: "24px", bgcolor: "#fff" };
+  const radioLabel = { ".MuiFormControlLabel-label": { color: "#44455D", fontSize: "12", fontWeight: "500" } };
   return {
     dialogBoxPaperProps,
     appointmentDialogContent,
@@ -54,10 +84,16 @@ const DialogStyles = () => {
     appointmentDialogWrapper,
     appointmentTypographyWrapper,
     appointmentDoneTypography,
+    checkBoxStyle,
+    radioLabel,
+    commentTextBox,
+    appointmentAlertWrapper,
+    appointmentnameTypography,
     appointmentContentTypography,
     appointmentDataBox,
     appointmentDataboxTypography,
     appointmentDoneBtn,
+    appointmentCancelBtn,
     appointmentCloseBtn,
     appointmentClientName
   };
