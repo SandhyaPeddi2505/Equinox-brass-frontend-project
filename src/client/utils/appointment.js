@@ -36,7 +36,7 @@ export const getAllFathers = (id, data, list = []) => {
 // Get IDs of specific node
 export const findServiceElementId = (value, data, list = []) => {
   for (let item of data) {
-    const name = item.serviceName.toLowerCase();
+    const name = item.name.toLowerCase();
     if (name.includes(value.toLowerCase())) {
       list.push(item);
     }
@@ -123,13 +123,13 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
         if (employeeId) {
           if (
             (item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
-            ((!item.practitioner || item.practitioner.id < 0) && item.serviceId === serviceId)
+            ((!item.practitioner || item.practitioner.id < 0) && item.id === serviceId)
           ) {
-            value = item.serviceId;
+            value = item.id;
             return "";
           }
         } else if (serviceId) {
-          if (item.serviceId === serviceId) {
+          if (item.id === serviceId) {
             value = item.practitioner;
             return "";
           }
@@ -155,7 +155,7 @@ export const bfsSearchName = (graph, targetName) => {
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceName?.toLowerCase().includes(targetName?.toLowerCase())) {
+    if (currNode.name?.toLowerCase().includes(targetName?.toLowerCase())) {
       return currNode;
     }
     if (currNode.services?.length) {
@@ -166,8 +166,8 @@ export const bfsSearchName = (graph, targetName) => {
 };
 // Retrieve all ids from node to his children's
 function getAllIds(node, idList = []) {
-  if (node.serviceName) {
-    idList.push(node.serviceName);
+  if (node.name) {
+    idList.push(node.name);
   }
   if (node.services?.length) {
     node.services.forEach((child) => getAllIds(child, idList));

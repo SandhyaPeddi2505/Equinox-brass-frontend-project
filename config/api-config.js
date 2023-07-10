@@ -301,6 +301,9 @@ export const SERVICEGROUP = {
   },
   deleteServiceGroup: (id) => {
     return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
+  },
+  getAllServiceGroups: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/findAllGroups`;
   }
 };
 
@@ -444,6 +447,9 @@ export const APPOINTMENTS = {
   },
   fetchAddonsByServices: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
+  },
+  fetchServicesByLocation: (locationId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   }
 };
 

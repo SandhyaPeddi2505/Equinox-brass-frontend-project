@@ -17,7 +17,7 @@ import { masterList, masterLocationList } from "@redux/slices/master.slice";
 import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
@@ -113,7 +113,7 @@ const Home = () => {
 
   useEffect(() => {
     setLoading(true);
-    dispatch(getServiceGroups())
+    dispatch(getAllServiceGroups())
       .unwrap()
       .then((resp) => {
         if (resp?.data?.length) {
