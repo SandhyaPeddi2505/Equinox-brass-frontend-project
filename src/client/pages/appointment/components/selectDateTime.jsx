@@ -41,7 +41,7 @@ const SelectDateTime = ({
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && serviceGrp.services[0]) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
+            serviceId: serviceGrp.services[0].id,
             groupId: serviceGrp.serviceGroupId
           });
         }
@@ -59,7 +59,7 @@ const SelectDateTime = ({
       serviceSelectionGrouped.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
-            if (service?.serviceId === selectedCriteria.serviceId) {
+            if (service?.id === selectedCriteria.serviceId) {
               if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
               } else if (service.selectedAnyIds?.length) {

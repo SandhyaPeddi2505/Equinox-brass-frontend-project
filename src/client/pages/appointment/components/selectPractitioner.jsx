@@ -29,6 +29,8 @@ import PractitionerGroupTabs from "./practitionerTabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
+import { showSnackBar } from "@redux/slices/global";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -66,9 +68,25 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (serviceId) {
+      setIsLoading(true);
       dispatch(getPractitionerByServiceId(serviceId))
         .unwrap()
-        .then((resp) => setPractitionerData(resp.data));
+        .then((resp) => {
+          setIsLoading(false);
+          if (resp) {
+            setPractitionerData(resp.data);
+          }
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
     }
   }, [serviceId]);
 
@@ -107,10 +125,10 @@ const SelectPractitioner = ({
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && serviceGrp.services[0]) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
+            serviceId: serviceGrp.services[0].id,
             groupId: serviceGrp.serviceGroupId
           });
-          setServiceId(serviceGrp.services[0].serviceId);
+          setServiceId(serviceGrp.services[0].id);
         }
       }
     }
@@ -155,20 +173,10 @@ const SelectPractitioner = ({
           locales[language].TO_CONTINUE
         )}
       </Typography>
-      <TextField
-        size="small"
-        fullWidth
+      <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        sx={{ justifyContent: "end", width: "75%" }}
         label={locales[language].SEARCH}
         onChange={(e) => setSearchParam(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
       />
       <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>
@@ -196,6 +204,7 @@ const SelectPractitioner = ({
               setAnyPractitioner={setAnyPractitioner}
               selectedPractitionerId={selectedPractitionerId}
               setSelectedPractitionerId={setSelectedPractitionerId}
+              isLoading={isLoading}
             />
           </Grid>
         </>

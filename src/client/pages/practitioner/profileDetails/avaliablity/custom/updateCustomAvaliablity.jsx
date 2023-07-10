@@ -140,7 +140,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
     <>
       <Grid container spacing={2}>
         <Grid item xl={6} lg={6} md={6}>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit(onSubmit)} style={{ marginRight: "18px" }}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
               <Controller
@@ -169,7 +169,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                     <DatePicker
                       label={locales[language].END_DATE}
-                      sx={styleData.datepickerStyle}
+                      sx={styleData.datepickerStyle2}
                       onChange={(event) => {
                         onChange(event);
                       }}
@@ -186,7 +186,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                 name={"isDayOff"}
                 control={control}
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <>
+                  <Box sx={styleData.switchLabel}>
                     {locales[language].DAY_OFF}
                     <Switch
                       label={locales[language].DAY_OFF}
@@ -197,7 +197,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
                       }}
                       checked={isDayOff}
                     />
-                  </>
+                  </Box>
                 )}
               />
             </Paper>
@@ -271,8 +271,14 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
               </>
             )}
             {(data?.note || (isStartTimeSet && isEndTimeSet) || isDayOff) && (
-              <Box sx={styleData.availabilityStyles}>
-                <TextFieldInput type={"text"} id={"note"} label={locales[language].NOTES} control={control} />
+              <Box>
+                <TextFieldInput
+                  type={"text"}
+                  id={"note"}
+                  label={locales[language].NOTES}
+                  control={control}
+                  sx={{ ".MuiTextField-root": { width: "96% !important" } }}
+                />
               </Box>
             )}
             <Box sx={styleData.availabilityButtonStyles}>

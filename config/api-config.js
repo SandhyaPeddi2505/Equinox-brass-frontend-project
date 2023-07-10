@@ -120,7 +120,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -205,7 +206,7 @@ export const STANDARDAVAILABILITY = {
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${data}`;
-   },
+  },
   getEventList: () => {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
@@ -288,6 +289,9 @@ export const SERVICEGROUP = {
   },
   deleteServiceGroup: (id) => {
     return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
+  },
+  getAllServiceGroups: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/findAllGroups`;
   }
 };
 
@@ -428,5 +432,11 @@ export const APPOINTMENTS = {
   },
   createAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+  },
+  fetchAddonsByServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
+  },
+  fetchServicesByLocation: (locationId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   }
 };
