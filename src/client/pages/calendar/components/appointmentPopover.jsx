@@ -24,7 +24,6 @@ import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
-  console.log(selectedEvent)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -95,12 +94,8 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   };
   const getTimeSlotsByDate = (date) => {
     const timeSlots = availableSlots?.find((x) => {
-      console.log(new Date(x.date));
-      console.log(new Date(date));
-
       return new Date(x?.date) === new Date(date);
     })?.timeSlots;
-    console.log(timeSlots, "Time Slots");
     return getTimeSlots(timeSlots);
   }
   return (
@@ -141,22 +136,6 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2}>
             <Grid item lg={6}>
-              {/* <Controller
-                name="Date"
-                control={control}
-                render={({ field: { value, ...rest } }) => (
-                  <DatePicker
-                    value={moment(value)}
-                    name={"date"}
-                    sx={CalendarStyles().datePicker}
-                    label={locales[language].DATE}
-                    {...rest}
-                    error={!!errors.date}
-                    onChange={(newValue) => {}}
-                    helperText={errors.date ? errors.dob.message : null}
-                  />
-                )}
-              /> */}
                <Autocomplete
                 freeSolo
                 options={getAvailableDateSlots(availableSlots)}

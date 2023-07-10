@@ -76,7 +76,22 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
   const handleYesButton = () => {
     setIsMarkUpOpen(false);
-    // setIsUpdateForm(true);
+    if (isMarkAsPaid) {
+      const payload = {
+        queryParams: {
+          isMarkAsPaid: !isMarkAsPaid
+        },
+        body: {
+          updatedBy,
+          customerId: selectedEvent?.customerId,
+          appointmentId: selectedEvent?.id
+        }
+      };
+      console.log("CAll Paid Functionality", payload);
+      updateMarkAsPaid(payload);
+    } else {
+      setIsUpdateForm(true);
+    }
     setUpdatedBy(isAdmin ? getCachedUser().username : updatedBy);
   };
 
@@ -114,42 +129,51 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
 
+  const updateMarkAsPaid = (payload) => {
+    console.log(payload);
+      // dispatch(updateMarkAsPaid(payload))
+      // .unwrap()
+      // .then((resp) => {
+      //   setIsMarkAsPaid(resp?.isMarkAsPaid);
+      //   dispatch(
+      //     showSnackBar({
+      //       open: true,
+      //       message: successMessage.availabilityUpdated,
+      //       type: "success"
+      //     })
+      //   );
+      //   setLoading(false);
+      //   handleUpdateClose();
+      // })
+      // .catch((err) => {
+      //   dispatch(
+      //     showSnackBar({
+      //       open: true,
+      //       message: err.message,
+      //       type: "error"
+      //     })
+      //   );
+      //   setLoading(false);
+      //   handleUpdateClose();
+      // });
+  }
   const options = ["Desk Staff", "Practner", "Others"];
   const handleSave = () => {
-    setLoading(true);
+    // setLoading(true);
     if (invoiceId && updatedBy) {
       const payload = {
-        updatedBy,
-        invoiceId,
-        customerId: selectedEvent?.customerId,
-        appointmentId: selectedEvent?.id
+        queryParams: {
+          isMarkAsPaid: !isMarkAsPaid
+        },
+        body: {
+          updatedBy,
+          invoiceId,
+          customerId: selectedEvent?.customerId,
+          appointmentId: selectedEvent?.id
+        }
       };
-      // updateMarkAsPaid(payload);
-      dispatch(updateMarkAsPaid(payload))
-        .unwrap()
-        .then((resp) => {
-          setIsMarkAsPaid(resp?.isMarkAsPaid);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: successMessage.availabilityUpdated,
-              type: "success"
-            })
-          );
-          setLoading(false);
-          handleUpdateClose();
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setLoading(false);
-          handleUpdateClose();
-        });
+      console.log(payload);
+      updateMarkAsPaid(payload);
     }
   };
 
@@ -191,7 +215,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             {locales[language].NO}
           </Button>
           <Button
-            onClick={handleYesButton}
+            onClick={() => handleYesButton()}
             sx={{
               bgcolor: (theme) => theme.palette.button.main,
               color: (theme) => theme.palette.button.contrastText,

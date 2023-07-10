@@ -214,7 +214,6 @@ export const UNIVERSAL_CALENDAR = {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
   getEventDetails: (data) => {
-    // return `${BASE_URI_LOCAL_TEST}/eventDetails`;
     return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
   },
   updateMarkAsPaid: (data) => {

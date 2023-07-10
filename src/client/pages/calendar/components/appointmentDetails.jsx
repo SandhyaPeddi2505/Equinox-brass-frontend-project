@@ -21,7 +21,6 @@ import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
 import { getCachedUser } from "@config/msal-auth";
 
 const AppointmentDetails = (props) => {
-  console.log(getCachedUser());
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -30,9 +29,7 @@ const AppointmentDetails = (props) => {
   const [isCheckIn, setIsCheckIn] = useState(false);
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
-  console.log(selectedEvent);
   useEffect(() => {
-    console.log("Calling ")
     return () => {
       const params = {
         appointmentId: selectedEvent?.id,
@@ -60,18 +57,14 @@ const AppointmentDetails = (props) => {
   };
 
   const handleCheckIn = () => {
-    console.log(isCheckIn);
-    // setIsCheckIn(!isCheckIn);
     const payload = {
       isCheckIn: !customerData?.isCheckIn,
       customerId: selectedEvent?.customerId,
       appointmentId: selectedEvent?.id
     };
-    console.log(payload);
     dispatch(updateCheckIn(payload))
       .unwrap()
       .then((resp) => {
-        console.log(resp);
         setIsCheckIn(true);
       })
       .catch((err) => {
@@ -83,7 +76,6 @@ const AppointmentDetails = (props) => {
           })
         );
       });
-
   }
   return (
     <>

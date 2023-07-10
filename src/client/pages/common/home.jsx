@@ -175,75 +175,12 @@ const Home = () => {
 
   // get Roles 
   useEffect(() => {
-    console.log(getCachedUser().username?.toLowerCase());
-    const username = getCachedUser().username?.toLowerCase();
-    console.log(username)
     setLoading(true);
     dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
       .unwrap()
       .then((resp) => {
         setLoading(false);
-        const locations = [
-          {
-            "locationId": 7,
-            "locationName": "Armonk",
-            "isDefault": true,
-            "roles": [
-              {
-                "roleId": 42,
-                "roleName": "admin",
-                "roleDescription": "admin",
-                "accessDetails": [
-                  {
-                    "accessId": 1,
-                    "accessName": "Administration.LocationManagement",
-                    "accessDescription": "Administration.LocationManagement",
-                    "applicationId": 1,
-                    "active": true
-                  },
-                  {
-                    "accessId": 2,
-                    "accessName": "Administration.StaffManagement",
-                    "accessDescription": "Administration.StaffManagement",
-                    "applicationId": 1,
-                    "active": true
-                  },
-                  {
-                    "accessId": 4,
-                    "accessName": "Administration.UserAccessManagement",
-                    "accessDescription": "Administration.UserAccessManagement",
-                    "applicationId": 1,
-                    "active": true
-                  }
-                ],
-                "applicationId": null
-              }
-            ]
-          },
-          {
-            "locationId": 1,
-            "locationName": "Dallas",
-            "isDefault": false,
-            "roles": [
-              {
-                "roleId": 43,
-                "roleName": "spa-manager",
-                "roleDescription": "manager",
-                "accessDetails": [
-                  {
-                    "accessId": 1,
-                    "accessName": "Administration.LocationManagement",
-                    "accessDescription": "Administration.LocationManagement",
-                    "applicationId": 1,
-                    "active": true
-                  }
-                ],
-                "applicationId": null
-              }
-            ]
-          }
-        ];
-        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(locations));
+        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
       })
       .catch((err) => {
         setLoading(false);
