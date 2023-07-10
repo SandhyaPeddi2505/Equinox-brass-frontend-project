@@ -39,6 +39,7 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -48,14 +49,12 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const gratuityPercentages = [15, 18, 20];
-  const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
+  const servicesTotalAmount = getServicesTotalAmount(services);
   const createdBy = getCachedUser()?.username;
-
-  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
 
   useEffect(() => {
     if (gratuity && gratuity !== GRATUITY.CASH) {
-      setGratuityAmount(servicesTotalAmount * (gratuity / 100).toFixed(2));
+      setGratuityAmount(servicesTotalAmount * (Number(gratuity) / 100).toFixed(2));
     } else {
       setGratuityAmount(0);
     }
@@ -63,7 +62,7 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (taxByAllServices) {
-      setTax(servicesTotalAmount * (taxByAllServices / 100).toFixed(2));
+      setTax(servicesTotalAmount * (Number(taxByAllServices) / 100).toFixed(2));
     } else {
       setTax(0);
     }
