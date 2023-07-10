@@ -5,7 +5,7 @@ import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import { useLocation } from "react-router-dom";
-
+import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import CalendarStyles from "../calendarStyleConstants";
@@ -56,6 +56,13 @@ const AppointmentDetails = (props) => {
     setActiveTab(newValue);
   };
 
+  const renderMemberStatus = (status) => {
+    if (status === MEMBERSHIP_TYPE.member)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChip}></Chip>;
+    if (status === MEMBERSHIP_TYPE.nonMember)
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChip}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChip}></Chip>;
+  };
   const handleCheckIn = () => {
     const payload = {
       isCheckIn: !customerData?.isCheckIn,
@@ -97,21 +104,7 @@ const AppointmentDetails = (props) => {
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        <Chip label={customerData?.clientType} size="small" sx={CalendarStyles().profileChip}></Chip>
-
-                        {/* Non Member Chip */}
-                        {/* <Chip
-                        label={locales[language].NON_MEMBER}
-                        size="small"
-                        sx={CalendarStyles().profileChipNonMember}
-                      ></Chip> */}
-
-                        {/* Expiref Chip */}
-                        {/* <Chip
-                        label={locales[language].EXPIRED}
-                        size="small"
-                        sx={CalendarStyles().profileChipExpired}
-                      ></Chip> */}
+                        {renderMemberStatus(customerData?.clientType)}
                       </Typography>
                     </Box>
                   </Typography>
