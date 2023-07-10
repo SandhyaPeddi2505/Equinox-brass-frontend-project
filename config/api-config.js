@@ -224,6 +224,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   updateCheckIn: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}`;
+  },
+  cancelEvent: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
   }
 };
 export const PERMISSIONS = {
