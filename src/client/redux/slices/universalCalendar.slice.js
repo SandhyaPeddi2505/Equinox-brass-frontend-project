@@ -10,7 +10,8 @@ const initialState = {
   resourceList: { loading: false, data: [], error: "" },
   eventDetails: { loading: false, data: [], error: "" },
   updateMarkAsPaid: { loading: false, data: [], error: "" },
-  updateCheckIn: { loading: false, data: [], error: "" }
+  updateCheckIn: { loading: false, data: [], error: "" },
+  availableSlots: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -76,6 +77,24 @@ export const universalCalendarSlice = createSlice({
       state.resourceList.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
       state.resourceList.error = ""; // action.error.message;
       state.resourceList.data = [];
+    });
+    builder.addCase(getAvailableSlots.pending, (state) => {
+      state.availableSlots.loading = true;
+      state.availableSlots.error = "";
+      state.availableSlots.success = "";
+      state.availableSlots.data = [];
+    });
+    builder.addCase(getAvailableSlots.fulfilled, (state, action) => {
+      state.availableSlots.loading = false;
+      state.availableSlots.success = "success";
+      state.availableSlots.data = action.payload;
+      state.availableSlots.error = "";
+    });
+    builder.addCase(getAvailableSlots.rejected, (state, action) => {
+      state.availableSlots.loading = false;
+      state.availableSlots.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.availableSlots.error = ""; // action.error.message;
+      state.availableSlots.data = [];
     });
     builder.addCase(getEventList.pending, (state) => {
       state.eventList.loading = true;
@@ -154,6 +173,10 @@ export const universalCalendarSlice = createSlice({
 
 export const getResourcesList = createAsyncThunk("getResourcesList", (data) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(data), method: "GET" }).then((response) => response);
+});
+
+export const getAvailableSlots = createAsyncThunk("getAvailableSlots", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getAvailableSlots(data), method: "GET" }).then((response) => response);
 });
 
 export const getEventList = createAsyncThunk("getEventList", (data) => {

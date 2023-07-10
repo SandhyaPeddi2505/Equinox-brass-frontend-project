@@ -113,10 +113,6 @@ const AppointmentDetails = (props) => {
                   <img src={CheckInIcon} style={CalendarStyles().checkInIcon}  />
                   {locales[language].CHECK_IN}
                 </Typography>
-                {/* <Typography sx={CalendarStyles().checkedInText}>
-                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
-                  {locales[language].CHECK_IN}
-                </Typography> */}
               </Box>
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
