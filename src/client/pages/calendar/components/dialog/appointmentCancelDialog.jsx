@@ -43,15 +43,6 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
     setAppointmentSuccess(true);
   };
 
-  useEffect(() => {
-    return () => {
-      dispatch(getEventDetails())
-        .unwrap()
-        .then((resp) => {
-          setAppointmentDetails(resp?.customer);
-        });
-    };
-  }, []);
 
   const requestPaylaod = {
     eventInstanceId: appointmentDetails?.id,

@@ -116,6 +116,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
+    DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
     DATE_DAY_FORMAT: "dddd",
