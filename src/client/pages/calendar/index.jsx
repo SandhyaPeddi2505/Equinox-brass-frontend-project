@@ -4,6 +4,10 @@ import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox, Select } from
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import dayjs from "dayjs";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
+import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { styled } from "@mui/material/styles";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 // import Grid from "@mui/material/Grid";
 import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
 import CalendarStyles from "./calendarStyleConstants";
@@ -50,6 +54,10 @@ const CalenderView = () => {
   const [showMyCalendar, setShowMyCalendar] = useState(false);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [calendarView, setView] = useState("day");
+  const [weekStartDate, setWeekStart] = useState(() => {
+    const initialState = new Date();
+    return moment(initialState).startOf("week").format();
+  });
   useEffect(() => {
     setIsLoading(true);
     const tempEvents = [];
@@ -277,11 +285,15 @@ const CalenderView = () => {
     setIsPopOver(null);
   };
   const handleBeforeDay = () => {
-    setDefaultDate(new Date(moment(defaultDate).add(-1, "days")));
+    const lastDate = new Date(moment(defaultDate).add(-1, "days"));
+    setDefaultDate(lastDate);
+    setWeekStart(moment(lastDate).startOf("week").format());
   };
 
   const handleNextDay = () => {
-    setDefaultDate(new Date(moment(defaultDate).add(1, "days")));
+    const nextDate = new Date(moment(defaultDate).add(1, "days"));
+    setDefaultDate(nextDate);
+    setWeekStart(moment(nextDate).startOf("week").format());
   };
 
   const showOnlyMyCalendar = () => {
@@ -294,23 +306,93 @@ const CalenderView = () => {
     setView(e.target.value);
   };
 
-  const startOfWeek = moment(defaultDate).startOf("week");
-  const endOfWeek = moment(defaultDate).endOf("week");
+  const endOfWeek = moment(weekStartDate).endOf("week").format();
   const CustomHeader = (data) => {
     return (
       <>
         <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
-        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
+        <Typography sx={{ color: "black" }}>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
       </>
     );
   };
-  const setValue = (val) => {
-    setDefaultDate(new Date(val));
-    setShowDatePicker(!showDatePicker);
-  };
+
   const [showDatePicker, setShowDatePicker] = useState(false);
   const showDatePickerFun = () => {
     setShowDatePicker(!showDatePicker);
+  };
+
+  const Day = (props) => {
+    const { day, selectedDay, ...other } = props;
+
+    if (selectedDay == null) {
+      return <PickersDay day={day} {...other} />;
+    }
+
+    const dayIsBetween = day.isBetween(moment(weekStartDate), moment(endOfWeek), null, "[]");
+    const isFirstDay = moment(day).isSame(weekStartDate, "day");
+    const isLastDay = moment(day).isSame(endOfWeek, "day");
+    return (
+      <CustomPickersDay
+        {...other}
+        day={day}
+        sx={dayIsBetween ? { px: 2.5, mx: 0 } : {}}
+        dayIsBetween={dayIsBetween}
+        isFirstDay={isFirstDay}
+        isLastDay={isLastDay}
+      />
+    );
+  };
+
+  const CustomPickersDay = styled(PickersDay, {
+    shouldForwardProp: (prop) => prop !== "dayIsBetween" && prop !== "isFirstDay" && prop !== "isLastDay"
+  })(({ theme, dayIsBetween, isFirstDay, isLastDay }) => ({
+    ...(dayIsBetween && {
+      borderRadius: 0,
+      backgroundColor: theme.palette.primary.main,
+      color: theme.palette.common.white,
+      "&:hover, &:focus": {
+        backgroundColor: theme.palette.primary.dark
+      }
+    }),
+    ...(isFirstDay && {
+      borderTopLeftRadius: "50%",
+      borderBottomLeftRadius: "50%"
+    }),
+    ...(isLastDay && {
+      borderTopRightRadius: "50%",
+      borderBottomRightRadius: "50%"
+    })
+  }));
+  const handleBeforeWeek = () => {
+    setIsLoading(true);
+    const prevWeek = new Date(moment(weekStartDate).add(-7, "days"));
+    setWeekStart(prevWeek);
+    setIsLoading(false);
+    // setWeekStart
+  };
+  const handleNextWeek = () => {
+    const nextWeek = new Date(moment(weekStartDate).add(7, "days"));
+    setWeekStart(nextWeek);
+  };
+
+  const [dateAnchorEl, setDateAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setDateAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseDatePicker = () => {
+    setDateAnchorEl(null);
+  };
+
+  const openDatePicker = Boolean(dateAnchorEl);
+  const idCalendar = openDatePicker ? "simple-popover-date" : undefined;
+  const setValue = (val) => {
+    const date = new Date(val);
+    setDefaultDate(date);
+    setWeekStart(moment(date).startOf("week").format());
+    // setShowDatePicker(!showDatePicker);
+    setDateAnchorEl(null);
   };
   return !isLoading ? (
     <>
@@ -325,8 +407,15 @@ const CalenderView = () => {
           {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
-          <img src={leftArrowPurple} onClick={() => handleBeforeDay()} style={CalendarStyles().leftArrowImg} />
-          <Box onClick={showDatePickerFun}>
+          <img
+            src={leftArrowPurple}
+            onClick={() => {
+              calendarView === "day" && handleBeforeDay();
+              calendarView === "week" && handleBeforeWeek();
+            }}
+            style={CalendarStyles().leftArrowImg}
+          />
+          <Box onClick={handleClick}>
             {calendarView === "day" ? (
               <>
                 <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
@@ -338,18 +427,50 @@ const CalenderView = () => {
             ) : (
               <>
                 <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
-                {moment(startOfWeek).format("DD")}
+                {moment(weekStartDate).format("DD")}
                 {"-"}
                 {moment(endOfWeek).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
                 <span style={CalendarStyles().yearText}>{moment(endOfWeek).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
               </>
             )}
           </Box>
-          <img src={rightArrowPurple} onClick={() => handleNextDay()} style={CalendarStyles().RightArrowImg} />
+          <img
+            src={rightArrowPurple}
+            onClick={() => {
+              calendarView === "day" && handleNextDay();
+              calendarView === "week" && handleNextWeek();
+            }}
+            style={CalendarStyles().RightArrowImg}
+          />
         </Box>
-        <Box sx={{ display: showDatePicker ? "block" : "none" }}>
-          <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
-        </Box>
+        <Popover
+          id={idCalendar}
+          open={openDatePicker}
+          anchorEl={dateAnchorEl}
+          onClose={handleCloseDatePicker}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "left"
+          }}
+        >
+          {calendarView === "day" && (
+            <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
+          )}
+          {calendarView === "week" && (
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DateCalendar
+                value={dayjs(defaultDate)}
+                onChange={(newValue) => setValue(newValue)}
+                slots={{ day: Day }}
+                slotProps={{
+                  day: {
+                    selectedDay: dayjs(defaultDate)
+                  }
+                }}
+              />
+            </LocalizationProvider>
+          )}
+        </Popover>
         <Box sx={CalendarStyles().filterContainer}>
           {currentRoute === "/trainer-appointment" && (
             <Button
@@ -534,7 +655,8 @@ const CalenderView = () => {
       {showMyCalendar && (
         <Box sx={CalendarStyles().calendarContainer}>
           <DragAndDropCalendar
-            defaultDate={defaultDate}
+            defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+            date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
             defaultView={Views.DAY}
             view={calendarView}
             onEventDrop={moveEvent}
