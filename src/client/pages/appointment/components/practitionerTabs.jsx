@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import {
   Box,
   Checkbox,
@@ -17,7 +17,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getGroupIconURL, getSpecificPractioners } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { PRACTITIONER_TYPES, PRACTITIONER_VALUES, ANY_PRACTITIONER_IDS } from "@config/app-config";
+import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
 import { isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 
@@ -45,20 +45,11 @@ function PractitionerGroupTabs({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [selectedServiceData, setSelectedServiceData] = useState(null);
-  // const [serviceGroups, setServiceGroups] = useState([]);
-
-  useEffect(() => {
-    if (selectedGroupId && serviceGroups.length !== 0) {
-      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
-      setSelectedServiceData(ServicesByServiceGroupId);
-    }
-  }, [selectedGroupId, serviceGroups]);
 
   const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
-      const { firstName, lastName, id, gender } = practitioner;
+      const { firstName, lastName, id } = practitioner;
       const name = `${firstName} ${lastName}`;
       return { name, id, trainerPref: PRACTITIONER_TYPES.REQUEST };
       // negative id maintaining to handling the checkbox value incase of any
@@ -85,17 +76,17 @@ function PractitionerGroupTabs({
               trainerPref: practitioner?.trainerPref,
               practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
-              unSelectedIds: !pId
-                ? practitionerData.filter((e) => {
-                    return pId != e.id;
-                  })
-                : pId < 0 &&
+              unSelectedIds:
+                (pId < 0 &&
                   getSpecificPractioners(
                     practitionerData,
                     ANY_PRACTITIONER_IDS.filter((e) => {
                       return pId != e.id;
                     })
-                  )
+                  )) ||
+                practitionerData.filter((e) => {
+                  return pId != e.id;
+                })
             };
           }
           return service;

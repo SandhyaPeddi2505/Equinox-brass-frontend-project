@@ -10,6 +10,17 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "15px"
   };
+  const backButton = {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    marginLeft: "8px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  };
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -827,7 +838,8 @@ const ClientStyles = () => {
     mainContent,
     servicePackagePaymentInfo,
     grandTotalGrid,
-    servicePackagesBox
+    servicePackagesBox,
+    backButton
   };
 };
 

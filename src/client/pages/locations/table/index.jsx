@@ -1,7 +1,9 @@
+import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useState } from "react";
 
+// import css
+import "../index.scss";
 import PropTypes from "prop-types";
 
 const propTypes = {

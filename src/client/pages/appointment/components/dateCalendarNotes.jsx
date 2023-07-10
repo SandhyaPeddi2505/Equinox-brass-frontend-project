@@ -68,23 +68,25 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   }, [appointmentDate]);
 
   useEffect(() => {
-    dispatch(
-      calanderNotesList({
-        locationId,
-        employeeId,
-        month: getMonthFromDate(new Date()),
-        year: getYearFromDate(new Date())
-      })
-    )
-      .unwrap()
-      .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
-        } else {
-          setHighlightedDays([]);
-        }
-      });
-  }, []);
+    if (employeeId && appointmentDate) {
+      dispatch(
+        calanderNotesList({
+          locationId,
+          employeeId,
+          month: getMonthFromDate(new Date(appointmentDate)),
+          year: getYearFromDate(new Date(appointmentDate))
+        })
+      )
+        .unwrap()
+        .then((response) => {
+          if (response.length > 0) {
+            setCalenderDates(response[0]);
+          } else {
+            setHighlightedDays([]);
+          }
+        });
+    }
+  }, [employeeId, appointmentDate]);
 
   const setCalenderDates = (calendarList) => {
     setNotesRecord(calendarList.notes);
@@ -97,7 +99,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     setNote("");
     setAvailableTimeSlot([]);
     const month = getMonthFromDate(date.$d);
-    dispatch(calanderNotesList({ locationId: 1, employeeId, month }))
+    dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
       .unwrap()
       .then((response) => {
         if (response.length > 0) {

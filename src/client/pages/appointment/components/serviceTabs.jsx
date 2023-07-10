@@ -18,13 +18,15 @@ function ServiceGroupTabs({
   setExpanded,
   selectedServiceGroupData,
   isExistingUser,
-  searchParam
+  searchParam,
+  setSelectedServiceGroupData
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
   const getGroupData = (id) => {
     setSelectedGroupId(id);
+    setSelectedServiceGroupData(null);
   };
   return (
     <>
@@ -69,9 +71,8 @@ function ServiceGroupTabs({
           )}
         </Tabs>
       </Box>
-      {selectedServiceGroupData && (
+      {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
         <>
-          <Typography sx={AppointmentStyles().checkBoxTitle}>{selectedServiceGroupData.name}</Typography>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
