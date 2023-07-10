@@ -99,13 +99,21 @@ const Locations = () => {
     const filterBySearch = listData.data?.filter((item) => {
       if (item.name.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.zip.includes(searchVal)) {
+      } else if (item.zip.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.locationCode.includes(searchVal)) {
+      } else if (item.locationCode?.toLowerCase()?.includes(searchVal.toLowerCase())) {
         return item;
       }
     });
     setFilteredList(filterBySearch);
+  };
+
+  const locationsTableList = () => {
+    if (filteredList.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList.length < 1) {
+      return [];
+    } else return listData.data;
   };
 
   // DATA COLUMNS
@@ -224,13 +232,16 @@ const Locations = () => {
         />
       </Box>
       <Box mt={2}>
-        {listData.data ? (
+        {/* {listData.data ? (
           <Table
             labelRowsPerPage={"Per"}
             rows={filteredList?.length ? filteredList : listData?.data}
             rowClickAction={viewDetails}
             columns={columns}
           />
+        ) : null} */}
+        {listData.data ? (
+          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading} />
