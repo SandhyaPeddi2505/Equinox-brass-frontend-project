@@ -108,7 +108,6 @@ export const getServiceGroups = createAsyncThunk("getServiceGroupsData", (data) 
   return apiCall({ url: SERVICEGROUP.getServiceGroup(data), method: "GET", data }).then((response) => {
     return response;
   });
-
 });
 
 export const createServiceGroup = createAsyncThunk("createServiceGroup", (data) => {
@@ -128,7 +127,11 @@ export const deleteServiceGroup = createAsyncThunk("deleteServiceGroup", (id) =>
     return response;
   });
 });
-
+export const getAllServiceGroups = createAsyncThunk("getServiceGroupsData", (data) => {
+  return apiCall({ url: SERVICEGROUP.getAllServiceGroups(data), method: "GET", data }).then((response) => {
+    return response;
+  });
+});
 export const { registerUser, clearRegisterUser } = serviceGroupDetails.actions;
 
 export default serviceGroupDetails.reducer;

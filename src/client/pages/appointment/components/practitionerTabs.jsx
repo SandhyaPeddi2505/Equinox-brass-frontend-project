@@ -78,7 +78,7 @@ function PractitionerGroupTabs({
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
-          if (service.serviceId === serviceId) {
+          if (service.id === serviceId) {
             const practitioner = practitionerData && findPractitionerById(practitionerData, parseInt(pId));
             return {
               ...service,
@@ -116,14 +116,6 @@ function PractitionerGroupTabs({
     updatePractitionerId(serviceId, false, pId);
   };
 
-  const matchedData =
-    serviceGroups &&
-    serviceGroups.filter((item) => {
-      return serviceSelectionGrouped.some((selectedItem) => {
-        return selectedItem.serviceGroupName === item.serviceGroupName;
-      });
-    });
-
   useEffect(() => {
     if (!isEmpty(practitionerDetails)) {
       setServiceSelectionGrouped(practitionerDetails);
@@ -134,7 +126,7 @@ function PractitionerGroupTabs({
     serviceSelectionGrouped?.map((group) => {
       if (group.services) {
         group.services?.filter((service) => {
-          if (service.serviceId === serviceId) {
+          if (service.id === serviceId) {
             setSelectedPractitionerId(service?.practitioner?.id);
           }
         });
@@ -220,7 +212,7 @@ function PractitionerGroupTabs({
                     onClick={() => {
                       getGroupData(
                         serviceGrp.serviceGroupId,
-                        serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
+                        serviceGrp.services?.length && serviceGrp.services[0]?.id
                       );
                     }}
                     sx={
@@ -250,21 +242,21 @@ function PractitionerGroupTabs({
                 return (
                   <Tab
                     onClick={() => {
-                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
+                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
                     }}
                     sx={
-                      selectedCriteria.serviceId === eachService.serviceId
+                      selectedCriteria.serviceId === eachService.id
                         ? AppointmentStyles().activeTabGroup
                         : AppointmentStyles().deactiveTabGroup
                     }
                     icon={
                       <Box sx={AppointmentStyles().subTabsButton}>
                         <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.serviceName}
+                          {eachService.name}
                         </Typography>
                       </Box>
                     }
-                    key={eachService.serviceId}
+                    key={eachService.id}
                   ></Tab>
                 );
               })}
@@ -275,9 +267,9 @@ function PractitionerGroupTabs({
       {serviceSelectionGrouped.map((group) => {
         if (group.services) {
           return group.services.map((service, key) => {
-            if (service.serviceId === serviceId) {
+            if (service.id === serviceId) {
               return (
-                <React.Fragment key={service.serviceId}>
+                <React.Fragment key={service.id}>
                   <FormGroup sx={AppointmentStyles().radioGroups}>
                     <FormControlLabel
                       sx={AppointmentStyles().anyPractitioner}
@@ -287,7 +279,7 @@ function PractitionerGroupTabs({
                       checked={anyPractitioner.includes(serviceId)}
                       onChange={(e) => {
                         if (e.target.checked) {
-                          setAnyPractitioner((prev) => [...prev, service.serviceId]);
+                          setAnyPractitioner((prev) => [...prev, service.id]);
                           updatePractitionerId(serviceId, true, e.target.value);
                         } else {
                           const updateArr = anyPractitioner.filter((item) => item !== serviceId);

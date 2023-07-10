@@ -56,12 +56,12 @@ function ServiceSelection({
                 </Typography>
                 {serviceGroup?.services?.map((service) => {
                   if (!service.isPackage) {
-                    const isAvailableInServicePackage = isServiceAvailable(service.serviceId, true);
+                    const isAvailableInServicePackage = isServiceAvailable(service.id, true);
                     return (
                       <>
                         <Chip
-                          key={service.serviceId}
-                          label={service?.serviceName}
+                          key={service.id}
+                          label={service?.name}
                           sx={AppointmentStyles().selectedServiceDesc}
                           onDelete={(event) => handleServiceGroup(event, service)}
                         />{" "}
@@ -79,7 +79,7 @@ function ServiceSelection({
                                         ...isAvailableInServicePackage,
                                         serviceGroupName: serviceGroup.serviceGroupName,
                                         eventGroupId: serviceGroup.serviceGroupId,
-                                        serviceId: service.serviceId,
+                                        serviceId: service.id,
                                         isPackage: true
                                       },
                                       true
