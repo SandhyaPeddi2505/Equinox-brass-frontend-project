@@ -212,6 +212,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   getEventDetails: () => {
     return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+  },
+  cancelEvent: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
   }
 };
 export const PERMISSIONS = {

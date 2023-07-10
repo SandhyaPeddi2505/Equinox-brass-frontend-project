@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider } from "@mui/material";
+import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider, Button } from "@mui/material";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
-
+import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import CalendarStyles from "../calendarStyleConstants";
@@ -12,6 +12,8 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
+import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
+import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -22,6 +24,8 @@ const AppointmentDetails = (props) => {
   const [serviceDetails, setServiceDetails] = useState({});
   const [paymentDetails, setPaymentDetails] = useState({});
   const [locationId, setLocationId] = useState("");
+  const [appointmentCancel, setAppointmentCancel] = useState(false);
+  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   useEffect(() => {
     return () => {
       dispatch(getEventDetails())
@@ -52,6 +56,13 @@ const AppointmentDetails = (props) => {
   }
   return (
     <>
+      <AppointmentCancelDialog
+        open={appointmentCancel}
+        onClose={() => setAppointmentCancel(false)}
+        setAppointmentSuccess={setAppointmentSuccess}
+        // customerData={selectedEvent}
+      />
+      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
           <Paper variant="outlined" sx={CalendarStyles().clientPaper}>
@@ -261,6 +272,16 @@ const AppointmentDetails = (props) => {
               </Grid>
             </Grid>
           </Paper>
+        </Grid>
+        <Grid item lg={12} md={12}>
+          <Button
+            type="submit"
+            autoFocus
+            onClick={() => setAppointmentCancel(true)}
+            sx={DialogStyles().appointmentCancelBtn}
+          >
+            {locales[language].CANCEL_APPOINTMENT}
+          </Button>
         </Grid>
       </Grid>
     </>
