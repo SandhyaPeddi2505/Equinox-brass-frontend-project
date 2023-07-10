@@ -39,17 +39,19 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [gratuity, setGratuity] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
-  const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
+  const [gratuity, setGratuity] = useState(15);
+  const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const gratuityPercentages = [15, 18, 20];
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
   const createdBy = getCachedUser()?.username;
+
+  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
 
   useEffect(() => {
     if (gratuity && gratuity !== GRATUITY.CASH) {
@@ -59,11 +61,17 @@ const BookingSummaryDialog = ({
     }
   }, [gratuity]);
 
+  useEffect(() => {
+    if (taxByAllServices) {
+      setTax(Math.round(servicesTotalAmount * (taxByAllServices / 100)));
+    } else {
+      setTax(0);
+    }
+  }, [taxByAllServices]);
+
   const calculateGrandTotal = () => {
     return servicesTotalAmount + tax + gratuityAmount;
   };
-
-  const { appointmentDate, customerDetails, location, services, serviceAddOns } = bookingSummaryData;
 
   const appointmentPayload = {
     locationId: location?.id,
@@ -74,26 +82,17 @@ const BookingSummaryDialog = ({
       email: customerDetails.email,
       phone: customerDetails.phone,
       customerId: customerDetails.clientId || 0,
-      isGuest: !Boolean(customerDetails.clientId),
+      isGuest: Boolean(!customerDetails.clientId),
       createdBy: createdBy,
       serviceDetails: services?.length
         ? services.map((service) => {
-            const serviceId = service.isPackage ? service.eventTypeId : service.serviceId;
-            const addOns = serviceAddOns?.length && serviceAddOns.filter((e) => e.serviceId === serviceId);
+            const serviceId = service.isPackage ? service.eventTypeId : service.id;
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
               id: serviceId,
-              name: service.serviceName,
+              name: service.name,
               rate: service.basePrice,
-              addons: addOns?.length
-                ? addOns.map((item) => {
-                    return {
-                      id: item.id,
-                      name: item.name,
-                      rate: item.rate
-                    };
-                  })
-                : [],
+              addons: service.addOns,
               practitioner: {
                 id: service.selectedPractitioner?.id,
                 name: service.selectedPractitioner?.name,
@@ -125,6 +124,7 @@ const BookingSummaryDialog = ({
     createdBy: createdBy,
     modifiedBy: createdBy
   };
+
   const handleSubmit = () => {
     setIsLoading(true);
     dispatch(createAppointment(appointmentPayload))

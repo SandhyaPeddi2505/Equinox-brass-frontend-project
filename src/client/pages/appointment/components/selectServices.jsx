@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Divider, Grid, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Divider, Grid, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
@@ -11,6 +11,7 @@ import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
+import { fetchServicesByLocationId } from "../../../redux/slices/appointmentSlice";
 
 const SelectServices = ({
   clientId,
@@ -23,21 +24,28 @@ const SelectServices = ({
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
   setServicePackageSelection,
-  servicePackageSelection
+  servicePackageSelection,
+  locationId
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
+  const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
+  const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const [serviceGroups, setServiceGroups] = useState([]);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [searchParam, setSearchParam] = useState(null);
+
   useEffect(() => {
     if (clientId) dispatch(getServicePackageGroups(clientId));
   }, [clientId]);
+
+  useEffect(() => {
+    if (locationId) dispatch(fetchServicesByLocationId(locationId));
+  }, [locationId]);
 
   useEffect(() => {
     if (selectedGroupId && serviceGroups?.length) {
@@ -47,16 +55,20 @@ const SelectServices = ({
   }, [serviceGroups, selectedGroupId]);
 
   useEffect(() => {
-    if (defaultServiceGroup) {
-      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    if (defaultServiceGroup && serviceGroups?.length) {
+      if (serviceGroups.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
+        setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+      } else {
+        setSelectedGroupId(serviceGroups[0]?.serviceGroupId);
+      }
     }
-  }, [defaultServiceGroup]);
+  }, [defaultServiceGroup, serviceGroups]);
 
   useEffect(() => {
-    if (serviceGroupsData?.length) {
-      setServiceGroups(serviceGroupsData);
+    if (servicesByLocation?.length) {
+      setServiceGroups(servicesByLocation);
     }
-  }, [serviceGroupsData]);
+  }, [servicesByLocation]);
 
   useEffect(() => {
     if (serviceSelection?.length || servicePackageSelection?.length) {
@@ -70,6 +82,8 @@ const SelectServices = ({
         };
       });
       setServiceSelectionGrouped(modifiedData);
+    } else {
+      setServiceSelectionGrouped([]);
     }
   }, [serviceSelection, servicePackageSelection]);
 
@@ -77,13 +91,11 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
       }
-      setServiceSelection((prevSelectedNodes) =>
-        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
-      );
+      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
     } else {
       if (service.services) {
         delete service.services;
@@ -102,8 +114,12 @@ const SelectServices = ({
     } else {
       if (servicePackageSelection?.length) {
         const index = servicePackageSelection.findIndex((e) => e.eventTypeId === packageData.eventTypeId);
-        servicePackageSelection.splice(index, 1);
-        setServicePackageSelection([...servicePackageSelection]);
+        if (servicePackageSelection?.length === 1) {
+          setServicePackageSelection([]);
+        } else {
+          servicePackageSelection.splice(index, 1);
+          setServicePackageSelection([...servicePackageSelection]);
+        }
       }
     }
   };
@@ -140,7 +156,7 @@ const SelectServices = ({
     } else {
       function getServiceDetails(item) {
         item.services.forEach((eachService) => {
-          if (eachService.serviceId === serviceId) {
+          if (eachService.id === serviceId) {
             serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
             return "";
           } else if (eachService?.services?.length) {
@@ -148,7 +164,7 @@ const SelectServices = ({
           }
         });
       }
-      serviceGroupsData.forEach((item) => {
+      serviceGroups.forEach((item) => {
         if (item.services?.length) {
           getServiceDetails(item);
         }
@@ -174,6 +190,7 @@ const SelectServices = ({
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         label={locales[language].SEARCH}
+        disabled={isServiceGroupsLoading}
         onChange={(e) => handleSearch(e.target.value)}
       />
       <Button
@@ -191,30 +208,34 @@ const SelectServices = ({
       {!isShowServicePackages ? (
         <Grid container sx={{ marginTop: "40px" }}>
           <>
-            <Grid item lg={7} md={7}>
-              <ServiceGroupTabs
-                serviceGroups={serviceGroups}
-                setSelectedGroupId={setSelectedGroupId}
-                selectedGroupId={selectedGroupId}
-                serviceSelection={serviceSelection}
-                handleServiceGroup={handleServiceGroup}
-                setServiceSelection={setServiceSelection}
-                expanded={expanded}
-                setExpanded={setExpanded}
-                isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                selectedServiceGroupData={selectedServiceGroupData}
-                searchParam={searchParam}
-              />
-            </Grid>
-            <Divider orientation="vertical" flexItem></Divider>
-            <YourServiceSelection
-              serviceSelectionGrouped={serviceSelectionGrouped}
-              servicePackageSelection={servicePackageSelection}
-              handleServicePackage={handleServicePackage}
-              handleServiceGroup={handleServiceGroup}
-              isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-              isServiceAvailable={isServiceAvailable}
-            />
+            {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
+              <>
+                <Grid item lg={7} md={7}>
+                  <ServiceGroupTabs
+                    serviceGroups={serviceGroups}
+                    setSelectedGroupId={setSelectedGroupId}
+                    selectedGroupId={selectedGroupId}
+                    serviceSelection={serviceSelection}
+                    handleServiceGroup={handleServiceGroup}
+                    setServiceSelection={setServiceSelection}
+                    expanded={expanded}
+                    setExpanded={setExpanded}
+                    isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                    selectedServiceGroupData={selectedServiceGroupData}
+                    searchParam={searchParam}
+                  />
+                </Grid>
+                <Divider orientation="vertical" flexItem></Divider>
+                <YourServiceSelection
+                  serviceSelectionGrouped={serviceSelectionGrouped}
+                  servicePackageSelection={servicePackageSelection}
+                  handleServicePackage={handleServicePackage}
+                  handleServiceGroup={handleServiceGroup}
+                  isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                  isServiceAvailable={isServiceAvailable}
+                />
+              </>
+            )}
           </>
         </Grid>
       ) : (

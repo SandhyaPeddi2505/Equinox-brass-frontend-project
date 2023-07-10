@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Box, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";

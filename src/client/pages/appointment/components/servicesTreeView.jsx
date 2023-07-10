@@ -24,7 +24,7 @@ function ServicesTreeView({
   //searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
     if (searchParam) {
-      return node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length;
+      return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
     }
     return true;
   };
@@ -38,17 +38,13 @@ function ServicesTreeView({
   const renderTree = (nodes) => {
     return (
       <TreeItem
-        key={nodes.serviceId}
-        nodeId={nodes.serviceId}
-        onClick={() => handleExpandClick(nodes.serviceId)}
+        key={nodes.id}
+        nodeId={nodes.id}
+        onClick={() => handleExpandClick(nodes.id)}
         label={
           <>
             <Checkbox
-              checked={
-                serviceSelection?.length
-                  ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
-                  : false
-              }
+              checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
               tabIndex={-1}
               disableRipple
               onClick={(event) => {
@@ -58,7 +54,7 @@ function ServicesTreeView({
                 });
               }}
             />
-            {nodes.serviceName}{" "}
+            {nodes.name}{" "}
             {nodes.isAvailableInServicePackage && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}

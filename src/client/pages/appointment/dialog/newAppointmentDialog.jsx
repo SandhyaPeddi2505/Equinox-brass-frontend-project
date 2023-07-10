@@ -107,6 +107,17 @@ const NewAppointmentDialog = ({
       allTabsPayload.forEach((group) => {
         if (group.services?.length) {
           group.services.forEach((item) => {
+            const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
+            item.addOns = [];
+            if (addOns?.length) {
+              item.addOns = addOns.map((item) => {
+                return {
+                  id: item.id,
+                  name: item.name,
+                  rate: item.rate
+                };
+              });
+            }
             list.push(item);
           });
         }
@@ -118,11 +129,15 @@ const NewAppointmentDialog = ({
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
       getAllServices(services);
+      let taxByAllServices = 0;
+      services.forEach((element) => {
+        taxByAllServices += Number(element.tax?.tax);
+      });
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
         services: services,
-        serviceAddOns: serviceAddOns,
+        taxByAllServices,
         appointmentDate: selectedDate
       });
       setIsShowBookingSummary(true);
@@ -183,6 +198,7 @@ const NewAppointmentDialog = ({
       caption: locales[language].SELECT_SERVICES,
       renderComponent: (
         <SelectServices
+          locationId={selectedStates?.location?.id}
           defaultServiceGroup={defaultServiceGroup}
           clientId={customerId}
           selectUserApproach={selectUserApproach}
@@ -297,9 +313,9 @@ const NewAppointmentDialog = ({
       case 0:
         return isShowAddAppointmentLine;
       case 1:
-        return selectedStates?.location?.id;
+        return Boolean(selectedStates?.location?.id);
       case 2:
-        return serviceSelectionGrouped?.length;
+        return serviceSelectionGrouped?.length > 0;
       case 4:
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:

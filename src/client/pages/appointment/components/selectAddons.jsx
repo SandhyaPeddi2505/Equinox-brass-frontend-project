@@ -22,7 +22,7 @@ function SelectAddons({ selectedServicesList, serviceAddOns, setServiceAddOns })
       isSkipFirstRun.current = false;
       return;
     }
-    const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.serviceId) : [];
+    const serviceIdsList = selectedServicesList?.length ? selectedServicesList.map((item) => item.id) : [];
     if (serviceIdsList?.length) {
       setIsLoading(true);
       dispatch(fetchAddonsByServices(serviceIdsList))
@@ -57,6 +57,18 @@ function SelectAddons({ selectedServicesList, serviceAddOns, setServiceAddOns })
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
   };
+  const hasAddOns = (addOnsData) => {
+    let hasAddOnsForSelectedServices = false;
+    if (addOnsData?.length) {
+      addonsByServices.forEach((element) => {
+        if (element.addons?.length) {
+          hasAddOnsForSelectedServices = true;
+          return hasAddOnsForSelectedServices;
+        }
+      });
+    }
+    return hasAddOnsForSelectedServices;
+  };
   return (
     <Box sx={AppointmentStyles().leftSpace}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -72,56 +84,62 @@ function SelectAddons({ selectedServicesList, serviceAddOns, setServiceAddOns })
           locales[language].TO_CONTINUE
         )}
       </Typography>
-      <SearchInput
-        placeholder={locales[language].SEARCH.concat(" ", locales[language].ADDONS)}
-        label={locales[language].SEARCH}
-        onChange={(e) => handleSearch(e.target.value)}
-      />
-      <Grid container sx={{ marginTop: "40px" }}>
-        <Grid item lg={7} md={7}>
-          <Grid container>
-            {isLoading ? (
-              <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
-            ) : addonsByServices?.length ? (
-              addonsByServices.map((service) => {
-                if (service.addons?.length) {
-                  return (
-                    <Grid item lg={6} md={6} key={service.serviceId}>
-                      <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
-                        {service.serviceName}{" "}
-                      </Typography>
+      {isLoading ? (
+        <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
+      ) : (
+        (hasAddOns(addonsByServices) && (
+          <>
+            <SearchInput
+              placeholder={locales[language].SEARCH.concat(" ", locales[language].ADDONS)}
+              label={locales[language].SEARCH}
+              onChange={(e) => handleSearch(e.target.value)}
+            />
+            <Grid container sx={{ marginTop: "40px" }}>
+              <Grid item lg={7} md={7}>
+                <Grid container>
+                  {addonsByServices.map((service) => {
+                    if (service.addons?.length) {
+                      return (
+                        <Grid item lg={6} md={6} key={service.serviceId}>
+                          <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
+                            {service.serviceName}{" "}
+                          </Typography>
 
-                      {service.addons.map((item) => {
-                        if (item.name.toLowerCase().includes(searchParam)) {
-                          return (
-                            <Grid item lg={12} md={12}>
-                              <FormControlLabel
-                                key={item.id}
-                                sx={AppointmentStyles().anyPractitioner}
-                                control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-                                label={item.name}
-                                checked={serviceAddOns?.length && Boolean(serviceAddOns.find((e) => e.id === item.id))}
-                                onChange={() => handleAddOnChange({ ...item, serviceId: service.serviceId })}
-                              />
-                            </Grid>
-                          );
-                        }
-                      })}
-                    </Grid>
-                  );
-                }
-              })
-            ) : (
-              locales[language].NO_ADDONS_FOUND
-            )}
-          </Grid>
-        </Grid>
-        <Divider orientation="vertical" flexItem></Divider>
+                          {service.addons.map((item) => {
+                            if (item.name.toLowerCase().includes(searchParam)) {
+                              return (
+                                <Grid item lg={12} md={12} key={item.id}>
+                                  <FormControlLabel
+                                    key={item.id}
+                                    sx={AppointmentStyles().anyPractitioner}
+                                    control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                                    label={item.name}
+                                    checked={
+                                      serviceAddOns?.length &&
+                                      Boolean(serviceAddOns.find((e) => e.id === item.id)) &&
+                                      Boolean(serviceAddOns.find((e) => e.serviceId === service.serviceId))
+                                    }
+                                    onChange={() => handleAddOnChange({ ...item, serviceId: service.serviceId })}
+                                  />
+                                </Grid>
+                              );
+                            }
+                          })}
+                        </Grid>
+                      );
+                    }
+                  })}
+                </Grid>
+              </Grid>
+              <Divider orientation="vertical" flexItem></Divider>
 
-        <Grid item lg={4} md={4}>
-          <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
-        </Grid>
-      </Grid>
+              <Grid item lg={4} md={4}>
+                <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
+              </Grid>
+            </Grid>
+          </>
+        )) || <Typography>{locales[language].NO_ADDONS_FOUND}</Typography>
+      )}
     </Box>
   );
 }
