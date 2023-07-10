@@ -325,7 +325,6 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
           </Button>
         </Box>
       </Dialog>
-
       <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
         <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
           <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
@@ -343,11 +342,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
           {isMarkAsPaid ? (
-            <Button onClick={handleMarkAsDone()} sx={CalendarStyles().paidButton}>
+            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().paidButton}>
               {locales[language].PAID}
             </Button>
           ) : (
-            <Button onClick={handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
+            <Button onClick={() => handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
               {locales[language].MARK_AS_PAID}
             </Button>
           )}
