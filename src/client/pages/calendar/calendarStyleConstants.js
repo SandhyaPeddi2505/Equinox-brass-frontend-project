@@ -666,13 +666,15 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px"
+    marginTop: "24px",
+    cursor: "pointer"
   };
   const checkedInText = {
     fontWeight: "500",
     fontSize: "14px",
-    color: "#8C71DF",
-    marginTop: "24px"
+    color: "lightgreen",
+    marginTop: "24px",
+    cursor: "pointer"
   };
   const checkInIcon = {
     marginRight: "4px"

@@ -1,7 +1,5 @@
 import React from "react";
 import { Box, Typography, Grid } from "@mui/material";
-import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import CalendarStyles from "../../calendarStyleConstants";
 
 export default function Notes({ notes }) {

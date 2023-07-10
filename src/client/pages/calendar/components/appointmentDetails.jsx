@@ -19,6 +19,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCapitalizedText } from "@utils/appointment"
 import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
 import { getCachedUser } from "@config/msal-auth";
+import Backdrop from "@components/loader";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -29,6 +30,8 @@ const AppointmentDetails = (props) => {
   const [isCheckIn, setIsCheckIn] = useState(false);
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
+  const [isLoading, setLoading] = useState(false);
+
   useEffect(() => {
     return () => {
       const params = {
@@ -50,8 +53,39 @@ const AppointmentDetails = (props) => {
           );
         });
     };
+  }, [isCheckIn]);
+ 
+  useEffect(() => {
+    setLoading(true);
+    return () => {
+      const params = {
+        appointmentId: 26,
+        clientId: 350,
+        isCheckIn: true
+      };
+      dispatch(updateCheckIn(params))
+        .unwrap()
+        .then((resp) => {
+          if (resp?.data) {
+            setIsCheckIn(true);
+          } else {
+            setIsCheckIn(false);
+          }
+          setLoading(false)
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setLoading(false);
+        });
+    };
   }, []);
-  
+
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
   };
@@ -84,7 +118,8 @@ const AppointmentDetails = (props) => {
         );
       });
   }
-  return (
+
+  return !isLoading ? (
     <>
       <Grid container spacing={4}>
         <Grid item lg={8} md={8}>
@@ -109,10 +144,17 @@ const AppointmentDetails = (props) => {
                     </Box>
                   </Typography>
                 </Box>
-                <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                  <img src={CheckInIcon} style={CalendarStyles().checkInIcon}  />
-                  {locales[language].CHECK_IN}
-                </Typography>
+                {!isCheckIn ? (
+                  <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    {locales[language].CHECK_IN}
+                  </Typography>
+                ) : (
+                  <Typography sx={CalendarStyles().checkedInText} onClick={handleCheckIn}>
+                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    {locales[language].CHECKED_IN}
+                  </Typography>
+                )}
               </Box>
               <TabContext value={activeTab}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -150,6 +192,8 @@ const AppointmentDetails = (props) => {
         </Grid>
       </Grid>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 };
 export default AppointmentDetails;

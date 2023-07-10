@@ -341,6 +341,7 @@
   "USED_FROM": "Used from",
   "CUSTOMER_ID": "Customer ID",
   "CHECK_IN": "Check In",
+  "CHECKED_IN": "Checked In",
   "VIEW_DETAILS": "View Details",
   "SELECT_TIME": "Select Time",
   "SELECT_TIME_TO_CONTINUE": "Please select time & date to continue",

@@ -33,6 +33,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getFullName } from "@utils/appointment.js";
+import Backdrop from "@components/loader";
 export default function PaymentDetails({ servicePaymentDetails, serviceDetails, customerDetails, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -43,7 +44,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [invoiceId, setInvoiceId] = useState("");
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isMarkAsPaid, setIsMarkAsPaid] = useState(false);
+  const [isMarkAsPaid, setIsMarkAsPaid] = useState(true);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
@@ -78,17 +79,13 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     setIsMarkUpOpen(false);
     if (isMarkAsPaid) {
       const payload = {
-        queryParams: {
-          isMarkAsPaid: !isMarkAsPaid
-        },
-        body: {
-          updatedBy,
-          customerId: selectedEvent?.customerId,
-          appointmentId: selectedEvent?.id
-        }
+        updatedBy,
+        clientId: selectedEvent?.customerId,
+        appointmentId: selectedEvent?.id,
+        isMarkAsPaid: !isMarkAsPaid
       };
-      console.log("CAll Paid Functionality", payload);
-      updateMarkAsPaid(payload);
+
+      updateMarkAsPaid1(payload);
     } else {
       setIsUpdateForm(true);
     }
@@ -129,55 +126,53 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     setIsServicePaymentExpanded(!isServicePaymentExpanded);
   };
 
-  const updateMarkAsPaid = (payload) => {
-    console.log(payload);
-      // dispatch(updateMarkAsPaid(payload))
-      // .unwrap()
-      // .then((resp) => {
-      //   setIsMarkAsPaid(resp?.isMarkAsPaid);
-      //   dispatch(
-      //     showSnackBar({
-      //       open: true,
-      //       message: successMessage.availabilityUpdated,
-      //       type: "success"
-      //     })
-      //   );
-      //   setLoading(false);
-      //   handleUpdateClose();
-      // })
-      // .catch((err) => {
-      //   dispatch(
-      //     showSnackBar({
-      //       open: true,
-      //       message: err.message,
-      //       type: "error"
-      //     })
-      //   );
-      //   setLoading(false);
-      //   handleUpdateClose();
-      // });
-  }
+  const updateMarkAsPaid1 = (payload) => {
+    setLoading(true);
+    dispatch(updateMarkAsPaid(payload))
+      .unwrap()
+      .then((resp) => {
+        if (resp?.data) {
+          setIsMarkAsPaid(true);
+        }
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.availabilityUpdated,
+            type: "success"
+          })
+        );
+        setLoading(false);
+        handleUpdateClose();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setLoading(false);
+        handleUpdateClose();
+      });
+  };
   const options = ["Desk Staff", "Practner", "Others"];
-  const handleSave = () => {
+  const handleSave = (e) => {
     // setLoading(true);
     if (invoiceId && updatedBy) {
       const payload = {
-        queryParams: {
-          isMarkAsPaid: !isMarkAsPaid
-        },
-        body: {
-          updatedBy,
-          invoiceId,
-          customerId: selectedEvent?.customerId,
-          appointmentId: selectedEvent?.id
-        }
+        updatedBy,
+        invoiceId,
+        clientId: selectedEvent?.customerId,
+        appointmentId: selectedEvent?.id,
+        isMarkAsPaid: !isMarkAsPaid
       };
-      console.log(payload);
-      updateMarkAsPaid(payload);
+      updateMarkAsPaid1(payload);
     }
+    e.preventDefault();
   };
 
-  return (
+  return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
       <Dialog
@@ -332,7 +327,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             {locales[language].NO}
           </Button>
           <Button
-            onClick={handleSave}
+            onClick={(e) => handleSave(e)}
             disabled={!validateUpdateForm}
             sx={{
               bgcolor: (theme) => theme.palette.button.main,
@@ -422,8 +417,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              {isMarkAsPaid ? <img src={EditIconBlue} style={CalendarStyles().editIcon} /> : ""}
-              {isMarkAsPaid ? <img src={DeleteAction} style={CalendarStyles().editIcon} /> : ""}
+              {!isMarkAsPaid ? <img src={EditIconBlue} style={CalendarStyles().editIcon} /> : ""}
+              {!isMarkAsPaid ? <img src={DeleteAction} style={CalendarStyles().editIcon} /> : ""}
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography sx={CalendarStyles().paymentValue}>
@@ -458,5 +453,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         </Collapse>
       </Paper>
     </>
+  ) : (
+    <Backdrop open={isLoading} />
   );
 }

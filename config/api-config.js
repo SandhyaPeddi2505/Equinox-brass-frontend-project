@@ -219,11 +219,11 @@ export const UNIVERSAL_CALENDAR = {
   getEventDetails: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
   },
-  updateMarkAsPaid: (data) => {
-    return `${BASE_URI_LOCAL_TEST}/updateMarkAsPaid`;
+  updateMarkAsPaid: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/updateMarkAsPaid`;
   },
   updateCheckIn: () => {
-    return `${BASE_URI_LOCAL_TEST}/updateCheckIn`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin`;
   }
 };
 export const PERMISSIONS = {

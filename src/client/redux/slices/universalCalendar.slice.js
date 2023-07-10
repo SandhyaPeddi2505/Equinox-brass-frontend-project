@@ -189,12 +189,12 @@ export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
 
 export const { registerResources, clearRegisterResources } = universalCalendarSlice.actions;
 
-export const updateMarkAsPaid = createAsyncThunk("updateAvailability", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(data), method: "PUT", data }).then((response) => {
+export const updateMarkAsPaid = createAsyncThunk("updateMarkAsPaid", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(), method: "PUT", data }).then((response) => {
     return response;
   });
 });
-export const updateCheckIn = createAsyncThunk("updateAvailability", (data) => {
+export const updateCheckIn = createAsyncThunk("updateCheckIn", (data) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(), method: "PUT", data }).then((response) => {
     return response;
   });

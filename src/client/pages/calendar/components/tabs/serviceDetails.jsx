@@ -70,7 +70,6 @@ export default function ServiceDetails({ service, selectedEvent }) {
               <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
                 {locales[language].DATE_TIME}
               </Typography>
-              {/* <img src={EditAction} /> */}
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>

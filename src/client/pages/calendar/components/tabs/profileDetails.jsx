@@ -5,7 +5,6 @@ import { useSelector } from "react-redux";
 import CalendarStyles from "../../calendarStyleConstants";
 
 export default function ProfileDetails({ profileDetails }) {
-  console.log(profileDetails)
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
