@@ -43,12 +43,12 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [invoiceId, setInvoiceId] = useState("");
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isMarkAsPaid);
+  const [isMarkAsPaid, setIsMarkAsPaid] = useState(false);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
- 
+
   const isAdminTrue = (defaulLocation) => {
     if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
       return true;
@@ -76,7 +76,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
   const handleYesButton = () => {
     setIsMarkUpOpen(false);
-    setIsUpdateForm(true);
+    // setIsUpdateForm(true);
     setUpdatedBy(isAdmin ? getCachedUser().username : updatedBy);
   };
 
@@ -84,16 +84,21 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     setInvoiceId(event.target.value);
   };
   const getAddOnsRate = () => {
-    return serviceDetails?.addOns?.reduce((sum, x) => sum + parseInt(x?.rate), 0);
+    if (serviceDetails?.addOn) {
+      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+    } else {
+      return 0;
+    }
   };
 
   const calculateSubTotal = () => {
     const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
+    const gratuityValue = servicePaymentDetails?.gratuity?.value ? servicePaymentDetails?.gratuity?.value : 0;
     const subTotal =
-      parseInt(serviceDetails?.rate) +
+      parseInt(serviceDetails?.rate ? serviceDetails.rate : 0) +
       getAddOnsRate() +
-      extraDiscount +
-      parseInt(servicePaymentDetails?.gratuity.value);
+      parseInt(extraDiscount) +
+      parseInt(gratuityValue);
     return subTotal;
   };
 
@@ -113,13 +118,14 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const handleSave = () => {
     setLoading(true);
     if (invoiceId && updatedBy) {
-      const payLoad = {
+      const payload = {
         updatedBy,
         invoiceId,
         customerId: selectedEvent?.customerId,
         appointmentId: selectedEvent?.id
       };
-      dispatch(updateMarkAsPaid(payLoad))
+      // updateMarkAsPaid(payload);
+      dispatch(updateMarkAsPaid(payload))
         .unwrap()
         .then((resp) => {
           setIsMarkAsPaid(resp?.isMarkAsPaid);
@@ -337,11 +343,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
           {isMarkAsPaid ? (
-            <Button onClick={handleMarkAsDone} sx={CalendarStyles().paidButton}>
+            <Button onClick={handleMarkAsDone()} sx={CalendarStyles().paidButton}>
               {locales[language].PAID}
             </Button>
           ) : (
-            <Button onClick={handleMarkAsDone} sx={CalendarStyles().markAsPaidButton}>
+            <Button onClick={handleMarkAsDone()} sx={CalendarStyles().markAsPaidButton}>
               {locales[language].MARK_AS_PAID}
             </Button>
           )}
@@ -350,30 +356,36 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
           <Divider sx={{ mt: 2, mb: 2 }}></Divider>
           <Grid container spacing={2}>
-            <Grid item lg={6} md={6} sx={{ pl: "0" }}>
-              <Typography sx={CalendarStyles().collapseTablePurchaseBold}>
-                {servicePaymentDetails?.serviceName}
-              </Typography>
-            </Grid>
-            <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>{`$${serviceDetails?.rate}`}</Typography>
-            </Grid>
-            <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignStart}>
-              <Typography sx={CalendarStyles().collapseTableBody}>
-                {serviceDetails?.addOns?.map((addOn, key) => {
-                  return <div key={key}>{addOn?.name}</div>;
-                })}
-              </Typography>
-            </Grid>
-            <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().collapseTableBody}>
-                {serviceDetails?.addOns?.map((addOn, key) => {
-                  return <div key={key}>{`$${addOn?.rate}`}</div>;
-                })}
-              </Typography>
-            </Grid>
+            {serviceDetails?.name && (
+              <>
+                <Grid item lg={6} md={6} sx={{ pl: "0" }}>
+                  <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceDetails?.name}</Typography>
+                </Grid>
+                <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
+                  <Typography sx={CalendarStyles().paymentValue}>{`$${serviceDetails?.rate}`}</Typography>
+                </Grid>
+              </>
+            )}
+            {serviceDetails?.addOn && (
+              <>
+                <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignStart}>
+                  <Typography sx={CalendarStyles().collapseTableBody}>
+                    {serviceDetails?.addOn?.map((addOn, key) => {
+                      return <div key={key}>{addOn?.name}</div>;
+                    })}
+                  </Typography>
+                </Grid>
+                <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
+                  <Typography sx={CalendarStyles().collapseTableBody}>
+                    {serviceDetails?.addOn?.map((addOn, key) => {
+                      return <div key={key}>{`$${addOn?.rate}`}</div>;
+                    })}
+                  </Typography>
+                </Grid>
+                <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+              </>
+            )}
           </Grid>
-          <Divider sx={{ mt: 2, mb: 2 }}></Divider>
           <Grid container spacing={2}>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>
@@ -391,9 +403,10 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               {isMarkAsPaid ? <img src={DeleteAction} style={CalendarStyles().editIcon} /> : ""}
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>{`(${servicePaymentDetails?.gratuity?.percentage}%) $${
-                servicePaymentDetails?.gratuity?.value ? servicePaymentDetails?.gratuity?.value : 0
-              }`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>
+                {`(${servicePaymentDetails?.gratuity?.percentage ? servicePaymentDetails?.gratuity?.percentage : 0}%)
+                 $${servicePaymentDetails?.gratuity?.value ? servicePaymentDetails?.gratuity?.value : 0}`}
+              </Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
@@ -405,7 +418,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>{`$${servicePaymentDetails?.tax}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`$${
+                servicePaymentDetails?.tax ? servicePaymentDetails?.tax : 0
+              }`}</Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
               <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>

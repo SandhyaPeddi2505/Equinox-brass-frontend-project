@@ -213,10 +213,11 @@ export const UNIVERSAL_CALENDAR = {
   getEventList: () => {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
-  getEventDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+  getEventDetails: (data) => {
+    // return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
   },
-  updateMarkAsPaid: () => {
+  updateMarkAsPaid: (data) => {
     return `${BASE_URI_LOCAL_TEST}/updateMarkAsPaid`;
   },
   updateCheckIn: () => {

@@ -47,16 +47,6 @@ export const universalCalendarSlice = createSlice({
       state.eventDetails.error = ""; // action.error.message;
       state.eventDetails.data = [];
     },
-    registerUpdateMarkAsPaid: (state, { payload }) => {
-      state.updateMarkAsPaid.data = { ...payload.data };
-      payload.callBack();
-    },
-    clearRegisterUpdateMarkAsPaid: (state) => {
-      state.updateMarkAsPaid.loading = false;
-      state.updateMarkAsPaid.success = { IsSuccess: false }; // LOADING MOCK DATA FOR NOW;
-      state.updateMarkAsPaid.error = ""; // action.error.message;
-      state.updateMarkAsPaid.data = [];
-    },
     registerUpdateCheckIn: (state, { payload }) => {
       state.updateCheckIn.data = { ...payload.data };
       payload.callBack();
@@ -171,13 +161,13 @@ export const getEventList = createAsyncThunk("getEventList", (data) => {
 });
 
 export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getEventDetails(), method: "GET" }).then((response) => response)
+  return apiCall({ url: UNIVERSAL_CALENDAR.getEventDetails(data), method: "GET" }).then((response) => response)
 });
 
 export const { registerResources, clearRegisterResources } = universalCalendarSlice.actions;
 
 export const updateMarkAsPaid = createAsyncThunk("updateAvailability", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(), method: "PUT", data }).then((response) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(data), method: "PUT", data }).then((response) => {
     return response;
   });
 });

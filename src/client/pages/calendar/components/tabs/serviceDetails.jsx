@@ -4,7 +4,10 @@ import { Box, Typography, Grid, Divider } from "@mui/material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getSumOfDuration } from "@utils/appointment";
-export default function ServiceDetails({ service }) {
+import moment from "moment";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
+export default function ServiceDetails({ service, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -17,7 +20,7 @@ export default function ServiceDetails({ service }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.addOns?.map((addOn) => addOn?.name)?.join(", ")}
+              {service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
             </Typography>
           </Box>
         </Grid>
@@ -27,7 +30,7 @@ export default function ServiceDetails({ service }) {
               {locales[language].TOTAL_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.totalDuration}
+              {`${service?.totalDuration ? service?.totalDuration : 0}m`}
             </Typography>
           </Box>
         </Grid>
@@ -37,7 +40,7 @@ export default function ServiceDetails({ service }) {
               {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {getSumOfDuration(service?.addOns)}
+              {`${service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
             </Typography>
           </Box>
         </Grid>
@@ -47,7 +50,7 @@ export default function ServiceDetails({ service }) {
               {locales[language].PRACTITIONER}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.Pracittioner}
+              {service?.practitioner}
             </Typography>
           </Box>
         </Grid>
@@ -71,7 +74,10 @@ export default function ServiceDetails({ service }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.date_and_time}
+              {moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)} 
+            </Typography>
+            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+              {moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-{moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>
