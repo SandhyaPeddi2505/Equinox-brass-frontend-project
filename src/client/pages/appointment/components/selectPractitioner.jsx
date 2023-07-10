@@ -30,6 +30,7 @@ import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
+import { showSnackBar } from "@redux/slices/global";
 
 const SelectPractitioner = ({
   defaultServiceGroup,
@@ -67,9 +68,25 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (serviceId) {
+      setIsLoading(true);
       dispatch(getPractitionerByServiceId(serviceId))
         .unwrap()
-        .then((resp) => setPractitionerData(resp.data));
+        .then((resp) => {
+          setIsLoading(false);
+          if (resp) {
+            setPractitionerData(resp.data);
+          }
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
     }
   }, [serviceId]);
 
@@ -187,6 +204,7 @@ const SelectPractitioner = ({
               setAnyPractitioner={setAnyPractitioner}
               selectedPractitionerId={selectedPractitionerId}
               setSelectedPractitionerId={setSelectedPractitionerId}
+              isLoading={isLoading}
             />
           </Grid>
         </>
