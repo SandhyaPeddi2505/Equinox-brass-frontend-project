@@ -420,5 +420,11 @@ module.exports = {
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
     { name: "NA", id: "-3" }
-  ]
+  ],
+  API_RESPONSE_TYPE: {
+    USER_DETAILS_REJECTED: "userDetails/rejected",
+    USER_DETAILS_PENDING: "userDetails/pending",
+    NAVIGATIONS_REJECTED: "navigations/rejected",
+    NAVIGATIONS_PENDING: "navigations/pending"
+  }
 };
