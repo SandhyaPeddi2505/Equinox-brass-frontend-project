@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { apiCall } from "@config/http-config";
 import { REDUX_KEYS } from "@config/app-config";
+import { USERS } from "@config/api-config";
 
 const initialState = {
   loading: false,
@@ -30,19 +31,19 @@ export const usersRolesSlice = createSlice({
     }
   },
   extraReducers: (builder) => {
-    builder.addCase(getRoles.pending, (state) => {
+    builder.addCase(getUserRoles.pending, (state) => {
       state.loading = true;
       state.error = "";
       state.success = "";
       state.data = [];
     });
-    builder.addCase(getRoles.fulfilled, (state, action) => {
+    builder.addCase(getUserRoles.fulfilled, (state, action) => {
       state.loading = false;
       state.success = "success";
       state.data = action.payload;
       state.error = "";
     });
-    builder.addCase(getRoles.rejected, (state, action) => {
+    builder.addCase(getUserRoles.rejected, (state, action) => {
       state.loading = false;
       state.success = { IsSuccess: true };
       state.error = "";
@@ -51,8 +52,8 @@ export const usersRolesSlice = createSlice({
   }
 });
 
-export const getRoles = createAsyncThunk("getRoles", (data) => {
-  return apiCall({ url: "http://localhost:3000/userLocationRoles", method: "GET", data }).then((response) => response);
+export const getUserRoles = createAsyncThunk("getUserRoles", (data) => {
+  return apiCall({ url: USERS.userRoles(data), method: "GET", data }).then((response) => response);
 });
 
 export const { registerUser, clearRegisterUser, setRoles } = usersRolesSlice.actions;

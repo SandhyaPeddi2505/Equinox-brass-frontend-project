@@ -21,7 +21,9 @@ import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
-
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
+import { getCachedUser } from "@config/msal-auth";
+import { encryptJSONArrayToBase64 } from "@utils/common.js";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
@@ -165,6 +167,27 @@ const Home = () => {
           closeSnackBar({
             open: true,
             message: err,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+
+  // get Roles 
+  useEffect(() => {
+    setLoading(true);
+    dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
             type: "error"
           })
         );

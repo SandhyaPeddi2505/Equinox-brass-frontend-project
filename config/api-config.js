@@ -165,6 +165,9 @@ export const USERS = {
   },
   deleteUser: (userId) => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
+  },
+  userRoles: (data) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/getRoles/${data}`;
   }
 };
 
@@ -207,11 +210,20 @@ export const UNIVERSAL_CALENDAR = {
   getResourcesList: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${data}`;
   },
+  getAvailableSlots: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
+  },
   getEventList: () => {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
-  getEventDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+  getEventDetails: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
+  },
+  updateMarkAsPaid: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
+  },
+  updateCheckIn: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}`;
   },
   cancelEvent: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
@@ -446,3 +458,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   }
 };
+
+export const User = {
+
+}
