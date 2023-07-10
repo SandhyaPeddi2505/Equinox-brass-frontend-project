@@ -3,7 +3,7 @@ import "../appointment/index.scss";
 import React, { lazy, useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import { showSnackBar } from "@redux/slices/global";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
@@ -69,7 +69,7 @@ const Appointment = () => {
       return;
     }
     setLoading(true);
-    dispatch(getServiceGroups())
+    dispatch(getAllServiceGroups())
       .unwrap()
       .then((resp) => {
         if (resp?.data?.length) {

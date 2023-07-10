@@ -108,10 +108,10 @@ const SelectPractitioner = ({
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && serviceGrp.services[0]) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
+            serviceId: serviceGrp.services[0].id,
             groupId: serviceGrp.serviceGroupId
           });
-          setServiceId(serviceGrp.services[0].serviceId);
+          setServiceId(serviceGrp.services[0].id);
         }
       }
     }
