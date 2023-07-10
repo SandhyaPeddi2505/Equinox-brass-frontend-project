@@ -155,7 +155,6 @@ const NewAppointmentDialog = ({
     setIsShowBackButton(false);
     reset();
   };
-  console.log(serviceSelectionGrouped);
   const stepDefinations = [
     {
       stepCount: 0,

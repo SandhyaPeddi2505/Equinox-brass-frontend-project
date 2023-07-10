@@ -139,7 +139,7 @@ const SelectDateTime = ({
     setSelectedDate(date);
     setSelectedSlots([]);
   };
-  console.log({ selectedSlots });
+
   return (
     <>
       <Box sx={{ margin: "60px" }}>

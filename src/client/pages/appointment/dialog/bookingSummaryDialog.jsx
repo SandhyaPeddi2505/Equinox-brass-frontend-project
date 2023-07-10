@@ -124,7 +124,6 @@ const BookingSummaryDialog = ({
     createdBy: createdBy,
     modifiedBy: createdBy
   };
-  console.log(appointmentPayload);
   const handleSubmit = () => {
     setIsLoading(true);
     dispatch(createAppointment(appointmentPayload))
