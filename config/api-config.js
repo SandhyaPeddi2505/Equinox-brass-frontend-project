@@ -220,10 +220,10 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
   },
   updateMarkAsPaid: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/updateMarkAsPaid`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
   },
-  updateCheckIn: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin`;
+  updateCheckIn: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}`;
   }
 };
 export const PERMISSIONS = {

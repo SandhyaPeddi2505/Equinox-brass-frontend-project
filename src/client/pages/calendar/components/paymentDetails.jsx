@@ -44,7 +44,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [invoiceId, setInvoiceId] = useState("");
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [isMarkAsPaid, setIsMarkAsPaid] = useState(true);
+  const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
@@ -79,7 +79,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     setIsMarkUpOpen(false);
     if (isMarkAsPaid) {
       const payload = {
-        updatedBy,
+        updatedBy: getCachedUser().username?.toLowerCase(),
         clientId: selectedEvent?.customerId,
         appointmentId: selectedEvent?.id,
         isMarkAsPaid: !isMarkAsPaid

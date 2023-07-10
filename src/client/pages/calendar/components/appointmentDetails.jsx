@@ -27,12 +27,13 @@ const AppointmentDetails = (props) => {
   const [activeTab, setActiveTab] = useState("1");
   const dispatch = useDispatch();
   const [customerData, setCusomerData] = useState({});
-  const [isCheckIn, setIsCheckIn] = useState(false);
   const location = useLocation();
   const selectedEvent = location?.state?.selectedEvent;
   const [isLoading, setLoading] = useState(false);
+  const [isCheckIn, setIsCheckIn] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
     return () => {
       const params = {
         appointmentId: selectedEvent?.id,
@@ -42,6 +43,8 @@ const AppointmentDetails = (props) => {
         .unwrap()
         .then((resp) => {
           setCusomerData(resp?.customer);
+          setIsCheckIn(resp?.customer?.isCheckedIn);
+          setLoading(false);
         })
         .catch((err) => {
           dispatch(
@@ -55,36 +58,6 @@ const AppointmentDetails = (props) => {
     };
   }, [isCheckIn]);
  
-  useEffect(() => {
-    setLoading(true);
-    return () => {
-      const params = {
-        appointmentId: 26,
-        clientId: 350,
-        isCheckIn: true
-      };
-      dispatch(updateCheckIn(params))
-        .unwrap()
-        .then((resp) => {
-          if (resp?.data) {
-            setIsCheckIn(true);
-          } else {
-            setIsCheckIn(false);
-          }
-          setLoading(false)
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setLoading(false);
-        });
-    };
-  }, []);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -98,12 +71,16 @@ const AppointmentDetails = (props) => {
     else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChip}></Chip>;
   };
   const handleCheckIn = () => {
-    const payload = {
-      isCheckIn: !customerData?.isCheckIn,
-      customerId: selectedEvent?.customerId,
-      appointmentId: selectedEvent?.id
+    const body = {
+      params: {
+        isCheckIn: !customerData?.isCheckIn,
+        clientId: selectedEvent?.customerId,
+        appointmentId: selectedEvent?.id,
+        updatedBy: getCachedUser().username?.toLowerCase()
+      },
+      body: {}
     };
-    dispatch(updateCheckIn(payload))
+    dispatch(updateCheckIn(body))
       .unwrap()
       .then((resp) => {
         setIsCheckIn(true);

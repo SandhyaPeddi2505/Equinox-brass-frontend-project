@@ -194,8 +194,9 @@ export const updateMarkAsPaid = createAsyncThunk("updateMarkAsPaid", (data) => {
     return response;
   });
 });
-export const updateCheckIn = createAsyncThunk("updateCheckIn", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(), method: "PUT", data }).then((response) => {
+export const updateCheckIn = createAsyncThunk("updateCheckIn", (body) => {
+  const data = body?.body;
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(body?.params), method: "PUT", data }).then((response) => {
     return response;
   });
 });

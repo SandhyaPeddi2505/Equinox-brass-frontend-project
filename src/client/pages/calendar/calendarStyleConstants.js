@@ -1029,7 +1029,6 @@ const CalendarStyles = () => {
     redFlag,
     calendarContainer,
     markAsPaidButton,
-    expandIcon,
     warningIcon,
     warningTitle,
     warningIconContainer,
