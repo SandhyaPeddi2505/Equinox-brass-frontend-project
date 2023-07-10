@@ -5,7 +5,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import VisaIcon from "@assets/images/svg/visa.svg";
 import { useSelector } from "react-redux";
 
-function PaymentDetails() {
+function PaymentDetails({ grandTotal }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
@@ -13,7 +13,7 @@ function PaymentDetails() {
       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}
-          {locales[language].PLEASE_SELECT_CARD} $545
+          {locales[language].PLEASE_SELECT_CARD} ${grandTotal}
         </Typography>
         <Box sx={{ marginBottom: "24px", marginTop: "24px" }}>
           <TextField

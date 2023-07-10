@@ -385,6 +385,9 @@ export const CLIENT_HISTORY = {
 export const SERVICE_PACKAGE = {
   getServicePackage: (data) => {
     return `${API_BASE_ENDPOINT}event-service/service-packages/getAll/${data}`;
+  },
+  getServicePackagesByLocationAndClientIds: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-packages/servicePackages/${data.clientId}/${data.locationId}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS
