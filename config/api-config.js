@@ -432,5 +432,8 @@ export const APPOINTMENTS = {
   },
   fetchAddonsByServices: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
+  },
+  fetchCheckAvailiblityServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`; // remove with check availiblity
   }
 };

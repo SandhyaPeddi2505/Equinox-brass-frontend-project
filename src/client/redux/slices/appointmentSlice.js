@@ -7,7 +7,9 @@ const initialState = {
   loading: false,
   error: "",
   success: "",
-  data: []
+  data: [],
+  recurringData:[],
+  recurringError:""
 };
 
 export const appointmentSlice = createSlice({
@@ -32,11 +34,29 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(fetcCheckAvailiblityServices.pending, (state) => {
+      state.loading = true;
+      state.recurringError = "";
+      state.success = "";
+      state.recurringData = [];
+    });
+    builder.addCase(fetcCheckAvailiblityServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.recurringData = action.payload;
+      state.recurringError = "";
+    });
+    builder.addCase(fetcCheckAvailiblityServices.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
     builder.addCase(createAppointment.pending, (state) => {
       state.loading = true;
-      state.error = "";
+      state.recurringError = "";
       state.success = "";
-      state.data = [];
+      state.recurringData = [];
     });
     builder.addCase(createAppointment.fulfilled, (state, action) => {
       state.loading = false;
@@ -62,5 +82,8 @@ export const createAppointment = createAsyncThunk("createAppointment", (data) =>
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
+});
+export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
+  return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then((response) => response);
 });
 export default appointmentSlice.reducer;

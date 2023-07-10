@@ -556,6 +556,27 @@ const AppointmentStyles = () => {
     svg: { color: "#8C71DF" }
   };
   const leftSpace = { marginLeft: "60px" };
+
+  const repeatTypography = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main,
+    marginLeft: "4px"
+  };
+  const recurringTimeText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    textAlign: "right",
+    marginTop: "27px"
+  };
+  const recurringSelectLine = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    paddingLeft: "20px",
+    marginTop: "15px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -664,7 +685,10 @@ const AppointmentStyles = () => {
     appointmentCloseBtn,
     appointmentClientName,
     datepickerStyle,
-    leftSpace
+    leftSpace,
+    repeatTypography,
+    recurringTimeText,
+    recurringSelectLine
   };
 };
 export default AppointmentStyles;
