@@ -93,3 +93,6 @@ export const groupwiseCheckboxes = "/groupwiseCheckboxes";
 // TMP ADD pref
 export const tmpClientPref = "/tmpClientPref";
 export const tmpProfile = "/tmpProfile";
+
+//staff Calendar
+export const staffCalendar = "/trainer-appointment";
