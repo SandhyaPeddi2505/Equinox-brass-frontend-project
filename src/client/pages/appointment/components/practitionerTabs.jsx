@@ -9,18 +9,17 @@ import {
   Typography,
   RadioGroup,
   Radio,
-  FormGroup
+  FormGroup,
+  CircularProgress
 } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getGroupIconURL } from "@utils/appointment";
+import { getGroupIconURL, getSpecificPractioners } from "@utils/appointment";
 import { Controller } from "react-hook-form";
-import { PRACTITIONER_TYPES, PRACTITIONER_VALUES } from "@config/app-config";
+import { PRACTITIONER_TYPES, PRACTITIONER_VALUES, ANY_PRACTITIONER_IDS } from "@config/app-config";
 import { isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
-import { getSpecificPractioners } from "@utils/appointment";
-import { ANY_PRACTITIONER_IDS } from "@config/app-config";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -43,7 +42,8 @@ function PractitionerGroupTabs({
   anyPractitioner,
   setAnyPractitioner,
   selectedPractitionerId,
-  setSelectedPractitionerId
+  setSelectedPractitionerId,
+  isLoading
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -299,25 +299,30 @@ function PractitionerGroupTabs({
         }
         return null;
       })}
-
-      {serviceSelectionGrouped?.map((item) => {
-        if (item.serviceGroupId === selectedGroupId) {
-          return (
-            <Controller
-              key={item.serviceGroupId}
-              control={control}
-              name={item.serviceGroupName}
-              render={({ field }) => (
-                <Box sx={{ display: "flex" }}>
-                  {getRadioOptions(maleData, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                  {getRadioOptions(femaleData, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                  {getRadioOptions(nonBinaryData, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-                </Box>
-              )}
-            />
-          );
-        }
-      })}
+      {isLoading ? (
+        <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
+      ) : (
+        <>
+          {serviceSelectionGrouped?.map((item) => {
+            if (item.serviceGroupId === selectedGroupId) {
+              return (
+                <Controller
+                  key={item.serviceGroupId}
+                  control={control}
+                  name={item.serviceGroupName}
+                  render={({ field }) => (
+                    <Box sx={{ display: "flex" }}>
+                      {getRadioOptions(maleData, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                      {getRadioOptions(femaleData, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                      {getRadioOptions(nonBinaryData, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+                    </Box>
+                  )}
+                />
+              );
+            }
+          })}
+        </>
+      )}
     </>
   );
 }
