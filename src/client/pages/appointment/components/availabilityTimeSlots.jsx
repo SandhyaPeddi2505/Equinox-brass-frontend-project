@@ -118,7 +118,7 @@ function AvailabilityTimeSlots({
         return {
           ...serviceGrp,
           services: serviceGrp.services.map((eachService) => {
-            if (eachService.serviceId === selectedCriteria.serviceId) {
+            if (eachService.id === selectedCriteria.serviceId) {
               const timeData = {
                 start: timeSlot.startTime,
                 end: timeSlot.endTime,
@@ -127,7 +127,7 @@ function AvailabilityTimeSlots({
               };
               if (selectedSlots?.length && selectedSlots.find((e) => e.groupId === selectedCriteria.groupId)?.groupId) {
                 modifiedSlots = selectedSlots.map((item) => {
-                  if (item.serviceId === selectedCriteria.serviceId) {
+                  if (item.id === selectedCriteria.serviceId) {
                     return { ...item, employeeId: timeSlot.employeeId, timeData };
                   } else {
                     return { ...item };
@@ -136,7 +136,7 @@ function AvailabilityTimeSlots({
               } else {
                 modifiedSlots.push({
                   groupId: serviceGrp.serviceGroupId,
-                  serviceId: eachService.serviceId,
+                  serviceId: eachService.id,
                   employeeId: timeSlot.employeeId,
                   timeData
                 });
@@ -199,12 +199,12 @@ function AvailabilityTimeSlots({
                 </Typography>
                 {uniqueSlotsData.selectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeslot, key) => {
-                    return (
-                      <Grid container spacing={2} mb={2} key={key}>
-                        {renderTimeSlotButtons({ ...timeslot })}
-                      </Grid>
-                    );
-                  })
+                      return (
+                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
+                          {renderTimeSlotButtons(timeslot)}
+                        </Grid>
+                      );
+                    })
                   : getNoSlotsMessage()}
               </>
             );
@@ -229,12 +229,12 @@ function AvailabilityTimeSlots({
                 </Typography>
                 {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeslot, key) => {
-                    return (
-                      <Grid container spacing={2} mb={2} key={key}>
-                        {renderTimeSlotButtons(timeslot)}
-                      </Grid>
-                    );
-                  })
+                      return (
+                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
+                          {renderTimeSlotButtons(timeslot)}
+                        </Grid>
+                      );
+                    })
                   : ""}
               </>
             );

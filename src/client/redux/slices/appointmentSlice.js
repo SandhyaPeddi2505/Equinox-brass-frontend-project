@@ -70,6 +70,24 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(fetchServicesByLocationId.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+      state.success = "";
+      state.data = [];
+    });
+    builder.addCase(fetchServicesByLocationId.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.data = action.payload;
+      state.error = "";
+    });
+    builder.addCase(fetchServicesByLocationId.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true };
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
   }
 });
 
@@ -85,5 +103,8 @@ export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then((response) => response);
+});
+export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices", (locationId) => {
+  return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
 export default appointmentSlice.reducer;

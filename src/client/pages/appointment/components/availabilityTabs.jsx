@@ -27,10 +27,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
               <>
                 <Tab
                   onClick={() => {
-                    getGroupData(
-                      serviceGrp.serviceGroupId,
-                      serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
-                    );
+                    getGroupData(serviceGrp.serviceGroupId, serviceGrp.services?.length && serviceGrp.services[0]?.id);
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId
@@ -59,21 +56,21 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
                 return (
                   <Tab
                     onClick={() => {
-                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
+                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
                     }}
                     sx={
-                      selectedCriteria.serviceId === eachService.serviceId
+                      selectedCriteria.serviceId === eachService.id
                         ? AppointmentStyles().activeTabGroup
                         : AppointmentStyles().deactiveTabGroup
                     }
                     icon={
                       <Box sx={AppointmentStyles().subTabsButton}>
                         <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.serviceName}
+                          {eachService.name}
                         </Typography>
                       </Box>
                     }
-                    key={eachService.serviceId}
+                    key={eachService.id}
                   ></Tab>
                 );
               })
