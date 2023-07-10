@@ -7,6 +7,7 @@ import { locales } from "@translations";
 import { GRATUITY } from "@config/app-config";
 import { Link } from "react-router-dom";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import { getPriceFormat } from "@utils/appointment";
 
 function BookingSummaryRightPanel({
   gratuity,
@@ -120,7 +121,7 @@ function BookingSummaryRightPanel({
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].SUB_TOTAL}</Typography>
 
-            <Typography>${servicesTotalAmount || 0}</Typography>
+            <Typography>${getPriceFormat(servicesTotalAmount) || 0}</Typography>
           </Box>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={AppointmentStyles().recurringEventDetails}> {locales[language].TAX}</Typography>

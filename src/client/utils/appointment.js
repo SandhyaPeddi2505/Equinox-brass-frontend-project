@@ -143,7 +143,9 @@ export function getServicesTotalAmount(services) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      total += item.basePrice;
+      if (services.length && services.find((e) => e.id === item.id)) {
+        total += item.basePrice;
+      }
     });
   }
   return total;
@@ -201,3 +203,9 @@ export function getSpecificPractioners(practitionerData, idList) {
   }
   return filteredData;
 }
+export const getPriceFormat = (price) => {
+  if (price) {
+    return Number(price).toFixed(2);
+  }
+  return 0;
+};
