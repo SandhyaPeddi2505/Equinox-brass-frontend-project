@@ -232,14 +232,6 @@ const Locations = () => {
         />
       </Box>
       <Box mt={2}>
-        {/* {listData.data ? (
-          <Table
-            labelRowsPerPage={"Per"}
-            rows={filteredList?.length ? filteredList : listData?.data}
-            rowClickAction={viewDetails}
-            columns={columns}
-          />
-        ) : null} */}
         {listData.data ? (
           <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
