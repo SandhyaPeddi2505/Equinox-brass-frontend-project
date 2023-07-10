@@ -383,5 +383,6 @@
   "SELECT_ADD_ONS": "Sélectionnez Add-Ons",
   "OPTIONAL": "(facultatif)",
   "NO_ADDONS_FOUND": "Aucun add-ons trouvés",
-  "FOR": "pour"
+  "FOR": "pour",
+  "NO_PRACTITIONER":"Aucun praticien disponible pour le service sélectionné"
 }

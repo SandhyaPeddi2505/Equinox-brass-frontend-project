@@ -52,7 +52,8 @@ const SelectPractitioner = ({
   anyPractitioner,
   setAnyPractitioner,
   selectedPractitionerId,
-  setSelectedPractitionerId
+  setSelectedPractitionerId,
+  currentStep
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -65,6 +66,7 @@ const SelectPractitioner = ({
   const [practitionerData, setPractitionerData] = useState([]);
   const [serviceId, setServiceId] = useState(null);
   const [selectedCriteria, setSelectedCriteria] = useState({});
+  const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
   useEffect(() => {
     if (serviceId) {
@@ -97,15 +99,34 @@ const SelectPractitioner = ({
     }
   }, [serviceId, practitionerData]);
 
-  const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-  const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-  const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+  useEffect(() => {
+    if (practitioner.length) {
+      const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+      female.length > 0 && female.unshift(anyFemalePractitioner);
+      male.length > 0 && male.unshift(anyMalePractitioner);
+      nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
+
+      setPractitionerValues({
+        male,
+        female,
+        nonBinary
+      });
+    } else {
+      setPractitionerValues({
+        male: [],
+        female: [],
+        nonBinary: []
+      });
+    }
+  }, [practitioner, currentStep]);
 
   useEffect(() => {
-    if (defaultServiceGroup) {
-      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    if (serviceSelectionGrouped?.length) {
+      setSelectedGroupId(serviceSelectionGrouped[0]?.serviceGroupId);
     }
-  }, [defaultServiceGroup]);
+  }, [serviceSelectionGrouped]);
 
   useEffect(() => {
     if (serviceGroupsData?.length) {
@@ -154,9 +175,9 @@ const SelectPractitioner = ({
     lastName: ""
   };
 
-  female.length > 0 && female.unshift(anyFemalePractitioner);
-  male.length > 0 && male.unshift(anyMalePractitioner);
-  nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
+  // practitionerValues.female.length > 0 && practitionerValues.female.unshift(anyFemalePractitioner);
+  // practitionerValues.male.length > 0 && practitionerValues.male.unshift(anyMalePractitioner);
+  // practitionerValues.nonBinary.length > 0 && practitionerValues.nonBinary.unshift(anyNonBinaryPractitioner);
 
   return (
     <Box sx={{ marginLeft: "60px" }}>
@@ -186,9 +207,6 @@ const SelectPractitioner = ({
               serviceGroups={serviceGroups}
               selectedGroupId={selectedGroupId}
               control={control}
-              maleData={male}
-              femaleData={female}
-              nonBinaryData={nonBinary}
               setSelectedGender={setSelectedGender}
               selectedGender={selectedGender}
               serviceSelectionGrouped={serviceSelectionGrouped}
@@ -205,6 +223,7 @@ const SelectPractitioner = ({
               selectedPractitionerId={selectedPractitionerId}
               setSelectedPractitionerId={setSelectedPractitionerId}
               isLoading={isLoading}
+              practitionerValues={practitionerValues}
             />
           </Grid>
         </>
