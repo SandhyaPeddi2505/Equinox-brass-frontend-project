@@ -96,12 +96,12 @@ const Locations = () => {
       setFilteredList(listData);
       return;
     }
-    const filterBySearch = listData.data?.filter((item) => {
-      if (item.name.toLowerCase().includes(searchVal.toLowerCase())) {
+    const filterBySearch = listData?.data?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.zip.toLowerCase().includes(searchVal.toLowerCase())) {
+      } else if (item?.zip.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.locationCode?.toLowerCase()?.includes(searchVal.toLowerCase())) {
+      } else if (item?.locationCode?.toLowerCase()?.includes(searchVal.toLowerCase())) {
         return item;
       }
     });
