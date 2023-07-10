@@ -360,7 +360,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
         if (repeatInterval === "week") {
             return (
-                <Grid container spacing={1}  sx={{ justifyContent: "center", marginTop: "12px" }}>
+                <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
                     {daysCheckBoxesData.map((dayCheckBox, idx) => {
                         return (
                             <>
@@ -556,11 +556,11 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
         setStartDate(date);
     };
     return (
-        <Paper variant="outlined"  sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
+        <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
             <Typography sx={AppointmentStyles().repeatTypography} >Repeat</Typography>
             <Grid container spacing={1}>
                 <Grid item lg={2}>
-                    <Typography sx={AppointmentStyles().recurringTimeText}>Start:</Typography>
+                    <Typography sx={AppointmentStyles().recurringTimeText}>Start</Typography>
                 </Grid>
                 <Grid item lg={10}>
                     <Box sx={{ paddingLeft: "20px", marginTop: "15px" }}>
@@ -580,7 +580,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 </Grid>
 
                 <Grid item lg={2}>
-                    <Typography sx={AppointmentStyles().recurringTimeText}>Repeat Every:</Typography>
+                    <Typography sx={{fontWeight: "400",fontSize: "12px", color: (theme) => theme.palette.secondary.grey,textAlign: "right",marginTop: "27px"
+                    }}>Repeat Every</Typography>
                 </Grid>
                 <Grid item lg={10}>
                     <Box sx={{ paddingLeft: "22px", marginTop: "15px" }}>
@@ -646,10 +647,10 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                         color: (theme) => theme.palette.button.contrastText,
                         padding: "8px 28px",
                         "&:hover": {
-                          bgcolor: (theme) => theme.palette.button.main
+                            bgcolor: (theme) => theme.palette.button.main
                         },
                         textTransform: "capitalize"
-                      }}
+                    }}
                     disabled={isAvailablity}
                 >
                     Check Availability
