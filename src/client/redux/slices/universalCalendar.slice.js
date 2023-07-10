@@ -132,23 +132,41 @@ export const universalCalendarSlice = createSlice({
       state.eventDetails.error = ""; // action.error.message;
       state.eventDetails.data = [];
     });
-    builder.addCase(cancelEvent.pending, (state) => {
-      state.eventDetails.loading = true;
-      state.eventDetails.error = "";
-      state.eventDetails.success = "";
-      state.eventDetails.data = [];
+    builder.addCase(updateMarkAsPaid.pending, (state) => {
+      state.updateMarkAsPaid.loading = true;
+      state.updateMarkAsPaid.error = "";
+      state.updateMarkAsPaid.success = "";
+      state.updateMarkAsPaid.data = [];
     });
-    builder.addCase(cancelEvent.fulfilled, (state, action) => {
-      state.eventDetails.loading = false;
-      state.eventDetails.success = "success";
-      state.eventDetails.data = action.payload;
-      state.eventDetails.error = "";
+    builder.addCase(updateMarkAsPaid.fulfilled, (state, action) => {
+      state.updateMarkAsPaid.loading = false;
+      state.updateMarkAsPaid.success = "success";
+      state.updateMarkAsPaid.data = [action.payload];
+      state.updateMarkAsPaid.error = "";
     });
-    builder.addCase(cancelEvent.rejected, (state, action) => {
-      state.eventDetails.loading = false;
-      state.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.eventDetails.error = ""; // action.error.message;
-      state.eventDetails.data = [];
+    builder.addCase(updateMarkAsPaid.rejected, (state, action) => {
+      state.updateMarkAsPaid.eventDetails.loading = false;
+      state.updateMarkAsPaid.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateMarkAsPaid.eventDetails.error = ""; // action.error.message;
+      state.updateMarkAsPaid.eventDetails.data = [];
+    });
+    builder.addCase(updateCheckIn.pending, (state) => {
+      state.updateCheckIn.loading = true;
+      state.updateCheckIn.error = "";
+      state.updateCheckIn.success = "";
+      state.updateCheckIn.data = [];
+    });
+    builder.addCase(updateCheckIn.fulfilled, (state, action) => {
+      state.updateCheckIn.loading = false;
+      state.updateCheckIn.success = "success";
+      state.updateCheckIn.data = [action.payload];
+      state.updateCheckIn.error = "";
+    });
+    builder.addCase(updateCheckIn.rejected, (state, action) => {
+      state.updateCheckIn.eventDetails.loading = false;
+      state.updateCheckIn.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateCheckIn.eventDetails.error = ""; // action.error.message;
+      state.updateCheckIn.eventDetails.data = [];
     });
     builder.addCase(cancelEvent.pending, (state) => {
       state.eventDetails.loading = true;
