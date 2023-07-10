@@ -139,7 +139,7 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        services: services,
+        services,
         taxByAllServices,
         appointmentDate: selectedDate
       });
@@ -250,6 +250,7 @@ const NewAppointmentDialog = ({
           setAnyPractitioner={setAnyPractitioner}
           selectedPractitionerId={selectedPractitionerId}
           setSelectedPractitionerId={setSelectedPractitionerId}
+          currentStep={currentStep}
         />
       )
     },
@@ -304,13 +305,15 @@ const NewAppointmentDialog = ({
     }
   };
 
-  const hasPractitionerData = serviceSelectionGrouped?.some((group) => {
-    if (group.services) {
-      return group.services?.some((service) => {
-        return service.practitioner;
-      });
-    }
-  });
+  const hasPractitionerData =
+    serviceSelectionGrouped &&
+    serviceSelectionGrouped?.some((group) => {
+      if (group.services) {
+        return group.services?.some((service) => {
+          return service.practitioner;
+        });
+      }
+    });
 
   const isShowNextButton = (step) => {
     switch (step) {
