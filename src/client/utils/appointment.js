@@ -6,7 +6,7 @@ export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
 };
-//BFS algorithm to find node by his ID
+// BFS algorithm to find node by his ID
 export const bfsSearch = (graph, targetId) => {
   const queue = [...graph];
 
@@ -35,7 +35,7 @@ export const getAllFathers = (id, data, list = []) => {
 };
 // Get IDs of specific node
 export const findServiceElementId = (value, data, list = []) => {
-  for (let item of data) {
+  for (const item of data) {
     const name = item.name.toLowerCase();
     if (name.includes(value.toLowerCase())) {
       list.push(item);
@@ -143,13 +143,15 @@ export function getServicesTotalAmount(services) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      total += item.basePrice;
+      if (services.length && services.find((e) => e.id === item.id)) {
+        total += item.basePrice;
+      }
     });
   }
   return total;
 }
 
-//BFS algorithm to find node by his ID
+// BFS algorithm to find node by his ID
 export const bfsSearchName = (graph, targetName) => {
   const queue = graph ? [...graph] : [];
 
@@ -182,8 +184,8 @@ export function getFullName(firstName, lastName) {
   return `${firstName} ${lastName}`;
 }
 export function getSpecificPractioners(practitionerData, idList) {
-  let filteredData = [];
-  let genders = [];
+  const filteredData = [];
+  const genders = [];
   if (idList?.length) {
     ANY_PRACTITIONER_IDS.forEach((e) => {
       if (idList.filter((item) => item.id == e.id)?.length) {
@@ -202,25 +204,16 @@ export function getSpecificPractioners(practitionerData, idList) {
   return filteredData;
 }
 
-export const filterServicePackages = (services) => {
-  let grouped_data = [];
-  if (services.length) {
-    const packages = services.filter((e) => e.isPackage);
-    grouped_data = _.groupBy(packages, "packageId");
-  }
-  return grouped_data;
-};
-export const filterDirectServices = (services) => {
-  let directServices = [];
-  if (services.length) {
-    directServices = services.filter((e) => !e.isPackage);
-  }
-  return directServices;
-};
 export const getSumOfDuration = (addOns) => {
   return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}m `;
 };
 
 export const getCapitalizedText = (text) => {
   return text?.replace(text[0], text[0].toUpperCase());
+};
+export const getPriceFormat = (price) => {
+  if (price) {
+    return Number(price).toFixed(2);
+  }
+  return 0;
 };

@@ -56,6 +56,7 @@ const NewAppointmentDialog = ({
   const [practitionerDetails, setPractitionerDetails] = useState([]);
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [bookingSummaryData, setBookingSummaryData] = useState();
+  const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
 
   const {
     register,
@@ -102,23 +103,25 @@ const NewAppointmentDialog = ({
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
-  const getAllServices = (list = []) => {
+  const getAllServices = (list = [], ignorePractitionerAvailability) => {
     if (allTabsPayload?.length) {
       allTabsPayload.forEach((group) => {
         if (group.services?.length) {
           group.services.forEach((item) => {
-            const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
-            item.addOns = [];
-            if (addOns?.length) {
-              item.addOns = addOns.map((item) => {
-                return {
-                  id: item.id,
-                  name: item.name,
-                  rate: item.rate
-                };
-              });
+            if (!ignorePractitionerAvailability ? item.trainerPref : true) {
+              const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
+              item.addOns = [];
+              if (addOns?.length) {
+                item.addOns = addOns.map((item) => {
+                  return {
+                    id: item.id,
+                    name: item.name,
+                    rate: item.rate
+                  };
+                });
+              }
+              list.push(item);
             }
-            list.push(item);
           });
         }
       });
@@ -131,7 +134,7 @@ const NewAppointmentDialog = ({
       getAllServices(services);
       let taxByAllServices = 0;
       services.forEach((element) => {
-        taxByAllServices += Number(element.tax?.tax);
+        taxByAllServices += Number(element.taxdetails?.tax);
       });
       setBookingSummaryData({
         location: selectedStates?.location,
@@ -152,7 +155,6 @@ const NewAppointmentDialog = ({
     setIsShowBackButton(false);
     reset();
   };
-
   const stepDefinations = [
     {
       stepCount: 0,
@@ -218,7 +220,7 @@ const NewAppointmentDialog = ({
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
       renderComponent: (
         <SelectAddons
-          selectedServicesList={getAllServices()}
+          selectedServicesList={getAllServices([], true)}
           setServiceAddOns={setServiceAddOns}
           serviceAddOns={serviceAddOns}
         />
@@ -264,6 +266,8 @@ const NewAppointmentDialog = ({
           selectedSlots={selectedSlots}
           selectedDate={selectedDate}
           setSelectedDate={setSelectedDate}
+          servicesWithPractitioners={servicesWithPractitioners}
+          setServicesWithPractitioners={setServicesWithPractitioners}
         />
       )
     }

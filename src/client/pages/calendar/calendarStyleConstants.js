@@ -219,11 +219,6 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "gray"
   };
-  const expandIcon = {
-    // position: "absolute",
-    // bottom: "10px",
-    // right: "5px"
-  };
   const loginIcon = { color: "rgb(140 113 223)" };
 
   const calendarHeaderContainer = {
@@ -241,19 +236,19 @@ const CalendarStyles = () => {
   };
 
   const calendarDateContainer = {
-    fontFamily: "Poppins",
     fontWeight: "600",
     fontSize: "18px",
-    lineHeight: "18px",
-    color: "#39383B"
+    color: "#39383B",
+    display: "flex",
+    width: "200px"
   };
 
-  const leftArrowImg = { marginRight: "8px", marginTop: "8px" };
-  const RightArrowImg = { marginLeft: "8px", marginTop: "8px" };
+  const leftArrowImg = { marginRight: "8px", height: "20px" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };
-  const yearText = { color: "#84858F" };
+  const yearText = { color: "#84858F", marginLeft: "8px" };
   const filterContainer = {
     display: "flex",
     justifyContent: "space-between",

@@ -16,7 +16,7 @@ import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import React, { useEffect, useState } from "react";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount } from "@utils/appointment";
+import { getServicesTotalAmount, getPriceFormat } from "@utils/appointment";
 import { GRATUITY } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
@@ -39,6 +39,7 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -48,14 +49,12 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const gratuityPercentages = [15, 18, 20];
-  const servicesTotalAmount = getServicesTotalAmount(serviceSelection);
+  const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
   const createdBy = getCachedUser()?.username;
-
-  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
 
   useEffect(() => {
     if (gratuity && gratuity !== GRATUITY.CASH) {
-      setGratuityAmount(Math.round(servicesTotalAmount * (gratuity / 100)));
+      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuity) / 100)));
     } else {
       setGratuityAmount(0);
     }
@@ -63,14 +62,14 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (taxByAllServices) {
-      setTax(Math.round(servicesTotalAmount * (taxByAllServices / 100)));
+      setTax(getPriceFormat(servicesTotalAmount * (Number(taxByAllServices) / 100)));
     } else {
       setTax(0);
     }
   }, [taxByAllServices]);
 
   const calculateGrandTotal = () => {
-    return servicesTotalAmount + tax + gratuityAmount;
+    return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
 
   const appointmentPayload = {
@@ -124,7 +123,6 @@ const BookingSummaryDialog = ({
     createdBy: createdBy,
     modifiedBy: createdBy
   };
-
   const handleSubmit = () => {
     setIsLoading(true);
     dispatch(createAppointment(appointmentPayload))
@@ -187,10 +185,11 @@ const BookingSummaryDialog = ({
                       isOpenGratuity={isOpenGratuity}
                       setIsOpenGratuity={setIsOpenGratuity}
                       gratuityPercentages={gratuityPercentages}
+                      services={services}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
-                    <PaymentDetails />
+                    <PaymentDetails grandTotal={calculateGrandTotal()} />
                   </Grid>
                   <Grid item lg={12} md={12}>
                     <Paper sx={AppointmentStyles().notesSummaryPaper}>
