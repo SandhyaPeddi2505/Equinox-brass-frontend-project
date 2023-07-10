@@ -175,10 +175,6 @@ const SelectPractitioner = ({
     lastName: ""
   };
 
-  // practitionerValues.female.length > 0 && practitionerValues.female.unshift(anyFemalePractitioner);
-  // practitionerValues.male.length > 0 && practitionerValues.male.unshift(anyMalePractitioner);
-  // practitionerValues.nonBinary.length > 0 && practitionerValues.nonBinary.unshift(anyNonBinaryPractitioner);
-
   return (
     <Box sx={{ marginLeft: "60px" }}>
       <Typography sx={AppointmentStyles().dialogTitle}>
