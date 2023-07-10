@@ -36,7 +36,7 @@ function ServicesTreeView({
       setExpanded((prev) => [...prev].concat(serviceId));
     }
   };
-  console.log({ treeData });
+
   const renderTree = (nodes) => {
     return (
       <TreeItem

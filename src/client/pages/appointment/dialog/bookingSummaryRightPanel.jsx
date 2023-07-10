@@ -23,7 +23,8 @@ function BookingSummaryRightPanel({
   serviceSelection,
   isOpenGratuity,
   setIsOpenGratuity,
-  gratuityPercentages
+  gratuityPercentages,
+  services
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -50,7 +51,7 @@ function BookingSummaryRightPanel({
           <Box sx={AppointmentStyles().microdermabrasionBox}>
             {serviceSelection?.length
               ? serviceSelection.map((item, index) => {
-                  if (index < 3) {
+                  if (index < 3 && services?.length && services.find((e) => e.id === item.id)?.trainerPref) {
                     return (
                       <Box
                         sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}

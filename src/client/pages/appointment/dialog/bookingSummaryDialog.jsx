@@ -55,7 +55,7 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (gratuity && gratuity !== GRATUITY.CASH) {
-      setGratuityAmount(Math.round(servicesTotalAmount * (gratuity / 100)));
+      setGratuityAmount(servicesTotalAmount * (gratuity / 100).toFixed(2));
     } else {
       setGratuityAmount(0);
     }
@@ -63,7 +63,7 @@ const BookingSummaryDialog = ({
 
   useEffect(() => {
     if (taxByAllServices) {
-      setTax(Math.round(servicesTotalAmount * (taxByAllServices / 100)));
+      setTax(servicesTotalAmount * (taxByAllServices / 100).toFixed(2));
     } else {
       setTax(0);
     }
@@ -124,7 +124,7 @@ const BookingSummaryDialog = ({
     createdBy: createdBy,
     modifiedBy: createdBy
   };
-
+  console.log(appointmentPayload);
   const handleSubmit = () => {
     setIsLoading(true);
     dispatch(createAppointment(appointmentPayload))
@@ -187,6 +187,7 @@ const BookingSummaryDialog = ({
                       isOpenGratuity={isOpenGratuity}
                       setIsOpenGratuity={setIsOpenGratuity}
                       gratuityPercentages={gratuityPercentages}
+                      services={services}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
