@@ -638,7 +638,7 @@ const userLocations2 = (props) => {
                     {locales[language].CANCEL}
                   </Button>
                   <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>
-                    Save
+                    {locales[language].SAVE}
                   </Button>
                 </>
               )
