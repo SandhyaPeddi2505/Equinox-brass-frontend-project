@@ -125,7 +125,12 @@ function BookingSummaryRightPanel({
             <Typography sx={AppointmentStyles().recurringEventDetails}> {locales[language].TAX}</Typography>
             <Typography>${tax}</Typography>
           </Box>
-          <Box sx={{ padding: 0 }}>
+          <Box
+            sx={{
+              borderTop: "1px solid rgba(0, 0, 0, 0.12)",
+              paddingTop: "15px"
+            }}
+          >
             <Box
               sx={{
                 display: "flex",
@@ -136,7 +141,7 @@ function BookingSummaryRightPanel({
               <Box sx={{ display: "flex", gap: "12px" }}>
                 {gratuity && (
                   <Typography>
-                    {gratuity === GRATUITY.CASH ? "" : `(${gratuity}%)`} ${gratuityAmount}
+                    {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity) ? "" : `(${gratuity}%)`} ${gratuityAmount}
                   </Typography>
                 )}
 

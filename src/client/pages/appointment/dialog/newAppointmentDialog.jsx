@@ -131,7 +131,7 @@ const NewAppointmentDialog = ({
       getAllServices(services);
       let taxByAllServices = 0;
       services.forEach((element) => {
-        taxByAllServices += Number(element.tax?.tax);
+        taxByAllServices += Number(element.taxdetails?.tax);
       });
       setBookingSummaryData({
         location: selectedStates?.location,
