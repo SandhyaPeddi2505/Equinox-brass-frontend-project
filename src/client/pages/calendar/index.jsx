@@ -417,21 +417,21 @@ const CalenderView = () => {
           />
           <Box onClick={handleClick}>
             {calendarView === "day" ? (
-              <>
+              <Box sx={{ display: "flex" }}>
                 <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
                 {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
                 <span style={CalendarStyles().yearText}>
                   {moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}
                 </span>
-              </>
+              </Box>
             ) : (
-              <>
+              <Box sx={{ display: "flex" }}>
                 <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
                 {moment(weekStartDate).format("DD")}
                 {"-"}
                 {moment(endOfWeek).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
                 <span style={CalendarStyles().yearText}>{moment(endOfWeek).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
-              </>
+              </Box>
             )}
           </Box>
           <img
