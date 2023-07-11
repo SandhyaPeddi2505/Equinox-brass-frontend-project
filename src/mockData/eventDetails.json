@@ -5,6 +5,7 @@
     "firstname": "soham",
     "lastname": "more",
     "clientType": "Member",
+    "isCheckedIn": false,
     "profileDetails": {
       "email": "soham.in@mouritech.com",
       "alternateEmail": "soham.in@mouritech.com",
@@ -33,13 +34,13 @@
           "id": 1,
           "name": "Salt scrub",
           "rate": 50,
-          "duration": "20m"
+          "duration":"20m"
         },
         {
           "id": 2,
           "name": "Salt scrub",
           "rate": 50,
-          "duration": "20m"
+          "duration":"20m"
         }
       ],
       "Pracittioner": ""
@@ -56,7 +57,7 @@
         "value": 40
       },
       "tax": "73",
-      "isMarkAsDone": "true"
+      "isMarkAsPaid": false
     },
     "productPaymentDetails": {}
   }

@@ -54,6 +54,13 @@ export const getServicePackageGroups = createAsyncThunk("getServicePackages", (d
     return response;
   });
 });
+export const getServicePackagesByLocationAndClientIds = createAsyncThunk("getServicePackages", (data) => {
+  return apiCall({ url: SERVICE_PACKAGE.getServicePackagesByLocationAndClientIds(data), method: "GET", data }).then(
+    (response) => {
+      return response;
+    }
+  );
+});
 
 export const { registerUser, clearRegisterUser } = servicePackgeDetails.actions;
 

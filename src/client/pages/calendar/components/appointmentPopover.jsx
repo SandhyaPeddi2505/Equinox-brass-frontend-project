@@ -1,33 +1,65 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-import { Box, Grid, Typography, Button, IconButton, Divider, TextField, Autocomplete } from "@mui/material";
+import {
+  Box,
+  Grid,
+  Typography,
+  Button,
+  IconButton,
+  Divider,
+  TextField,
+  Autocomplete,
+  InputAdornment
+} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
 import { getTimeSlots, getInitials, getFullName } from "@utils/appointment";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
+import { getAvailableSlots } from "@redux/slices/universalCalendar.slice";
+import { showSnackBar } from "@redux/slices/global";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
+  const dispatch = useDispatch();
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
+  const [availableSlots, setAvailableSlots] = useState([]);
   const [timeSlot, setTimeSlot] = useState(
     `${moment(new Date(selectedEvent.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
       new Date(selectedEvent.end)
     ).format(DATE_CONFIG.TIME_FORMAT)}`
   );
+  useEffect(() => {
+    return () => {
+      dispatch(getAvailableSlots(selectedEvent?.resourceId))
+        .unwrap()
+        .then((resp) => {
+          console.log(resp[0].availableSlots);
+          setAvailableSlots(resp[0].availableSlots);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    };
+  }, []);
 
   const formValues = {
     date: new Date(selectedEvent.start),
     time: selectedEvent.start + selectedEvent.end,
   };
-  const timeSlots = [];
   const {
     handleSubmit,
     control,
@@ -44,9 +76,19 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
-    // navigate("/appointment-details");
+    navigate("/appointment-details", { state: { selectedEvent } });
   };
 
+  const getAvailableDateSlots = (slots) => {
+    const dateSlots = slots?.map((x) => moment(x.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
+    return [...new Set(dateSlots)];
+  };
+  const getTimeSlotsByDate = (date) => {
+    const timeSlots = availableSlots?.find((x) => {
+      return moment(x?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT) === moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    });
+    return getTimeSlots(timeSlots);
+  };
   return (
     <>
       <Box sx={CalendarStyles().popOverContainer}>
@@ -85,19 +127,20 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2}>
             <Grid item lg={6}>
-              <Controller
-                name="Date"
-                control={control}
-                render={({ field: { value, ...rest } }) => (
-                  <DatePicker
-                    value={moment(value)}
-                    name={"date"}
-                    sx={CalendarStyles().datePicker}
+              <Autocomplete
+                freeSolo
+                options={getAvailableDateSlots(availableSlots)}
+                sx={{}}
+                value={selectedDate}
+                onChange={(event, value) => {
+                  value ? setSelectedDate(value) : setSelectedDate("");
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
                     label={locales[language].DATE}
-                    {...rest}
-                    error={!!errors.date}
-                    onChange={(newValue) => {}}
-                    helperText={errors.date ? errors.dob.message : null}
+                    variant="outlined"
+                    sx={CalendarStyles().autoCompleteText}
                   />
                 )}
               />
@@ -105,7 +148,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
             <Grid item lg={6}>
               <Autocomplete
                 freeSolo
-                options={getTimeSlots(timeSlots)}
+                options={getTimeSlotsByDate(selectedDate)}
                 sx={{}}
                 value={timeSlot}
                 renderInput={(params) => (

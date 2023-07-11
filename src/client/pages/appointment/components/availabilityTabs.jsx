@@ -53,26 +53,28 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
         <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
           {selectedServiceGroup?.services?.length
             ? selectedServiceGroup.services.map((eachService) => {
-                return (
-                  <Tab
-                    onClick={() => {
-                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
-                    }}
-                    sx={
-                      selectedCriteria.serviceId === eachService.id
-                        ? AppointmentStyles().activeTabGroup
-                        : AppointmentStyles().deactiveTabGroup
-                    }
-                    icon={
-                      <Box sx={AppointmentStyles().subTabsButton}>
-                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.name}
-                        </Typography>
-                      </Box>
-                    }
-                    key={eachService.id}
-                  ></Tab>
-                );
+                if (eachService.trainerPref) {
+                  return (
+                    <Tab
+                      onClick={() => {
+                        getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
+                      }}
+                      sx={
+                        selectedCriteria.serviceId === eachService.id
+                          ? AppointmentStyles().activeTabGroup
+                          : AppointmentStyles().deactiveTabGroup
+                      }
+                      icon={
+                        <Box sx={AppointmentStyles().subTabsButton}>
+                          <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                            {eachService.name}
+                          </Typography>
+                        </Box>
+                      }
+                      key={eachService.id}
+                    ></Tab>
+                  );
+                }
               })
             : ""}
         </Tabs>

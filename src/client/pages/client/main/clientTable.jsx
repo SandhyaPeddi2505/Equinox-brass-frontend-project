@@ -11,6 +11,7 @@ import { Search } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useNavigate } from "react-router-dom";
 
+import "../index.scss";
 const defaultProps = {
   columns: [],
   rows: [],

@@ -8,6 +8,17 @@ export const styleData = {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     width: "300px"
   },
+  backButton: {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    paddingBottom: "24px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  },
   profileDataTitle: {
     fontSize: "12px",
     fontWeight: "700",
