@@ -17,6 +17,10 @@ import ServiceDetails from "../components/tabs/serviceDetails";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
 import { addServicesData } from "@redux/slices/services.slice";
+import { locales } from "@translations";
+import { useLocation } from "react-router-dom";
+import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
+
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText } from "@utils/appointment";
@@ -102,8 +106,6 @@ const AppointmentDetails = (props) => {
       });
   };
 
-  const eventCancelledBy = getCachedUser();
-
   return !isLoading ? (
     <>
       <AppointmentCancelDialog
@@ -111,7 +113,6 @@ const AppointmentDetails = (props) => {
         onClose={() => setAppointmentCancel(false)}
         setAppointmentSuccess={setAppointmentSuccess}
         customerData={selectedEvent}
-        eventCancelledBy={eventCancelledBy}
       />
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>
