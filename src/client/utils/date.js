@@ -1,4 +1,5 @@
 import map from "lodash.map";
+import { DATE_CONFIG } from "@config/app-config";
 
 const moment = require("moment");
 export const getTime = (time) => moment(time).format("hh:mm A");
@@ -47,6 +48,6 @@ export const getDateISO = (date) => {
 };
 
 export const getAppointmentDate = (date, format) => {
-  const dateFormat = format || "YYYY-MM-DD";
+  const dateFormat = format || DATE_CONFIG.YEAR_DATE_FORMAT;
   return moment(new Date(date)).format(dateFormat);
 };
