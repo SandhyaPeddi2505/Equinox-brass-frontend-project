@@ -231,7 +231,7 @@ const CalenderView = () => {
     return (
       <>
         <Box component="div">
-          <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />
+          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
           {event?.isFirstAppointment ? (
             <Box sx={CalendarStyles().redFlag}>
               <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />

@@ -132,7 +132,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
       .unwrap()
       .then((resp) => {
         if (resp?.data) {
-          setIsMarkAsPaid(true);
+          setIsMarkAsPaid(!isMarkAsPaid);
         }
         dispatch(
           showSnackBar({
@@ -175,53 +175,30 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   return !isLoading ? (
     <>
       {/* Warning Confirm Dialog */}
-      <Dialog
-        open={isMarkPopUpOpen}
-        onClose={handleClickClose}
-        sx={{ ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } }}
-      >
-        <Box sx={{ textAlign: "end" }}>
-          <CloseIcon onClick={handleClickClose} sx={{ color: "rgba(132, 133, 143, 1)", cursor: "pointer" }}></CloseIcon>
+      <Dialog open={isMarkPopUpOpen} onClose={handleClickClose} sx={CalendarStyles().warningConfirmContainer}>
+        <Box sx={CalendarStyles().textAlignEnd}>
+          <CloseIcon onClick={handleClickClose} sx={CalendarStyles().closeIcon}></CloseIcon>
         </Box>
         <Box component="div" sx={CalendarStyles().confirmDialog}>
           <img src={warningIcon} />
           <Box component="div" sx={CalendarStyles().warningTitle}>
             {locales[language].ARE_YOU_SURE}
           </Box>
-          <Box component="div" sx={CalendarStyles().warningText}>
-            {locales[language].PAID_CONFIRM_TEXT}
-          </Box>
+          {isMarkAsPaid ? (
+            <Box component="div" sx={CalendarStyles().warningText}>
+              {locales[language].UNPAID_CONFIRM_TEXT}
+            </Box>
+          ) : (
+            <Box component="div" sx={CalendarStyles().warningText}>
+              {locales[language].PAID_CONFIRM_TEXT}
+            </Box>
+          )}
         </Box>
         <Box sx={{ textAlign: "center", marginTop: "32px" }}>
-          <Button
-            onClick={handleClickClose}
-            sx={{
-              borderColor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.main,
-              border: 1,
-              bordercolor: (theme) => theme.palette.button.main,
-              padding: "8px 28px",
-              textTransform: "capitalize",
-              mr: 2,
-              width: "136px",
-              "&:hover": { backgroundColor: "transparent" }
-            }}
-          >
+          <Button onClick={handleClickClose} sx={CalendarStyles().noButton}>
             {locales[language].NO}
           </Button>
-          <Button
-            onClick={() => handleYesButton()}
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText,
-              padding: "8px 28px",
-              textTransform: "capitalize",
-              width: "136px",
-              "&:hover": {
-                bgcolor: (theme) => theme.palette.button.main
-              }
-            }}
-          >
+          <Button onClick={() => handleYesButton()} sx={CalendarStyles().yesButton}>
             {locales[language].YES}
           </Button>
         </Box>
@@ -238,19 +215,16 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                   <Typography sx={CalendarStyles().dialogTitleText}>
                     {getFullName(customerDetails?.firstname, customerDetails?.lastname)}
                   </Typography>
-                  <Typography sx={{ color: "#232429", fontSize: "12px", fontWeight: "600" }}>
+                  <Typography sx={CalendarStyles().grandTotalText}>
                     {locales[language].GRAND_TOTAL}- {`$${calculateGrandTotal()}`}
                   </Typography>
                 </Box>
               </Box>
-              <CloseIcon
-                onClick={handleUpdateClose}
-                sx={{ color: "rgba(132, 133, 143, 1)", cursor: "pointer" }}
-              ></CloseIcon>
+              <CloseIcon onClick={handleUpdateClose} sx={CalendarStyles().closeIcon}></CloseIcon>
             </Box>
 
-            <Divider sx={{ marginBottom: "24px", marginTop: "24px" }} />
-            <Typography sx={{ color: "#84858F", fontSize: "12px", fontWeight: "600" }}>
+            <Divider sx={CalendarStyles().divider} />
+            <Typography sx={CalendarStyles().dateTimeText}>
               {locales[language].DATE_TIME} - {serviceDetails?.date_and_time}
             </Typography>
             <br />
@@ -266,7 +240,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                   <TextField
                     size="small"
                     placeholder={locales[language].INVOICE_ID}
-                    sx={{ justifyContent: "end", width: "100%" }}
+                    sx={CalendarStyles().invoiceText}
                     label={locales[language].INVOICE_ID}
                     onChange={onChageInvoice}
                   />
@@ -299,7 +273,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                   <TextField
                     size="small"
                     placeholder={locales[language].INVOICE_ID}
-                    sx={{ width: "100%", height: "44px" }}
+                    sx={CalendarStyles().invoiceText}
                     label={locales[language].INVOICE_ID}
                     onChange={onChageInvoice}
                     required="true"
@@ -310,42 +284,16 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
           </Box>
         </form>
         <Box sx={{ textAlign: "center", marginTop: "32px" }}>
-          <Button
-            onClick={handleUpdateClose}
-            sx={{
-              borderColor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.main,
-              border: 1,
-              bordercolor: (theme) => theme.palette.button.main,
-              padding: "8px 28px",
-              textTransform: "capitalize",
-              mr: 2,
-              width: "136px",
-              "&:hover": { backgroundColor: "transparent" }
-            }}
-          >
+          <Button onClick={handleUpdateClose} sx={CalendarStyles().updateNoButton}>
             {locales[language].NO}
           </Button>
-          <Button
-            onClick={(e) => handleSave(e)}
-            disabled={!validateUpdateForm}
-            sx={{
-              bgcolor: (theme) => theme.palette.button.main,
-              color: (theme) => theme.palette.button.contrastText,
-              padding: "8px 28px",
-              textTransform: "capitalize",
-              width: "136px",
-              "&:hover": {
-                bgcolor: (theme) => theme.palette.button.main
-              }
-            }}
-          >
+          <Button onClick={(e) => handleSave(e)} disabled={!validateUpdateForm} sx={CalendarStyles().updateYesButton}>
             {locales[language].YES}
           </Button>
         </Box>
       </Dialog>
       <Paper variant="outlined" sx={CalendarStyles().paymentPaper}>
-        <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+        <Box sx={CalendarStyles().paymentSummaryContainer}>
           <Typography sx={CalendarStyles().paymentSummaryText}>{locales[language].PAYMENT_SUMMARY}</Typography>
           <ExpandMoreIcon
             onClick={handleExpand}
@@ -356,7 +304,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             }}
           />
         </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box sx={CalendarStyles().dateTimeText}>
           <Typography sx={CalendarStyles().collapseTableBody}>
             {locales[language].ORDER_ID} <span>{servicePaymentDetails?.orderId}</span>
           </Typography>
@@ -372,7 +320,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         </Box>
 
         <Collapse in={isServicePaymentExpanded} timeout="auto" unmountOnExit>
-          <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+          <Divider sx={CalendarStyles().divider}></Divider>
           <Grid container spacing={2}>
             {serviceDetails?.name && (
               <>
@@ -441,7 +389,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               }`}</Typography>
             </Grid>
             <Grid item lg={12} md={12} sx={{ paddingLeft: "0" }}>
-              <Divider sx={{ borderRight: "1px solid", borderColor: "#0000001e" }}></Divider>
+              <Divider sx={CalendarStyles().grandTotalDivider}></Divider>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseTotal}>{locales[language].GRAND_TOTAL}</Typography>
