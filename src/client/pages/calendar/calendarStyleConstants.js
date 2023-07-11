@@ -183,9 +183,9 @@ const CalendarStyles = () => {
     marginTop: "8px"
   };
   const shuffelIcon = {
-    // position: "absolute",
-    // right: "10px",
-    // bottom: "10px"
+    position: "absolute",
+    right: "10px",
+    bottom: "10px"
   };
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
