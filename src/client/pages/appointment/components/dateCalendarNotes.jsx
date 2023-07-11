@@ -159,6 +159,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
             }
           }}
           onChange={(newValue) => handleDateClick(newValue)}
+          disablePast={true}
         />
       </LocalizationProvider>
       {(availableTimeSlot?.length || note) && (
