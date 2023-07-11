@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { Typography, Box, Button } from "@mui/material";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
+import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import NewAppointmentDetails from "./newAppointmentDetails";
@@ -109,7 +109,7 @@ const NewAppointment = ({
                   {locales[language].SCHEDULE_APPOINTMENT}
                 </Typography>
                 <Button
-                  sx={CommonStyleConstants().borderBlueButtons}
+                  sx={CommonStyleConstants().borderBlueButtonsAppointment}
                   onClick={() => {
                     setSelectUserApproach(USER_APPROACH.NEW);
                     setIsShowBackButton(true);

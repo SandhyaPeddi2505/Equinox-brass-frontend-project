@@ -35,7 +35,7 @@ function ServiceGroupTabs({
           value={false}
           variant="scrollable"
           aria-label="visible arrows tabs example"
-          sx={AppointmentStyles().practitionerTabs}
+          sx={AppointmentStyles().appointmentTabs}
         >
           {serviceGroups?.length === 0 ? (
             <Typography variant="body2" sx={{ padding: "0 26px" }}>

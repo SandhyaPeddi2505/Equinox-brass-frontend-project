@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Dialog, IconButton } from "@mui/material";
+import { Dialog, IconButton, Box } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -355,9 +355,18 @@ const NewAppointmentDialog = ({
           open={isOpen}
           onClose={onClose}
         >
-          <IconButton sx={{ justifyContent: "end" }} size="small" aria-label="close" color="inherit" onClick={onClose}>
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          <Box sx={{ textAlign: "end", bgcolor: "#fafafa" }}>
+            <IconButton
+              sx={{ textAlign: "end", width: "28px" }}
+              size="small"
+              aria-label="close"
+              color="inherit"
+              onClick={onClose}
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          </Box>
+
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}

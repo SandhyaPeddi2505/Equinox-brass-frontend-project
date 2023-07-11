@@ -11,10 +11,9 @@ import TableRow from "@mui/material/TableRow";
 import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import ClientStyles from "../../client/ClientStyleConstants";
 import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, APPOINTMENT_STATUS } from "@config/app-config";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { APPOINTMENT_STATUS } from "@config/app-config";
 
 function Row(props) {
   const { row } = props;
@@ -81,7 +80,7 @@ export default function AppointmentHistoryTable(props) {
     <Box>
       <TableContainer>
         <Table
-          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "white" }}
+          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" }}
           aria-label="simple table"
         >
           <TableHead sx={{ borderBottom: "1px solid rgba(224, 224, 224, 1)" }}>

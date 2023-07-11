@@ -20,7 +20,12 @@ const CommonStyleConstants = () => {
   const stepperButtonsRight = {
     textAlign: "right",
     marginRight: "30px",
-    marginBottom: "24px"
+    paddingBottom: "28px",
+    position: "fixed",
+    bottom: "36px",
+    right: "12px",
+    backgroundColor: "#fafafa",
+    width: "71%"
   };
   const confirmNoButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -59,6 +64,14 @@ const CommonStyleConstants = () => {
   const borderBlueButtons = {
     color: "#6391FC",
     backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 28px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
+  const borderBlueButtonsAppointment = {
+    color: "#6391FC",
+    backgroundColor: "transparent",
     border: 1,
     padding: "8px 28px",
     borderColor: "#6391FC",
@@ -104,7 +117,15 @@ const CommonStyleConstants = () => {
     minWidth: 660,
     backgroundColor: (theme) => theme.palette.primary.contrastText
   };
-
+  const stepperBoxAppointment = {
+    margin: 0,
+    padding: "4px 0",
+    minWidth: 660,
+    backgroundColor: "#fafafa"
+  };
+  const newAppoinmentStepperbg = {
+    backgroundColor: "#fafafa"
+  };
   const filterButton = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -190,6 +211,8 @@ const CommonStyleConstants = () => {
     saveChangesButton,
     cancelButton,
     stepperBox,
+    stepperBoxAppointment,
+    newAppoinmentStepperbg,
     stepperGridBorderRight,
     stepperStepsColumn,
     stepperButtonsRight,
@@ -202,6 +225,7 @@ const CommonStyleConstants = () => {
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
+    borderBlueButtonsAppointment,
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
