@@ -155,6 +155,24 @@ const NewAppointmentDialog = ({
     setIsShowBackButton(false);
     reset();
   };
+  const handleAddOnChange = (addon) => {
+    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
+      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+    } else {
+      setServiceAddOns((prev) => [...prev].concat(addon));
+    }
+  };
+  const handleRemoveService = (service) => {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+      if (serviceSelection?.length === 1) {
+        setServiceSelectionGrouped([]);
+      }
+      setServiceSelection((prevSelectedNodes) =>
+        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
+      );
+    }
+  };
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -221,8 +239,8 @@ const NewAppointmentDialog = ({
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllServices([], true)}
-          setServiceAddOns={setServiceAddOns}
           serviceAddOns={serviceAddOns}
+          handleAddOnChange={handleAddOnChange}
         />
       )
     },
@@ -294,17 +312,6 @@ const NewAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
-      if (serviceSelection?.length === 1) {
-        setServiceSelectionGrouped([]);
-      }
-      setServiceSelection((prevSelectedNodes) =>
-        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
-      );
-    }
-  };
-
   const hasPractitionerData =
     serviceSelectionGrouped &&
     serviceSelectionGrouped?.some((group) => {
@@ -346,6 +353,7 @@ const NewAppointmentDialog = ({
           serviceSelection={serviceSelection}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={setSuccessData}
+          handleAddOnChange={handleAddOnChange}
         />
       ) : (
         <Dialog

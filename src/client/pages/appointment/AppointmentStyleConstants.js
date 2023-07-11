@@ -276,10 +276,10 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.secondary.grey,
     width: "100%",
     border: "none",
-    "& .MuiOutlinedInput-notchedOutline": {
+    "& .MuiOutlinedInputNotchedOutline": {
       border: "none"
     },
-    "& .MuiInputBase-input": {
+    "& .MuiInputBaseInput": {
       border: "none"
     }
   };
@@ -584,6 +584,12 @@ const AppointmentStyles = () => {
     marginRight: "auto"
   };
   const leftSpace = { marginLeft: "60px" };
+  const addonTitle = {
+    color: (theme) => theme.palette.secondary.main,
+    fontWeight: "600",
+    fontSize: "12px",
+    padding: "5px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -694,7 +700,8 @@ const AppointmentStyles = () => {
     appointmentCloseBtn,
     appointmentClientName,
     leftSpace,
-    customGratuityDropdown
+    customGratuityDropdown,
+    addonTitle
   };
 };
 export default AppointmentStyles;
