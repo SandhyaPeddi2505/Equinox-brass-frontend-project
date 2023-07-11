@@ -19,7 +19,6 @@ import TabPanel from "@mui/lab/TabPanel";
 import { addServicesData } from "@redux/slices/services.slice";
 import { locales } from "@translations";
 import { useLocation } from "react-router-dom";
-import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
 
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
