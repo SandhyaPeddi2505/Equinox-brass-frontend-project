@@ -36,6 +36,7 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { styled } from "@mui/material/styles";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -61,10 +62,15 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
+  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
   useEffect(() => {
     setIsLoading(true);
     const tempEvents = [];
-    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    const params = {
+      date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      locationId: defaulLocation[0]?.locationId
+    };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
@@ -230,48 +236,57 @@ const CalenderView = () => {
   const CustomEvent = ({ event }) => {
     return (
       <>
-        <Box component="div">
-          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
-          {event?.isFirstAppointment ? (
-            <Box sx={CalendarStyles().redFlag}>
-              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-            </Box>
-          ) : (
-            ""
-          )}
-          <Box sx={CalendarStyles().clientNameText}>
-            <Typography
-              component="span"
-              sx={{
-                fontWeight: "600",
-                fontSize: "12px",
-                lineHeight: "18px",
-                textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
-              }}
-            >
-              {getFullName(event?.clientFirstName, event?.clientLastName)}
-            </Typography>
-            {event?.trainerPref ? (
-              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                {event?.trainerPref}
-              </Typography>
+        <Box
+          component="div"
+          onMouseOver={(e) => {
+            setSelectedEvent(event);
+            setIsPopOver(e.target);
+          }}
+        >
+          <Box component="div">
+            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
+            {event?.isFirstAppointment ? (
+              <Box sx={CalendarStyles().redFlag}>
+                <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+              </Box>
             ) : (
               ""
             )}
-          </Box>
+            <Box sx={CalendarStyles().clientNameText}>
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: "600",
+                  fontSize: "12px",
+                  lineHeight: "18px",
+                  textIndent: 0, // Adjust this value based on the desired leading
+                  color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+                }}
+              >
+                {getFullName(event?.clientFirstName, event?.clientLastName)}
+              </Typography>
+              {event?.trainerPref ? (
+                <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                  {event?.trainerPref}
+                </Typography>
+              ) : (
+                ""
+              )}
+            </Box>
 
-          <Typography component="span" sx={CalendarStyles().clientTypeText}>
-            {event?.clientType}
-          </Typography>
-          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
-          <Typography sx={CalendarStyles().eventDurationText}>
-            {getTimeDurationFormatted(event.start, event.end)}
-          </Typography>
+            <Typography component="span" sx={CalendarStyles().clientTypeText}>
+              {event?.clientType}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
+            <Typography sx={CalendarStyles().eventDurationText}>
+              {getTimeDurationFormatted(event.start, event.end)}
+            </Typography>
+          </Box>
+          <Box sx={CalendarStyles().shuffelIcon}>
+            <img src={shuffleIcon} />
+          </Box>
         </Box>
-        <Box sx={CalendarStyles().shuffelIcon}>
-          <img src={shuffleIcon} />
-        </Box>
+
       </>
     );
   };
@@ -590,7 +605,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -630,7 +645,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -675,7 +690,7 @@ const CalenderView = () => {
                 header: CustomHeader
               }
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover

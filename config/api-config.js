@@ -208,7 +208,7 @@ export const STANDARDAVAILABILITY = {
 
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/${data}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/${data?.locationId}/${data?.date}`;
   },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
