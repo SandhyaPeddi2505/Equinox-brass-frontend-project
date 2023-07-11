@@ -400,6 +400,20 @@
   "DAY_REQUIRED":"jour est requis",
   "REPEAT":"Répéter", 
   "REPEAT_EVERY":"Répéter chaque",
-  "CHECK_AVAILABILITY":"Voir les disponibilités"
-
+  "CHECK_AVAILABILITY":"Voir les disponibilités",
+  "ON":"Sur",
+  "ONTHE":"Sur le",
+  "ONDAY":"le jour",
+  "EVERYDAY":"tous les jours",
+  "EVERY":"CHAQUE",
+  "YEAR":"année",
+  "OCCURS":"Se produit",
+  "WEEKSON":"semaines sur",
+  "STARTING":"départ",
+  "UNTIL":"jusqu'à",
+  "MONTH":"mois",
+  "MONTHS":"mois",
+  "OF":"de",
+  "DAY":"jour",
+  "DAY'S":"jours"
 }
