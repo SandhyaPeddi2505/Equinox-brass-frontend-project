@@ -6,7 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, dayOfWeek, successMessage, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
+import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 
 import sicon from "@assets/images/svg/sicon.svg";
 import micon from "@assets/images/svg/micon.svg";
@@ -43,14 +43,16 @@ import {
 const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => {
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
-    const [repeatInterval, setRepeatInterval] = useState("week");
+    const [repeatInterval, setRepeatInterval] = useState(constants.WEEK);
     const [customInterval, setCustomInterval] = useState(1);
     const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
     const [startDate, setStartDate] = useState(new Date(selectedDate));
     const [endDate, setEndDate] = useState(new Date());
-    const [radioValue, setRadioValue] = useState("OnDay");
+    const [radioValue, setRadioValue] = useState(constants.ONDAY);
     const [dayChange, SetDayChange] = useState(1);
     const [weekChange, SetWeekChange] = useState(1);
+    const [selectedWeekChange, SetselectedWeekChange] = useState("First");
+    const [selectedDayChange, SetselectedDayChange] = useState("Sunday");
     const [disableOnDay, setDisableOnDay] = useState(false);
     const [disableOnThe, setDisableOnThe] = useState(true);
     const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
@@ -65,7 +67,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [checkboxError, setCheckboxError] = useState(false);
     const [isAvailablity, setIsAvailablity] = useState(true);
     const [selectedWeekDays, setSelectedWeekDays] = useState();
-
+    const dispatch = useDispatch();
     const daysCheckBoxes = [
         {
             id: 1,
@@ -73,8 +75,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: sicon,
             iconChecked: siconselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-07-2023"
+            isChecked: false
         },
         {
             id: 2,
@@ -82,8 +83,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: micon,
             iconChecked: miconselected,
             readOnly: false,
-            isChecked: true,
-            date: "05-08-2023"
+            isChecked: true
         },
         {
             id: 3,
@@ -91,8 +91,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: ticon,
             iconChecked: ticonselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-09-2023"
+            isChecked: false
         },
         {
             id: 4,
@@ -100,8 +99,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: wicon,
             iconChecked: wiconselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-10-2023"
+            isChecked: false
         },
         {
             id: 5,
@@ -109,8 +107,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: ticon,
             iconChecked: ticonselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-11-2023"
+            isChecked: false
         },
         {
             id: 6,
@@ -118,8 +115,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: ficon,
             iconChecked: ficonselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-12-2023"
+            isChecked: false
         },
         {
             id: 7,
@@ -127,18 +123,17 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             icon: sicon,
             iconChecked: siconselected,
             readOnly: false,
-            isChecked: false,
-            date: "05-13-2023"
+            isChecked: false
         }
     ];
     const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheckBoxes);
     const checkFieldsEmpty = () => {
         if (
             !startDate ||
-            (repeatInterval !== "year" && !customInterval) ||
-            (repeatInterval === "month" && radioValue === "OnDay" && !onDayInput) ||
-            (repeatInterval === "month" && radioValue === "OnThe" && (!weekChange || !dayChange)) ||
-            (repeatInterval === "year" && (!monthChange || !onDayInput)) ||
+            (repeatInterval !== constants.YEAR && !customInterval) ||
+            (repeatInterval === constants.MONTH && radioValue === constants.ONDAY && !onDayInput) ||
+            (repeatInterval === constants.MONTH && radioValue === constants.ONTHE && (!weekChange || !dayChange)) ||
+            (repeatInterval === constants.YEAR && (!monthChange || !onDayInput)) ||
             !endDate ||
             customIntervalError ||
             dayInputError ||
@@ -159,7 +154,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
 
     const handleRepeatIntervalChange = (event) => {
-        if (event.target.value === "month") {
+        if (event.target.value === constants.MONTH) {
             setCustomInterval(1);
         }
         setRepeatInterval(event.target.value);
@@ -188,7 +183,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     };
     const handleCustomIntervalChange = (event) => {
         const value = event.target.value;
-        if (repeatInterval === 'month') {
+        if (repeatInterval === constants.MONTH) {
             const regex = REGEX.ONETOSIX
             if (value === "" || value === null) {
                 setCustomIntervalError(true);
@@ -244,7 +239,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
     const handleCheckAvailability = () => {
 
-        if (repeatInterval === 'day') {
+        if (repeatInterval === constants.DAY) {
             const payload = {
                 serviceId: timesSlot.serviceId,
                 employeeId: timesSlot.employeeId,
@@ -258,7 +253,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             }
             checkAvailabilityCall(payload);
         }
-        else if (repeatInterval === 'week') {
+        else if (repeatInterval === constants.WEEK) {
             const payload = {
                 serviceId: timesSlot.serviceId,
                 employeeId: timesSlot.employeeId,
@@ -272,8 +267,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             }
             checkAvailabilityCall(payload);
         }
-        else if (repeatInterval === 'month') {
-            if (radioValue === 'OnDay') {
+        else if (repeatInterval === constants.MONTH) {
+            if (radioValue === constants.ONDAY) {
                 const payload = {
                     serviceId: timesSlot.serviceId,
                     employeeId: timesSlot.employeeId,
@@ -288,7 +283,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                     }
                 }
                 checkAvailabilityCall(payload);
-            } else if (radioValue === 'OnThe') {
+            } else if (radioValue === constants.ONTHE) {
                 const payload = {
                     serviceId: timesSlot.serviceId,
                     employeeId: timesSlot.employeeId,
@@ -314,9 +309,19 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     };
     const handelDayChange = (event) => {
         SetDayChange(event.target.value);
+        const filteredday = days
+        .filter(item => item.value === event.target.value)
+        .map(item => item.label)
+        .join(', ');
+        SetselectedDayChange(filteredday)
     };
     const handelWeekChange = (event) => {
         SetWeekChange(event.target.value);
+        const filteredWeek = week
+        .filter(item => item.value === event.target.value)
+        .map(item => item.label)
+        .join(', ');
+        SetselectedWeekChange(filteredWeek)
     };
 
     const handleDayCheck = (checkboxName) => {
@@ -344,12 +349,12 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const handleRadioChange = (event) => {
         const selectedValue = event.target.value;
 
-        if (selectedValue === "OnDay") {
+        if (selectedValue === constants.ONDAY) {
             setRadioValue(selectedValue);
             setDisableOnThe(true);
             setDisableOnDay(false);
 
-        } else if (selectedValue === "OnThe") {
+        } else if (selectedValue === constants.ONTHE) {
             setRadioValue(selectedValue);
             setDisableOnDay(true);
             setDisableOnThe(false);
@@ -358,7 +363,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
     const renderRadioButtons = () => {
 
-        if (repeatInterval === "week") {
+        if (repeatInterval === constants.WEEK) {
             return (
                 <>
                 <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
@@ -382,28 +387,27 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
             );
         }
-        else if (repeatInterval === "month") {
+        else if (repeatInterval === constants.MONTH) {
 
             return (
                 <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
                     <FormLabel component="legend"></FormLabel>
                     <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "130px" }}>
                         <Box sx={{ display: "flex", gap: "57px" }}>
-                            <FormControlLabel value="OnDay" control={<Radio />} label="On" />
+                            <FormControlLabel value={constants.ONDAY} control={<Radio />} label="On" />
 
                             <Input
                                 type="number"
                                 value={onDayInput}
                                 onChange={handelOnDayInputChange}
-                                placeholder="Day"
+                                placeholder={constants.DAY}
                                 disabled={disableOnDay}
                                 sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
                             />
                         </Box>
-                        <Box sx={{ color: "red" }}>{dayInputError ? "This field is required" : ""}</Box>
+                        <Box sx={{ color: "red" }}>{dayInputError ? locales[language].REQUIRED : ""}</Box>
                         <Box sx={{ display: "flex", gap: "30px" }}>
-                            <FormControlLabel disabled={ontheDisabled} value="OnThe" control={<Radio />} label="On The" />
-
+                            <FormControlLabel disabled={ontheDisabled} value={constants.ONTHE} control={<Radio />} label="On The" />
                             <FormControl variant="standard">
                                 <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
                                     {week &&
@@ -429,14 +433,14 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                     </RadioGroup>
                 </FormControl>
             );
-        } else if (repeatInterval === "year") {
+        } else if (repeatInterval === constants.YEAR) {
 
             return (
                 <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
                     <FormLabel component="legend"></FormLabel>
                     <RadioGroup value={radioValue} onChange={handleRadioChange}>
                         <Box sx={{ display: "flex", justifyContent: "space-evenly", margin: "8px 0" }}>
-                            <FormControlLabel value="OnDay" control={<Radio />} label="On" />
+                            <FormControlLabel value= {constants.ONDAY} control={<Radio />} label="On" />
                             <FormControl>
                                 <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnDay}>
                                     {months &&
@@ -451,14 +455,14 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                 type="number"
                                 value={onDayInput}
                                 onChange={handelOnDayInputChange}
-                                placeholder="Day"
+                                placeholder={constants.DAY}
                             />
 
 
                         </Box>
                         <br></br>
                         <Box sx={{ display: "flex", justifyContent: "space-evenly", backgroundColor: "red" }}>
-                            <FormControlLabel value="OnThe" control={<Radio />} label="On The" />
+                            <FormControlLabel value={constants.ONTHE} control={<Radio />} label="On The" />
 
                             <FormControl>
                                 <Select value={weekChange} onChange={handelWeekChange} disabled={disableOnThe}>
@@ -514,7 +518,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
         }
 
 
-        if (repeatInterval === "week") {
+        if (repeatInterval === constants.WEEK) {
             return (
                 <Typography>
                     Occurs {dayString === "everyDay" ? '' : 'every'} {customInterval == "1" ? '' : `${customInterval} weeks on `}{" "}
@@ -523,18 +527,18 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 </Typography>
             );
         }
-        else if (repeatInterval === "month") {
+        else if (repeatInterval === constants.MONTH) {
 
             return (
                 <Typography>
-                    Occurs every {customInterval == "1" ? "month" : `${customInterval} months`} {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange}` : `on day ${onDayInput}`}  starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
+                    Occurs every {customInterval == "1" ? 'month' : `${customInterval} months`} {radioValue === "OnThe" ? `on the ${selectedWeekChange} ${selectedDayChange}` : `on day ${onDayInput}`}  starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
                 </Typography>
             );
-        } else if (repeatInterval === "year") {
+        } else if (repeatInterval === constants.YEAR) {
             const monthName = moment(parseInt(monthChange), 'M').format('MMMM')
             return (
                 <Typography>
-                    Occurs every year {radioValue === "OnThe" ? `on the ${weekChange} ${dayChange} of ${monthName}` : `on day ${onDayInput} of 
+                    Occurs every year {radioValue === constants.ONTHE ? `on the ${selectedWeekChange} ${selectedDayChange} of ${monthName}` : `on day ${onDayInput} of 
                 ${monthName}`} {formattedEndDate && `until ${formattedEndDate}`}
                 </Typography>
             );
@@ -542,7 +546,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
         return (
             <Typography>
-                Occurs every {customInterval} days starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
+                Occurs every {customInterval === 1 ? 'day' :`${customInterval} days`}  starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
             </Typography>
         );
     };
@@ -593,7 +597,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             onChange={handleCustomIntervalChange}
                             placeholder="Custom Interval"
                             sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
-                            disabled={repeatInterval === "year"}
+                            disabled={repeatInterval === constants.YEAR}
                             error={customIntervalError}
                         />
 

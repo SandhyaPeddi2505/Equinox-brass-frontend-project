@@ -39,9 +39,9 @@ module.exports = {
    { value: 1,label:"Sunday"}
   ],
   calenderInverval: [
-   { value: "day",label:"Day"},
-   { value: "week",label:"Week"},
-   { value: "month",label:"Month"},
+   { value: "Day",label:"Day"},
+   { value: "Week",label:"Week"},
+   { value: "Month",label:"Month"},
   ],
   week: [
    { value: 1,label:"First"},
@@ -220,7 +220,13 @@ module.exports = {
     available: "Available",
     unavailable: "Unavailable",
     error: "Error something went wrong",
-    locationType: "Default Location"
+    locationType: "Default Location",
+    YEAR:"Year",
+    MONTH:"Month",
+    ONDAY:"OnDay",
+    ONTHE:"OnThe",
+    WEEK:"Week",
+    DAY:"Day"
   },
   bookingReportConstants: {
     all: "All",
