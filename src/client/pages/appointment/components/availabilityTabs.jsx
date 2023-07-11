@@ -27,10 +27,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
               <>
                 <Tab
                   onClick={() => {
-                    getGroupData(
-                      serviceGrp.serviceGroupId,
-                      serviceGrp.services?.length && serviceGrp.services[0]?.serviceId
-                    );
+                    getGroupData(serviceGrp.serviceGroupId, serviceGrp.services?.length && serviceGrp.services[0]?.id);
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId
@@ -56,26 +53,28 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
         <Tabs value={false} variant="scrollable" sx={AppointmentStyles().availabiltyTabs}>
           {selectedServiceGroup?.services?.length
             ? selectedServiceGroup.services.map((eachService) => {
-                return (
-                  <Tab
-                    onClick={() => {
-                      getGroupData(selectedServiceGroup.serviceGroupId, eachService.serviceId);
-                    }}
-                    sx={
-                      selectedCriteria.serviceId === eachService.serviceId
-                        ? AppointmentStyles().activeTabGroup
-                        : AppointmentStyles().deactiveTabGroup
-                    }
-                    icon={
-                      <Box sx={AppointmentStyles().subTabsButton}>
-                        <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.serviceName}
-                        </Typography>
-                      </Box>
-                    }
-                    key={eachService.serviceId}
-                  ></Tab>
-                );
+                if (eachService.trainerPref) {
+                  return (
+                    <Tab
+                      onClick={() => {
+                        getGroupData(selectedServiceGroup.serviceGroupId, eachService.id);
+                      }}
+                      sx={
+                        selectedCriteria.serviceId === eachService.id
+                          ? AppointmentStyles().activeTabGroup
+                          : AppointmentStyles().deactiveTabGroup
+                      }
+                      icon={
+                        <Box sx={AppointmentStyles().subTabsButton}>
+                          <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                            {eachService.name}
+                          </Typography>
+                        </Box>
+                      }
+                      key={eachService.id}
+                    ></Tab>
+                  );
+                }
               })
             : ""}
         </Tabs>

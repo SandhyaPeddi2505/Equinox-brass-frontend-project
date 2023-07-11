@@ -178,7 +178,13 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main, cursor: "pointer" };
+  const rateCloseButton = {
+    marginLeft: "12px",
+    color: (theme) => theme.palette.button.main,
+    cursor: "pointer",
+    width: "0.8em",
+    height: "0.8em"
+  };
   const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
   const descriptionLabel = {
     fontWeight: "600",
@@ -262,9 +268,20 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
-    fontWeight: "400",
-    fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey
+    color: (theme) => theme.palette.secondary.grey,
+    width: "100%",
+    border: "none",
+    "& .MuiOutlinedInputNotchedOutline": {
+      border: "none"
+    },
+    "& .MuiInputBaseInput": {
+      border: "none"
+    }
+  };
+  const customGratuityDropdown = {
+    "& .MuiOutlinedInput-notchedOutline": {
+      border: "none"
+    }
   };
   const summaryBackButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -504,7 +521,7 @@ const AppointmentStyles = () => {
     marginTop: "4px",
     marginLeft: "8px"
   };
-  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 }
+  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
   const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
   const appointmentDoneTypography = { marginBottom: "16px", color: "#232429", fontSize: 18, fontWeight: "600" };
   const appointmentContentTypography = { marginBottom: "16px", color: "#84858F", fontSize: 14, fontWeight: "400" };
@@ -542,6 +559,13 @@ const AppointmentStyles = () => {
     display: "flex",
     marginLeft: "auto",
     marginRight: "auto"
+  };
+  const leftSpace = { marginLeft: "60px" };
+  const addonTitle = {
+    color: (theme) => theme.palette.secondary.main,
+    fontWeight: "600",
+    fontSize: "12px",
+    padding: "5px"
   };
   return {
     dialogBoxMaxWidth,
@@ -649,7 +673,10 @@ const AppointmentStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    leftSpace,
+    customGratuityDropdown,
+    addonTitle
   };
 };
 export default AppointmentStyles;

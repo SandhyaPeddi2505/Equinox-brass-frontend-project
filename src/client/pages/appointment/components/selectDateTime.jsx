@@ -24,7 +24,9 @@ const SelectDateTime = ({
   selectedSlots,
   setSelectedSlots,
   selectedDate,
-  setSelectedDate
+  setSelectedDate,
+  servicesWithPractitioners,
+  setServicesWithPractitioners
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -34,20 +36,44 @@ const SelectDateTime = ({
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
 
+  //selecting only services which are having practitioners
+  useEffect(() => {
+    let serviceGroups = [];
+    serviceSelectionGrouped.forEach((serviceGrp) => {
+      let services = [];
+      if (serviceGrp.services?.length) {
+        serviceGrp.services.forEach((element) => {
+          if (element.trainerPref) {
+            services.push(element);
+          }
+        });
+      }
+      if (services.length) {
+        serviceGroups.push({
+          ...serviceGrp,
+          services
+        });
+      }
+    });
+    if (serviceGroups?.length) {
+      setServicesWithPractitioners(serviceGroups);
+    }
+  }, [serviceSelectionGrouped]);
+
   //for default selection of tabs while naviagting
   useEffect(() => {
-    if (serviceSelectionGrouped?.length) {
-      const serviceGrp = serviceSelectionGrouped[0];
+    if (servicesWithPractitioners?.length) {
+      const serviceGrp = servicesWithPractitioners[0];
       if (serviceGrp.serviceGroupId) {
         if (serviceGrp.services?.length && serviceGrp.services[0]) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].serviceId,
+            serviceId: serviceGrp.services[0].id,
             groupId: serviceGrp.serviceGroupId
           });
         }
       }
     }
-  }, []);
+  }, [servicesWithPractitioners]);
 
   useEffect(() => {
     if (Object.keys(selectedCriteria)?.length) {
@@ -56,10 +82,10 @@ const SelectDateTime = ({
         unselectedIds: null,
         any: false
       };
-      serviceSelectionGrouped.forEach((serviceGrp) => {
+      servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
-            if (service?.serviceId === selectedCriteria.serviceId) {
+            if (service?.id === selectedCriteria.serviceId) {
               if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
               } else if (service.selectedAnyIds?.length) {
@@ -147,7 +173,7 @@ const SelectDateTime = ({
             </Divider>
             <div style={{ marginTop: "20px" }}>
               <AvailabilityTabs
-                serviceSelectionGroupedList={serviceSelectionGrouped}
+                serviceSelectionGroupedList={servicesWithPractitioners}
                 selectedCriteria={selectedCriteria}
                 getGroupData={getGroupData}
                 isLoading={isLoading}
@@ -172,8 +198,11 @@ const SelectDateTime = ({
               <DateCalendarNotes
                 locationId={selectedStates?.location?.id}
                 appointmentDate={selectedDate}
+                employeeId={
+                  selectedSlots?.length &&
+                  selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
+                }
                 handleAppointmentDate={handleAppointmentDate}
-                employeeId={7}
               />
             </Paper>
           </Grid>

@@ -14,14 +14,16 @@ import noIcon from "@assets/images/svg/no-icon.svg";
 import LinearProgress, { linearProgressClasses } from "@mui/material/LinearProgress";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import { masterList, masterLocationList } from "@redux/slices/master.slice";
-import { closeSnackBar } from "@redux/slices/global";
+import { closeSnackBar, showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { showSnackBar } from "@redux/slices/global";
+import { getAllServiceGroups } from "@redux/slices/serviceGroup";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
-
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
+import { getCachedUser } from "@config/msal-auth";
+import { encryptJSONArrayToBase64 } from "@utils/common.js";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
@@ -67,6 +69,8 @@ const Home = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
 
   /*-----new appointment dropdown utils-----*/
   const { language } = globalReducer;
@@ -109,7 +113,7 @@ const Home = () => {
 
   useEffect(() => {
     setLoading(true);
-    dispatch(getServiceGroups())
+    dispatch(getAllServiceGroups())
       .unwrap()
       .then((resp) => {
         if (resp?.data?.length) {
@@ -168,13 +172,43 @@ const Home = () => {
         );
       });
   }, []);
+
+  // get Roles 
+  useEffect(() => {
+    setLoading(true);
+    dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
+      .unwrap()
+      .then((resp) => {
+        setLoading(false);
+        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  }, []);
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setAppointmentOpen(false);
+  };
   return (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+      )}
       {isAppointmentOpen && (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
           onClose={handleDialogOpen}
           defaultServiceGroup={selectedService}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
         />
       )}
       <Grid container spacing={4}>

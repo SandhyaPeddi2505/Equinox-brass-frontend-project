@@ -120,7 +120,8 @@ export const SEARCH_INFO = {
 // SEARCH MEMBER
 export const SEARCH_MEMBER = {
   fetch_search_By_MemberId: (payload) =>
-    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${payload.searchTerm
+    `${BASE_URI}/member/search/${payload.searchBy}${payload.searchBy !== "email?userNameOrEmail=" ? "/" : ""}${
+      payload.searchTerm
     }`,
   fetch_search_Info_By_MemberId: (memberId) => `${BASE_URI}/member/get/1/${memberId}`
 };
@@ -164,6 +165,9 @@ export const USERS = {
   },
   deleteUser: (userId) => {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
+  },
+  userRoles: (data) => {
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/getRoles/${data}`;
   }
 };
 
@@ -205,12 +209,27 @@ export const STANDARDAVAILABILITY = {
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${data}`;
-   },
+  },
+  getAvailableSlots: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
+  },
   getEventList: () => {
     return `${BASE_URI_LOCAL_TEST}/eventList`;
   },
-  getEventDetails: () => {
-    return `${BASE_URI_LOCAL_TEST}/eventDetails`;
+  getEventDetails: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/appointmentdetails/${data?.appointmentId}/${data?.clientId}`;
+  },
+  updateMarkAsPaid: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
+  },
+  updateCheckIn: (data) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
+  },
+  cancelEvent: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
+  },
+  weekAppointments: (start, end, practitionerId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/${start}/${end}/${practitionerId}`;
   }
 };
 export const PERMISSIONS = {
@@ -288,6 +307,9 @@ export const SERVICEGROUP = {
   },
   deleteServiceGroup: (id) => {
     return `${API_BASE_ENDPOINT}event-service/service-group/${id}`;
+  },
+  getAllServiceGroups: () => {
+    return `${API_BASE_ENDPOINT}event-service/service-group/findAllGroups`;
   }
 };
 
@@ -381,6 +403,9 @@ export const CLIENT_HISTORY = {
 export const SERVICE_PACKAGE = {
   getServicePackage: (data) => {
     return `${API_BASE_ENDPOINT}event-service/service-packages/getAll/${data}`;
+  },
+  getServicePackagesByLocationAndClientIds: (data) => {
+    return `${API_BASE_ENDPOINT}event-service/service-packages/servicePackages/${data.clientId}/${data.locationId}`;
   }
 };
 // CLIENT DETAILS PAGE WITH TABS
@@ -428,5 +453,13 @@ export const APPOINTMENTS = {
   },
   createAppointment: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/save`;
+  },
+  fetchAddonsByServices: () => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
+  },
+  fetchServicesByLocation: (locationId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
   }
 };
+
+export const User = {};

@@ -34,10 +34,10 @@ function Stepper({
   const [hideBackButton, setHideBackButton] = useState(true);
 
   useEffect(() => {
-    setCompletedStep(currentStepInParent);
+    setCompletedStep(currentStepInParent > 0 ? currentStepInParent - 1 : 0);
     setCurrentStep(currentStepInParent);
     setCurrentStepInParent instanceof Function && setCurrentStepInParent(currentStepInParent);
-  }, [currentStepInParent]);
+  }, []);
 
   useEffect(() => {}, [completedStep, open]);
 

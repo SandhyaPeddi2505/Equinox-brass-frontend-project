@@ -16,7 +16,8 @@ function ServicesTreeView({
   treeData,
   setExpanded,
   serviceGroupName,
-  searchParam
+  searchParam,
+  selectedGroupId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -24,9 +25,9 @@ function ServicesTreeView({
   //searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
     if (searchParam) {
-      return node.serviceName.includes(searchParam) || getAllChild([node], searchParam)?.length;
+      return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
     }
-    return true;
+    return !searchParam && node.eventGroupId === selectedGroupId;
   };
   const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
@@ -35,20 +36,17 @@ function ServicesTreeView({
       setExpanded((prev) => [...prev].concat(serviceId));
     }
   };
+
   const renderTree = (nodes) => {
     return (
       <TreeItem
-        key={nodes.serviceId}
-        nodeId={nodes.serviceId}
-        onClick={() => handleExpandClick(nodes.serviceId)}
+        key={nodes.id}
+        nodeId={nodes.id}
+        onClick={() => handleExpandClick(nodes.id)}
         label={
           <>
             <Checkbox
-              checked={
-                serviceSelection?.length
-                  ? Boolean(serviceSelection.find((e) => e.serviceId === nodes.serviceId)?.serviceId)
-                  : false
-              }
+              checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
               tabIndex={-1}
               disableRipple
               onClick={(event) => {
@@ -58,7 +56,7 @@ function ServicesTreeView({
                 });
               }}
             />
-            {nodes.serviceName}{" "}
+            {nodes.name}{" "}
             {nodes.isAvailableInServicePackage && (
               <CustomTooltip
                 title={locales[language].PART_OF_PACKAGE}

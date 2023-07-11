@@ -465,7 +465,6 @@ const userLocations2 = (props) => {
                           paddingLeft: "24px",
                           paddingRight: "24px"
                         }}
-                        // sx={UserStyles().borderBottomStyle07Solid}
                       >
                         <Typography>{obj?.name}</Typography>
                         <ListItemIcon sx={UserStyles().flexEnd}>
@@ -620,7 +619,7 @@ const userLocations2 = (props) => {
                 )}
               </>
             )}
-            {(formChipsState || showSave) && (
+            {formChipsState && (
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}
@@ -641,7 +640,7 @@ const userLocations2 = (props) => {
             ) : (
               showSaveCancel && (
                 <>
-                  <Button autoFocus disabled={isLoading} onClick={props.back} sx={UserStyles().cancelButton}>
+                  <Button autoFocus disabled={isLoading} onClick={props.handleClose} sx={UserStyles().cancelButton}>
                     {locales[language].CANCEL}
                   </Button>
                   <Button autoFocus disabled={isLoading} sx={UserStyles().proceedButton} onClick={saveUser}>

@@ -233,6 +233,24 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
+  const activeChip = {
+    height: "20px",
+    width: "80px",
+    lineHeight: "10px",
+    backgroundColor: (theme) => theme.palette.success.contrastText,
+    color: (theme) => theme.palette.success.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.main
+  };
+  const inactiveChip = {
+    height: "20px",
+    width: "80px",
+    lineHeight: "10px",
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.main,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.main
+  };
   const locationListPaper = {
     display: "flex",
     flexDirection: "column",
@@ -312,7 +330,9 @@ const UserStyles = () => {
     userLocationList,
     userAddress,
     tableHead,
-    tableContent
+    tableContent,
+    activeChip,
+    inactiveChip
   };
 };
 
