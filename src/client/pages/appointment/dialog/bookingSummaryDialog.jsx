@@ -69,7 +69,7 @@ const BookingSummaryDialog = ({
       if (customGratuityValue && customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
         setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(customGratuityValue) / 100)));
       } else if (customGratuityValue) {
-        setGratuityAmount(getPriceFormat(servicesTotalAmount + Number(customGratuityValue)));
+        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
       }
     }
   }, [gratuity, customGratuityType, customGratuityValue]);
