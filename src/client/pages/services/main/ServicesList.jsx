@@ -73,15 +73,7 @@ function ServicesList({
     <Box sx={ServiceStyles().parentBoxList}>
       <Paper
         variant="outlined"
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          height: "100%",
-          maxHeight: "100vh",
-          overflowY: "auto",
-          backgroundColor: (theme) => theme.palette.primary.contrastText
-        }}
+        sx={ServiceStyles().serviceListPaper}
       >
         <Box>
           <List>

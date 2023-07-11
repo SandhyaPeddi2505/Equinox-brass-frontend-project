@@ -459,12 +459,7 @@ const userLocations2 = (props) => {
                       <ListItemButton
                         selected={obj?.id === currentLocation?.id}
                         disablePadding
-                        sx={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          paddingLeft: "24px",
-                          paddingRight: "24px"
-                        }}
+                        sx={UserStyles().locationListButton}
                       >
                         <Typography>{obj?.name}</Typography>
                         <ListItemIcon sx={UserStyles().flexEnd}>

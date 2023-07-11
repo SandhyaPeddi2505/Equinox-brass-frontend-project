@@ -284,6 +284,12 @@ const UserStyles = () => {
   };
   const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
   const tableContent = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.info.greyText };
+  const locationListButton = {
+    display: "flex",
+    justifyContent: "space-between",
+    paddingLeft: "24px",
+    paddingRight: "24px"
+  };
 
   return {
     locationHeaderAdd,
@@ -332,7 +338,8 @@ const UserStyles = () => {
     tableHead,
     tableContent,
     activeChip,
-    inactiveChip
+    inactiveChip,
+    locationListButton
   };
 };
 

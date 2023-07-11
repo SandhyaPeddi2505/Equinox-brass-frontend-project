@@ -130,6 +130,7 @@ const RolesStyles = () => {
     }
   };
   const dialogBackground = { backgroundColor: (theme) => theme.palette.primary.contrastText };
+  const dialogActionBox = { display: "flex", justifyContent: "center", gap: "3px" };
   return {
     backgroundColor,
     rolesPaper,

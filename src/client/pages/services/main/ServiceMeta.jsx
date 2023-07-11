@@ -263,16 +263,9 @@ const ServiceMeta = ({
           {serviceDetails?.eventServiceType && selectedService?.serviceId ? (
             <>
               <Box sx={ServiceStyles().listItemParentBox}>
-                <Typography
-                  sx={{
-                    fontWeight: "600",
-                    fontSize: "14px",
-                    color: (theme) => theme.palette.info.darkBlue,
-                    opacity: "80"
-                  }}
-                >
+                <Typography sx={ServiceStyles().groupServiceName}>
                   {serviceDetails?.name}
-                  <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1, height: "26px", paddingTop: "1px" }} />
+                  <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
                 </Typography>
                 <Box display="flex" justifyContent="flex-end">
                   {!editModeOn && (
@@ -358,16 +351,7 @@ const ServiceMeta = ({
                 </Box>
               </Box>
               <Box sx={ServiceStyles().listItemParentBox}>
-                <Typography
-                  sx={{
-                    fontSize: "13px",
-                    fontWeight: "400",
-                    color: (theme) => theme.palette.info.greyText,
-                    opacity: "40"
-                  }}
-                >
-                  {serviceDetails?.description}
-                </Typography>
+                <Typography sx={ServiceStyles().groupServiceDesc}>{serviceDetails?.description}</Typography>
               </Box>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
                 <TabContext value={activeTab}>
