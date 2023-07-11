@@ -484,10 +484,9 @@ const CalenderView = () => {
                   aria-controls=""
                   aria-haspopup="true"
                   aria-expanded=""
-                  sx={CommonStyleConstants().filterButton}
+                  sx={CommonStyleConstants().filterButtonCalendar}
                 >
-                  <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
-                  <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+                  {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
                 </Button>
                 <Menu
                   id="basic-menu"
@@ -519,10 +518,10 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              sx={CommonStyleConstants().filterButton}
+              sx={CommonStyleConstants().filterButtonCalendar}
             >
-              <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
-              <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+              {locales[language].FILTER}
+              <TuneIcon sx={CalendarStyles().tuneIcon} />
             </Button>
             <Menu
               id="basic-menu"

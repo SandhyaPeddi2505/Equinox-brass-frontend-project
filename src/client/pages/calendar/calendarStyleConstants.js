@@ -722,6 +722,7 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px"
   };
+
   const filterListBg = {
     backgroundColor: (theme) => theme.palette.button.backgroundFilterList
   };
@@ -736,7 +737,7 @@ const CalendarStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     backgroundColor: "rgba(140, 113, 223, 0.1)"
   };
-  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const tuneIcon = { color: (theme) => theme.palette.button.main, marginLeft: "8px" };
   const blueChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: "#6391FC",

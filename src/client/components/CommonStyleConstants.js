@@ -114,7 +114,16 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
-
+  const filterButtonCalendar = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    padding: "10px 21px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    marginRight: "8px"
+  };
   const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
 
   const groupwiseCheckbox = {
@@ -165,13 +174,13 @@ const CommonStyleConstants = () => {
     marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
   const getButtonStyles = (buttonAlign) => {
-    let justifyContent = buttonAlign === "center" ? "center" : "flex-end";
-    let marginTop = 4;
-  
+    const justifyContent = buttonAlign === "center" ? "center" : "flex-end";
+    const marginTop = 4;
+
     return {
       display: "flex",
-      justifyContent: justifyContent,
-      marginTop: marginTop,
+      justifyContent,
+      marginTop
     };
   };
   return {
@@ -187,6 +196,7 @@ const CommonStyleConstants = () => {
     stepperCloseButtonsRight,
     stepperContentBox,
     filterButton,
+    filterButtonCalendar,
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,
