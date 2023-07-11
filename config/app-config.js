@@ -14,7 +14,8 @@ module.exports = {
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
       /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
-    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
+    CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -378,7 +379,9 @@ module.exports = {
   },
   GRATUITY: {
     CASH: "CASH",
-    CUSTOM: ""
+    CUSTOM: "CUSTOM",
+    CUSTOM_DOLLAR: "$",
+    CUSTOM_PERCENTAGE: "%"
   },
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },

@@ -8,14 +8,15 @@ import {
   Paper,
   Select,
   TextField,
-  Typography
+  Typography,
+  Grid
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { GRATUITY } from "@config/app-config";
+import { GRATUITY, REGEX } from "@config/app-config";
 import { Link } from "react-router-dom";
-import React, { useState } from "react";
+import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -37,12 +38,24 @@ function BookingSummaryRightPanel({
   isOpenGratuity,
   setIsOpenGratuity,
   gratuityPercentages,
-  services
+  services,
+  setCustomGratuityType,
+  setCustomGratuityValue,
+  customGratuityValue,
+  handleAddOnChange
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [customValue, setCustomValue] = useState("custom");
-  const [customSymbol, setCustomSymbol] = useState("");
+
+  const handleCustomGratuityChange = (event) => {
+    const inputValue = event.target.value;
+    // Validate the input using a regular expression
+    const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
+
+    if (isValidInput) {
+      setCustomGratuityValue(inputValue);
+    }
+  };
   return (
     <Paper sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -64,27 +77,62 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={AppointmentStyles().microdermabrasionBox}>
-            {serviceSelection?.length
-              ? serviceSelection.map((item, index) => {
-                  if (index < 3 && services?.length && services.find((e) => e.id === item.id)?.trainerPref) {
-                    return (
-                      <Box
-                        sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                        key={item.id}
-                      >
-                        <Typography sx={AppointmentStyles().descriptionTitle}>
-                          {item.name}
-                          {item.isPackage && <img src={ServicePackagesIcon} />}
-                        </Typography>
-                        <Box sx={{ display: "flex", gap: 1 }}>
-                          <Typography sx={AppointmentStyles().microdermabrasionRate}>${item.basePrice}</Typography>
-                          <Close sx={AppointmentStyles().rateCloseButton} onClick={() => handleRemoveService(item)} />
-                        </Box>
-                      </Box>
-                    );
-                  }
-                })
-              : ""}
+            <Grid container spacing={1}>
+              {" "}
+              {services?.length
+                ? services.map((item, index) => {
+                    if (
+                      index < 6 &&
+                      serviceSelection?.length &&
+                      serviceSelection.find((e) => e.id === item.id) &&
+                      item?.trainerPref
+                    ) {
+                      return (
+                        <>
+                          {" "}
+                          <Grid item lg={12} md={12}>
+                            <Box
+                              sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                              key={item.id}
+                            >
+                              <Typography sx={AppointmentStyles().descriptionTitle}>
+                                {item.name}
+                                {item.isPackage && <img src={ServicePackagesIcon} />}
+                              </Typography>
+                              <Box sx={{ display: "flex", gap: 1 }}>
+                                <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                  ${item.basePrice}
+                                </Typography>
+                                <Close
+                                  sx={AppointmentStyles().rateCloseButton}
+                                  onClick={() => handleRemoveService(item)}
+                                />
+                              </Box>
+                            </Box>
+                          </Grid>
+                          {item.addOns?.length
+                            ? item.addOns.map((eachAddOn) => {
+                                return (
+                                  <Grid item lg={12} md={12} key={eachAddOn.id} sx={{ paddingLeft: "10px" }}>
+                                    <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                                      <Typography sx={AppointmentStyles().addonTitle}>
+                                        {locales[language].ADD_ON} {eachAddOn.name}
+                                      </Typography>
+                                      <Close
+                                        sx={AppointmentStyles().rateCloseButton}
+                                        onClick={() => handleAddOnChange(eachAddOn)}
+                                      />
+                                    </Box>
+                                  </Grid>
+                                );
+                              })
+                            : ""}
+                        </>
+                      );
+                    }
+                  })
+                : ""}
+            </Grid>
           </Box>
           <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
             <Link>{locales[language].ADD_MORE}</Link>
@@ -188,22 +236,41 @@ function BookingSummaryRightPanel({
                   <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].CUSTOM}</Typography>
                 </Box> */}
                 <TextField
-                  value={customValue}
-                  onChange={(e) => setCustomValue(e.target.value)}
+                  sx={
+                    gratuity === GRATUITY.CUSTOM
+                      ? AppointmentStyles().gratuitySelected
+                      : AppointmentStyles().gratuityCollapseBox
+                  }
+                  onClick={() => {
+                    setGratuity(GRATUITY.CUSTOM);
+                  }}
+                  value={customGratuityValue}
+                  type="number"
+                  onChange={handleCustomGratuityChange}
                   InputProps={{
                     sx: { padding: "0px" },
+
+                    min: "0",
+                    step: "0.01",
 
                     endAdornment: (
                       <InputAdornment position="end">
                         <FormControl>
                           <Select
+                            onClick={() => {
+                              setGratuity(GRATUITY.CUSTOM);
+                            }}
                             labelId="select-label"
-                            value={customSymbol}
-                            onChange={(e) => setCustomSymbol(e.target.value)}
+                            onChange={(e) => setCustomGratuityType(e.target.value)}
                             sx={AppointmentStyles().customGratuityDropdown}
                           >
-                            <MenuItem value="Value 1">$</MenuItem>
-                            <MenuItem value="Value 2">%</MenuItem>
+                            {[GRATUITY.CUSTOM_DOLLAR, GRATUITY.CUSTOM_PERCENTAGE].map((item) => {
+                              return (
+                                <MenuItem key={item} value={item}>
+                                  {item}
+                                </MenuItem>
+                              );
+                            })}
                           </Select>
                         </FormControl>
                       </InputAdornment>
