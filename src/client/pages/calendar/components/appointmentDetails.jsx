@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider, Button } from "@mui/material";
+import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Button } from "@mui/material";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { useLocation } from "react-router-dom";
 import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
-import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import CalendarStyles from "../calendarStyleConstants";
 import ServiceDetails from "../components/tabs/serviceDetails";
@@ -100,8 +99,6 @@ const AppointmentDetails = (props) => {
       });
   };
 
-  const eventCancelledBy = getCachedUser();
-
   return !isLoading ? (
     <>
       <AppointmentCancelDialog
@@ -109,7 +106,6 @@ const AppointmentDetails = (props) => {
         onClose={() => setAppointmentCancel(false)}
         setAppointmentSuccess={setAppointmentSuccess}
         customerData={selectedEvent}
-        eventCancelledBy={eventCancelledBy}
       />
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>
