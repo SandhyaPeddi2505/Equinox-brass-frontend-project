@@ -8,7 +8,7 @@ import { updateServices } from "@redux/slices/technicianSlice";
 
 const PractitionerServices = (props) => {
   const dispatch = useDispatch();
-  const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading } = props;
+  const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading, data } = props;
   const getSelectedIds = () => {
     const selectedLoc = technicianDetails?.locations?.filter((loc) => {
       if (String(loc.id) === String(selectedLocation)) {
@@ -91,6 +91,7 @@ const PractitionerServices = (props) => {
           selectedDataIDs={uniqueIds}
           editable={true}
           getTechniciansData={getTechniciansData}
+          servicesData={data}
         />
       )}
       {!isLoading && uniqueIds.length < 1 && (
@@ -100,6 +101,7 @@ const PractitionerServices = (props) => {
           type="ALL"
           selectedDataIDs={[]}
           editable={true}
+          servicesData={data}
         />
       )}
     </>
