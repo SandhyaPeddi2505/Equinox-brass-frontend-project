@@ -227,6 +227,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   cancelEvent: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
+  },
+  weekAppointments: (start, end, practitionerId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/${start}/${end}/${practitionerId}`;
   }
 };
 export const PERMISSIONS = {
@@ -462,6 +465,4 @@ export const APPOINTMENTS = {
   }
 };
 
-export const User = {
-
-}
+export const User = {};

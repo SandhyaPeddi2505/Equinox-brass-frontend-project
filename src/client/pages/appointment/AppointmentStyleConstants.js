@@ -271,10 +271,10 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.secondary.grey,
     width: "100%",
     border: "none",
-    "& .MuiOutlinedInput-notchedOutline": {
+    "& .MuiOutlinedInputNotchedOutline": {
       border: "none"
     },
-    "& .MuiInputBase-input": {
+    "& .MuiInputBaseInput": {
       border: "none"
     }
   };
@@ -586,7 +586,12 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
     paddingLeft: "20px",
-    marginTop: "15px"
+    marginTop: "15px"};
+  const addonTitle = {
+    color: (theme) => theme.palette.secondary.main,
+    fontWeight: "600",
+    fontSize: "12px",
+    padding: "5px"
   };
   return {
     dialogBoxMaxWidth,
@@ -701,7 +706,8 @@ const AppointmentStyles = () => {
     leftSpace,
     repeatTypography,
     recurringTimeText,
-    recurringSelectLine
+    recurringSelectLine,
+    addonTitle
   };
 };
 export default AppointmentStyles;
