@@ -27,35 +27,16 @@ import { locales } from "@translations";
 
 const GroupwiseCheckbox = (props) => {
   const dispatch = useDispatch();
-  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData } = props;
+  const { selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, getTechniciansData, servicesData } = props;
   // LOCALIZATION
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData.data);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData.data);
   const cancleFilter = () => {
-
     if (selectedDataIDs) setCheckedItems([...selectedDataIDs]);
-
   };
-
-  useEffect(() => {
-    if (!servicesData.length) {
-      dispatch(getServicesData())
-        .unwrap()
-        .then((resp) => {
-          setCheckBoxDataListInit(resp.data);
-          setServicesData(resp.data);
-          setCheckBoxDataList(resp.data);
-        });
-    } else {
-      setCheckBoxDataList(servicesData.data);
-      setCheckBoxDataListInit(servicesData.data);
-    }
-  }, []);
 
   const checkBoxLabel = {
     fontWeight: "400",

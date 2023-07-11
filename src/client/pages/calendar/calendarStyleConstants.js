@@ -272,7 +272,7 @@ const CalendarStyles = () => {
     color: "#A1A2AE"
   };
   const textAlignEnd = { textAlign: "end" };
-  const redFlag = { position: "absolute", right: "5px" };
+  const redFlag = { position: "absolute", right: "5px", top: "0px" };
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
@@ -289,7 +289,9 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "uppercase"
+    textTransform: "uppercase",
+    marginTop: "3px",
+    marginRight: "6px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -667,9 +669,9 @@ const CalendarStyles = () => {
   const checkedInText = {
     fontWeight: "500",
     fontSize: "14px",
-    color: "lightgreen",
     marginTop: "24px",
-    cursor: "pointer"
+    cursor: "pointer",
+    color: (theme) => theme.palette.success.accentGreen
   };
   const checkInIcon = {
     marginRight: "4px"

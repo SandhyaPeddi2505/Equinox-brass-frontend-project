@@ -14,6 +14,7 @@ import Alert from "@mui/material/Alert";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import _ from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
 
@@ -21,12 +22,13 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const [response, setResponse] = useState({});
-  const [comment, setComment] = useState("");
+  const [reason, setReason] = useState("");
   // handling penalty
   const targetDate = customerData?.serviceDetails?.date_and_time; // date props
 
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
+  const eventCancelledBy = getCachedUser();
 
   const isWithin24Hours = (dateString) => {
     const currentDate = new Date();
@@ -47,8 +49,8 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     const requestPaylaod = {
       eventInstanceId: customerData?.id,
       clientId: customerData?.customerId,
-      cancelledBy: "",
-      cancellationReason: comment,
+      cancelledBy: eventCancelledBy?.username?.toLowerCase(),
+      cancellationReason: reason,
       isRecurring
     };
 
@@ -132,7 +134,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                   id="outlined-basic"
                   label="Comments"
                   variant="outlined"
-                  onChange={(e) => setComment(e.target.value)}
+                  onChange={(e) => setReason(e.target.value)}
                   placeholder={locales[language].CANCELLATION_REASON}
                 />
                 <Button
