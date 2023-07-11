@@ -231,10 +231,6 @@ function BookingSummaryRightPanel({
                     </Box>
                   );
                 })}
-
-                {/* <Box sx={AppointmentStyles().gratuityCustomBox}>
-                  <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].CUSTOM}</Typography>
-                </Box> */}
                 <TextField
                   sx={
                     gratuity === GRATUITY.CUSTOM
