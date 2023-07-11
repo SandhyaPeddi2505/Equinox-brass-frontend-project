@@ -1,37 +1,42 @@
 import "./react-big-calendar.css";
 
-import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox, Select } from "@mui/material";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import dayjs from "dayjs";
-import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { styled } from "@mui/material/styles";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-// import Grid from "@mui/material/Grid";
-import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
-import CalendarStyles from "./calendarStyleConstants";
-import { locales } from "@translations";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { DATE_CONFIG } from "@config/app-config";
-import TuneIcon from "@mui/icons-material/Tune";
+import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { useCallback, useMemo, useState, useEffect } from "react";
+import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import Popover from "@mui/material/Popover";
-import moment from "moment";
-import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import CustomFirstFlag from "./components/customFirstFlag";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
+
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import AppointmentCancelDialog from "./components/dialog/appointmentCancelDialog";
 import AppointmentPopover from "./components/appointmentPopover";
-import flatten from "lodash.flatten";
+import AppointmentSuccessDialog from "./components/dialog/appointmentSuccessDialog";
 import Backdrop from "@components/loader";
+import CalendarStyles from "./calendarStyleConstants";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
+import CustomFirstFlag from "./components/customFirstFlag";
+import { DATE_CONFIG } from "@config/app-config";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import Grid from "@mui/material/Grid";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import Popover from "@mui/material/Popover";
+import TuneIcon from "@mui/icons-material/Tune";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
+import dayjs from "dayjs";
+import flatten from "lodash.flatten";
+import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
+import { locales } from "@translations";
+import moment from "moment";
+import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
+import { showSnackBar } from "@redux/slices/global";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import { styled } from "@mui/material/styles";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -96,7 +101,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 8px",
+      padding: "0px 6px 4px 22px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -226,6 +231,7 @@ const CalenderView = () => {
     return (
       <>
         <Box component="div">
+          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
           {event?.isFirstAppointment ? (
             <Box sx={CalendarStyles().redFlag}>
               <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />

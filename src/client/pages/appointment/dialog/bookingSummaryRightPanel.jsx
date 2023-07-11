@@ -1,13 +1,26 @@
-import React from "react";
-import { Box, Collapse, IconButton, Paper, Typography } from "@mui/material";
-import AppointmentStyles from "../AppointmentStyleConstants";
+import {
+  Box,
+  Collapse,
+  FormControl,
+  IconButton,
+  InputAdornment,
+  MenuItem,
+  Paper,
+  Select,
+  TextField,
+  Typography
+} from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { useSelector } from "react-redux";
-import { locales } from "@translations";
+
+import AppointmentStyles from "../AppointmentStyleConstants";
 import { GRATUITY } from "@config/app-config";
 import { Link } from "react-router-dom";
+import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getPriceFormat } from "@utils/appointment";
+import { locales } from "@translations";
+import { useSelector } from "react-redux";
+import { useState } from "react";
 
 function BookingSummaryRightPanel({
   gratuity,
@@ -29,6 +42,8 @@ function BookingSummaryRightPanel({
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [customValue, setCustomValue] = useState("custom");
+  const [customSymbol, setCustomSymbol] = useState("");
   return (
     <Paper sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
@@ -170,9 +185,29 @@ function BookingSummaryRightPanel({
                   );
                 })}
 
-                <Box sx={AppointmentStyles().gratuityCustomBox}>
-                  <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].CUSTOM}</Typography>
-                </Box>
+                <TextField
+                  value={customValue}
+                  onChange={(e) => setCustomValue(e.target.value)}
+                  InputProps={{
+                    sx: { padding: "0px" },
+
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <FormControl>
+                          <Select
+                            labelId="select-label"
+                            value={customSymbol}
+                            onChange={(e) => setCustomSymbol(e.target.value)}
+                            sx={AppointmentStyles().customGratuityDropdown}
+                          >
+                            <MenuItem value="Value 1">$</MenuItem>
+                            <MenuItem value="Value 2">%</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </InputAdornment>
+                    )
+                  }}
+                />
                 <Box
                   sx={
                     gratuity === GRATUITY.CASH
