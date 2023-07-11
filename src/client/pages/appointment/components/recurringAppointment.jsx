@@ -6,7 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, dayOfWeek, successMessage, DATE_CONFIG, days, week, month, calenderInverval } from "@config/app-config";
+import { REGEX, dayOfWeek, successMessage, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 
 import sicon from "@assets/images/svg/sicon.svg";
 import micon from "@assets/images/svg/micon.svg";
@@ -437,8 +437,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             <FormControlLabel value="OnDay" control={<Radio />} label="On" />
                             <FormControl>
                                 <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnDay}>
-                                    {month &&
-                                        month?.map((option) => (
+                                    {months &&
+                                        months?.map((option) => (
                                             <MenuItem key={option.label} value={option.value} >
                                                 {option.label}
                                             </MenuItem>
@@ -481,8 +481,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
                             <FormControl>
                                 <Select value={monthChange} onChange={handelMonthChange} disabled={disableOnThe}>
-                                    {month &&
-                                        month?.map((option) => (
+                                    {months &&
+                                        months?.map((option) => (
                                             <MenuItem key={option.label} value={option.value} >
                                                 {option.label}
                                             </MenuItem>
