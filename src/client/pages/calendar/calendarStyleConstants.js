@@ -25,6 +25,17 @@ const CalendarStyles = () => {
     fontWeight: "700",
     fontSize: "12px"
   };
+  const gratuityText = {
+    color: (theme) => theme.palette.header.groupText,
+    fontWeight: "500",
+    fontSize: "12px",
+    display: "inline-block"
+  };
+  const editIcon = {
+    padding: "0px 5px",
+    width: "20px",
+    cursor: "pointer"
+  };
   const collapseTablePurchaseText = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -95,6 +106,15 @@ const CalendarStyles = () => {
     fontWeight: "300"
   };
 
+  const updateDialog = {
+    ".MuiDialog-container": { ".MuiPaper-root": { padding: "12px 24px" } }
+  };
+
+  const fullWidth = { width: "100%" };
+  const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
+  const flexStart = { display: "flex", justifyContent: "start" };
+  const userProfileImg = { marginRight: "16px" };
+  const dialogTitleText = { color: "#84858F", fontSize: "14px", fontWeight: "600", textTransform: "capitalize" };
   const closeIcon = {
     fontSize: "14px",
     color: "#84858F"
@@ -142,6 +162,62 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize",
     marginRight: "8px"
+  };
+  const markAsPaidButton = {
+    background: "#8c71df",
+    color: "white",
+    fontSize: "10px",
+    height: "24px",
+    width: "100px",
+    textTransform: "capitalize",
+    "&:hover": {
+      cursor: "pointer",
+      background: "#8c71df"
+    }
+  };
+  const paidButton = {
+    background: "white",
+    color: "lightgreen",
+    fontSize: "10px",
+    height: "24px",
+    width: "auto",
+    textTransform: "capitalize",
+    borderRadius: "5px",
+    border: "1px solid ligthgreen",
+    "&:hover": {
+      cursor: "pointer"
+    }
+  };
+  const warningIcon = {
+    fontSize: "50px",
+    color: "#ffb400"
+  };
+  const gridAlignEnd = {
+    paddingLeft: "0",
+    textAlign: "end"
+  };
+  const gridAlignStart = {
+    paddingLeft: "0",
+    textAlign: "start"
+  };
+  const warningIconContainer = {
+    textAlign: "center"
+  };
+  const warningTitle = {
+    color: "#232429",
+    fontSize: "19px",
+    fontWeight: "600",
+    marginTop: "32px",
+    marginBottom: "32px"
+  };
+  const confirmDialog = {
+    width: "100%",
+    textAlign: "center",
+    padding: "0 32px"
+  };
+  const warningText = {
+    fontSize: "12px",
+    color: "gray"
   };
   const loginIcon = { color: "rgb(140 113 223)" };
 
@@ -242,10 +318,19 @@ const CalendarStyles = () => {
     postition: "absolute",
     borderRadius: "8px"
   };
+  const paymentPaper = {
+    backgroundColor,
+    padding: (theme) => theme.spacing(3, 3),
+    postition: "absolute",
+    borderRadius: "8px",
+    marginBottom: "16px"
+  };
   const paymentSummaryText = {
     fontWeight: "500",
-    fontSize: "14px",
-    color: (theme) => theme.palette.secondary.grey
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    textTransform: "uppercase",
+    marginBottom: "12px"
   };
   const noteButtonSection = {
     textAlign: "end"
@@ -558,6 +643,11 @@ const CalendarStyles = () => {
     color: "#737485",
     fontWeight: "500"
   };
+  const paymentValue = {
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "400"
+  };
   const profileDataTitle = {
     fontSize: "14px",
     fontWeight: "600",
@@ -573,7 +663,15 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px"
+    marginTop: "24px",
+    cursor: "pointer"
+  };
+  const checkedInText = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: "lightgreen",
+    marginTop: "24px",
+    cursor: "pointer"
   };
   const checkInIcon = {
     marginRight: "4px"
@@ -799,6 +897,9 @@ const CalendarStyles = () => {
     popOverHeaderText,
     paymentSummaryText,
     clientPaper,
+    paymentPaper,
+    paymentValue,
+    checkedInText,
     listItemParentBox,
     listHeaderTypograph,
     serviceList,
@@ -928,7 +1029,24 @@ const CalendarStyles = () => {
     emailDataContainer,
     dateAndTimeText,
     redFlag,
-    calendarContainer
+    calendarContainer,
+    markAsPaidButton,
+    warningIcon,
+    warningTitle,
+    warningIconContainer,
+    confirmDialog,
+    warningText,
+    gridAlignStart,
+    gridAlignEnd,
+    editIcon,
+    gratuityText,
+    updateDialog,
+    fullWidth,
+    flexSpaceBetween,
+    flexStart,
+    userProfileImg,
+    dialogTitleText,
+    paidButton
   };
 };
 

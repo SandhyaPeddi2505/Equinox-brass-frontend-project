@@ -3,12 +3,14 @@ import { Box, Button, Dialog, DialogContent, DialogTitle, Typography } from "@mu
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import successDialogIcon from "@assets/images/svg/success-tick-icon.svg";
 
 const AppointmentSuccessDialog = ({ open, onClose, data }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const navigate = useNavigate();
   return (
     <>
       <Dialog
@@ -36,7 +38,14 @@ const AppointmentSuccessDialog = ({ open, onClose, data }) => {
                 <Typography sx={DialogStyles().appointmentSuccessData}>{locales[language].REFUND_TEXT}</Typography>
               </Box>
 
-              <Button autoFocus onClick={onClose} sx={DialogStyles().appointmentDoneBtn}>
+              <Button
+                autoFocus
+                sx={DialogStyles().appointmentDoneBtn}
+                onClick={() => {
+                  onClose();
+                  navigate("/appointment");
+                }}
+              >
                 {locales[language].OKAY}
               </Button>
             </Box>

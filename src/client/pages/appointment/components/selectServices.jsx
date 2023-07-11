@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Box, Button, CircularProgress, Divider, Grid, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,7 +6,7 @@ import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
-import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
@@ -39,12 +39,26 @@ const SelectServices = ({
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [searchParam, setSearchParam] = useState(null);
 
+  const isFetchingServicePackages = useRef(true);
   useEffect(() => {
-    if (clientId) dispatch(getServicePackageGroups(clientId));
-  }, [clientId]);
+    if (isFetchingServicePackages.current) {
+      isFetchingServicePackages.current = false;
+      return;
+    }
+    if (clientId) {
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }));
+    }
+  }, [clientId, locationId]);
 
+  const isFetchingServices = useRef(true);
   useEffect(() => {
-    if (locationId) dispatch(fetchServicesByLocationId(locationId));
+    if (isFetchingServices.current) {
+      isFetchingServices.current = false;
+      return;
+    }
+    if (locationId) {
+      dispatch(fetchServicesByLocationId(locationId));
+    }
   }, [locationId]);
 
   useEffect(() => {
@@ -55,7 +69,7 @@ const SelectServices = ({
   }, [serviceGroups, selectedGroupId]);
 
   useEffect(() => {
-    if (defaultServiceGroup && serviceGroups?.length) {
+    if (defaultServiceGroup?.serviceGroupId && serviceGroups?.length) {
       if (serviceGroups.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
         setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
       } else {
@@ -220,6 +234,7 @@ const SelectServices = ({
                     setServiceSelection={setServiceSelection}
                     expanded={expanded}
                     setExpanded={setExpanded}
+                    setSelectedServiceGroupData={setSelectedServiceGroupData}
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
                     selectedServiceGroupData={selectedServiceGroupData}
                     searchParam={searchParam}

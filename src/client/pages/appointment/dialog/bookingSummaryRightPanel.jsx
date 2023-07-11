@@ -17,6 +17,7 @@ import { GRATUITY } from "@config/app-config";
 import { Link } from "react-router-dom";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import { getPriceFormat } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { useState } from "react";
@@ -36,7 +37,8 @@ function BookingSummaryRightPanel({
   serviceSelection,
   isOpenGratuity,
   setIsOpenGratuity,
-  gratuityPercentages
+  gratuityPercentages,
+  services
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -65,7 +67,7 @@ function BookingSummaryRightPanel({
           <Box sx={AppointmentStyles().microdermabrasionBox}>
             {serviceSelection?.length
               ? serviceSelection.map((item, index) => {
-                  if (index < 3) {
+                  if (index < 3 && services?.length && services.find((e) => e.id === item.id)?.trainerPref) {
                     return (
                       <Box
                         sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
@@ -134,13 +136,18 @@ function BookingSummaryRightPanel({
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].SUB_TOTAL}</Typography>
 
-            <Typography>${servicesTotalAmount || 0}</Typography>
+            <Typography>${getPriceFormat(servicesTotalAmount) || 0}</Typography>
           </Box>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
             <Typography sx={AppointmentStyles().recurringEventDetails}> {locales[language].TAX}</Typography>
             <Typography>${tax}</Typography>
           </Box>
-          <Box sx={{ padding: 0 }}>
+          <Box
+            sx={{
+              borderTop: "1px solid rgba(0, 0, 0, 0.12)",
+              paddingTop: "15px"
+            }}
+          >
             <Box
               sx={{
                 display: "flex",
@@ -151,7 +158,7 @@ function BookingSummaryRightPanel({
               <Box sx={{ display: "flex", gap: "12px" }}>
                 {gratuity && (
                   <Typography>
-                    {gratuity === GRATUITY.CASH ? "" : `(${gratuity}%)`} ${gratuityAmount}
+                    {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity) ? "" : `(${gratuity}%)`} ${gratuityAmount}
                   </Typography>
                 )}
 

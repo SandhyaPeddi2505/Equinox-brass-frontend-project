@@ -17,6 +17,7 @@ import CommonStyleConstants from "../../components/CommonStyleConstants";
 import CustomFirstFlag from "./components/customFirstFlag";
 import { DATE_CONFIG } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import Grid from "@mui/material/Grid";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
@@ -35,8 +36,6 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { styled } from "@mui/material/styles";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-
-// import Grid from "@mui/material/Grid";
 
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -102,7 +101,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 20px",
+      padding: "0px 6px 4px 22px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -278,8 +277,6 @@ const CalenderView = () => {
   };
 
   const [selectedEvent, setSelectedEvent] = useState({});
-  const [appointmentCancel, setAppointmentCancel] = useState(false);
-  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
     setIsPopOver(e.target);
@@ -401,12 +398,6 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-      />
-      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}

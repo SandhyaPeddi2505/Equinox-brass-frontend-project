@@ -11,15 +11,19 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
 import Alert from "@mui/material/Alert";
+import moment from "moment";
+import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import _ from "lodash";
 
-import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+import { cancelEvent } from "@redux/slices/universalCalendar.slice";
 
-const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess }) => {
+const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, eventCancelledBy }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
-  const [appointmentDetails, setAppointmentDetails] = useState([]);
+  const [response, setResponse] = useState({});
+  const [reason, setReason] = useState("");
   // handling penalty
-  const targetDate = appointmentDetails?.serviceDetails?.date_and_time; // date props
+  const targetDate = customerData?.serviceDetails?.date_and_time; // date props
 
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
@@ -39,28 +43,23 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
   const isDateCrossed = isWithin24Hours(targetDate);
 
   const onSubmit = (data) => {
-    console.log(data);
-    setAppointmentSuccess(true);
-  };
-
-  useEffect(() => {
-    return () => {
-      dispatch(getEventDetails())
-        .unwrap()
-        .then((resp) => {
-          setAppointmentDetails(resp?.customer);
-        });
+    const isRecurring = data.appointment === "recurring";
+    const requestPaylaod = {
+      eventInstanceId: customerData?.id,
+      clientId: customerData?.customerId,
+      cancelledBy: eventCancelledBy?.username?.toLowerCase(),
+      cancellationReason: reason,
+      isRecurring
     };
-  }, []);
 
-  const requestPaylaod = {
-    eventInstanceId: appointmentDetails?.id,
-    clientId: appointmentDetails?.customerId,
-    cancelledBy: null,
-    cancellationReason: "",
-    isRecurring: false
+    // get form data from data
+    dispatch(cancelEvent(requestPaylaod))
+      .unwrap()
+      .then((resp) => {
+        setResponse(resp);
+        setAppointmentSuccess(true);
+      });
   };
-
   return (
     <>
       <Dialog
@@ -85,13 +84,16 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   {locales[language].CANCEL_APPOINTMENT}
                 </Typography>
                 <Typography sx={DialogStyles().appointmentnameTypography}>
-                  {appointmentDetails?.firstname} {appointmentDetails?.lastname}
+                  {customerData?.clientFirstName} {customerData?.clientLastName}
                 </Typography>
                 <Typography sx={DialogStyles().appointmentClientName}>
-                  {appointmentDetails?.serviceDetails?.date_and_time}
+                  {moment(customerData?.date).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
+                  {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
+                  {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
                 </Typography>
                 <Typography sx={DialogStyles().appointmentDataboxTypography}>
-                  {appointmentDetails?.serviceDetails?.serviceName}
+                  {_.get(customerData, "services[0].name")} {_.get(customerData, "services[0].serviceType")}{" "}
+                  {_.get(customerData, "services[0].addOn[0].name")}
                 </Typography>
               </Box>
               <Divider></Divider>
@@ -108,13 +110,13 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                       <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
                         <FormControlLabel
                           sx={DialogStyles().radioLabel}
-                          value="female"
+                          value="notRecurring"
                           control={<Radio sx={DialogStyles().checkBoxStyle} />}
                           label={locales[language].CANCEL_CURRENT}
                         />
                         <FormControlLabel
                           sx={DialogStyles().radioLabel}
-                          value="male"
+                          value="recurring"
                           control={<Radio sx={DialogStyles().checkBoxStyle} />}
                           label={locales[language].CANCEL_RECURRING}
                         />
@@ -130,6 +132,7 @@ const AppointmentCancelDialog = ({ open, onClose, data, setAppointmentSuccess })
                   id="outlined-basic"
                   label="Comments"
                   variant="outlined"
+                  onChange={(e) => setReason(e.target.value)}
                   placeholder={locales[language].CANCELLATION_REASON}
                 />
                 <Button

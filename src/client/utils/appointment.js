@@ -6,7 +6,7 @@ export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
 };
-//BFS algorithm to find node by his ID
+// BFS algorithm to find node by his ID
 export const bfsSearch = (graph, targetId) => {
   const queue = [...graph];
 
@@ -35,7 +35,7 @@ export const getAllFathers = (id, data, list = []) => {
 };
 // Get IDs of specific node
 export const findServiceElementId = (value, data, list = []) => {
-  for (let item of data) {
+  for (const item of data) {
     const name = item.name.toLowerCase();
     if (name.includes(value.toLowerCase())) {
       list.push(item);
@@ -49,8 +49,8 @@ export const findServiceElementId = (value, data, list = []) => {
 
 export const getTimeSlots = (timeSlots) => {
   const data = [];
-  timeSlots.forEach((x) => {
-    data.push(`${x.start} - ${x.end}`);
+  timeSlots?.forEach((x) => {
+    data.push(`${x.startTime} - ${x.endTime}`);
   });
   return data;
 };
@@ -100,16 +100,16 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
 }
 
 export const getTrainerPrefColors = (genderPreference) => {
-  switch (genderPreference) {
-    case "Male":
+  switch (genderPreference?.toLowerCase()) {
+    case "male":
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
-    case "Female":
+    case "female":
       return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
-    case "Non Binary":
+    case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
-    case "Any":
+    case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
-    case "Request":
+    case "request":
       return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
     default:
       return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
@@ -143,13 +143,15 @@ export function getServicesTotalAmount(services) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      total += item.basePrice;
+      if (services.length && services.find((e) => e.id === item.id)) {
+        total += item.basePrice;
+      }
     });
   }
   return total;
 }
 
-//BFS algorithm to find node by his ID
+// BFS algorithm to find node by his ID
 export const bfsSearchName = (graph, targetName) => {
   const queue = graph ? [...graph] : [];
 
@@ -182,8 +184,8 @@ export function getFullName(firstName, lastName) {
   return `${firstName} ${lastName}`;
 }
 export function getSpecificPractioners(practitionerData, idList) {
-  let filteredData = [];
-  let genders = [];
+  const filteredData = [];
+  const genders = [];
   if (idList?.length) {
     ANY_PRACTITIONER_IDS.forEach((e) => {
       if (idList.filter((item) => item.id == e.id)?.length) {
@@ -201,3 +203,17 @@ export function getSpecificPractioners(practitionerData, idList) {
   }
   return filteredData;
 }
+
+export const getSumOfDuration = (addOns) => {
+  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}m `;
+};
+
+export const getCapitalizedText = (text) => {
+  return text?.replace(text[0], text[0].toUpperCase());
+};
+export const getPriceFormat = (price) => {
+  if (price) {
+    return Number(price).toFixed(2);
+  }
+  return 0;
+};
