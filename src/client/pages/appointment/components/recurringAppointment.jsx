@@ -360,6 +360,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
         if (repeatInterval === "week") {
             return (
+                <>
                 <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
                     {daysCheckBoxesData.map((dayCheckBox, idx) => {
                         return (
@@ -375,8 +376,9 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             </>
                         );
                     })}
-                    {checkboxError && <Box sx={{ color: "red" }}>{locales[language].DAY_REQUIRED}</Box>}
-                </Grid>
+                    </Grid>
+                    <Grid sx={{textAlign: "center"}} >{checkboxError && <Box sx={{ color: "red" }}>{locales[language].DAY_REQUIRED}</Box>}</Grid>
+                </>                
 
             );
         }
