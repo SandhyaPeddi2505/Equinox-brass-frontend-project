@@ -24,7 +24,7 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
-import { getDateISO } from "@utils/date";
+import { getAppointmentDate } from "@utils/date";
 
 const BookingSummaryDialog = ({
   open,
@@ -88,7 +88,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getDateISO(appointmentDate),
+    appointmentDate: getAppointmentDate(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
