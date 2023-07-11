@@ -33,6 +33,13 @@ const AppointmentStyles = () => {
     padding: "10px",
     borderRadius: "12px"
   };
+  const tabsButtonAppointment = {
+    display: "flex",
+    justifyContent: "end",
+    border: "1px solid #EEE",
+    padding: "10px",
+    borderRadius: "12px", backgroundColor: "#fafafa"
+  };
   const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
   const dialogTitle = { fontWeight: "600", fontSize: "16px", color: (theme) => theme.palette.header.groupText };
   const dialogTitleDesc = {
@@ -165,7 +172,10 @@ const AppointmentStyles = () => {
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,
     borderRadius: "8px",
-    boxShadow: "none"
+    boxShadow: "none !important",
+    "&.MuiPaper-root": {
+      boxShadow: "none"
+    }
   };
   const descriptionTitle = {
     fontWeight: "600",
@@ -211,6 +221,12 @@ const AppointmentStyles = () => {
     paddingTop: "6px",
     paddingBottom: "6px",
     border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const addMoreLinkText = {
+    color: "#8C71DF  !important",
+    fontSize: "12px",
+    fontWeight: "500",
+    textDecoration: "underline"
   };
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
@@ -468,14 +484,15 @@ const AppointmentStyles = () => {
     paddingTop: "0",
     paddingBottom: "0",
     [`& .MuiTabs-scrollButtons`]: {
-      color: "#FFF",
+      color: "#fff",
       width: "20px",
       height: "20px",
       marginBottom: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
-    }
+    },
+    ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "#fafafa" }
   };
   const practitionerTabs = {
     flexGrow: 1,
@@ -607,6 +624,7 @@ const AppointmentStyles = () => {
     checkBoxStyle,
     checkBoxLabel,
     yourSelection,
+    addMoreLinkText,
     yourSelectionDesc,
     anyPractitioner,
     serviceBalanceChip,
@@ -683,6 +701,7 @@ const AppointmentStyles = () => {
     radioGroups,
     practitionerTabsBox,
     subTabsButton,
+    tabsButtonAppointment,
     availabiltyTabs,
     activeTabGroup,
     deactiveTabGroup,

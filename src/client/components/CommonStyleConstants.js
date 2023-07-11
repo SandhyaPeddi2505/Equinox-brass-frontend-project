@@ -22,7 +22,7 @@ const CommonStyleConstants = () => {
     marginRight: "30px",
     paddingBottom: "28px",
     position: "fixed",
-    bottom: "36px",
+    bottom: "64px",
     right: "12px",
     backgroundColor: "#fafafa",
     width: "71%"
@@ -56,6 +56,14 @@ const CommonStyleConstants = () => {
   const backButtons = {
     color: (theme) => theme.palette.button.main,
     backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 28px",
+    borderColor: (theme) => theme.palette.button.main,
+    textTransform: "capitalize"
+  };
+  const backButtonsAppointment = {
+    color: (theme) => theme.palette.button.main,
+    backgroundColor: "transparent",
     border: 1,
     padding: "8px 28px",
     borderColor: (theme) => theme.palette.button.main,
@@ -134,6 +142,17 @@ const CommonStyleConstants = () => {
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize"
+  };
+  const onlyMyCalendarButton = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main
   };
   const filterButtonCalendar = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
@@ -225,6 +244,8 @@ const CommonStyleConstants = () => {
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
+    backButtonsAppointment,
+    onlyMyCalendarButton,
     borderBlueButtonsAppointment,
     borderBlueButtonsSmall,
     borderBlueButtons,

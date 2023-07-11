@@ -36,11 +36,11 @@ const SelectDateTime = ({
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
 
-  //selecting only services which are having practitioners
+  // selecting only services which are having practitioners
   useEffect(() => {
-    let serviceGroups = [];
+    const serviceGroups = [];
     serviceSelectionGrouped.forEach((serviceGrp) => {
-      let services = [];
+      const services = [];
       if (serviceGrp.services?.length) {
         serviceGrp.services.forEach((element) => {
           if (element.trainerPref) {
@@ -60,7 +60,7 @@ const SelectDateTime = ({
     }
   }, [serviceSelectionGrouped]);
 
-  //for default selection of tabs while naviagting
+  // for default selection of tabs while naviagting
   useEffect(() => {
     if (servicesWithPractitioners?.length) {
       const serviceGrp = servicesWithPractitioners[0];
@@ -146,7 +146,7 @@ const SelectDateTime = ({
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
 
-        <Grid container spacing={2}>
+        <Grid container spacing={1}>
           <Grid item lg={8}>
             <Divider sx={AppointmentStyles().dividerText}>
               <Chip

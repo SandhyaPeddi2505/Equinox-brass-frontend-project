@@ -12,6 +12,7 @@ import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
 import flatten from "lodash.flatten";
@@ -265,7 +266,7 @@ const CalenderView = () => {
     return (
       <>
         <Box component="div">
-          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
+          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" />}
           {event?.isFirstAppointment ? (
             <Box sx={CalendarStyles().redFlag}>
               <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
@@ -346,8 +347,12 @@ const CalenderView = () => {
   const CustomHeader = (data) => {
     return (
       <>
-        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
-        <Typography sx={{ color: "black" }}>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
+        <Typography sx={{ color: "#84858F", fontSize: "15px", fontFamily: "Poppins", fontWeight: "400" }}>
+          {moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}
+        </Typography>
+        <Typography sx={{ color: "#232429", fontSize: "12px", fontFamily: "Poppins", fontWeight: "400" }}>
+          {moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}
+        </Typography>
       </>
     );
   };
@@ -508,10 +513,10 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              sx={CommonStyleConstants().filterButton}
+              sx={CommonStyleConstants().onlyMyCalendarButton}
               onClick={showOnlyMyCalendar}
             >
-              {locales[language].ONLY_MY_CALENDAR}
+              {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
             </Button>
           )}
           <Box sx={CalendarStyles().filterContainer}>
@@ -662,7 +667,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -707,7 +712,7 @@ const CalenderView = () => {
                 header: CustomHeader
               }
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover

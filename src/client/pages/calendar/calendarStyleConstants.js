@@ -157,7 +157,6 @@ const CalendarStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const updateYesButton = {
-
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     padding: "8px 28px",
@@ -184,9 +183,9 @@ const CalendarStyles = () => {
     marginTop: "8px"
   };
   const shuffelIcon = {
-    position: "absolute",
-    right: "10px",
-    bottom: "10px"
+    // position: "absolute",
+    // right: "10px",
+    // bottom: "10px"
   };
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
@@ -285,7 +284,7 @@ const CalendarStyles = () => {
     fontSize: "18px",
     color: "#39383B",
     display: "flex",
-    width: "200px"
+    width: "216px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };

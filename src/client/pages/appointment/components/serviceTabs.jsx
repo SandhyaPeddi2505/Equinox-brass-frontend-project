@@ -54,10 +54,10 @@ function ServiceGroupTabs({
                   sx={
                     selectedGroupId === serviceGrp.serviceGroupId
                       ? ServiceStyles().activeServiceGroup
-                      : ServiceStyles().deactiveServiceGroup
+                      : ServiceStyles().deactiveServiceGroupAppointment
                   }
                   icon={
-                    <Box sx={AppointmentStyles().tabsButton}>
+                    <Box sx={AppointmentStyles().tabsButtonAppointment}>
                       {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
                       <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
                         {serviceGrp.serviceGroupName}

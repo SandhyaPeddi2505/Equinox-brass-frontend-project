@@ -222,7 +222,7 @@ const SelectServices = ({
         <img src={ServicePackagesIcon} />
       </Button>
       {!isShowServicePackages ? (
-        <Grid container sx={{ marginTop: "40px" }}>
+        <Grid container sx={{ marginTop: "40px", height: "285px", overflowY: "scroll" }}>
           <>
             {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
               <>
@@ -256,7 +256,7 @@ const SelectServices = ({
           </>
         </Grid>
       ) : (
-        <Grid container sx={{ margin: "40px 0" }}>
+        <Grid container sx={{ margin: "40px 0", height: "400px", overflowY: "scroll" }}>
           {servicePackagesData && (
             <ServicePackages
               isServiceAvailable={isServiceAvailable}
