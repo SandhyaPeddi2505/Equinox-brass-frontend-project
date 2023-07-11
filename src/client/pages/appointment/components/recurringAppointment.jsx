@@ -397,7 +397,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
 
                             <Input
-                                type="number"
+                                type="tel"
                                 value={onDayInput}
                                 onChange={handelOnDayInputChange}
                                 placeholder={constants.DAY}
@@ -452,7 +452,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                 </Select>
                             </FormControl>
                             <Input
-                                type="number"
+                                type="tel"
                                 value={onDayInput}
                                 onChange={handelOnDayInputChange}
                                 placeholder={constants.DAY}
@@ -593,7 +593,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 <Grid item lg={10}>
                     <Box sx={{ paddingLeft: "22px", marginTop: "15px" }}>
                         <Input
-                            type="number"
+                            type="tel"
                             value={customInterval}
                             onChange={handleCustomIntervalChange}
                             placeholder="Custom Interval"
