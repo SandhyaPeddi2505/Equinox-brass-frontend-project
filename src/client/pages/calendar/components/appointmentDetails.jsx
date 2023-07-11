@@ -100,8 +100,6 @@ const AppointmentDetails = (props) => {
       });
   };
 
-  const eventCancelledBy = getCachedUser();
-
   return !isLoading ? (
     <>
       <AppointmentCancelDialog
@@ -109,7 +107,6 @@ const AppointmentDetails = (props) => {
         onClose={() => setAppointmentCancel(false)}
         setAppointmentSuccess={setAppointmentSuccess}
         customerData={selectedEvent}
-        eventCancelledBy={eventCancelledBy}
       />
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>

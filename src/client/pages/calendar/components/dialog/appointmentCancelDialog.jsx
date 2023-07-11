@@ -14,10 +14,11 @@ import Alert from "@mui/material/Alert";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
 import _ from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
 
-const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, eventCancelledBy }) => {
+const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const [response, setResponse] = useState({});
@@ -27,6 +28,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
 
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
+  const eventCancelledBy = getCachedUser();
 
   const isWithin24Hours = (dateString) => {
     const currentDate = new Date();
