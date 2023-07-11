@@ -1,24 +1,26 @@
-import React, { useEffect, useState, lazy } from "react";
+import "./index.scss";
+
+import React, { lazy, useEffect, useState } from "react";
+import { getServicesData, setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
-import { getServiceDetailsById } from "@redux/slices/serviceDetails";
+
+import AddNewServiceDialog from "./dialog/addNewService";
+import Backdrop from "@components/loader";
+import { Box } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import Grid from "@mui/material/Grid";
 import { REDUX_KEYS } from "@config/app-config";
 import ServiceGroup from "./main/serviceGroup";
-import ServicesList from "./main/ServicesList";
 import ServiceMeta from "./main/ServiceMeta";
-import AddNewServiceDialog from "./dialog/addNewService";
-import serviceManagerStyle from "./ServicesStyleConstants";
-import { Box } from "@mui/material";
-import Grid from "@mui/material/Grid";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import { setServicesData, getServicesData } from "@redux/slices/services.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-import "./index.scss";
+import ServicesList from "./main/ServicesList";
+import { find as _find } from "lodash";
 import { emitter } from "@utils/emitter";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { find as _find } from "lodash";
-import Backdrop from "@components/loader";
+import { getServiceDetailsById } from "@redux/slices/serviceDetails";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+import { locales } from "@translations";
+import serviceManagerStyle from "./ServicesStyleConstants";
+import { showSnackBar } from "@redux/slices/global";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 

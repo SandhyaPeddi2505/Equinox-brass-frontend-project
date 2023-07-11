@@ -1,16 +1,17 @@
-import { Box, Chip, IconButton, Paper, Tab, Typography, Switch } from "@mui/material";
+import { Box, Chip, IconButton, Paper, Switch, Tab, Typography } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-import FormGroup from "@mui/material/FormGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
+
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import DoneIcon from "@mui/icons-material/Done";
 import EditAction from "@assets/images/svg/editAction.svg";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
 import GroupwiseCheckBoxes from "@pages/services/common/groupwiseCheckbox";
 import ServiceProfile from "./ServiceProfile";
 import ServiceStyles from "../ServicesStyleConstants";
@@ -19,9 +20,10 @@ import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
 import Table from "@pages/services/table";
 import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { getCachedUser } from "@config/msal-auth";
+
 const ServiceMeta = ({
   selectedService,
   serviceGroupData,
@@ -261,9 +263,16 @@ const ServiceMeta = ({
           {serviceDetails?.eventServiceType && selectedService?.serviceId ? (
             <>
               <Box sx={ServiceStyles().listItemParentBox}>
-                <Typography sx={{ fontWeight: "bold" }}>
+                <Typography
+                  sx={{
+                    fontWeight: "600",
+                    fontSize: "14px",
+                    color: (theme) => theme.palette.info.darkBlue,
+                    opacity: "80"
+                  }}
+                >
                   {serviceDetails?.name}
-                  <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1 }} />
+                  <Chip label={serviceDetails?.eventServiceType} sx={{ ml: 1, height: "26px", paddingTop: "1px" }} />
                 </Typography>
                 <Box display="flex" justifyContent="flex-end">
                   {!editModeOn && (
@@ -349,7 +358,16 @@ const ServiceMeta = ({
                 </Box>
               </Box>
               <Box sx={ServiceStyles().listItemParentBox}>
-                <Typography sx={{ fontSize: "12px" }}>{serviceDetails?.description}</Typography>
+                <Typography
+                  sx={{
+                    fontSize: "13px",
+                    fontWeight: "400",
+                    color: (theme) => theme.palette.info.greyText,
+                    opacity: "40"
+                  }}
+                >
+                  {serviceDetails?.description}
+                </Typography>
               </Box>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1", px: 1 }}>
                 <TabContext value={activeTab}>

@@ -277,7 +277,7 @@
   "ASSIGN_ROLES": "Attribuer des rôles",
   "SELECT_LOCATION": "Sélectionnez l'emplacement",
   "LOCATION_NAME": "Nom de la localisation",
-  "SEARCH_USERS": "Rechercher Nom, e-mail, etc.",
+  "SEARCH_USERS": "Rechercher l'ID, le nom, l'adresse e-mail d'un employé, etc.",
   "LOADING_DATA": "chargement des données",
   "SERVICES_NOT_FOUND": "Aucune donnée de service disponible.",
   "OKAY": "d'accord",
@@ -369,4 +369,3 @@
   "RECURRING_EVENT_DETAILS":"Détails de l'événement récurrent",
   "OCCURS_EVERY":"Se produit tous les"
 }
- 

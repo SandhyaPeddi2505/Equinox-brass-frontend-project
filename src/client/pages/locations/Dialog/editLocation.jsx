@@ -1,34 +1,35 @@
-import React, { useEffect, useState } from "react";
 import {
-  Button,
   Box,
+  Button,
+  CircularProgress,
   Dialog,
-  IconButton,
   DialogActions,
   DialogContent,
+  Divider,
   FormControl,
   Grid,
+  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
-  Typography,
-  Divider,
-  CircularProgress
+  Typography
 } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
-import CloseIcon from "@mui/icons-material/Close";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
-import { showSnackBar } from "@redux/slices/global";
+import React, { useEffect, useState } from "react";
 import { locationsList, updateLocation } from "@redux/slices/locations.slice";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import { styleData } from "../locationsStyles";
-import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../locationsStyles";
 
 const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) => {
   // LOCALIZATION
@@ -186,10 +187,12 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
-              <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -361,7 +364,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                   </Grid>
                 </Grid>
               </DialogContent>
-              <DialogActions sx={(styleData.actionButtonGroup, { marginRight: "20px" })}>
+              <DialogActions sx={styleData.actionButtonGroup}>
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>

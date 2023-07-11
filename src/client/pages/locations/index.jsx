@@ -1,15 +1,16 @@
-import React, { useEffect, lazy, useState } from "react";
+import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import { Box, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import React, { lazy, useEffect, useState } from "react";
+import { deleteLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-import { emitter } from "@utils/emitter";
-import { styleData } from "./locationsStyles";
 import Backdrop from "@components/loader";
+import InputAdornment from "@mui/material/InputAdornment";
+import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "./locationsStyles";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -217,9 +218,10 @@ const Locations = () => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <AttachMoneyIcon />
+                <AttachMoneyIcon style={{ fontSize: "18px" }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
       </Box>

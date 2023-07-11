@@ -86,7 +86,7 @@ const UserStyles = () => {
   const userDialogPaper = {
     padding: "24px",
     paddingBottom: "0px",
-
+    height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
     backgroundColor,
@@ -134,7 +134,8 @@ const UserStyles = () => {
 
   const closeButton = {
     color: (theme) => theme.palette.secondary.main,
-    ml: 30,
+    left: "18px",
+    bottom: "27px",
 
     "&:hover": { backgroundColor }
   };
@@ -193,7 +194,9 @@ const UserStyles = () => {
 
   const inActiveUsersButton = {
     backgroundColor: (theme) => theme.palette.button.active,
-    color: (theme) => theme.palette.dark.main,
+    color: (theme) => theme.palette.background.filterColor,
+    fontWeight: "600",
+    fontSize: "12px",
     height: "80%",
     "&:hover": { bgcolor: (theme) => theme.palette.button.active, cursor: "pointer" },
     padding: "8px 28px",
@@ -230,7 +233,16 @@ const UserStyles = () => {
     paddingTop: "0px",
     paddingBottom: "0px"
   };
-  const locationListPaper = { maxHeight: "100vh", overflowY: "auto", backgroundColor, borderRadius: "8px" };
+  const locationListPaper = {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    backgroundColor,
+    borderRadius: "8px"
+  };
   const checkBoxStyleLocation = {
     color: "#D0D1D6",
     paddingTop: "0px !important",
