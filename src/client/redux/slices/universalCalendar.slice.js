@@ -11,7 +11,8 @@ const initialState = {
   eventDetails: { loading: false, data: [], error: "" },
   updateMarkAsPaid: { loading: false, data: [], error: "" },
   updateCheckIn: { loading: false, data: [], error: "" },
-  availableSlots: { loading: false, data: [], error: "" }
+  availableSlots: { loading: false, data: [], error: "" },
+  weeklyEvents: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -186,6 +187,24 @@ export const universalCalendarSlice = createSlice({
       state.eventDetails.error = ""; // action.error.message;
       state.eventDetails.data = [];
     });
+    builder.addCase(getWeeklyEventsList.fulfilled, (state, action) => {
+      state.weeklyEvents.loading = false;
+      state.weeklyEvents.success = "success";
+      state.weeklyEvents.data = [action.payload];
+      state.weeklyEvents.error = "";
+    });
+    builder.addCase(getWeeklyEventsList.rejected, (state, action) => {
+      state.weeklyEvents.loading = false;
+      state.weeklyEvents.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.weeklyEvents.error = ""; // action.error.message;
+      state.weeklyEvents.data = [];
+    });
+    builder.addCase(getWeeklyEventsList.pending, (state) => {
+      state.weeklyEvents.loading = true;
+      state.weeklyEvents.error = "";
+      state.weeklyEvents.success = "";
+      state.weeklyEvents.data = [];
+    });
   }
 });
 
@@ -202,7 +221,7 @@ export const getEventList = createAsyncThunk("getEventList", (data) => {
 });
 
 export const getEventDetails = createAsyncThunk("getEventDetails", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getEventDetails(data), method: "GET" }).then((response) => response)
+  return apiCall({ url: UNIVERSAL_CALENDAR.getEventDetails(data), method: "GET" }).then((response) => response);
 });
 
 export const cancelEvent = createAsyncThunk("cancelEvent", (payload) => {
@@ -221,6 +240,14 @@ export const updateMarkAsPaid = createAsyncThunk("updateMarkAsPaid", (data) => {
 export const updateCheckIn = createAsyncThunk("updateCheckIn", (body) => {
   const data = body?.body;
   return apiCall({ url: UNIVERSAL_CALENDAR.updateCheckIn(body?.params), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
+export const getWeeklyEventsList = createAsyncThunk("getWeeklyEventsList", (data) => {
+  return apiCall({
+    url: UNIVERSAL_CALENDAR.weekAppointments(data.startDate, data.endDate, data.employeeId),
+    method: "GET"
+  }).then((response) => {
     return response;
   });
 });
