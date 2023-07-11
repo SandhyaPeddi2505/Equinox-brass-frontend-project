@@ -223,7 +223,7 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
   },
   updateCheckIn: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   }
 };
 export const PERMISSIONS = {

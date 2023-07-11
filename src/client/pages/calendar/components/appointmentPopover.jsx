@@ -41,7 +41,6 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       dispatch(getAvailableSlots(selectedEvent?.resourceId))
         .unwrap()
         .then((resp) => {
-          console.log(resp[0].availableSlots);
           setAvailableSlots(resp[0].availableSlots);
         })
         .catch((err) => {
