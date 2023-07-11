@@ -45,3 +45,8 @@ export const isDateInRange = (date, startDate, endDate) => {
 export const getDateISO = (date) => {
   return new Date(date).toISOString();
 };
+
+export const getAppointmentDate = (date, format) => {
+  const dateFormat = format || "YYYY-MM-DD";
+  return moment(new Date(date)).format(dateFormat);
+};
