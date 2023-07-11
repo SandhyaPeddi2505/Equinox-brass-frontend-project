@@ -46,8 +46,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [repeatInterval, setRepeatInterval] = useState("week");
     const [customInterval, setCustomInterval] = useState(1);
     const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
-    const [endDate, setEndDate] = useState();
     const [startDate, setStartDate] = useState(new Date(selectedDate));
+    const [endDate, setEndDate] = useState(new Date());
     const [radioValue, setRadioValue] = useState("OnDay");
     const [dayChange, SetDayChange] = useState(1);
     const [weekChange, SetWeekChange] = useState(1);
@@ -605,8 +605,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                     ))}
                             </Select>
                         </FormControl>
-                        <Box sx={{ color: "red" }}>{customIntervalError ? locales[language].required : ""}</Box>
-                        <Box sx={{ color: "red" }}>{monthIntervalError ? locales[language].betweenOneToSix : ""}</Box>
+                        <Box sx={{ color: "red" }}>{customIntervalError ? locales[language].REQUIRED : ""}</Box>
+                        <Box sx={{ color: "red" }}>{monthIntervalError ? locales[language].BETWEENONETOSIX : ""}</Box>
                     </Box>
                 </Grid>
                 <Grid item lg={12}>
@@ -629,7 +629,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                 />
                             </LocalizationProvider>
                         </Box>
-                        {endDateError && <Box sx={{ color: "red" }}>{locales[language].endRequired}</Box>}
+                        {endDateError && <Box sx={{ color: "red" }}>{locales[language].ENDREQUIRED}</Box>}
                     </Box>
                 </Grid>
                 <Grid item lg={2}></Grid>

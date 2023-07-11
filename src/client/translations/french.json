@@ -392,7 +392,7 @@
   "NO_ADDONS_FOUND": "Aucun add-ons trouvés",
   "FOR": "pour",
   "NO_PRACTITIONER":"Aucun praticien disponible pour le service sélectionné",
-  "endRequired":"La date de fin est requise",
-  "required":"Ce champ est obligatoire",
-  "betweenOneToSix":"please enter in between 1-6"
+  "ENDREQUIRED":"La date de fin est requise",
+  "REQUIRED":"Ce champ est obligatoire",
+  "BETWEENONETOSIX":"please enter in between 1-6"
 }

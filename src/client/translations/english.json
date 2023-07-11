@@ -412,9 +412,9 @@
   "NAVIGATIONS_NOT_FOUND": "Navigations are not available",
   "SELECT_ADD_ONS": "Select Add-Ons",
   "OPTIONAL": "(optional)",
-  "endRequired":"End date is required",
-  "required":"This field is required",
-  "betweenOneToSix":"please enter in between 1-6",
+  "ENDREQUIRED":"End date is required",
+  "REQUIRED":"This field is required",
+  "BETWEENONETOSIX":"please enter in between 1-6",
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
   "FOR": "for",
   "NO_PRACTITIONER":"No practitioner available for selected service"
