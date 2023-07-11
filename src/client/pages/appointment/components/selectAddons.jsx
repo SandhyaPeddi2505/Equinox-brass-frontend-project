@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
 
-function SelectAddons({ selectedServicesList, serviceAddOns, setServiceAddOns }) {
+function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange }) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -48,14 +48,6 @@ function SelectAddons({ selectedServicesList, serviceAddOns, setServiceAddOns })
 
   const handleSearch = (value) => {
     setSearchParam(value.toLowerCase());
-  };
-
-  const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
-    } else {
-      setServiceAddOns((prev) => [...prev].concat(addon));
-    }
   };
   const hasAddOns = (addOnsData) => {
     let hasAddOnsForSelectedServices = false;
