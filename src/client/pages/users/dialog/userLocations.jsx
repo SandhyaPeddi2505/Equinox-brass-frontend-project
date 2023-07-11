@@ -73,16 +73,6 @@ const UserLocations = ({ control, setValue, locations, userInfo, setLoading, onC
   useEffect(() => {}, [selectedData?.length]);
 
   useEffect(() => {
-    if (!rolesStore?.data?.length) {
-      dispatch(getRoles())
-        .unwrap()
-        .then((resp) => {
-          setRoles(resp);
-        });
-    }
-  }, []);
-
-  useEffect(() => {
     if (!locationStore?.setData?.data?.length) {
       dispatch(getRolesLocation())
         .unwrap()
