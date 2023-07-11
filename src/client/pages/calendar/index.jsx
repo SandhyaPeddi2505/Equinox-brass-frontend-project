@@ -27,7 +27,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import CustomFirstFlag from "./components/customFirstFlag";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
@@ -59,38 +59,73 @@ const CalenderView = () => {
     return moment(initialState).startOf("week").format();
   });
   useEffect(() => {
-    setIsLoading(true);
-    const tempEvents = [];
-    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-    dispatch(getResourcesList(params))
-      .unwrap()
-      .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
+    if (calendarView === "day") {
+      setIsLoading(true);
+      const tempEvents = [];
+      const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      dispatch(getResourcesList(params))
+        .unwrap()
+        .then((resp) => {
+          setResourceMap(resp);
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setMyEvents(flatten(tempEvents));
+          const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
+            if (eve.resourceId === Number(currentUserId)) return eve;
+          });
+          setOnlyMyAppointments(onlyMyAppointments);
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
         });
-        setMyEvents(flatten(tempEvents));
-        const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-          if (eve.resourceId === Number(currentUserId)) return eve;
+    }
+  }, [defaultDate, calendarView]);
+
+  useEffect(() => {
+    if (calendarView === "week") {
+      setIsLoading(true);
+      const data = {};
+      data.endDate = moment(weekStartDate).endOf("week").format("YYYY-MM-DD");
+      data.startDate = moment(weekStartDate).format("YYYY-MM-DD");
+      data.employeeId = navigations?.data?.employeeId;
+      const tempEvents = [];
+      dispatch(getWeeklyEventsList(data))
+        .then((resp) => {
+          resp?.payload?.forEach((resource) => tempEvents.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setOnlyMyAppointments(flatten(tempEvents));
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
         });
-        setOnlyMyAppointments(onlyMyAppointments);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-  }, [defaultDate]);
+    }
+  }, [weekStartDate, calendarView]);
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
@@ -348,8 +383,8 @@ const CalenderView = () => {
   })(({ theme, dayIsBetween, isFirstDay, isLastDay }) => ({
     ...(dayIsBetween && {
       borderRadius: 0,
-      backgroundColor: theme.palette.primary.main,
-      color: theme.palette.common.white,
+      backgroundColor: theme.palette.common.white,
+      color: theme.palette.common.black,
       "&:hover, &:focus": {
         backgroundColor: theme.palette.primary.dark
       }
@@ -391,7 +426,6 @@ const CalenderView = () => {
     const date = new Date(val);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
-    // setShowDatePicker(!showDatePicker);
     setDateAnchorEl(null);
   };
   return !isLoading ? (
