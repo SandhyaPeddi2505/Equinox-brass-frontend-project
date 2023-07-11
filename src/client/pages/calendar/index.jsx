@@ -98,8 +98,8 @@ const CalenderView = () => {
     if (calendarView === "week") {
       setIsLoading(true);
       const data = {};
-      data.endDate = moment(weekStartDate).endOf("week").format("YYYY-MM-DD");
-      data.startDate = moment(weekStartDate).format("YYYY-MM-DD");
+      data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.employeeId = navigations?.data?.employeeId;
       const tempEvents = [];
       dispatch(getWeeklyEventsList(data))
