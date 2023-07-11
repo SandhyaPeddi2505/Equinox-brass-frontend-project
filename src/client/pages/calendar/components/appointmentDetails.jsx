@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider, Button } from "@mui/material";
+import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Button } from "@mui/material";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import { useLocation } from "react-router-dom";
 import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
-import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import CalendarStyles from "../calendarStyleConstants";
 import ServiceDetails from "../components/tabs/serviceDetails";
@@ -19,7 +18,7 @@ import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDia
 import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
 import ProfileDetails from "./tabs/profileDetails";
 import PaymentDetails from "./paymentDetails";
-import { getCapitalizedText } from "@utils/appointment"
+import { getCapitalizedText } from "@utils/appointment";
 import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
 import { getCachedUser } from "@config/msal-auth";
 import Backdrop from "@components/loader";
@@ -62,7 +61,6 @@ const AppointmentDetails = (props) => {
         });
     };
   }, [isCheckIn]);
- 
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -99,7 +97,7 @@ const AppointmentDetails = (props) => {
           })
         );
       });
-  }
+  };
 
   return !isLoading ? (
     <>
