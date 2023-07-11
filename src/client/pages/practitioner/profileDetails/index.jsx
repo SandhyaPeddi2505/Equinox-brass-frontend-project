@@ -355,13 +355,7 @@ const PractitionerEdit = () => {
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity
-                      sx={{ padding: "0" }}
-                      locationId={selectedLocation}
-                      employeeId={employeeId}
-                      isLoading={isLoading}
-                      setIsLoading={setIsLoading}
-                    />
+                    <StandardAvaliablity sx={{ padding: "0" }} locationId={selectedLocation} employeeId={employeeId} />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}
