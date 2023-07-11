@@ -24,7 +24,7 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
-import { getDateISO } from "@utils/date";
+import { getAppointmentDate } from "@utils/date";
 
 const BookingSummaryDialog = ({
   open,
@@ -34,12 +34,15 @@ const BookingSummaryDialog = ({
   handleRemoveService,
   serviceSelection,
   setSuccessData,
-  handleAppointmentSuccess
+  handleAppointmentSuccess,
+  handleAddOnChange
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
+  const createdBy = getCachedUser()?.username;
+  const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
@@ -48,17 +51,28 @@ const BookingSummaryDialog = ({
   const [gratuity, setGratuity] = useState(15);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
-  const gratuityPercentages = [15, 18, 20];
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
-  const createdBy = getCachedUser()?.username;
+  const [customGratuityValue, setCustomGratuityValue] = useState("");
+  const [customGratuityType, setCustomGratuityType] = useState("");
 
   useEffect(() => {
-    if (gratuity && gratuity !== GRATUITY.CASH) {
-      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuity) / 100)));
-    } else {
+    if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
+      if (GRATUITY.CASH === gratuity) {
+        setGratuityAmount(0);
+      } else {
+        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuity) / 100)));
+      }
+      setCustomGratuityType("");
+      setCustomGratuityValue("");
+    } else if (gratuity === GRATUITY.CUSTOM) {
       setGratuityAmount(0);
+      if (customGratuityValue && customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
+        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(customGratuityValue) / 100)));
+      } else if (customGratuityValue) {
+        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+      }
     }
-  }, [gratuity]);
+  }, [gratuity, customGratuityType, customGratuityValue]);
 
   useEffect(() => {
     if (taxByAllServices) {
@@ -74,7 +88,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getDateISO(appointmentDate),
+    appointmentDate: getAppointmentDate(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -186,6 +200,10 @@ const BookingSummaryDialog = ({
                       setIsOpenGratuity={setIsOpenGratuity}
                       gratuityPercentages={gratuityPercentages}
                       services={services}
+                      setCustomGratuityValue={setCustomGratuityValue}
+                      setCustomGratuityType={setCustomGratuityType}
+                      customGratuityValue={customGratuityValue}
+                      handleAddOnChange={handleAddOnChange}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
@@ -212,6 +230,7 @@ const BookingSummaryDialog = ({
                 <Box sx={{ textAlign: "end", marginTop: "12px" }}>
                   <Button
                     sx={AppointmentStyles().summaryBackButton}
+                    disabled={isLoading}
                     onClick={() => {
                       onClose();
                     }}
@@ -220,7 +239,7 @@ const BookingSummaryDialog = ({
                     {locales[language].BACK}
                   </Button>
                   {serviceSelection?.length > 0 && (
-                    <Button sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                    <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                       {" "}
                       {locales[language].CREATE_APPOINTMENT}
                       {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
