@@ -185,9 +185,6 @@ function BookingSummaryRightPanel({
                   );
                 })}
 
-                {/* <Box sx={AppointmentStyles().gratuityCustomBox}>
-                  <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].CUSTOM}</Typography>
-                </Box> */}
                 <TextField
                   value={customValue}
                   onChange={(e) => setCustomValue(e.target.value)}
