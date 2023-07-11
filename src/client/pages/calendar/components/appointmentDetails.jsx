@@ -1,28 +1,30 @@
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
+import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Chip, Paper, Tab, Typography, Tabs, Grid, Divider, Button } from "@mui/material";
-import TabContext from "@mui/lab/TabContext";
-import { locales } from "@translations";
-import TabPanel from "@mui/lab/TabPanel";
+
+import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
+import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
+import Backdrop from "@components/loader";
+import CalendarStyles from "../calendarStyleConstants";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
-import { useLocation } from "react-router-dom";
-import { MEMBERSHIP_TYPE, ADD_CLIENT_TYPE_VALIDATION } from "@config/app-config";
+import Notes from "./tabs/notes";
+import PaymentDetails from "./paymentDetails";
+import ProfileDetails from "./tabs/profileDetails";
+import ServiceDetails from "../components/tabs/serviceDetails";
+import TabContext from "@mui/lab/TabContext";
+import TabPanel from "@mui/lab/TabPanel";
 import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
-import CalendarStyles from "../calendarStyleConstants";
-import ServiceDetails from "../components/tabs/serviceDetails";
-import Notes from "./tabs/notes";
-import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
-import { getEventDetails } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
-import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
-import ProfileDetails from "./tabs/profileDetails";
-import PaymentDetails from "./paymentDetails";
-import { getCapitalizedText } from "@utils/appointment";
-import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
 import { getCachedUser } from "@config/msal-auth";
-import Backdrop from "@components/loader";
+import { getCapitalizedText } from "@utils/appointment";
+import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
+import { useLocation } from "react-router-dom";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -120,7 +122,7 @@ const AppointmentDetails = (props) => {
                 <Box sx={CalendarStyles().userHeaderBoxContent}>
                   <img src={dialogUserImg} alt="logo-icon" style={CalendarStyles().profileImageStyle} />
                   <Typography sx={CalendarStyles().profileTypography}>
-                    {`${getCapitalizedText(customerData?.firstname)}  
+                    {`${getCapitalizedText(customerData?.firstname)}
                      ${getCapitalizedText(customerData?.lastname)}`}
                     <br />
                     <Box sx={CalendarStyles().customerIdContainer}>
@@ -142,7 +144,7 @@ const AppointmentDetails = (props) => {
                   </Typography>
                 ) : (
                   <Typography sx={CalendarStyles().checkedInText} onClick={handleCheckIn}>
-                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    <img src={CheckedInIcon} />
                     {locales[language].CHECKED_IN}
                   </Typography>
                 )}

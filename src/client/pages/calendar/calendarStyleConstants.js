@@ -669,9 +669,9 @@ const CalendarStyles = () => {
   const checkedInText = {
     fontWeight: "500",
     fontSize: "14px",
-    color: "lightgreen",
     marginTop: "24px",
-    cursor: "pointer"
+    cursor: "pointer",
+    color: (theme) => theme.palette.success.accentGreen
   };
   const checkInIcon = {
     marginRight: "4px"
