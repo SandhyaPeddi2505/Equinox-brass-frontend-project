@@ -32,8 +32,6 @@ import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
 import Backdrop from "@components/loader";
-import AppointmentSuccessDialog from "./components/dialog/appointmentSuccessDialog";
-import AppointmentCancelDialog from "./components/dialog/appointmentCancelDialog";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -273,8 +271,6 @@ const CalenderView = () => {
   };
 
   const [selectedEvent, setSelectedEvent] = useState({});
-  const [appointmentCancel, setAppointmentCancel] = useState(false);
-  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
     setIsPopOver(e.target);
@@ -396,12 +392,6 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      <AppointmentCancelDialog
-        open={appointmentCancel}
-        onClose={() => setAppointmentCancel(false)}
-        setAppointmentSuccess={setAppointmentSuccess}
-      />
-      <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}

@@ -414,5 +414,6 @@
   "SELECT_ADD_ONS": "Select Add-Ons",
   "OPTIONAL": "(optional)",
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
-  "FOR": "for"
+  "FOR": "for",
+  "NO_PRACTITIONER":"No practitioner available for selected service"
 }
