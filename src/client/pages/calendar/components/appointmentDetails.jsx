@@ -19,7 +19,7 @@ import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDia
 import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
 import ProfileDetails from "./tabs/profileDetails";
 import PaymentDetails from "./paymentDetails";
-import { getCapitalizedText } from "@utils/appointment"
+import { getCapitalizedText } from "@utils/appointment";
 import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
 import { getCachedUser } from "@config/msal-auth";
 import Backdrop from "@components/loader";
@@ -62,7 +62,6 @@ const AppointmentDetails = (props) => {
         });
     };
   }, [isCheckIn]);
- 
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);
@@ -99,7 +98,9 @@ const AppointmentDetails = (props) => {
           })
         );
       });
-  }
+  };
+
+  const eventCancelledBy = getCachedUser();
 
   return !isLoading ? (
     <>
@@ -108,6 +109,7 @@ const AppointmentDetails = (props) => {
         onClose={() => setAppointmentCancel(false)}
         setAppointmentSuccess={setAppointmentSuccess}
         customerData={selectedEvent}
+        eventCancelledBy={eventCancelledBy}
       />
       <AppointmentSuccessDialog open={appointmentSuccess} onClose={() => setAppointmentSuccess(false)} />
       <Grid container spacing={4}>

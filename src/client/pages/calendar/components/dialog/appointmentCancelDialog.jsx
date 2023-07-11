@@ -17,11 +17,11 @@ import _ from "lodash";
 
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
 
-const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess }) => {
+const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess, eventCancelledBy }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const dispatch = useDispatch();
   const [response, setResponse] = useState({});
-  const [comment, setComment] = useState("");
+  const [reason, setReason] = useState("");
   // handling penalty
   const targetDate = customerData?.serviceDetails?.date_and_time; // date props
 
@@ -47,8 +47,8 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     const requestPaylaod = {
       eventInstanceId: customerData?.id,
       clientId: customerData?.customerId,
-      cancelledBy: "",
-      cancellationReason: comment,
+      cancelledBy: eventCancelledBy?.username?.toLowerCase(),
+      cancellationReason: reason,
       isRecurring
     };
 
@@ -132,7 +132,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                   id="outlined-basic"
                   label="Comments"
                   variant="outlined"
-                  onChange={(e) => setComment(e.target.value)}
+                  onChange={(e) => setReason(e.target.value)}
                   placeholder={locales[language].CANCELLATION_REASON}
                 />
                 <Button
