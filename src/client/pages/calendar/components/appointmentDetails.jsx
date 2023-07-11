@@ -140,7 +140,7 @@ const AppointmentDetails = (props) => {
                     {locales[language].CHECK_IN}
                   </Typography>
                 ) : (
-                  <Typography sx={CalendarStyles().checkedInText} onClick={handleCheckIn}>
+                  <Typography sx={CalendarStyles().checkedInText}>
                     <img src={CheckedInIcon} />
                     {locales[language].CHECKED_IN}
                   </Typography>

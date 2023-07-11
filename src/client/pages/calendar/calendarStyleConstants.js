@@ -226,10 +226,11 @@ const CalendarStyles = () => {
     height: "24px",
     width: "auto",
     textTransform: "capitalize",
-    borderRadius: "5px",
-    border: "1px solid ligthgreen",
+    borderRadius: "10px",
+    border: "1px solid green",
     "&:hover": {
-      cursor: "pointer"
+      cursor: "pointer",
+      backgroundColor: "white"
     }
   };
   const warningIcon = {
@@ -715,7 +716,6 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     marginTop: "24px",
-    cursor: "pointer",
     color: (theme) => theme.palette.success.accentGreen
   };
   const checkInIcon = {
