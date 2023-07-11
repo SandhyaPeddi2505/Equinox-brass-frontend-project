@@ -393,6 +393,13 @@
   "FOR": "pour",
   "NO_PRACTITIONER":"Aucun praticien disponible pour le service sélectionné",
   "ENDREQUIRED":"La date de fin est requise",
+  "STARTREQUIRED":" La date de début est requise",
   "REQUIRED":"Ce champ est obligatoire",
-  "BETWEENONETOSIX":"please enter in between 1-6"
+  "BETWEENONETOSIX":"please enter in between 1-6",
+  "SET_RECURRING":"Définissez cet événement sur Récurrent",
+  "DAY_REQUIRED":"jour est requis",
+  "REPEAT":"Répéter", 
+  "REPEAT_EVERY":"Répéter chaque",
+  "CHECK_AVAILABILITY":"Voir les disponibilités"
+
 }

@@ -54,8 +54,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [disableOnDay, setDisableOnDay] = useState(false);
     const [disableOnThe, setDisableOnThe] = useState(true);
     const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
-    const formattedStartDate = moment(startDate).format("MM/DD/YYYY");
-    const formattedEndDate = endDate ? moment(endDate).format("MM/DD/YYYY") : "";
+    const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.DATE_FORMAT} `)
+    const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.DATE_FORMAT} `) : "";
     const [customIntervalError, setCustomIntervalError] = useState(false);
     const [dayInputError, setDayInputError] = useState(false);
     const [monthIntervalError, setMonthIntervalError] = useState(false);
@@ -172,7 +172,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
     const handelOnDayInputChange = (event) => {
         const value = event.target.value;
-        const regex = /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/;
+        const regex = REGEX.ONETOTHIRTYONE
         if (value === "" || value === null) {
             setDayInputError(true);
             setIsAvailablity(true)
@@ -189,7 +189,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const handleCustomIntervalChange = (event) => {
         const value = event.target.value;
         if (repeatInterval === 'month') {
-            const regex = /^[1-6]$/;
+            const regex = REGEX.ONETOSIX
             if (value === "" || value === null) {
                 setCustomIntervalError(true);
                 setCustomInterval(value);
@@ -206,7 +206,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 setIsAvailablity(false)
             }
         } else {
-            const regex = /^(?:[1-9]|[1-9][0-9])$/;
+            const regex = REGEX.ONETONINTYNINE
             if (value === "" || value === null) {
                 setCustomIntervalError(true);
                 setCustomInterval(value);
@@ -375,7 +375,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             </>
                         );
                     })}
-                    {checkboxError && <Box sx={{ color: "red" }}>day is required</Box>}
+                    {checkboxError && <Box sx={{ color: "red" }}>{locales[language].DAY_REQUIRED}</Box>}
                 </Grid>
 
             );
@@ -502,11 +502,11 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
         const checkDetails = daysCheckBoxesData
             .filter((dayCheckBox) => dayCheckBox.isChecked);
 
-        var str = "";
+        var dayString = "";
         if (checkDetails.length === 7) {
-            str = "everyDay"
+            dayString = "everyDay"
         } else {
-            str = checkDetails.map((dayCheckBox, idx) => (
+            dayString = checkDetails.map((dayCheckBox, idx) => (
                 (idx > 0 ? ", " : "") + dayCheckBox.name
             )).join('');
         }
@@ -515,8 +515,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
         if (repeatInterval === "week") {
             return (
                 <Typography>
-                    Occurs {str === "everyDay" ? '' : 'every'} {customInterval == "1" ? '' : `${customInterval} weeks on`}{" "}
-                    {str}{" "}
+                    Occurs {dayString === "everyDay" ? '' : 'every'} {customInterval == "1" ? '' : `${customInterval} weeks on `}{" "}
+                    {dayString}{" "}
                     starting {formattedStartDate} {formattedEndDate && `until ${formattedEndDate}`}
                 </Typography>
             );
@@ -557,7 +557,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     };
     return (
         <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
-            <Typography sx={AppointmentStyles().repeatTypography} >Repeat</Typography>
+            <Typography sx={AppointmentStyles().repeatTypography} >{locales[language].REPEAT}</Typography>
             <Grid container spacing={1}>
                 <Grid item lg={2}>
                     <Typography sx={AppointmentStyles().recurringTimeText}>Start</Typography>
@@ -575,13 +575,13 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             />
                         </LocalizationProvider>
 
-                        {datePickerError && <Box sx={{ color: "red" }}>Start date is required</Box>}
+                        {datePickerError && <Box sx={{ color: "red" }}>{locales[language].STARTREQUIRED}</Box>}
                     </Box>
                 </Grid>
 
                 <Grid item lg={2}>
                     <Typography sx={{fontWeight: "400",fontSize: "12px", color: (theme) => theme.palette.secondary.grey,textAlign: "right",marginTop: "27px"
-                    }}>Repeat Every</Typography>
+                    }}>{locales[language].REPEAT_EVERY}</Typography>
                 </Grid>
                 <Grid item lg={10}>
                     <Box sx={{ paddingLeft: "22px", marginTop: "15px" }}>
@@ -653,7 +653,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                     }}
                     disabled={isAvailablity}
                 >
-                    Check Availability
+                   {locales[language].CHECK_AVAILABILITY}
                 </Button>
             </Box>
         </Paper>

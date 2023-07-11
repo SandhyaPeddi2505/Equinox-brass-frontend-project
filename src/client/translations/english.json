@@ -413,9 +413,15 @@
   "SELECT_ADD_ONS": "Select Add-Ons",
   "OPTIONAL": "(optional)",
   "ENDREQUIRED":"End date is required",
+  "STARTREQUIRED":"Start date is required",
   "REQUIRED":"This field is required",
   "BETWEENONETOSIX":"please enter in between 1-6",
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
   "FOR": "for",
-  "NO_PRACTITIONER":"No practitioner available for selected service"
+  "NO_PRACTITIONER":"No practitioner available for selected service",
+  "SET_RECURRING":"Set this event to Recurring",
+  "DAY_REQUIRED":"day is required",
+  "REPEAT":"Repeat",
+  "REPEAT_EVERY":"Repeat Every",
+  "CHECK_AVAILABILITY":"Check Availability"
 }
