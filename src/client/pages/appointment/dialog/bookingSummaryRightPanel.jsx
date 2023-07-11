@@ -245,10 +245,8 @@ function BookingSummaryRightPanel({
                   onChange={handleCustomGratuityChange}
                   InputProps={{
                     sx: { padding: "0px" },
-
                     min: "0",
                     step: "0.01",
-
                     endAdornment: (
                       <InputAdornment position="end">
                         <FormControl>
