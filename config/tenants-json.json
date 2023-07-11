@@ -42,7 +42,8 @@
       "success": {
         "main": "#27a360",
         "contrastText": "#fff",
-        "vividCyan": "#16D5A5"
+        "vividCyan": "#16D5A5",
+        "accentGreen":"#56D8B7"
       },
       "warning": {
         "main": "#f2994a",

@@ -283,6 +283,11 @@ const AppointmentStyles = () => {
       border: "none"
     }
   };
+  const customGratuityDropdown = {
+    "& .MuiOutlinedInput-notchedOutline": {
+      border: "none"
+    }
+  };
   const summaryBackButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
@@ -688,7 +693,8 @@ const AppointmentStyles = () => {
     appointmentDoneBtn,
     appointmentCloseBtn,
     appointmentClientName,
-    leftSpace
+    leftSpace,
+    customGratuityDropdown
   };
 };
 export default AppointmentStyles;
