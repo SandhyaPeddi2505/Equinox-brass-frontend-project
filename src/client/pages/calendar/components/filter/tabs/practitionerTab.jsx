@@ -51,18 +51,18 @@ const PractitionerTab = (props) => {
               data.map((item, key) => {
                 if (
                   searchParam
-                    ? item.firstName.toLowerCase().includes(searchParam.toLowerCase()) ||
-                      item.lastName.toLowerCase().includes(searchParam.toLowerCase())
+                    ? item.trainerFirstName.toLowerCase().includes(searchParam.toLowerCase()) ||
+                      item.trainerLastName.toLowerCase().includes(searchParam.toLowerCase())
                     : true
                 ) {
                   return (
                     <>
                       <FormControlLabel
                         key={key}
-                        value={item.employeeId}
+                        value={item.practitionerId}
                         control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                        label={item.firstName + " " + item.lastName}
-                        checked={item.employeeId === practitionerId}
+                        label={item.trainerFirstName + " " + item.trainerLastName}
+                        checked={item.practitionerId === practitionerId}
                       />
                     </>
                   );

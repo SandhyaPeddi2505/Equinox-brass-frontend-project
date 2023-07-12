@@ -12,20 +12,16 @@ import DateTab from "./tabs/dateTab";
 import CustomerTab from "./tabs/customerTab";
 import ServicesTab from "./tabs/servicesTabs";
 import PractitionerTab from "./tabs/practitionerTab";
-import moment from "moment";
-import { getAllTechnicians } from "@redux/slices/technicianSlice";
 
-const FilterDialogTabs = ({ open, onClose, data }) => {
+const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const dispatch = useDispatch();
 
   // gender selection tab
   const [genderPref, setGenderPref] = useState([]);
   // dateSelector tab
   const [datePref, setDatePref] = useState(dayjs(new Date()));
   // practitioner tab
-  const [practitioner, setPractitioner] = useState([]);
   const [practitionerId, setPractitionerId] = useState(null);
   // customer tab
   const [customers, setCustomers] = useState([]);
@@ -39,14 +35,6 @@ const FilterDialogTabs = ({ open, onClose, data }) => {
     setValue(newValue);
   };
 
-  useEffect(() => {
-    dispatch(getAllTechnicians())
-      .unwrap()
-      .then((response) => {
-        setPractitioner(response.data);
-      })
-      .catch(() => {});
-  }, []);
 
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
@@ -135,7 +123,7 @@ const FilterDialogTabs = ({ open, onClose, data }) => {
             </TabPanel>
             <TabPanel value={value} index={5}>
               <PractitionerTab
-                practitioner={practitioner}
+                practitioner={practitionersData}
                 practitionerId={practitionerId}
                 setPractitionerId={setPractitionerId}
               />
