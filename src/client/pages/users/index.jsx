@@ -1,19 +1,20 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Button, Checkbox, TextField, Chip, Switch } from "@mui/material";
+import { Box, Button, Checkbox, Chip, Switch, TextField } from "@mui/material";
 import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
+import Backdrop from "@components/loader";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import Backdrop from "@components/loader";
+
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -351,9 +352,10 @@ const Users = () => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <Search />
+                <Search style={{ fontSize: 18 }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
         <Button

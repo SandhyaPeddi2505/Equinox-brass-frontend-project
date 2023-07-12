@@ -730,6 +730,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const paidFlag = { position: "absolute", top: 0, left: 0 };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.main,
@@ -1115,7 +1116,8 @@ const CalendarStyles = () => {
     updateYesButton,
     updateNoButton,
     paymentSummaryContainer,
-    grandTotalDivider
+    grandTotalDivider,
+    paidFlag
   };
 };
 
