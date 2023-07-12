@@ -630,11 +630,7 @@ const CalenderView = () => {
                           key={id}
                           control={
                             <Checkbox
-                              sx={{
-                                borderRadius: 0,
-                                color: "#E4E4E4",
-                                "&.Mui-checked": { color: "#8C71DF" }
-                              }}
+                              sx={CalendarStyles().checkboxStyle}
                               checked={selectedIds.includes(id)}
                               onChange={(event) => handleCheckboxChange(event, id)}
                             />

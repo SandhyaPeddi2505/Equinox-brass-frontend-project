@@ -135,7 +135,7 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
             }}
           >
             <Button autoFocus sx={DialogStyles().appointmentDoneBtn} onClick={() => console.log("Apply")}>
-              Apply
+              {locales[language].APPLY}
             </Button>
           </Box>
         </DialogContent>

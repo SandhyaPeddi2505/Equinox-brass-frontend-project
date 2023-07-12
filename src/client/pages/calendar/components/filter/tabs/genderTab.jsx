@@ -1,9 +1,13 @@
 import React from "react";
 import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
 import CalendarStyles from "../../../calendarStyleConstants";
+import { useSelector } from "react-redux";
+import { locales } from "@translations";
 
 const GenderTab = (props) => {
   const { genderPref, setGenderPref } = props;
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const gender = [
     { id: 1, name: "Male" },
     { id: 2, name: "Female" },
@@ -23,10 +27,10 @@ const GenderTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-            <Box sx={{ display: "block" }}>
-              <Typography sx={CalendarStyles().profileTypography}>Gender</Typography>
-              <Typography variant="caption">Please select gender to filter scheduler</Typography>
+          <Box sx={CalendarStyles().boxContentStyle}>
+            <Box sx={CalendarStyles().boxContentChildStyle}>
+              <Typography sx={CalendarStyles().profileTypography}>{locales[language].GENDER}</Typography>
+              <Typography variant="caption">{locales[language].GENDER_CAPTION}</Typography>
             </Box>
             <Box sx={CalendarStyles().customerIdContainer}>
               <FormGroup>
@@ -35,11 +39,7 @@ const GenderTab = (props) => {
                     key={id}
                     control={
                       <Checkbox
-                        sx={{
-                          borderRadius: 0,
-                          color: "#E4E4E4",
-                          "&.Mui-checked": { color: "#8C71DF" }
-                        }}
+                        sx={CalendarStyles().checkboxStyle}
                         checked={genderPref.includes(id)}
                         onChange={(event) => handleCheckboxChange(event, id)}
                       />

@@ -56,10 +56,10 @@ const CustomerTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-            <Box sx={{ display: "block" }}>
-              <Typography sx={CalendarStyles().profileTypography}>Search Customers</Typography>
-              <Typography variant="caption">Please select customer by name, member Id, email</Typography>
+          <Box sx={CalendarStyles().boxContentStyle}>
+            <Box sx={CalendarStyles().boxContentChildStyle}>
+              <Typography sx={CalendarStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
+              <Typography variant="caption">{locales[language].SEARCH_CUSTOMERS_CAPTION}</Typography>
             </Box>
             <Box sx={CalendarStyles().customerIdContainer}>
               <AutoCompleteSearch

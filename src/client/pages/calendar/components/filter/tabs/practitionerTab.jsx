@@ -78,10 +78,10 @@ const PractitionerTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
-            <Box sx={{ display: "block" }}>
-              <Typography sx={CalendarStyles().profileTypography}>Provider</Typography>
-              <Typography variant="caption">Please select provider to filter the scheduler</Typography>
+          <Box sx={CalendarStyles().boxContentStyle}>
+            <Box sx={CalendarStyles().boxContentChildStyle}>
+              <Typography sx={CalendarStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
+              <Typography variant="caption">{locales[language].PROVIDER_CAPTION}</Typography>
             </Box>
             <Box>
               <SearchInput
