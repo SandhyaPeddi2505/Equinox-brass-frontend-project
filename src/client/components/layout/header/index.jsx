@@ -1,40 +1,40 @@
 // import packages
-import React, { useState, useSyncExternalStore } from "react";
-import { useDispatch } from "react-redux";
-import { rootPath } from "@routes/routePaths";
+
 import {
-  MenuItem,
-  Menu,
-  Button,
-  Typography,
-  IconButton,
-  Toolbar,
-  Box,
   AppBar,
   Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Menu,
+  MenuItem,
   TextField,
-  CircularProgress
+  Toolbar,
+  Typography
 } from "@mui/material";
-import { MenuRounded } from "@mui/icons-material";
-import { useTheme } from "@mui/material/styles";
-import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
-import LocationPin from "@assets/images/svg/location-pin.svg";
-import TranslateIcon from "@mui/icons-material/Translate";
-
-import { emitter } from "@utils/emitter";
-
-// import msal hook action
-import { triggerLogout } from "@config/msal-auth";
-
-// import redux actions
+import React, { useState, useSyncExternalStore } from "react";
 import { darkModeAction, languageAction } from "@redux/slices/global";
-import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
-import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
-import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 
-import { getGroupIconURL } from "@utils/appointment";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import LocationPin from "@assets/images/svg/location-pin.svg";
+import { MenuRounded } from "@mui/icons-material";
+import TranslateIcon from "@mui/icons-material/Translate";
+import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+import { emitter } from "@utils/emitter";
+import { getGroupIconURL } from "@utils/appointment";
+import { rootPath } from "@routes/routePaths";
+import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
+import { triggerLogout } from "@config/msal-auth";
+import { useDispatch } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+
+// import msal hook action
+
+// import redux actions
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -287,6 +287,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 MenuListProps={{
                   "aria-labelledby": "basic-button"
                 }}
+                PaperProps={CommonStyleConstants().headerMenuDropdown}
               >
                 {headerBtnAttr.isLoading ? (
                   <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
@@ -299,8 +300,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                         onClick={() => {
                           headerBtnAttr.menuItemClick(option);
                         }}
+                        sx={CommonStyleConstants().headerMenuItem}
                       >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} height={20} />{" "}
                         {option.label}
                       </MenuItem>
                     );

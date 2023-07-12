@@ -114,6 +114,27 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const dropdownBackground = { sx: { background: "#fff" } };
+  const selectDropDownBG = {
+    PaperProps: {
+      style: {
+        background: "#fff"
+      }
+    }
+  };
+
+  const headerMenuDropdown = { sx: { background: "#fff", width: "20.5ch" } };
+
+  const headerMenuItem = {
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "8px",
+    paddingTop: "12px",
+    paddingBottom: "12px",
+    marginRight: "8px",
+    fontWeight: "600",
+    fontSize: "12px"
+  };
 
   const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
 
@@ -167,11 +188,11 @@ const CommonStyleConstants = () => {
   const getButtonStyles = (buttonAlign) => {
     let justifyContent = buttonAlign === "center" ? "center" : "flex-end";
     let marginTop = 4;
-  
+
     return {
       display: "flex",
       justifyContent: justifyContent,
-      marginTop: marginTop,
+      marginTop: marginTop
     };
   };
   return {
@@ -181,12 +202,16 @@ const CommonStyleConstants = () => {
     saveChangesButton,
     cancelButton,
     stepperBox,
+    headerMenuDropdown,
+    selectDropDownBG,
     stepperGridBorderRight,
     stepperStepsColumn,
     stepperButtonsRight,
+    headerMenuItem,
     stepperCloseButtonsRight,
     stepperContentBox,
     filterButton,
+    dropdownBackground,
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,

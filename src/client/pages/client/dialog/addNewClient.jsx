@@ -138,7 +138,7 @@ const AddNewClient = (props) => {
   };
   const onOkayHandler = () => {
     setOpenSuccessDialog(false);
-    handleClose()
+    handleClose();
   };
   const handleAlterPhoneChange = (event) => {
     if (event.target.value === phone) {
@@ -293,6 +293,7 @@ const AddNewClient = (props) => {
                             }}
                             select
                             label={locales[language].DEFAULT_LOCATION}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {locations &&
                               locations?.map((option) => (
@@ -323,6 +324,7 @@ const AddNewClient = (props) => {
                             error={!!errors.Gender}
                             label={locales[language].GENDER}
                             helperText={errors.Gender ? errors.Gender.message : null}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {genders &&
                               genders.map((option) => (
@@ -396,6 +398,7 @@ const AddNewClient = (props) => {
                               handleCountryChange(value);
                             }}
                             label={locales[language].COUNTRY}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {Object.values(items.countries).map((country) => (
                               <MenuItem key={country.id} value={country.id}>
@@ -421,6 +424,7 @@ const AddNewClient = (props) => {
                             onChange={(value) => {
                               handleStateChange(value);
                             }}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {Object.values(listStates).map((state) => (
                               <MenuItem key={state.id} value={state.id}>
@@ -446,6 +450,7 @@ const AddNewClient = (props) => {
                             onChange={(value) => {
                               handleCityChange(value);
                             }}
+                            SelectProps={ClientStyles().dropdownBackground}
                           >
                             {Object.values(listCities).map((city) => (
                               <MenuItem key={city.id} value={city.id}>
@@ -614,7 +619,7 @@ const AddNewClient = (props) => {
           </Box>
         </DialogContent>
       </Dialog>
-      <Dialog open={openSuccessDialog} maxWidth="sm"  sx={{ padding: "60px" }}>
+      <Dialog open={openSuccessDialog} maxWidth="sm" sx={{ padding: "60px" }}>
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />

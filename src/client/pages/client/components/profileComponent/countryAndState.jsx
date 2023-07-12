@@ -5,6 +5,8 @@ import { errorMessage } from "@config/app-config";
 import MenuItem from "@mui/material/MenuItem";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import ClientStyles from "../../ClientStyleConstants";
+
 function countryAndState(props) {
   const { personalDetails } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -85,6 +87,7 @@ function countryAndState(props) {
               value={value}
               error={!!errors.country}
               label={locales[language].COUNTRY}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countries &&
                 Object.values(countries).map((option) => (
@@ -111,6 +114,7 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].STATE}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countryData &&
                 countryData?.states &&
@@ -137,6 +141,7 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].CITY}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {stateData &&
                 stateData.cities &&

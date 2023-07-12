@@ -21,6 +21,7 @@ import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getPriceFormat } from "@utils/appointment";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 
 function BookingSummaryRightPanel({
   gratuity,
@@ -257,6 +258,7 @@ function BookingSummaryRightPanel({
                             labelId="select-label"
                             onChange={(e) => setCustomGratuityType(e.target.value)}
                             sx={AppointmentStyles().customGratuityDropdown}
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {[GRATUITY.CUSTOM_DOLLAR, GRATUITY.CUSTOM_PERCENTAGE].map((item) => {
                               return (

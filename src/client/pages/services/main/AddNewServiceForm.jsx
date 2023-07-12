@@ -1,12 +1,14 @@
 import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
-import React from "react";
+
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 import InputAdornment from "@mui/material/InputAdornment";
+import React from "react";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -64,6 +66,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       onChange(value);
                       handleChange(value);
                     }}
+                    MenuProps={CommonStyleConstants().selectDropDownBG}
                   >
                     {serviceGroup?.map((item) => {
                       return (

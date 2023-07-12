@@ -14,9 +14,10 @@ import {
   Typography
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
-import { createUser, updateUser, deleteUser, getUsers } from "@redux/slices/users";
+import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -502,6 +503,7 @@ const userLocations2 = (props) => {
                     "data-testid": "select-input"
                   }}
                   onChange={handleLocationChange}
+                  MenuProps={CommonStyleConstants().selectDropDownBG}
                 >
                   {locations?.map((data) => {
                     return <MenuItem value={data.id}>{data.name}</MenuItem>;

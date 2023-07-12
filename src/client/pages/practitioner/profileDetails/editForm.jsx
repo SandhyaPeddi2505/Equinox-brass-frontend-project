@@ -249,9 +249,7 @@ const details = (props) => {
                     label={locales[language].GENDER}
                     value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
-                    SelectProps={{
-                      sx: { height: "45px" } // Adjust the height value as needed
-                    }}
+                    SelectProps={styleData.dropdownBackground}
                   >
                     {genders &&
                       genders.map((option) => (

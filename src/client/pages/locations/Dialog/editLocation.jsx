@@ -1,34 +1,35 @@
-import React, { useEffect, useState } from "react";
 import {
-  Button,
   Box,
+  Button,
+  CircularProgress,
   Dialog,
-  IconButton,
   DialogActions,
   DialogContent,
+  Divider,
   FormControl,
   Grid,
+  IconButton,
   InputLabel,
   MenuItem,
   Paper,
   Select,
-  Typography,
-  Divider,
-  CircularProgress
+  Typography
 } from "@mui/material";
-import { useDispatch, useSelector } from "react-redux";
-import CloseIcon from "@mui/icons-material/Close";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage } from "@config/app-config";
-import { showSnackBar } from "@redux/slices/global";
+import React, { useEffect, useState } from "react";
 import { locationsList, updateLocation } from "@redux/slices/locations.slice";
+import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
+import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import { styleData } from "../locationsStyles";
-import { locales } from "@translations";
 import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "../locationsStyles";
 
 const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) => {
   // LOCALIZATION
@@ -258,6 +259,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="Country"
                             labelId="countryLocation"
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(items.countries).map((country) => (
                               <MenuItem key={country.id} value={country.id}>
@@ -287,6 +289,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="State Location"
                             labelId="stateLocation"
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listStates).map((state) => (
                               <MenuItem key={state.id} value={state.id}>
@@ -316,6 +319,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="City Location"
                             labelId="cityLocation"
+                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listCities).map((city) => (
                               <MenuItem key={city.id} value={city.id}>

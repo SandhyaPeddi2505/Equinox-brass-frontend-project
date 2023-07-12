@@ -726,6 +726,15 @@ const ClientStyles = () => {
     marginTop: "50px",
     paddingBottom: "24px"
   };
+
+  const dropdownBackground={
+    MenuProps: {
+     PaperProps: {
+     style: {
+     background: "#fff"
+     } }
+   }};
+
   return {
     clientPaper,
     listItemParentBox,
@@ -839,7 +848,8 @@ const ClientStyles = () => {
     servicePackagePaymentInfo,
     grandTotalGrid,
     servicePackagesBox,
-    backButton
+    backButton,
+    dropdownBackground
   };
 };
 

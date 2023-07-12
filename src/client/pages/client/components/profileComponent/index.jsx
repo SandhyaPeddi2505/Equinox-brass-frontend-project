@@ -283,6 +283,7 @@ export default function profile() {
                     label={locales[language].DEFAULT_LOCATION}
                     value={String(field?.value)}
                     helperText={errors.defaultLocation ? errors.defaultLocation.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {locations &&
                       locations.map((option) => (
@@ -417,6 +418,7 @@ export default function profile() {
                     label={locales[language].GENDER}
                     value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {genders &&
                       genders.map((option) => (
