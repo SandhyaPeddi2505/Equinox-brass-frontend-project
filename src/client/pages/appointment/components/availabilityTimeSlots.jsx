@@ -57,12 +57,13 @@ function AvailabilityTimeSlots({
                   ? isDateInRange(currentDate, startDate, endDate)
                   : selectedDay === availabilityData?.dayOfWeek)
               ) {
+                console.log("hellooo");
                 element.newSlotsList.push({
                   ...eachSlot,
                   ...availabilityData,
                   employeeName: getName(item),
                   employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
+                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId, true)
                 });
               }
             });
@@ -133,7 +134,6 @@ function AvailabilityTimeSlots({
       }
       return { ...serviceGrp };
     });
-
     setSelectedSlots(modifiedSlots);
     setAllTabsPayload(updatedTimeSlots);
   }
@@ -162,7 +162,8 @@ function AvailabilityTimeSlots({
   const getNoSlotsMessage = () => {
     return (
       <Typography sx={AppointmentStyles().dateTimeText}>
-        {locales[language].NO_SLOTS_AVAILABLE} {getSelectedPractionerData()?.name}
+        {locales[language].NO_SLOTS_AVAILABLE}
+        {getSelectedPractionerData()?.name}
       </Typography>
     );
   };
