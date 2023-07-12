@@ -1,39 +1,39 @@
 import {
-  Button,
   Box,
+  Button,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
+  Divider,
   FormControl,
+  FormHelperText,
   Grid,
-  InputLabel,
   IconButton,
+  InputLabel,
   MenuItem,
   Paper,
   Select,
-  Typography,
-  Divider,
-  CircularProgress,
   TextField,
-  FormHelperText
+  Typography
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import CloseIcon from "@mui/icons-material/Close";
 import { REGEX, errorMessage } from "@config/app-config";
-
 import React, { useEffect, useState } from "react";
 import { createLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
+
+import CloseIcon from "@mui/icons-material/Close";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DialogTitle from "@mui/material/DialogTitle";
 import JEditor from "@components/RichEditor/JEditor";
 import TextFieldInput from "@components/textField";
 import _ from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { masterList } from "@redux/slices/master.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../locationsStyles";
-import { getCachedUser } from "@config/msal-auth";
 
 // TO ADD NEW LOCATION
 const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
@@ -184,10 +184,12 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
-              <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}> {locales[language].ADD_LOCATION} </Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)} style={{ marginBottom: "8px" }}>
@@ -425,7 +427,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
                   )}
                 </Grid>
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "right", marginRight: "20px" }}>
+              <DialogActions sx={styleData.actionButtonGroup}>
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>
