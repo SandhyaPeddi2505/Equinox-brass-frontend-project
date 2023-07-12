@@ -2,6 +2,7 @@ import {
   Box,
   Collapse,
   FormControl,
+  Grid,
   IconButton,
   InputAdornment,
   MenuItem,
@@ -9,15 +10,16 @@ import {
   Select,
   TextField,
   Typography,
-  Grid
+  Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { GRATUITY, REGEX } from "@config/app-config";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { GRATUITY, REGEX } from "@config/app-config";
 import { Link } from "react-router-dom";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
+import { getPriceFormat } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { getPriceFormat } from "@utils/appointment";
@@ -58,7 +60,7 @@ function BookingSummaryRightPanel({
     }
   };
   return (
-    <Paper sx={AppointmentStyles().descriptionPaper}>
+    <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Box
           sx={{
@@ -136,7 +138,7 @@ function BookingSummaryRightPanel({
             </Grid>
           </Box>
           <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-            <Link>{locales[language].ADD_MORE}</Link>
+            <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
           </Box>
         </Box>
 
@@ -166,11 +168,11 @@ function BookingSummaryRightPanel({
               </Typography>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].DURATION}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>04/18/2023 to 09/18/2023</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].OCCURS_EVERY}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>Monday & Friday</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
               </Box>
             </Box>
           </Collapse>
@@ -233,19 +235,15 @@ function BookingSummaryRightPanel({
                   );
                 })}
                 <TextField
-                  sx={
-                    gratuity === GRATUITY.CUSTOM
-                      ? AppointmentStyles().gratuitySelected
-                      : AppointmentStyles().gratuityCollapseBox
-                  }
                   onClick={() => {
                     setGratuity(GRATUITY.CUSTOM);
                   }}
                   value={customGratuityValue}
                   type="number"
+                  placeholder={locales[language].CUSTOM}
                   onChange={handleCustomGratuityChange}
                   InputProps={{
-                    sx: { padding: "0px" },
+                    sx: { padding: "0px", height: "33px" },
                     min: "0",
                     step: "0.01",
                     endAdornment: (
@@ -273,6 +271,7 @@ function BookingSummaryRightPanel({
                     )
                   }}
                 />
+
                 <Box
                   sx={
                     gratuity === GRATUITY.CASH

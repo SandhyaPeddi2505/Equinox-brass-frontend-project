@@ -735,6 +735,8 @@ const ClientStyles = () => {
      } }
    }};
 
+  const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
+  const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
   return {
     clientPaper,
     listItemParentBox,
@@ -850,6 +852,8 @@ const ClientStyles = () => {
     servicePackagesBox,
     backButton,
     dropdownBackground
+    appointmentHistoryTable,
+    appointmentHistoryTableHead
   };
 };
 

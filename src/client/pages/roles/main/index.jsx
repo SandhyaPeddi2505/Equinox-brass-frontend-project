@@ -20,6 +20,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
 import AttachMoneyIcon from "@mui/icons-material/Search";
+import Backdrop from "@components/loader";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteIcon from "@assets/images/svg/deleteIcon.svg";
 import EditFormIcon from "@assets/images/svg/editAction.svg";
@@ -33,7 +34,6 @@ import { getUserPermissions } from "@redux/slices/userPermissions";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
-import Backdrop from "@components/loader";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -313,6 +313,10 @@ const Roles = () => {
                           : {
                               borderColor: (theme) => theme.palette.button.main,
                               backgroundColor: (theme) => theme.palette.button.contrastText,
+                              color: (theme) => theme.palette.info.greyText,
+                              opacity: "40",
+                              fontWeight: 600,
+                              fontSize: "14px",
                               "&::after": {
                                 content: '""',
                                 position: "absolute",

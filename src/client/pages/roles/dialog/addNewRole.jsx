@@ -23,6 +23,7 @@ import { isUndefined } from "lodash";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { useForm } from "react-hook-form";
+import UserStyles from "../../users/dialog/userStyleConstants";
 
 export default function AddNewRoleDialog(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -187,7 +188,7 @@ export default function AddNewRoleDialog(props) {
                   assignButtonText="Assign Permission"
                 />
               </DialogContent>
-              <DialogActions sx={{ display: "flex", justifyContent: "center" }}>
+              <DialogActions sx={UserStyles().dialogActionBox}>
                 <Button autoFocus onClick={closeDialog} sx={RolesStyles().cancelRoleButton}>
                   {locales[language].CANCEL}
                 </Button>

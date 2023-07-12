@@ -1,25 +1,26 @@
-import React, { useState, useEffect } from "react";
+import { Box, Checkbox, Chip, FilledInput, FormControlLabel, IconButton, TextField, Typography } from "@mui/material";
+import { DATE_CONFIG, REGEX, TaxGroup, locationDefault } from "@config/app-config";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import { Box, FormControlLabel, Chip, Typography, Checkbox, IconButton, TextField, FilledInput } from "@mui/material";
-import PropTypes from "prop-types";
+import React, { useEffect, useState } from "react";
+import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
+import { useDispatch, useSelector } from "react-redux";
+
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import CloseIcon from "@mui/icons-material/Close";
+import DoneIcon from "@mui/icons-material/Done";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
+import PropTypes from "prop-types";
 import Select from "@mui/material/Select";
-import { useDispatch, useSelector } from "react-redux";
-import DoneIcon from "@mui/icons-material/Done";
-import CloseIcon from "@mui/icons-material/Close";
-import _ from "lodash";
-import { useTheme } from "@mui/material/styles";
-import { showSnackBar } from "@redux/slices/global";
-import { editLocationDetails, editLocationRowDetails, fetchLocationDetails } from "@redux/slices/locationDefultSlice";
-import { locationDefault, REGEX, TaxGroup, DATE_CONFIG } from "@config/app-config";
-import { locales } from "@translations";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
+import _ from "lodash";
 import { getCachedUser } from "@config/msal-auth";
+import { locales } from "@translations";
 import moment from "moment";
+import { showSnackBar } from "@redux/slices/global";
+import { useTheme } from "@mui/material/styles";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
@@ -240,7 +241,7 @@ const LocationGridTable = (props) => {
     ? [
         {
           field: "locationName",
-          headerName: locales[language].LOCATION,
+          renderHeader: () => <Box sx={ServiceStyles().tableHead}>{locales[language].LOCATION}</Box>,
           width: 130
         },
         {
@@ -248,7 +249,7 @@ const LocationGridTable = (props) => {
           headerName: " ",
           sortable: false,
           renderHeader: () => (
-            <Box>
+            <Box sx={ServiceStyles().tableHead}>
               {isDefault ? (
                 <Checkbox
                   sx={ServiceStyles().checkBoxMeta}
@@ -315,7 +316,7 @@ const LocationGridTable = (props) => {
         },
         {
           field: "taxGroupId",
-          headerName: locales[language].TAX_GROUP,
+          renderHeader: () => <Box sx={ServiceStyles().tableHead}>{locales[language].TAX_GROUP}</Box>,
           width: 100,
 
           renderCell: (params) => {
@@ -351,7 +352,7 @@ const LocationGridTable = (props) => {
         },
         {
           field: "basePrice",
-          headerName: locales[language].PRICE,
+          renderHeader: () => <Box sx={ServiceStyles().tableHead}>{locales[language].PRICE}</Box>,
           width: 100,
 
           renderCell: (params) => {
@@ -382,7 +383,7 @@ const LocationGridTable = (props) => {
         },
         {
           field: "actions",
-          headerName: locales[language].ACTIONS,
+          renderHeader: () => <Box sx={ServiceStyles().tableHead}>{locales[language].ACTIONS}</Box>,
           width: 100,
           renderCell: (params) => {
             return (

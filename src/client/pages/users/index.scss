@@ -99,3 +99,8 @@ font-weight: 500;
 line-height: normal;
 cursor: pointer;
 }
+.MuiDataGrid-cell {
+  &:focus {
+    outline: none !important;
+  }
+}

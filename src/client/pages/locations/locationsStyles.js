@@ -12,8 +12,10 @@ export const styleData = {
     color: (theme) => theme.palette.dark.main
   },
   actionButtonGroup: {
-    displayt: "flex",
-    justifyContent: "right"
+    display: "flex",
+    justifyContent: "right",
+    gap: "3px",
+    marginRight: "20px"
   },
   tableHead: {
     fontWeight: "700"
@@ -28,20 +30,12 @@ export const styleData = {
   },
   dialogTitle: {
     fontSize: "16px",
-
     fontWeight: "bold",
     color: (theme) => theme.palette.header.titleColor
   },
-  closeButton: {
-    position: "absolute",
-    left: "965px",
-    top: "35px",
-    color: (theme) => theme.palette.grey[500]
-  },
+
   buttonClose: {
-    position: "absolute",
-    left: "1175px",
-    top: "35px",
+    left: "11px",
     color: (theme) => theme.palette.grey[500]
   },
   dividerStyle: {

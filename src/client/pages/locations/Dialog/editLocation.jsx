@@ -187,10 +187,12 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
-              <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}>{locales[language].EDIT_LOCATION}</Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => onClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -365,7 +367,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                   </Grid>
                 </Grid>
               </DialogContent>
-              <DialogActions sx={(styleData.actionButtonGroup, { marginRight: "20px" })}>
+              <DialogActions sx={styleData.actionButtonGroup}>
                 <Button autoFocus onClick={handleClose} sx={CommonStyleConstants().backButtons}>
                   {locales[language].CANCEL}
                 </Button>

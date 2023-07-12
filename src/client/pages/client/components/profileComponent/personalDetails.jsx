@@ -1,11 +1,13 @@
-import React from "react";
-import { Grid, Box, Button, TextField, Typography, IconButton } from "@mui/material";
-import { DATE_CONFIG } from "@config/app-config";
-import moment from "moment";
+import { Box, Button, Grid, IconButton, TextField, Typography } from "@mui/material";
+
 import ClientStyles from "../../ClientStyleConstants";
-import { useSelector } from "react-redux";
+import { DATE_CONFIG } from "@config/app-config";
 import MenuItem from "@mui/material/MenuItem";
+import React from "react";
 import { locales } from "@translations";
+import moment from "moment";
+import { useSelector } from "react-redux";
+
 function personalDetails(props) {
   const { personalDetails, enableEdit } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -67,7 +69,7 @@ function personalDetails(props) {
         <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "14px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].BIRTH_DATE}
+              {locales[language].BIRTHDATE_SMALL}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
               {personalDetails?.birthDate ? moment(personalDetails?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}

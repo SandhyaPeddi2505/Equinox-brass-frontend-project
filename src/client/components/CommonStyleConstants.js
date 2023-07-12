@@ -20,7 +20,12 @@ const CommonStyleConstants = () => {
   const stepperButtonsRight = {
     textAlign: "right",
     marginRight: "30px",
-    marginBottom: "24px"
+    paddingBottom: "28px",
+    position: "fixed",
+    bottom: "82px",
+    right: "12px",
+    backgroundColor: "#fafafa",
+    width: "71%"
   };
   const confirmNoButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -56,9 +61,25 @@ const CommonStyleConstants = () => {
     borderColor: (theme) => theme.palette.button.main,
     textTransform: "capitalize"
   };
+  const backButtonsAppointment = {
+    color: (theme) => theme.palette.button.main,
+    backgroundColor: "transparent",
+    border: 1,
+    padding: "8px 28px",
+    borderColor: (theme) => theme.palette.button.main,
+    textTransform: "capitalize"
+  };
   const borderBlueButtons = {
     color: "#6391FC",
     backgroundColor: (theme) => theme.palette.button.contrastText,
+    border: 1,
+    padding: "8px 28px",
+    borderColor: "#6391FC",
+    textTransform: "capitalize"
+  };
+  const borderBlueButtonsAppointment = {
+    color: "#6391FC",
+    backgroundColor: "transparent",
     border: 1,
     padding: "8px 28px",
     borderColor: "#6391FC",
@@ -104,7 +125,15 @@ const CommonStyleConstants = () => {
     minWidth: 660,
     backgroundColor: (theme) => theme.palette.primary.contrastText
   };
-
+  const stepperBoxAppointment = {
+    margin: 0,
+    padding: "4px 0",
+    minWidth: 660,
+    backgroundColor: "#fafafa"
+  };
+  const newAppoinmentStepperbg = {
+    backgroundColor: "#fafafa"
+  };
   const filterButton = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -136,6 +165,42 @@ const CommonStyleConstants = () => {
     fontSize: "12px"
   };
 
+  const calendarViewButton = {
+    backgroundColor: "#F5F6FA",
+    width: "145px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    border: "none !important",
+    color: "#565656",
+    fontSize: "12px",
+    fontWeight: "600",
+    ".MuiMenu-paper": {
+      backgroundColor: "#fff"
+    }
+  };
+  const onlyMyCalendarButton = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main
+  };
+  const filterButtonCalendar = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    padding: "10px 21px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    marginRight: "8px"
+  };
   const filterButtonCheckBox = { borderRadius: 0, color: "#E4E4E4", "&.Mui-checked": { color: "#8C71DF" } };
 
   const groupwiseCheckbox = {
@@ -186,13 +251,13 @@ const CommonStyleConstants = () => {
     marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
   const getButtonStyles = (buttonAlign) => {
-    let justifyContent = buttonAlign === "center" ? "center" : "flex-end";
-    let marginTop = 4;
+    const justifyContent = buttonAlign === "center" ? "center" : "flex-end";
+    const marginTop = 4;
 
     return {
       display: "flex",
-      justifyContent: justifyContent,
-      marginTop: marginTop
+      justifyContent,
+      marginTop
     };
   };
   return {
@@ -204,6 +269,8 @@ const CommonStyleConstants = () => {
     stepperBox,
     headerMenuDropdown,
     selectDropDownBG,
+    stepperBoxAppointment,
+    newAppoinmentStepperbg,
     stepperGridBorderRight,
     stepperStepsColumn,
     stepperButtonsRight,
@@ -212,11 +279,15 @@ const CommonStyleConstants = () => {
     stepperContentBox,
     filterButton,
     dropdownBackground,
+    filterButtonCalendar,
     filterButtonCheckBox,
     groupwiseCheckbox,
     chipsAddRemoveCircleIcon,
     chipAssignButton,
     backButtons,
+    backButtonsAppointment,
+    onlyMyCalendarButton,
+    borderBlueButtonsAppointment,
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
@@ -225,6 +296,7 @@ const CommonStyleConstants = () => {
     confirmYesButton,
     headerButton,
     headerButtonLoading,
+    calendarViewButton,
     getButtonStyles
   };
 };

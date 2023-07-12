@@ -128,14 +128,15 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
             value = item.id;
             return "";
           }
-        } else if (serviceId) {
-          if (item.id === serviceId) {
-            value = item.practitioner;
-            return "";
-          }
+        } else if (serviceId && item.id === serviceId && item.practitioner) {
+          value = item.practitioner;
+          return "";
         }
       });
     });
+  }
+  if (employeeId && !value) {
+    value = serviceId;
   }
   return value;
 };

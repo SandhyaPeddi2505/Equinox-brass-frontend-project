@@ -444,50 +444,50 @@ const userLocations2 = (props) => {
       <Grid container spacing={3}>
         <Grid item lg={4} md={4}>
           <Paper variant="outlined" sx={UserStyles().locationListPaper}>
-            <List>
-              <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
-            </List>
-            {assignedLoc?.map((obj) => {
-              return (
-                <List key={obj?.id} sx={UserStyles().userLocationList}>
-                  <ListItem
-                    sx={{ padding: "0px" }}
-                    onClick={() => {
-                      selectCurrentLocation(obj);
-                    }}
-                  >
-                    <ListItemButton
-                      selected={obj?.id === currentLocation?.id}
-                      disablePadding
-                      sx={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        paddingLeft: "24px",
-                        paddingRight: "24px"
+            <Box>
+              <List>
+                <Typography sx={UserStyles().locationHeader}>{locales[language].LOCATIONS} </Typography>
+              </List>
+              {assignedLoc?.map((obj) => {
+                return (
+                  <List key={obj?.id} sx={UserStyles().userLocationList}>
+                    <ListItem
+                      sx={{ padding: "0px" }}
+                      onClick={() => {
+                        selectCurrentLocation(obj);
                       }}
-                      // sx={UserStyles().borderBottomStyle07Solid}
                     >
-                      <Typography>{obj?.name}</Typography>
-                      <ListItemIcon sx={UserStyles().flexEnd}>{homeAndDeleteIcon(obj?.isDefault, obj.id)}</ListItemIcon>
-                    </ListItemButton>
+                      <ListItemButton
+                        selected={obj?.id === currentLocation?.id}
+                        disablePadding
+                        sx={UserStyles().locationListButton}
+                      >
+                        <Typography>{obj?.name}</Typography>
+                        <ListItemIcon sx={UserStyles().flexEnd}>
+                          {homeAndDeleteIcon(obj?.isDefault, obj.id)}
+                        </ListItemIcon>
+                      </ListItemButton>
+                    </ListItem>
+                  </List>
+                );
+              })}
+            </Box>
+            <Box>
+              {
+                <List>
+                  <ListItem>
+                    <Button
+                      type="button"
+                      onClick={() => setupNewLocation(!isSetupNewLocation)}
+                      disabled={isSetupNewLocation}
+                      sx={UserStyles().addNewButton}
+                    >
+                      {locales[language].ADD_NEW_LOCATION}
+                    </Button>
                   </ListItem>
                 </List>
-              );
-            })}
-            {
-              <List>
-                <ListItem>
-                  <Button
-                    type="button"
-                    onClick={() => setupNewLocation(!isSetupNewLocation)}
-                    disabled={isSetupNewLocation}
-                    sx={UserStyles().addNewButton}
-                  >
-                    {locales[language].ADD_NEW_LOCATION}
-                  </Button>
-                </ListItem>
-              </List>
-            }
+              }
+            </Box>
           </Paper>
         </Grid>
         <Grid item lg={8} md={8}>

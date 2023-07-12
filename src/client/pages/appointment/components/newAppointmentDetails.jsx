@@ -53,7 +53,7 @@ const NewAppointmentDetails = ({ customerId }) => {
         {detailsDataLoading ? (
           <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
         ) : (
-          <>
+          <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
             <ClientDetails detailsData={detailsData} />
             <TabContext value={activeTab}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -73,7 +73,7 @@ const NewAppointmentDetails = ({ customerId }) => {
                 <ServicePackagesTable servicePackagesData={servicePackagesData} />
               </TabPanel>
             </TabContext>
-          </>
+          </Box>
         )}
       </>
     </>
