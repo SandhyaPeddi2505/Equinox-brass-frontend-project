@@ -57,7 +57,6 @@ function AvailabilityTimeSlots({
                   ? isDateInRange(currentDate, startDate, endDate)
                   : selectedDay === availabilityData?.dayOfWeek)
               ) {
-                console.log("hellooo");
                 element.newSlotsList.push({
                   ...eachSlot,
                   ...availabilityData,
@@ -162,8 +161,7 @@ function AvailabilityTimeSlots({
   const getNoSlotsMessage = () => {
     return (
       <Typography sx={AppointmentStyles().dateTimeText}>
-        {locales[language].NO_SLOTS_AVAILABLE}
-        {getSelectedPractionerData()?.name}
+        {locales[language].NO_SLOTS_AVAILABLE} {getSelectedPractionerData()?.name}
       </Typography>
     );
   };
