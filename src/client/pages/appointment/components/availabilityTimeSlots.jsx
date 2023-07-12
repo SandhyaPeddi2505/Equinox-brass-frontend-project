@@ -17,7 +17,8 @@ function AvailabilityTimeSlots({
   allTabsPayload,
   setAllTabsPayload,
   selectedCriteria,
-  setSelectedSlots
+  setSelectedSlots,
+  selectedStates
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -37,7 +38,6 @@ function AvailabilityTimeSlots({
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
-
   useEffect(() => {
     const allSelectedSlots = [];
     const allUnSelectedSlots = [];
@@ -251,7 +251,7 @@ function AvailabilityTimeSlots({
         />
       </FormGroup>}
 
-      {isRecurring && timeslotClicked && <RecurringAppointment selectedDate={selectedDate} timesSlot={timesSlot}  selectedSlotDate={selectedSlotDate}/>}
+      {isRecurring && timeslotClicked && <RecurringAppointment selectedStates={selectedStates} selectedDate={selectedDate} timesSlot={timesSlot}  selectedSlotDate={selectedSlotDate}/>}
     </>
   );
 }

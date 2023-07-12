@@ -21,12 +21,10 @@ const Appointment = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
-
   /* -----new appointment dropdown utils----- */
   const { language } = globalReducer;
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
-
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };

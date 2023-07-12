@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
 import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
+import Caution from "@assets/images/svg/caution.svg";
 
 import sicon from "@assets/images/svg/sicon.svg";
 import micon from "@assets/images/svg/micon.svg";
@@ -40,7 +41,7 @@ import {
     InputLabel
 } from "@mui/material";
 
-const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => {
+const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,selectedStates }) => {
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
     const [repeatInterval, setRepeatInterval] = useState(constants.WEEK);
@@ -56,8 +57,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [disableOnDay, setDisableOnDay] = useState(false);
     const [disableOnThe, setDisableOnThe] = useState(true);
     const [monthChange, SetMonthChange] = useState(selectedSlotDate?.month);
-    const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.DATE_FORMAT} `)
-    const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.DATE_FORMAT} `) : "";
+    const formattedStartDate = moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `)
+    const formattedEndDate = endDate ? moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `) : "";
     const [customIntervalError, setCustomIntervalError] = useState(false);
     const [dayInputError, setDayInputError] = useState(false);
     const [monthIntervalError, setMonthIntervalError] = useState(false);
@@ -67,6 +68,8 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     const [checkboxError, setCheckboxError] = useState(false);
     const [isAvailablity, setIsAvailablity] = useState(true);
     const [selectedWeekDays, setSelectedWeekDays] = useState();
+    const err = "The recursive date chosen clashes with the practitioner's available time. Please alter the recursion date or the practitioner."
+    const [errorString, setErrorString] = useState(err);
     const dispatch = useDispatch();
     const daysCheckBoxes = [
         {
@@ -238,33 +241,44 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     }
 
     const handleCheckAvailability = () => {
-
         if (repeatInterval === constants.DAY) {
             const payload = {
                 serviceId: timesSlot.serviceId,
                 employeeId: timesSlot.employeeId,
-                start: startDate,
-                end: endDate,
+                locationId: selectedStates.location.id,
+                timeSlot: {
+                    start: timesSlot.timeSlots[0].startTime,
+                    end: timesSlot.timeSlots[0].endTime
+                  },
+                start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
+                end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
                 recurring_frequency: customInterval,
                 recurring_type: repeatInterval,
                 recurring_type_selections: {
                     day: customInterval,
                 }
             }
+            console.log('payload DAY', payload);
             checkAvailabilityCall(payload);
         }
         else if (repeatInterval === constants.WEEK) {
             const payload = {
                 serviceId: timesSlot.serviceId,
                 employeeId: timesSlot.employeeId,
-                start: startDate,
-                end: endDate,
+                locationId: selectedStates.location.id,
+                timeSlot: {
+                    start: timesSlot.timeSlots[0].startTime,
+                    end: timesSlot.timeSlots[0].endTime
+                  },
+                start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
+                end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
                 recurring_frequency: customInterval,
                 recurring_type: repeatInterval,
                 recurring_type_selections: {
                     week: selectedWeekDays ? selectedWeekDays : [2]
                 }
             }
+            console.log('payload WEEK', payload);
             checkAvailabilityCall(payload);
         }
         else if (repeatInterval === constants.MONTH) {
@@ -272,8 +286,13 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 const payload = {
                     serviceId: timesSlot.serviceId,
                     employeeId: timesSlot.employeeId,
-                    start: startDate,
-                    end: endDate,
+                    locationId: selectedStates.location.id,
+                    timeSlot: {
+                        start: timesSlot.timeSlots[0].startTime,
+                        end: timesSlot.timeSlots[0].endTime
+                      },
+                    start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
+                    end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
                     recurring_frequency: customInterval,
                     recurring_type: repeatInterval,
                     recurring_type_selections: {
@@ -282,13 +301,19 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                         }
                     }
                 }
+                console.log('payload MONTH ONDAY', payload);
                 checkAvailabilityCall(payload);
             } else if (radioValue === constants.ONTHE) {
                 const payload = {
                     serviceId: timesSlot.serviceId,
                     employeeId: timesSlot.employeeId,
-                    start: startDate,
-                    end: endDate,
+                    locationId: selectedStates.location.id,
+                    timeSlot: {
+                        start: timesSlot.timeSlots[0].startTime,
+                        end: timesSlot.timeSlots[0].endTime
+                      },
+                    start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
+                    end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
                     recurring_frequency: customInterval,
                     recurring_type: repeatInterval,
                     recurring_type_selections: {
@@ -300,12 +325,10 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                         }
                     }
                 }
+                console.log('payload MONTH ONTHE', payload);
                 checkAvailabilityCall(payload);
             }
-
         }
-
-
     };
     const handelDayChange = (event) => {
         SetDayChange(event.target.value);
@@ -348,7 +371,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
 
     const handleRadioChange = (event) => {
         const selectedValue = event.target.value;
-
         if (selectedValue === constants.ONDAY) {
             setRadioValue(selectedValue);
             setDisableOnThe(true);
@@ -362,7 +384,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
     };
 
     const renderRadioButtons = () => {
-
         if (repeatInterval === constants.WEEK) {
             return (
                 <>
@@ -384,18 +405,15 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                     </Grid>
                     <Grid sx={{ textAlign: "center" }} >{checkboxError && <Box sx={{ color: "red" }}>{locales[language].DAY_REQUIRED}</Box>}</Grid>
                 </>
-
             );
         }
         else if (repeatInterval === constants.MONTH) {
-
             return (
                 <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
                     <FormLabel component="legend"></FormLabel>
                     <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "130px" }}>
                         <Box sx={{ display: "flex", gap: "57px" }}>
                             <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
-
                             <Input
                                 type="tel"
                                 value={onDayInput}
@@ -418,7 +436,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                         ))}
                                 </Select>
                             </FormControl>
-
                             <FormControl variant="standard">
                                 <Select value={dayChange} onChange={handelDayChange} disabled={disableOnThe}>
                                     {days &&
@@ -434,7 +451,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 </FormControl>
             );
         } else if (repeatInterval === constants.YEAR) {
-
             return (
                 <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
                     <FormLabel component="legend"></FormLabel>
@@ -457,8 +473,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                                 onChange={handelOnDayInputChange}
                                 placeholder={constants.DAY}
                             />
-
-
                         </Box>
                         <br></br>
                         <Box sx={{ display: "flex", justifyContent: "space-evenly", backgroundColor: "red" }}>
@@ -500,11 +514,9 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 </FormControl>
             );
         }
-
         return null;
     };
     const renderselectedLine = () => {
-
         const checkDetails = daysCheckBoxesData
             .filter((dayCheckBox) => dayCheckBox.isChecked);
 
@@ -516,8 +528,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 (idx > 0 ? ", " : "") + dayCheckBox.name
             )).join('');
         }
-
-
         if (repeatInterval === constants.WEEK) {
             return (
                 <Typography>
@@ -528,7 +538,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
             );
         }
         else if (repeatInterval === constants.MONTH) {
-
             return (
                 <Typography>
                     {locales[language].OCCURS} {locales[language].EVERY} {customInterval == "1" ? locales[language].MONTH : `${customInterval} ${locales[language].MONTHS}`} {radioValue === constants.ONTHE ? `${locales[language].ONTHE} ${selectedWeekChange} ${selectedDayChange}` : `${locales[language].ONDAY} ${onDayInput}`}  {locales[language].STARTING} {formattedStartDate} {formattedEndDate && `${locales[language].UNTIL}  ${formattedEndDate}`}
@@ -543,7 +552,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 </Typography>
             );
         }
-
         return (
             <Typography>
                 {locales[language].OCCURS} {locales[language].EVERY} {customInterval === 1 ? locales[language].DAY : `${customInterval} ${locales[language].DAYS}`}  {locales[language].STARTING} {formattedStartDate} {formattedEndDate && `${locales[language].UNTIL} ${formattedEndDate}`}
@@ -584,7 +592,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                         {datePickerError && <Box sx={{ color: "red" }}>{locales[language].STARTREQUIRED}</Box>}
                     </Box>
                 </Grid>
-
                 <Grid item lg={2}>
                     <Typography sx={{
                         fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey, textAlign: "right", marginTop: "27px"
@@ -601,7 +608,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                             disabled={repeatInterval === constants.YEAR}
                             error={customIntervalError}
                         />
-
                         <FormControl variant="standard">
                             <Select disabled={customIntervalError} value={repeatInterval} onChange={handleRepeatIntervalChange}>
                                 {calenderInverval &&
@@ -642,6 +648,15 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate }) => 
                 <Grid item lg={2}></Grid>
                 <Grid item lg={10}>
                     <Box sx={AppointmentStyles().recurringSelectLine}>{renderselectedLine()}</Box>
+                </Grid>
+                <Grid item lg={10}>
+                    <Box sx={AppointmentStyles().recurringSelectLine}>{<><img
+                        style={{ marginRight: "8px", textAlign: "center" }}
+                        src={Caution}
+                    />
+                        {errorString}
+                    </>
+                    }</Box>
                 </Grid>
             </Grid>
 
