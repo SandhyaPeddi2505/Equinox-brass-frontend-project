@@ -166,11 +166,11 @@ function BookingSummaryRightPanel({
               </Typography>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].DURATION}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>04/18/2023 to 09/18/2023</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                 <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].OCCURS_EVERY}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>Monday & Friday</Typography>
+                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
               </Box>
             </Box>
           </Collapse>

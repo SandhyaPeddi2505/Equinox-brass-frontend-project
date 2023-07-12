@@ -361,7 +361,6 @@ const NewAppointmentDialog = ({
           PaperProps={dialogStyle().dialogBoxPaperProps}
           fullWidth
           open={isOpen}
-          onClose={onClose}
         >
           <Box sx={dialogStyle().newAppointmentDialogBox}>
             <IconButton
