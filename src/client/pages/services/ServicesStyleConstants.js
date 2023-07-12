@@ -137,6 +137,13 @@ const ServiceStyles = () => {
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
   };
+  const deactiveServiceGroupAppointment = {
+    minWidth: "40px",
+
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: "#fafafa"
+  };
 
   const serviceGroupAddButton = {
     textTransform: "capitalize",
@@ -195,6 +202,7 @@ const ServiceStyles = () => {
     serviceGroupDialogButton,
     activeServiceGroup,
     deactiveServiceGroup,
+    deactiveServiceGroupAppointment,
     dialogBoxWidth,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
