@@ -363,9 +363,9 @@ const NewAppointmentDialog = ({
           open={isOpen}
           onClose={onClose}
         >
-          <Box sx={{ textAlign: "end", bgcolor: "#fafafa" }}>
+          <Box sx={dialogStyle().newAppointmentDialogBox}>
             <IconButton
-              sx={{ textAlign: "end", width: "28px" }}
+              sx={dialogStyle().newAppointmentDialogCloseIcon}
               size="small"
               aria-label="close"
               color="inherit"

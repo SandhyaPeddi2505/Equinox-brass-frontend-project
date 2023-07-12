@@ -931,7 +931,21 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize"
   };
+  const changeTrainerCalendarViewText = {
+    color: "#84858F",
+    fontSize: "15px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
+  const changeTrainerCalendarViewSubText = {
+    color: "#232429",
+    fontSize: "12px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
   return {
+    changeTrainerCalendarViewText,
+    changeTrainerCalendarViewSubText,
     popOverContainer,
     popOverContent,
     popOverHeader,

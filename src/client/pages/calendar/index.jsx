@@ -361,10 +361,10 @@ const CalenderView = () => {
   const CustomHeader = (data) => {
     return (
       <>
-        <Typography sx={{ color: "#84858F", fontSize: "15px", fontFamily: "Poppins", fontWeight: "400" }}>
+        <Typography sx={CalendarStyles().changeTrainerCalendarViewText}>
           {moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}
         </Typography>
-        <Typography sx={{ color: "#232429", fontSize: "12px", fontFamily: "Poppins", fontWeight: "400" }}>
+        <Typography sx={CalendarStyles().changeTrainerCalendarViewSubText}>
           {moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}
         </Typography>
       </>

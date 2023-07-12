@@ -216,13 +216,11 @@ const SelectServices = ({
         disabled={selectUserApproach === USER_APPROACH.NEW}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
-        <Typography sx={{ marginRight: "15px", color: "#565656", fontSize: "12px", fontWeight: "600" }}>
-          {locales[language].SERVICE_PACKAGES}{" "}
-        </Typography>
+        <Typography sx={AppointmentStyles().servicePackageText}>{locales[language].SERVICE_PACKAGES} </Typography>
         <img src={ServicePackagesIcon} />
       </Button>
       {!isShowServicePackages ? (
-        <Grid container sx={{ marginTop: "40px", height: "285px", overflowY: "scroll" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle}>
           <>
             {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
               <>
@@ -256,7 +254,7 @@ const SelectServices = ({
           </>
         </Grid>
       ) : (
-        <Grid container sx={{ margin: "40px 0", height: "400px", overflowY: "scroll" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle2}>
           {servicePackagesData && (
             <ServicePackages
               isServiceAvailable={isServiceAvailable}

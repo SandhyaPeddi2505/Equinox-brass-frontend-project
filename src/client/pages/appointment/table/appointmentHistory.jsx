@@ -79,11 +79,8 @@ export default function AppointmentHistoryTable(props) {
   return (
     <Box>
       <TableContainer>
-        <Table
-          sx={{ minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" }}
-          aria-label="simple table"
-        >
-          <TableHead sx={{ borderBottom: "1px solid rgba(224, 224, 224, 1)" }}>
+        <Table sx={ServiceStyles().appointmentHistoryTable} aria-label="simple table">
+          <TableHead sx={ServiceStyles().appointmentHistoryTableHead}>
             <TableRow>
               {cell.map((cellName) => {
                 return (

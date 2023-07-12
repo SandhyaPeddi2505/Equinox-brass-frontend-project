@@ -38,7 +38,8 @@ const AppointmentStyles = () => {
     justifyContent: "end",
     border: "1px solid #EEE",
     padding: "10px",
-    borderRadius: "12px", backgroundColor: "#fafafa"
+    borderRadius: "12px",
+    backgroundColor: "#fafafa"
   };
   const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
   const dialogTitle = { fontWeight: "600", fontSize: "16px", color: (theme) => theme.palette.header.groupText };
@@ -494,6 +495,16 @@ const AppointmentStyles = () => {
     },
     ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "#fafafa" }
   };
+  const servicePackageContainerStyle = { marginTop: "40px", height: "285px", overflowY: "scroll" };
+  const servicePackageContainerStyle2 = { margin: "40px 0", height: "400px", overflowY: "scroll" };
+  const servicePackageText = { marginRight: "15px", color: "#565656", fontSize: "12px", fontWeight: "600" };
+  const newAppointmentDetailsWrapper = {
+    height: "400px",
+    overflowY: "scroll"
+  };
+  const newAppointmentDialogBox = { textAlign: "end", bgcolor: "#fafafa" };
+  const selectPractitionerWrapper = { marginLeft: "60px", height: "400px", overflowY: "scroll" };
+  const newAppointmentDialogCloseIcon = { textAlign: "end", width: "28px" };
   const practitionerTabs = {
     flexGrow: 1,
     maxWidth: { xs: 700, sm: 700, lg: "100%" },
@@ -658,6 +669,13 @@ const AppointmentStyles = () => {
     recurringEventDetails,
     recurringCollapseText,
     summaryTotal,
+    newAppointmentDialogBox,
+    newAppointmentDialogCloseIcon,
+    servicePackageContainerStyle,
+    servicePackageContainerStyle2,
+    servicePackageText,
+    newAppointmentDetailsWrapper,
+    selectPractitionerWrapper,
     paymentCardPaper,
     paymentCardDescription,
     addNewGiftCard,
