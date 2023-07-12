@@ -109,6 +109,7 @@ const CalenderView = () => {
       data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.employeeId = navigations?.data?.employeeId;
+      data.locationId = defaulLocation[0]?.locationId;
       const tempEvents = [];
       dispatch(getWeeklyEventsList(data))
         .then((resp) => {
@@ -320,7 +321,6 @@ const CalenderView = () => {
             <img src={shuffleIcon} />
           </Box>
         </Box>
-
       </>
     );
   };
