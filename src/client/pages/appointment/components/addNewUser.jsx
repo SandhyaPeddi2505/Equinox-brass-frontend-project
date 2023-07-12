@@ -5,7 +5,7 @@ import { Autocomplete, Typography, Box, Button, Grid } from "@mui/material";
 import TextFieldInput from "@components/textField";
 import { find as _find, isEmpty } from "lodash";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
+import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
 

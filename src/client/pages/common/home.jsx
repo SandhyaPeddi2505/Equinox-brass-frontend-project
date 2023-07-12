@@ -24,6 +24,7 @@ import { emitter } from "@utils/emitter";
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import { getCachedUser } from "@config/msal-auth";
 import { encryptJSONArrayToBase64 } from "@utils/common.js";
+import NewAppointmentButton from "./newAppointmentButton";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 
 const BorderLinearProgressGreen = styled(LinearProgress)(({ theme }) => ({
@@ -65,81 +66,11 @@ const BorderLinearProgressPink = styled(LinearProgress)(({ theme }) => ({
 const Home = () => {
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
-  const [serviceGroups, setServiceGroups] = useState([]);
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
-  const globalReducer = useSelector((state) => state.globalReducer);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
 
-  /*-----new appointment dropdown utils-----*/
-  const { language } = globalReducer;
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-  const handleDialogOpen = (service) => {
-    handleClose();
-    setAppointmentOpen(!isAppointmentOpen);
-    if (service) {
-      setSelectedService(service);
-    }
-  };
-
-  // SETTING UP HEADER BUTTON
-  useEffect(() => {
-    emitter.setHeaderButtonAttr({
-      anchorEl,
-      ariaControls: anchorEl ? "basic-menu" : undefined,
-      ariaHaspopup: "true",
-      ariaExpanded: anchorEl ? "true" : undefined,
-      handleClose: handleClose,
-      id: "basic-button",
-      isVisible: true,
-      isLoading,
-      menuItemClick: handleDialogOpen,
-      onClickMethod: handleClick,
-      open,
-      options: serviceGroups,
-      showMenu: true,
-      title: locales[language].NEW_APPOINTMENT
-    });
-  }, [language, serviceGroups, open, anchorEl]);
-
-  useEffect(() => {
-    setLoading(true);
-    dispatch(getAllServiceGroups())
-      .unwrap()
-      .then((resp) => {
-        if (resp?.data?.length) {
-          setServiceGroups(
-            resp?.data.map((item) => {
-              return {
-                ...item,
-                label: item.serviceGroupName,
-                id: item.serviceGroupId
-              };
-            })
-          );
-        }
-        setLoading(false);
-      })
-      .catch((err) => {
-        setLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
   useEffect(() => {
     dispatch(masterList())
       .unwrap()
@@ -173,7 +104,7 @@ const Home = () => {
       });
   }, []);
 
-  // get Roles 
+  // get Roles
   useEffect(() => {
     setLoading(true);
     dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
@@ -193,25 +124,20 @@ const Home = () => {
         );
       });
   }, []);
-  const handleAppointmentSuccess = () => {
-    setIsOpenSuccessPopup(true);
-    setAppointmentOpen(false);
-  };
+
   return (
     <>
-      {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
-      )}
-      {isAppointmentOpen && (
-        <NewAppointmentDialog
-          isOpen={isAppointmentOpen}
-          onClose={handleDialogOpen}
-          defaultServiceGroup={selectedService}
-          handleAppointmentSuccess={handleAppointmentSuccess}
-          setSuccessData={(data) => setSuccessData(data)}
-        />
-      )}
       <Grid container spacing={4}>
+        <NewAppointmentButton
+          isAppointmentOpen={isAppointmentOpen}
+          setAppointmentOpen={setAppointmentOpen}
+          isOpenSuccessPopup={isOpenSuccessPopup}
+          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+          selectedService={selectedService}
+          setSelectedService={setSelectedService}
+          successData={successData}
+          setSuccessData={setSuccessData}
+        />
         <Grid item lg={12} md={12} sm={12} disablePadding>
           <Typography>
             Timeframe{" "}

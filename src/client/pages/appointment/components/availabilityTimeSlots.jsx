@@ -77,7 +77,7 @@ function AvailabilityTimeSlots({
                   ...availabilityData,
                   employeeName: getName(item),
                   employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
+                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId, true)
                 });
               }
             });
@@ -158,7 +158,6 @@ function AvailabilityTimeSlots({
       }
       return { ...serviceGrp };
     });
-
     setSelectedSlots(modifiedSlots);
     setAllTabsPayload(updatedTimeSlots);
   }

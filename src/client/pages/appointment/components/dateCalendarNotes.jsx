@@ -137,6 +137,13 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       );
     });
   };
+
+  function shouldDisableDate(date) {
+    //disabling date after 6 months from current date
+    const maxDate = new Date();
+    maxDate.setMonth(maxDate.getMonth() + 6);
+    return date > maxDate;
+  }
   return (
     <>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -160,6 +167,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           }}
           onChange={(newValue) => handleDateClick(newValue)}
           disablePast={true}
+          shouldDisableDate={shouldDisableDate}
         />
       </LocalizationProvider>
       {(availableTimeSlot?.length || note) && (

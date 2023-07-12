@@ -157,7 +157,6 @@ const CalendarStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const updateYesButton = {
-
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     padding: "8px 28px",
@@ -285,7 +284,7 @@ const CalendarStyles = () => {
     fontSize: "18px",
     color: "#39383B",
     display: "flex",
-    width: "200px"
+    width: "216px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
@@ -769,6 +768,7 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px"
   };
+
   const filterListBg = {
     backgroundColor: (theme) => theme.palette.button.backgroundFilterList
   };
@@ -783,7 +783,7 @@ const CalendarStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     backgroundColor: "rgba(140, 113, 223, 0.1)"
   };
-  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const tuneIcon = { color: (theme) => theme.palette.button.main, marginLeft: "8px" };
   const blueChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: "#6391FC",
@@ -931,7 +931,21 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize"
   };
+  const changeTrainerCalendarViewText = {
+    color: "#84858F",
+    fontSize: "15px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
+  const changeTrainerCalendarViewSubText = {
+    color: "#232429",
+    fontSize: "12px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
   return {
+    changeTrainerCalendarViewText,
+    changeTrainerCalendarViewSubText,
     popOverContainer,
     popOverContent,
     popOverHeader,

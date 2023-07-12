@@ -33,9 +33,7 @@ function Row(props) {
   const { language } = globalReducer;
   return (
     <React.Fragment>
-      <TableRow
-        sx={{ "& > *": { borderBottom: "unset", backgroundColor: (theme) => theme.palette.primary.contrastText } }}
-      >
+      <TableRow sx={{ "& > *": { borderBottom: "unset", backgroundColor: "#fafafa" } }}>
         <TableCell align="left" sx={ServiceStyles().tableBody}>
           {row.servicePackageName}
         </TableCell>
@@ -168,7 +166,7 @@ export default function ServicePackages({
   const { language } = globalReducer;
   return (
     <TableContainer sx={AppointmentStyles().tableBody}>
-      <Table aria-label="collapsible table">
+      <Table aria-label="collapsible table" sx={{ backgroundColor: "#fafafa" }}>
         <TableHead>
           <TableRow>
             <TableCell align="left" sx={ServiceStyles().tableHead}>
@@ -192,9 +190,10 @@ export default function ServicePackages({
             </TableCell>
           </TableRow>
         </TableHead>
-        <TableBody>
+        <TableBody sx={{ backgroundColor: "#fafafa" }}>
           {servicePackagesData.map((row) => (
             <Row
+              sx={{ backgroundColor: "#fafafa" }}
               key={row.name}
               row={row}
               isServicesTab={isServicesTab}
