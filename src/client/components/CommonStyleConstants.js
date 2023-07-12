@@ -22,7 +22,7 @@ const CommonStyleConstants = () => {
     marginRight: "30px",
     paddingBottom: "28px",
     position: "fixed",
-    bottom: "64px",
+    bottom: "82px",
     right: "12px",
     backgroundColor: "#fafafa",
     width: "71%"
