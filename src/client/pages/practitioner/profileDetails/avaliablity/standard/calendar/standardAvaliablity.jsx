@@ -27,7 +27,7 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoading, setIsLoading }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
@@ -41,6 +41,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, isLoa
   const [isPopOver, setIsPopOver] = React.useState(null);
   const [showAllLocations, setShowAllLocations] = useState(true);
   const [allLocationRecords, setAllLocationsRecords] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");

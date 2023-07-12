@@ -119,9 +119,9 @@ const CalendarStyles = () => {
   const dialogTitleText = { color: "#84858F", fontSize: "14px", fontWeight: "600", textTransform: "capitalize" };
   const closeIcon = { color: "rgba(132, 133, 143, 1)", cursor: "pointer" };
   const popOverCheckInText = {
-    color: "#8C71DF",
+    fontWeight: "500",
     fontSize: "14px",
-    fontWeight: "500"
+    color: (theme) => theme.palette.success.accentGreen
   };
 
   const noButton = {
