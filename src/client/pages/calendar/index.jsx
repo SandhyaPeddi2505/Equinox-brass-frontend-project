@@ -562,7 +562,12 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              sx={CommonStyleConstants().onlyMyCalendarButton}
+              // sx={CommonStyleConstants().onlyMyCalendarButton}
+              sx={
+                showMyCalendar
+                  ? CommonStyleConstants().onlyMyCalendarButton
+                  : CalendarStyles().onlyMyCalendarButtonUnselected
+              }
               onClick={showOnlyMyCalendar}
             >
               {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
