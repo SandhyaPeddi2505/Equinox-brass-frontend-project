@@ -100,7 +100,7 @@ const AllRoutes = () => {
                 <Route path={paths.usersMain} element={<RolesMain />} />
               </Route>
               <Route path={paths.appointment} element={<Appointment />} />
-              <Route path={paths.staffCalendar} element={<Calendar />} />
+              <Route path={paths.staffCalendar} element={<Appointment />} />
               <Route path={paths.services} element={<Services />} />
               <Route path={paths.client} element={<Client />} />
               <Route path={paths.clientDetails} element={<ClientDetails />} />
