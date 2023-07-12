@@ -10,11 +10,12 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-    ZIP_CODE: /^[0-9]{5}(?:-[0-9]{4})?$/,
+    ZIP_CODE: /^[A-Za-z0-9]{5,10}$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /^(?:\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3}|\+\d\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-.\s]?\d{4}|\d{2}\s?\d{4}\s?\d{4}|\d{3}\.\d{3}\.\d{4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{4}|\+\d\s?\d{3}[-.\s]?\d{4}[-.\s]?\d{4}|\+\d{2}\s?\d{2}\s?\d{4}[-]\d{4}|\+\d\s?\d{3}[-]\d{3}[-]\d{4})$/,
-    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g
+      /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
+    CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
+    CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -116,6 +117,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     DATE_FORMAT: "MM/DD/YYYY",
+    DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
     DATE_TIME_FORMAT: "YYYY-MM-DDTHH:mm:ss.sss[Z]",
     DATE_DAY_FORMAT: "dddd",
@@ -360,10 +362,12 @@ module.exports = {
   PRACTITIONER_TYPES: {
     MALE_LABEL: "male",
     FEMALE_LABEL: "female",
-    NON_BINARY_LABEL: "nonBinary",
+    NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "NA"
+    NA: "NA",
+    ANY: "any",
+    REQUEST: "request"
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
@@ -375,16 +379,19 @@ module.exports = {
   },
   GRATUITY: {
     CASH: "CASH",
-    CUSTOM: ""
-  },
-  PRACTITIONER_VALUES: {
-    ANY_MALE: "anyMale",
-    ANY_FEMALE: "anyFemale",
-    ANY_NON_BINARY: "AnyNonBinary"
+    CUSTOM: "CUSTOM",
+    CUSTOM_DOLLAR: "$",
+    CUSTOM_PERCENTAGE: "%"
   },
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
     { name: "NA", id: "-3" }
-  ]
+  ],
+  API_RESPONSE_TYPE: {
+    USER_DETAILS_REJECTED: "userDetails/rejected",
+    USER_DETAILS_PENDING: "userDetails/pending",
+    NAVIGATIONS_REJECTED: "navigations/rejected",
+    NAVIGATIONS_PENDING: "navigations/pending"
+  }
 };

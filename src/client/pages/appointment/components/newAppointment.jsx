@@ -3,14 +3,14 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { Typography, Box, Button } from "@mui/material";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.jpg";
+import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import NewAppointmentDetails from "./newAppointmentDetails";
 import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import AddNewUser from "./addNewUser";
-import SearchField from "./searchField";
+import AutoCompleteSearch from "./autoCompleteSearch";
 import { USER_APPROACH } from "@config/app-config";
 
 const NewAppointment = ({
@@ -78,7 +78,7 @@ const NewAppointment = ({
         <Box sx={AppointmentStyles().newAppointmentBox}>
           <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
           <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
-          <SearchField
+          <AutoCompleteSearch
             id="disabled-options-demo"
             loading={loading}
             onChange={(event, value) => {
@@ -109,7 +109,7 @@ const NewAppointment = ({
                   {locales[language].SCHEDULE_APPOINTMENT}
                 </Typography>
                 <Button
-                  sx={CommonStyleConstants().borderBlueButtons}
+                  sx={CommonStyleConstants().borderBlueButtonsAppointment}
                   onClick={() => {
                     setSelectUserApproach(USER_APPROACH.NEW);
                     setIsShowBackButton(true);

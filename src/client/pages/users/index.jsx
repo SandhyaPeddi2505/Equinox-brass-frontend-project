@@ -1,19 +1,20 @@
 import "./index.scss";
 
 import { ACTION_OPTIONS, successMessage } from "@config/app-config";
-import { Box, Button, Checkbox, TextField,Chip, Switch, } from "@mui/material";
+import { Box, Button, Checkbox, Chip, Switch, TextField } from "@mui/material";
 import { DisabledByDefaultRounded, KeyboardArrowDown, Search, Tune } from "@mui/icons-material";
 import React, { lazy, useEffect, useState } from "react";
 import { deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
+import Backdrop from "@components/loader";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import InputAdornment from "@mui/material/InputAdornment";
 import UserStyles from "./dialog/userStyleConstants";
 import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import Backdrop from "@components/loader";
+
 const Table = lazy(() => import("./table"));
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 const AddNewUserDialog = lazy(() => import("./dialog/addNewUser"));
@@ -81,7 +82,7 @@ const Users = () => {
     if (option === ACTION_OPTIONS.DELETE) {
       setDeleteOpen(!isDeleteOpen);
     } else if (option === ACTION_OPTIONS.EDIT) {
-      viewDetails(rowData)
+      viewDetails(rowData);
     }
   };
   const handleChange = (event) => {
@@ -211,34 +212,8 @@ const Users = () => {
       renderCell: (params) => {
         return (
           <Box>
-            {!params.row.accessLocked && (
-              <Chip
-              label={'ACTIVE'}
-              sx={{
-                height: "20px",
-                width: "80px",
-                backgroundColor: (theme) =>
-                    theme.palette.success.contrastText,
-                color: (theme) =>theme.palette.success.main ,
-                border: 1,
-                borderColor: (theme) => theme.palette.success.main
-              }}
-            ></Chip>
-            )}
-            {params.row.accessLocked && (
-              <Chip
-              label={'INACTIVE'}
-              sx={{
-                height: "20px",
-                width: "80px",
-                backgroundColor: (theme) =>
-                theme.palette.error.contrastText,
-                color: (theme) =>theme.palette.error.main,
-                border: 1,
-                borderColor: (theme) => theme.palette.error.main
-              }}
-            ></Chip>
-            )}
+            {!params.row.accessLocked && <Chip label={"ACTIVE"} sx={UserStyles().activeChip}></Chip>}
+            {params.row.accessLocked && <Chip label={"INACTIVE"} sx={UserStyles().inactiveChip}></Chip>}
           </Box>
         );
       }
@@ -279,7 +254,7 @@ const Users = () => {
       .unwrap()
       .then((resp) => {
         getUsersList();
-        dispatch(getUsers())
+        dispatch(getUsers());
         dispatch(
           showSnackBar({
             open: true,
@@ -304,8 +279,8 @@ const Users = () => {
   };
 
   const viewDetails = (rowData) => {
-      setRowRecord(rowData);
-      setDetailsOpen(!isDetailsDialogOpen);
+    setRowRecord(rowData);
+    setDetailsOpen(!isDetailsDialogOpen);
   };
   const closeDetails = () => {
     setDetailsOpen(!isDetailsDialogOpen);
@@ -377,9 +352,10 @@ const Users = () => {
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <Search />
+                <Search style={{ fontSize: 18 }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
         <Button
@@ -391,7 +367,7 @@ const Users = () => {
       </Box>
 
       {!isLoading ? (
-        <Table labelRowsPerPage={"Per"}  rows={usersList()} columns={columns} />
+        <Table labelRowsPerPage={"Per"} rows={usersList()} columns={columns} />
       ) : (
         <Backdrop open={isLoading} />
       )}

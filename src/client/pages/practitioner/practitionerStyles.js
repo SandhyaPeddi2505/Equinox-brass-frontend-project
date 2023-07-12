@@ -8,6 +8,17 @@ export const styleData = {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     width: "300px"
   },
+  backButton: {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    paddingBottom: "24px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  },
   profileDataTitle: {
     fontSize: "12px",
     fontWeight: "700",
@@ -15,9 +26,14 @@ export const styleData = {
   },
   dayoffPaper: {
     backgroundColor: (theme) => theme.palette.background.backgroundFilterList,
-    padding: "11px 24px",
-    width: "170px",
+    padding: "0px 0px 0px 24px",
+    width: "138px",
     marginBottom: "28px"
+  },
+  switchLabel: {
+    color: "#44455D",
+    fontSize: "13px",
+    fontWeight: "600"
   },
   calendarBaseStyle: {
     bgcolor: (theme) => theme.palette.background.paper,
@@ -32,6 +48,7 @@ export const styleData = {
   availabilityButtonStyles: {
     display: "flex",
     justifyContent: "end",
+    marginTop: "24px",
     marginBottom: "24px"
   },
   dayoffText: { color: (theme) => theme.palette.header.titleColor, fontWeight: "600", fontSize: "13px" },
@@ -115,12 +132,11 @@ export const styleData = {
     cursor: "pointer"
   },
   startTime: {
-    width: "140px",
-    marginRight: "12px"
+    width: "144px",
+    marginRight: "8px"
   },
   endTime: {
-    width: "140px",
-    marginRight: "12px",
+    width: "144px",
     "& .MuiFormHelperText-root": {
       textAlign: "right",
       fontWeight: "400",
@@ -147,8 +163,12 @@ export const styleData = {
     width: "100%"
   },
   datepickerStyle: {
-    width: "220",
-    marginRight: "12px",
+    width: "189px",
+    marginRight: "10px",
+    svg: { color: "#8C71DF" }
+  },
+  datepickerStyle2: {
+    width: "189px",
     svg: { color: "#8C71DF" }
   },
   switchStyle: {
@@ -161,7 +181,9 @@ export const styleData = {
   },
   badgeCircle: {
     "& .MuiBadge-anchorOriginBottomRightCircular": {
-      right: "19px"
+      right: "19px",
+      height: "5px",
+      minWidth: "5px"
     }
   },
   arrowIcon: { marginTop: "34px", color: (theme) => theme.palette.button.main },

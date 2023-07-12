@@ -1,15 +1,16 @@
-import React, { useEffect, lazy, useState } from "react";
+import { ACTION_OPTIONS, REDUX_KEYS } from "@config/app-config";
 import { Box, TextField } from "@mui/material";
-import { REDUX_KEYS, ACTION_OPTIONS } from "@config/app-config";
+import React, { lazy, useEffect, useState } from "react";
+import { deleteLocation, locationsList } from "@redux/slices/locations.slice";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@mui/material/InputAdornment";
+
 import AttachMoneyIcon from "@mui/icons-material/Search";
-import { locationsList, deleteLocation } from "@redux/slices/locations.slice";
-import { showSnackBar } from "@redux/slices/global";
-import { locales } from "@translations";
-import { emitter } from "@utils/emitter";
-import { styleData } from "./locationsStyles";
 import Backdrop from "@components/loader";
+import InputAdornment from "@mui/material/InputAdornment";
+import { emitter } from "@utils/emitter";
+import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
+import { styleData } from "./locationsStyles";
 
 const Table = lazy(() => import("./table/index"));
 const ActionMenu = lazy(() => import("@components/actionMenu"));
@@ -96,16 +97,24 @@ const Locations = () => {
       setFilteredList(listData);
       return;
     }
-    const filterBySearch = listData.data?.filter((item) => {
-      if (item.name.toLowerCase().includes(searchVal.toLowerCase())) {
+    const filterBySearch = listData?.data?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.zip.includes(searchVal)) {
+      } else if (item?.zip.toLowerCase().includes(searchVal.toLowerCase())) {
         return item;
-      } else if (item.locationCode.includes(searchVal)) {
+      } else if (item?.locationCode?.toLowerCase()?.includes(searchVal.toLowerCase())) {
         return item;
       }
     });
     setFilteredList(filterBySearch);
+  };
+
+  const locationsTableList = () => {
+    if (filteredList.length > 0) {
+      return filteredList;
+    } else if (searchedValue !== "" && filteredList.length < 1) {
+      return [];
+    } else return listData.data;
   };
 
   // DATA COLUMNS
@@ -211,26 +220,22 @@ const Locations = () => {
         <TextField
           size="small"
           placeholder="Search"
-          sx={{ mb: 2, mt: 4, width: "300px", height: "38px" }}
+          sx={{ mb: 2, mt: 0, width: "300px", height: "38px" }}
           label={"Search Location"}
           onChange={searchValue}
           InputProps={{
             endAdornment: (
               <InputAdornment position="end">
-                <AttachMoneyIcon />
+                <AttachMoneyIcon style={{ fontSize: "18px" }} />
               </InputAdornment>
-            )
+            ),
+            style: { height: "38px" }
           }}
         />
       </Box>
       <Box mt={2}>
         {listData.data ? (
-          <Table
-            labelRowsPerPage={"Per"}
-            rows={filteredList?.length ? filteredList : listData?.data}
-            rowClickAction={viewDetails}
-            columns={columns}
-          />
+          <Table labelRowsPerPage={"Per"} rows={locationsTableList()} rowClickAction={viewDetails} columns={columns} />
         ) : null}
       </Box>
       <AddLocation isOpen={isOpenAddLocation} onClose={handleDialogCreateOpen} setIsLoading={setIsLoading} />

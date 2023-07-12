@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { Box, Button, Divider, Grid, InputAdornment, TextField, Typography } from "@mui/material";
-import SearchIcon from "@mui/icons-material/Search";
+import React, { useEffect, useState, useRef } from "react";
+import { Box, Button, CircularProgress, Divider, Grid, Typography } from "@mui/material";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
-import { getServicePackageGroups } from "@redux/slices/servicePackage.slice";
+import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
+import SearchInput from "@pages/appointment/components/searchInput";
+import { fetchServicesByLocationId } from "../../../redux/slices/appointmentSlice";
 
 const SelectServices = ({
   clientId,
@@ -23,21 +24,42 @@ const SelectServices = ({
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
   setServicePackageSelection,
-  servicePackageSelection
+  servicePackageSelection,
+  locationId
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
+  const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
+  const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
   const [serviceGroups, setServiceGroups] = useState([]);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
   const [searchParam, setSearchParam] = useState(null);
+
+  const isFetchingServicePackages = useRef(true);
   useEffect(() => {
-    if (clientId) dispatch(getServicePackageGroups(clientId));
-  }, [clientId]);
+    if (isFetchingServicePackages.current) {
+      isFetchingServicePackages.current = false;
+      return;
+    }
+    if (clientId) {
+      dispatch(getServicePackagesByLocationAndClientIds({ clientId, locationId }));
+    }
+  }, [clientId, locationId]);
+
+  const isFetchingServices = useRef(true);
+  useEffect(() => {
+    if (isFetchingServices.current) {
+      isFetchingServices.current = false;
+      return;
+    }
+    if (locationId) {
+      dispatch(fetchServicesByLocationId(locationId));
+    }
+  }, [locationId]);
 
   useEffect(() => {
     if (selectedGroupId && serviceGroups?.length) {
@@ -47,21 +69,25 @@ const SelectServices = ({
   }, [serviceGroups, selectedGroupId]);
 
   useEffect(() => {
-    if (defaultServiceGroup) {
-      setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+    if (defaultServiceGroup?.serviceGroupId && serviceGroups?.length) {
+      if (serviceGroups.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
+        setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
+      } else {
+        setSelectedGroupId(serviceGroups[0]?.serviceGroupId);
+      }
     }
-  }, [defaultServiceGroup]);
+  }, [defaultServiceGroup, serviceGroups]);
 
   useEffect(() => {
-    if (serviceGroupsData?.length) {
-      setServiceGroups(serviceGroupsData);
+    if (servicesByLocation?.length) {
+      setServiceGroups(servicesByLocation);
     }
-  }, [serviceGroupsData]);
+  }, [servicesByLocation]);
 
   useEffect(() => {
     if (serviceSelection?.length || servicePackageSelection?.length) {
       const allServices = serviceSelection.concat(servicePackageSelection);
-      let grouped_data = _.groupBy(allServices, "serviceGroupName");
+      const grouped_data = _.groupBy(allServices, "serviceGroupName");
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
@@ -70,6 +96,8 @@ const SelectServices = ({
         };
       });
       setServiceSelectionGrouped(modifiedData);
+    } else {
+      setServiceSelectionGrouped([]);
     }
   }, [serviceSelection, servicePackageSelection]);
 
@@ -77,14 +105,15 @@ const SelectServices = ({
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
-    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
       }
-      setServiceSelection((prevSelectedNodes) =>
-        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
-      );
+      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
     } else {
+      if (service.services) {
+        delete service.services;
+      }
       setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
     }
   };
@@ -99,8 +128,12 @@ const SelectServices = ({
     } else {
       if (servicePackageSelection?.length) {
         const index = servicePackageSelection.findIndex((e) => e.eventTypeId === packageData.eventTypeId);
-        servicePackageSelection.splice(index, 1);
-        setServicePackageSelection([...servicePackageSelection]);
+        if (servicePackageSelection?.length === 1) {
+          setServicePackageSelection([]);
+        } else {
+          servicePackageSelection.splice(index, 1);
+          setServicePackageSelection([...servicePackageSelection]);
+        }
       }
     }
   };
@@ -109,7 +142,7 @@ const SelectServices = ({
     let nodeIds = [];
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
-      //Collecting all parent ID's to expand the tree
+      // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
@@ -118,7 +151,7 @@ const SelectServices = ({
     setSearchParam(value);
   };
 
-  //searching if service is available in direct services/packages
+  // searching if service is available in direct services/packages
   const isServiceAvailable = (serviceId, isPackages) => {
     let serviceData;
     if (isPackages) {
@@ -137,7 +170,7 @@ const SelectServices = ({
     } else {
       function getServiceDetails(item) {
         item.services.forEach((eachService) => {
-          if (eachService.serviceId === serviceId) {
+          if (eachService.id === serviceId) {
             serviceData = { ...eachService, serviceGroupName: item.serviceGroupName };
             return "";
           } else if (eachService?.services?.length) {
@@ -145,7 +178,7 @@ const SelectServices = ({
           }
         });
       }
-      serviceGroupsData.forEach((item) => {
+      serviceGroups.forEach((item) => {
         if (item.services?.length) {
           getServiceDetails(item);
         }
@@ -154,7 +187,7 @@ const SelectServices = ({
     return serviceData;
   };
   return (
-    <Box sx={{ marginLeft: "60px" }}>
+    <Box sx={AppointmentStyles().leftSpace}>
       <Typography sx={AppointmentStyles().dialogTitle}>
         {locales[language].SELECT.concat(" ", locales[language].SERVICES)}
       </Typography>
@@ -168,20 +201,11 @@ const SelectServices = ({
           locales[language].TO_CONTINUE
         )}
       </Typography>
-      <TextField
-        size="small"
-        fullWidth
+      <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
-        sx={{ justifyContent: "end", width: "32%" }}
         label={locales[language].SEARCH}
+        disabled={isServiceGroupsLoading}
         onChange={(e) => handleSearch(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
       />
       <Button
         sx={
@@ -192,40 +216,45 @@ const SelectServices = ({
         disabled={selectUserApproach === USER_APPROACH.NEW}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
-        <Typography sx={{ marginRight: "15px" }}>{locales[language].SERVICE_PACKAGES} </Typography>
+        <Typography sx={AppointmentStyles().servicePackageText}>{locales[language].SERVICE_PACKAGES} </Typography>
         <img src={ServicePackagesIcon} />
       </Button>
       {!isShowServicePackages ? (
-        <Grid container sx={{ marginTop: "40px" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle}>
           <>
-            <Grid item lg={7} md={7}>
-              <ServiceGroupTabs
-                serviceGroups={serviceGroups}
-                setSelectedGroupId={setSelectedGroupId}
-                selectedGroupId={selectedGroupId}
-                serviceSelection={serviceSelection}
-                handleServiceGroup={handleServiceGroup}
-                setServiceSelection={setServiceSelection}
-                expanded={expanded}
-                setExpanded={setExpanded}
-                isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                selectedServiceGroupData={selectedServiceGroupData}
-                searchParam={searchParam}
-              />
-            </Grid>
-            <Divider orientation="vertical" flexItem></Divider>
-            <YourServiceSelection
-              serviceSelectionGrouped={serviceSelectionGrouped}
-              servicePackageSelection={servicePackageSelection}
-              handleServicePackage={handleServicePackage}
-              handleServiceGroup={handleServiceGroup}
-              isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-              isServiceAvailable={isServiceAvailable}
-            />
+            {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
+              <>
+                <Grid item lg={7} md={7}>
+                  <ServiceGroupTabs
+                    serviceGroups={serviceGroups}
+                    setSelectedGroupId={setSelectedGroupId}
+                    selectedGroupId={selectedGroupId}
+                    serviceSelection={serviceSelection}
+                    handleServiceGroup={handleServiceGroup}
+                    setServiceSelection={setServiceSelection}
+                    expanded={expanded}
+                    setExpanded={setExpanded}
+                    setSelectedServiceGroupData={setSelectedServiceGroupData}
+                    isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                    selectedServiceGroupData={selectedServiceGroupData}
+                    searchParam={searchParam}
+                  />
+                </Grid>
+                <Divider orientation="vertical" flexItem></Divider>
+                <YourServiceSelection
+                  serviceSelectionGrouped={serviceSelectionGrouped}
+                  servicePackageSelection={servicePackageSelection}
+                  handleServicePackage={handleServicePackage}
+                  handleServiceGroup={handleServiceGroup}
+                  isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                  isServiceAvailable={isServiceAvailable}
+                />
+              </>
+            )}
           </>
         </Grid>
       ) : (
-        <Grid container sx={{ margin: "40px 0" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle2}>
           {servicePackagesData && (
             <ServicePackages
               isServiceAvailable={isServiceAvailable}

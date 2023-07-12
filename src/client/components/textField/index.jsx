@@ -1,7 +1,7 @@
-import React from "react";
 import { Controller } from "react-hook-form";
-import { TextField } from "@mui/material";
 import PropTypes from "prop-types";
+import React from "react";
+import { TextField } from "@mui/material";
 import { errorMessage } from "@config/app-config";
 
 const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequired, hidden }) => {

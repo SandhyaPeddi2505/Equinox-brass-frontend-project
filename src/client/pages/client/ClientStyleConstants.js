@@ -10,6 +10,17 @@ const ClientStyles = () => {
     fontWeight: "600",
     fontSize: "15px"
   };
+  const backButton = {
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    cursor: "pointer",
+    textTransform: "capitalize",
+    marginLeft: "8px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  };
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -715,6 +726,8 @@ const ClientStyles = () => {
     marginTop: "50px",
     paddingBottom: "24px"
   };
+  const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
+  const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
   return {
     clientPaper,
     listItemParentBox,
@@ -827,7 +840,10 @@ const ClientStyles = () => {
     mainContent,
     servicePackagePaymentInfo,
     grandTotalGrid,
-    servicePackagesBox
+    servicePackagesBox,
+    backButton,
+    appointmentHistoryTable,
+    appointmentHistoryTableHead
   };
 };
 

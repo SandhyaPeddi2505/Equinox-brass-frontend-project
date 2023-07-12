@@ -34,10 +34,10 @@ function Stepper({
   const [hideBackButton, setHideBackButton] = useState(true);
 
   useEffect(() => {
-    setCompletedStep(currentStepInParent);
+    setCompletedStep(currentStepInParent > 0 ? currentStepInParent - 1 : 0);
     setCurrentStep(currentStepInParent);
     setCurrentStepInParent instanceof Function && setCurrentStepInParent(currentStepInParent);
-  }, [currentStepInParent]);
+  }, []);
 
   useEffect(() => {}, [completedStep, open]);
 
@@ -111,7 +111,7 @@ function Stepper({
 
   return (
     <>
-      <Box sx={stepperStyle().stepperBox}>
+      <Box sx={stepperStyle().stepperBoxAppointment}>
         <Grid container>
           <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}>
             {stepManager(completedStep, currentStep)}
@@ -126,8 +126,39 @@ function Stepper({
                 </Box>
               )}
               {renderSelectedStepComponent(currentStep)}
+              <Box sx={stepperStyle().stepperButtonsRight}>
+                {showBackButton && !hideBackButton && (
+                  <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
+                    {locales[language].BACK}
+                  </Button>
+                )}
+                {currentStep === 0 && showBackButton && (
+                  <Button sx={stepperStyle().backButtonsAppointment} onClick={() => handleStepOneBackButton()}>
+                    {locales[language].BACK}
+                  </Button>
+                )}
+                {isLoading ? (
+                  <Button sx={stepperStyle().proceedButtons}>
+                    <CircularProgress color="inherit" size={22} />
+                  </Button>
+                ) : currentStep === stepDefinations?.length - 1 && isShowNextButton ? (
+                  <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
+                    {submitButtonText}
+                  </Button>
+                ) : (
+                  isShowNextButton && (
+                    <Button
+                      sx={stepperStyle().proceedButtons}
+                      onClick={() => submitButtonCallBack(proceed)} // proceed
+                      disabled={currentStep >= stepDefinations.length - 1}
+                    >
+                      {currentStep === 0 ? locales[language].ADD_TO_APPOINTMENTLINE : locales[language].SELECT}
+                    </Button>
+                  )
+                )}
+              </Box>
             </Box>
-            <Grid item lg={12} md={12}>
+            {/* <Grid item lg={12} md={12}>
               <Box sx={stepperStyle().stepperButtonsRight}>
                 {showBackButton && !hideBackButton && (
                   <Button sx={stepperStyle().backButtons} onClick={back} disabled={currentStep <= 0}>
@@ -151,7 +182,7 @@ function Stepper({
                   isShowNextButton && (
                     <Button
                       sx={stepperStyle().proceedButtons}
-                      onClick={() => submitButtonCallBack(proceed)} //proceed
+                      onClick={() => submitButtonCallBack(proceed)} // proceed
                       disabled={currentStep >= stepDefinations.length - 1}
                     >
                       {currentStep === 0 ? locales[language].ADD_TO_APPOINTMENTLINE : locales[language].SELECT}
@@ -159,7 +190,7 @@ function Stepper({
                   )
                 )}
               </Box>
-            </Grid>
+            </Grid> */}
           </Grid>
         </Grid>
       </Box>

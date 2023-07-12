@@ -1,6 +1,7 @@
 const AppointmentStyles = () => {
   const dialogBoxMaxWidth = "xl";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
+  const dialogBoxPaperPropsAppointment = { sx: { minHeight: "92vh" } };
   const preferenceDialogTitle = {
     fontWeight: "600",
     fontSize: "16px",
@@ -32,6 +33,14 @@ const AppointmentStyles = () => {
     padding: "10px",
     borderRadius: "12px"
   };
+  const tabsButtonAppointment = {
+    display: "flex",
+    justifyContent: "end",
+    border: "1px solid #EEE",
+    padding: "10px",
+    borderRadius: "12px",
+    backgroundColor: "#fafafa"
+  };
   const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
   const dialogTitle = { fontWeight: "600", fontSize: "16px", color: (theme) => theme.palette.header.groupText };
   const dialogTitleDesc = {
@@ -59,7 +68,9 @@ const AppointmentStyles = () => {
     color: "#E4E4E4",
     "&.Mui-checked": {
       color: "#8C71DF"
-    }
+    },
+
+    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "500" }
   };
   const yourSelection = {
     marginBottom: "12px",
@@ -140,7 +151,8 @@ const AppointmentStyles = () => {
   const profileSummaryBox = {
     padding: "24px",
     backgroundColor: (theme) => theme.palette.primary.contrastText,
-    height: "100%"
+    height: "100%",
+    boxShadow: "none"
   };
   const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
   const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
@@ -160,7 +172,11 @@ const AppointmentStyles = () => {
     overflowY: "auto",
     border: 1,
     borderColor: (theme) => theme.palette.secondary.lightGrey,
-    borderRadius: "8px"
+    borderRadius: "8px",
+    boxShadow: "none !important",
+    "&.MuiPaper-root": {
+      boxShadow: "none"
+    }
   };
   const descriptionTitle = {
     fontWeight: "600",
@@ -178,7 +194,13 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const rateCloseButton = { marginLeft: "12px", color: (theme) => theme.palette.button.main, cursor: "pointer" };
+  const rateCloseButton = {
+    marginLeft: "12px",
+    color: (theme) => theme.palette.button.main,
+    cursor: "pointer",
+    width: "0.8em",
+    height: "0.8em"
+  };
   const addMoreLink = { marginTop: "12px", marginBottom: "12px" };
   const descriptionLabel = {
     fontWeight: "600",
@@ -191,7 +213,8 @@ const AppointmentStyles = () => {
     paddingRight: "40px",
     paddingTop: "6px",
     paddingBottom: "6px",
-    border: "1px solid rgba(0, 0, 0, 0.12)"
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    height: "33px"
   };
   const gratuityCustomBox = {
     width: "10%",
@@ -200,6 +223,12 @@ const AppointmentStyles = () => {
     paddingTop: "6px",
     paddingBottom: "6px",
     border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
+  const addMoreLinkText = {
+    color: "#8C71DF  !important",
+    fontSize: "12px",
+    fontWeight: "500",
+    textDecoration: "underline"
   };
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
@@ -262,9 +291,20 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
-    fontWeight: "400",
-    fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey
+    color: (theme) => theme.palette.secondary.grey,
+    width: "100%",
+    border: "none",
+    "& .MuiOutlinedInputNotchedOutline": {
+      border: "none"
+    },
+    "& .MuiInputBaseInput": {
+      border: "none"
+    }
+  };
+  const customGratuityDropdown = {
+    "& .MuiOutlinedInput-notchedOutline": {
+      border: "none"
+    }
   };
   const summaryBackButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -415,15 +455,18 @@ const AppointmentStyles = () => {
     "&:hover": { cursor: "pointer" }
   };
   const serviceNoteText = {
-    color: (theme) => theme.palette.secondary.grey,
     display: "flex",
     alignItems: "flexStart",
-    fontSize: "15px",
-    fontStyle: "italic"
+    fontSize: "12px",
+    fontStyle: "italic",
+    color: "#84858F",
+    fontFamily: "Poppins",
+    fontWeight: "400"
   };
   const serviceNoteToolTip = {
-    width: "35px",
-    marginRight: "5px"
+    width: "16px",
+    marginRight: "5px",
+    height: "16px"
   };
   const serviceToolTipIcon = {
     marginLeft: "5px",
@@ -436,7 +479,33 @@ const AppointmentStyles = () => {
     cursor: "pointer",
     padding: "0 5px"
   };
-
+  const appointmentTabs = {
+    flexGrow: 1,
+    backgroundColor: "transparent",
+    maxWidth: { xs: 700, sm: 700, lg: "100%" },
+    paddingTop: "0",
+    paddingBottom: "0",
+    [`& .MuiTabs-scrollButtons`]: {
+      color: "#fff",
+      width: "20px",
+      height: "20px",
+      marginBottom: "13px",
+      borderRadius: "50%",
+      backgroundColor: "#8C71DF",
+      "&.Mui-disabled": { opacity: 0 }
+    },
+    ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "transparent" }
+  };
+  const servicePackageContainerStyle = { marginTop: "40px", height: "285px", overflowY: "scroll" };
+  const servicePackageContainerStyle2 = { margin: "40px 0", height: "400px", overflowY: "scroll" };
+  const servicePackageText = { marginRight: "15px", color: "#565656", fontSize: "12px", fontWeight: "600" };
+  const newAppointmentDetailsWrapper = {
+    height: "400px",
+    overflowY: "scroll"
+  };
+  const newAppointmentDialogBox = { textAlign: "end", bgcolor: "#fafafa" };
+  const selectPractitionerWrapper = { marginLeft: "60px", height: "400px", overflowY: "scroll" };
+  const newAppointmentDialogCloseIcon = { textAlign: "end", width: "28px" };
   const practitionerTabs = {
     flexGrow: 1,
     maxWidth: { xs: 700, sm: 700, lg: "100%" },
@@ -494,7 +563,8 @@ const AppointmentStyles = () => {
     paddingRight: "40px",
     paddingTop: "6px",
     paddingBottom: "6px",
-    border: "1px solid #6391FC"
+    border: "1px solid #6391FC",
+    height: "33px"
   };
   const appointmentDialogContent = { paddingLeft: "0px", paddingTop: "0px" };
   const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
@@ -504,7 +574,7 @@ const AppointmentStyles = () => {
     marginTop: "4px",
     marginLeft: "8px"
   };
-  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 }
+  const appointmentCloseBtn = { color: (theme) => theme.palette.secondary.main, mt: 3, mr: 2.5 };
   const appointmentTypographyWrapper = { ml: 3, mr: 3, mt: 2, mb: 2, textAlign: "center" };
   const appointmentDoneTypography = { marginBottom: "16px", color: "#232429", fontSize: 18, fontWeight: "600" };
   const appointmentContentTypography = { marginBottom: "16px", color: "#84858F", fontSize: 14, fontWeight: "400" };
@@ -543,9 +613,18 @@ const AppointmentStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const leftSpace = { marginLeft: "60px" };
+  const addonTitle = {
+    color: (theme) => theme.palette.secondary.main,
+    fontWeight: "600",
+    fontSize: "12px",
+    padding: "5px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
+    dialogBoxPaperPropsAppointment,
+    appointmentTabs,
     preferenceDialogTitle,
     customerServiceContent,
     selectLocDesc,
@@ -558,6 +637,7 @@ const AppointmentStyles = () => {
     checkBoxStyle,
     checkBoxLabel,
     yourSelection,
+    addMoreLinkText,
     yourSelectionDesc,
     anyPractitioner,
     serviceBalanceChip,
@@ -591,6 +671,13 @@ const AppointmentStyles = () => {
     recurringEventDetails,
     recurringCollapseText,
     summaryTotal,
+    newAppointmentDialogBox,
+    newAppointmentDialogCloseIcon,
+    servicePackageContainerStyle,
+    servicePackageContainerStyle2,
+    servicePackageText,
+    newAppointmentDetailsWrapper,
+    selectPractitionerWrapper,
     paymentCardPaper,
     paymentCardDescription,
     addNewGiftCard,
@@ -634,6 +721,7 @@ const AppointmentStyles = () => {
     radioGroups,
     practitionerTabsBox,
     subTabsButton,
+    tabsButtonAppointment,
     availabiltyTabs,
     activeTabGroup,
     deactiveTabGroup,
@@ -649,7 +737,10 @@ const AppointmentStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    leftSpace,
+    customGratuityDropdown,
+    addonTitle
   };
 };
 export default AppointmentStyles;
