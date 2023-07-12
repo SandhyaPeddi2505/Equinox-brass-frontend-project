@@ -197,7 +197,8 @@ const AppointmentStyles = () => {
     paddingRight: "40px",
     paddingTop: "6px",
     paddingBottom: "6px",
-    border: "1px solid rgba(0, 0, 0, 0.12)"
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    height: "33px"
   };
   const gratuityCustomBox = {
     width: "10%",
@@ -511,7 +512,8 @@ const AppointmentStyles = () => {
     paddingRight: "40px",
     paddingTop: "6px",
     paddingBottom: "6px",
-    border: "1px solid #6391FC"
+    border: "1px solid #6391FC",
+    height: "33px"
   };
   const appointmentDialogContent = { paddingLeft: "0px", paddingTop: "0px" };
   const appointmentBox = { backgroundColor: "#FAFAFA", borderRadius: 10 };
