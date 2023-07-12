@@ -1,6 +1,17 @@
 import "./react-big-calendar.css";
 
-import { Box, Typography, Badge, Button, Menu, MenuItem, Checkbox, Select } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Badge,
+  Button,
+  Menu,
+  MenuItem,
+  Checkbox,
+  Select,
+  FormControlLabel,
+  FormGroup
+} from "@mui/material";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import dayjs from "dayjs";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
@@ -32,6 +43,7 @@ import { showSnackBar } from "@redux/slices/global";
 import AppointmentPopover from "./components/appointmentPopover";
 import flatten from "lodash.flatten";
 import Backdrop from "@components/loader";
+import FilterDialogTabs from "./components/filter/filterDialog";
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -52,10 +64,33 @@ const CalenderView = () => {
   const [showMyCalendar, setShowMyCalendar] = useState(false);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [calendarView, setView] = useState("day");
+  const [anchorElMenu, setAnchorElMenu] = useState(null);
+
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [openFilter, setOpenFilter] = useState(false);
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
+
+  const names = [
+    { id: 1, name: "Oliver Hansen" },
+    { id: 2, name: "Van Henry" },
+    { id: 3, name: "April Tucker" }
+    // replace with actual data
+  ];
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    setSelectedIds((prevSelectedIds) => {
+      if (isChecked) {
+        return [...prevSelectedIds, id];
+      } else {
+        return prevSelectedIds.filter((selectedId) => selectedId !== id);
+      }
+    });
+  };
+
   useEffect(() => {
     setIsLoading(true);
     const tempEvents = [];
@@ -392,6 +427,7 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
+      <FilterDialogTabs open={openFilter} onClose={() => setOpenFilter(false)} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}
@@ -485,30 +521,40 @@ const CalenderView = () => {
                   aria-haspopup="true"
                   aria-expanded=""
                   sx={CommonStyleConstants().filterButton}
+                  onClick={(e) => setAnchorElMenu(e.currentTarget)}
                 >
                   <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
                   <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
                 </Button>
                 <Menu
                   id="basic-menu"
-                  anchorEl=""
-                  open=""
-                  onClose=""
+                  anchorEl={anchorElMenu}
+                  open={anchorElMenu}
+                  onClose={() => setAnchorElMenu(null)}
                   MenuListProps={{
                     "aria-labelledby": "basic-button"
                   }}
                 >
-                  <MenuItem sx={CalendarStyles().filterListBg}>
-                    <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                      <Checkbox
-                        sx={{
-                          borderRadius: 0,
-                          color: "#E4E4E4",
-                          "&.Mui-checked": { color: "#8C71DF" }
-                        }}
-                      />
-                      {locales[language].NAME}
-                    </Box>
+                  <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
+                    <FormGroup>
+                      {names.map(({ id, name }) => (
+                        <FormControlLabel
+                          key={id}
+                          control={
+                            <Checkbox
+                              sx={{
+                                borderRadius: 0,
+                                color: "#E4E4E4",
+                                "&.Mui-checked": { color: "#8C71DF" }
+                              }}
+                              checked={selectedIds.includes(id)}
+                              onChange={(event) => handleCheckboxChange(event, id)}
+                            />
+                          }
+                          label={name}
+                        />
+                      ))}
+                    </FormGroup>
                   </MenuItem>
                 </Menu>
               </>
@@ -520,32 +566,11 @@ const CalenderView = () => {
               aria-haspopup="true"
               aria-expanded=""
               sx={CommonStyleConstants().filterButton}
+              onClick={() => setOpenFilter(!openFilter)}
             >
               <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
               <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
             </Button>
-            <Menu
-              id="basic-menu"
-              anchorEl=""
-              open=""
-              onClose=""
-              MenuListProps={{
-                "aria-labelledby": "basic-button"
-              }}
-            >
-              <MenuItem sx={CalendarStyles().filterListBg}>
-                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                  <Checkbox
-                    sx={{
-                      borderRadius: 0,
-                      color: "#E4E4E4",
-                      "&.Mui-checked": { color: "#8C71DF" }
-                    }}
-                  />
-                  {locales[language].NAME}
-                </Box>
-              </MenuItem>
-            </Menu>
           </Box>
           {currentRoute === "/trainer-appointment" && (
             <Select
