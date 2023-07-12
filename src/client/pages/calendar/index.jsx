@@ -3,20 +3,13 @@ import "./react-big-calendar.css";
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import React, { useCallback, useEffect, useMemo, useState, lazy } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { useDispatch, useSelector } from "react-redux";
-import moment from "moment";
-import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
-import flatten from "lodash.flatten";
-import Backdrop from "@components/loader";
+import { useDispatch, useSelector } from "react-redux";
+
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DATE_CONFIG } from "@config/app-config";
@@ -26,11 +19,20 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import flatten from "lodash.flatten";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
+import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import { styled } from "@mui/material/styles";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
@@ -60,11 +62,16 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
+  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
   useEffect(() => {
     if (calendarView === "day") {
       setIsLoading(true);
       const tempEvents = [];
-      const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      const params = {
+        date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+        locationId: defaulLocation[0]?.locationId
+      };
       dispatch(getResourcesList(params))
         .unwrap()
         .then((resp) => {
@@ -264,47 +271,55 @@ const CalenderView = () => {
   const CustomEvent = ({ event }) => {
     return (
       <>
-        <Box component="div">
-          {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
-          {event?.isFirstAppointment ? (
-            <Box sx={CalendarStyles().redFlag}>
-              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-            </Box>
-          ) : (
-            ""
-          )}
-          <Box sx={CalendarStyles().clientNameText}>
-            <Typography
-              component="span"
-              sx={{
-                fontWeight: "600",
-                fontSize: "12px",
-                lineHeight: "18px",
-                textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
-              }}
-            >
-              {getFullName(event?.clientFirstName, event?.clientLastName)}
-            </Typography>
-            {event?.trainerPref ? (
-              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                {event?.trainerPref}
-              </Typography>
+        <Box
+          component="div"
+          onMouseOver={(e) => {
+            setSelectedEvent(event);
+            setIsPopOver(e.target);
+          }}
+        >
+          <Box component="div">
+            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
+            {event?.isFirstAppointment ? (
+              <Box sx={CalendarStyles().redFlag}>
+                <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+              </Box>
             ) : (
               ""
             )}
-          </Box>
+            <Box sx={CalendarStyles().clientNameText}>
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: "600",
+                  fontSize: "12px",
+                  lineHeight: "18px",
+                  textIndent: 0, // Adjust this value based on the desired leading
+                  color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+                }}
+              >
+                {getFullName(event?.clientFirstName, event?.clientLastName)}
+              </Typography>
+              {event?.trainerPref ? (
+                <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                  {event?.trainerPref}
+                </Typography>
+              ) : (
+                ""
+              )}
+            </Box>
 
-          <Typography component="span" sx={CalendarStyles().clientTypeText}>
-            {event?.clientType}
-          </Typography>
-          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
-          <Typography sx={CalendarStyles().eventDurationText}>
-            {getTimeDurationFormatted(event.start, event.end)}
-          </Typography>
-        </Box>
-        <Box sx={CalendarStyles().shuffelIcon}>
-          <img src={shuffleIcon} />
+            <Typography component="span" sx={CalendarStyles().clientTypeText}>
+              {event?.clientType}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
+            <Typography sx={CalendarStyles().eventDurationText}>
+              {getTimeDurationFormatted(event.start, event.end)}
+            </Typography>
+          </Box>
+          <Box sx={CalendarStyles().shuffelIcon}>
+            <img src={shuffleIcon} />
+          </Box>
         </Box>
       </>
     );
@@ -623,7 +638,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -663,7 +678,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -708,7 +723,7 @@ const CalenderView = () => {
                 header: CustomHeader
               }
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover

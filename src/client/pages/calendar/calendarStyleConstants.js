@@ -119,9 +119,9 @@ const CalendarStyles = () => {
   const dialogTitleText = { color: "#84858F", fontSize: "14px", fontWeight: "600", textTransform: "capitalize" };
   const closeIcon = { color: "rgba(132, 133, 143, 1)", cursor: "pointer" };
   const popOverCheckInText = {
-    color: "#8C71DF",
+    fontWeight: "500",
     fontSize: "14px",
-    fontWeight: "500"
+    color: (theme) => theme.palette.success.accentGreen
   };
 
   const noButton = {
@@ -157,7 +157,6 @@ const CalendarStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const updateYesButton = {
-
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     padding: "8px 28px",
@@ -731,6 +730,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const paidFlag = { position: "absolute", top: 0, left: 0 };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.main,
@@ -1101,7 +1101,8 @@ const CalendarStyles = () => {
     updateYesButton,
     updateNoButton,
     paymentSummaryContainer,
-    grandTotalDivider
+    grandTotalDivider,
+    paidFlag
   };
 };
 
