@@ -143,6 +143,21 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const calendarViewButton = {
+    backgroundColor: "#F5F6FA",
+    width: "145px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+    border: "none !important",
+    color: "#565656",
+    fontSize: "12px",
+    fontWeight: "600",
+    ".MuiMenu-paper": {
+      backgroundColor: "#fff"
+    }
+  };
   const onlyMyCalendarButton = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -255,6 +270,7 @@ const CommonStyleConstants = () => {
     confirmYesButton,
     headerButton,
     headerButtonLoading,
+    calendarViewButton,
     getButtonStyles
   };
 };

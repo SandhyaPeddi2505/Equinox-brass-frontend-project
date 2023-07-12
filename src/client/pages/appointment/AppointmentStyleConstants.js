@@ -480,7 +480,7 @@ const AppointmentStyles = () => {
   };
   const appointmentTabs = {
     flexGrow: 1,
-    backgroundColor: "#fafafa",
+    backgroundColor: "transparent",
     maxWidth: { xs: 700, sm: 700, lg: "100%" },
     paddingTop: "0",
     paddingBottom: "0",
@@ -493,7 +493,7 @@ const AppointmentStyles = () => {
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
     },
-    ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "#fafafa" }
+    ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "transparent" }
   };
   const servicePackageContainerStyle = { marginTop: "40px", height: "285px", overflowY: "scroll" };
   const servicePackageContainerStyle2 = { margin: "40px 0", height: "400px", overflowY: "scroll" };

@@ -827,4 +827,7 @@ scrollbar-width: none;
   justify-content: space-between;
   flex-direction: column
 }
+.MuiPickersDay-root {
+  
+}
 /*# sourceMappingURL=react-big-calendar.css.map */
