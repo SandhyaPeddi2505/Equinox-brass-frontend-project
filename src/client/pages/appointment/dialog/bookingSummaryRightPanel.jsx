@@ -16,13 +16,11 @@ import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 import { GRATUITY, REGEX } from "@config/app-config";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { Link } from "react-router-dom";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getPriceFormat } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getPriceFormat } from "@utils/appointment";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 
 function BookingSummaryRightPanel({
