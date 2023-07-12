@@ -12,7 +12,8 @@ import {
   InputAdornment
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import LoginIcon from "@mui/icons-material/Login";
+import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
 import { getTimeSlots, getInitials, getFullName } from "@utils/appointment";
@@ -22,11 +23,13 @@ import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots } from "@redux/slices/universalCalendar.slice";
+import { getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
+import { getCachedUser } from "@config/msal-auth";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [selectedDate, setSelectedDate] = useState(moment(selectedEvent.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
@@ -41,8 +44,9 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       dispatch(getAvailableSlots(selectedEvent?.resourceId))
         .unwrap()
         .then((resp) => {
-          console.log(resp[0].availableSlots);
-          setAvailableSlots(resp[0].availableSlots);
+          if (resp[0]) {
+            setAvailableSlots(resp[0].availableSlots);
+          }
         })
         .catch((err) => {
           dispatch(
@@ -56,6 +60,31 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     };
   }, []);
 
+  const handleCheckIn = () => {
+    const body = {
+      params: {
+        isCheckIn: !selectedEvent?.isCheckIn,
+        clientId: selectedEvent?.customerId,
+        appointmentId: selectedEvent?.id,
+        updatedBy: getCachedUser().username?.toLowerCase()
+      },
+      body: {}
+    };
+    dispatch(updateCheckIn(body))
+      .unwrap()
+      .then((resp) => {
+        setIsCheckIn(true);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
   const formValues = {
     date: new Date(selectedEvent.start),
     time: selectedEvent.start + selectedEvent.end,
@@ -76,6 +105,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
+    onClose();
     navigate("/appointment-details", { state: { selectedEvent } });
   };
 
@@ -113,12 +143,17 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
             <IconButton size="small" sx={{}} aria-label="close">
               <CloseIcon sx={CalendarStyles().closeIcon} fontSize="small" onClick={onClose} />
             </IconButton>
-            <Typography component="div" sx={{}}>
-              <IconButton size="small" aria-label="checkIn" sx={CalendarStyles().loginIcon}>
-                <LoginIcon fontSize="small" />
-              </IconButton>
-              <span style={CalendarStyles().popOverCheckInText}>{locales[language].CHECK_IN}</span>
-            </Typography>
+            {!isCheckIn ? (
+              <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+                <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
+                {locales[language].CHECK_IN}
+              </Typography>
+            ) : (
+              <Typography sx={CalendarStyles().popOverCheckInText}>
+                <img src={CheckedInIcon} />
+                {locales[language].CHECKED_IN}
+              </Typography>
+            )}
           </Box>
         </Box>
 

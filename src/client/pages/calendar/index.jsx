@@ -1,35 +1,22 @@
 import "./react-big-calendar.css";
 
 import {
-  Box,
-  Typography,
   Badge,
+  Box,
   Button,
+  Checkbox,
   Menu,
   MenuItem,
-  Checkbox,
   Select,
+  Typography,
   FormControlLabel,
   FormGroup
 } from "@mui/material";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import dayjs from "dayjs";
-import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { styled } from "@mui/material/styles";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-// import Grid from "@mui/material/Grid";
-import { getInitials, getTrainerPrefColors, getFullName } from "@utils/appointment";
-import CalendarStyles from "./calendarStyleConstants";
-import { locales } from "@translations";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { DATE_CONFIG } from "@config/app-config";
-import TuneIcon from "@mui/icons-material/Tune";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { useCallback, useMemo, useState, useEffect } from "react";
+import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
+import React, { useCallback, useEffect, useMemo, useState, lazy } from "react";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import Popover from "@mui/material/Popover";
 import moment from "moment";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -37,13 +24,29 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import CustomFirstFlag from "./components/customFirstFlag";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
-import { showSnackBar } from "@redux/slices/global";
-import AppointmentPopover from "./components/appointmentPopover";
+import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
 import flatten from "lodash.flatten";
 import Backdrop from "@components/loader";
-import FilterDialogTabs from "./components/filter/filterDialog";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import CalendarStyles from "./calendarStyleConstants";
+import CommonStyleConstants from "../../components/CommonStyleConstants";
+import { DATE_CONFIG } from "@config/app-config";
+import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import Grid from "@mui/material/Grid";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import Popover from "@mui/material/Popover";
+import TuneIcon from "@mui/icons-material/Tune";
+import dayjs from "dayjs";
+import { locales } from "@translations";
+import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import { showSnackBar } from "@redux/slices/global";
+import { styled } from "@mui/material/styles";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+
+const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
+const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
+const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
 const localizer = momentLocalizer(moment);
@@ -72,6 +75,8 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
+  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
   const names = [
     { id: 1, name: "Oliver Hansen" },
@@ -92,38 +97,76 @@ const CalenderView = () => {
   };
 
   useEffect(() => {
-    setIsLoading(true);
-    const tempEvents = [];
-    const params = moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-    dispatch(getResourcesList(params))
-      .unwrap()
-      .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
+    if (calendarView === "day") {
+      setIsLoading(true);
+      const tempEvents = [];
+      const params = {
+        date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+        locationId: defaulLocation[0]?.locationId
+      };
+      dispatch(getResourcesList(params))
+        .unwrap()
+        .then((resp) => {
+          setResourceMap(resp);
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setMyEvents(flatten(tempEvents));
+          const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
+            if (eve.resourceId === Number(currentUserId)) return eve;
+          });
+          setOnlyMyAppointments(onlyMyAppointments);
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
         });
-        setMyEvents(flatten(tempEvents));
-        const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-          if (eve.resourceId === Number(currentUserId)) return eve;
+    }
+  }, [defaultDate, calendarView]);
+
+  useEffect(() => {
+    if (calendarView === "week") {
+      setIsLoading(true);
+      const data = {};
+      data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      data.employeeId = navigations?.data?.employeeId;
+      const tempEvents = [];
+      dispatch(getWeeklyEventsList(data))
+        .then((resp) => {
+          resp?.payload?.forEach((resource) => tempEvents.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setOnlyMyAppointments(flatten(tempEvents));
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
         });
-        setOnlyMyAppointments(onlyMyAppointments);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-        setIsLoading(false);
-      });
-  }, [defaultDate]);
+    }
+  }, [weekStartDate, calendarView]);
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
@@ -131,7 +174,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 8px",
+      padding: "0px 6px 4px 22px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -260,46 +303,55 @@ const CalenderView = () => {
   const CustomEvent = ({ event }) => {
     return (
       <>
-        <Box component="div">
-          {event?.isFirstAppointment ? (
-            <Box sx={CalendarStyles().redFlag}>
-              <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
-            </Box>
-          ) : (
-            ""
-          )}
-          <Box sx={CalendarStyles().clientNameText}>
-            <Typography
-              component="span"
-              sx={{
-                fontWeight: "600",
-                fontSize: "12px",
-                lineHeight: "18px",
-                textIndent: 0, // Adjust this value based on the desired leading
-                color: getTrainerPrefColors(event?.trainerPref).secondaryColor
-              }}
-            >
-              {getFullName(event?.clientFirstName, event?.clientLastName)}
-            </Typography>
-            {event?.trainerPref ? (
-              <Typography component="span" sx={CalendarStyles().trainerPrefText}>
-                {event?.trainerPref}
-              </Typography>
+        <Box
+          component="div"
+          onMouseOver={(e) => {
+            setSelectedEvent(event);
+            setIsPopOver(e.target);
+          }}
+        >
+          <Box component="div">
+            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
+            {event?.isFirstAppointment ? (
+              <Box sx={CalendarStyles().redFlag}>
+                <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
+              </Box>
             ) : (
               ""
             )}
-          </Box>
+            <Box sx={CalendarStyles().clientNameText}>
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: "600",
+                  fontSize: "12px",
+                  lineHeight: "18px",
+                  textIndent: 0, // Adjust this value based on the desired leading
+                  color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+                }}
+              >
+                {getFullName(event?.clientFirstName, event?.clientLastName)}
+              </Typography>
+              {event?.trainerPref ? (
+                <Typography component="span" sx={CalendarStyles().trainerPrefText}>
+                  {event?.trainerPref}
+                </Typography>
+              ) : (
+                ""
+              )}
+            </Box>
 
-          <Typography component="span" sx={CalendarStyles().clientTypeText}>
-            {event?.clientType}
-          </Typography>
-          <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
-          <Typography sx={CalendarStyles().eventDurationText}>
-            {getTimeDurationFormatted(event.start, event.end)}
-          </Typography>
-        </Box>
-        <Box sx={CalendarStyles().shuffelIcon}>
-          <img src={shuffleIcon} />
+            <Typography component="span" sx={CalendarStyles().clientTypeText}>
+              {event?.clientType}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event.services)}</Typography>
+            <Typography sx={CalendarStyles().eventDurationText}>
+              {getTimeDurationFormatted(event.start, event.end)}
+            </Typography>
+          </Box>
+          <Box sx={CalendarStyles().shuffelIcon}>
+            <img src={shuffleIcon} />
+          </Box>
         </Box>
       </>
     );
@@ -379,8 +431,8 @@ const CalenderView = () => {
   })(({ theme, dayIsBetween, isFirstDay, isLastDay }) => ({
     ...(dayIsBetween && {
       borderRadius: 0,
-      backgroundColor: theme.palette.primary.main,
-      color: theme.palette.common.white,
+      backgroundColor: theme.palette.common.white,
+      color: theme.palette.common.black,
       "&:hover, &:focus": {
         backgroundColor: theme.palette.primary.dark
       }
@@ -422,7 +474,6 @@ const CalenderView = () => {
     const date = new Date(val);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
-    // setShowDatePicker(!showDatePicker);
     setDateAnchorEl(null);
   };
   return !isLoading ? (
@@ -609,7 +660,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -649,7 +700,7 @@ const CalenderView = () => {
             components={{
               event: CustomEvent // Override the default Event component
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover
@@ -694,7 +745,7 @@ const CalenderView = () => {
                 header: CustomHeader
               }
             }}
-            step={15}
+            step={30}
             eventPropGetter={eventStyleGetter}
           />
           <Popover

@@ -208,7 +208,7 @@ export const STANDARDAVAILABILITY = {
 
 export const UNIVERSAL_CALENDAR = {
   getResourcesList: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/${data}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/${data?.locationId}/${data?.date}`;
   },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
@@ -223,10 +223,13 @@ export const UNIVERSAL_CALENDAR = {
     return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
   },
   updateCheckIn: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}`;
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
   },
   cancelEvent: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/cancelEvent`;
+  },
+  weekAppointments: (start, end, practitionerId) => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/${start}/${end}/${practitionerId}`;
   }
 };
 export const PERMISSIONS = {
@@ -459,6 +462,4 @@ export const APPOINTMENTS = {
   }
 };
 
-export const User = {
-
-}
+export const User = {};
