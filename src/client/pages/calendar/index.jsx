@@ -33,13 +33,11 @@ import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
 import { styled } from "@mui/material/styles";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
-
 const localizer = momentLocalizer(moment);
 
 const CalenderView = () => {
@@ -55,7 +53,12 @@ const CalenderView = () => {
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-  const [showMyCalendar, setShowMyCalendar] = useState(false);
+  const [showMyCalendar, setShowMyCalendar] = useState(() => {
+    let initialState = false;
+    console.log(window.location.pathname);
+    if (window.location.pathname === "/trainer-appointment") initialState = true;
+    return initialState;
+  });
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [calendarView, setView] = useState("day");
   const [weekStartDate, setWeekStart] = useState(() => {
@@ -64,6 +67,7 @@ const CalenderView = () => {
   });
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+
   useEffect(() => {
     if (calendarView === "day") {
       setIsLoading(true);
@@ -101,7 +105,7 @@ const CalenderView = () => {
           setIsLoading(false);
         });
     }
-  }, [defaultDate, calendarView]);
+  }, [defaultDate, calendarView, window.location.pathname]);
 
   useEffect(() => {
     if (calendarView === "week") {
@@ -694,7 +698,7 @@ const CalenderView = () => {
           )}
         </Box>
       </Box>
-      {myEvents.length > 0 && !showMyCalendar && (
+      {myEvents.length > 0 && (!showMyCalendar || window.location.pathname === "/appointment") && (
         <Box sx={CalendarStyles().calendarContainer}>
           <DragAndDropCalendar
             defaultDate={defaultDate}
@@ -776,7 +780,7 @@ const CalenderView = () => {
           </Popover>
         </Box>
       )}
-      {showMyCalendar && (
+      {showMyCalendar && window.location.pathname === "/trainer-appointment" && (
         <Box sx={CalendarStyles().calendarContainer}>
           <DragAndDropCalendar
             defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
