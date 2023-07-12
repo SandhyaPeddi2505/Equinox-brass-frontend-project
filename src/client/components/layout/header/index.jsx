@@ -280,6 +280,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
             )}
             {headerBtnAttr?.showMenu && (
               <Menu
+                sx={{ backgroundColor: "rgba(0,0,0,0.3)" }}
                 id="basic-menu"
                 anchorEl={headerBtnAttr.anchorEl}
                 open={headerBtnAttr.open}
