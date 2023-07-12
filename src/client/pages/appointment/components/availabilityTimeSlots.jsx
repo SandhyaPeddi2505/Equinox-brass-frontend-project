@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Divider, Grid, Typography, Checkbox, Box, FormGroup, FormControlLabel } from "@mui/material";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -9,6 +8,9 @@ import RecurringAppointment from "@pages/appointment/components/recurringAppoint
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import { fetcCheckAvailiblityServices,setEventRecurringState } from "@redux/slices/appointmentSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { REDUX_KEYS } from "@config/app-config";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -27,12 +29,15 @@ function AvailabilityTimeSlots({
     unSelectedIdTimeSlots: {},
     any: false
   });
+  const dispatch = useDispatch();
   const [isRecurring, setIsRecurring] = useState(false);
   const [selectedSlotDate, setSelectedSlotDate] = useState();
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
+  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
+    dispatch(setEventRecurringState({ state: event.target.checked, data: event.target.checked }));
   };
 
   const getSelectedPractionerData = () => {

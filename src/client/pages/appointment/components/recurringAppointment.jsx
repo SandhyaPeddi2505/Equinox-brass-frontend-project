@@ -20,7 +20,6 @@ import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
 import { fetcCheckAvailiblityServices } from "@redux/slices/appointmentSlice";
-
 import {
     Box,
     Checkbox,
@@ -48,7 +47,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
     const [customInterval, setCustomInterval] = useState(1);
     const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
     const [startDate, setStartDate] = useState(new Date(selectedDate));
-    const [endDate, setEndDate] = useState(new Date());
+    const [endDate, setEndDate] = useState(new Date(selectedDate));
     const [radioValue, setRadioValue] = useState(constants.ONDAY);
     const [dayChange, SetDayChange] = useState(1);
     const [weekChange, SetWeekChange] = useState(1);
@@ -241,95 +240,47 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
     }
 
     const handleCheckAvailability = () => {
+        const payload = {
+          serviceId: timesSlot.serviceId,
+          employeeId: timesSlot.employeeId,
+          locationId: selectedStates.location.id,
+          timeSlot: {
+            start: timesSlot.timeSlots[0].startTime,
+            end: timesSlot.timeSlots[0].endTime,
+          },
+          start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
+          end: moment(endDate).format(DATE_CONFIG.YEAR_FORMAT),
+          recurring_frequency: customInterval,
+          recurring_type: repeatInterval,
+          recurring_type_selections: {},
+        };
+      
         if (repeatInterval === constants.DAY) {
-            const payload = {
-                serviceId: timesSlot.serviceId,
-                employeeId: timesSlot.employeeId,
-                locationId: selectedStates.location.id,
-                timeSlot: {
-                    start: timesSlot.timeSlots[0].startTime,
-                    end: timesSlot.timeSlots[0].endTime
-                  },
-                start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                recurring_frequency: customInterval,
-                recurring_type: repeatInterval,
-                recurring_type_selections: {
-                    day: customInterval,
-                }
-            }
-            console.log('payload DAY', payload);
-            checkAvailabilityCall(payload);
+          payload.recurring_type_selections.day = customInterval;
+          console.log("payload DAY", payload);
+          checkAvailabilityCall(payload);
+        } else if (repeatInterval === constants.WEEK) {
+          payload.recurring_type_selections.week = selectedWeekDays ? selectedWeekDays : [2];
+          console.log("payload WEEK", payload);
+          checkAvailabilityCall(payload);
+        } else if (repeatInterval === constants.MONTH) {
+          if (radioValue === constants.ONDAY) {
+            payload.recurring_type_selections.month = {
+              date_of_month: onDayInput,
+            };
+            console.log("payload MONTH ONDAY", payload);
+          } else if (radioValue === constants.ONTHE) {
+            payload.recurring_type_selections.month = {
+              day_of_month: {
+                week: weekChange,
+                day: dayChange,
+              },
+            };
+            console.log("payload MONTH ONTHE", payload);
+          }
+          checkAvailabilityCall(payload);
         }
-        else if (repeatInterval === constants.WEEK) {
-            const payload = {
-                serviceId: timesSlot.serviceId,
-                employeeId: timesSlot.employeeId,
-                locationId: selectedStates.location.id,
-                timeSlot: {
-                    start: timesSlot.timeSlots[0].startTime,
-                    end: timesSlot.timeSlots[0].endTime
-                  },
-                start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                recurring_frequency: customInterval,
-                recurring_type: repeatInterval,
-                recurring_type_selections: {
-                    week: selectedWeekDays ? selectedWeekDays : [2]
-                }
-            }
-            console.log('payload WEEK', payload);
-            checkAvailabilityCall(payload);
-        }
-        else if (repeatInterval === constants.MONTH) {
-            if (radioValue === constants.ONDAY) {
-                const payload = {
-                    serviceId: timesSlot.serviceId,
-                    employeeId: timesSlot.employeeId,
-                    locationId: selectedStates.location.id,
-                    timeSlot: {
-                        start: timesSlot.timeSlots[0].startTime,
-                        end: timesSlot.timeSlots[0].endTime
-                      },
-                    start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                    end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                    recurring_frequency: customInterval,
-                    recurring_type: repeatInterval,
-                    recurring_type_selections: {
-                        month: {
-                            date_of_month: onDayInput
-                        }
-                    }
-                }
-                console.log('payload MONTH ONDAY', payload);
-                checkAvailabilityCall(payload);
-            } else if (radioValue === constants.ONTHE) {
-                const payload = {
-                    serviceId: timesSlot.serviceId,
-                    employeeId: timesSlot.employeeId,
-                    locationId: selectedStates.location.id,
-                    timeSlot: {
-                        start: timesSlot.timeSlots[0].startTime,
-                        end: timesSlot.timeSlots[0].endTime
-                      },
-                    start: moment(startDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                    end: moment(endDate).format(`${DATE_CONFIG.YEAR_FORMAT} `),
-                    recurring_frequency: customInterval,
-                    recurring_type: repeatInterval,
-                    recurring_type_selections: {
-                        month: {
-                            day_of_month: {
-                                week: weekChange,
-                                day: dayChange
-                            }
-                        }
-                    }
-                }
-                console.log('payload MONTH ONTHE', payload);
-                checkAvailabilityCall(payload);
-            }
-        }
-    };
+      };
     const handelDayChange = (event) => {
         SetDayChange(event.target.value);
         const filteredday = days
@@ -573,10 +524,10 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
         <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
             <Typography sx={AppointmentStyles().repeatTypography} >{locales[language].REPEAT}</Typography>
             <Grid container spacing={1}>
-                <Grid item lg={2}>
+                <Grid item lg={3}>
                     <Typography sx={AppointmentStyles().recurringTimeText}>Start</Typography>
                 </Grid>
-                <Grid item lg={10}>
+                <Grid item lg={9}>
                     <Box sx={{ paddingLeft: "20px", marginTop: "15px" }}>
                         <LocalizationProvider dateAdapter={AdapterDateFns}>
                             <DatePicker
@@ -592,12 +543,12 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
                         {datePickerError && <Box sx={{ color: "red" }}>{locales[language].STARTREQUIRED}</Box>}
                     </Box>
                 </Grid>
-                <Grid item lg={2}>
+                <Grid item lg={3}>
                     <Typography sx={{
                         fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey, textAlign: "right", marginTop: "27px"
                     }}>{locales[language].REPEAT_EVERY}</Typography>
                 </Grid>
-                <Grid item lg={10}>
+                <Grid item lg={9}>
                     <Box sx={{ paddingLeft: "22px", marginTop: "15px" }}>
                         <Input
                             type="tel"
@@ -625,10 +576,10 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
                 <Grid item lg={12}>
                     {renderRadioButtons()}
                 </Grid>
-                <Grid item lg={2}>
+                <Grid item lg={3}>
                     <Typography sx={AppointmentStyles().recurringTimeText}>End</Typography>
                 </Grid>
-                <Grid item lg={10}>
+                <Grid item lg={9}>
                     <Box sx={{ paddingLeft: "20px", marginTop: "15px" }}>
                         <Box>
                             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -645,18 +596,22 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
                         {endDateError && <Box sx={{ color: "red" }}>{locales[language].ENDREQUIRED}</Box>}
                     </Box>
                 </Grid>
-                <Grid item lg={2}></Grid>
-                <Grid item lg={10}>
+                <Grid item lg={3}></Grid>
+                <Grid item lg={9}>
                     <Box sx={AppointmentStyles().recurringSelectLine}>{renderselectedLine()}</Box>
                 </Grid>
-                <Grid item lg={10}>
-                    <Box sx={AppointmentStyles().recurringSelectLine}>{<><img
-                        style={{ marginRight: "8px", textAlign: "center" }}
+                <Grid item lg={12}>
+                    <Box sx={{display: "flex", justifyContent: "start"}}>
+                    <img
+                        style={{ marginRight: "8px", textAlign: "center" ,paddingTop:"12px" }}
                         src={Caution}
                     />
+                    <Box sx={AppointmentStyles().recurringSelectLine}>
                         {errorString}
-                    </>
-                    }</Box>
+                    </Box>
+                   
+                    </Box>
+                    
                 </Grid>
             </Grid>
 

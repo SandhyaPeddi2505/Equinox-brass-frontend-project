@@ -585,7 +585,6 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
-    paddingLeft: "20px",
     marginTop: "15px"};
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
