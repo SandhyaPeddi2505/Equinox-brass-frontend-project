@@ -16,7 +16,7 @@ const ServiceStyles = () => {
     padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "flex-start",
+    justifyContent: "space-between",
     borderRadius: "8px"
   };
 
@@ -184,6 +184,7 @@ const ServiceStyles = () => {
   const priceStyleTypographyDoller = { color: "#737485", height: "15px", paddingLeft: "0" };
   const StyleTypographyDoller = { color: "#737485", height: "15px" };
   const centerAlign = { textAlign: "center" };
+  const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
 
   return {
     servicePaper,
@@ -220,7 +221,8 @@ const ServiceStyles = () => {
     stdAvailablityData,
     StyleTypographyDoller,
     tabStyle,
-    centerAlign
+    centerAlign,
+    tableHead
   };
 };
 

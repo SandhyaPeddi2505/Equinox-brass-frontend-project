@@ -3,7 +3,7 @@ import "./react-big-calendar.css";
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import React, { useCallback, useEffect, useMemo, useState, lazy } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -15,9 +15,9 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
-import flatten from "lodash.flatten";
-import Backdrop from "@components/loader";
+
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DATE_CONFIG } from "@config/app-config";
@@ -28,11 +28,13 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
 import dayjs from "dayjs";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import flatten from "lodash.flatten";
 import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
+
 import { styled } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
@@ -280,7 +282,7 @@ const CalenderView = () => {
           }}
         >
           <Box component="div">
-            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
+            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />

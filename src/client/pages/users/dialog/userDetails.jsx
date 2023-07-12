@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from "react";
+import "./detailsDialog.scss";
+
 import { Box, Button, Dialog, DialogActions, Divider } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import UserHeaderInfo from "./userHeaderInfo";
 import UserLocations from "./userLocations2";
-import "./detailsDialog.scss";
-import { useDispatch, useSelector } from "react-redux";
 
 export default function UserEditDialog(props) {
   const [userInfo, setUserInfo] = useState(() => {
@@ -47,8 +49,17 @@ export default function UserEditDialog(props) {
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <UserHeaderInfo setValidEmail={setValidEmail} setValidPhone={setValidPhone} setUserChange={setUserChange} setPhoneNo={setPhoneNo} setEmailAdd={setEmailAdd} setActiveSwitch={setActiveSwitch} data={props?.data} onClose={handleClose}></UserHeaderInfo>
-        <Divider sx={{ marginLeft: "32px", marginRight: "32px" }} />
+        <UserHeaderInfo
+          setValidEmail={setValidEmail}
+          setValidPhone={setValidPhone}
+          setUserChange={setUserChange}
+          setPhoneNo={setPhoneNo}
+          setEmailAdd={setEmailAdd}
+          setActiveSwitch={setActiveSwitch}
+          data={props?.data}
+          onClose={handleClose}
+        ></UserHeaderInfo>
+        <Divider sx={{ marginLeft: "26px", marginRight: "26px" }} />
         <UserLocations
           handleClose={handleClose}
           getUsersList={props.getUsersList}
@@ -64,7 +75,7 @@ export default function UserEditDialog(props) {
           setIsLoading={props.setIsLoading}
           userData={getUser() || {}}
           userVals={getUser() || {}}
-        ></UserLocations> 
+        ></UserLocations>
       </Dialog>
     </div>
   );
