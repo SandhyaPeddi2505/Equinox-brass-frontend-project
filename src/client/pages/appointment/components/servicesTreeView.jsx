@@ -22,7 +22,7 @@ function ServicesTreeView({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  //searching if service is available in nested services or not
+  // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
     if (searchParam) {
       return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
@@ -46,6 +46,7 @@ function ServicesTreeView({
         label={
           <>
             <Checkbox
+              sx={AppointmentStyles().checkBoxStyle}
               checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
               tabIndex={-1}
               disableRipple

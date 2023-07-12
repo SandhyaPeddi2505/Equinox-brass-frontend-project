@@ -87,7 +87,7 @@ const SelectServices = ({
   useEffect(() => {
     if (serviceSelection?.length || servicePackageSelection?.length) {
       const allServices = serviceSelection.concat(servicePackageSelection);
-      let grouped_data = _.groupBy(allServices, "serviceGroupName");
+      const grouped_data = _.groupBy(allServices, "serviceGroupName");
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
@@ -142,7 +142,7 @@ const SelectServices = ({
     let nodeIds = [];
     if (value) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
-      //Collecting all parent ID's to expand the tree
+      // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
@@ -151,7 +151,7 @@ const SelectServices = ({
     setSearchParam(value);
   };
 
-  //searching if service is available in direct services/packages
+  // searching if service is available in direct services/packages
   const isServiceAvailable = (serviceId, isPackages) => {
     let serviceData;
     if (isPackages) {
@@ -216,11 +216,11 @@ const SelectServices = ({
         disabled={selectUserApproach === USER_APPROACH.NEW}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
-        <Typography sx={{ marginRight: "15px" }}>{locales[language].SERVICE_PACKAGES} </Typography>
+        <Typography sx={AppointmentStyles().servicePackageText}>{locales[language].SERVICE_PACKAGES} </Typography>
         <img src={ServicePackagesIcon} />
       </Button>
       {!isShowServicePackages ? (
-        <Grid container sx={{ marginTop: "40px" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle}>
           <>
             {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
               <>
@@ -254,7 +254,7 @@ const SelectServices = ({
           </>
         </Grid>
       ) : (
-        <Grid container sx={{ margin: "40px 0" }}>
+        <Grid container sx={AppointmentStyles().servicePackageContainerStyle2}>
           {servicePackagesData && (
             <ServicePackages
               isServiceAvailable={isServiceAvailable}

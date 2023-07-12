@@ -9,7 +9,8 @@ import {
   Select,
   TextField,
   Typography,
-  Grid
+  Grid,
+  Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
 
@@ -57,7 +58,7 @@ function BookingSummaryRightPanel({
     }
   };
   return (
-    <Paper sx={AppointmentStyles().descriptionPaper}>
+    <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Box
           sx={{
@@ -135,7 +136,7 @@ function BookingSummaryRightPanel({
             </Grid>
           </Box>
           <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-            <Link>{locales[language].ADD_MORE}</Link>
+            <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
           </Box>
         </Box>
 

@@ -98,3 +98,8 @@
 .MuiTabs-indicator {
   background-color: #8c71df;
 }
+.MuiDataGrid-cell {
+  &:focus {
+    outline: none !important;
+  }
+}
