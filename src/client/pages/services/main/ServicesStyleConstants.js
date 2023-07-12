@@ -241,6 +241,29 @@ const ServiceStyles = () => {
     },
     "&:hover": { backgroundColor: "transparent" }
   };
+  const serviceListPaper = {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    height: "100%",
+    maxHeight: "100vh",
+    overflowY: "auto",
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const groupServiceName = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.info.darkBlue,
+    opacity: "80"
+  };
+
+  const groupServiceDesc = {
+    fontSize: "13px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.info.greyText,
+    opacity: "40"
+  };
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "1px" };
   return {
     servicePaper,
     stepperTitle,
@@ -268,7 +291,11 @@ const ServiceStyles = () => {
     serviceSummaryLabel,
     serviceSummaryLabelInfo,
     errorMessage,
-    checkBoxStyle
+    checkBoxStyle,
+    serviceListPaper,
+    groupServiceName,
+    groupServiceDesc,
+    groupServiceChip
   };
 };
 

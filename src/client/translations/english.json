@@ -295,7 +295,7 @@
   "ASSIGN_ROLES": "Assign Roles",
   "SELECT_LOCATION": "Select Location",
   "LOCATION_NAME": "Location Name",
-  "SEARCH_USERS": "Search Name, email, etc.",
+  "SEARCH_USERS": "Search employee ID, Name, email, etc.",
   "LOADING_DATA": "loading data",
   "SERVICES_NOT_FOUND": "No service data available.",
   "OKAY": "Okay",
