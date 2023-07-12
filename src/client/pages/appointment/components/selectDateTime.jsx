@@ -108,7 +108,6 @@ const SelectDateTime = ({
 
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);
-    setSelectedSlots([]);
     dispatch(getPractitionersAvailabilities(payload))
       .unwrap()
       .then((resp) => {
