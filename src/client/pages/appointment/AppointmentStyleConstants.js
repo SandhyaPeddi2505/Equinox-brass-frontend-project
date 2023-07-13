@@ -24,7 +24,8 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
-    color: "#55565E"
+    color: "#55565E",
+    width: "75%"
   };
   const tabsButton = {
     display: "flex",

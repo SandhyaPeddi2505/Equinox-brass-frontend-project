@@ -19,13 +19,13 @@ const CommonStyleConstants = () => {
 
   const stepperButtonsRight = {
     textAlign: "right",
-    marginRight: "30px",
-    paddingBottom: "28px",
+    marginRight: "38px",
+    // paddingBottom: "28px",
     position: "fixed",
     bottom: "82px",
     right: "12px",
     backgroundColor: "#fafafa",
-    width: "71%"
+    width: "68%"
   };
   const confirmNoButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -52,6 +52,16 @@ const CommonStyleConstants = () => {
     },
     textTransform: "capitalize",
     ml: 1
+  };
+  const proceedButtonsAppointment = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 2
   };
   const backButtons = {
     color: (theme) => theme.palette.button.main,
@@ -265,6 +275,7 @@ const CommonStyleConstants = () => {
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
+    proceedButtonsAppointment,
     assignedText,
     confirmNoButton,
     confirmYesButton,

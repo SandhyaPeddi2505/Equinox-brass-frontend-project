@@ -32,6 +32,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { showSnackBar } from "@redux/slices/global";
 
 import { styled } from "@mui/material/styles";
@@ -732,7 +733,15 @@ const CalenderView = () => {
               vertical: "center",
               horizontal: "right"
             }}
-            sx={CalendarStyles().popOverMainContainer}
+            sx={{
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(0,0,0,0.3)",
+              ".MuiPaper-root": {
+                backgroundImage: `url(${popoverBgImage})`,
+                backgroundRepeat: "no-repeat"
+              }
+            }}
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
           </Popover>
@@ -772,7 +781,12 @@ const CalenderView = () => {
               vertical: "center",
               horizontal: "right"
             }}
-            sx={CalendarStyles().popOverMainContainer}
+            sx={{
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(0,0,0,0.3)",
+              ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            }}
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
           </Popover>
@@ -817,7 +831,12 @@ const CalenderView = () => {
               vertical: "center",
               horizontal: "right"
             }}
-            sx={CalendarStyles().popOverMainContainer}
+            sx={{
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(0,0,0,0.3)",
+              ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            }}
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
           </Popover>

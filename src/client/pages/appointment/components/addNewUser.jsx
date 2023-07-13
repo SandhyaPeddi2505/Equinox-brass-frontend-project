@@ -32,14 +32,14 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
+      <Box sx={{ margin: "60px", height: "400px", overflowY: "auto" }}>
+        <Typography sx={{ marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" }}>
           {locales[language].ADD_NEW_CUSTOMER}
         </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
+        <Typography sx={{ marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" }}>
           {locales[language].MENDETORY_FIELDS}
         </Typography>
-        <Grid container spacing={2}>
+        <Grid container spacing={3}>
           <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
@@ -47,7 +47,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].FIRST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
@@ -59,7 +59,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].LAST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
