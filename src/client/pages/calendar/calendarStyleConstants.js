@@ -97,6 +97,16 @@ const CalendarStyles = () => {
     fontWeight: "300"
   };
 
+  const backButtonContainer = {
+    display: "inline-flex",
+    color: "gray",
+    fontSize: "12px",
+    padding: "10px 0px"
+  };
+
+  const smallFont = {
+    fontSize: "12px"
+  }
   const popOverCustomerIdText = {
     color: "#84858F",
     fontWeight: "400",
@@ -1117,7 +1127,9 @@ const CalendarStyles = () => {
     updateNoButton,
     paymentSummaryContainer,
     grandTotalDivider,
-    paidFlag
+    paidFlag,
+    backButtonContainer,
+    smallFont
   };
 };
 
