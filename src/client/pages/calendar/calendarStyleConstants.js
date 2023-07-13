@@ -955,6 +955,15 @@ const CalendarStyles = () => {
     borderRadius: 0,
     color: "#E4E4E4",
     "&.Mui-checked": { color: "#8C71DF" }
+  }
+  const onlyMyCalendarButtonUnselected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
   };
   return {
     changeTrainerCalendarViewText,
@@ -1133,7 +1142,8 @@ const CalendarStyles = () => {
     boxContentStyle,
     boxContentChildStyle,
     dateCalender,
-    checkboxStyle
+    checkboxStyle,
+    onlyMyCalendarButtonUnselected
   };
 };
 
