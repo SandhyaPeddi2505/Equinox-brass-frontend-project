@@ -944,6 +944,15 @@ const CalendarStyles = () => {
     fontFamily: "Poppins",
     fontWeight: "400"
   };
+  const onlyMyCalendarButtonUnselected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+  };
   return {
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
@@ -1117,6 +1126,7 @@ const CalendarStyles = () => {
     updateNoButton,
     paymentSummaryContainer,
     grandTotalDivider,
+    onlyMyCalendarButtonUnselected,
     paidFlag
   };
 };
