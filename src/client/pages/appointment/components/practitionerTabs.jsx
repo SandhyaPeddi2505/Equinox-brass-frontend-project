@@ -282,8 +282,8 @@ function PractitionerGroupTabs({
         <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
       ) : (
         <>
-          {isEmpty(practitionerValues.male) ||
-          isEmpty(practitionerValues.female) ||
+          {isEmpty(practitionerValues.male) &&
+          isEmpty(practitionerValues.female) &&
           isEmpty(practitionerValues.nonBinary) ? (
             locales[language].NO_PRACTITIONER
           ) : (
