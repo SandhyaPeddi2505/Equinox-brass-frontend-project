@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Grid, Box, Typography, FormControlLabel, FormControl, Radio, RadioGroup } from "@mui/material";
+import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
 import CalendarStyles from "../../../calendarStyleConstants";
 import AppointmentStyles from "../../../../appointment/AppointmentStyleConstants";
 import { useSelector } from "react-redux";
@@ -7,7 +7,6 @@ import { locales } from "@translations";
 import { Controller, useForm } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
-import { isEmpty } from "lodash";
 
 const PractitionerTab = (props) => {
   const { practitionerId, setPractitionerId, practitioner } = props;
@@ -21,13 +20,16 @@ const PractitionerTab = (props) => {
   const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
   const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
 
-  const handleRadioChange = (id) => {
-    const pId = parseInt(id);
-    if (pId) {
-      setPractitionerId(pId);
-    }
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    setPractitionerId((prevSelectedIds) => {
+      if (isChecked) {
+        return [...prevSelectedIds, id];
+      } else {
+        return prevSelectedIds.filter((pId) => pId !== id);
+      }
+    });
   };
-
   const getRadioOptions = (data, label, field) => {
     return (
       <Box sx={{ marginRight: "50px" }}>
@@ -39,37 +41,30 @@ const PractitionerTab = (props) => {
           {label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
             locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
         </Typography>
-        <FormControl>
-          <RadioGroup
-            aria-labelledby="demo-radio-buttons-group-label"
-            defaultValue="Any"
-            name="radio-buttons-group"
-            value={practitionerId}
-            onChange={(e) => handleRadioChange(e.target.value)}
-          >
-            {!isEmpty(data) &&
-              data.map((item, key) => {
-                if (
-                  searchParam
-                    ? item.trainerFirstName.toLowerCase().includes(searchParam.toLowerCase()) ||
-                      item.trainerLastName.toLowerCase().includes(searchParam.toLowerCase())
-                    : true
-                ) {
-                  return (
-                    <>
-                      <FormControlLabel
-                        key={key}
-                        value={item.practitionerId}
-                        control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                        label={item.trainerFirstName + " " + item.trainerLastName}
-                        checked={item.practitionerId === practitionerId}
-                      />
-                    </>
-                  );
-                }
-              })}
-          </RadioGroup>
-        </FormControl>
+        <FormGroup>
+          {data.map((item, key) => {
+            if (
+              searchParam
+                ? item.trainerFirstName.toLowerCase().includes(searchParam.toLowerCase()) ||
+                  item.trainerLastName.toLowerCase().includes(searchParam.toLowerCase())
+                : true
+            ) {
+              return (
+                <FormControlLabel
+                  key={key}
+                  control={
+                    <Checkbox
+                      sx={CalendarStyles().checkboxStyle}
+                      checked={practitionerId.includes(item.practitionerId)}
+                      onChange={(event) => handleCheckboxChange(event, item.practitionerId)}
+                    />
+                  }
+                  label={item.trainerFirstName + " " + item.trainerLastName}
+                />
+              );
+            }
+          })}
+        </FormGroup>
       </Box>
     );
   };

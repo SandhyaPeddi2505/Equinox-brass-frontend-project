@@ -24,7 +24,7 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
   // dateSelector tab
   const [datePref, setDatePref] = useState(dayjs(new Date()));
   // practitioner tab
-  const [practitionerId, setPractitionerId] = useState(null);
+  const [practitionerId, setPractitionerId] = useState([]);
   // customer tab
   const [customers, setCustomers] = useState([]);
   const [customerId, setCustomerId] = useState(null);
@@ -34,6 +34,8 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
   const [serviceGroups, setServiceGroups] = useState([]);
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [serviceSelection, setServiceSelection] = useState([]);
+  const [selectedServices, setSelectedServices] = useState([]); // selected serviceid
+
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
 
   // default tab value
@@ -52,30 +54,60 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
     });
   }, []);
 
+  function changeKeyNames(obj, keyMap) {
+    if (Array.isArray(obj)) {
+      return obj?.map((item) => changeKeyNames(item, keyMap));
+    } else if (typeof obj === "object") {
+      const newObj = {};
+      for (const key in obj) {
+        if (obj?.hasOwnProperty(key)) {
+          const newKey = keyMap[key] || key;
+          newObj[newKey] = changeKeyNames(obj[key], keyMap);
+        }
+      }
+      return newObj;
+    } else {
+      return obj;
+    }
+  }
+
   useEffect(() => {
-    console.log(selectedGroupId, serviceGroups?.length)
     if (selectedGroupId && serviceGroups?.length) {
       const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
-      console.log(ServicesByServiceGroupId, "ServicesByServiceGroupId");
-      setSelectedServiceGroupData(ServicesByServiceGroupId);
+      const keyMap = {
+        serviceId: "id",
+        serviceName: "name"
+      };
+      const modifiedData = changeKeyNames(ServicesByServiceGroupId, keyMap);
+      setSelectedServiceGroupData(modifiedData);
     }
   }, [serviceGroups, selectedGroupId]);
 
   const handleServiceGroup = (event, service) => {
-    // if (event?.stopPropagation) {
-    //   event.stopPropagation();
-    // }
-    // if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
-    //   if (serviceSelection?.length === 1) {
-    //     setServiceSelectionGrouped([]);
-    //   }
-    //   setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
-    // } else {
-    //   if (service.services) {
-    //     delete service.services;
-    //   }
-    //   setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
-    // }
+    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
+      setServiceSelection((prev) => prev.filter((node) => ![service.id].includes(node.id)));
+    } else {
+      setServiceSelection((prev) => [...prev].concat(service));
+    }
+  };
+
+  useEffect(() => {
+    const ids = [];
+    if (serviceSelection) {
+      serviceSelection.forEach((item) => {
+        ids.push(item.id);
+      });
+    }
+    setSelectedServices(ids);
+  }, [serviceSelection]);
+
+  const clearFilters = () => {
+    setGenderPref([]);
+    setPractitionerId([]);
+    setServiceSelection([]);
+    setSelectedServices([]);
+    setCustomerId(null);
+    setDatePref(dayjs(new Date()));
   };
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
@@ -136,6 +168,7 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
             >
               <Box sx={{ p: 3 }}>
                 <Typography>Add Filters</Typography>
+                <Typography onClick={clearFilters}>Clear Filters</Typography>
               </Box>
               <Tab label="Search Customer" {...a11yProps(1)} />
               <Tab label="Date" {...a11yProps(2)} />

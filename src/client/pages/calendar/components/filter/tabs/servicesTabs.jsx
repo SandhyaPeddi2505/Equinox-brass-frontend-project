@@ -1,9 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Grid, Box, Typography, Tab, Tabs } from "@mui/material";
 import CalendarStyles from "../../../calendarStyleConstants";
 import ServiceStyles from "../../../../services/ServicesStyleConstants";
 import AppointmentStyles from "../../../../appointment/AppointmentStyleConstants";
-import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
@@ -12,16 +11,14 @@ import ServicesTreeView from "../../../../appointment/components/servicesTreeVie
 const ServicesTab = ({
   selectedGroupId,
   setSelectedGroupId,
-  setServiceSelection,
   serviceSelection,
   serviceGroupsData,
   selectedServiceGroupData,
-  setSelectedServiceGroupData,
   handleServiceGroup
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
+  const [expanded, setExpanded] = useState([]);
   const { language } = globalReducer;
-  // console.log(selectedServiceGroupData);
   return (
     <>
       <Grid container spacing={4}>
@@ -73,6 +70,8 @@ const ServicesTab = ({
                   )}
                 </Tabs>
               </Box>
+            </Box>
+            <Box>
               {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
                 <>
                   <ServicesTreeView
