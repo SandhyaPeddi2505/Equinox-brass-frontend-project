@@ -1,8 +1,7 @@
 import "./react-big-calendar.css";
 
-import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
+import { Badge, Box, Button, Checkbox, Menu, MenuItem, Typography, FormControlLabel, FormGroup } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,19 +11,14 @@ import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { getResourcesList } from "@redux/slices/universalCalendar.slice";
 
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DATE_CONFIG } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import Grid from "@mui/material/Grid";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
 import dayjs from "dayjs";
@@ -34,10 +28,7 @@ import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
 
-import { styled } from "@mui/material/styles";
-
-const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
-const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
+const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -46,7 +37,6 @@ const localizer = momentLocalizer(moment);
 const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const navigations = useSelector((state) => state.navigationMenus);
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -54,8 +44,31 @@ const CalenderView = () => {
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
+  // filter changes
+  const [anchorElMenu, setAnchorElMenu] = useState(null);
+  const [openFilter, setOpenFilter] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+
+  const names = [
+    { id: 1, name: "Oliver Hansen" },
+    { id: 2, name: "Van Henry" },
+    { id: 3, name: "April Tucker" }
+    // replace with actual data
+  ];
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    setSelectedIds((prevSelectedIds) => {
+      if (isChecked) {
+        return [...prevSelectedIds, id];
+      } else {
+        return prevSelectedIds.filter((selectedId) => selectedId !== id);
+      }
+    });
+  };
 
   useEffect(() => {
     setIsLoading(true);
@@ -318,6 +331,7 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
+      <FilterDialogTabs open={openFilter} onClose={() => setOpenFilter(false)} practitionersData={resourceMap} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -376,74 +390,56 @@ const CalenderView = () => {
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
           <Box sx={CalendarStyles().filterContainer}>
-            <>
-              <Button
-                id="basic-button"
-                size="medium"
-                aria-controls=""
-                aria-haspopup="true"
-                aria-expanded=""
-                sx={CommonStyleConstants().filterButtonCalendar}
-              >
-                {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
-              </Button>
-              <Menu
-                id="basic-menu"
-                anchorEl=""
-                open=""
-                onClose=""
-                MenuListProps={{
-                  "aria-labelledby": "basic-button"
-                }}
-              >
-                <MenuItem sx={CalendarStyles().filterListBg}>
-                  <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                    <Checkbox
-                      sx={{
-                        borderRadius: 0,
-                        color: "#E4E4E4",
-                        "&.Mui-checked": { color: "#8C71DF" }
-                      }}
-                    />
-                    {locales[language].NAME}
-                  </Box>
-                </MenuItem>
-              </Menu>
-            </>
-
             <Button
               id="basic-button"
               size="medium"
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
+              onClick={(e) => setAnchorElMenu(e.currentTarget)}
+              sx={CommonStyleConstants().filterButtonCalendar}
+            >
+              {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorElMenu}
+              open={anchorElMenu}
+              onClose={() => setAnchorElMenu(null)}
+              MenuListProps={{
+                "aria-labelledby": "basic-button"
+              }}
+            >
+              <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
+                <FormGroup>
+                  {names.map(({ id, name }) => (
+                    <FormControlLabel
+                      key={id}
+                      control={
+                        <Checkbox
+                          sx={CalendarStyles().checkboxStyle}
+                          checked={selectedIds.includes(id)}
+                          onChange={(event) => handleCheckboxChange(event, id)}
+                        />
+                      }
+                      label={name}
+                    />
+                  ))}
+                </FormGroup>
+              </MenuItem>
+            </Menu>
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              onClick={() => setOpenFilter(!openFilter)}
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
               <TuneIcon sx={CalendarStyles().tuneIcon} />
             </Button>
-            <Menu
-              id="basic-menu"
-              anchorEl=""
-              open=""
-              onClose=""
-              MenuListProps={{
-                "aria-labelledby": "basic-button"
-              }}
-            >
-              <MenuItem sx={CalendarStyles().filterListBg}>
-                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                  <Checkbox
-                    sx={{
-                      borderRadius: 0,
-                      color: "#E4E4E4",
-                      "&.Mui-checked": { color: "#8C71DF" }
-                    }}
-                  />
-                  {locales[language].NAME}
-                </Box>
-              </MenuItem>
-            </Menu>
           </Box>
         </Box>
       </Box>

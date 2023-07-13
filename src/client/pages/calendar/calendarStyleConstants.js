@@ -944,6 +944,18 @@ const CalendarStyles = () => {
     fontFamily: "Poppins",
     fontWeight: "400"
   };
+  const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };
+  const boxContentChildStyle = { display: "block" };
+  const dateCalender = {
+    width: "276px",
+    maxHeight: "290px",
+    "& .MuiDateCalendar-root": {}
+  };
+  const checkboxStyle = {
+    borderRadius: 0,
+    color: "#E4E4E4",
+    "&.Mui-checked": { color: "#8C71DF" }
+  }
   const onlyMyCalendarButtonUnselected = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -1126,8 +1138,12 @@ const CalendarStyles = () => {
     updateNoButton,
     paymentSummaryContainer,
     grandTotalDivider,
-    onlyMyCalendarButtonUnselected,
-    paidFlag
+    paidFlag,
+    boxContentStyle,
+    boxContentChildStyle,
+    dateCalender,
+    checkboxStyle,
+    onlyMyCalendarButtonUnselected
   };
 };
 

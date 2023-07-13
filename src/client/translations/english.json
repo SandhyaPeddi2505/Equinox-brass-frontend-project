@@ -416,5 +416,14 @@
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
   "FOR": "for",
   "NO_PRACTITIONER": "No practitioner available for selected service",
-  "ADD_ON": "ADD ON"
+  "ADD_ON": "ADD ON",
+
+  "SEARCH_CUSTOMERS":"Search Customers",
+  "SEARCH_CUSTOMERS_CAPTION":"Please select customer by name, member Id, email",
+  "DATE_CAPTION":"Please select date to filter scheduler",
+  "GENDER_CAPTION":"Please select gender to filter scheduler",
+  "PROVIDER":"Provider",
+  "PROVIDER_CAPTION":"Please select provider to filter the scheduler",
+  "SERVICES_CAPTION":"Please select customer by name, member Id, email",
+  "APPLY":"Apply"
 }
