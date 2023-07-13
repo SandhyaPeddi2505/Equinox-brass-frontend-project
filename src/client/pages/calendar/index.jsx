@@ -59,7 +59,6 @@ const CalenderView = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(() => {
     let initialState = false;
-    console.log(window.location.pathname);
     if (window.location.pathname === "/trainer-appointment") initialState = true;
     return initialState;
   });
@@ -566,7 +565,6 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              // sx={CommonStyleConstants().onlyMyCalendarButton}
               sx={
                 showMyCalendar
                   ? CommonStyleConstants().onlyMyCalendarButton
