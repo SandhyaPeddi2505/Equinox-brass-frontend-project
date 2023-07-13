@@ -12,7 +12,8 @@ const initialState = {
   updateMarkAsPaid: { loading: false, data: [], error: "" },
   updateCheckIn: { loading: false, data: [], error: "" },
   availableSlots: { loading: false, data: [], error: "" },
-  weeklyEvents: { loading: false, data: [], error: "" }
+  weeklyEvents: { loading: false, data: [], error: "" },
+  updateEvent: { loading: false, data: [], error: "" }
 };
 
 export const universalCalendarSlice = createSlice({
@@ -146,10 +147,10 @@ export const universalCalendarSlice = createSlice({
       state.updateMarkAsPaid.error = "";
     });
     builder.addCase(updateMarkAsPaid.rejected, (state, action) => {
-      state.updateMarkAsPaid.eventDetails.loading = false;
-      state.updateMarkAsPaid.eventDetails.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.updateMarkAsPaid.eventDetails.error = ""; // action.error.message;
-      state.updateMarkAsPaid.eventDetails.data = [];
+      state.updateMarkAsPaid.loading = false;
+      state.updateMarkAsPaid.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateMarkAsPaid.error = ""; // action.error.message;
+      state.updateMarkAsPaid.data = [];
     });
     builder.addCase(updateCheckIn.pending, (state) => {
       state.updateCheckIn.loading = true;
@@ -205,11 +206,31 @@ export const universalCalendarSlice = createSlice({
       state.weeklyEvents.success = "";
       state.weeklyEvents.data = [];
     });
+    builder.addCase(updateEvent.fulfilled, (state, action) => {
+      state.updateEvent.loading = false;
+      state.updateEvent.success = "success";
+      state.updateEvent.data = [action.payload];
+      state.updateEvent.error = "";
+    });
+    builder.addCase(updateEvent.rejected, (state, action) => {
+      state.updateEvent.loading = false;
+      state.updateEvent.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.updateEvent.error = ""; // action.error.message;
+      state.updateEvent.data = [];
+    });
+    builder.addCase(updateEvent.pending, (state) => {
+      state.updateEvent.loading = true;
+      state.updateEvent.error = "";
+      state.updateEvent.success = "";
+      state.updateEvent.data = [];
+    });
   }
 });
 
-export const getResourcesList = createAsyncThunk("getResourcesList", (data) => {
-  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(data), method: "GET" }).then((response) => response);
+export const getResourcesList = createAsyncThunk("getResourcesList", (payload) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.getResourcesList(), method: "PUT", data: payload }).then(
+    (response) => response
+  );
 });
 
 export const getAvailableSlots = createAsyncThunk("getAvailableSlots", (data) => {
@@ -234,6 +255,11 @@ export const { registerResources, clearRegisterResources } = universalCalendarSl
 
 export const updateMarkAsPaid = createAsyncThunk("updateMarkAsPaid", (data) => {
   return apiCall({ url: UNIVERSAL_CALENDAR.updateMarkAsPaid(), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
+export const updateEvent = createAsyncThunk("updateEvent", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.updateEvent(), method: "PUT", data }).then((response) => {
     return response;
   });
 });

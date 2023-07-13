@@ -28,8 +28,9 @@ import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
 
+const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
+const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
-const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -44,31 +45,12 @@ const CalenderView = () => {
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-  // filter changes
-  const [anchorElMenu, setAnchorElMenu] = useState(null);
-  const [openFilter, setOpenFilter] = useState(false);
-  const [selectedIds, setSelectedIds] = useState([]);
-
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [popOverPosition, setPopOverPosition] = useState({});
+  const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
+  const [isReschuduled, setIsReschuduled] = useState(false);
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
-
-  const names = [
-    { id: 1, name: "Oliver Hansen" },
-    { id: 2, name: "Van Henry" },
-    { id: 3, name: "April Tucker" }
-    // replace with actual data
-  ];
-
-  const handleCheckboxChange = (event, id) => {
-    const isChecked = event.target.checked;
-    setSelectedIds((prevSelectedIds) => {
-      if (isChecked) {
-        return [...prevSelectedIds, id];
-      } else {
-        return prevSelectedIds.filter((selectedId) => selectedId !== id);
-      }
-    });
-  };
 
   useEffect(() => {
     setIsLoading(true);
@@ -81,7 +63,7 @@ const CalenderView = () => {
       .unwrap()
       .then((resp) => {
         setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
+        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
         tempEvents?.flat().forEach((event) => {
           event.resourceId = event?.practitionerId;
           delete event?.practitionerId;
@@ -101,8 +83,43 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
-  }, [defaultDate]);
+  }, [defaultDate, isReschuduled]);
 
+  // filter changes
+  const [anchorElMenu, setAnchorElMenu] = useState(null);
+  const [openFilter, setOpenFilter] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  const names = [
+    { id: 1, name: "Oliver Hansen" },
+    { id: 2, name: "Van Henry" },
+    { id: 3, name: "April Tucker" }
+    // replace with actual data
+  ];
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    setSelectedIds((prevSelectedIds) => {
+      if (isChecked) {
+        return [...prevSelectedIds, id];
+      } else {
+        return prevSelectedIds.filter((selectedId) => selectedId !== id);
+      }
+    });
+  };
+
+  const handleSelectSlot = (event, e) => {
+    setSelectedEmptySlot(event);
+    setShowAddEvent(true);
+    const position = {
+      x: event?.box?.x,
+      y: event?.box?.y
+    };
+    setPopOverPosition(position);
+  };
+  const handleCloseShowAddEvent = () => {
+    setShowAddEvent(false);
+  };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
@@ -171,7 +188,7 @@ const CalenderView = () => {
       const serviceName = item?.name;
       const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
       return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
+    })
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -301,6 +318,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    setIsReschuduled(!isReschuduled)
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -462,6 +480,7 @@ const CalenderView = () => {
           scrollToTime={new Date()}
           selectable
           resizable
+          onSelectSlot={(event, e) => handleSelectSlot(event, e)}
           onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
             event: CustomEvent // Override the default Event component
@@ -481,6 +500,18 @@ const CalenderView = () => {
           sx={CalendarStyles().popOverMainContainer}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+        </Popover>
+        {/* For Showing ADD Event and Other */}
+        <Popover
+          open={showAddEvent}
+          anchorEl={showAddEvent}
+          onClose={handleCloseShowAddEvent}
+          anchorOrigin={{
+            vertical: popOverPosition?.y,
+            horizontal: popOverPosition?.x
+          }}
+        >
+          <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
         </Popover>
       </Box>
     </>
