@@ -35,7 +35,6 @@ import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
 
 import { styled } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
