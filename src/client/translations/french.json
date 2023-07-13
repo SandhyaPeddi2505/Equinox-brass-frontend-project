@@ -395,5 +395,13 @@
   "NO_ADDONS_FOUND": "Aucun add-ons trouvés",
   "FOR": "pour",
   "NO_PRACTITIONER":"Aucun praticien disponible pour le service sélectionné",
-  "OTHER": "Autre"
+  "OTHER": "Autre",
+  "SEARCH_CUSTOMERS":"Rechercher des clients",
+  "SEARCH_CUSTOMERS_CAPTION":"Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
+  "DATE_CAPTION":"Veuillez sélectionner la date pour filtrer le planificateur",
+  "GENDER_CAPTION":"Veuillez sélectionner le sexe pour filtrer le planificateur",
+  "PROVIDER":"Fournisseuse",
+  "PROVIDER_CAPTION":"Veuillez sélectionner le fournisseur pour filtrer le planificateur",
+  "SERVICES_CAPTION":"Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
+  "APPLY":"Appliquer"
 }
