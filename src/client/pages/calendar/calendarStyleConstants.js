@@ -948,8 +948,16 @@ const CalendarStyles = () => {
 
   const saveButton = {
     borderColor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.main,
+    color: "#ffff",
     backgroundColor: (theme) => theme.palette.button.main,
+    border: 1,
+    textTransform: "capitalize"
+  };
+  
+  const disabledButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: "gray",
     border: 1,
     textTransform: "capitalize"
   };
@@ -1168,7 +1176,8 @@ const CalendarStyles = () => {
     boxContentChildStyle,
     dateCalender,
     checkboxStyle,
-    onlyMyCalendarButtonUnselected
+    onlyMyCalendarButtonUnselected,
+    disabledButton
   };
 };
 

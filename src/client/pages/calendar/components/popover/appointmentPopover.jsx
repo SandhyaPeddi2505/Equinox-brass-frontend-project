@@ -121,16 +121,14 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     dispatch(updateEvent(payload))
       .unwrap()
       .then((resp) => {
-        if (resp?.status) {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: resp?.status,
-              type: "success"
-            })
-          );
-          onClose();
-        }
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: `${locales[language].UPDATED} ${locales[language].SUCCESSFULLY}`,
+            type: "success"
+          })
+        );
+        onClose();
       })
       .catch((err) => {
         dispatch(
@@ -305,7 +303,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               disabled={!(isDateChanged && isTimeSlotChanged)}
               autoFocus
               onClick={handleSubmit(onSubmit)}
-              sx={CalendarStyles().saveButton}
+              sx={!(isDateChanged && isTimeSlotChanged) ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
             >
               {locales[language].SAVE}
             </Button>
