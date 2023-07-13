@@ -245,7 +245,7 @@ export const updateCheckIn = createAsyncThunk("updateCheckIn", (body) => {
 });
 export const getWeeklyEventsList = createAsyncThunk("getWeeklyEventsList", (data) => {
   return apiCall({
-    url: UNIVERSAL_CALENDAR.weekAppointments(data.startDate, data.endDate, data.employeeId),
+    url: UNIVERSAL_CALENDAR.weekAppointments(data?.locationId, data?.startDate, data?.endDate, data?.employeeId),
     method: "GET"
   }).then((response) => {
     return response;

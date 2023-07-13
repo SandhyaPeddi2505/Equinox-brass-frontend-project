@@ -34,8 +34,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData }) => {
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RECURRING_EVENT}</Typography>
-            <Typography sx={AppointmentStyles().summaryDataLabel}>03/18/2023</Typography>
-            <Typography sx={AppointmentStyles().summarySubTitle}>Every Monday & Friday</Typography>
+            <Typography sx={AppointmentStyles().summaryDataLabel}></Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}></Typography>
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>

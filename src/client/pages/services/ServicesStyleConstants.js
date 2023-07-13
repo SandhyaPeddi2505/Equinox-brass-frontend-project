@@ -16,7 +16,7 @@ const ServiceStyles = () => {
     padding: (theme) => theme.spacing(2, 2),
     display: "flex",
     flexDirection: "column",
-    justifyContent: "flex-start",
+    justifyContent: "space-between",
     borderRadius: "8px"
   };
 
@@ -137,6 +137,13 @@ const ServiceStyles = () => {
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
   };
+  const deactiveServiceGroupAppointment = {
+    minWidth: "40px",
+
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: "#fafafa"
+  };
 
   const serviceGroupAddButton = {
     textTransform: "capitalize",
@@ -177,6 +184,7 @@ const ServiceStyles = () => {
   const priceStyleTypographyDoller = { color: "#737485", height: "15px", paddingLeft: "0" };
   const StyleTypographyDoller = { color: "#737485", height: "15px" };
   const centerAlign = { textAlign: "center" };
+  const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
 
   return {
     servicePaper,
@@ -195,6 +203,7 @@ const ServiceStyles = () => {
     serviceGroupDialogButton,
     activeServiceGroup,
     deactiveServiceGroup,
+    deactiveServiceGroupAppointment,
     dialogBoxWidth,
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -212,7 +221,8 @@ const ServiceStyles = () => {
     stdAvailablityData,
     StyleTypographyDoller,
     tabStyle,
-    centerAlign
+    centerAlign,
+    tableHead
   };
 };
 

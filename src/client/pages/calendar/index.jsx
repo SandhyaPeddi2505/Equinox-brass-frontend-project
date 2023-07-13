@@ -3,7 +3,7 @@ import "./react-big-calendar.css";
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import React, { useCallback, useEffect, useMemo, useState, lazy} from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -12,11 +12,12 @@ import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
-import flatten from "lodash.flatten";
-import Backdrop from "@components/loader";
+
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
 import { DATE_CONFIG } from "@config/app-config";
@@ -27,11 +28,13 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
 import dayjs from "dayjs";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import flatten from "lodash.flatten";
 import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import { showSnackBar } from "@redux/slices/global";
+
 import { styled } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
@@ -109,6 +112,7 @@ const CalenderView = () => {
       data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.employeeId = navigations?.data?.employeeId;
+      data.locationId = defaulLocation[0]?.locationId;
       const tempEvents = [];
       dispatch(getWeeklyEventsList(data))
         .then((resp) => {
@@ -278,7 +282,7 @@ const CalenderView = () => {
           }}
         >
           <Box component="div">
-            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={{ position: "absolute", top: 4, left: 6 }} />}
+            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
@@ -320,7 +324,6 @@ const CalenderView = () => {
             <img src={shuffleIcon} />
           </Box>
         </Box>
-
       </>
     );
   };
@@ -360,10 +363,14 @@ const CalenderView = () => {
   const endOfWeek = moment(weekStartDate).endOf("week").format();
   const CustomHeader = (data) => {
     return (
-      <>
-        <Typography>{moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}</Typography>
-        <Typography sx={{ color: "black" }}>{moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}</Typography>
-      </>
+      <Box sx={{ textAlign: "start" }}>
+        <Typography sx={CalendarStyles().changeTrainerCalendarViewText}>
+          {moment(data?.date).format(DATE_CONFIG.DATE_DAY_FORMAT)}
+        </Typography>
+        <Typography sx={CalendarStyles().changeTrainerCalendarViewSubText}>
+          {moment(data?.date).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}
+        </Typography>
+      </Box>
     );
   };
 
@@ -380,8 +387,8 @@ const CalenderView = () => {
     }
 
     const dayIsBetween = day.isBetween(moment(weekStartDate), moment(endOfWeek), null, "[]");
-    const isFirstDay = moment(day).isSame(weekStartDate, "day");
-    const isLastDay = moment(day).isSame(endOfWeek, "day");
+    const isFirstDay = day.isSame(moment(weekStartDate), "day");
+    const isLastDay = day.isSame(moment(endOfWeek), "day");
     return (
       <CustomPickersDay
         {...other}
@@ -399,10 +406,11 @@ const CalenderView = () => {
   })(({ theme, dayIsBetween, isFirstDay, isLastDay }) => ({
     ...(dayIsBetween && {
       borderRadius: 0,
-      backgroundColor: theme.palette.common.white,
+      backgroundColor: "rgba(220, 212, 242, 1)",
       color: theme.palette.common.black,
       "&:hover, &:focus": {
-        backgroundColor: theme.palette.primary.dark
+        backgroundColor: "rgba(220, 212, 242, 0.7)",
+        border: "1px solid #A4A4A4"
       }
     }),
     ...(isFirstDay && {
@@ -410,8 +418,8 @@ const CalenderView = () => {
       borderBottomLeftRadius: "50%"
     }),
     ...(isLastDay && {
-      borderTopRightRadius: "50%",
-      borderBottomRightRadius: "50%"
+      borderTopRightRadius: "50% !important",
+      borderBottomRightRadius: "50% !important"
     })
   }));
   const handleBeforeWeek = () => {
@@ -496,13 +504,42 @@ const CalenderView = () => {
             vertical: "bottom",
             horizontal: "left"
           }}
+          sx={{ backgroundColor: "rgba(0,0,0,0.3)", ".MuiPaper-root": { backgroundColor: "#fafafa" } }}
         >
           {calendarView === "day" && (
-            <DateCalendar value={dayjs(defaultDate)} onChange={(newValue) => setValue(newValue)} />
+            <DateCalendar
+              value={dayjs(defaultDate)}
+              onChange={(newValue) => setValue(newValue)}
+              sx={{
+                "& .MuiPickersDay-root": {
+                  "&.Mui-selected": {
+                    border: "1px solid #A4A4A4",
+                    color: "black",
+                    borderRadius: "50%",
+                    backgroundColor: "#fafafa",
+                    "&:hover": {
+                      backgroundColor: "rgba(0, 0, 0, 0.04)"
+                    }
+                  }
+                }
+              }}
+            />
           )}
           {calendarView === "week" && (
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DateCalendar
+                sx={{
+                  "& .MuiPickersDay-root": {
+                    "&.Mui-selected": {
+                      border: "1px solid #A4A4A4",
+                      color: "#000",
+                      backgroundColor: "rgba(220, 212, 242, 1)",
+                      "&:hover": {
+                        backgroundColor: "rgba(0, 0, 0, 0.04)"
+                      }
+                    }
+                  }
+                }}
                 value={dayjs(defaultDate)}
                 onChange={(newValue) => setValue(newValue)}
                 slots={{ day: Day }}
@@ -523,10 +560,10 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              sx={CommonStyleConstants().filterButton}
+              sx={CommonStyleConstants().onlyMyCalendarButton}
               onClick={showOnlyMyCalendar}
             >
-              {locales[language].ONLY_MY_CALENDAR}
+              {locales[language].ONLY_MY_CALENDAR} <img src={calendarIconBlue} style={CalendarStyles().tuneIcon} />
             </Button>
           )}
           <Box sx={CalendarStyles().filterContainer}>
@@ -538,10 +575,9 @@ const CalenderView = () => {
                   aria-controls=""
                   aria-haspopup="true"
                   aria-expanded=""
-                  sx={CommonStyleConstants().filterButton}
+                  sx={CommonStyleConstants().filterButtonCalendar}
                 >
-                  <img src={sortIconBlue} style={CalendarStyles().tuneIcon} /> {locales[language].SORT_BY}{" "}
-                  <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+                  {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
                 </Button>
                 <Menu
                   id="basic-menu"
@@ -573,10 +609,10 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
-              sx={CommonStyleConstants().filterButton}
+              sx={CommonStyleConstants().filterButtonCalendar}
             >
-              <TuneIcon sx={CalendarStyles().tuneIcon} /> {locales[language].FILTER}
-              <KeyboardArrowDownIcon sx={CalendarStyles().keyBoardArrowDown} />
+              {locales[language].FILTER}
+              <TuneIcon sx={CalendarStyles().tuneIcon} />
             </Button>
             <Menu
               id="basic-menu"
@@ -603,13 +639,59 @@ const CalenderView = () => {
           </Box>
           {currentRoute === "/trainer-appointment" && (
             <Select
-              sx={CommonStyleConstants().filterButton}
+              sx={{
+                backgroundColor: "#F5F6FA",
+                width: "145px",
+                height: "38px",
+                justifyContent: "space-between",
+                alignItems: "center",
+                textTransform: "capitalize",
+                border: "none !important",
+                color: "#565656",
+                fontSize: "12px",
+                fontWeight: "600",
+                "&.MuiMenu-paper": {
+                  backgroundColor: "#fff"
+                }
+              }}
               disabled={!showMyCalendar}
               value={calendarView}
               onChange={changeCalendarView}
             >
-              <MenuItem value={"day"}>{locales[language].DAY_VIEW}</MenuItem>
-              <MenuItem value={"week"}>{locales[language].WEEK_VIEW}</MenuItem>
+              <MenuItem
+                disableRipple
+                value={"day"}
+                sx={{
+                  color: "#232429",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  "&.Mui-selected": {
+                    color: (theme) => theme.palette.primary.main,
+                    bgcolor: "transparent",
+                    "&:hover": { bgcolor: "transparent" }
+                  },
+                  "&:hover": { bgcolor: "transparent" }
+                }}
+              >
+                {locales[language].DAY_VIEW}
+              </MenuItem>
+              <MenuItem
+                disableRipple
+                value={"week"}
+                sx={{
+                  color: "#232429",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  "&.Mui-selected": {
+                    color: (theme) => theme.palette.primary.main,
+                    bgcolor: "transparent",
+                    "&:hover": { bgcolor: "transparent" }
+                  },
+                  "&:hover": { bgcolor: "transparent" }
+                }}
+              >
+                {locales[language].WEEK_VIEW}
+              </MenuItem>
             </Select>
           )}
         </Box>

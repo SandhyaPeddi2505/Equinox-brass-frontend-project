@@ -96,7 +96,7 @@ const BookingSummaryDialog = ({
       phone: customerDetails.phone,
       customerId: customerDetails.clientId || 0,
       isGuest: Boolean(!customerDetails.clientId),
-      createdBy: createdBy,
+      createdBy,
       serviceDetails: services?.length
         ? services.map((service) => {
             const serviceId = service.isPackage ? service.eventTypeId : service.id;
@@ -133,8 +133,8 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes: notes,
-    createdBy: createdBy,
+    notes,
+    createdBy,
     modifiedBy: createdBy
   };
   const handleSubmit = () => {
@@ -210,7 +210,7 @@ const BookingSummaryDialog = ({
                     <PaymentDetails grandTotal={calculateGrandTotal()} />
                   </Grid>
                   <Grid item lg={12} md={12}>
-                    <Paper sx={AppointmentStyles().notesSummaryPaper}>
+                    <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>
                       <Box sx={{ margin: "24px" }}>
                         <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
                           <img src={NotesIcon} />
