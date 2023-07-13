@@ -3,7 +3,7 @@ import "./react-big-calendar.css";
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
-import React, { useCallback, useEffect, useMemo, useState, lazy } from "react";
+import React, { useCallback, useEffect, useMemo, useState, lazy} from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -614,7 +614,7 @@ const CalenderView = () => {
           )}
         </Box>
       </Box>
-      {myEvents.length > 0 && !showMyCalendar && (
+      {!showMyCalendar && (
         <Box sx={CalendarStyles().calendarContainer}>
           <DragAndDropCalendar
             defaultDate={defaultDate}
@@ -654,46 +654,7 @@ const CalenderView = () => {
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
           </Popover>
-        </Box>
-      )}
-      {myEvents.length === 0 && !showMyCalendar && (
-        <Box sx={CalendarStyles().calendarContainer}>
-          <DragAndDropCalendar
-            defaultDate={defaultDate}
-            defaultView={Views.DAY}
-            view={calendarView.toLocaleLowerCase()}
-            onEventDrop={moveEvent}
-            onEventResize={resizeEvent}
-            views={views}
-            events={[]}
-            localizer={localizer}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            selectable
-            resizable
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent // Override the default Event component
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
-          <Popover
-            id={popOverId}
-            open={open}
-            anchorEl={isPopOver}
-            onClose={handleClose}
-            anchorOrigin={{
-              vertical: "center",
-              horizontal: "right"
-            }}
-            sx={CalendarStyles().popOverMainContainer}
-          >
-            <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
-          </Popover>
+         
         </Box>
       )}
       {showMyCalendar && (
