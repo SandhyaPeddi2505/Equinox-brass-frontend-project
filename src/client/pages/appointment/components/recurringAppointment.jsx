@@ -8,7 +8,8 @@ import { locales } from "@translations";
 import moment from "moment";
 import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
-
+import { fetcCheckAvailiblityServices,setEventRecurringState,settRecurringPayload } from "@redux/slices/appointmentSlice";
+import { REDUX_KEYS } from "@config/app-config";
 import sicon from "@assets/images/svg/sicon.svg";
 import micon from "@assets/images/svg/micon.svg";
 import wicon from "@assets/images/svg/wicon.svg";
@@ -19,7 +20,6 @@ import miconselected from "@assets/images/svg/miconselected.svg";
 import wiconselected from "@assets/images/svg/wiconselected.svg";
 import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
-import { fetcCheckAvailiblityServices } from "@redux/slices/appointmentSlice";
 import {
     Box,
     Checkbox,
@@ -229,6 +229,9 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate,select
     };
     // error binding
     const checkAvailabilityCall = (payload) => {
+
+        dispatch(settRecurringPayload({ state: 'Success', data: payload }));
+        dispatch(setEventRecurringState({ state: false, data:  false}));
         dispatch(fetcCheckAvailiblityServices(payload))
             .unwrap()
             .then((resp) => {

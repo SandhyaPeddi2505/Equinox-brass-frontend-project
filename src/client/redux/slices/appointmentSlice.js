@@ -10,7 +10,8 @@ const initialState = {
   data: [],
   recurringData:[],
   recurringError:"",
-  recurringCheckState: { state: "", data: {} }
+  recurringCheckState: { state: "", data: {} },
+  recurringPayloadCheck: { state: "", data: {} }
 };
 
 export const appointmentSlice = createSlice({
@@ -20,6 +21,9 @@ export const appointmentSlice = createSlice({
   reducers: {
     setEventRecurringState: (state, action) => {
       state.recurringCheckState = action.payload;
+    },
+    settRecurringPayload: (state, action) => {
+      state.recurringPayloadCheck = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -115,5 +119,5 @@ export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
 
-export const { setEventRecurringState} = appointmentSlice.actions;
+export const { setEventRecurringState,settRecurringPayload} = appointmentSlice.actions;
 export default appointmentSlice.reducer;
