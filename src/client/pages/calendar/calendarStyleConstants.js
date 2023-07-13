@@ -215,6 +215,11 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px"
   };
+  const buttonAppointment = {
+    textTransform: "capitalize",
+    marginRight: "8px",
+    color: "black"
+  };
   const markAsPaidButton = {
     background: "#8c71df",
     color: "white",
@@ -272,6 +277,12 @@ const CalendarStyles = () => {
   const warningText = {
     fontSize: "12px",
     color: "gray"
+  };
+  const warningTextViewDetails = {
+    fontSize: "12px",
+    color: "gray",
+    width: "260px",
+    wordWrap: "break-word"
   };
   const loginIcon = { color: "rgb(140 113 223)" };
 
@@ -938,7 +949,7 @@ const CalendarStyles = () => {
   const saveButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
-    backgroundColor: "#D0D1D6",
+    backgroundColor: (theme) => theme.palette.button.main,
     border: 1,
     textTransform: "capitalize"
   };
@@ -1129,7 +1140,9 @@ const CalendarStyles = () => {
     grandTotalDivider,
     paidFlag,
     backButtonContainer,
-    smallFont
+    smallFont,
+    buttonAppointment,
+    warningTextViewDetails
   };
 };
 

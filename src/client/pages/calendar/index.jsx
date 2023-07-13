@@ -38,7 +38,8 @@ import { styled } from "@mui/material/styles";
 
 const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
 const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
-const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
+const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
+const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 
@@ -60,10 +61,14 @@ const CalenderView = () => {
   const [showMyCalendar, setShowMyCalendar] = useState(false);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
   const [calendarView, setView] = useState("day");
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [popOverPosition, setPopOverPosition] = useState({});
+  const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
+  const [isReschuduled, setIsReschuduled] = useState(false);
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
   useEffect(() => {
@@ -103,7 +108,7 @@ const CalenderView = () => {
           setIsLoading(false);
         });
     }
-  }, [defaultDate, calendarView]);
+  }, [defaultDate, calendarView, isReschuduled]);
 
   useEffect(() => {
     if (calendarView === "week") {
@@ -139,6 +144,18 @@ const CalenderView = () => {
     }
   }, [weekStartDate, calendarView]);
 
+  const handleSelectSlot = (event, e) => {
+    setSelectedEmptySlot(event);
+    setShowAddEvent(true);
+    const position = {
+      x: event?.box?.x,
+      y: event?.box?.y
+    };
+    setPopOverPosition(position);
+  };
+  const handleCloseShowAddEvent = () => {
+    setShowAddEvent(false);
+  };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
@@ -204,10 +221,10 @@ const CalenderView = () => {
 
   const getEventServicesFormatted = (services) => {
     return services?.map((item) => {
-      const serviceName = item.name;
+      const serviceName = item?.name;
       const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
       return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
+    })
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -337,6 +354,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    setIsReschuduled(!isReschuduled)
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -716,6 +734,7 @@ const CalenderView = () => {
             scrollToTime={new Date()}
             selectable
             resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
             onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
             components={{
               event: CustomEvent // Override the default Event component
@@ -736,7 +755,18 @@ const CalenderView = () => {
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
           </Popover>
-         
+          {/* For Showing ADD Event and Other */}
+          <Popover
+            open={showAddEvent}
+            anchorEl={showAddEvent}
+            onClose={handleCloseShowAddEvent}
+            anchorOrigin={{
+              vertical: popOverPosition?.y,
+              horizontal: popOverPosition?.x
+            }}
+          >
+            <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
+          </Popover>
         </Box>
       )}
       {showMyCalendar && (
@@ -758,6 +788,7 @@ const CalenderView = () => {
             scrollToTime={new Date()}
             selectable
             resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
             onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
             components={{
               event: CustomEvent, // Override the default Event component
@@ -781,6 +812,18 @@ const CalenderView = () => {
             sx={CalendarStyles().popOverMainContainer}
           >
             <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          </Popover>
+          {/* For Showing ADD Event and Other */}
+          <Popover
+            open={showAddEvent}
+            anchorEl={showAddEvent}
+            onClose={handleCloseShowAddEvent}
+            anchorOrigin={{
+              vertical: popOverPosition?.y,
+              horizontal: popOverPosition?.x
+            }}
+          >
+            <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
           </Popover>
         </Box>
       )}
