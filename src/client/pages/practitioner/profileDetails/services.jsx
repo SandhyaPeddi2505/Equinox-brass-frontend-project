@@ -269,8 +269,6 @@ const PractitionerServices = (props) => {
             })}
         </Menu>
       </Box>
-
-      {/* <Box position="relative"> */}
       <Grid container x={CommonStyleConstants().gridContainer} spacing={3}>
         {data?.data?.map((grp) => {
           return (
