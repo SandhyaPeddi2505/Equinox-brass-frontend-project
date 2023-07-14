@@ -53,7 +53,9 @@ const SelectPractitioner = ({
   setAnyPractitioner,
   selectedPractitionerId,
   setSelectedPractitionerId,
-  currentStep
+  currentStep,
+  isFormEditMode,
+  practitionerId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -220,6 +222,8 @@ const SelectPractitioner = ({
               setSelectedPractitionerId={setSelectedPractitionerId}
               isLoading={isLoading}
               practitionerValues={practitionerValues}
+              isFormEditMode={isFormEditMode}
+              practitionerId={practitionerId}
             />
           </Grid>
         </>

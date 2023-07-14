@@ -4,7 +4,17 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import debounce from "lodash.debounce";
 
-function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
+function SearchField({
+  getSuggestions,
+  optionId,
+  optionLabel,
+  loading,
+  onChange,
+  options,
+  resetField,
+  value,
+  disabled
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
@@ -33,6 +43,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       disableClearable
       id="disabled-options-demo"
       loading={loading}
+      disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
           searchCustomer(e);

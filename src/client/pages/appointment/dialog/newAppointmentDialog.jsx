@@ -36,6 +36,9 @@ const NewAppointmentDialog = ({
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  /* -----location tab utils----- */
+  const [preferredLocationName, setPreferredLocationName] = useState(null);
+
   /* -----services tab utils----- */
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [serviceSelection, setServiceSelection] = useState([]);
@@ -210,6 +213,8 @@ const NewAppointmentDialog = ({
           control={control}
           errors={errors}
           register={register}
+          preferredLocationName={preferredLocationName}
+          setPreferredLocationName={setPreferredLocationName}
         />
       )
     },

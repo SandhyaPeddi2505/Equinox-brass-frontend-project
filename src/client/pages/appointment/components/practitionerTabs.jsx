@@ -41,7 +41,9 @@ function PractitionerGroupTabs({
   selectedPractitionerId,
   setSelectedPractitionerId,
   isLoading,
-  practitionerValues
+  practitionerValues,
+  isFormEditMode,
+  practitionerId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -64,12 +66,13 @@ function PractitionerGroupTabs({
     }
   };
 
-  const updatePractitionerId = (serviceId, any, pId) => {
+  const updatePractitionerId = (serviceId, any, pId, defaultData) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services) {
         const updatedServices = group.services.map((service) => {
           if (service.id === serviceId) {
-            const practitioner = practitionerData && findPractitionerById(practitionerData, parseInt(pId));
+            const practitioner =
+              defaultData || (practitionerData && findPractitionerById(practitionerData, parseInt(pId)));
             return {
               ...service,
               any,
@@ -101,6 +104,12 @@ function PractitionerGroupTabs({
     setPractitionerDetails(updatedServiceSelectionGrouped);
   };
 
+  useEffect(() => {
+    if (isFormEditMode && practitionerId && serviceId) {
+      updatePractitionerId(serviceId, false, practitionerId?.id, practitionerId);
+    }
+  }, [isFormEditMode, serviceId, practitionerId]);
+
   const handleRadioChange = (pId) => {
     setSelectedGender(pId);
     updatePractitionerId(serviceId, false, pId);
@@ -119,23 +128,25 @@ function PractitionerGroupTabs({
   };
 
   useEffect(() => {
-    const updatedValues = serviceSelectionGrouped.map((group) => {
-      return {
-        ...group,
-        services: group.services.map((service) => {
-          return checkPrevData(service.id) ? checkPrevData(service.id) : service;
-        })
-      };
-    });
-    if (!isEmpty(updatedValues)) {
-      setServiceSelectionGrouped(updatedValues);
+    if (practitionerDetails?.length && serviceSelectionGrouped?.length) {
+      const updatedValues = serviceSelectionGrouped.map((group) => {
+        return {
+          ...group,
+          services: group.services.map((service) => {
+            return checkPrevData(service.id) ? checkPrevData(service.id) : service;
+          })
+        };
+      });
+      if (!isEmpty(updatedValues)) {
+        setServiceSelectionGrouped(updatedValues);
+      }
     }
   }, [practitionerDetails]);
 
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {
-      if (group.services) {
-        group.services?.filter((service) => {
+      if (group.services?.length) {
+        group.services.filter((service) => {
           if (service.id === serviceId) {
             setSelectedPractitionerId(service?.practitioner?.id);
           }
@@ -282,8 +293,8 @@ function PractitionerGroupTabs({
         <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
       ) : (
         <>
-          {isEmpty(practitionerValues.male) ||
-          isEmpty(practitionerValues.female) ||
+          {isEmpty(practitionerValues.male) &&
+          isEmpty(practitionerValues.female) &&
           isEmpty(practitionerValues.nonBinary) ? (
             locales[language].NO_PRACTITIONER
           ) : (

@@ -87,7 +87,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   };
   const formValues = {
     date: new Date(selectedEvent.start),
-    time: selectedEvent.start + selectedEvent.end,
+    time: selectedEvent.start + selectedEvent.end
   };
   const {
     handleSubmit,
@@ -210,7 +210,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services.map((x) => x.adons)?.join(", ")}
+              {selectedEvent?.services.map((x) => x?.adons)?.join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>

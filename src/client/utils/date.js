@@ -51,3 +51,8 @@ export const getAppointmentDate = (date, format) => {
   const dateFormat = format || DATE_CONFIG.YEAR_DATE_FORMAT;
   return moment(new Date(date)).format(dateFormat);
 };
+export function getTimeFromDate(dateString) {
+  const date = moment(dateString);
+  const time = date.format("HH:mm");
+  return time;
+}

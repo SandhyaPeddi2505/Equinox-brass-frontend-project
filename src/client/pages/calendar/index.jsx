@@ -200,7 +200,7 @@ const CalenderView = () => {
 
   const getEventServicesFormatted = (services) => {
     return services?.map((item) => {
-      const serviceName = item.name;
+      const serviceName = item?.name;
       const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
       return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
     });
@@ -320,7 +320,6 @@ const CalenderView = () => {
             <img src={shuffleIcon} />
           </Box>
         </Box>
-
       </>
     );
   };

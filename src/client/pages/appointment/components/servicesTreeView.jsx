@@ -17,7 +17,8 @@ function ServicesTreeView({
   setExpanded,
   serviceGroupName,
   searchParam,
-  selectedGroupId
+  selectedGroupId,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -46,6 +47,7 @@ function ServicesTreeView({
         label={
           <>
             <Checkbox
+              disabled={isFormEditMode}
               checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
               tabIndex={-1}
               disableRipple

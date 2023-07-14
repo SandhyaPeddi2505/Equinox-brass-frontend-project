@@ -35,7 +35,8 @@ const BookingSummaryDialog = ({
   serviceSelection,
   setSuccessData,
   handleAppointmentSuccess,
-  handleAddOnChange
+  handleAddOnChange,
+  isFormEditMode
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -137,8 +138,13 @@ const BookingSummaryDialog = ({
     createdBy: createdBy,
     modifiedBy: createdBy
   };
+
   const handleSubmit = () => {
     setIsLoading(true);
+    if (isFormEditMode) {
+      appointmentPayload.appointmentId = 1;
+      console.log(appointmentPayload);
+    }
     dispatch(createAppointment(appointmentPayload))
       .unwrap()
       .then((resp) => {

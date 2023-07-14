@@ -416,5 +416,6 @@
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
   "FOR": "for",
   "NO_PRACTITIONER": "No practitioner available for selected service",
-  "ADD_ON": "ADD ON"
+  "ADD_ON": "ADD ON",
+  "RESCHEDULE": "Reschedule"
 }

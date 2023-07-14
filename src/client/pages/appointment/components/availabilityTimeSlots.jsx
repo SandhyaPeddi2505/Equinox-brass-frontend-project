@@ -92,7 +92,7 @@ function AvailabilityTimeSlots({
   }, [availabilities, selectedDate, selectedCriteria]);
 
   function handleSlotSelection(timeSlot) {
-    let modifiedSlots = [...selectedSlots];
+    let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
       if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
         return {
