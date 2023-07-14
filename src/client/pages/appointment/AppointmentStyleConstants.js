@@ -545,14 +545,20 @@ const AppointmentStyles = () => {
     borderBottom: 3,
     borderColor: (theme) => theme.palette.primary.main,
     marginRight: "8px",
-    color: (theme) => theme.palette.primary.main
+    color: (theme) => theme.palette.primary.main,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa"
+    }
   };
 
   const deactiveTabGroup = {
     minWidth: "40px",
     border: "unset",
     marginRight: "8px",
-    bgcolor: (theme) => theme.palette.button.contrastText
+    bgcolor: (theme) => theme.palette.button.contrastText,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa"
+    }
   };
   const activeSlotButton = {
     backgroundColor: "#6391FC",
