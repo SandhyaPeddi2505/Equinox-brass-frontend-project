@@ -62,8 +62,9 @@ const CalenderView = () => {
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
+        // if (resp?.lengh) {
         setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+        resp.forEach((resource) => tempEvents.push(resource?.appointments));
         tempEvents?.flat().forEach((event) => {
           event.resourceId = event?.practitionerId;
           delete event?.practitionerId;
@@ -71,6 +72,7 @@ const CalenderView = () => {
           event.end = new Date(event?.timeSlot?.endTime);
         });
         setMyEvents(flatten(tempEvents));
+        // }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -188,7 +190,7 @@ const CalenderView = () => {
       const serviceName = item?.name;
       const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
       return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    })
+    });
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -318,7 +320,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
-    setIsReschuduled(!isReschuduled)
+    setIsReschuduled(!isReschuduled);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));

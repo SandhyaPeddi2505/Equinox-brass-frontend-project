@@ -11,7 +11,7 @@ import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
-import { fetchServicesByLocationId } from "../../../redux/slices/appointmentSlice";
+import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
 
 const SelectServices = ({
   clientId,

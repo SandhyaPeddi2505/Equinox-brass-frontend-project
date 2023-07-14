@@ -122,7 +122,7 @@ const UpdateAppointmentDialog = ({
 
       setSelectUserApproach(USER_APPROACH.EXISTING);
       const service = appointmentDetails.customer?.serviceDetail;
-      const practitioner = service?.practitioner;
+      // const practitioner = service?.practitioner;
       const addons = service?.addOn?.length
         ? service?.addOn.map((item) => {
             return { ...item, serviceId: service.id };
@@ -133,7 +133,7 @@ const UpdateAppointmentDialog = ({
         { serviceGroupName: service.serviceGroupName, serviceGroupId: service.serviceGroupId, services: [service] }
       ]);
       setServiceSelection([{ ...service, eventGroupId: service.serviceGroupId, name: "spa3", id: 608 }]);
-      const timeSlots = service.practitioner.timeSlots[0];
+      // const timeSlots = practitioner.timeSlots[0];
       // setSelectedSlots([
       //   {
       //     employeeId: service.practitioner.id,
@@ -198,12 +198,15 @@ const UpdateAppointmentDialog = ({
       services.forEach((element) => {
         taxByAllServices += Number(element.taxdetails?.tax);
       });
+      delete appointmentDetails.customer;
+
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
         services,
         taxByAllServices,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        appointmentDetails
       });
       setIsShowBookingSummary(true);
     }

@@ -25,6 +25,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { getAppointmentDate } from "@utils/date";
+import { updateAppointment } from "../../../redux/slices/appointmentSlice";
 
 const BookingSummaryDialog = ({
   open,
@@ -41,7 +42,8 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, services, taxByAllServices, appointmentDetails } =
+    bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -142,26 +144,50 @@ const BookingSummaryDialog = ({
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
-      appointmentPayload.appointmentId = 1;
-      console.log(appointmentPayload);
+      updateAppointmentPayload = {
+        ...appointmentPayload,
+        appointmentId: appointmentDetails.appointmentId,
+        appointmentSeriesId: appointmentDetails.appointmentSeriesId,
+        appointmentStateId: appointmentDetails.appointmentStateId
+      };
+      console.log(updateAppointmentPayload);
+
+      dispatch(updateAppointment(updateAppointmentPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setSuccessData(resp);
+          handleAppointmentSuccess(true);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
+    } else {
+      dispatch(createAppointment(appointmentPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setSuccessData(resp);
+          handleAppointmentSuccess(true);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
     }
-    dispatch(createAppointment(appointmentPayload))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        setSuccessData(resp);
-        handleAppointmentSuccess(true);
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
   };
 
   return (
