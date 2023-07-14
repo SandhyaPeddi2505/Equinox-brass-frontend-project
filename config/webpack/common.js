@@ -1,11 +1,14 @@
 const path = require("path");
+const CaseSensitivePathsPlugin = require("case-sensitive-paths-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 
 module.exports = {
-  entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
+  entry: {
+    main: path.resolve(__dirname, "../../src/client")
+  },
   output: {
     path: path.resolve(__dirname, "../../dist"),
     filename: "[name].[contenthash].js",
@@ -16,11 +19,14 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(js|jsx|ts|tsx)$/,
-        include: path.resolve(__dirname, "../../src/client"),
-        exclude: /(node_modules|bower_components|dist|build)/,
-        use: ["babel-loader"],
-        enforce: "pre"
+        test: /\.(js|jsx)$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: ["@babel/preset-env", "@babel/preset-react"]
+          }
+        }
       },
       {
         test: /\.(scss|css)$/,
@@ -49,6 +55,7 @@ module.exports = {
     ]
   },
   plugins: [
+    new CaseSensitivePathsPlugin(),
     new CleanWebpackPlugin(),
     new HtmlWebpackPlugin({
       template: "public/index.html",
@@ -81,12 +88,11 @@ module.exports = {
   performance: {
     maxEntrypointSize: 500000,
     maxAssetSize: 500000,
-    assetFilter: (assetFilename) => {
+    assetFilter: function (assetFilename) {
       return assetFilename.endsWith(".js");
     }
   },
   optimization: {
-    minimize: true,
     minimizer: [
       new CssMinimizerPlugin({
         parallel: true,

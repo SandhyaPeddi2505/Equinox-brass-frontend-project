@@ -26,6 +26,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { showSnackBar } from "@redux/slices/global";
 import { isEmpty } from "lodash";
 
@@ -39,7 +40,7 @@ const localizer = momentLocalizer(moment);
 const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [myEvents, setMyEvents] = useState([]);
+  const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
@@ -63,15 +64,19 @@ const CalenderView = () => {
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
-        });
-        setMyEvents(flatten(tempEvents));
+        if (resp && resp[0] && resp?.length > 0) {
+          setResourceMap(resp);
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          if (tempEvents?.length > 0) {
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+            setPractitionerEvents(flatten(tempEvents));
+          }
+        }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -136,24 +141,24 @@ const CalenderView = () => {
         event.allDay = true;
       }
 
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end, resourceId, allDay }];
       });
     },
-    [setMyEvents, copyEvent]
+    [setPractitionerEvents, copyEvent]
   );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end }];
       });
     },
-    [setMyEvents]
+    [setPractitionerEvents]
   );
 
   const { views, formats } = useMemo(
@@ -178,11 +183,13 @@ const CalenderView = () => {
   );
 
   const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item?.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    })
+    if (services?.length > 0) {
+      return services?.map((item) => {
+        const serviceName = item?.name;
+        const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
+        return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+      });
+    }
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -312,7 +319,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
-    setIsReschuduled(!isReschuduled)
+    setIsReschuduled(!isReschuduled);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -356,7 +363,7 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img
@@ -390,7 +397,12 @@ const CalenderView = () => {
             vertical: "bottom",
             horizontal: "left"
           }}
-          sx={{ backgroundColor: "rgba(0,0,0,0.3)", ".MuiPaper-root": { backgroundColor: "#fafafa" } }}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <DateCalendar
             value={dayjs(defaultDate)}
@@ -472,7 +484,7 @@ const CalenderView = () => {
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}
           views={views}
-          events={myEvents}
+          events={pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
           resources={resourceMap}
@@ -501,7 +513,12 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
-          sx={CalendarStyles().popOverMainContainer}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
         </Popover>
