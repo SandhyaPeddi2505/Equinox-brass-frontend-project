@@ -8,6 +8,7 @@ import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
 const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -32,13 +33,9 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
 
   return (
     <>
-      <Box sx={{ margin: "60px", height: "400px", overflowY: "auto" }}>
-        <Typography sx={{ marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" }}>
-          {locales[language].ADD_NEW_CUSTOMER}
-        </Typography>
-        <Typography sx={{ marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" }}>
-          {locales[language].MENDETORY_FIELDS}
-        </Typography>
+      <Box sx={AppointmentStyles().addNewCustomerWrapper}>
+        <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
+        <Typography sx={AppointmentStyles().addNewCustomerSubtext}>{locales[language].MENDETORY_FIELDS}</Typography>
         <Grid container spacing={3}>
           <Grid item lg={6} md={6}>
             <TextFieldInput

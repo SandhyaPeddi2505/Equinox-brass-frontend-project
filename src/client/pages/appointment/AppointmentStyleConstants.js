@@ -7,7 +7,9 @@ const AppointmentStyles = () => {
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
-
+  const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
+  const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
+  const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
     marginBottom: "50px",
     fontWeight: "400",
@@ -711,6 +713,9 @@ const AppointmentStyles = () => {
     servicePackageChipSubHeader,
     servicePackageChipDelete,
     servicePackageChipLink,
+    addNewCustomerWrapper,
+    addNewCustomer,
+    addNewCustomerSubtext,
     serviceNoteText,
     serviceToolTipIcon,
     serviceNoteToolTip,
