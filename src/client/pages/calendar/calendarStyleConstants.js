@@ -97,6 +97,16 @@ const CalendarStyles = () => {
     fontWeight: "300"
   };
 
+  const backButtonContainer = {
+    display: "inline-flex",
+    color: "gray",
+    fontSize: "12px",
+    padding: "10px 0px"
+  };
+
+  const smallFont = {
+    fontSize: "12px"
+  }
   const popOverCustomerIdText = {
     color: "#84858F",
     fontWeight: "400",
@@ -157,7 +167,6 @@ const CalendarStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const updateYesButton = {
-
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     padding: "8px 28px",
@@ -205,6 +214,11 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize",
     marginRight: "8px"
+  };
+  const buttonAppointment = {
+    textTransform: "capitalize",
+    marginRight: "8px",
+    color: "black"
   };
   const markAsPaidButton = {
     background: "#8c71df",
@@ -264,6 +278,12 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "gray"
   };
+  const warningTextViewDetails = {
+    fontSize: "12px",
+    color: "gray",
+    width: "260px",
+    wordWrap: "break-word"
+  };
   const loginIcon = { color: "rgb(140 113 223)" };
 
   const calendarHeaderContainer = {
@@ -285,7 +305,7 @@ const CalendarStyles = () => {
     fontSize: "18px",
     color: "#39383B",
     display: "flex",
-    width: "200px"
+    width: "216px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
@@ -731,6 +751,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
+  const paidFlag = { position: "absolute", top: 0, left: 0 };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.main,
@@ -769,6 +790,7 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px"
   };
+
   const filterListBg = {
     backgroundColor: (theme) => theme.palette.button.backgroundFilterList
   };
@@ -783,7 +805,7 @@ const CalendarStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)",
     backgroundColor: "rgba(140, 113, 223, 0.1)"
   };
-  const tuneIcon = { color: (theme) => theme.palette.button.main };
+  const tuneIcon = { color: (theme) => theme.palette.button.main, marginLeft: "8px" };
   const blueChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: "#6391FC",
@@ -926,12 +948,55 @@ const CalendarStyles = () => {
 
   const saveButton = {
     borderColor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.main,
-    backgroundColor: "#D0D1D6",
+    color: "#ffff",
+    backgroundColor: (theme) => theme.palette.button.main,
     border: 1,
     textTransform: "capitalize"
   };
+  
+  const disabledButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: "gray",
+    border: 1,
+    textTransform: "capitalize"
+  };
+  const changeTrainerCalendarViewText = {
+    color: "#84858F",
+    fontSize: "15px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
+  const changeTrainerCalendarViewSubText = {
+    color: "#232429",
+    fontSize: "12px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
+  const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };
+  const boxContentChildStyle = { display: "block" };
+  const dateCalender = {
+    width: "276px",
+    maxHeight: "290px",
+    "& .MuiDateCalendar-root": {}
+  };
+  const checkboxStyle = {
+    borderRadius: 0,
+    color: "#E4E4E4",
+    "&.Mui-checked": { color: "#8C71DF" }
+  }
+  const onlyMyCalendarButtonUnselected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
+  };
   return {
+    changeTrainerCalendarViewText,
+    changeTrainerCalendarViewSubText,
     popOverContainer,
     popOverContent,
     popOverHeader,
@@ -1101,7 +1166,18 @@ const CalendarStyles = () => {
     updateYesButton,
     updateNoButton,
     paymentSummaryContainer,
-    grandTotalDivider
+    grandTotalDivider,
+    paidFlag,
+    backButtonContainer,
+    smallFont,
+    buttonAppointment,
+    warningTextViewDetails,
+    boxContentStyle,
+    boxContentChildStyle,
+    dateCalender,
+    checkboxStyle,
+    onlyMyCalendarButtonUnselected,
+    disabledButton
   };
 };
 

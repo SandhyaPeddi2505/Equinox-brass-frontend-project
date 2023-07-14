@@ -178,7 +178,7 @@ const SelectPractitioner = ({
   };
 
   return (
-    <Box sx={{ marginLeft: "60px" }}>
+    <Box sx={AppointmentStyles().selectPractitionerWrapper}>
       <Typography sx={AppointmentStyles().dialogTitle}>
         {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
       </Typography>

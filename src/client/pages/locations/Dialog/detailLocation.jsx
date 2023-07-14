@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { Dialog, Grid, DialogContent, Typography, IconButton, Paper, Divider, Box } from "@mui/material";
-import { createTheme } from "@mui/material/styles";
+import { Box, Dialog, DialogContent, Divider, Grid, IconButton, Paper, Typography } from "@mui/material";
+import React, { useEffect, useState } from "react";
+
 import CloseIcon from "@mui/icons-material/Close";
 import DialogTitle from "@mui/material/DialogTitle";
+import { createTheme } from "@mui/material/styles";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import { styleData } from "../locationsStyles";
+import { useSelector } from "react-redux";
 
 const DetailLocation = ({ isOpen, onClose, data }) => {
   const items = JSON.parse(localStorage.getItem("app_meta"));
@@ -51,10 +52,12 @@ const DetailLocation = ({ isOpen, onClose, data }) => {
         <Paper variant="outlined" sx={styleData.backgroundColor}>
           <Box sx={styleData.boxDialog}>
             <DialogTitle id="responsive-dialog-title" mt={1} sx={styleData.backgroundColor}>
-              <Typography sx={styleData.dialogTitle}>{locales[language].LOCATION_DETAILS}</Typography>
-              <IconButton sx={styleData.closeButton} onClick={() => handleClose()}>
-                <CloseIcon />
-              </IconButton>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={styleData.dialogTitle}>{locales[language].LOCATION_DETAILS}</Typography>
+                <IconButton sx={styleData.buttonClose} onClick={() => handleClose()}>
+                  <CloseIcon />
+                </IconButton>
+              </Box>
             </DialogTitle>
             <Divider sx={styleData.dividerStyle}></Divider>
 
