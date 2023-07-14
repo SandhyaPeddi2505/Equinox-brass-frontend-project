@@ -128,7 +128,8 @@ const CommonStyleConstants = () => {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
     border: 1,
-    m: 1
+    m: 1,
+    textTransform: "capitalize"
   };
 
   const stepperBox = {
