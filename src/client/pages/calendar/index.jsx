@@ -62,15 +62,19 @@ const CalenderView = () => {
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
-        });
-        setMyEvents(flatten(tempEvents));
+        if (resp && resp[0] && resp?.length > 0) {
+          setResourceMap(resp);
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          if (tempEvents?.length > 0) {
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+            setMyEvents(flatten(tempEvents));
+          }
+        }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -184,11 +188,13 @@ const CalenderView = () => {
   );
 
   const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item?.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    })
+    if (services?.length > 0) {
+      return services?.map((item) => {
+        const serviceName = item?.name;
+        const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
+        return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+      });
+    }
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
