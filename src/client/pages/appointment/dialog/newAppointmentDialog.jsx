@@ -351,7 +351,7 @@ const NewAppointmentDialog = ({
       {isShowBookingSummary ? (
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperProps}
+          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
@@ -366,7 +366,7 @@ const NewAppointmentDialog = ({
       ) : (
         <Dialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperProps}
+          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
           open={isOpen}
         >

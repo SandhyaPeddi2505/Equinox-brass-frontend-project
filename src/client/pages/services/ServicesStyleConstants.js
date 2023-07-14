@@ -137,12 +137,28 @@ const ServiceStyles = () => {
     marginRight: "8px",
     bgcolor: (theme) => theme.palette.button.contrastText
   };
-  const deactiveServiceGroupAppointment = {
+  const activeServiceGroupAppointment = {
     minWidth: "40px",
-
+    border: 1,
+    borderColor: (theme) => theme.palette.primary.main,
     borderRadius: "4px",
     marginRight: "8px",
-    bgcolor: "#fafafa"
+    bgcolor: (theme) => theme.palette.button.active,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa"
+    }
+  };
+
+  const deactiveServiceGroupAppointment = {
+    minWidth: "40px",
+    border: 1,
+    borderColor: (theme) => theme.palette.button.active,
+    borderRadius: "4px",
+    marginRight: "8px",
+    bgcolor: (theme) => theme.palette.button.contrastText,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa !important"
+    }
   };
 
   const serviceGroupAddButton = {
@@ -202,6 +218,7 @@ const ServiceStyles = () => {
     checkBoxRadioListTitle,
     serviceGroupDialogButton,
     activeServiceGroup,
+    activeServiceGroupAppointment,
     deactiveServiceGroup,
     deactiveServiceGroupAppointment,
     dialogBoxWidth,

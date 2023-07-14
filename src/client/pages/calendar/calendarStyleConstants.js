@@ -83,6 +83,9 @@ const CalendarStyles = () => {
     marginRight: "12px",
     ".MuiInputBase-root": {
       fontSize: "12px"
+    },
+    ".MuiInputBase-input": {
+      cursor: "pointer"
     }
   };
   const popOverHeaderText = {
@@ -953,7 +956,10 @@ const CalendarStyles = () => {
     border: 1,
     textTransform: "capitalize"
   };
-  
+  const timeIcon = { color: "#8c71df" };
+  const autoCompleteTextFeild = {
+    cursor: "pointer"
+  };
   const disabledButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: "#ffff",
@@ -1177,7 +1183,9 @@ const CalendarStyles = () => {
     dateCalender,
     checkboxStyle,
     onlyMyCalendarButtonUnselected,
-    disabledButton
+    disabledButton,
+    timeIcon,
+    autoCompleteTextFeild
   };
 };
 
