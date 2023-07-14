@@ -231,7 +231,11 @@ const AppointmentStyles = () => {
     color: "#8C71DF  !important",
     fontSize: "12px",
     fontWeight: "500",
-    textDecoration: "underline"
+    textDecoration: "underline",
+    "&:hover": {
+      textDecoration: "underline",
+      backgroundColor: "transparent"
+    }
   };
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
