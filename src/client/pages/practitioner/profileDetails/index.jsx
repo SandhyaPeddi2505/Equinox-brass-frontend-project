@@ -110,7 +110,9 @@ const PractitionerEdit = () => {
           .catch(() => {
             if (!loading) setIsLoading(false);
           });
-      });
+      }).catch(()=>{
+        if (!loading) setIsLoading(false);
+      })
   };
   useEffect(() => {
     getTechniciansData();
