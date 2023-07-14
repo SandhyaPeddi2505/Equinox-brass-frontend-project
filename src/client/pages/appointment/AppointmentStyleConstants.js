@@ -399,8 +399,10 @@ const AppointmentStyles = () => {
   const selectedServiceDesc = {
     marginBottom: "6px",
     marginLeft: "12px",
-    fontSize: "14px",
-    color: (theme) => theme.palette.header.groupText
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "500",
+    "&.MuiChip-root": { height: "24px" }
   };
   const activeServicePackageButton = {
     marginLeft: "30px",
