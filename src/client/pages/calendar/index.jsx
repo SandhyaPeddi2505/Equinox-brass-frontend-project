@@ -26,6 +26,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { locales } from "@translations";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { showSnackBar } from "@redux/slices/global";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
@@ -324,7 +325,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
-    setIsReschuduled(!isReschuduled)
+    setIsReschuduled(!isReschuduled);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -392,7 +393,12 @@ const CalenderView = () => {
             vertical: "bottom",
             horizontal: "left"
           }}
-          sx={{ backgroundColor: "rgba(0,0,0,0.3)", ".MuiPaper-root": { backgroundColor: "#fafafa" } }}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <DateCalendar
             value={dayjs(defaultDate)}
@@ -503,7 +509,12 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
-          sx={CalendarStyles().popOverMainContainer}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
         </Popover>

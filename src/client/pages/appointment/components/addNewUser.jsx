@@ -8,6 +8,7 @@ import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
 const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -32,14 +33,10 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography variant="h6" sx={{ marginBottom: "16px" }}>
-          {locales[language].ADD_NEW_CUSTOMER}
-        </Typography>
-        <Typography variant="body2" sx={{ marginBottom: "16px" }}>
-          {locales[language].MENDETORY_FIELDS}
-        </Typography>
-        <Grid container spacing={2}>
+      <Box sx={AppointmentStyles().addNewCustomerWrapper}>
+        <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
+        <Typography sx={AppointmentStyles().addNewCustomerSubtext}>{locales[language].MENDETORY_FIELDS}</Typography>
+        <Grid container spacing={3}>
           <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
@@ -47,7 +44,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].FIRST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
@@ -59,7 +56,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               label={locales[language].LAST_NAME}
               variant="outlined"
               fullWidth
-              sx={{ mb: 2 }}
+              sx={{ mb: 3 }}
               control={control}
               pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
             />
