@@ -3,6 +3,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
+const TerserPlugin = require('terser-webpack-plugin');
 
 module.exports = {
   entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
@@ -88,6 +89,15 @@ module.exports = {
   optimization: {
     minimize: true,
     minimizer: [
+      new TerserPlugin({
+        // TerserPlugin options
+        extractComments: false, // Set to true if you want to preserve comments in the output
+        terserOptions: {
+          compress: {
+            drop_console: true, // Remove console.* statements
+          },
+        },
+      }),
       new CssMinimizerPlugin({
         parallel: true,
         minimizerOptions: {
