@@ -1,5 +1,5 @@
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
-import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Button, Chip, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -17,7 +17,6 @@ import ProfileDetails from "./tabs/profileDetails";
 import ServiceDetails from "../components/tabs/serviceDetails";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText } from "@utils/appointment";
@@ -25,7 +24,6 @@ import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
-import { useLocation } from "react-router-dom";
 import UpdateAppointmentDialog from "../../appointment/dialog/updateAppointmentDialog";
 
 const AppointmentDetails = (props) => {
