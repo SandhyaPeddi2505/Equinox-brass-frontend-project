@@ -31,6 +31,7 @@ import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablit
 import { emitter } from "@utils/emitter";
 import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
 import { getServicesData } from "@redux/slices/services.slice";
@@ -112,6 +113,13 @@ const PractitionerEdit = () => {
           });
       }).catch(()=>{
         if (!loading) setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
       })
   };
   useEffect(() => {
