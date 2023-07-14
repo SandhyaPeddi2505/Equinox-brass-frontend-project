@@ -7,12 +7,25 @@ const initialState = {
   loading: false,
   error: "",
   success: "",
-  data: []
+  data: [],
+  recurringData:[],
+  recurringError:"",
+  recurringCheckState: { state: "", data: {} },
+  recurringPayloadCheck: { state: "", data: {} }
 };
 
 export const appointmentSlice = createSlice({
+  
   name: REDUX_KEYS.APPOINTMENT,
   initialState,
+  reducers: {
+    setEventRecurringState: (state, action) => {
+      state.recurringCheckState = action.payload;
+    },
+    settRecurringPayload: (state, action) => {
+      state.recurringPayloadCheck = action.payload;
+    }
+  },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
       state.loading = true;
@@ -32,11 +45,29 @@ export const appointmentSlice = createSlice({
       state.error = ""; // action.error.message;
       state.data = [];
     });
+    builder.addCase(fetcCheckAvailiblityServices.pending, (state) => {
+      state.loading = true;
+      state.recurringError = "";
+      state.success = "";
+      state.recurringData = [];
+    });
+    builder.addCase(fetcCheckAvailiblityServices.fulfilled, (state, action) => {
+      state.loading = false;
+      state.success = "success";
+      state.recurringData = action.payload;
+      state.recurringError = "";
+    });
+    builder.addCase(fetcCheckAvailiblityServices.rejected, (state, action) => {
+      state.loading = false;
+      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.error = ""; // action.error.message;
+      state.data = [];
+    });
     builder.addCase(createAppointment.pending, (state) => {
       state.loading = true;
-      state.error = "";
+      state.recurringError = "";
       state.success = "";
-      state.data = [];
+      state.recurringData = [];
     });
     builder.addCase(createAppointment.fulfilled, (state, action) => {
       state.loading = false;
@@ -81,7 +112,12 @@ export const createAppointment = createAsyncThunk("createAppointment", (data) =>
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
 });
+export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
+  return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then((response) => response);
+});
 export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices", (locationId) => {
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
+
+export const { setEventRecurringState,settRecurringPayload} = appointmentSlice.actions;
 export default appointmentSlice.reducer;
