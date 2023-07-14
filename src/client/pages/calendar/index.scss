@@ -1,8 +1,12 @@
 .root {
-    "flex-direction": "row-reverse"
-  }
+    flex-direction: "row-reverse";
+}
 .MuiDataGrid-cell {
   &:focus {
     outline: none !important;
   }
+}
+.MuiOutlinedInput-root {
+  padding-right: 5px !important;
+  cursor: pointer;
 }
