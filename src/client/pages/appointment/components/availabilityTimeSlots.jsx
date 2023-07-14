@@ -77,7 +77,7 @@ function AvailabilityTimeSlots({
                   ...availabilityData,
                   employeeName: getName(item),
                   employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId, true)
+                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
                 });
               }
             });
@@ -130,9 +130,12 @@ function AvailabilityTimeSlots({
                 isRecurring: false,
                 employeeId: timeSlot.employeeId
               };
-              if (selectedSlots?.length && selectedSlots.find((e) => e.groupId === selectedCriteria.groupId)?.groupId) {
+              if (
+                selectedSlots?.length &&
+                selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId
+              ) {
                 modifiedSlots = selectedSlots.map((item) => {
-                  if (item.id === selectedCriteria.serviceId) {
+                  if (item.serviceId === selectedCriteria.serviceId) {
                     return { ...item, employeeId: timeSlot.employeeId, timeData };
                   } else {
                     return { ...item };
