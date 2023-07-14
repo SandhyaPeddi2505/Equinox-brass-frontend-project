@@ -157,14 +157,13 @@ const PractitionerServices = (props) => {
         } else {
           isAvailable = true;
         }
-        return;
       } else if (services?.services?.length > 0) {
         isServiceAvailable(services?.services);
       }
     });
     return isAvailable;
   };
-  let serviceAvialability = [];
+  const serviceAvialability = [];
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [selectedFilterIds, setSelected] = React.useState([]);
   // ON FILTER BUTTON CLICK
@@ -193,67 +192,70 @@ const PractitionerServices = (props) => {
   console.log(selectedFilterIds);
   return (
     <>
-      <TextField
-        size="small"
-        placeholder={locales[language].SEARCH_SERVICES}
-        sx={{ justifyContent: "end", width: "250px" }}
-        label={locales[language].SEARCH_SERVICES}
-        onChange={(e) => handleSearch(e.target.value)}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
-              <SearchIcon />
-            </InputAdornment>
-          )
-        }}
-      />{" "}
-      <Button
-        id="basic-button"
-        size="medium"
-        aria-controls={filterVisibleState ? "basic-menu" : undefined}
-        aria-haspopup="true"
-        aria-expanded={filterVisibleState ? "true" : undefined}
-        sx={CommonStyleConstants().filterButton}
-        onClick={showHideFilter}
-      >
-        <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
-        <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
-      </Button>
-      <Menu
-        id="basic-menu"
-        anchorEl={anchorEl}
-        open={filterVisibleState}
-        onClose={handleClose}
-        MenuListProps={{
-          "aria-labelledby": "basic-button"
-        }}
-      >
-        {!isEmpty(data?.data) &&
-          data?.data?.map(({ serviceGroupId, serviceGroupName }) => {
-            return (
-              <MenuItem
-                sx={{
-                  backgroundColor: (theme) => theme.palette.button.backgroundFilterList
-                }}
-                key={serviceGroupId}
-              >
-                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                  <Checkbox
-                    sx={{
-                      borderRadius: 0,
-                      color: "#E4E4E4",
-                      "&.Mui-checked": { color: "#8C71DF" }
-                    }}
-                    id={serviceGroupId}
-                    onClick={(e) => showHideFilterCheckBoxClick(e)}
-                    defaultChecked={selectedIds.includes(serviceGroupId)}
-                  />
-                  {serviceGroupName}
-                </Box>
-              </MenuItem>
-            );
-          })}
-      </Menu>
+      <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
+        <TextField
+          size="small"
+          placeholder={locales[language].SEARCH_SERVICES}
+          sx={{ justifyContent: "end", width: "250px" }}
+          label={locales[language].SEARCH_SERVICES}
+          onChange={(e) => handleSearch(e.target.value)}
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <SearchIcon />
+              </InputAdornment>
+            )
+          }}
+        />{" "}
+        <Button
+          id="basic-button"
+          size="medium"
+          aria-controls={filterVisibleState ? "basic-menu" : undefined}
+          aria-haspopup="true"
+          aria-expanded={filterVisibleState ? "true" : undefined}
+          sx={CommonStyleConstants().filterButton}
+          onClick={showHideFilter}
+        >
+          <TuneIcon sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+          <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.filterColor }} />
+        </Button>
+        <Menu
+          id="basic-menu"
+          anchorEl={anchorEl}
+          open={filterVisibleState}
+          onClose={handleClose}
+          MenuListProps={{
+            "aria-labelledby": "basic-button"
+          }}
+        >
+          {!isEmpty(data?.data) &&
+            data?.data?.map(({ serviceGroupId, serviceGroupName }) => {
+              return (
+                <MenuItem
+                  sx={{
+                    backgroundColor: (theme) => theme.palette.button.backgroundFilterList
+                  }}
+                  key={serviceGroupId}
+                >
+                  <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
+                    <Checkbox
+                      sx={{
+                        borderRadius: 0,
+                        color: "#E4E4E4",
+                        "&.Mui-checked": { color: "#8C71DF" }
+                      }}
+                      id={serviceGroupId}
+                      onClick={(e) => showHideFilterCheckBoxClick(e)}
+                      defaultChecked={selectedIds.includes(serviceGroupId)}
+                    />
+                    {serviceGroupName}
+                  </Box>
+                </MenuItem>
+              );
+            })}
+        </Menu>
+      </Box>
+
       {/* <Box position="relative"> */}
       <Grid container x={CommonStyleConstants().gridContainer} spacing={3}>
         {data?.data?.map((grp) => {
@@ -280,8 +282,15 @@ const PractitionerServices = (props) => {
             </>
           );
         })}
+        <Grid item md={12}>
+          <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
+            <Button sx={CommonStyleConstants().cancelButton} color="info" type="button">
+              {locales[language].CANCEL}
+            </Button>
+            <Button sx={CommonStyleConstants().saveChangesButton}>Save</Button>
+          </Toolbar>
+        </Grid>
       </Grid>
-      {/* </Box> */}
     </>
   );
 };

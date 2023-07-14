@@ -40,6 +40,11 @@ function ServicesTreeView({
   const renderTree = (nodes) => {
     return (
       <TreeItem
+        sx={{
+          ".MuiTreeItem-content": {
+            paddingLeft: "0"
+          }
+        }}
         key={nodes.id}
         nodeId={nodes.id}
         onClick={() => handleExpandClick(nodes.id)}
