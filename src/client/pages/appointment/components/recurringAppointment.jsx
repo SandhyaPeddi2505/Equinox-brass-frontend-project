@@ -39,6 +39,7 @@ import {
     Grid,
     InputLabel
 } from "@mui/material";
+import { showSnackBar } from "@redux/slices/global";
 
 const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selectedStates }) => {
     const globalReducer = useSelector((state) => state.globalReducer);
@@ -228,22 +229,27 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
     };
     // error binding
     const checkAvailabilityCall = (payload) => {
-
-        // dispatch(settRecurringPayload({ state: 'Success', data: payload }));
-        // dispatch(setMultiRecurringPayload({ state: 'Success', data: payload }));
-        // dispatch(setEventRecurringState({ state: false, data: false }));
         dispatch(fetcCheckAvailiblityServices(payload))
             .unwrap()
             .then((resp) => {
-                console.log('respppppppp', resp.messages[0].errorMessage);
-                if(!resp.messages[0].errorMessage){
+
+                if(resp.availability){
                     dispatch(settRecurringPayload({ state: 'Success', data: payload }));
                     dispatch(setMultiRecurringPayload({ state: 'Success', data: payload }));
                     dispatch(setEventRecurringState({ state: false, data: false }));
+                    dispatch(
+                        showSnackBar({
+                          open: true,
+                          message: locales[language].SLOTS,
+                          type: "success"
+                        })
+                      );
+                    setErrorString(null);
                 }else{
                     dispatch(setEventRecurringState({ state: false, data: false })); 
+                    setErrorString(resp.messages[0].errorMessage);
                 }
-                setErrorString(resp.messages[0].errorMessage);
+                
             })
             .catch((err) => {
 
@@ -256,8 +262,10 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             employeeId: timesSlot.employeeId,
             locationId: selectedStates.location.id,
             timeSlot: {
-                start: timesSlot.timeSlots[0].startTime,
-                end: timesSlot.timeSlots[0].endTime,
+                start: timesSlot.startTime,
+                end: timesSlot.endTime,
+                // start: timesSlot.timeSlots[0].startTime,
+                // end: timesSlot.timeSlots[0].endTime,
             },
             recurring: {
                 start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
@@ -270,18 +278,15 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
 
         if (repeatInterval === constants.DAY) {
             payload.recurring.recurring_type_selections.day = customInterval;
-            console.log("payload DAY", payload);
             checkAvailabilityCall(payload);
         } else if (repeatInterval === constants.WEEK) {
             payload.recurring.recurring_type_selections.week = selectedWeekDays ? selectedWeekDays : [2];
-            console.log("payload WEEK", payload);
             checkAvailabilityCall(payload);
         } else if (repeatInterval === constants.MONTH) {
             if (radioValue === constants.ONDAY) {
                 payload.recurring.recurring_type_selections.month = {
                     date_of_month: onDayInput,
                 };
-                console.log("payload MONTH ONDAY", payload);
             } else if (radioValue === constants.ONTHE) {
                 payload.recurring.recurring_type_selections.month = {
                     day_of_month: {
@@ -289,7 +294,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
                         day: dayChange,
                     },
                 };
-                console.log("payload MONTH ONTHE", payload);
             }
             checkAvailabilityCall(payload);
         }
@@ -532,6 +536,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             setIsAvailablity(false)
         }
         setStartDate(date);
+        setEndDate(date)
     };
     return (
         <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>

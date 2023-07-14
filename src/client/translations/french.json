@@ -418,7 +418,7 @@
   "MONTHS":"mois",
   "OF":"de",
   "DAY":"jour",
-  "DAY'S":"jours",
+  "DAYES":"jours",
   "OTHER": "Autre",
   "SEARCH_CUSTOMERS":"Rechercher des clients",
   "SEARCH_CUSTOMERS_CAPTION":"Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
@@ -427,5 +427,6 @@
   "PROVIDER":"Fournisseuse",
   "PROVIDER_CAPTION":"Veuillez sélectionner le fournisseur pour filtrer le planificateur",
   "SERVICES_CAPTION":"Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
-  "APPLY":"Appliquer"
+  "APPLY":"Appliquer",
+  "SLOTS":"Le créneau horaire est disponible"
 }
