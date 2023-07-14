@@ -406,5 +406,7 @@
   "NON_BIN_PROVIDER":"Fournisseur non binaire",
   "PROVIDER_CAPTION":"Veuillez sélectionner le fournisseur pour filtrer le planificateur",
   "SERVICES_CAPTION":"Veuillez sélectionner des services pour filtrer le planificateur",
-  "APPLY":"Appliquer"
+  "APPLY":"Appliquer",
+  "ADD_FILTERS":"Ajouter des filtres",
+  "CLEAR_FILTER":"Effacer les filtres"
 }

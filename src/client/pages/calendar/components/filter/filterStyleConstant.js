@@ -41,6 +41,28 @@ const FilterStyles = () => {
     backgroundColor: "#fafafa"
   };
   const tabsTypography = { paddingLeft: "8px", paddingRight: "8px", fontWeight: "bold", marginTop: "2px" };
+  const tabWrapper = {
+    backgroundColor: "background.paper",
+    display: "flex"
+  };
+  const applyBtnWrapper = {
+    display: "flex"
+  };
+  const verticalTab = { borderRight: 1, borderColor: "divider" }
+  const dialogSuccessBoxPaperProps = { sx: { minHeight: "40vh" } };
+  const appointmentDialogContent = { paddingTop: "0px" };
+  const appointmentDoneBtn = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    display: "flex",
+    marginLeft: "auto",
+    marginRight: "auto"
+  };
   return {
     boxContentStyle,
     boxContentChildStyle,
@@ -52,7 +74,13 @@ const FilterStyles = () => {
     practitionerTabsBox,
     appointmentTabs,
     tabsButtonAppointment,
-    tabsTypography
+    tabsTypography,
+    tabWrapper,
+    dialogSuccessBoxPaperProps,
+    appointmentDialogContent,
+    appointmentDoneBtn,
+    verticalTab,
+    applyBtnWrapper
   };
 };
 

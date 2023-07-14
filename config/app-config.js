@@ -400,8 +400,8 @@ module.exports = {
     { id: 3, name: "Most Active Appointments" }
   ],
   GENDERS: [
-    { id: "male", name: "Male" },
-    { id: "female", name: "Female" },
-    { id: "nonBinary", name: "Non Binary" }
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "NA", name: "Non Binary" }
   ]
 };

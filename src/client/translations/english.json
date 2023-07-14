@@ -430,5 +430,7 @@
   "NON_BIN_PROVIDER":"Non Binary Provider",
   "PROVIDER_CAPTION":"Please select provider to filter the scheduler",
   "SERVICES_CAPTION":"Please select services to filter the scheduler",
-  "APPLY":"Apply"
+  "APPLY":"Apply",
+  "ADD_FILTERS":"Add Filters",
+  "CLEAR_FILTER":"Clear Filters"
 }
