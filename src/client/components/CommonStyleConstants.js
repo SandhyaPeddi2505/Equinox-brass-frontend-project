@@ -20,8 +20,8 @@ const CommonStyleConstants = () => {
   const stepperButtonsRightAppointment = {
     textAlign: "right",
     marginRight: "30px",
-    paddingBottom: "8px",
-    paddingTop: "8px",
+    paddingBottom: "2px",
+    paddingTop: "2px",
     position: "fixed",
     bottom: "36px",
     right: "12px",
