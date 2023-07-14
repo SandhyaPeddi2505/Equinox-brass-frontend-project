@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { Grid, Box, Typography, Tab, Tabs } from "@mui/material";
-import CalendarStyles from "../../../calendarStyleConstants";
+import FilterStyles from "../filterStyleConstant";
 import ServiceStyles from "../../../../services/ServicesStyleConstants";
-import AppointmentStyles from "../../../../appointment/AppointmentStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
@@ -23,18 +22,18 @@ const ServicesTab = ({
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().boxContentStyle}>
-            <Box sx={CalendarStyles().boxContentChildStyle}>
-              <Typography sx={CalendarStyles().profileTypography}>{locales[language].SERVICES}</Typography>
+          <Box sx={FilterStyles().boxContentStyle}>
+            <Box sx={FilterStyles().boxContentChildStyle}>
+              <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
               <Typography variant="caption">{locales[language].SERVICES_CAPTION}</Typography>
             </Box>
-            <Box sx={CalendarStyles().customerIdContainer}>
-              <Box sx={AppointmentStyles().practitionerTabsBox}>
+            <Box sx={FilterStyles().customerIdContainer}>
+              <Box sx={FilterStyles().practitionerTabsBox}>
                 <Tabs
                   value={false}
                   variant="scrollable"
                   aria-label="visible arrows tabs example"
-                  sx={AppointmentStyles().appointmentTabs}
+                  sx={FilterStyles().appointmentTabs}
                 >
                   {serviceGroupsData?.length === 0 ? (
                     <Typography variant="body2" sx={{ padding: "0 26px" }}>
@@ -56,9 +55,9 @@ const ServicesTab = ({
                               : ServiceStyles().deactiveServiceGroupAppointment
                           }
                           icon={
-                            <Box sx={AppointmentStyles().tabsButtonAppointment}>
+                            <Box sx={FilterStyles().tabsButtonAppointment}>
                               {IconURL && <img src={IconURL} alt="no-icon" style={{ marginLeft: "15px" }} />}
-                              <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
+                              <Typography variant="body2" sx={FilterStyles().tabsTypography}>
                                 {serviceGrp.serviceGroupName}
                               </Typography>
                             </Box>

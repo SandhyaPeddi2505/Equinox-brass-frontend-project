@@ -401,7 +401,10 @@
   "DATE_CAPTION":"Veuillez sélectionner la date pour filtrer le planificateur",
   "GENDER_CAPTION":"Veuillez sélectionner le sexe pour filtrer le planificateur",
   "PROVIDER":"Fournisseuse",
+  "MALE_PROVIDER":"Prestataire masculin",
+  "FEMALE_PROVIDER":"Prestataire féminin",
+  "NON_BIN_PROVIDER":"Fournisseur non binaire",
   "PROVIDER_CAPTION":"Veuillez sélectionner le fournisseur pour filtrer le planificateur",
-  "SERVICES_CAPTION":"Veuillez sélectionner le client par nom, identifiant de membre, e-mail",
+  "SERVICES_CAPTION":"Veuillez sélectionner des services pour filtrer le planificateur",
   "APPLY":"Appliquer"
 }

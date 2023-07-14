@@ -2,7 +2,7 @@ import React from "react";
 import { InputAdornment, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 
-function SearchInput({ label, placeholder, onChange, disabled }) {
+function SearchInput({ label, placeholder, onChange, disabled, ...rest }) {
   return (
     <TextField
       size="small"
@@ -19,6 +19,7 @@ function SearchInput({ label, placeholder, onChange, disabled }) {
           </InputAdornment>
         )
       }}
+      {...rest}
     />
   );
 }

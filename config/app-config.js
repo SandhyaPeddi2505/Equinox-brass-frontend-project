@@ -393,5 +393,15 @@ module.exports = {
     USER_DETAILS_PENDING: "userDetails/pending",
     NAVIGATIONS_REJECTED: "navigations/rejected",
     NAVIGATIONS_PENDING: "navigations/pending"
-  }
+  },
+  APPOINTMENT_SORTING: [
+    { id: 1, name: "Name" },
+    { id: 2, name: "Most Preferred" },
+    { id: 3, name: "Most Active Appointments" }
+  ],
+  GENDERS: [
+    { id: "male", name: "Male" },
+    { id: "female", name: "Female" },
+    { id: "nonBinary", name: "Non Binary" }
+  ]
 };

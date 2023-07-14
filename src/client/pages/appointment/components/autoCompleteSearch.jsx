@@ -4,7 +4,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import debounce from "lodash.debounce";
 
-function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
+function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value, ...rest}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
@@ -63,6 +63,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
       )}
       noOptionsText={locales[language].NOCOUSTOMER}
+      {...rest}
     />
   );
 }

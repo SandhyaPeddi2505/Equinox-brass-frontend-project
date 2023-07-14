@@ -11,10 +11,11 @@ import GenderTab from "./tabs/genderTab";
 import DateTab from "./tabs/dateTab";
 import CustomerTab from "./tabs/customerTab";
 import ServicesTab from "./tabs/servicesTabs";
+import LocationTab from "./tabs/locationTab";
 import PractitionerTab from "./tabs/practitionerTab";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
-const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
+const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const { language } = globalReducer;
@@ -25,9 +26,12 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
   const [datePref, setDatePref] = useState(dayjs(new Date()));
   // practitioner tab
   const [practitionerId, setPractitionerId] = useState([]);
+  // location tab
+  const [locations, setLocations] = useState([]);
   // customer tab
   const [customers, setCustomers] = useState([]);
   const [customerId, setCustomerId] = useState(null);
+  const [clearCustomer, setCleatCustomer] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   // service
@@ -107,8 +111,21 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
     setServiceSelection([]);
     setSelectedServices([]);
     setCustomerId(null);
+    setSelectedCustomer(null);
+    setCleatCustomer(true);
     setDatePref(dayjs(new Date()));
+    setLocations([]);
   };
+
+  const reqBody = {
+    locationId: locations,
+    date: datePref,
+    customerId,
+    service: selectedServices,
+    gender: genderPref,
+    practitionerIds: practitionerId
+  };
+
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
 
@@ -175,11 +192,13 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
               <Tab label="Service" {...a11yProps(3)} />
               <Tab label="Gender" {...a11yProps(4)} />
               <Tab label="Practitioner" {...a11yProps(5)} />
+              <Tab label="Location" {...a11yProps(6)} />
             </Tabs>
             <TabPanel value={value} index={1}>
               <CustomerTab
                 customers={customers}
                 setCustomers={setCustomers}
+                clearCustomer={clearCustomer}
                 customerId={customerId}
                 setCustomerId={setCustomerId}
                 selectedCustomer={selectedCustomer}
@@ -211,13 +230,16 @@ const FilterDialogTabs = ({ open, onClose, practitionersData }) => {
                 setPractitionerId={setPractitionerId}
               />
             </TabPanel>
+            <TabPanel value={value} index={6}>
+              <LocationTab locations={locations} setLocations={setLocations} />
+            </TabPanel>
           </Box>
           <Box
             sx={{
               display: "flex"
             }}
           >
-            <Button autoFocus sx={DialogStyles().appointmentDoneBtn} onClick={() => console.log("Apply")}>
+            <Button autoFocus sx={DialogStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
               {locales[language].APPLY}
             </Button>
           </Box>
