@@ -128,9 +128,18 @@ const BookingSummaryDialog = ({
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: RECURRING_TYPES[recurringData.recurring_type],
                           recurring_type_selections: {
-                            day: recurringData.recurring_type_selections[0].day,
-                            week: recurringData.recurring_type_selections[0].week,
-                            month: recurringData.recurring_type_selections[0].month
+                            day:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Day
+                                ? recurringData.recurring_type_selections[0].day
+                                : 0,
+                            week:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Week
+                                ? recurringData.recurring_type_selections[0].week
+                                : null,
+                            month:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Month
+                                ? recurringData.recurring_type_selections[0].month
+                                : null
                           }
                         }
                       : null
