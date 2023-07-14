@@ -461,7 +461,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
   },
   fetchCheckAvailiblityServices: () => {
-    return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`; // remove with check availiblity
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`; 
   },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;

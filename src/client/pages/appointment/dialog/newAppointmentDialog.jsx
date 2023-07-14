@@ -12,10 +12,10 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { useDispatch, useSelector } from "react-redux";
-import { REDUX_KEYS } from "@config/app-config";
+import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -62,7 +62,11 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-
+  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const dispatch = useDispatch();
+  console.log("recurringPayloadCheck", recurringPayloadCheck);
+  console.log("multiRecurringPayload", multiRecurringPayload);
   const {
     register,
     handleSubmit,
@@ -159,6 +163,7 @@ const NewAppointmentDialog = ({
     setSelectUserApproach(false);
     setIsShowBackButton(false);
     reset();
+    dispatch(setMultiRecurringPayload({ state: "", data: [] }));
   };
   const handleAddOnChange = (addon) => {
     if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
@@ -320,10 +325,10 @@ const NewAppointmentDialog = ({
   };
 
   const hasPractitionerData =
-    serviceSelectionGrouped &&
-    serviceSelectionGrouped?.some((group) => {
-      if (group.services) {
-        return group.services?.some((service) => {
+    serviceSelectionGrouped?.length &&
+    serviceSelectionGrouped.some((group) => {
+      if (group.services?.length) {
+        return group.services.some((service) => {
           return service.practitioner;
         });
       }
@@ -352,7 +357,7 @@ const NewAppointmentDialog = ({
       {isShowBookingSummary ? (
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperProps}
+          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
@@ -367,7 +372,7 @@ const NewAppointmentDialog = ({
       ) : (
         <Dialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperProps}
+          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
           open={isOpen}
         >

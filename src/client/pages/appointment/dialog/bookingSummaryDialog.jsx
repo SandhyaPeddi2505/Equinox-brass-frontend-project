@@ -57,7 +57,9 @@ const BookingSummaryDialog = ({
   const [customGratuityType, setCustomGratuityType] = useState("");
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
+  const recurringDetails = multiRecurringPayload?.data;
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
       if (GRATUITY.CASH === gratuity) {

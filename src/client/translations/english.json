@@ -452,5 +452,6 @@
   "PROVIDER": "Provider",
   "PROVIDER_CAPTION": "Please select provider to filter the scheduler",
   "SERVICES_CAPTION": "Please select customer by name, member Id, email",
-  "APPLY": "Apply"
+  "APPLY": "Apply",
+  "SLOTS": "The time slot is available"
 }

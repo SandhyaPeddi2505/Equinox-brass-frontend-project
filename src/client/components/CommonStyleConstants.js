@@ -8,7 +8,7 @@ const CommonStyleConstants = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
-  const stepperStepsColumn = { minWidth: "md", maxWidth: "lg" };
+  const stepperStepsColumn = { minWidth: "md", maxWidth: "lg", height: "518px", overflowY: "auto" };
 
   const stepperCloseButtonsRight = {
     display: "flex",
@@ -17,16 +17,18 @@ const CommonStyleConstants = () => {
     marginTop: "10px"
   };
 
-  const stepperButtonsRight = {
+  const stepperButtonsRightAppointment = {
     textAlign: "right",
     marginRight: "30px",
-    paddingBottom: "28px",
+    paddingBottom: "2px",
+    paddingTop: "2px",
     position: "fixed",
-    bottom: "82px",
+    bottom: "36px",
     right: "12px",
     backgroundColor: "#fafafa",
-    width: "71%"
+    width: "68%"
   };
+  const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
   const confirmNoButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
@@ -44,6 +46,16 @@ const CommonStyleConstants = () => {
     textTransform: "capitalize"
   };
   const proceedButtons = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 1
+  };
+  const proceedButtonsAppointment = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
     padding: "8px 28px",
@@ -250,6 +262,7 @@ const CommonStyleConstants = () => {
     stepperGridBorderRight,
     stepperStepsColumn,
     stepperButtonsRight,
+    stepperButtonsRightAppointment,
     stepperCloseButtonsRight,
     stepperContentBox,
     filterButton,
@@ -265,6 +278,7 @@ const CommonStyleConstants = () => {
     borderBlueButtonsSmall,
     borderBlueButtons,
     proceedButtons,
+    proceedButtonsAppointment,
     assignedText,
     confirmNoButton,
     confirmYesButton,

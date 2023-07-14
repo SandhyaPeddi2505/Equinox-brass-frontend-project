@@ -242,8 +242,8 @@ function PractitionerGroupTabs({
                     }}
                     sx={
                       selectedCriteria.groupId === serviceGrp.serviceGroupId
-                        ? ServiceStyles().activeServiceGroup
-                        : ServiceStyles().deactiveServiceGroup
+                        ? ServiceStyles().activeServiceGroupAppointment
+                        : ServiceStyles().deactiveServiceGroupAppointment
                     }
                     icon={
                       <Box sx={AppointmentStyles().tabsButton}>
