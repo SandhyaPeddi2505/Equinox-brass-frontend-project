@@ -26,6 +26,7 @@ const calendarData = require("./customAvaliablityCalendar.json");
 const calendarResources = require("./calendarResources.json");
 const eventList = require("./eventList.json");
 const eventDetails = require("./eventDetails.json");
+const availableSlots = require("./availableSlots.json");
 
 module.exports = () => ({
   serviceDetails,
@@ -55,5 +56,6 @@ module.exports = () => ({
   calendarData,
   calendarResources,
   eventList,
-  eventDetails
+  eventDetails,
+  availableSlots
 });
