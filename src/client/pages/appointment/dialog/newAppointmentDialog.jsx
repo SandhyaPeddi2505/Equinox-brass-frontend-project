@@ -60,9 +60,11 @@ const NewAppointmentDialog = ({
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   console.log('recurringPayloadCheck',recurringPayloadCheck);
   console.log('recurringCheckState',recurringCheckState.state);
+  console.log('multiRecurringPayload',multiRecurringPayload);
   const {
     register,
     handleSubmit,
@@ -338,7 +340,8 @@ const NewAppointmentDialog = ({
       case 4:
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
-        return !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+        // return !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+        return  selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
       default:
         return true;
     }
