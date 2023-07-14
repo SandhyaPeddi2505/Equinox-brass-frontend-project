@@ -135,20 +135,7 @@ const PractitionerServices = (props) => {
   const isServiceGroupSearched = (grpName) => {
     return !searchParam || grpName?.toLowerCase().includes(searchParam?.toLowerCase());
   };
-  const isServiceAvailable = (services, serviceAvialability, grpId) => {
-    // if (services?.length) {
-    //   services.forEach((item) => {
-    //     console.log("Services", item, expanded);
-    //     if (expanded.includes(item.id)) {
-    //       console.log("success");
-    //       serviceAvialability.push(grpId);
-    //       return true;
-    //     } else if (item.services?.length) {
-    //       console.log("recursion");
-    //       isServiceAvailable(item.services, serviceAvialability);
-    //     }
-    //   });
-    // }
+  const isServiceAvailable = (services) => {
     let isAvailable = false;
     services.map((ser) => {
       if (expanded.some((ex) => ex === ser.parentServiceId)) {
@@ -178,13 +165,13 @@ const PractitionerServices = (props) => {
     console.log(e.target.id, e.target.checked);
     if (e.target.checked) {
       console.log("checked");
-      selectedFilterIds.push(e.target.id);
+      selectedFilterIds.push(Number(e.target.id));
       setSelected([...selectedFilterIds]);
-    } else {
+    } else if (!e.target.checked) {
       const newSelected = [];
       selectedFilterIds.forEach((id) => {
-        if (id !== event.target.id) {
-          newSelected.push(id);
+        if (Number(id) !== Number(e.target.id)) {
+          newSelected.push(Number(id));
         }
       });
       setSelected([...newSelected]);
@@ -246,7 +233,7 @@ const PractitionerServices = (props) => {
                     }}
                     id={serviceGroupId}
                     onClick={(e) => showHideFilterCheckBoxClick(e)}
-                    defaultChecked={selectedIds.includes(serviceGroupId)}
+                    defaultChecked={selectedFilterIds.includes(serviceGroupId)}
                   />
                   {serviceGroupName}
                 </Box>
@@ -257,26 +244,33 @@ const PractitionerServices = (props) => {
       {/* <Box position="relative"> */}
       <Grid container x={CommonStyleConstants().gridContainer} spacing={3}>
         {data?.data?.map((grp) => {
+          console.log(
+            selectedFilterIds.length === 0 ||
+              (selectedFilterIds.length > 0 && selectedFilterIds.includes(grp.serviceGroupId))
+          );
           return (
             <>
-              <Grid item md={6}>
-                <Box>
-                  {(isServiceGroupSearched(grp.serviceGroupName) || isServiceAvailable(grp.services)) && (
-                    <Typography sx={CommonStyleConstants().checkBoxGroupName}>{grp.serviceGroupName}</Typography>
-                  )}
+              {(selectedFilterIds.length === 0 ||
+                (selectedFilterIds.length > 0 && selectedFilterIds.includes(grp.serviceGroupId))) && (
+                <Grid item md={6}>
+                  <Box>
+                    {(isServiceGroupSearched(grp.serviceGroupName) || isServiceAvailable(grp.services)) && (
+                      <Typography sx={CommonStyleConstants().checkBoxGroupName}>{grp.serviceGroupName}</Typography>
+                    )}
 
-                  <ServicesTreeView
-                    treeData={grp.services}
-                    serviceSelection={selectedIds}
-                    handleServiceGroup={handleServiceGroup}
-                    expanded={expanded}
-                    searchParam={isServiceGroupSearched(grp.serviceGroupName) ? null : searchParam}
-                    setExpanded={setExpanded}
-                    selectedGroupId={grp.serviceGroupId}
-                    serviceGroupName={grp.serviceGroupName}
-                  />
-                </Box>
-              </Grid>
+                    <ServicesTreeView
+                      treeData={grp.services}
+                      serviceSelection={selectedIds}
+                      handleServiceGroup={handleServiceGroup}
+                      expanded={expanded}
+                      searchParam={isServiceGroupSearched(grp.serviceGroupName) ? null : searchParam}
+                      setExpanded={setExpanded}
+                      selectedGroupId={grp.serviceGroupId}
+                      serviceGroupName={grp.serviceGroupName}
+                    />
+                  </Box>
+                </Grid>
+              )}
             </>
           );
         })}
