@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-
+import "../../index.scss";
 import {
   Box,
   Grid,
@@ -14,7 +14,10 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
+import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
 import { getTimeSlots, getInitials, getFullName, convertTime12to24 } from "@utils/appointment";
@@ -237,6 +240,19 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                         label={locales[language].DATE}
                         variant="outlined"
                         sx={CalendarStyles().autoCompleteText}
+                        InputProps={{
+                          ...params.InputProps,
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <KeyboardArrowDownIcon />
+                            </InputAdornment>
+                          ),
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <img src={CalendarBlueIcon} />
+                            </InputAdornment>
+                          )
+                        }}
                       />
                     )}
                   />
@@ -251,7 +267,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                   <Autocomplete
                     freeSolo
                     options={getTimeSlotsByDate(selectedDate)}
-                    sx={{}}
+                    sx={CalendarStyles().autoCompleteTextFeild}
                     value={timeSlot}
                     renderInput={(params) => (
                       <TextField
@@ -259,6 +275,19 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
                         label={locales[language].TIME_SLOTS}
                         variant="outlined"
                         sx={CalendarStyles().autoCompleteText}
+                        InputProps={{
+                          ...params.InputProps,
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <KeyboardArrowDownIcon />
+                            </InputAdornment>
+                          ),
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <AccessTimeIcon sx={CalendarStyles().timeIcon} />
+                            </InputAdornment>
+                          )
+                        }}
                       />
                     )}
                     onChange={(event, value) => {

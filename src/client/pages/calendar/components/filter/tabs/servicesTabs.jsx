@@ -52,7 +52,7 @@ const ServicesTab = ({
                           }}
                           sx={
                             serviceGrp.serviceGroupId === selectedGroupId
-                              ? ServiceStyles().activeServiceGroup
+                              ? ServiceStyles().activeServiceGroupAppointment
                               : ServiceStyles().deactiveServiceGroupAppointment
                           }
                           icon={

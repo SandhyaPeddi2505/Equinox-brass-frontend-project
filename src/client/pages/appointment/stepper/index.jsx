@@ -126,7 +126,7 @@ function Stepper({
                 </Box>
               )}
               {renderSelectedStepComponent(currentStep)}
-              <Box sx={stepperStyle().stepperButtonsRight}>
+              <Box sx={stepperStyle().stepperButtonsRightAppointment}>
                 {showBackButton && !hideBackButton && (
                   <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
                     {locales[language].BACK}
@@ -138,17 +138,17 @@ function Stepper({
                   </Button>
                 )}
                 {isLoading ? (
-                  <Button sx={stepperStyle().proceedButtons}>
+                  <Button sx={stepperStyle().proceedButtonsAppointment}>
                     <CircularProgress color="inherit" size={22} />
                   </Button>
                 ) : currentStep === stepDefinations?.length - 1 && isShowNextButton ? (
-                  <Button sx={stepperStyle().proceedButtons} onClick={() => submitButtonCallBack()}>
+                  <Button sx={stepperStyle().proceedButtonsAppointment} onClick={() => submitButtonCallBack()}>
                     {submitButtonText}
                   </Button>
                 ) : (
                   isShowNextButton && (
                     <Button
-                      sx={stepperStyle().proceedButtons}
+                      sx={stepperStyle().proceedButtonsAppointment}
                       onClick={() => submitButtonCallBack(proceed)} // proceed
                       disabled={currentStep >= stepDefinations.length - 1}
                     >
