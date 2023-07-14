@@ -126,7 +126,7 @@ function Stepper({
                 </Box>
               )}
               {renderSelectedStepComponent(currentStep)}
-              <Box sx={stepperStyle().stepperButtonsRight}>
+              <Box sx={stepperStyle().stepperButtonsRightAppointment}>
                 {showBackButton && !hideBackButton && (
                   <Button sx={stepperStyle().backButtonsAppointment} onClick={back} disabled={currentStep <= 0}>
                     {locales[language].BACK}

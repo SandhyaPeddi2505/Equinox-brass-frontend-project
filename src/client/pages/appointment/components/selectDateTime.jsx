@@ -142,7 +142,7 @@ const SelectDateTime = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px", height: "400px", overflowY: "auto" }}>
+      <Box sx={{ margin: "60px" }}>
         <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
         <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
 

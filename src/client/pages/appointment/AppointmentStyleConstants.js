@@ -24,8 +24,8 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
-    color: "#55565E",
-    width: "75%"
+    width: "75%",
+    color: "#55565E"
   };
   const tabsButton = {
     display: "flex",
@@ -497,15 +497,12 @@ const AppointmentStyles = () => {
     },
     ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "transparent" }
   };
-  const servicePackageContainerStyle = { marginTop: "40px", height: "285px", overflowY: "scroll" };
-  const servicePackageContainerStyle2 = { margin: "40px 0", height: "400px", overflowY: "scroll" };
+  const servicePackageContainerStyle = { marginTop: "40px" };
+  const servicePackageContainerStyle2 = { margin: "40px 0" };
   const servicePackageText = { marginRight: "15px", color: "#565656", fontSize: "12px", fontWeight: "600" };
-  const newAppointmentDetailsWrapper = {
-    height: "400px",
-    overflowY: "scroll"
-  };
+  const newAppointmentDetailsWrapper = {};
   const newAppointmentDialogBox = { textAlign: "end", bgcolor: "#fafafa" };
-  const selectPractitionerWrapper = { marginLeft: "60px", height: "400px", overflowY: "scroll" };
+  const selectPractitionerWrapper = { marginLeft: "60px" };
   const newAppointmentDialogCloseIcon = { textAlign: "end", width: "28px" };
   const practitionerTabs = {
     flexGrow: 1,
