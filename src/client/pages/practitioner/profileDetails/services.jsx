@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import moment from "moment";
 import SearchIcon from "@mui/icons-material/Search";
@@ -10,15 +10,12 @@ import TuneIcon from "@mui/icons-material/Tune";
 import { updateServices } from "@redux/slices/technicianSlice";
 import ServicesTreeView from "@pages/practitioner/common/servicesTreeView";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
-import SearchInput from "@pages/appointment/components/searchInput";
 import { isEmpty } from "lodash";
+import { getCachedUser } from "@config/msal-auth";
 import {
   Box,
   Button,
   Checkbox,
-  CircularProgress,
-  FormControlLabel,
-  FormGroup,
   Grid,
   InputAdornment,
   Menu,
@@ -28,6 +25,24 @@ import {
   Typography
 } from "@mui/material";
 import { locales } from "@translations";
+const getSelectedIds = (technicianDetails, selectedLocation) => {
+  const selectedLoc = technicianDetails?.locations?.filter((loc) => {
+    if (String(loc.id) === String(selectedLocation)) {
+      return loc;
+    }
+  });
+  const selected = [];
+  if (selectedLoc?.length !== 0) {
+    selectedLoc &&
+      selectedLoc[0].services?.map((ser) => {
+        ser.subGroup.map((s) => {
+          const numericId = Number(s.id);
+          selected.push({ id: numericId });
+        });
+      });
+  }
+  return selected;
+};
 const PractitionerServices = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -35,80 +50,29 @@ const PractitionerServices = (props) => {
   const [searchParam, setSearchParam] = useState(null);
   const dispatch = useDispatch();
   const { technicianDetails, selectedLocation, getTechniciansData, isLoading, setIsLoading, data } = props;
-  const getSelectedIds = () => {
-    const selectedLoc = technicianDetails?.locations?.filter((loc) => {
-      if (String(loc.id) === String(selectedLocation)) {
-        return loc;
-      }
-    });
-    const selected = [];
-    if (selectedLoc?.length !== 0) {
-      selectedLoc &&
-        selectedLoc[0].services?.map((ser) => {
-          ser.subGroup.map((s) => {
-            const numericId = Number(s.id);
-            selected.push({ id: numericId });
-          });
-        });
-    }
+  const [selectedIds, setSelectedIds] = useState(() => {
+    const selected = getSelectedIds(technicianDetails, selectedLocation);
     return selected;
-  };
-  // const array = [{id:""}, {id=""}]
-  const selectedIds = getSelectedIds();
-  const uniqueIds = [...new Set(selectedIds)];
-  const saveCompleData = (data, services) => {
-    setIsLoading(true);
-    const payload = [];
-    services?.map((service) => {
-      const serviceGroupId = service.serviceGroupId;
-      const selectedServiceIds = [];
-      service?.services?.map((subGroup) => {
-        data?.map((id) => {
-          if (id === subGroup.id) {
-            selectedServiceIds.push(id);
-          }
-        });
+  });
+
+  useEffect(() => {
+    setSelectedIds(getSelectedIds(technicianDetails, selectedLocation));
+  }, [technicianDetails]);
+
+  const handleServiceGroup = (e, service) => {
+    if (!showSaveButton) setShow(true);
+    if (e.target.checked) {
+      selectedIds.push({ id: Number(service.id) });
+      setSelectedIds([...selectedIds]);
+    } else {
+      const newSelected = [];
+      selectedIds.forEach((sel) => {
+        if (Number(sel.id) !== Number(service.id)) {
+          newSelected.push({ id: Number(sel.id) });
+        }
       });
-      if (selectedServiceIds.length > 0) {
-        payload.push({ serviceGroupId, selectedServiceIds });
-      }
-    });
-    const finalPayload = {
-      employeeId: technicianDetails?.employeeId,
-      locationId: selectedLocation,
-      services: payload,
-      createdBy: "string",
-      createdOn: moment.utc(moment().utc()).format(),
-      modifiedOn: moment.utc(moment().utc()).format(),
-      modifiedBy: "string"
-    };
-    dispatch(updateServices(finalPayload))
-      .unwrap()
-      .then((response) => {
-        getTechniciansData(true);
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: successMessage.employeeDetailsUpdate,
-            type: "success"
-          })
-        );
-      })
-      .catch((err) => {
-        getTechniciansData(true);
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  };
-  const handleServiceGroup = (data, service) => {
-    console.log(data.target.value, service, data.target.checked);
+      setSelectedIds([...newSelected]);
+    }
   };
 
   const getAllServices = () => {
@@ -150,7 +114,6 @@ const PractitionerServices = (props) => {
     });
     return isAvailable;
   };
-  const serviceAvialability = [];
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [selectedFilterIds, setSelected] = React.useState([]);
   // ON FILTER BUTTON CLICK
@@ -161,9 +124,7 @@ const PractitionerServices = (props) => {
   const handleClose = () => setAnchorEl(null);
   const filterVisibleState = Boolean(anchorEl);
   const showHideFilterCheckBoxClick = (e) => {
-    console.log(e.target.id, e.target.checked);
     if (e.target.checked) {
-      console.log("checked");
       selectedFilterIds.push(Number(e.target.id));
       setSelected([...selectedFilterIds]);
     } else if (!e.target.checked) {
@@ -176,7 +137,73 @@ const PractitionerServices = (props) => {
       setSelected([...newSelected]);
     }
   };
-  console.log(selectedFilterIds);
+
+  const getSelectedServiceIds = (data) => {
+    const ids = [];
+    data?.map((dt) => {
+      const grpServiceIds = [];
+      dt.services.length > 0 &&
+        dt.services.map((s) => {
+          if (selectedIds.some((sel) => sel.id === s.id)) grpServiceIds.push(s.id);
+          s.services.length > 0 &&
+            s.services.map((ss) => {
+              if (selectedIds.some((sel) => sel.id === ss.id)) grpServiceIds.push(ss.id);
+              ss.services.length > 0 &&
+                ss.services.map((sss) => {
+                  if (selectedIds.some((sel) => sel.id === sss.id)) grpServiceIds.push(sss.id);
+                });
+            });
+        });
+      ids.push({
+        serviceGroupId: dt.serviceGroupId,
+        selectedServiceIds: [...new Set(grpServiceIds)]
+      });
+    });
+    return ids;
+  };
+  const saveData = () => {
+    setIsLoading(true);
+    const servicesData = getSelectedServiceIds(data?.data);
+    const finalPayload = {
+      employeeId: technicianDetails?.employeeId,
+      locationId: selectedLocation,
+      services: servicesData,
+      createdBy: getCachedUser().username,
+      createdOn: moment.utc(moment().utc()).format(),
+      modifiedOn: moment.utc(moment().utc()).format(),
+      modifiedBy: getCachedUser().username
+    };
+    dispatch(updateServices(finalPayload))
+      .unwrap()
+      .then((response) => {
+        getTechniciansData(true);
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: successMessage.employeeDetailsUpdate,
+            type: "success"
+          })
+        );
+      })
+      .catch((err) => {
+        getTechniciansData(true);
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+  const cancel = () => {
+    setShow(false);
+    const initialIds = getSelectedIds(technicianDetails, selectedLocation);
+    setSelectedIds(initialIds);
+  };
+  const [showSaveButton, setShow] = useState(false);
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -233,7 +260,7 @@ const PractitionerServices = (props) => {
                       }}
                       id={serviceGroupId}
                       onClick={(e) => showHideFilterCheckBoxClick(e)}
-                      defaultChecked={selectedIds.includes(serviceGroupId)}
+                      defaultChecked={selectedFilterIds.includes(serviceGroupId)}
                     />
                     {serviceGroupName}
                   </Box>
@@ -246,10 +273,6 @@ const PractitionerServices = (props) => {
       {/* <Box position="relative"> */}
       <Grid container x={CommonStyleConstants().gridContainer} spacing={3}>
         {data?.data?.map((grp) => {
-          console.log(
-            selectedFilterIds.length === 0 ||
-              (selectedFilterIds.length > 0 && selectedFilterIds.includes(grp.serviceGroupId))
-          );
           return (
             <>
               {(selectedFilterIds.length === 0 ||
@@ -276,14 +299,18 @@ const PractitionerServices = (props) => {
             </>
           );
         })}
-        <Grid item md={12}>
-          <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
-            <Button sx={CommonStyleConstants().cancelButton} color="info" type="button">
-              {locales[language].CANCEL}
-            </Button>
-            <Button sx={CommonStyleConstants().saveChangesButton}>Save</Button>
-          </Toolbar>
-        </Grid>
+        {showSaveButton && (
+          <Grid item md={12}>
+            <Toolbar sx={CommonStyleConstants().saveChangesButtonDiv}>
+              <Button sx={CommonStyleConstants().cancelButton} onClick={cancel} color="info" type="button">
+                {locales[language].CANCEL}
+              </Button>
+              <Button sx={CommonStyleConstants().saveChangesButton} onClick={saveData}>
+                Save
+              </Button>
+            </Toolbar>
+          </Grid>
+        )}
       </Grid>
     </>
   );
