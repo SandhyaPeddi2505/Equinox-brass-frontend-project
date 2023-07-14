@@ -38,7 +38,7 @@ const localizer = momentLocalizer(moment);
 const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [myEvents, setMyEvents] = useState([]);
+  const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
@@ -72,7 +72,7 @@ const CalenderView = () => {
               event.start = new Date(event?.timeSlot?.startTime);
               event.end = new Date(event?.timeSlot?.endTime);
             });
-            setMyEvents(flatten(tempEvents));
+            setPractitionerEvents(flatten(tempEvents));
           }
         }
         setIsLoading(false);
@@ -146,24 +146,24 @@ const CalenderView = () => {
         event.allDay = true;
       }
 
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end, resourceId, allDay }];
       });
     },
-    [setMyEvents, copyEvent]
+    [setPractitionerEvents, copyEvent]
   );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end }];
       });
     },
-    [setMyEvents]
+    [setPractitionerEvents]
   );
 
   const { views, formats } = useMemo(
@@ -358,7 +358,7 @@ const CalenderView = () => {
       <FilterDialogTabs open={openFilter} onClose={() => setOpenFilter(false)} practitionersData={resourceMap} />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img
@@ -474,7 +474,7 @@ const CalenderView = () => {
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}
           views={views}
-          events={myEvents}
+          events={pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
           resources={resourceMap}
