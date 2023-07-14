@@ -29,7 +29,7 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
@@ -101,7 +101,7 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
-        dispatch(getServicesData())
+        dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
           .then((resp) => {
             setData(resp);
@@ -176,6 +176,16 @@ const PractitionerEdit = () => {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
+    setIsLoading(true);
+    dispatch(getServicesByLocationId(e.target.id))
+      .unwrap()
+      .then((resp) => {
+        setData(resp);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   };
   const openEmployeeDetails = () => {
     setEmployeeDetails(!employeeDetails);

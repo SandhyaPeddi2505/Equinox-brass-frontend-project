@@ -391,6 +391,9 @@ export const TECHNICIANS = {
   },
   getPractitionerByServiceId: (serviceId) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practioner/${serviceId}`;
+  },
+  getServicesByLocation: (locatinId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locatinId}`;
   }
 };
 
