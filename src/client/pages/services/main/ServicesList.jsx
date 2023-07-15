@@ -34,7 +34,7 @@ function ServicesList({
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
   const [searchService, setSearchService] = useState("");
-  // const [disableGroupsFields, setDisableGroupFields] = useState(true);
+
   useEffect(() => {
     setSearchService("");
     setServiceAutoCompleteList(servicesListData);
