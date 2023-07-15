@@ -133,15 +133,15 @@ const BookingSummaryDialog = ({
                           recurring_type_selections: {
                             day:
                               RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Day
-                                ? recurringTypeSelections
+                                ? recurringTypeSelections?.day
                                 : 0,
                             week:
                               RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Week
-                                ? recurringTypeSelections
+                                ? recurringTypeSelections?.week
                                 : null,
                             month:
                               RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Month
-                                ? recurringTypeSelections
+                                ? recurringTypeSelections?.month
                                 : null
                           }
                         }
