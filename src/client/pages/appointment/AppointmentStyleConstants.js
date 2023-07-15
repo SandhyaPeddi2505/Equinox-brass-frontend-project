@@ -7,6 +7,9 @@ const AppointmentStyles = () => {
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
+  const dropdownItem = {
+    style: { backgroundColor: "#fff", paddingTop: "12PX" }
+  };
   const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
@@ -625,7 +628,32 @@ const AppointmentStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+
+  const datepickerStyle= {
+    width: "220",
+    marginRight: "12px",
+    svg: { color: "#8C71DF" }
+  };
   const leftSpace = { marginLeft: "60px" };
+
+  const repeatTypography = {
+    fontWeight: "500",
+    fontSize: "14px",
+    color: (theme) => theme.palette.dark.main,
+    marginLeft: "4px"
+  };
+  const recurringTimeText = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    textAlign: "right",
+    marginTop: "27px"
+  };
+  const recurringSelectLine = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.info.greyText,
+    marginTop: "15px"};
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
     fontWeight: "600",
@@ -639,6 +667,7 @@ const AppointmentStyles = () => {
     appointmentTabs,
     preferenceDialogTitle,
     customerServiceContent,
+    dropdownItem,
     selectLocDesc,
     tabsButton,
     tabsTypography,
@@ -755,6 +784,11 @@ const AppointmentStyles = () => {
     appointmentClientName,
     leftSpace,
     customGratuityDropdown,
+    datepickerStyle,
+    leftSpace,
+    repeatTypography,
+    recurringTimeText,
+    recurringSelectLine,
     addonTitle
   };
 };

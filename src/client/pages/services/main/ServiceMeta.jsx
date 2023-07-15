@@ -41,7 +41,8 @@ const ServiceMeta = ({
   setSelectedGroupId,
   setGroupData,
   setDataForGroupDetails,
-  setIsLoading
+  setIsLoading,
+  disableGroupsFields
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -265,7 +266,7 @@ const ServiceMeta = ({
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
                   {serviceDetails?.name}
-                  <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
+                  {!disableGroupsFields && <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} /> }
                 </Typography>
                 <Box display="flex" justifyContent="flex-end">
                   {!editModeOn && (
@@ -358,10 +359,10 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} />}
-                      {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} />}
+                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>}
+                      {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>}
                       {isRegular && (
-                        <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} />
+                        <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>
                       )}
                     </TabList>
                   </Box>

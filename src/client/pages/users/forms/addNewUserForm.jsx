@@ -16,11 +16,7 @@ const addNewUserForm = (props) => {
   return (
     <form onSubmit={handleSubmit(props.onSubmit, onError)}>
       <DialogContent sx={UserStyles().backGroundColorTheme}>
-        <Typography sx={{ fontWeight: "700", fontSize: "14px", color: "#44455D", marginBottom: "8px", pl: 2.5 }}>
-          Create new User
-        </Typography>
-        <Divider sx={{ mt: 4, mb: 4, ml: 3, mr: 0.5 }}></Divider>
-        <Grid container spacing={3} sx={{ pl: 2.5, pb: 15 }}>
+        <Grid container spacing={3} sx={{ pl: 2.5, pb: 15, pt: 2 }}>
           <Grid item lg={6} md={6}>
             <Controller
               name="firstName"

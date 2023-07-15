@@ -283,10 +283,11 @@ export default function profile() {
                     label={locales[language].DEFAULT_LOCATION}
                     value={String(field?.value)}
                     helperText={errors.defaultLocation ? errors.defaultLocation.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {locations &&
                       locations.map((option) => (
-                        <MenuItem key={option.id} value={option.name} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.id} value={option.name} sx={CommonStyleConstants().selectListItem}>
                           {option.name}
                         </MenuItem>
                       ))}
@@ -417,10 +418,11 @@ export default function profile() {
                     label={locales[language].GENDER}
                     value={String(field?.value?.toLowerCase())}
                     helperText={errors.gender ? errors.gender.message : null}
+                    SelectProps={ClientStyles().dropdownBackground}
                   >
                     {genders &&
                       genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
                           {option.label}
                         </MenuItem>
                       ))}

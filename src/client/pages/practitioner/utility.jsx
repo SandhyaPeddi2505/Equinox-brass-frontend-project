@@ -1,3 +1,6 @@
+import { Box } from "@mui/material";
+import React from "react";
+
 // get data for selected location
 export const getDataBasedOnLocations = (technicianDetails, selectedLocation) => {
   const locations = technicianDetails?.locations || [];
@@ -29,10 +32,6 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
   });
   setFilteredList(filterBySearch);
 };
-
-import { Box, Checkbox, Chip, Stack, TextField } from "@mui/material";
-
-import React from "react";
 
 export const columnsData = (locales, language) => {
   return [
