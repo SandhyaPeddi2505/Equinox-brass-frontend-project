@@ -2,7 +2,7 @@ import React, { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
 import { locales } from "@translations";
 
