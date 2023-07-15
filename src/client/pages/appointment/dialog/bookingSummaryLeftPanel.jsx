@@ -3,52 +3,10 @@ import { Avatar, Box, Divider, Grid, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getDateTime, getYearMonthDateFormat } from "@utils/date";
+import { daysCheckBoxes } from "@utils/recurringAppointment";
 import { locales } from "@translations";
-import { DATE_CONFIG, constants, dayOfWeek } from "@config/app-config";
-const daysCheckBoxes = [
-  {
-    id: 1,
-    name: dayOfWeek.SUNDAY,
-    readOnly: false,
-    isChecked: false
-  },
-  {
-    id: 2,
-    name: dayOfWeek.MONDAY,
-    readOnly: false,
-    isChecked: true
-  },
-  {
-    id: 3,
-    name: dayOfWeek.TUESDAY,
-    readOnly: false,
-    isChecked: false
-  },
-  {
-    id: 4,
-    name: dayOfWeek.WEDNESDAY,
-    readOnly: false,
-    isChecked: false
-  },
-  {
-    id: 5,
-    name: dayOfWeek.THRUSDAY,
-    readOnly: false,
-    isChecked: false
-  },
-  {
-    id: 6,
-    name: dayOfWeek.FRIDAY,
-    readOnly: false,
-    isChecked: false
-  },
-  {
-    id: 7,
-    name: dayOfWeek.SATURDAY,
-    readOnly: false,
-    isChecked: false
-  }
-];
+import { DATE_CONFIG, constants } from "@config/app-config";
+
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
