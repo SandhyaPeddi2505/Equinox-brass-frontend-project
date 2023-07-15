@@ -10,16 +10,7 @@ import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderI
 import Caution from "@assets/images/svg/caution.svg";
 import { fetcCheckAvailiblityServices, setEventRecurringState, settRecurringPayload, setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { REDUX_KEYS } from "@config/app-config";
-import sicon from "@assets/images/svg/sicon.svg";
-import micon from "@assets/images/svg/micon.svg";
-import wicon from "@assets/images/svg/wicon.svg";
-import ticon from "@assets/images/svg/ticon.svg";
-import ficon from "@assets/images/svg/ficon.svg";
-import siconselected from "@assets/images/svg/siconselected.svg";
-import miconselected from "@assets/images/svg/miconselected.svg";
-import wiconselected from "@assets/images/svg/wiconselected.svg";
-import ticonselected from "@assets/images/svg/ticonselected.svg";
-import ficonselected from "@assets/images/svg/ficonselected.svg";
+
 import {
     Box,
     Checkbox,
@@ -37,7 +28,8 @@ import {
     Input,
     Button,
     Grid,
-    InputLabel
+    InputLabel,
+    CircularProgress,
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes } from "@utils/recurringAppointment";
@@ -70,6 +62,9 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
     const [isAvailablity, setIsAvailablity] = useState(true);
     const [selectedWeekDays, setSelectedWeekDays] = useState();
     const [errorString, setErrorString] = useState();
+    const [loading, setIsLoading] = useState(false);
+    const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+
     const dispatch = useDispatch();
     const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheckBoxes);
     const checkFieldsEmpty = () => {
@@ -170,32 +165,34 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
         }
         setEndDate(date);
     };
-    // error binding
     const checkAvailabilityCall = (payload) => {
+        setIsLoading(true)
         dispatch(fetcCheckAvailiblityServices(payload))
             .unwrap()
             .then((resp) => {
 
-                if(resp.availability){
+                if (resp.availability) {
+                    setIsLoading(false)
                     dispatch(settRecurringPayload({ state: 'Success', data: payload }));
                     dispatch(setMultiRecurringPayload({ state: 'Success', data: payload }));
                     dispatch(setEventRecurringState({ state: false, data: false }));
                     dispatch(
                         showSnackBar({
-                          open: true,
-                          message: locales[language].SLOTS,
-                          type: "success"
+                            open: true,
+                            message: locales[language].SLOTS,
+                            type: "success"
                         })
-                      );
+                    );
                     setErrorString(null);
-                }else{
-                    dispatch(setEventRecurringState({ state: false, data: false })); 
+                } else {
+                    dispatch(setEventRecurringState({ state: false, data: false }));
                     setErrorString(resp.messages[0].errorMessage);
+                    setIsLoading(false)
                 }
-                
+
             })
             .catch((err) => {
-
+                setIsLoading(false)
             });
     }
 
@@ -207,8 +204,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             timeSlot: {
                 start: timesSlot.startTime,
                 end: timesSlot.endTime,
-                // start: timesSlot.timeSlots[0].startTime,
-                // end: timesSlot.timeSlots[0].endTime,
             },
             recurring: {
                 start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
@@ -580,7 +575,24 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             </Grid>
 
             <Box sx={{ textAlign: "end", margin: "8px 0" }}>
-                <Button
+                {loading ? <Button
+                    variant="contained"
+
+                    sx={{
+                        bgcolor: (theme) => theme.palette.button.main,
+                        color: (theme) => theme.palette.button.contrastText,
+                        padding: "8px 28px",
+                        "&:hover": {
+                            bgcolor: (theme) => theme.palette.button.main
+                        },
+                        textTransform: "capitalize"
+                    }}
+                    disabled={isAvailablity}
+                >
+                    {locales[language].CHECK_AVAILABILITY}
+                    {" "}
+                    <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                </Button> : <Button
                     variant="contained"
                     onClick={handleCheckAvailability}
                     sx={{
@@ -595,7 +607,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
                     disabled={isAvailablity}
                 >
                     {locales[language].CHECK_AVAILABILITY}
-                </Button>
+                </Button>}
             </Box>
         </Paper>
     );
