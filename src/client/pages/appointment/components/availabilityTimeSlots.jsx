@@ -1,11 +1,21 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, Box, FormGroup, FormControlLabel } from "@mui/material";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
+import moment from "moment";
+import { DATE_CONFIG } from "@config/app-config";
+import {
+  fetcCheckAvailiblityServices,
+  setEventRecurringState,
+  resetMultiRecurringPayload,
+  popMultiRecurringPayload
+} from "@redux/slices/appointmentSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { REDUX_KEYS } from "@config/app-config";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -14,7 +24,8 @@ function AvailabilityTimeSlots({
   allTabsPayload,
   setAllTabsPayload,
   selectedCriteria,
-  setSelectedSlots
+  setSelectedSlots,
+  selectedStates
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -23,11 +34,25 @@ function AvailabilityTimeSlots({
     unSelectedIdTimeSlots: {},
     any: false
   });
+  const dispatch = useDispatch();
+  const [isRecurring, setIsRecurring] = useState(false);
+  const [selectedSlotDate, setSelectedSlotDate] = useState();
+  const [timesSlot, setTimeSlot] = useState();
+  const [timeslotClicked, setTimeslotClicked] = useState(false);
+  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
+  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+
+  const handleCheckboxChange = (event) => {
+    setIsRecurring(event.target.checked);
+    dispatch(setEventRecurringState({ state: event.target.checked, data: event.target.checked }));
+    if (!event.target.checked) {
+      dispatch(resetMultiRecurringPayload());
+    }
+  };
 
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
-
   useEffect(() => {
     const allSelectedSlots = [];
     const allUnSelectedSlots = [];
@@ -62,7 +87,7 @@ function AvailabilityTimeSlots({
                   ...availabilityData,
                   employeeName: getName(item),
                   employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId, true)
+                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
                 });
               }
             });
@@ -93,6 +118,16 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot) {
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
+    setTimeslotClicked(true);
+    const data = moment(new Date(selectedDate)).format("L");
+    const SlotDate = {
+      year: moment(data).year(),
+      month: moment(data).month() + 1,
+      date: moment(data).date()
+    };
+    setTimeSlot(timeSlot);
+    setSelectedSlotDate(SlotDate);
+
     const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
       if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
         return {
@@ -105,9 +140,12 @@ function AvailabilityTimeSlots({
                 isRecurring: false,
                 employeeId: timeSlot.employeeId
               };
-              if (selectedSlots?.length && selectedSlots.find((e) => e.groupId === selectedCriteria.groupId)?.groupId) {
+              if (
+                selectedSlots?.length &&
+                selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId
+              ) {
                 modifiedSlots = selectedSlots.map((item) => {
-                  if (item.id === selectedCriteria.serviceId) {
+                  if (item.serviceId === selectedCriteria.serviceId) {
                     return { ...item, employeeId: timeSlot.employeeId, timeData };
                   } else {
                     return { ...item };
@@ -221,7 +259,23 @@ function AvailabilityTimeSlots({
         </>
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
-      )}{" "}
+      )}
+      {timeslotClicked && (
+        <FormGroup>
+          <FormControlLabel
+            control={<Checkbox checked={isRecurring} onChange={handleCheckboxChange} />}
+            label={locales[language].SET_RECURRING}
+          />
+        </FormGroup>
+      )}
+      {isRecurring && timeslotClicked && (
+        <RecurringAppointment
+          selectedStates={selectedStates}
+          selectedDate={selectedDate}
+          timesSlot={timesSlot}
+          selectedSlotDate={selectedSlotDate}
+        />
+      )}
     </>
   );
 }

@@ -18,7 +18,7 @@ import {
 import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
-import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import Backdrop from "@components/loader";
@@ -29,11 +29,12 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
+import { getServicesData } from "@redux/slices/services.slice";
 import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-import { getServicesData } from "@redux/slices/services.slice";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));

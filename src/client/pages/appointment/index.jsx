@@ -9,7 +9,6 @@ const Appointment = () => {
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
-
   return (
     <>
       <NewAppointmentButton

@@ -1,10 +1,14 @@
-import React, { useState } from "react";
 import { Grid, TextField } from "@mui/material";
+import React, { useState } from "react";
+
+import ClientStyles from "../../ClientStyleConstants";
+import CommonStyleConstants from "../../../../components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
-import { errorMessage } from "@config/app-config";
 import MenuItem from "@mui/material/MenuItem";
+import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+
 function countryAndState(props) {
   const { personalDetails } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -85,10 +89,11 @@ function countryAndState(props) {
               value={value}
               error={!!errors.country}
               label={locales[language].COUNTRY}
+              SelectProps={ClientStyles().selectList}
             >
               {countries &&
                 Object.values(countries).map((option) => (
-                  <MenuItem key={option.id} id={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                  <MenuItem key={option.id} id={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                     {option.name}
                   </MenuItem>
                 ))}
@@ -111,11 +116,12 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].STATE}
+              SelectProps={ClientStyles().selectList}
             >
               {countryData &&
                 countryData?.states &&
                 Object.values(countryData?.states).map((option) => (
-                  <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                  <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                     {option.name}
                   </MenuItem>
                 ))}
@@ -137,11 +143,12 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].CITY}
+              SelectProps={ClientStyles().selectList}
             >
               {stateData &&
                 stateData.cities &&
                 Object.values(stateData.cities).map((option) => (
-                  <MenuItem key={option.id} value={option.id} sx={{ minWidth: "100%" }}>
+                  <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                     {option.name}
                   </MenuItem>
                 ))}

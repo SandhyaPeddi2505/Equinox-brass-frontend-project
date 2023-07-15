@@ -15,7 +15,6 @@ import { useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
-import { getTimeFromDate } from "../../../utils/date";
 import { getAllValidServices } from "@utils/appointment";
 
 const UpdateAppointmentDialog = ({
@@ -154,7 +153,7 @@ const UpdateAppointmentDialog = ({
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
-      getAllValidServices(services);
+      getAllValidServices(allTabsPayload, serviceAddOns, services);
       let taxByAllServices = 0;
       services.forEach((element) => {
         taxByAllServices += Number(element.taxdetails?.tax);
