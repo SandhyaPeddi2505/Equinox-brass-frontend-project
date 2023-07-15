@@ -216,5 +216,15 @@ export const styleData = {
   },
   text_no_cursor: {
     cursor: "default"
+  },
+  dropdownBackground: {
+    sx: { height: "45px" },
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff"
+        }
+      }
+    }
   }
 };

@@ -1,9 +1,10 @@
-import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import { Controller, useForm } from "react-hook-form";
+import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
+import AddNewServiceDialog from "../dialog/addNewService";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
 import { getCachedUser } from "@config/msal-auth.js";
@@ -11,7 +12,7 @@ import { locales } from "@translations";
 import { setServiceCurrentState } from "@redux/slices/services.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { experimentalStyled as styled } from "@mui/material/styles";
-import AddNewServiceDialog from "../dialog/addNewService";
+
 const ServiceProfile = ({
   Profile,
   ServiceType,
@@ -162,10 +163,11 @@ const ServiceProfile = ({
               onChange={(e) => {
                 setSelectedPricingByLoc(e.target.value);
               }}
+              MenuProps={CommonStyleConstants().selectDropDownBG}
             >
               {priceByLocData?.map((item, idx) => {
                 return (
-                  <MenuItem key={idx} value={item?.id}>
+                  <MenuItem key={idx} value={item?.id} sx={CommonStyleConstants().selectListItem}>
                     {item?.name}
                   </MenuItem>
                 );
@@ -195,10 +197,11 @@ const ServiceProfile = ({
               value={eventServiceType}
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
+              MenuProps={CommonStyleConstants().selectDropDownBG}
             >
               {serviceTypeData?.map((item, idx) => {
                 return (
-                  <MenuItem key={idx} value={item?.id}>
+                  <MenuItem key={idx} value={item?.id} sx={CommonStyleConstants().selectListItem}>
                     {item?.name}
                   </MenuItem>
                 );
@@ -259,10 +262,11 @@ const ServiceProfile = ({
                         onChange={(e) => {
                           setGroupId(e.target.value);
                         }}
+                        MenuProps={CommonStyleConstants().selectDropDownBG}
                       >
                         {serviceGroupData?.map((item, idx) => {
                           return (
-                            <MenuItem key={idx} value={item?.serviceGroupId}>
+                            <MenuItem key={idx} value={item?.serviceGroupId} sx={CommonStyleConstants().selectListItem}>
                               {item?.serviceGroupName}
                             </MenuItem>
                           );
