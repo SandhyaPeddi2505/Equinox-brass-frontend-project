@@ -16,15 +16,7 @@ import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
-import { REDUX_KEYS } from "@config/app-config";
-import {
-  fetcCheckAvailiblityServices,
-  setEventRecurringState,
-  settRecurringPayload,
-  resetMultiRecurringPayload,
-  setMultiRecurringPayload
-} from "@redux/slices/appointmentSlice";
+import { resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
