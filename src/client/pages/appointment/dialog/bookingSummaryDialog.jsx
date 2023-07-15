@@ -169,6 +169,7 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
+
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -301,7 +302,7 @@ const BookingSummaryDialog = ({
                   {serviceSelection?.length > 0 && (
                     <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                       {" "}
-                      {locales[language].CREATE_APPOINTMENT}
+                      {isFormEditMode ? locales[language].UPDATE_APPOINTMENT : locales[language].CREATE_APPOINTMENT}
                       {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
                     </Button>
                   )}

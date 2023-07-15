@@ -51,32 +51,35 @@ const AppointmentDetails = (props) => {
       return;
     }
     setLoading(true);
-    return () => {
-      const params = {
-        appointmentId: selectedEvent?.id,
-        clientId: selectedEvent?.customerId
-      };
-      dispatch(getEventDetails(params))
-        .unwrap()
-        .then((resp) => {
-          if (resp) {
-            setAppointmentDetails(resp);
-            setCusomerData(resp.customer);
-            setIsCheckIn(resp.customer?.isCheckedIn);
-          }
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
+    // return () => {
+    const params = {
+      appointmentId: 112,
+      clientId: 294
+      // appointmentId: selectedEvent?.id,
+      // clientId: selectedEvent?.customerId
     };
-  }, [isCheckIn]);
+    dispatch(getEventDetails(params))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setLoading(false);
+          setAppointmentDetails(resp);
+          setCusomerData(resp.customer);
+          setIsCheckIn(resp.customer?.isCheckedIn);
+        }
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+    // };
+  }, []);
 
   const handleChange = (event, newValue) => {
     setActiveTab(newValue);

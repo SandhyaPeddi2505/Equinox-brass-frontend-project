@@ -149,7 +149,7 @@ const UpdateAppointmentDialog = ({
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
       getAllValidServices(allTabsPayload, serviceAddOns, services);
@@ -161,7 +161,7 @@ const UpdateAppointmentDialog = ({
 
       setBookingSummaryData({
         location: selectedStates?.location,
-        customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
+        customerDetails: selectedCustomer,
         services,
         taxByAllServices,
         appointmentDate: selectedDate,
