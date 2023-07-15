@@ -40,6 +40,7 @@ import {
     InputLabel
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
+import { daysCheckBoxes } from "@utils/recurringAppointment";
 
 const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selectedStates }) => {
     const globalReducer = useSelector((state) => state.globalReducer);
@@ -70,64 +71,6 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
     const [selectedWeekDays, setSelectedWeekDays] = useState();
     const [errorString, setErrorString] = useState();
     const dispatch = useDispatch();
-    const daysCheckBoxes = [
-        {
-            id: 7,
-            name: dayOfWeek.SUNDAY,
-            icon: sicon,
-            iconChecked: siconselected,
-            readOnly: false,
-            isChecked: false
-        },
-        {
-            id: 1,
-            name: dayOfWeek.MONDAY,
-            icon: micon,
-            iconChecked: miconselected,
-            readOnly: false,
-            isChecked: true
-        },
-        {
-            id: 2,
-            name: dayOfWeek.TUESDAY,
-            icon: ticon,
-            iconChecked: ticonselected,
-            readOnly: false,
-            isChecked: false
-        },
-        {
-            id: 3,
-            name: dayOfWeek.WEDNESDAY,
-            icon: wicon,
-            iconChecked: wiconselected,
-            readOnly: false,
-            isChecked: false
-        },
-        {
-            id: 4,
-            name: dayOfWeek.THRUSDAY,
-            icon: ticon,
-            iconChecked: ticonselected,
-            readOnly: false,
-            isChecked: false
-        },
-        {
-            id: 5,
-            name: dayOfWeek.FRIDAY,
-            icon: ficon,
-            iconChecked: ficonselected,
-            readOnly: false,
-            isChecked: false
-        },
-        {
-            id: 6,
-            name: dayOfWeek.SATURDAY,
-            icon: sicon,
-            iconChecked: siconselected,
-            readOnly: false,
-            isChecked: false
-        }
-    ];
     const [daysCheckBoxesData, setDaysCheckBoxesData] = useState(daysCheckBoxes);
     const checkFieldsEmpty = () => {
         if (
