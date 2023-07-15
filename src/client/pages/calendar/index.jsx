@@ -58,14 +58,14 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation[0]?.locationId
+      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-        if (resp && resp[0] && resp?.length > 0) {
+        if (resp?.length) {
           setResourceMap(resp);
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          resp.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -359,12 +359,14 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      <FilterDialogTabs
-        open={openFilter}
-        onClose={() => setOpenFilter(false)}
-        practitionersData={resourceMap}
-        filterData={filterData}
-      />
+      {openFilter && (
+        <FilterDialogTabs
+          open={openFilter}
+          onClose={() => setOpenFilter(false)}
+          practitionersData={resourceMap}
+          filterData={filterData}
+        />
+      )}
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}

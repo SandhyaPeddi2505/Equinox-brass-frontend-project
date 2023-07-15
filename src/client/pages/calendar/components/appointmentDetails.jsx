@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
@@ -43,7 +43,13 @@ const AppointmentDetails = (props) => {
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const navigate = useNavigate();
+
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     setLoading(true);
     return () => {
       const params = {
@@ -53,12 +59,15 @@ const AppointmentDetails = (props) => {
       dispatch(getEventDetails(params))
         .unwrap()
         .then((resp) => {
-          setAppointmentDetails(resp);
-          setCusomerData(resp?.customer);
-          setIsCheckIn(resp?.customer?.isCheckedIn);
-          setLoading(false);
+          if (resp) {
+            setAppointmentDetails(resp);
+            setCusomerData(resp.customer);
+            setIsCheckIn(resp.customer?.isCheckedIn);
+            setLoading(false);
+          }
         })
         .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,

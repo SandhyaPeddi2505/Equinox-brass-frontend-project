@@ -14,14 +14,9 @@ import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
+import { getAllValidServices } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  fetcCheckAvailiblityServices,
-  setEventRecurringState,
-  settRecurringPayload,
-  resetMultiRecurringPayload,
-  setMultiRecurringPayload
-} from "@redux/slices/appointmentSlice";
+import { resetMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -119,35 +114,10 @@ const NewAppointmentDialog = ({
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
-  const getAllServices = (list = [], ignorePractitionerAvailability) => {
-    if (allTabsPayload?.length) {
-      allTabsPayload.forEach((group) => {
-        if (group.services?.length) {
-          group.services.forEach((item) => {
-            if (!ignorePractitionerAvailability ? item.trainerPref : true) {
-              const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
-              item.addOns = [];
-              if (addOns?.length) {
-                item.addOns = addOns.map((item) => {
-                  return {
-                    id: item.id,
-                    name: item.name,
-                    rate: item.rate
-                  };
-                });
-              }
-              list.push(item);
-            }
-          });
-        }
-      });
-    }
-    return list;
-  };
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
-      getAllServices(services);
+      getAllValidServices(allTabsPayload, serviceAddOns, services);
       let taxByAllServices = 0;
       services.forEach((element) => {
         taxByAllServices += Number(element.taxdetails?.tax);
@@ -256,7 +226,7 @@ const NewAppointmentDialog = ({
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
       renderComponent: (
         <SelectAddons
-          selectedServicesList={getAllServices([], true)}
+          selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
         />
@@ -352,7 +322,9 @@ const NewAppointmentDialog = ({
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
         return (
-          !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length
+          !recurringCheckState?.state &&
+          selectedSlots?.length > 0 &&
+          selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );
       default:
         return true;

@@ -67,6 +67,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                   return (
                     <>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>
+                        {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""} -{" "}
                         {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} -{" "}
                         {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
                       </Typography>

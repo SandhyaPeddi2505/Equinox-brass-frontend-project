@@ -24,6 +24,7 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
+import { updateAppointment } from "../../../redux/slices/appointmentSlice";
 import { getYearMonthDateFormat } from "@utils/date";
 
 const BookingSummaryDialog = ({
@@ -41,7 +42,8 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, services, taxByAllServices } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, services, taxByAllServices, appointmentDetails } =
+    bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -167,25 +169,53 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
+
   const handleSubmit = () => {
     setIsLoading(true);
-    dispatch(createAppointment(appointmentPayload))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        setSuccessData(resp);
-        handleAppointmentSuccess(true);
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
+    if (isFormEditMode) {
+      updateAppointmentPayload = {
+        ...appointmentPayload,
+        appointmentId: appointmentDetails.appointmentId,
+        appointmentSeriesId: appointmentDetails.appointmentSeriesId,
+        appointmentStateId: appointmentDetails.appointmentStateId
+      };
+
+      dispatch(updateAppointment(updateAppointmentPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setSuccessData(resp);
+          handleAppointmentSuccess(true);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
+    } else {
+      dispatch(createAppointment(appointmentPayload))
+        .unwrap()
+        .then((resp) => {
+          setIsLoading(false);
+          setSuccessData(resp);
+          handleAppointmentSuccess(true);
+        })
+        .catch((err) => {
+          setIsLoading(false);
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err?.message,
+              type: "error"
+            })
+          );
+        });
+    }
   };
 
   return (
@@ -272,7 +302,7 @@ const BookingSummaryDialog = ({
                   {serviceSelection?.length > 0 && (
                     <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                       {" "}
-                      {locales[language].CREATE_APPOINTMENT}
+                      {isFormEditMode ? locales[language].UPDATE_APPOINTMENT : locales[language].CREATE_APPOINTMENT}
                       {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
                     </Button>
                   )}

@@ -228,3 +228,28 @@ export const getPriceFormat = (price) => {
   }
   return 0;
 };
+export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ignorePractitionerAvailability) => {
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (!ignorePractitionerAvailability ? item.trainerPref : true) {
+            const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
+            item.addOns = [];
+            if (addOns?.length) {
+              item.addOns = addOns.map((item) => {
+                return {
+                  id: item.id,
+                  name: item.name,
+                  rate: item.rate
+                };
+              });
+            }
+            list.push(item);
+          }
+        });
+      }
+    });
+  }
+  return list;
+};
