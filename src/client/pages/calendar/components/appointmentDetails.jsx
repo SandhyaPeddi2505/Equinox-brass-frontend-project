@@ -63,6 +63,7 @@ const AppointmentDetails = (props) => {
             setAppointmentDetails(resp);
             setCusomerData(resp.customer);
             setIsCheckIn(resp.customer?.isCheckedIn);
+            setLoading(false);
           }
         })
         .catch((err) => {
