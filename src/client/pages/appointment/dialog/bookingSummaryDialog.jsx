@@ -215,23 +215,6 @@ const BookingSummaryDialog = ({
           );
         });
     }
-    dispatch(createAppointment(appointmentPayload))
-      .unwrap()
-      .then((resp) => {
-        setIsLoading(false);
-        setSuccessData(resp);
-        handleAppointmentSuccess(true);
-      })
-      .catch((err) => {
-        setIsLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err?.message,
-            type: "error"
-          })
-        );
-      });
   };
 
   return (

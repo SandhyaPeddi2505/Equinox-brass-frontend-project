@@ -359,12 +359,14 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      <FilterDialogTabs
-        open={openFilter}
-        onClose={() => setOpenFilter(false)}
-        practitionersData={resourceMap}
-        filterData={filterData}
-      />
+      {openFilter && (
+        <FilterDialogTabs
+          open={openFilter}
+          onClose={() => setOpenFilter(false)}
+          practitionersData={resourceMap}
+          filterData={filterData}
+        />
+      )}
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
