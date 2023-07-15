@@ -827,7 +827,8 @@ scrollbar-width: none;
   justify-content: space-between;
   flex-direction: column
 }
-.MuiPickersDay-root {
-  
+
+.rbc-addons-dnd-resizable {
+  width: 100% !important
 }
 /*# sourceMappingURL=react-big-calendar.css.map */

@@ -10,6 +10,9 @@ const AppointmentStyles = () => {
   const dropdownItem = {
     style: { backgroundColor: "#fff", paddingTop: "12PX" }
   };
+  const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
+  const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
+  const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
     marginBottom: "50px",
     fontWeight: "400",
@@ -26,6 +29,7 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
+    width: "75%",
     color: "#55565E"
   };
   const tabsButton = {
@@ -230,7 +234,11 @@ const AppointmentStyles = () => {
     color: "#8C71DF  !important",
     fontSize: "12px",
     fontWeight: "500",
-    textDecoration: "underline"
+    textDecoration: "underline",
+    "&:hover": {
+      textDecoration: "underline",
+      backgroundColor: "transparent"
+    }
   };
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
@@ -394,8 +402,10 @@ const AppointmentStyles = () => {
   const selectedServiceDesc = {
     marginBottom: "6px",
     marginLeft: "12px",
-    fontSize: "14px",
-    color: (theme) => theme.palette.header.groupText
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "500",
+    "&.MuiChip-root": { height: "24px" }
   };
   const activeServicePackageButton = {
     marginLeft: "30px",
@@ -498,15 +508,12 @@ const AppointmentStyles = () => {
     },
     ".MuiPaper-root .MuiTabs-flexContainer button.MuiTab-root": { backgroundColor: "transparent" }
   };
-  const servicePackageContainerStyle = { marginTop: "40px", height: "285px", overflowY: "scroll" };
-  const servicePackageContainerStyle2 = { margin: "40px 0", height: "400px", overflowY: "scroll" };
+  const servicePackageContainerStyle = { marginTop: "40px" };
+  const servicePackageContainerStyle2 = { margin: "40px 0" };
   const servicePackageText = { marginRight: "15px", color: "#565656", fontSize: "12px", fontWeight: "600" };
-  const newAppointmentDetailsWrapper = {
-    height: "400px",
-    overflowY: "scroll"
-  };
+  const newAppointmentDetailsWrapper = {};
   const newAppointmentDialogBox = { textAlign: "end", bgcolor: "#fafafa" };
-  const selectPractitionerWrapper = { marginLeft: "60px", height: "400px", overflowY: "scroll" };
+  const selectPractitionerWrapper = { marginLeft: "60px" };
   const newAppointmentDialogCloseIcon = { textAlign: "end", width: "28px" };
   const practitionerTabs = {
     flexGrow: 1,
@@ -541,14 +548,20 @@ const AppointmentStyles = () => {
     borderBottom: 3,
     borderColor: (theme) => theme.palette.primary.main,
     marginRight: "8px",
-    color: (theme) => theme.palette.primary.main
+    color: (theme) => theme.palette.primary.main,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa"
+    }
   };
 
   const deactiveTabGroup = {
     minWidth: "40px",
     border: "unset",
     marginRight: "8px",
-    bgcolor: (theme) => theme.palette.button.contrastText
+    bgcolor: (theme) => theme.palette.button.contrastText,
+    "&.MuiTab-root": {
+      backgroundColor: "#fafafa"
+    }
   };
   const activeSlotButton = {
     backgroundColor: "#6391FC",
@@ -716,6 +729,9 @@ const AppointmentStyles = () => {
     servicePackageChipSubHeader,
     servicePackageChipDelete,
     servicePackageChipLink,
+    addNewCustomerWrapper,
+    addNewCustomer,
+    addNewCustomerSubtext,
     serviceNoteText,
     serviceToolTipIcon,
     serviceNoteToolTip,

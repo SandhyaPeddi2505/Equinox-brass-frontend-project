@@ -83,6 +83,9 @@ const CalendarStyles = () => {
     marginRight: "12px",
     ".MuiInputBase-root": {
       fontSize: "12px"
+    },
+    ".MuiInputBase-input": {
+      cursor: "pointer"
     }
   };
   const popOverHeaderText = {
@@ -97,6 +100,16 @@ const CalendarStyles = () => {
     fontWeight: "300"
   };
 
+  const backButtonContainer = {
+    display: "inline-flex",
+    color: "gray",
+    fontSize: "12px",
+    padding: "10px 0px"
+  };
+
+  const smallFont = {
+    fontSize: "12px"
+  }
   const popOverCustomerIdText = {
     color: "#84858F",
     fontWeight: "400",
@@ -205,6 +218,11 @@ const CalendarStyles = () => {
     textTransform: "capitalize",
     marginRight: "8px"
   };
+  const buttonAppointment = {
+    textTransform: "capitalize",
+    marginRight: "8px",
+    color: "black"
+  };
   const markAsPaidButton = {
     background: "#8c71df",
     color: "white",
@@ -262,6 +280,12 @@ const CalendarStyles = () => {
   const warningText = {
     fontSize: "12px",
     color: "gray"
+  };
+  const warningTextViewDetails = {
+    fontSize: "12px",
+    color: "gray",
+    width: "260px",
+    wordWrap: "break-word"
   };
   const loginIcon = { color: "rgb(140 113 223)" };
 
@@ -927,8 +951,19 @@ const CalendarStyles = () => {
 
   const saveButton = {
     borderColor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.main,
-    backgroundColor: "#D0D1D6",
+    color: "#ffff",
+    backgroundColor: (theme) => theme.palette.button.main,
+    border: 1,
+    textTransform: "capitalize"
+  };
+  const timeIcon = { color: "#8c71df" };
+  const autoCompleteTextFeild = {
+    cursor: "pointer"
+  };
+  const disabledButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: "gray",
     border: 1,
     textTransform: "capitalize"
   };
@@ -943,6 +978,27 @@ const CalendarStyles = () => {
     fontSize: "12px",
     fontFamily: "Poppins",
     fontWeight: "400"
+  };
+  const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };
+  const boxContentChildStyle = { display: "block" };
+  const dateCalender = {
+    width: "276px",
+    maxHeight: "290px",
+    "& .MuiDateCalendar-root": {}
+  };
+  const checkboxStyle = {
+    borderRadius: 0,
+    color: "#E4E4E4",
+    "&.Mui-checked": { color: "#8C71DF" }
+  }
+  const onlyMyCalendarButtonUnselected = {
+    backgroundColor: (theme) => theme.palette.background.backgroundFilter,
+    color: (theme) => theme.palette.background.filterColor,
+    width: "160px",
+    height: "38px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    textTransform: "capitalize",
   };
   return {
     changeTrainerCalendarViewText,
@@ -1117,7 +1173,19 @@ const CalendarStyles = () => {
     updateNoButton,
     paymentSummaryContainer,
     grandTotalDivider,
-    paidFlag
+    paidFlag,
+    backButtonContainer,
+    smallFont,
+    buttonAppointment,
+    warningTextViewDetails,
+    boxContentStyle,
+    boxContentChildStyle,
+    dateCalender,
+    checkboxStyle,
+    onlyMyCalendarButtonUnselected,
+    disabledButton,
+    timeIcon,
+    autoCompleteTextFeild
   };
 };
 
