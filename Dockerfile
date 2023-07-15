@@ -36,9 +36,7 @@ ENV BUILD_DISPLAY_NAME=${BUILD_DISPLAY_NAME}
 COPY package.json package-lock.json /usr/src/app/
 RUN npm install --no-optional
 COPY . ./ 
-
-# Building with production mode
-RUN npm run build:production
+RUN npm run build:${ENV}
 
 EXPOSE 8080:8080
 

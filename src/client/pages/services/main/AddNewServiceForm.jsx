@@ -1,17 +1,19 @@
-import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography, Switch } from "@mui/material";
 import React from "react";
+import { useSelector } from "react-redux";
+import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography, Switch } from "@mui/material";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 import InputAdornment from "@mui/material/InputAdornment";
+
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId, subServiceGroupCheckbox, setSubServiceGroupCheckbox }) => {
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId, subServiceGroupCheckbox }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const handleChange = (event) => {
@@ -20,13 +22,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
   return (
     <>
       <Box>
-        <Typography sx={ServiceStyles().stepperTitle}>{locales[language].CREATE_SERVICE}</Typography>
-        <Grid container spacing={2}>
-          <Grid item lg={6} md={6} mb={2}>
-            <FormControlLabel onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)} value="end" control={<Switch color="primary" />} label="Create as sub service group" labelPlacement="end" />
-          </Grid>
-        </Grid>
-        <Divider></Divider>
         <FormGroup>
           {!subServiceGroupCheckbox && (
             <FormControlLabel
@@ -71,6 +66,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                       onChange(value);
                       handleChange(value);
                     }}
+                    MenuProps={CommonStyleConstants().selectDropDownBG}
                   >
                     {serviceGroup?.map((item) => {
                       return (
@@ -78,6 +74,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                           key={item?.serviceGroupId}
                           value={item?.serviceGroupId}
                           selected={item?.serviceGroupId === groupId}
+                          sx={CommonStyleConstants().selectListItem}
                         >
                           {item?.serviceGroupName}
                         </MenuItem>

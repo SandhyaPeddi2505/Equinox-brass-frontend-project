@@ -11,10 +11,12 @@ import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
+import { useDispatch, useSelector } from "react-redux";
+import { REDUX_KEYS } from "@config/app-config";
+import { fetcCheckAvailiblityServices, setEventRecurringState, settRecurringPayload,resetMultiRecurringPayload, setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -57,7 +59,10 @@ const NewAppointmentDialog = ({
   const [allTabsPayload, setAllTabsPayload] = useState({});
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
-
+  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
+  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const dispatch = useDispatch();
   const {
     register,
     handleSubmit,
@@ -97,6 +102,12 @@ const NewAppointmentDialog = ({
 
   useEffect(() => {
     clearErrors();
+  }, [currentStep]);
+  useEffect(() => {
+
+    if(currentStep==4){
+      dispatch(resetMultiRecurringPayload());
+    }
   }, [currentStep]);
 
   useEffect(() => {
@@ -333,7 +344,7 @@ const NewAppointmentDialog = ({
       case 4:
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
-        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+        return !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
       default:
         return true;
     }

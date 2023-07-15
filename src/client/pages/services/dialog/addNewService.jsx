@@ -351,6 +351,8 @@ const AddNewServiceDialog = ({
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               isLoading={isLoading}
+              title={locales[language].CREATE_SERVICE}
+              setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
             />
           </form>
         </Container>

@@ -94,7 +94,7 @@ module.exports = {
         extractComments: false, // Set to true if you want to preserve comments in the output
         terserOptions: {
           compress: {
-            drop_console: true, // Remove console.* statements
+            drop_console: false, // Remove console.* statements
           },
         },
       }),
