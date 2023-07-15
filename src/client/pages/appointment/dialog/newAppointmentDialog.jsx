@@ -15,8 +15,6 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { useDispatch, useSelector } from "react-redux";
-import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
-import { REDUX_KEYS } from "@config/app-config";
 import {
   fetcCheckAvailiblityServices,
   setEventRecurringState,

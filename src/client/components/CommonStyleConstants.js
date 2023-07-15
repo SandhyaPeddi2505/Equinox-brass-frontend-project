@@ -282,6 +282,18 @@ const CommonStyleConstants = () => {
     marginLeft: { lg: "16px", md: "4px", sm: "4px" },
     marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
+  const switchBtnStyle = {
+    width: 50,
+    marginRight: "12px",
+    ".Mui-checked": {
+      ".MuiSwitch-thumb": {
+        color: "#8C71DF"
+      },
+      ".MuiSwitch-track": {
+        backgroundColor: "rgba(132, 133, 143, 0.8)"
+      }
+    }
+  };
   const getButtonStyles = (buttonAlign) => {
     const justifyContent = buttonAlign === "center" ? "center" : "flex-end";
     const marginTop = 4;
@@ -334,6 +346,7 @@ const CommonStyleConstants = () => {
     headerButton,
     headerButtonLoading,
     calendarViewButton,
+    switchBtnStyle,
     getButtonStyles
   };
 };

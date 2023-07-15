@@ -1,5 +1,6 @@
 // import packages
-
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+import { rootPath } from "@routes/routePaths";
 import {
   AppBar,
   Autocomplete,
@@ -10,10 +11,10 @@ import {
   Menu,
   MenuItem,
   TextField,
+  Select,
   Toolbar,
   Typography
 } from "@mui/material";
-import React, { useState, useSyncExternalStore } from "react";
 import { darkModeAction, languageAction } from "@redux/slices/global";
 
 import CommonStyleConstants from "../../CommonStyleConstants";
@@ -25,16 +26,13 @@ import TranslateIcon from "@mui/icons-material/Translate";
 import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 import { emitter } from "@utils/emitter";
 import { getGroupIconURL } from "@utils/appointment";
-import { rootPath } from "@routes/routePaths";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
 import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
 import { triggerLogout } from "@config/msal-auth";
 import { useDispatch } from "react-redux";
 import { useTheme } from "@mui/material/styles";
-
-// import msal hook action
-
-// import redux actions
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -44,6 +42,13 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [anchorElUser, setAnchorElUser] = useState(null);
   const [languageMenu, setLanguageMenu] = useState(null);
   const [time, setTime] = useState(false);
+  const [globalLocation, setGlobalLocation] = useState();
+  const [userLocationRoles, setUserLocationRoles] = useState([]);
+  let userLocations = [];
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -98,6 +103,15 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   if (IsHidden) {
     return null;
   }
+
+  const handleLocation = (e) => {
+    setGlobalLocation(e);
+    if (userLocations) {
+      const result = userLocations && userLocations?.find((item) => item.locationId === e);
+      localStorage.setItem("selectedLocation", JSON.stringify(result));
+    }
+  };
+
   return (
     <AppBar
       position="relative"
@@ -187,20 +201,23 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Typography
-                variant="body2"
-                sx={{
-                  color: (theme) => theme.palette.secondary.main,
-                  fontWeight: "400",
-                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
-                }}
-                component={"span"}
+              <Select
+                labelId="demo-select-small-label"
+                id="demo-select-small"
+                value={globalLocation}
+                onChange={(e) => handleLocation(e.target.value)}
+                size="small"
+                sx={{ m: 1, minWidth: 200 }}
               >
-                Dallas Market Place
-              </Typography>
-              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
-                <KeyboardArrowDownOutlinedIcon />
-              </IconButton>
+                {userLocations &&
+                  userLocations?.map((item, key) => {
+                    return (
+                      <MenuItem key={key} value={item.locationId}>
+                        {item.locationName}
+                      </MenuItem>
+                    );
+                  })}
+              </Select>
             </Box>
           </Typography>
         </Box>
