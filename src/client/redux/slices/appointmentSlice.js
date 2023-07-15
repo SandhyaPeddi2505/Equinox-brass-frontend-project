@@ -12,11 +12,10 @@ const initialState = {
   recurringError: "",
   recurringCheckState: { state: "", data: {} },
   recurringPayloadCheck: { state: "", data: {} },
-  multiRecurringPayload: { state: "", data: [] },
+  multiRecurringPayload: { state: "", data: [] }
 };
 
 export const appointmentSlice = createSlice({
-
   name: REDUX_KEYS.APPOINTMENT,
   initialState,
   reducers: {
@@ -32,13 +31,13 @@ export const appointmentSlice = createSlice({
         (item) => item.serviceId === payload?.data.serviceId
       );
       state.multiRecurringPayload.state = payload?.state;
-    
+
       if (existingDataIndex !== -1) {
         state.multiRecurringPayload.data[existingDataIndex] = payload?.data;
       } else {
         state.multiRecurringPayload.data.push(payload?.data);
       }
-    }, 
+    },
     resetMultiRecurringPayload: (state) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
@@ -46,7 +45,7 @@ export const appointmentSlice = createSlice({
       if (state.multiRecurringPayload.data.length > 0) {
         state.multiRecurringPayload.data.pop();
       }
-    },
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -135,11 +134,19 @@ export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (
   return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);
 });
 export const fetcCheckAvailiblityServices = createAsyncThunk("fetcCheckAvailiblityServices", (data) => {
-  return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then((response) => response);
+  return apiCall({ url: APPOINTMENTS.fetchCheckAvailiblityServices(data), method: "POST", data }).then(
+    (response) => response
+  );
 });
 export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices", (locationId) => {
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
 
-export const { setEventRecurringState, settRecurringPayload, setMultiRecurringPayload, resetMultiRecurringPayload,popMultiRecurringPayload } = appointmentSlice.actions;
+export const {
+  setEventRecurringState,
+  settRecurringPayload,
+  setMultiRecurringPayload,
+  resetMultiRecurringPayload,
+  popMultiRecurringPayload
+} = appointmentSlice.actions;
 export default appointmentSlice.reducer;

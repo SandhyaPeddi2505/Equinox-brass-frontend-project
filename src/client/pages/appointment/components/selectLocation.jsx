@@ -22,28 +22,21 @@ const SelectLocation = ({
   selectedCustomer,
   selectedStates,
   setSelectedStates,
-  formSelected,
-  setLoading,
-  formEditMode,
-  control
+  setPreferredLocationName,
+  preferredLocationName,
+  control,
+  isFormEditMode
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [locationData, setLocationData] = useState(null);
   const [allLocation, setAllLocation] = useState(null);
-  const [preferredLocationName, setPreferredLocationName] = useState("");
   const [showUserLocation, setShowUserLocation] = useState(true);
   const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
 
   useEffect(() => {
-    if (formEditMode) {
-      setPreferredLocationName(formSelected.location);
-    }
-  }, [formEditMode]);
-
-  useEffect(() => {
-    if (clientID) {
+    if (clientID && !isFormEditMode) {
       dispatch(masterLocationsById(clientID)).then((resp) => {
         setLocationData(resp?.payload?.data);
         if (resp?.payload?.data) {
@@ -56,7 +49,7 @@ const SelectLocation = ({
         }
       });
     }
-  }, [clientID]);
+  }, [clientID, isFormEditMode]);
 
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
@@ -79,11 +72,12 @@ const SelectLocation = ({
               id="disabled-options-demo"
               freeSolo
               clearIcon={""}
+              disabled={isFormEditMode}
               options={allLocation}
               getOptionLabel={(option) => option.name}
               ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}
-              value={preferredLocationName.id}
+              value={preferredLocationName}
               onChange={(e, location, reason) => {
                 if (location) {
                   setSelectedStates({ ...selectedStates, location });
@@ -104,15 +98,15 @@ const SelectLocation = ({
             />
           )}
         />
-        {preferredLocationName.notes && (
+        {preferredLocationName?.notes && (
           <Typography
             sx={AppointmentStyles().selectLocDesc}
             dangerouslySetInnerHTML={{
-              __html: `Notes: ${preferredLocationName && preferredLocationName.notes}`
+              __html: `Notes: ${preferredLocationName.notes}`
             }}
           />
         )}
-        {showUserLocation && clientID && (
+        {!isFormEditMode && showUserLocation && clientID && (
           <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
             <FormControl sx={AppointmentStyles().widthFull}>
               <Controller

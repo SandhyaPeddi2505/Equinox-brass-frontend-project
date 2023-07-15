@@ -6,7 +6,17 @@ import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
 import { locales } from "@translations";
 
-function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
+function SearchField({
+  getSuggestions,
+  optionId,
+  optionLabel,
+  loading,
+  onChange,
+  options,
+  resetField,
+  value,
+  disabled
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
@@ -35,6 +45,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       disableClearable
       id="disabled-options-demo"
       loading={loading}
+      disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
           searchCustomer(e);
