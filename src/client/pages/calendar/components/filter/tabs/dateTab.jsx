@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid, Box, Typography } from "@mui/material";
-import CalendarStyles from "../../../calendarStyleConstants";
+import FilterStyles from "../filterStyleConstant";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -21,18 +21,18 @@ const DateTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().boxContentStyle}>
-            <Box sx={CalendarStyles().boxContentChildStyle}>
-              <Typography sx={CalendarStyles().profileTypography}>{locales[language].DATE}</Typography>
+          <Box sx={FilterStyles().boxContentStyle}>
+            <Box sx={FilterStyles().boxContentChildStyle}>
+              <Typography sx={FilterStyles().profileTypography}>{locales[language].DATE}</Typography>
               <Typography variant="caption">{locales[language].DATE_CAPTION}</Typography>
             </Box>
-            <Box sx={CalendarStyles().customerIdContainer}>
+            <Box sx={FilterStyles().customerIdContainer}>
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DateCalendar
                   defaultValue={datePref}
                   value={datePref}
                   renderLoading={() => <DayCalendarSkeleton />}
-                  sx={CalendarStyles().dateCalender}
+                  sx={FilterStyles().dateCalender}
                   onChange={(newValue) => handleDateClick(newValue)}
                 />
               </LocalizationProvider>

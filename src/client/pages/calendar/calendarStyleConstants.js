@@ -109,7 +109,7 @@ const CalendarStyles = () => {
 
   const smallFont = {
     fontSize: "12px"
-  }
+  };
   const popOverCustomerIdText = {
     color: "#84858F",
     fontWeight: "400",
@@ -197,8 +197,8 @@ const CalendarStyles = () => {
   };
   const shuffelIcon = {
     position: "absolute",
-    right: "10px",
-    bottom: "10px"
+    right: "5px",
+    bottom: "0px"
   };
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
@@ -729,6 +729,8 @@ const CalendarStyles = () => {
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
   const checkInText = {
+    display: "flex",
+    gap: "8px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
@@ -736,6 +738,8 @@ const CalendarStyles = () => {
     cursor: "pointer"
   };
   const checkedInText = {
+    display: "flex",
+    gap: "8px",
     fontWeight: "500",
     fontSize: "14px",
     marginTop: "24px",
@@ -990,7 +994,7 @@ const CalendarStyles = () => {
     borderRadius: 0,
     color: "#E4E4E4",
     "&.Mui-checked": { color: "#8C71DF" }
-  }
+  };
   const onlyMyCalendarButtonUnselected = {
     backgroundColor: (theme) => theme.palette.background.backgroundFilter,
     color: (theme) => theme.palette.background.filterColor,
@@ -998,7 +1002,7 @@ const CalendarStyles = () => {
     height: "38px",
     justifyContent: "space-between",
     alignItems: "center",
-    textTransform: "capitalize",
+    textTransform: "capitalize"
   };
   return {
     changeTrainerCalendarViewText,

@@ -1,18 +1,16 @@
 import React from "react";
 import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
-import CalendarStyles from "../../../calendarStyleConstants";
+import FilterStyles from "../filterStyleConstant";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
+import { GENDERS } from "@config/app-config";
+
 
 const GenderTab = (props) => {
   const { genderPref, setGenderPref } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const gender = [
-    { id: 1, name: "Male" },
-    { id: 2, name: "Female" },
-    { id: 3, name: "Non Binary" }
-  ];
+
   const handleCheckboxChange = (event, id) => {
     const isChecked = event.target.checked;
     setGenderPref((prevSelectedIds) => {
@@ -27,19 +25,19 @@ const GenderTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().boxContentStyle}>
-            <Box sx={CalendarStyles().boxContentChildStyle}>
-              <Typography sx={CalendarStyles().profileTypography}>{locales[language].GENDER}</Typography>
+          <Box sx={FilterStyles().boxContentStyle}>
+            <Box sx={FilterStyles().boxContentChildStyle}>
+              <Typography sx={FilterStyles().profileTypography}>{locales[language].GENDER}</Typography>
               <Typography variant="caption">{locales[language].GENDER_CAPTION}</Typography>
             </Box>
-            <Box sx={CalendarStyles().customerIdContainer}>
+            <Box sx={FilterStyles().customerIdContainer}>
               <FormGroup>
-                {gender.map(({ id, name }) => (
+                {GENDERS?.map(({ id, name }) => (
                   <FormControlLabel
                     key={id}
                     control={
                       <Checkbox
-                        sx={CalendarStyles().checkboxStyle}
+                        sx={FilterStyles().checkBoxStyle}
                         checked={genderPref.includes(id)}
                         onChange={(event) => handleCheckboxChange(event, id)}
                       />

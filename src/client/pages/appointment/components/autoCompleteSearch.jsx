@@ -1,10 +1,23 @@
 import React, { useCallback, useEffect } from "react";
-import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
-import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
+import { locales } from "@translations";
 
-function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
+function SearchField({
+  getSuggestions,
+  optionId,
+  optionLabel,
+  loading,
+  onChange,
+  options,
+  resetField,
+  value,
+  disabled,
+  ...rest
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const searchCustomer = useCallback(
@@ -33,6 +46,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       disableClearable
       id="disabled-options-demo"
       loading={loading}
+      disabled={disabled}
       onInputChange={(e) => {
         if (e?.target?.value) {
           searchCustomer(e);
@@ -51,10 +65,16 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
       value={value}
       options={optionsData ? optionsData : []}
       filterOptions={filterOptions}
+      ListboxProps={AppointmentStyles().dropdownItem}
       sx={{ width: 540, marginRight: "12px" }}
       getOptionLabel={(option) => option?.[optionLabel]}
       renderOption={(props, option) => (
-        <li {...props} value={option?.[optionId]} key={option?.[optionId]}>
+        <li
+          {...props}
+          value={option?.[optionId]}
+          key={option?.[optionId]}
+          style={CommonStyleConstants().selectListItem}
+        >
           {option?.[optionLabel]}
           <span style={{ display: "none" }}>{option.email} </span>
         </li>
@@ -63,6 +83,7 @@ function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange,
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
       )}
       noOptionsText={locales[language].NOCOUSTOMER}
+      {...rest}
     />
   );
 }

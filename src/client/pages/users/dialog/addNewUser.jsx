@@ -144,6 +144,7 @@ export default function AddNewUserDialog(props) {
           currentStep={currentStep}
           setCurrentStep={setCurrentStep}
           proceed={proceed}
+          title={locales[language].CREATE_NEW_USER}
         />
       </Container>
     </Dialog>

@@ -184,8 +184,8 @@ const CalendarStyles = () => {
   };
   const shuffelIcon = {
     position: "absolute",
-    right: "10px",
-    bottom: "10px"
+    right: "5px",
+    bottom: "0px"
   };
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
@@ -951,7 +951,7 @@ const CalendarStyles = () => {
     height: "38px",
     justifyContent: "space-between",
     alignItems: "center",
-    textTransform: "capitalize",
+    textTransform: "capitalize"
   };
   return {
     changeTrainerCalendarViewText,

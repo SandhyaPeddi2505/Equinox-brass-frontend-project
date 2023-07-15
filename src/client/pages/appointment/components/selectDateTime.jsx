@@ -183,12 +183,13 @@ const SelectDateTime = ({
               ) : (
                 <AvailabilityTimeSlots
                   availabilities={availabilities}
+                  selectedStates={selectedStates}
                   selectedDate={selectedDate}
                   selectedSlots={selectedSlots}
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}
+                  allTabsPayload={allTabsPayload}          
                 />
               )}
             </div>

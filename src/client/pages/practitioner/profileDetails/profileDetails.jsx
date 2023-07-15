@@ -59,7 +59,7 @@ const ProfileDetails = (props) => {
               </Box>
             </Grid>
             <Grid item lg={4} md={4}>
-              <Typography sx={styleData.profileDataLabel}>{locales[language].PHONE_NUMBER}</Typography>
+              <Typography sx={styleData.profileDataLabel}>{locales[language].PHONE}</Typography>
               <Typography sx={styleData.profileData}>{profileData?.phoneList[0]?.phoneNumber || "--"}</Typography>
             </Grid>
             <Grid item lg={8} md={8}>

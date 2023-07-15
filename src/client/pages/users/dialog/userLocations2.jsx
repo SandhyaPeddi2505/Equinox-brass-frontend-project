@@ -502,9 +502,14 @@ const userLocations2 = (props) => {
                     "data-testid": "select-input"
                   }}
                   onChange={handleLocationChange}
+                  MenuProps={{ sx: { maxHeight: "32vh", paddingTop: "12px" } }}
                 >
                   {locations?.map((data) => {
-                    return <MenuItem value={data.id}>{data.name}</MenuItem>;
+                    return (
+                      <MenuItem sx={UserStyles().selectionLocationItem} value={data.id}>
+                        {data.name}
+                      </MenuItem>
+                    );
                   })}
                 </Select>
                 {newlySelctedLocation && (
