@@ -12,10 +12,11 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
+import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { REDUX_KEYS } from "@config/app-config";
 import {
   fetcCheckAvailiblityServices,
@@ -70,8 +71,6 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
-  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const dispatch = useDispatch();
   const {
     register,
@@ -310,10 +309,10 @@ const NewAppointmentDialog = ({
   };
 
   const hasPractitionerData =
-    serviceSelectionGrouped &&
-    serviceSelectionGrouped?.some((group) => {
-      if (group.services) {
-        return group.services?.some((service) => {
+    serviceSelectionGrouped?.length &&
+    serviceSelectionGrouped.some((group) => {
+      if (group.services?.length) {
+        return group.services.some((service) => {
           return service.practitioner;
         });
       }

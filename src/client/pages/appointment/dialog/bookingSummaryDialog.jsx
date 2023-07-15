@@ -17,15 +17,15 @@ import React, { useEffect, useState } from "react";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
 import { getServicesTotalAmount, getPriceFormat } from "@utils/appointment";
-import { GRATUITY } from "@config/app-config";
+import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
-import { getAppointmentDate } from "@utils/date";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
+import { getYearMonthDateFormat } from "@utils/date";
 
 const BookingSummaryDialog = ({
   open,
@@ -57,6 +57,9 @@ const BookingSummaryDialog = ({
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
   const [customGratuityType, setCustomGratuityType] = useState("");
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+
+  const recurringDetails = multiRecurringPayload?.data;
 
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
@@ -91,7 +94,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getAppointmentDate(appointmentDate),
+    appointmentDate: getYearMonthDateFormat(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -103,6 +106,11 @@ const BookingSummaryDialog = ({
       serviceDetails: services?.length
         ? services.map((service) => {
             const serviceId = service.isPackage ? service.eventTypeId : service.id;
+            const serviceRecurring =
+              multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
+            const recurringData = serviceRecurring?.recurring;
+            const recurringTypeSelections = recurringData?.recurring_type_selections;
+
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
               id: serviceId,
@@ -117,8 +125,29 @@ const BookingSummaryDialog = ({
                   {
                     start: service.timeSlots?.start,
                     end: service.timeSlots?.end,
-                    isRecurring: service.timeSlots?.isRecurring,
-                    recurring: null
+                    isRecurring: Boolean(serviceRecurring),
+                    recurring: recurringData
+                      ? {
+                          start: getYearMonthDateFormat(recurringData.start),
+                          end: getYearMonthDateFormat(recurringData.end),
+                          recurring_frequency: recurringData.recurring_frequency,
+                          recurring_type: RECURRING_TYPES[recurringData.recurring_type],
+                          recurring_type_selections: {
+                            day:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Day
+                                ? recurringTypeSelections?.day
+                                : 0,
+                            week:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Week
+                                ? recurringTypeSelections?.week
+                                : null,
+                            month:
+                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Month
+                                ? recurringTypeSelections?.month
+                                : null
+                          }
+                        }
+                      : null
                   }
                 ]
               }
@@ -140,7 +169,6 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -187,6 +215,23 @@ const BookingSummaryDialog = ({
           );
         });
     }
+    dispatch(createAppointment(appointmentPayload))
+      .unwrap()
+      .then((resp) => {
+        setIsLoading(false);
+        setSuccessData(resp);
+        handleAppointmentSuccess(true);
+      })
+      .catch((err) => {
+        setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err?.message,
+            type: "error"
+          })
+        );
+      });
   };
 
   return (
@@ -202,7 +247,7 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
+              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} recurringDetails={recurringDetails} />
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
@@ -235,6 +280,7 @@ const BookingSummaryDialog = ({
                       setCustomGratuityType={setCustomGratuityType}
                       customGratuityValue={customGratuityValue}
                       handleAddOnChange={handleAddOnChange}
+                      recurringDetails={recurringDetails}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
