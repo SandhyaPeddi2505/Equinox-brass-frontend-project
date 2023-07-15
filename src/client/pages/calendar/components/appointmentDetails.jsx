@@ -1,6 +1,6 @@
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Button, Chip, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
 import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
@@ -53,20 +53,20 @@ const AppointmentDetails = (props) => {
     setLoading(true);
     return () => {
       const params = {
-        appointmentId: 49,
-        clientId: 374
-        // appointmentId: selectedEvent?.id,
-        // clientId: selectedEvent?.customerId
+        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.customerId
       };
       dispatch(getEventDetails(params))
         .unwrap()
         .then((resp) => {
-          setAppointmentDetails(resp);
-          setCusomerData(resp?.customer);
-          setIsCheckIn(resp?.customer?.isCheckedIn);
-          setLoading(false);
+          if (resp) {
+            setAppointmentDetails(resp);
+            setCusomerData(resp.customer);
+            setIsCheckIn(resp.customer?.isCheckedIn);
+          }
         })
         .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,

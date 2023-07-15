@@ -150,7 +150,6 @@ const BookingSummaryDialog = ({
         appointmentSeriesId: appointmentDetails.appointmentSeriesId,
         appointmentStateId: appointmentDetails.appointmentStateId
       };
-      console.log(updateAppointmentPayload);
 
       dispatch(updateAppointment(updateAppointmentPayload))
         .unwrap()

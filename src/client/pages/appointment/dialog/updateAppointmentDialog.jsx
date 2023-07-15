@@ -134,21 +134,6 @@ const UpdateAppointmentDialog = ({
         { serviceGroupName: service.serviceGroupName, serviceGroupId: service.serviceGroupId, services: [service] }
       ]);
       setServiceSelection([{ ...service, eventGroupId: service.serviceGroupId, name: "spa3", id: 608 }]);
-      // const timeSlots = practitioner.timeSlots[0];
-      // setSelectedSlots([
-      //   {
-      //     employeeId: service.practitioner.id,
-      //     groupId: service.serviceGroupId,
-      //     serviceId: service.id,
-      //     timeData: {
-      //       isRecurring: timeSlots.isRecurring,
-      //       recurring: timeSlots.recurring,
-      //       start: getTimeFromDate(timeSlots.start),
-      //       end: getTimeFromDate(timeSlots.end),
-      //       employeeId: practitioner.id
-      //     }
-      //   }
-      // ]);
     }
   }, [appointmentDetails]);
 
