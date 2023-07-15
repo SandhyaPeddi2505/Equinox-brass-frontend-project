@@ -7,7 +7,9 @@ const AppointmentStyles = () => {
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
-
+  const dropdownItem = {
+    style: { backgroundColor: "#fff", paddingTop: "12PX" }
+  };
   const selectLocDesc = {
     marginBottom: "50px",
     fontWeight: "400",
@@ -627,6 +629,7 @@ const AppointmentStyles = () => {
     appointmentTabs,
     preferenceDialogTitle,
     customerServiceContent,
+    dropdownItem,
     selectLocDesc,
     tabsButton,
     tabsTypography,

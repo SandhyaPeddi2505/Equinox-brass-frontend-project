@@ -253,7 +253,12 @@ const details = (props) => {
                   >
                     {genders &&
                       genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                        <MenuItem
+                          key={option.key}
+                          value={option.value}
+                          sx={{ minWidth: "100%" }}
+                          sx={CommonStyleConstants().selectListItem}
+                        >
                           {option.label}
                         </MenuItem>
                       ))}

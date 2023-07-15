@@ -17,7 +17,6 @@ import React, { lazy, useEffect, useState } from "react";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -503,10 +502,14 @@ const userLocations2 = (props) => {
                     "data-testid": "select-input"
                   }}
                   onChange={handleLocationChange}
-                  MenuProps={CommonStyleConstants().selectDropDownBG}
+                  MenuProps={{ sx: { maxHeight: "32vh", paddingTop: "12px" } }}
                 >
                   {locations?.map((data) => {
-                    return <MenuItem value={data.id}>{data.name}</MenuItem>;
+                    return (
+                      <MenuItem sx={UserStyles().selectionLocationItem} value={data.id}>
+                        {data.name}
+                      </MenuItem>
+                    );
                   })}
                 </Select>
                 {newlySelctedLocation && (

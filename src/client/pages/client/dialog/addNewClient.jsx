@@ -229,7 +229,7 @@ const AddNewClient = (props) => {
                 </Box>
 
                 <Box sx={ClientStyles().dialogBox}>
-                  <Grid container spacing={2}>
+                  <Grid container spacing={4}>
                     <Grid item lg={6} md={6}>
                       <Controller
                         name="first_name"
@@ -247,7 +247,6 @@ const AddNewClient = (props) => {
                             label={locales[language].FIRSTNAMELABLE}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             error={!!errors.first_name}
                             helperText={errors.first_name ? errors.first_name.message : null}
                             sx={ClientStyles().dialogTextField}
@@ -272,7 +271,6 @@ const AddNewClient = (props) => {
                             label={locales[language].LAST_NAME}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             error={!!errors.last_name}
                             helperText={errors.last_name ? errors.last_name.message : null}
                             sx={ClientStyles().dialogTextField}
@@ -293,11 +291,15 @@ const AddNewClient = (props) => {
                             }}
                             select
                             label={locales[language].DEFAULT_LOCATION}
-                            SelectProps={ClientStyles().dropdownBackground}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {locations &&
                               locations?.map((option) => (
-                                <MenuItem key={option.key} value={option.name} sx={{ minWidth: "100%" }}>
+                                <MenuItem
+                                  key={option.key}
+                                  value={option.name}
+                                  sx={CommonStyleConstants().selectListItem}
+                                >
                                   {option.name}
                                 </MenuItem>
                               ))}
@@ -328,7 +330,11 @@ const AddNewClient = (props) => {
                           >
                             {genders &&
                               genders.map((option) => (
-                                <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                                <MenuItem
+                                  key={option.key}
+                                  value={option.value}
+                                  sx={CommonStyleConstants().selectListItem}
+                                >
                                   {option.label}
                                 </MenuItem>
                               ))}
@@ -377,7 +383,6 @@ const AddNewClient = (props) => {
                             label={locales[language].PERSONAL_ADDRESS}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             sx={ClientStyles().dialogTextField}
                           />
                         )}
@@ -398,10 +403,10 @@ const AddNewClient = (props) => {
                               handleCountryChange(value);
                             }}
                             label={locales[language].COUNTRY}
-                            SelectProps={ClientStyles().dropdownBackground}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id}>
+                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -424,10 +429,10 @@ const AddNewClient = (props) => {
                             onChange={(value) => {
                               handleStateChange(value);
                             }}
-                            SelectProps={ClientStyles().dropdownBackground}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.id} value={state.id}>
+                              <MenuItem key={state.id} value={state.id} sx={CommonStyleConstants().selectListItem}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -450,10 +455,10 @@ const AddNewClient = (props) => {
                             onChange={(value) => {
                               handleCityChange(value);
                             }}
-                            SelectProps={ClientStyles().dropdownBackground}
+                            SelectProps={ClientStyles().selectList}
                           >
                             {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id}>
+                              <MenuItem key={city.id} value={city.id} sx={CommonStyleConstants().selectListItem}>
                                 {city.name}
                               </MenuItem>
                             ))}
@@ -475,7 +480,6 @@ const AddNewClient = (props) => {
                             label={locales[language].ZIP}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             sx={ClientStyles().dialogTextField}
                           />
                         )}
@@ -495,7 +499,6 @@ const AddNewClient = (props) => {
                             label={locales[language].PHONE_NUMBER}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             onChange={(e) => {
                               onChange(e);
                               handlePhoneChange(e);
@@ -520,7 +523,6 @@ const AddNewClient = (props) => {
                             label={locales[language].ALTERNATE_PHONE}
                             variant="outlined"
                             fullWidth
-                            margin="normal"
                             onChange={(e) => {
                               onChange(e);
                               handleAlterPhoneChange(e);
@@ -550,7 +552,6 @@ const AddNewClient = (props) => {
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
                           <TextField
                             variant="outlined"
-                            margin="normal"
                             fullWidth
                             label={locales[language].EMAIL_ID}
                             autoComplete="email"
@@ -578,7 +579,6 @@ const AddNewClient = (props) => {
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
                           <TextField
                             variant="outlined"
-                            margin="normal"
                             fullWidth
                             label={locales[language].ALTERNATE_EMAIL_ID}
                             autoComplete="email"

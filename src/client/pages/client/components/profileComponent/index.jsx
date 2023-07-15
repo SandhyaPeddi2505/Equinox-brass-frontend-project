@@ -287,7 +287,7 @@ export default function profile() {
                   >
                     {locations &&
                       locations.map((option) => (
-                        <MenuItem key={option.id} value={option.name} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.id} value={option.name} sx={CommonStyleConstants().selectListItem}>
                           {option.name}
                         </MenuItem>
                       ))}
@@ -422,7 +422,7 @@ export default function profile() {
                   >
                     {genders &&
                       genders.map((option) => (
-                        <MenuItem key={option.key} value={option.value} sx={{ minWidth: "100%" }}>
+                        <MenuItem key={option.key} value={option.value} sx={CommonStyleConstants().selectListItem}>
                           {option.label}
                         </MenuItem>
                       ))}

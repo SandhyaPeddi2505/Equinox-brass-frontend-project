@@ -288,7 +288,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 MenuListProps={{
                   "aria-labelledby": "basic-button"
                 }}
-                PaperProps={CommonStyleConstants().headerMenuDropdown}
+                PaperProps={CommonStyleConstants().dropdownBackground}
               >
                 {headerBtnAttr.isLoading ? (
                   <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />

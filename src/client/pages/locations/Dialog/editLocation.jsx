@@ -207,7 +207,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].LOCATION}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -218,7 +217,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].LOCATION_CODE}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -229,7 +227,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ADDRESS_LINE1}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -239,7 +236,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ADDRESS_LINE2}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                     />
                   </Grid>
@@ -261,10 +257,10 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             }}
                             label="Country"
                             labelId="countryLocation"
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
+                            MenuProps={styleData.selectListItem}
                           >
                             {Object.values(items.countries).map((country) => (
-                              <MenuItem key={country.id} value={country.id}>
+                              <MenuItem key={country.id} value={country.id} sx={CommonStyleConstants().selectListItem}>
                                 {country.name}
                               </MenuItem>
                             ))}
@@ -294,7 +290,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listStates).map((state) => (
-                              <MenuItem key={state.id} value={state.id}>
+                              <MenuItem key={state.id} value={state.id} sx={CommonStyleConstants().selectListItem}>
                                 {state.name}
                               </MenuItem>
                             ))}
@@ -324,7 +320,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                             MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
                             {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id}>
+                              <MenuItem key={city.id} value={city.id} sx={CommonStyleConstants().selectListItem}>
                                 {city.name}
                               </MenuItem>
                             ))}
@@ -340,7 +336,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].PHONE_NUMBER}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
                       error={!!errors.phone}
@@ -354,7 +349,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                       label={locales[language].ZIP}
                       variant="outlined"
                       fullWidth
-                      sx={{ mb: 2 }}
                       control={control}
                       pattern={{ value: REGEX.ZIP_CODE, message: errorMessage.validZipCode }}
                       error={!!errors.zip}

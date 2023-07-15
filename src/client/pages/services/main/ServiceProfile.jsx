@@ -168,7 +168,7 @@ const ServiceProfile = ({
             >
               {priceByLocData?.map((item, idx) => {
                 return (
-                  <MenuItem key={idx} value={item?.id}>
+                  <MenuItem key={idx} value={item?.id} sx={CommonStyleConstants().selectListItem}>
                     {item?.name}
                   </MenuItem>
                 );
@@ -202,7 +202,7 @@ const ServiceProfile = ({
             >
               {serviceTypeData?.map((item, idx) => {
                 return (
-                  <MenuItem key={idx} value={item?.id}>
+                  <MenuItem key={idx} value={item?.id} sx={CommonStyleConstants().selectListItem}>
                     {item?.name}
                   </MenuItem>
                 );
@@ -267,7 +267,7 @@ const ServiceProfile = ({
                       >
                         {serviceGroupData?.map((item, idx) => {
                           return (
-                            <MenuItem key={idx} value={item?.serviceGroupId}>
+                            <MenuItem key={idx} value={item?.serviceGroupId} sx={CommonStyleConstants().selectListItem}>
                               {item?.serviceGroupName}
                             </MenuItem>
                           );

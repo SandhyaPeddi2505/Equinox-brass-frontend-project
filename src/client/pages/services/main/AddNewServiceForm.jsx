@@ -23,8 +23,6 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
   return (
     <>
       <Box>
-        <Typography sx={ServiceStyles().stepperTitle}>{locales[language].CREATE_SERVICE}</Typography>
-        <Divider></Divider>
         <FormGroup>
           <FormControlLabel
             control={
@@ -74,6 +72,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                           key={item?.serviceGroupId}
                           value={item?.serviceGroupId}
                           selected={item?.serviceGroupId === groupId}
+                          sx={CommonStyleConstants().selectListItem}
                         >
                           {item?.serviceGroupName}
                         </MenuItem>

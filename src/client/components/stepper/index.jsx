@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
+import { Divider } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
@@ -22,7 +23,8 @@ function Stepper({
   savePersonalDetails,
   module,
   setCurrentStepInParent,
-  isLoading
+  isLoading,
+  title
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
@@ -115,13 +117,25 @@ function Stepper({
           </Grid>
           <Grid item md={9}>
             <Box sx={stepperStyle().stepperStepsColumn}>
-              {isFunction && (
+              {isFunction && currentStep === 0 && (
+                <>
+                  <Box sx={stepperStyle().stepperHeaderBox}>
+                    <Typography sx={stepperStyle().stepperTitleProp}>{title}</Typography>
+                    <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "21px" }}>
+                      <CloseIcon />
+                    </IconButton>
+                  </Box>
+                  <Divider sx={stepperStyle().stepperDivider}></Divider>
+                </>
+              )}
+              {isFunction && currentStep !== 0 && (
                 <Box sx={stepperStyle().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />
                   </IconButton>
                 </Box>
               )}
+
               {renderSelectedStepComponent(currentStep)}
             </Box>
             <Grid item lg={12} md={12}>
