@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Grid, Box, Typography } from "@mui/material";
-import CalendarStyles from "../../../calendarStyleConstants";
+import FilterStyles from "../filterStyleConstant";
 import { useSelector, useDispatch } from "react-redux";
 import AutoCompleteSearch from "../../../../appointment/components/autoCompleteSearch";
 import { locales } from "@translations";
@@ -8,12 +8,18 @@ import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 
 const CustomerTab = (props) => {
-  const { setCustomerId, selectedCustomer, setSelectedCustomer } = props;
+  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer } = props;
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (clearCustomer) {
+      setCustomers([]);
+    }
+  }, clearCustomer);
 
   const getSuggestions = async (e) => {
     const word = e?.target?.value;
@@ -56,12 +62,12 @@ const CustomerTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().boxContentStyle}>
-            <Box sx={CalendarStyles().boxContentChildStyle}>
-              <Typography sx={CalendarStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
+          <Box sx={FilterStyles().boxContentStyle}>
+            <Box sx={FilterStyles().boxContentChildStyle}>
+              <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
               <Typography variant="caption">{locales[language].SEARCH_CUSTOMERS_CAPTION}</Typography>
             </Box>
-            <Box sx={CalendarStyles().customerIdContainer}>
+            <Box>
               <AutoCompleteSearch
                 id="disabled-options-demo"
                 loading={loading}
@@ -80,6 +86,7 @@ const CustomerTab = (props) => {
                 optionId={"clientId"}
                 optionLabel={"name"}
                 noOptionsText={locales[language].NOCOUSTOMER}
+                sx={FilterStyles().searchBar}
               />
             </Box>
           </Box>
