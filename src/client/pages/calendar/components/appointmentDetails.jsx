@@ -43,7 +43,13 @@ const AppointmentDetails = (props) => {
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const navigate = useNavigate();
+
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     setLoading(true);
     return () => {
       const params = {

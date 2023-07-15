@@ -16,6 +16,7 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getTimeFromDate } from "../../../utils/date";
+import { getAllValidServices } from "@utils/appointment";
 
 const UpdateAppointmentDialog = ({
   appointmentDetails,
@@ -165,35 +166,10 @@ const UpdateAppointmentDialog = ({
     setIsShowAddAppointmentLine(Boolean(customerId));
   }, [customerId]);
 
-  const getAllServices = (list = [], ignorePractitionerAvailability) => {
-    if (allTabsPayload?.length) {
-      allTabsPayload.forEach((group) => {
-        if (group.services?.length) {
-          group.services.forEach((item) => {
-            if (!ignorePractitionerAvailability ? item.trainerPref : true) {
-              const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
-              item.addOns = [];
-              if (addOns?.length) {
-                item.addOns = addOns.map((item) => {
-                  return {
-                    id: item.id,
-                    name: item.name,
-                    rate: item.rate
-                  };
-                });
-              }
-              list.push(item);
-            }
-          });
-        }
-      });
-    }
-    return list;
-  };
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
-      getAllServices(services);
+      getAllValidServices(services);
       let taxByAllServices = 0;
       services.forEach((element) => {
         taxByAllServices += Number(element.taxdetails?.tax);
@@ -309,7 +285,7 @@ const UpdateAppointmentDialog = ({
       renderComponent: (
         <SelectAddons
           isFormEditMode={isFormEditMode}
-          selectedServicesList={getAllServices([], true)}
+          selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
         />
@@ -406,7 +382,10 @@ const UpdateAppointmentDialog = ({
       case 4:
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
-        return selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+        return (
+          selectedSlots?.length > 0 &&
+          selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
+        );
       default:
         return true;
     }

@@ -57,22 +57,22 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation[0]?.locationId
+      locationId: 1173
     };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-        // if (resp?.lengh) {
-        setResourceMap(resp);
-        resp.forEach((resource) => tempEvents.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
-        });
-        setMyEvents(flatten(tempEvents));
-        // }
+        if (resp?.lengh) {
+          setResourceMap(resp);
+          resp.forEach((resource) => tempEvents.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setMyEvents(flatten(tempEvents));
+        }
         setIsLoading(false);
       })
       .catch((err) => {
