@@ -2,14 +2,15 @@ import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config"
 import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate , useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+
 import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
 import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import DialogStyles from "@pages/calendar/components/dialog/dialogStyleConstants";
 import Notes from "./tabs/notes";
 import PaymentDetails from "./paymentDetails";
@@ -25,7 +26,6 @@ import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
-
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -108,7 +108,7 @@ const AppointmentDetails = (props) => {
   };
   return !isLoading ? (
     <>
-      <Box sx={CalendarStyles().backButtonContainer} >
+      <Box sx={CalendarStyles().backButtonContainer}>
         <Typography>
           <ArrowBackIosNewIcon sx={CalendarStyles().smallFont} />
         </Typography>
