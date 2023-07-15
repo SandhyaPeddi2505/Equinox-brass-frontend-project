@@ -1,11 +1,10 @@
-import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import { Controller, useForm } from "react-hook-form";
+import { Box, Button, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import AddNewServiceDialog from "../dialog/addNewService";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import ServiceStyles from "./ServicesStyleConstants";
 import TextFieldInput from "@components/textField";
 import { getCachedUser } from "@config/msal-auth.js";

@@ -1,11 +1,10 @@
-import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
 import React, { useCallback, useEffect } from "react";
-
+import { useSelector } from "react-redux";
+import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import debounce from "lodash.debounce";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
 
 function SearchField({ getSuggestions, optionId, optionLabel, loading, onChange, options, resetField, value }) {
   const globalReducer = useSelector((state) => state.globalReducer);

@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
   Box,
@@ -9,13 +11,9 @@ import {
   TextField,
   Typography
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { masterAllLocations, masterLocationsById } from "@redux/slices/master.slice";
-import { useDispatch, useSelector } from "react-redux";
-
 import AppointmentStyles from "../AppointmentStyleConstants";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
-import { Controller } from "react-hook-form";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import { constants } from "@config/app-config";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
