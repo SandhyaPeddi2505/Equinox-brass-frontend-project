@@ -167,13 +167,8 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-  console.log({ appointmentPayload });
   const handleSubmit = () => {
     setIsLoading(true);
-    if (isFormEditMode) {
-      appointmentPayload.appointmentId = 1;
-      console.log(appointmentPayload);
-    }
     dispatch(createAppointment(appointmentPayload))
       .unwrap()
       .then((resp) => {

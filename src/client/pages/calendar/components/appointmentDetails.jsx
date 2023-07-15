@@ -47,10 +47,8 @@ const AppointmentDetails = (props) => {
     setLoading(true);
     return () => {
       const params = {
-        appointmentId: 49,
-        clientId: 374
-        // appointmentId: selectedEvent?.id,
-        // clientId: selectedEvent?.customerId
+        appointmentId: selectedEvent?.id,
+        clientId: selectedEvent?.customerId
       };
       dispatch(getEventDetails(params))
         .unwrap()
