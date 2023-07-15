@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
-
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import CloseIcon from "@mui/icons-material/Close";
-import { Divider } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
@@ -13,6 +11,7 @@ import { locales } from "@translations";
 import profile_data from "@assets/images/svg/profile_data.svg";
 import stepperStyle from "../CommonStyleConstants";
 import { useSelector } from "react-redux";
+import { Divider, FormControlLabel, Switch } from "@mui/material";
 
 function Stepper({
   stepDefinations,
@@ -24,7 +23,8 @@ function Stepper({
   module,
   setCurrentStepInParent,
   isLoading,
-  title
+  title,
+  setSubServiceGroupCheckbox
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
@@ -121,9 +121,18 @@ function Stepper({
                 <>
                   <Box sx={stepperStyle().stepperHeaderBox}>
                     <Typography sx={stepperStyle().stepperTitleProp}>{title}</Typography>
-                    <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "21px" }}>
-                      <CloseIcon />
-                    </IconButton>
+                    <Box>
+                      <FormControlLabel
+                        onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
+                        value="end"
+                        control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
+                        label="Create as sub service group"
+                        labelPlacement="end"
+                      />
+                      <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "21px" }}>
+                        <CloseIcon />
+                      </IconButton>
+                    </Box>
                   </Box>
                   <Divider sx={stepperStyle().stepperDivider}></Divider>
                 </>

@@ -1,33 +1,33 @@
 import "./react-big-calendar.css";
-
-import { Badge, Box, Button, Checkbox, Menu, MenuItem, Typography, FormControlLabel, FormGroup } from "@mui/material";
-import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import moment from "moment";
-import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
+import { Calendar, Views, momentLocalizer } from "react-big-calendar";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, APPOINTMENT_SORTING } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
+import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
+import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
 import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { isEmpty } from "lodash";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -94,13 +94,6 @@ const CalenderView = () => {
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
-
-  const names = [
-    { id: 1, name: "Oliver Hansen" },
-    { id: 2, name: "Van Henry" },
-    { id: 3, name: "April Tucker" }
-    // replace with actual data
-  ];
 
   const handleCheckboxChange = (event, id) => {
     const isChecked = event.target.checked;
@@ -268,6 +261,7 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
+          sx={{ position: "relative" }}
         >
           <Box component="div">
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
@@ -308,9 +302,13 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          <Box sx={CalendarStyles().shuffelIcon}>
-            <img src={shuffleIcon} />
-          </Box>
+          {event?.isRecurring ? (
+            <Box sx={CalendarStyles().shuffelIcon}>
+              <img src={shuffleIcon} />
+            </Box>
+          ) : (
+            ""
+          )}
         </Box>
       </>
     );
@@ -354,9 +352,19 @@ const CalenderView = () => {
     setDefaultDate(date);
     setDateAnchorEl(null);
   };
+
+  const filterData = (req) => {
+    setDefaultDate(req.date.$d);
+    console.log(req);
+  };
   return !isLoading ? (
     <>
-      <FilterDialogTabs open={openFilter} onClose={() => setOpenFilter(false)} practitionersData={resourceMap} />
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -442,7 +450,7 @@ const CalenderView = () => {
             >
               <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
                 <FormGroup>
-                  {names.map(({ id, name }) => (
+                  {APPOINTMENT_SORTING?.map(({ id, name }) => (
                     <FormControlLabel
                       key={id}
                       control={
