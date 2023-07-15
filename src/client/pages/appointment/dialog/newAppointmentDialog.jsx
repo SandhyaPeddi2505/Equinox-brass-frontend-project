@@ -62,11 +62,8 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
-  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const dispatch = useDispatch();
-  console.log("recurringPayloadCheck", recurringPayloadCheck);
-  console.log("multiRecurringPayload", multiRecurringPayload);
+
   const {
     register,
     handleSubmit,

@@ -55,11 +55,10 @@ const BookingSummaryDialog = ({
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
   const [customGratuityType, setCustomGratuityType] = useState("");
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
+
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
       if (GRATUITY.CASH === gratuity) {
@@ -207,7 +206,7 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} />
+              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} recurringDetails={recurringDetails} />
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
@@ -240,6 +239,7 @@ const BookingSummaryDialog = ({
                       setCustomGratuityType={setCustomGratuityType}
                       customGratuityValue={customGratuityValue}
                       handleAddOnChange={handleAddOnChange}
+                      recurringDetails={recurringDetails}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
