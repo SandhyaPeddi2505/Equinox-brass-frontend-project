@@ -82,7 +82,7 @@ const GroupwiseCheckbox = (props) => {
         if (obj.serviceGroupName.toLowerCase().includes(searchVal)) {
           newFilteredList.push(obj);
         } else {
-          const matchedSubGroups = obj.services.filter((ob) => ob.serviceName.toLowerCase().includes(searchVal));
+          const matchedSubGroups = obj.services.filter((ob) => ob.name.toLowerCase().includes(searchVal));
           if (matchedSubGroups.length) {
             newFilteredList.push({
               serviceGroupId: obj.serviceGroupId,
@@ -235,13 +235,7 @@ const GroupwiseCheckbox = (props) => {
                       <FormGroup>
                         <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                         {services?.map(
-                          ({
-                            serviceId,
-                            serviceName,
-                            eventServiceType,
-                            addOnEventTypeIds,
-                            complementoryEventTypeIds
-                          }) => {
+                          ({ id, name, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
                             const parentMapped =
                               type === locales[language].REGULAR.toUpperCase() &&
                               complementoryEventTypeIds?.length &&
@@ -249,18 +243,18 @@ const GroupwiseCheckbox = (props) => {
 
                             return (
                               (type === locales[language].ALL.toUpperCase() ||
-                                (type == eventServiceType && currentDataID !== serviceId && !parentMapped)) && (
+                                (type == eventServiceType && currentDataID !== id && !parentMapped)) && (
                                 <FormControlLabel
-                                  key={serviceId}
+                                  key={id}
                                   sx={{ checkBoxLabel }}
                                   control={
                                     <Checkbox
                                       sx={CommonStyleConstants().groupwiseCheckbox}
-                                      onChange={() => handleFilterItemChecked(serviceId)}
-                                      checked={checkedItems.includes(serviceId)}
+                                      onChange={() => handleFilterItemChecked(id)}
+                                      checked={checkedItems.includes(id)}
                                     />
                                   }
-                                  label={serviceName}
+                                  label={name}
                                 />
                               )
                             );

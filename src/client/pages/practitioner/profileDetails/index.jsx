@@ -29,10 +29,11 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
+import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
 import { getServicesData } from "@redux/slices/services.slice";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
 
@@ -102,7 +103,7 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
-        dispatch(getServicesData())
+        dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
           .then((resp) => {
             setData(resp);
@@ -111,7 +112,16 @@ const PractitionerEdit = () => {
           .catch(() => {
             if (!loading) setIsLoading(false);
           });
-      });
+      }).catch(()=>{
+        if (!loading) setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      })
   };
   useEffect(() => {
     getTechniciansData();
@@ -177,6 +187,16 @@ const PractitionerEdit = () => {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
+    setIsLoading(true);
+    dispatch(getServicesByLocationId(e.target.id))
+      .unwrap()
+      .then((resp) => {
+        setData(resp);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   };
   const openEmployeeDetails = () => {
     setEmployeeDetails(!employeeDetails);

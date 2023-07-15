@@ -24,7 +24,6 @@ const Appointment = () => {
       />
 
       {!isAppointmentOpen && <CalendarView />}
-      <>ABCD</>
     </>
   );
 };
