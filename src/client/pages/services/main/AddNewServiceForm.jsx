@@ -1,4 +1,4 @@
-import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography, Switch } from "@mui/material";
 import React from "react";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
@@ -11,10 +11,9 @@ import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId }) => {
+const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId, subServiceGroupCheckbox, setSubServiceGroupCheckbox }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   const handleChange = (event) => {
     setGroupId(event.target.value);
   };
@@ -22,29 +21,36 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
     <>
       <Box>
         <Typography sx={ServiceStyles().stepperTitle}>{locales[language].CREATE_SERVICE}</Typography>
+        <Grid container spacing={2}>
+          <Grid item lg={6} md={6} mb={2}>
+            <FormControlLabel onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)} value="end" control={<Switch color="primary" />} label="Create as sub service group" labelPlacement="end" />
+          </Grid>
+        </Grid>
         <Divider></Divider>
         <FormGroup>
-          <FormControlLabel
-            control={
-              <Controller
-                name="serviceType"
-                control={control}
-                value={isAddOn}
-                render={({ field: props }) => (
-                  <Checkbox
-                    {...props}
-                    onChange={(e) => {
-                      props.onChange(e.target.checked);
-                      setIsAddOn(e.target.checked);
-                    }}
-                    checked={isAddOn}
-                    sx={ServiceStyles().checkBoxStyle}
-                  />
-                )}
-              />
-            }
-            label={locales[language].ADDONSERVICE}
-          />
+          {!subServiceGroupCheckbox && (
+            <FormControlLabel
+              control={
+                <Controller
+                  name="serviceType"
+                  control={control}
+                  value={isAddOn}
+                  render={({ field: props }) => (
+                    <Checkbox
+                      {...props}
+                      onChange={(e) => {
+                        props.onChange(e.target.checked);
+                        setIsAddOn(e.target.checked);
+                      }}
+                      checked={isAddOn}
+                      sx={ServiceStyles().checkBoxStyle}
+                    />
+                  )}
+                />
+              }
+              label={locales[language].ADDONSERVICE}
+            />
+          )}
         </FormGroup>
         <Grid container spacing={2} sx={{ marginBottom: "20px", marginTop: "8px" }}>
           <Grid item lg={6} md={6} mb={2}>
@@ -57,6 +63,7 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
                 <FormControl sx={{ width: "100%" }}>
                   <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP}</InputLabel>
                   <Select
+                    disabled={subServiceGroupCheckbox}
                     labelId="serviceGroupId-helper-label"
                     value={groupId}
                     label={locales[language].SERVICE_GROUP}
@@ -101,86 +108,90 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
               {...register("description")}
             />
           </Grid>
-          <Grid item lg={6} md={6} mb={2}>
-            <TextField
-              label={locales[language].BASE_PRICE}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <AttachMoneyIcon />
-                  </InputAdornment>
-                )
-              }}
-              variant="outlined"
-              fullWidth
-              {...register("basePrice", { required: true, min: 0 })}
-            />
-            {errors.basePrice && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
-            )}
-          </Grid>
-          <Grid item lg={6} md={6} mb={2}>
-            <TextField
-              label={locales[language].PREPARATION_TIME}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <AccessTimeIcon />
-                  </InputAdornment>
-                )
-              }}
-              variant="outlined"
-              fullWidth
-              {...register("preparationTime", { required: true, min: 0 })}
-            />
-            {errors.preparationTime && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].PREPARATION_REQUIRE}</Typography>
-            )}
-          </Grid>
-          <Grid item lg={6} md={6} mb={2}>
-            <TextField
-              label={locales[language].DURATION}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <AccessTimeIcon />
-                  </InputAdornment>
-                )
-              }}
-              variant="outlined"
-              fullWidth
-              {...register("duration", { required: true, min: 0 })}
-            />
-            {errors.duration && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
-            )}
-          </Grid>
-          <Grid item lg={6} md={6} mb={2}>
-            <TextField
-              label={locales[language].CLEANUP_TIME}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <AccessTimeIcon />
-                  </InputAdornment>
-                )
-              }}
-              variant="outlined"
-              fullWidth
-              {...register("cleanUpTime", { required: true, min: 0 })}
-            />
-            {errors.cleanUpTime && (
-              <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
-            )}
-          </Grid>
-          <Grid item lg={12} md={12} mb={2}>
-            <TextField
-              label={locales[language].INSTRUCTIONS}
-              variant="outlined"
-              fullWidth
-              {...register("instructions")}
-            />
-          </Grid>
+          {!subServiceGroupCheckbox && (
+            <>
+              <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].BASE_PRICE}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <AttachMoneyIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                  variant="outlined"
+                  fullWidth
+                  {...register("basePrice", { required: true, min: 0 })}
+                />
+                {errors.basePrice && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].BASEPRICE_REQUIRE}</Typography>
+                )}
+              </Grid>
+              <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].PREPARATION_TIME}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <AccessTimeIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                  variant="outlined"
+                  fullWidth
+                  {...register("preparationTime", { required: true, min: 0 })}
+                />
+                {errors.preparationTime && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].PREPARATION_REQUIRE}</Typography>
+                )}
+              </Grid>
+              <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].DURATION}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <AccessTimeIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                  variant="outlined"
+                  fullWidth
+                  {...register("duration", { required: true, min: 0 })}
+                />
+                {errors.duration && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].DURATION_REQUIRE}</Typography>
+                )}
+              </Grid>
+              <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].CLEANUP_TIME}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <AccessTimeIcon />
+                      </InputAdornment>
+                    )
+                  }}
+                  variant="outlined"
+                  fullWidth
+                  {...register("cleanUpTime", { required: true, min: 0 })}
+                />
+                {errors.cleanUpTime && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].CLEANUP_TIME_REQUIRED}</Typography>
+                )}
+              </Grid>
+              <Grid item lg={12} md={12} mb={2}>
+                <TextField
+                  label={locales[language].INSTRUCTIONS}
+                  variant="outlined"
+                  fullWidth
+                  {...register("instructions")}
+                />
+              </Grid>
+            </>
+          )}
         </Grid>
       </Box>
     </>

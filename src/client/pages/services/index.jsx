@@ -46,6 +46,7 @@ const Services = (props) => {
   const [isAddOn, setIsAddOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [groupData, setGroupData] = useState();
+  const [disableGroupsFields, setDisableGroupFields] = useState(true);
 
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
@@ -232,6 +233,8 @@ const Services = (props) => {
                 newlyAddedServiceId={newlyAddedServiceId}
                 selectedGroupId={selectedGroupId}
                 setNewlyAddedServiceId={setNewlyAddedServiceId}
+                disableGroupsFields={disableGroupsFields}
+                setDisableGroupFields={setDisableGroupFields}
               />
               <ServiceMeta
                 selectedService={selectedService}
@@ -251,6 +254,7 @@ const Services = (props) => {
                 setGroupData={setGroupData}
                 setDataForGroupDetails={setDataForGroupDetails}
                 setIsLoading={setIsLoading}
+                disableGroupsFields={disableGroupsFields}
               ></ServiceMeta>
             </Box>
           ) : null}

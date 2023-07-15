@@ -26,13 +26,15 @@ function ServicesList({
   updatedServiceData,
   setRefreshServiceGroup,
   newlyAddedServiceId,
-  setNewlyAddedServiceId
+  setNewlyAddedServiceId,
+  disableGroupsFields,
+  setDisableGroupFields
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [serviceAutoCompleteList, setServiceAutoCompleteList] = useState(servicesListData);
   const { language } = globalReducer;
   const [searchService, setSearchService] = useState("");
-
+  // const [disableGroupsFields, setDisableGroupFields] = useState(true);
   useEffect(() => {
     setSearchService("");
     setServiceAutoCompleteList(servicesListData);
@@ -66,7 +68,6 @@ function ServicesList({
       isChildSel[0]?.services?.some((s) => {
         if (s.serviceId === selectedService?.serviceId) return s;
       });
-    console.log(isChildSel, isGrandChildSel);
     return isChildSel.length > 0 || isGrandChildSel;
   };
   return (
@@ -145,6 +146,7 @@ function ServicesList({
                     }
                     serviceId={service.serviceId}
                     subServices={service.services}
+                    setDisableGroupFields={setDisableGroupFields}
                     click={() => {
                       setSelectedService(service);
                     }}
