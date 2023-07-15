@@ -1,11 +1,10 @@
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
-
-import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
-import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
+import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
+import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
@@ -25,7 +24,7 @@ import { getCapitalizedText } from "@utils/appointment";
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
+import { updateCheckIn } from "@redux/slices/universalCalendar.slice";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);

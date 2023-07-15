@@ -1,10 +1,9 @@
 import "./react-big-calendar.css";
-
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { useDispatch, useSelector } from "react-redux";
 
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
