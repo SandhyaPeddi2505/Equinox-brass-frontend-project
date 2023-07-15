@@ -50,7 +50,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].PRACTITIONER}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.practitioner}
+              {service?.practitioner?.name}
             </Typography>
           </Box>
         </Grid>
@@ -73,10 +73,11 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)} 
+              {moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-{moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+              {moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
+              {moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>

@@ -12,11 +12,18 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { useDispatch, useSelector } from "react-redux";
+import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { REDUX_KEYS } from "@config/app-config";
-import { fetcCheckAvailiblityServices, setEventRecurringState, settRecurringPayload,resetMultiRecurringPayload, setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import {
+  fetcCheckAvailiblityServices,
+  setEventRecurringState,
+  settRecurringPayload,
+  resetMultiRecurringPayload,
+  setMultiRecurringPayload
+} from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -38,6 +45,9 @@ const NewAppointmentDialog = ({
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  /* -----location tab utils----- */
+  const [preferredLocationName, setPreferredLocationName] = useState(null);
+
   /* -----services tab utils----- */
   const [selectedGroupId, setSelectedGroupId] = useState();
   const [serviceSelection, setServiceSelection] = useState([]);
@@ -60,8 +70,6 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
-  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
   const dispatch = useDispatch();
   const {
     register,
@@ -104,8 +112,7 @@ const NewAppointmentDialog = ({
     clearErrors();
   }, [currentStep]);
   useEffect(() => {
-
-    if(currentStep==4){
+    if (currentStep == 4) {
       dispatch(resetMultiRecurringPayload());
     }
   }, [currentStep]);
@@ -221,6 +228,8 @@ const NewAppointmentDialog = ({
           control={control}
           errors={errors}
           register={register}
+          preferredLocationName={preferredLocationName}
+          setPreferredLocationName={setPreferredLocationName}
         />
       )
     },
@@ -324,10 +333,10 @@ const NewAppointmentDialog = ({
   };
 
   const hasPractitionerData =
-    serviceSelectionGrouped &&
-    serviceSelectionGrouped?.some((group) => {
-      if (group.services) {
-        return group.services?.some((service) => {
+    serviceSelectionGrouped?.length &&
+    serviceSelectionGrouped.some((group) => {
+      if (group.services?.length) {
+        return group.services.some((service) => {
           return service.practitioner;
         });
       }
@@ -344,7 +353,9 @@ const NewAppointmentDialog = ({
       case 4:
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
-        return !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length;
+        return (
+          !recurringCheckState?.state && selectedSlots?.length > 0 && selectedSlots.length === getAllServices()?.length
+        );
       default:
         return true;
     }

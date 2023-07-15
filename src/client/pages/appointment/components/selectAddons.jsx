@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
 
-function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange }) {
+function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, isFormEditMode }) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -103,6 +103,7 @@ function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange }
                                 <Grid item lg={12} md={12} key={item.id}>
                                   <FormControlLabel
                                     key={item.id}
+                                    disabled={isFormEditMode}
                                     sx={AppointmentStyles().anyPractitioner}
                                     control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
                                     label={item.name}

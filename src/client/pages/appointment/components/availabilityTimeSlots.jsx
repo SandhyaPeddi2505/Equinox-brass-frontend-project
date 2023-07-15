@@ -8,7 +8,12 @@ import RecurringAppointment from "@pages/appointment/components/recurringAppoint
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
-import { fetcCheckAvailiblityServices,setEventRecurringState,resetMultiRecurringPayload,popMultiRecurringPayload} from "@redux/slices/appointmentSlice";
+import {
+  fetcCheckAvailiblityServices,
+  setEventRecurringState,
+  resetMultiRecurringPayload,
+  popMultiRecurringPayload
+} from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { REDUX_KEYS } from "@config/app-config";
 
@@ -34,14 +39,11 @@ function AvailabilityTimeSlots({
   const [selectedSlotDate, setSelectedSlotDate] = useState();
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
-  const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const recurringPayloadCheck = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringPayloadCheck);
-
 
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
     dispatch(setEventRecurringState({ state: event.target.checked, data: event.target.checked }));
-    if(!event.target.checked){
+    if (!event.target.checked) {
       dispatch(resetMultiRecurringPayload());
     }
   };
@@ -113,17 +115,17 @@ function AvailabilityTimeSlots({
   }, [availabilities, selectedDate, selectedCriteria]);
 
   function handleSlotSelection(timeSlot) {
-    setTimeslotClicked(true)
-    const data = moment(new Date(selectedDate)).format('L');
-    const SlotDate= {
+    let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
+    setTimeslotClicked(true);
+    const data = moment(new Date(selectedDate)).format("L");
+    const SlotDate = {
       year: moment(data).year(),
-      month: moment(data).month()+1,
-      date: moment(data).date(),
-    }
-    setTimeSlot(timeSlot)
+      month: moment(data).month() + 1,
+      date: moment(data).date()
+    };
+    setTimeSlot(timeSlot);
     setSelectedSlotDate(SlotDate);
-    
-    let modifiedSlots = [...selectedSlots];
+
     const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
       if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
         return {
@@ -256,15 +258,22 @@ function AvailabilityTimeSlots({
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
       )}
-
-      {timeslotClicked && <FormGroup>
-        <FormControlLabel
-          control={<Checkbox checked={isRecurring} onChange={handleCheckboxChange} />}
-          label={locales[language].SET_RECURRING}
+      {timeslotClicked && (
+        <FormGroup>
+          <FormControlLabel
+            control={<Checkbox checked={isRecurring} onChange={handleCheckboxChange} />}
+            label={locales[language].SET_RECURRING}
+          />
+        </FormGroup>
+      )}
+      {isRecurring && timeslotClicked && (
+        <RecurringAppointment
+          selectedStates={selectedStates}
+          selectedDate={selectedDate}
+          timesSlot={timesSlot}
+          selectedSlotDate={selectedSlotDate}
         />
-      </FormGroup>}
-
-      {isRecurring && timeslotClicked && <RecurringAppointment selectedStates={selectedStates} selectedDate={selectedDate} timesSlot={timesSlot}  selectedSlotDate={selectedSlotDate}/>}
+      )}
     </>
   );
 }

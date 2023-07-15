@@ -18,7 +18,7 @@ module.exports = {
     CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
     ONETONINTYNINE: /^(?:[1-9]|[1-9][0-9])$/,
-    ONETOSIX: /^[1-6]$/,
+    ONETOSIX: /^[1-6]$/
   },
   dayOfWeek: {
     MONDAY: "Monday",
@@ -30,39 +30,39 @@ module.exports = {
     SUNDAY: "Sunday"
   },
   days: [
-   { value: 1,label:"Monday"},
-   { value: 2,label:"Tuesday"},
-   { value: 3,label:"Wednesday"},
-   { value: 4,label:"Thursday"},
-   { value: 5,label:"Friday"},
-   { value: 6,label:"Saturday"},
-   { value: 7,label:"Sunday"}
+    { value: 1, label: "Monday" },
+    { value: 2, label: "Tuesday" },
+    { value: 3, label: "Wednesday" },
+    { value: 4, label: "Thursday" },
+    { value: 5, label: "Friday" },
+    { value: 6, label: "Saturday" },
+    { value: 7, label: "Sunday" }
   ],
   calenderInverval: [
-   { value: "Day",label:"Day"},
-   { value: "Week",label:"Week"},
-   { value: "Month",label:"Month"},
+    { value: "Day", label: "Day" },
+    { value: "Week", label: "Week" },
+    { value: "Month", label: "Month" }
   ],
   week: [
-   { value: 1,label:"First"},
-   { value: 2,label:"Second"},
-   { value: 3,label:"Third"},
-   { value: 4,label:"Fourth"},
-   { value:5,label:"Last"},
+    { value: 1, label: "First" },
+    { value: 2, label: "Second" },
+    { value: 3, label: "Third" },
+    { value: 4, label: "Fourth" },
+    { value: 5, label: "Last" }
   ],
   months: [
-   { value: "1",label:"January"},
-   { value: "2",label:"February"},
-   { value: "3",label:"March"},
-   { value: "4",label:"April"},
-   { value: "5",label:"May"},
-   { value: "6",label:"June"},
-   { value: "7",label:"July"},
-   { value: "8",label:"August"},
-   { value: "9",label:"September"},
-   { value: "10",label:"October"},
-   { value: "11",label:"November"},
-   { value: "12",label:"December"},
+    { value: "1", label: "January" },
+    { value: "2", label: "February" },
+    { value: "3", label: "March" },
+    { value: "4", label: "April" },
+    { value: "5", label: "May" },
+    { value: "6", label: "June" },
+    { value: "7", label: "July" },
+    { value: "8", label: "August" },
+    { value: "9", label: "September" },
+    { value: "10", label: "October" },
+    { value: "11", label: "November" },
+    { value: "12", label: "December" }
   ],
   errorMessage: {
     Required: "This field is required",
@@ -222,12 +222,12 @@ module.exports = {
     unavailable: "Unavailable",
     error: "Error something went wrong",
     locationType: "Default Location",
-    YEAR:"Year",
-    MONTH:"Month",
-    ONDAY:"OnDay",
-    ONTHE:"OnThe",
-    WEEK:"Week",
-    DAY:"Day"
+    YEAR: "Year",
+    MONTH: "Month",
+    ONDAY: "OnDay",
+    ONTHE: "OnThe",
+    WEEK: "Week",
+    DAY: "Day"
   },
   bookingReportConstants: {
     all: "All",
@@ -438,5 +438,10 @@ module.exports = {
     USER_DETAILS_PENDING: "userDetails/pending",
     NAVIGATIONS_REJECTED: "navigations/rejected",
     NAVIGATIONS_PENDING: "navigations/pending"
+  },
+  RECURRING_TYPES: {
+    Month: "monthly",
+    Week: "weekly",
+    Day: "day"
   }
 };
