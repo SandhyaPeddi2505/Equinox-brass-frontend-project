@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
-import CalendarStyles from "../../../calendarStyleConstants";
+import FilterStyles from "../filterStyleConstant";
 import AppointmentStyles from "../../../../appointment/AppointmentStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
@@ -54,7 +54,7 @@ const PractitionerTab = (props) => {
                   key={key}
                   control={
                     <Checkbox
-                      sx={CalendarStyles().checkboxStyle}
+                      sx={FilterStyles().checkBoxStyle}
                       checked={practitionerId.includes(item.practitionerId)}
                       onChange={(event) => handleCheckboxChange(event, item.practitionerId)}
                     />
@@ -73,9 +73,9 @@ const PractitionerTab = (props) => {
     <>
       <Grid container spacing={4}>
         <Grid item lg={12} md={12}>
-          <Box sx={CalendarStyles().boxContentStyle}>
-            <Box sx={CalendarStyles().boxContentChildStyle}>
-              <Typography sx={CalendarStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
+          <Box sx={FilterStyles().boxContentStyle}>
+            <Box sx={FilterStyles().boxContentChildStyle}>
+              <Typography sx={FilterStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
               <Typography variant="caption">{locales[language].PROVIDER_CAPTION}</Typography>
             </Box>
             <Box>
@@ -83,17 +83,18 @@ const PractitionerTab = (props) => {
                 placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
                 label={locales[language].SEARCH}
                 onChange={(e) => setSearchParam(e.target.value)}
+                sx={FilterStyles().searchBar}
               />
             </Box>
-            <Box sx={CalendarStyles().customerIdContainer}>
+            <Box sx={FilterStyles().customerIdContainer}>
               <Controller
                 control={control}
                 name={""}
                 render={({ field }) => (
                   <Box sx={{ display: "flex" }}>
-                    {male && getRadioOptions(male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                    {female && getRadioOptions(female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                    {nonBinary && getRadioOptions(nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+                    {male.length > 0 && getRadioOptions(male, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                    {female.length > 0 && getRadioOptions(female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                    {nonBinary.length > 0 && getRadioOptions(nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
                   </Box>
                 )}
               />

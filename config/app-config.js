@@ -439,6 +439,16 @@ module.exports = {
     NAVIGATIONS_REJECTED: "navigations/rejected",
     NAVIGATIONS_PENDING: "navigations/pending"
   },
+  APPOINTMENT_SORTING: [
+    { id: 1, name: "Name" },
+    { id: 2, name: "Most Preferred" },
+    { id: 3, name: "Most Active Appointments" }
+  ],
+  GENDERS: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "NA", name: "Non Binary" }
+  ],
   RECURRING_TYPES: {
     Month: "monthly",
     Week: "weekly",

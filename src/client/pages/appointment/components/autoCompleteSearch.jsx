@@ -15,7 +15,8 @@ function SearchField({
   options,
   resetField,
   value,
-  disabled
+  disabled,
+  ...rest
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -82,6 +83,7 @@ function SearchField({
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />
       )}
       noOptionsText={locales[language].NOCOUSTOMER}
+      {...rest}
     />
   );
 }

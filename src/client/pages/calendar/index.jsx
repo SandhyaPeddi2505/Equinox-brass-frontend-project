@@ -8,7 +8,7 @@ import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointme
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, APPOINTMENT_SORTING } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
@@ -27,6 +27,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { isEmpty } from "lodash";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -93,13 +94,6 @@ const CalenderView = () => {
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
-
-  const names = [
-    { id: 1, name: "Oliver Hansen" },
-    { id: 2, name: "Van Henry" },
-    { id: 3, name: "April Tucker" }
-    // replace with actual data
-  ];
 
   const handleCheckboxChange = (event, id) => {
     const isChecked = event.target.checked;
@@ -358,9 +352,19 @@ const CalenderView = () => {
     setDefaultDate(date);
     setDateAnchorEl(null);
   };
+
+  const filterData = (req) => {
+    setDefaultDate(req.date.$d);
+    console.log(req);
+  };
   return !isLoading ? (
     <>
-      <FilterDialogTabs open={openFilter} onClose={() => setOpenFilter(false)} practitionersData={resourceMap} />
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -446,7 +450,7 @@ const CalenderView = () => {
             >
               <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
                 <FormGroup>
-                  {names.map(({ id, name }) => (
+                  {APPOINTMENT_SORTING?.map(({ id, name }) => (
                     <FormControlLabel
                       key={id}
                       control={
