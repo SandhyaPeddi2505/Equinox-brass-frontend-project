@@ -122,7 +122,6 @@ const UpdateAppointmentDialog = ({
 
       setSelectUserApproach(USER_APPROACH.EXISTING);
       const service = appointmentDetails.customer?.serviceDetail;
-      // const practitioner = service?.practitioner;
       const addons = service?.addOn?.length
         ? service?.addOn.map((item) => {
             return { ...item, serviceId: service.id };
@@ -132,7 +131,7 @@ const UpdateAppointmentDialog = ({
       setServiceSelectionGrouped([
         { serviceGroupName: service.serviceGroupName, serviceGroupId: service.serviceGroupId, services: [service] }
       ]);
-      setServiceSelection([{ ...service, eventGroupId: service.serviceGroupId, name: "spa3", id: 608 }]);
+      setServiceSelection([{ ...service, eventGroupId: service.serviceGroupId }]);
     }
   }, [appointmentDetails]);
 
