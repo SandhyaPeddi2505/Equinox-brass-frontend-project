@@ -8,7 +8,12 @@ import RecurringAppointment from "@pages/appointment/components/recurringAppoint
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
-import { fetcCheckAvailiblityServices, setEventRecurringState } from "@redux/slices/appointmentSlice";
+import {
+  fetcCheckAvailiblityServices,
+  setEventRecurringState,
+  resetMultiRecurringPayload,
+  popMultiRecurringPayload
+} from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { REDUX_KEYS } from "@config/app-config";
 
@@ -38,6 +43,9 @@ function AvailabilityTimeSlots({
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
     dispatch(setEventRecurringState({ state: event.target.checked, data: event.target.checked }));
+    if (!event.target.checked) {
+      dispatch(resetMultiRecurringPayload());
+    }
   };
 
   const getSelectedPractionerData = () => {

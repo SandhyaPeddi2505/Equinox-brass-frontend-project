@@ -290,6 +290,17 @@ const UserStyles = () => {
     paddingLeft: "24px",
     paddingRight: "24px"
   };
+  const selectionLocationItem = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "15px",
+    paddingTop: "13px",
+    paddingBottom: "13px",
+    marginRight: "12px"
+  };
 
   return {
     locationHeaderAdd,
@@ -339,7 +350,8 @@ const UserStyles = () => {
     tableContent,
     activeChip,
     inactiveChip,
-    locationListButton
+    locationListButton,
+    selectionLocationItem
   };
 };
 

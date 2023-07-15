@@ -1,22 +1,22 @@
-import React, { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { Controller } from "react-hook-form";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
-  Typography,
-  TextField,
   Box,
-  Paper,
   FormControl,
   FormControlLabel,
+  Paper,
   Radio,
-  RadioGroup
+  RadioGroup,
+  TextField,
+  Typography
 } from "@mui/material";
+import { masterAllLocations, masterLocationsById } from "@redux/slices/master.slice";
+import AppointmentStyles from "../AppointmentStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import { constants } from "@config/app-config";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import { masterLocationsById, masterAllLocations } from "@redux/slices/master.slice";
-import AppointmentStyles from "../AppointmentStyleConstants";
-import { constants } from "@config/app-config";
 
 const SelectLocation = ({
   selectedCustomer,
@@ -75,6 +75,7 @@ const SelectLocation = ({
               disabled={isFormEditMode}
               options={allLocation}
               getOptionLabel={(option) => option.name}
+              ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}
               value={preferredLocationName}
               onChange={(e, location, reason) => {
@@ -89,7 +90,7 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option.id}>
+                <li {...props} key={option.id} style={CommonStyleConstants().selectListItem}>
                   {option.name}
                 </li>
               )}

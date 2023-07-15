@@ -26,9 +26,25 @@ export const appointmentSlice = createSlice({
       state.recurringPayloadCheck = action.payload;
     },
     setMultiRecurringPayload: (state, action) => {
-      const payload = action.payload;
-      state.multiRecurringPayload.state = payload.state;
-      state.multiRecurringPayload.data.push(payload.data);
+      const payload = action?.payload;
+      const existingDataIndex = state.multiRecurringPayload.data.findIndex(
+        (item) => item.serviceId === payload?.data.serviceId
+      );
+      state.multiRecurringPayload.state = payload?.state;
+
+      if (existingDataIndex !== -1) {
+        state.multiRecurringPayload.data[existingDataIndex] = payload?.data;
+      } else {
+        state.multiRecurringPayload.data.push(payload?.data);
+      }
+    },
+    resetMultiRecurringPayload: (state) => {
+      state.multiRecurringPayload = { state: "", data: [] };
+    },
+    popMultiRecurringPayload: (state) => {
+      if (state.multiRecurringPayload.data.length > 0) {
+        state.multiRecurringPayload.data.pop();
+      }
     }
   },
   extraReducers: (builder) => {
@@ -126,5 +142,11 @@ export const fetchServicesByLocationId = createAsyncThunk("fetchAddonsByServices
   return apiCall({ url: APPOINTMENTS.fetchServicesByLocation(locationId), method: "GET" }).then((response) => response);
 });
 
-export const { setEventRecurringState, settRecurringPayload, setMultiRecurringPayload } = appointmentSlice.actions;
+export const {
+  setEventRecurringState,
+  settRecurringPayload,
+  setMultiRecurringPayload,
+  resetMultiRecurringPayload,
+  popMultiRecurringPayload
+} = appointmentSlice.actions;
 export default appointmentSlice.reducer;

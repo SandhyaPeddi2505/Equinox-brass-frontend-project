@@ -16,6 +16,14 @@ import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { useDispatch, useSelector } from "react-redux";
 import { setMultiRecurringPayload } from "@redux/slices/appointmentSlice";
+import { REDUX_KEYS } from "@config/app-config";
+import {
+  fetcCheckAvailiblityServices,
+  setEventRecurringState,
+  settRecurringPayload,
+  resetMultiRecurringPayload,
+  setMultiRecurringPayload
+} from "@redux/slices/appointmentSlice";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -63,7 +71,6 @@ const NewAppointmentDialog = ({
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
   const dispatch = useDispatch();
-
   const {
     register,
     handleSubmit,
@@ -103,6 +110,11 @@ const NewAppointmentDialog = ({
 
   useEffect(() => {
     clearErrors();
+  }, [currentStep]);
+  useEffect(() => {
+    if (currentStep == 4) {
+      dispatch(resetMultiRecurringPayload());
+    }
   }, [currentStep]);
 
   useEffect(() => {
@@ -160,7 +172,6 @@ const NewAppointmentDialog = ({
     setSelectUserApproach(false);
     setIsShowBackButton(false);
     reset();
-    dispatch(setMultiRecurringPayload({ state: "", data: [] }));
   };
   const handleAddOnChange = (addon) => {
     if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
