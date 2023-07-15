@@ -30,13 +30,13 @@ module.exports = {
     SUNDAY: "Sunday"
   },
   days: [
-   { value: 2,label:"Monday"},
-   { value: 3,label:"Tuesday"},
-   { value: 4,label:"Wednesday"},
-   { value: 5,label:"Thursday"},
-   { value: 6,label:"Friday"},
-   { value: 7,label:"Saturday"},
-   { value: 1,label:"Sunday"}
+   { value: 1,label:"Monday"},
+   { value: 2,label:"Tuesday"},
+   { value: 3,label:"Wednesday"},
+   { value: 4,label:"Thursday"},
+   { value: 5,label:"Friday"},
+   { value: 6,label:"Saturday"},
+   { value: 7,label:"Sunday"}
   ],
   calenderInverval: [
    { value: "Day",label:"Day"},

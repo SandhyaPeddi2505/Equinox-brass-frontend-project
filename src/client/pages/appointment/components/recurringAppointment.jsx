@@ -72,7 +72,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
     const dispatch = useDispatch();
     const daysCheckBoxes = [
         {
-            id: 1,
+            id: 7,
             name: dayOfWeek.SUNDAY,
             icon: sicon,
             iconChecked: siconselected,
@@ -80,7 +80,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: false
         },
         {
-            id: 2,
+            id: 1,
             name: dayOfWeek.MONDAY,
             icon: micon,
             iconChecked: miconselected,
@@ -88,7 +88,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: true
         },
         {
-            id: 3,
+            id: 2,
             name: dayOfWeek.TUESDAY,
             icon: ticon,
             iconChecked: ticonselected,
@@ -96,7 +96,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: false
         },
         {
-            id: 4,
+            id: 3,
             name: dayOfWeek.WEDNESDAY,
             icon: wicon,
             iconChecked: wiconselected,
@@ -104,7 +104,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: false
         },
         {
-            id: 5,
+            id: 4,
             name: dayOfWeek.THRUSDAY,
             icon: ticon,
             iconChecked: ticonselected,
@@ -112,7 +112,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: false
         },
         {
-            id: 6,
+            id: 5,
             name: dayOfWeek.FRIDAY,
             icon: ficon,
             iconChecked: ficonselected,
@@ -120,7 +120,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             isChecked: false
         },
         {
-            id: 7,
+            id: 6,
             name: dayOfWeek.SATURDAY,
             icon: sicon,
             iconChecked: siconselected,
@@ -302,7 +302,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
         SetDayChange(event.target.value);
         const filteredday = days
             .filter(item => item.value === event.target.value)
-            .map(item => item.label)
+            ?.map(item => item.label)
             .join(', ');
         SetselectedDayChange(filteredday)
     };
@@ -310,21 +310,21 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
         SetWeekChange(event.target.value);
         const filteredWeek = week
             .filter(item => item.value === event.target.value)
-            .map(item => item.label)
+            ?.map(item => item.label)
             .join(', ');
         SetselectedWeekChange(filteredWeek)
     };
 
     const handleDayCheck = (checkboxName) => {
         setDaysCheckBoxesData((prevData) => {
-            const updatedData = prevData.map((checkboxData) => {
+            const updatedData = prevData?.map((checkboxData) => {
                 if (checkboxName === checkboxData.name) {
                     checkboxData.isChecked = !checkboxData.isChecked;
                 }
                 return checkboxData;
             });
             const isAtLeastOneChecked = updatedData.some((checkboxData) => checkboxData.isChecked);
-            const filtereId = updatedData.filter(item => item.isChecked === true).map(item => item.id);
+            const filtereId = updatedData.filter(item => item.isChecked === true)?.map(item => item.id);
             setSelectedWeekDays(filtereId);
             if (isAtLeastOneChecked) {
                 setIsAvailablity(false)
@@ -356,7 +356,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
             return (
                 <>
                     <Grid container spacing={1} sx={{ justifyContent: "center", marginTop: "12px" }}>
-                        {daysCheckBoxesData.map((dayCheckBox, idx) => {
+                        {daysCheckBoxesData?.map((dayCheckBox, idx) => {
                             return (
                                 <>
                                     <Checkbox
@@ -492,7 +492,7 @@ const RecurringAppointment = ({ selectedSlotDate, timesSlot, selectedDate, selec
         if (checkDetails.length === 7) {
             dayString = locales[language].EVERYDAY
         } else {
-            dayString = checkDetails.map((dayCheckBox, idx) => (
+            dayString = checkDetails?.map((dayCheckBox, idx) => (
                 (idx > 0 ? ", " : "") + dayCheckBox.name
             )).join('');
         }
