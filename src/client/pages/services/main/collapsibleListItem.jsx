@@ -65,12 +65,14 @@ const collapsibleListItem = (props) => {
     selectedService,
     serviceId,
     isSelected,
-    isChildSelected
+    isChildSelected,
+    setDisableGroupFields
   } = props;
   const [open, setOpen] = useState(false);
   const handleClick = () => {
     click();
     setOpen(!open);
+    setDisableGroupFields(true);
   };
   return (
     <>
@@ -85,7 +87,7 @@ const collapsibleListItem = (props) => {
           sx={{
             listStyle: "none",
             color: "#747474",
-            fontSize: "12px",
+            fontSize: "12px"
           }}
         >
           {subServices?.map((ss) => (
@@ -94,7 +96,10 @@ const collapsibleListItem = (props) => {
                 <ListItemButton
                   disableRipple
                   selected={selectedService?.serviceId === ss.serviceId}
-                  onClick={() => setSelectedService(ss)}
+                  onClick={() => {
+                    setSelectedService(ss);
+                    setDisableGroupFields(false);
+                  }}
                   sx={ServiceStyles().listItemButtonCollapseSub}
                 >
                   {ss.serviceName}
@@ -107,6 +112,7 @@ const collapsibleListItem = (props) => {
                   setSelectedService={setSelectedService}
                   click={() => {
                     setSelectedService(ss);
+                    setDisableGroupFields(false);
                   }}
                   newlyAddedServiceId={newlyAddedServiceId}
                   serviceId={ss.serviceId}

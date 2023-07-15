@@ -8,6 +8,15 @@ const CommonStyleConstants = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
+  const stepperHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
+  const stepperTitleProp = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    paddingLeft: "53px",
+    paddingTop: "10px"
+  };
+  const stepperDivider = { marginLeft: "54px", marginRight: "32px", marginTop: "4px", marginBottom: "4px" };
   const stepperStepsColumn = { minWidth: "md", maxWidth: "lg", height: "518px", overflowY: "auto" };
 
   const stepperCloseButtonsRight = {
@@ -155,6 +164,39 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px" } };
+  const selectDropDownBG = {
+    PaperProps: {
+      style: {
+        background: "#fff",
+        paddingTop: "12px"
+      }
+    }
+  };
+
+  const headerMenuItem = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "8px",
+    paddingTop: "14px",
+    paddingBottom: "14px",
+    marginRight: "12px"
+  };
+  const selectListItem = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "15px",
+    paddingTop: "14px",
+    paddingBottom: "14px",
+    marginRight: "12px"
+  };
+
   const calendarViewButton = {
     backgroundColor: "#F5F6FA",
     width: "145px",
@@ -240,6 +282,18 @@ const CommonStyleConstants = () => {
     marginLeft: { lg: "16px", md: "4px", sm: "4px" },
     marginRight: { lg: "0", md: "6px", sm: "4px" }
   };
+  const switchBtnStyle = {
+    width: 50,
+    marginRight: "12px",
+    ".Mui-checked": {
+      ".MuiSwitch-thumb": {
+        color: "#8C71DF"
+      },
+      ".MuiSwitch-track": {
+        backgroundColor: "rgba(132, 133, 143, 0.8)"
+      }
+    }
+  };
   const getButtonStyles = (buttonAlign) => {
     const justifyContent = buttonAlign === "center" ? "center" : "flex-end";
     const marginTop = 4;
@@ -257,15 +311,22 @@ const CommonStyleConstants = () => {
     saveChangesButton,
     cancelButton,
     stepperBox,
+    selectListItem,
+    selectDropDownBG,
     stepperBoxAppointment,
     newAppoinmentStepperbg,
     stepperGridBorderRight,
+    stepperHeaderBox,
+    stepperDivider,
+    stepperTitleProp,
     stepperStepsColumn,
     stepperButtonsRight,
+    headerMenuItem,
     stepperButtonsRightAppointment,
     stepperCloseButtonsRight,
     stepperContentBox,
     filterButton,
+    dropdownBackground,
     filterButtonCalendar,
     filterButtonCheckBox,
     groupwiseCheckbox,
@@ -285,6 +346,7 @@ const CommonStyleConstants = () => {
     headerButton,
     headerButtonLoading,
     calendarViewButton,
+    switchBtnStyle,
     getButtonStyles
   };
 };

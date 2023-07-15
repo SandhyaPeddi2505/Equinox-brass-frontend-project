@@ -19,7 +19,8 @@ function ServiceGroupTabs({
   selectedServiceGroupData,
   isExistingUser,
   searchParam,
-  setSelectedServiceGroupData
+  setSelectedServiceGroupData,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -82,6 +83,7 @@ function ServiceGroupTabs({
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
+            isFormEditMode={isFormEditMode}
           />
         </>
       )}

@@ -1,11 +1,11 @@
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import React, { useState } from "react";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { showSnackBar } from "@redux/slices/global";
 
 import PropTypes from "prop-types";
+import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { showSnackBar } from "@redux/slices/global";
 
 const propTypes = {
   columns: PropTypes.array.isRequired,
