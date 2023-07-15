@@ -63,21 +63,9 @@ const CalenderView = () => {
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-<<<<<<< HEAD
-        if (resp?.lengh) {
+        if (resp?.length) {
           setResourceMap(resp);
           resp.forEach((resource) => tempEvents.push(resource?.appointments));
-          tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.practitionerId;
-            delete event?.practitionerId;
-            event.start = new Date(event?.timeSlot?.startTime);
-            event.end = new Date(event?.timeSlot?.endTime);
-          });
-          setMyEvents(flatten(tempEvents));
-=======
-        if (resp && resp[0] && resp?.length > 0) {
-          setResourceMap(resp);
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -87,7 +75,6 @@ const CalenderView = () => {
             });
             setPractitionerEvents(flatten(tempEvents));
           }
->>>>>>> dd2a27ec5eee4f54a35fa4d2832e5998cc08c159
         }
         setIsLoading(false);
       })
