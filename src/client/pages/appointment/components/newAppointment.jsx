@@ -29,7 +29,8 @@ const NewAppointment = ({
   setSelectUserApproach,
   selectUserApproach,
   setIsShowBackButton,
-  isFormEditMode
+  isFormEditMode,
+  isDisableFormValues
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -82,7 +83,7 @@ const NewAppointment = ({
           <AutoCompleteSearch
             id="disabled-options-demo"
             loading={loading}
-            disabled={isFormEditMode}
+            disabled={isDisableFormValues}
             onChange={(event, value) => {
               if (event.target.value) {
                 setSelectUserApproach(USER_APPROACH.EXISTING);

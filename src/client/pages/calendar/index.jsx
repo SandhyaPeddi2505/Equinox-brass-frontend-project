@@ -1,5 +1,5 @@
 import "./react-big-calendar.css";
-import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -53,7 +53,7 @@ const CalenderView = () => {
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
-  useEffect(() => {
+  const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
@@ -88,6 +88,16 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
+  };
+  const isSkip = useRef(true);
+  useEffect(() => {
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    if (defaultDate || isReschuduled) {
+      fetchEventsList();
+    }
   }, [defaultDate, isReschuduled]);
 
   // filter changes

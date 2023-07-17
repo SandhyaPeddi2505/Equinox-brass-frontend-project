@@ -26,7 +26,8 @@ const SelectServices = ({
   setServicePackageSelection,
   servicePackageSelection,
   locationId,
-  isFormEditMode
+  isFormEditMode,
+  isDisableFormValues
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -233,7 +234,7 @@ const SelectServices = ({
             ? AppointmentStyles().activeServicePackageButton
             : AppointmentStyles().servicePackageButton
         }
-        disabled={selectUserApproach === USER_APPROACH.NEW || isFormEditMode}
+        disabled={selectUserApproach === USER_APPROACH.NEW || isDisableFormValues}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
         <Typography sx={AppointmentStyles().servicePackageText}>{locales[language].SERVICE_PACKAGES} </Typography>
@@ -258,10 +259,10 @@ const SelectServices = ({
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
                     selectedServiceGroupData={selectedServiceGroupData}
                     searchParam={searchParam}
-                    isFormEditMode={isFormEditMode}
+                    isDisableFormValues={isDisableFormValues}
                   />
                 </Grid>
-                {!isFormEditMode && (
+                {!isDisableFormValues && (
                   <>
                     <Divider orientation="vertical" flexItem></Divider>
                     <YourServiceSelection

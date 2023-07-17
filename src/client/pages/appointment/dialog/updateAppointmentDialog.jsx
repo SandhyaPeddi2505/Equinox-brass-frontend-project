@@ -203,6 +203,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
       renderComponent: (
         <NewAppointment
+          isDisableFormValues={true}
           isFormEditMode={isFormEditMode}
           getValues={getValues}
           control={control}
@@ -228,6 +229,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SELECT_LOCATION,
       renderComponent: (
         <SelectLocation
+          isDisableFormValues={true}
           isFormEditMode={isFormEditMode}
           selectedCustomer={selectedCustomer}
           setSelectedStates={setSelectedStates}
@@ -246,6 +248,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SELECT_SERVICES,
       renderComponent: (
         <SelectServices
+          isDisableFormValues={true}
           locationId={selectedStates?.location?.id}
           defaultServiceGroup={serviceSelection?.length && serviceSelection[0]}
           clientId={customerId}
@@ -267,6 +270,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
       renderComponent: (
         <SelectAddons
+          isDisableFormValues={true}
           isFormEditMode={isFormEditMode}
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
           serviceAddOns={serviceAddOns}
@@ -279,6 +283,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SELECT_PRACTITIONER,
       renderComponent: (
         <SelectPractitioner
+          isDisableFormValues={true}
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
           serviceSelection={serviceSelection}

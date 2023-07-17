@@ -173,7 +173,7 @@ const BookingSummaryDialog = ({
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
-      updateAppointmentPayload = {
+      const updateAppointmentPayload = {
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
         appointmentSeriesId: appointmentDetails.appointmentSeriesId,

@@ -18,7 +18,7 @@ function ServicesTreeView({
   serviceGroupName,
   searchParam,
   selectedGroupId,
-  isFormEditMode
+  isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -47,7 +47,7 @@ function ServicesTreeView({
         label={
           <>
             <Checkbox
-              disabled={isFormEditMode}
+              disabled={isDisableFormValues}
               sx={AppointmentStyles().checkBoxStyle}
               checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
               tabIndex={-1}
