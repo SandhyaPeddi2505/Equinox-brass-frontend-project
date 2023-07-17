@@ -20,10 +20,9 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText } from "@utils/appointment";
-import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import UpdateAppointmentDialog from "../../appointment/dialog/updateAppointmentDialog";
 
 const AppointmentDetails = (props) => {
@@ -44,39 +43,52 @@ const AppointmentDetails = (props) => {
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const navigate = useNavigate();
 
+  const fetchEventDetails = () => {
+    setLoading(true);
+    const params = {
+      appointmentId: selectedEvent?.id,
+      clientId: selectedEvent?.customerId
+    };
+    dispatch(getEventDetails(params))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setAppointmentDetails(resp);
+          setCusomerData(resp.customer);
+          setIsCheckIn(resp.customer?.isCheckedIn);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
     if (isSkipFirstRun.current) {
       isSkipFirstRun.current = false;
       return;
     }
-    setLoading(true);
-    return () => {
-      const params = {
-        appointmentId: selectedEvent?.id,
-        clientId: selectedEvent?.customerId
-      };
-      dispatch(getEventDetails(params))
-        .unwrap()
-        .then((resp) => {
-          if (resp) {
-            setAppointmentDetails(resp);
-            setCusomerData(resp.customer);
-            setIsCheckIn(resp.customer?.isCheckedIn);
-            setLoading(false);
-          }
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
+    fetchEventDetails();
+  }, []);
+
+  const isSkipSecondRun = useRef(true);
+  useEffect(() => {
+    if (isSkipSecondRun.current) {
+      isSkipSecondRun.current = false;
+      return;
+    }
+    if (isCheckIn) {
+      fetchEventDetails();
+    }
   }, [isCheckIn]);
 
   const handleChange = (event, newValue) => {
@@ -103,7 +115,9 @@ const AppointmentDetails = (props) => {
     dispatch(updateCheckIn(body))
       .unwrap()
       .then((resp) => {
-        setIsCheckIn(true);
+        if (resp) {
+          setIsCheckIn(true);
+        }
       })
       .catch((err) => {
         dispatch(

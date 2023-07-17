@@ -26,7 +26,8 @@ const SelectLocation = ({
   setPreferredLocationName,
   preferredLocationName,
   control,
-  isFormEditMode
+  isFormEditMode,
+  isDisableFormValues
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -73,7 +74,7 @@ const SelectLocation = ({
               id="disabled-options-demo"
               freeSolo
               clearIcon={""}
-              disabled={isFormEditMode}
+              disabled={isDisableFormValues}
               options={allLocation}
               getOptionLabel={(option) => option.name}
               ListboxProps={AppointmentStyles().dropdownItem}
