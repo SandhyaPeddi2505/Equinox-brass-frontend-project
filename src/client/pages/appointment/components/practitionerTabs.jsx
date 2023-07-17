@@ -76,7 +76,7 @@ function PractitionerGroupTabs({
             return {
               ...service,
               any,
-              trainerPref: practitioner?.trainerPref,
+              trainerPref: (pId || any) && practitioner?.trainerPref,
               practitioner: pId !== "" && practitioner,
               selectedAnyIds: pId < 0 && !any && getSpecificPractioners(practitionerData, [{ id: pId }]),
               unSelectedIds:
@@ -115,7 +115,7 @@ function PractitionerGroupTabs({
     updatePractitionerId(serviceId, false, pId);
   };
 
-  const checkPrevData = (serviceId) => {
+  const checkPractitionerData = (serviceId) => {
     let serviceData;
     practitionerDetails.forEach((group) => {
       group.services.forEach((service) => {
@@ -133,7 +133,7 @@ function PractitionerGroupTabs({
         return {
           ...group,
           services: group.services.map((service) => {
-            return checkPrevData(service.id) ? checkPrevData(service.id) : service;
+            return checkPractitionerData(service.id) ? checkPractitionerData(service.id) : service;
           })
         };
       });
