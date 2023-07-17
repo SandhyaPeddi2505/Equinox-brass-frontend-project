@@ -106,7 +106,7 @@ const UpdateAppointmentDialog = ({
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
       setIsFormEditMode(true);
       setIsShowAddAppointmentLine(true);
-      const customer = appointmentDetails.customer && JSON.parse(JSON.stringify(appointmentDetails.customer));
+      const customer = appointmentDetails?.customer && JSON.parse(JSON.stringify(appointmentDetails.customer));
       if (customer) {
         delete customer.serviceDetail;
         delete customer.servicePaymentDetails;
