@@ -302,7 +302,7 @@ const BookingSummaryDialog = ({
                   {serviceSelection?.length > 0 && (
                     <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                       {" "}
-                      {isFormEditMode ? locales[language].UPDATE_APPOINTMENT : locales[language].CREATE_APPOINTMENT}
+                      {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                       {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
                     </Button>
                   )}

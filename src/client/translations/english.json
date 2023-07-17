@@ -459,5 +459,7 @@
   "ADD_FILTERS": "Add Filters",
   "CLEAR_FILTER": "Clear Filters",
   "SLOTS": "The time slot is available",
-  "UPDATE_APPOINTMENT": "Update Appointment"
+  "UPDATE_APPOINTMENT": "Update Appointment",
+  "SELECT_NEW_PRACTITIONER": "Select New Practitioner",
+  "SELECT_NEW_DATE_TIME": "Select New Date & Time"
 }

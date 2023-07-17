@@ -27,7 +27,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { isEmpty } from "lodash";
+import { useLocation } from "react-router-dom";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -36,14 +36,18 @@ const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
-const CalenderView = () => {
+const CalenderView = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const location = useLocation();
+  const selectedDate = location?.state?.selectedDate;
+
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(new Date());
+  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showAddEvent, setShowAddEvent] = useState(false);
@@ -58,7 +62,8 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
+      locationId: 1173
+      // locationId: defaulLocation?.length && defaulLocation[0]?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
