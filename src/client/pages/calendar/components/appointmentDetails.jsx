@@ -23,7 +23,8 @@ import { getCapitalizedText } from "@utils/appointment";
 import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import UpdateAppointmentDialog from "../../appointment/dialog/updateAppointmentDialog";
+import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
