@@ -312,7 +312,7 @@ const UpdateAppointmentDialog = ({
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
           isFormEditMode={isFormEditMode}
-          practitionerId={appointmentDetails.customer?.serviceDetail?.practitioner}
+          practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
         />
       )
     },
