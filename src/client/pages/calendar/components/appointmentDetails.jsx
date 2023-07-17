@@ -1,10 +1,11 @@
+import React, { useEffect, useState, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
-import AppointmentCancelDialog from "../components/dialog/appointmentCancelDialog";
-import AppointmentSuccessDialog from "../components/dialog/appointmentSuccessDialog";
+import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
+import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
@@ -16,15 +17,14 @@ import ProfileDetails from "./tabs/profileDetails";
 import ServiceDetails from "../components/tabs/serviceDetails";
 import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
-import { addServicesData } from "@redux/slices/services.slice";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText } from "@utils/appointment";
 import { getEventDetails } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateCheckIn } from "../../../redux/slices/universalCalendar.slice";
-import { useLocation } from "react-router-dom";
+import { updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import UpdateAppointmentDialog from "../../appointment/dialog/updateAppointmentDialog";
 
 const AppointmentDetails = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -38,8 +38,18 @@ const AppointmentDetails = (props) => {
   const [isCheckIn, setIsCheckIn] = useState(false);
   const [appointmentCancel, setAppointmentCancel] = useState(false);
   const [appointmentSuccess, setAppointmentSuccess] = useState(false);
+  const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+  const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const navigate = useNavigate();
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     setLoading(true);
     return () => {
       const params = {
@@ -49,11 +59,15 @@ const AppointmentDetails = (props) => {
       dispatch(getEventDetails(params))
         .unwrap()
         .then((resp) => {
-          setCusomerData(resp?.customer);
-          setIsCheckIn(resp?.customer?.isCheckedIn);
-          setLoading(false);
+          if (resp) {
+            setAppointmentDetails(resp);
+            setCusomerData(resp.customer);
+            setIsCheckIn(resp.customer?.isCheckedIn);
+            setLoading(false);
+          }
         })
         .catch((err) => {
+          setLoading(false);
           dispatch(
             showSnackBar({
               open: true,
@@ -101,9 +115,41 @@ const AppointmentDetails = (props) => {
         );
       });
   };
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setIsOpenAppointmentDialog(false);
+  };
 
+  const handleBackButton = () => {
+    navigate("/appointment");
+  };
   return !isLoading ? (
     <>
+      {isOpenSuccessPopup && (
+        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+      )}
+      {isOpenAppointmentDialog && (
+        <UpdateAppointmentDialog
+          appointmentDetails={appointmentDetails}
+          isOpen={isOpenAppointmentDialog}
+          onClose={() => setIsOpenAppointmentDialog(false)}
+          handleAppointmentSuccess={handleAppointmentSuccess}
+          setSuccessData={(data) => setSuccessData(data)}
+          isOpenSuccessPopup={isOpenSuccessPopup}
+          setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+          successData={successData}
+        />
+      )}
+      <Box sx={CalendarStyles().backButtonContainer}>
+        <Typography>
+          <ArrowBackIosNewIcon sx={CalendarStyles().smallFont} />
+        </Typography>
+        <Typography onClick={handleBackButton} sx={CalendarStyles().smallFont}>
+          {locales[language].BACK}
+        </Typography>
+      </Box>
+      <br />
+      <br />
       <AppointmentCancelDialog
         open={appointmentCancel}
         onClose={() => setAppointmentCancel(false)}
@@ -181,13 +227,11 @@ const AppointmentDetails = (props) => {
           />
         </Grid>
         <Grid item lg={12} md={12}>
-          <Button
-            type="submit"
-            autoFocus
-            onClick={() => setAppointmentCancel(true)}
-            sx={DialogStyles().appointmentCancelBtn}
-          >
+          <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtn}>
             {locales[language].CANCEL_APPOINTMENT}
+          </Button>
+          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+            {locales[language].RESCHEDULE}
           </Button>
         </Grid>
       </Grid>

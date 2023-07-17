@@ -167,4 +167,8 @@ export const getPractitionerByServiceId = createAsyncThunk("getPractitionerBySer
   return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(id)}`, method: "GET" }).then((response) => response);
 });
 
+export const getServicesByLocationId = createAsyncThunk("getPractitionerByServiceId", (id) => {
+  return apiCall({ url: `${TECHNICIANS.getServicesByLocation(id)}`, method: "GET" }).then((response) => response);
+});
+
 export default technicians.reducer;

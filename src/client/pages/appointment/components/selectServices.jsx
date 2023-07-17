@@ -11,7 +11,7 @@ import ServicePackages from "@pages/appointment/table/servicePackages";
 import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
-import { fetchServicesByLocationId } from "../../../redux/slices/appointmentSlice";
+import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
 
 const SelectServices = ({
   clientId,
@@ -25,7 +25,8 @@ const SelectServices = ({
   setServiceSelectionGrouped,
   setServicePackageSelection,
   servicePackageSelection,
-  locationId
+  locationId,
+  isFormEditMode
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -140,14 +141,14 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
-    if (value) {
+    if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
       getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
     }
-    setExpanded(nodeIds);
 
+    setExpanded(nodeIds);
     setSearchParam(value);
   };
 
@@ -186,6 +187,25 @@ const SelectServices = ({
     }
     return serviceData;
   };
+
+  useEffect(() => {
+    if (
+      isFormEditMode &&
+      selectedServiceGroupData &&
+      Object.keys(selectedServiceGroupData)?.length &&
+      serviceSelection?.length
+    ) {
+      let nodeIds = [];
+      const value = serviceSelection[0].name.substring(0, 2);
+      if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
+        const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
+        //Collecting all parent ID's to expand the tree
+        nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
+        getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
+      }
+      setExpanded(nodeIds);
+    }
+  }, [isFormEditMode, serviceSelection, selectedServiceGroupData]);
   return (
     <Box sx={AppointmentStyles().leftSpace}>
       <Typography sx={AppointmentStyles().dialogTitle}>
@@ -213,7 +233,7 @@ const SelectServices = ({
             ? AppointmentStyles().activeServicePackageButton
             : AppointmentStyles().servicePackageButton
         }
-        disabled={selectUserApproach === USER_APPROACH.NEW}
+        disabled={selectUserApproach === USER_APPROACH.NEW || isFormEditMode}
         onClick={() => setIsShowServicePackages(!isShowServicePackages)}
       >
         <Typography sx={AppointmentStyles().servicePackageText}>{locales[language].SERVICE_PACKAGES} </Typography>
@@ -238,17 +258,23 @@ const SelectServices = ({
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
                     selectedServiceGroupData={selectedServiceGroupData}
                     searchParam={searchParam}
+                    isFormEditMode={isFormEditMode}
                   />
                 </Grid>
-                <Divider orientation="vertical" flexItem></Divider>
-                <YourServiceSelection
-                  serviceSelectionGrouped={serviceSelectionGrouped}
-                  servicePackageSelection={servicePackageSelection}
-                  handleServicePackage={handleServicePackage}
-                  handleServiceGroup={handleServiceGroup}
-                  isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                  isServiceAvailable={isServiceAvailable}
-                />
+                {!isFormEditMode && (
+                  <>
+                    <Divider orientation="vertical" flexItem></Divider>
+                    <YourServiceSelection
+                      serviceSelectionGrouped={serviceSelectionGrouped}
+                      servicePackageSelection={servicePackageSelection}
+                      handleServicePackage={handleServicePackage}
+                      handleServiceGroup={handleServiceGroup}
+                      isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                      isServiceAvailable={isServiceAvailable}
+                      isFormEditMode={isFormEditMode}
+                    />
+                  </>
+                )}
               </>
             )}
           </>
@@ -257,6 +283,7 @@ const SelectServices = ({
         <Grid container sx={AppointmentStyles().servicePackageContainerStyle2}>
           {servicePackagesData && (
             <ServicePackages
+              isFormEditMode={isFormEditMode}
               isServiceAvailable={isServiceAvailable}
               handleServicePackage={handleServicePackage}
               servicePackagesData={servicePackagesData}

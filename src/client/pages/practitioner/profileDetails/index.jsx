@@ -18,7 +18,7 @@ import {
 import React, { lazy, useEffect, useState } from "react";
 import { getDataBasedOnLocations, searchLocation } from "./../utility";
 import { useDispatch, useSelector } from "react-redux";
-import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+
 import { ArrowForwardIosOutlined } from "@mui/icons-material";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import Backdrop from "@components/loader";
@@ -29,11 +29,13 @@ import PropTypes from "prop-types";
 import StandardAvaliablity from "./avaliablity/standard/calendar/standardAvaliablity";
 import UpdateCustomAvaliablity from "./avaliablity/custom/updateCustomAvaliablity";
 import { emitter } from "@utils/emitter";
-import { getTechnicianDetails } from "@redux/slices/technicianSlice";
+import { getTechnicianDetails, getServicesByLocationId } from "@redux/slices/technicianSlice";
+import { getServicesData } from "@redux/slices/services.slice";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
+import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
 import { useParams } from "react-router-dom";
-import { getServicesData } from "@redux/slices/services.slice";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -101,7 +103,7 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
-        dispatch(getServicesData())
+        dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
           .then((resp) => {
             setData(resp);
@@ -110,7 +112,16 @@ const PractitionerEdit = () => {
           .catch(() => {
             if (!loading) setIsLoading(false);
           });
-      });
+      }).catch(()=>{
+        if (!loading) setIsLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      })
   };
   useEffect(() => {
     getTechniciansData();
@@ -176,6 +187,16 @@ const PractitionerEdit = () => {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
+    setIsLoading(true);
+    dispatch(getServicesByLocationId(e.target.id))
+      .unwrap()
+      .then((resp) => {
+        setData(resp);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsLoading(false);
+      });
   };
   const openEmployeeDetails = () => {
     setEmployeeDetails(!employeeDetails);

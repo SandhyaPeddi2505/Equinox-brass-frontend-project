@@ -1,44 +1,37 @@
 import "./react-big-calendar.css";
-
-import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
-import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-import moment from "moment";
-import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
-import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
-import calendarIcon from "@assets/images/svg/calendar-icon.svg";
-import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
-import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
-import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
+import { Calendar, Views, momentLocalizer } from "react-big-calendar";
+import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "../../components/CommonStyleConstants";
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, APPOINTMENT_SORTING } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import Grid from "@mui/material/Grid";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import Popover from "@mui/material/Popover";
 import TuneIcon from "@mui/icons-material/Tune";
+import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
+import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
+import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
+import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
+import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
+import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { isEmpty } from "lodash";
 
-import { styled } from "@mui/material/styles";
-
-const AppointmentSuccessDialog = lazy(() => import("./components/dialog/appointmentSuccessDialog"));
-const AppointmentCancelDialog = lazy(() => import("./components/dialog/appointmentCancelDialog"));
-const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
+const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
+const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
+const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -46,14 +39,17 @@ const localizer = momentLocalizer(moment);
 const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const navigations = useSelector((state) => state.navigationMenus);
-  const [myEvents, setMyEvents] = useState([]);
+  const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
   const [defaultDate, setDefaultDate] = useState(new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [popOverPosition, setPopOverPosition] = useState({});
+  const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
+  const [isReschuduled, setIsReschuduled] = useState(false);
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
@@ -62,20 +58,24 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation[0]?.locationId
+      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
-        setResourceMap(resp);
-        resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
-        tempEvents?.flat().forEach((event) => {
-          event.resourceId = event?.practitionerId;
-          delete event?.practitionerId;
-          event.start = new Date(event?.timeSlot?.startTime);
-          event.end = new Date(event?.timeSlot?.endTime);
-        });
-        setMyEvents(flatten(tempEvents));
+        if (resp?.length) {
+          setResourceMap(resp);
+          resp.forEach((resource) => tempEvents.push(resource?.appointments));
+          if (tempEvents?.length > 0) {
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+            setPractitionerEvents(flatten(tempEvents));
+          }
+        }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -88,8 +88,36 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
-  }, [defaultDate]);
+  }, [defaultDate, isReschuduled]);
 
+  // filter changes
+  const [anchorElMenu, setAnchorElMenu] = useState(null);
+  const [openFilter, setOpenFilter] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    setSelectedIds((prevSelectedIds) => {
+      if (isChecked) {
+        return [...prevSelectedIds, id];
+      } else {
+        return prevSelectedIds.filter((selectedId) => selectedId !== id);
+      }
+    });
+  };
+
+  const handleSelectSlot = (event, e) => {
+    setSelectedEmptySlot(event);
+    setShowAddEvent(true);
+    const position = {
+      x: event?.box?.x,
+      y: event?.box?.y
+    };
+    setPopOverPosition(position);
+  };
+  const handleCloseShowAddEvent = () => {
+    setShowAddEvent(false);
+  };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
       background: getTrainerPrefColors(event.trainerPref).primaryColor,
@@ -112,24 +140,24 @@ const CalenderView = () => {
         event.allDay = true;
       }
 
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end, resourceId, allDay }];
       });
     },
-    [setMyEvents, copyEvent]
+    [setPractitionerEvents, copyEvent]
   );
 
   const resizeEvent = useCallback(
     ({ event, start, end }) => {
-      setMyEvents((prev) => {
+      setPractitionerEvents((prev) => {
         const existing = prev.find((ev) => ev.id === event.id) ?? {};
         const filtered = prev.filter((ev) => ev.id !== event.id);
         return [...filtered, { ...existing, start, end }];
       });
     },
-    [setMyEvents]
+    [setPractitionerEvents]
   );
 
   const { views, formats } = useMemo(
@@ -154,11 +182,13 @@ const CalenderView = () => {
   );
 
   const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item?.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
+    if (services?.length > 0) {
+      return services?.map((item) => {
+        const serviceName = item?.name;
+        const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
+        return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+      });
+    }
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -231,6 +261,7 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
+          sx={{ position: "relative" }}
         >
           <Box component="div">
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
@@ -271,9 +302,13 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          <Box sx={CalendarStyles().shuffelIcon}>
-            <img src={shuffleIcon} />
-          </Box>
+          {event?.isRecurring ? (
+            <Box sx={CalendarStyles().shuffelIcon}>
+              <img src={shuffleIcon} />
+            </Box>
+          ) : (
+            ""
+          )}
         </Box>
       </>
     );
@@ -288,6 +323,7 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    setIsReschuduled(!isReschuduled);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -316,11 +352,24 @@ const CalenderView = () => {
     setDefaultDate(date);
     setDateAnchorEl(null);
   };
+
+  const filterData = (req) => {
+    setDefaultDate(req.date.$d);
+    console.log(req);
+  };
   return !isLoading ? (
     <>
+      {openFilter && (
+        <FilterDialogTabs
+          open={openFilter}
+          onClose={() => setOpenFilter(false)}
+          practitionersData={resourceMap}
+          filterData={filterData}
+        />
+      )}
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {myEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img
@@ -354,7 +403,12 @@ const CalenderView = () => {
             vertical: "bottom",
             horizontal: "left"
           }}
-          sx={{ backgroundColor: "rgba(0,0,0,0.3)", ".MuiPaper-root": { backgroundColor: "#fafafa" } }}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <DateCalendar
             value={dayjs(defaultDate)}
@@ -376,74 +430,56 @@ const CalenderView = () => {
         </Popover>
         <Box sx={CalendarStyles().filterContainer}>
           <Box sx={CalendarStyles().filterContainer}>
-            <>
-              <Button
-                id="basic-button"
-                size="medium"
-                aria-controls=""
-                aria-haspopup="true"
-                aria-expanded=""
-                sx={CommonStyleConstants().filterButtonCalendar}
-              >
-                {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
-              </Button>
-              <Menu
-                id="basic-menu"
-                anchorEl=""
-                open=""
-                onClose=""
-                MenuListProps={{
-                  "aria-labelledby": "basic-button"
-                }}
-              >
-                <MenuItem sx={CalendarStyles().filterListBg}>
-                  <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                    <Checkbox
-                      sx={{
-                        borderRadius: 0,
-                        color: "#E4E4E4",
-                        "&.Mui-checked": { color: "#8C71DF" }
-                      }}
-                    />
-                    {locales[language].NAME}
-                  </Box>
-                </MenuItem>
-              </Menu>
-            </>
-
             <Button
               id="basic-button"
               size="medium"
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
+              onClick={(e) => setAnchorElMenu(e.currentTarget)}
+              sx={CommonStyleConstants().filterButtonCalendar}
+            >
+              {locales[language].SORT_BY} <img src={sortIconBlue} style={CalendarStyles().tuneIcon} />
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorElMenu}
+              open={anchorElMenu}
+              onClose={() => setAnchorElMenu(null)}
+              MenuListProps={{
+                "aria-labelledby": "basic-button"
+              }}
+            >
+              <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
+                <FormGroup>
+                  {APPOINTMENT_SORTING?.map(({ id, name }) => (
+                    <FormControlLabel
+                      key={id}
+                      control={
+                        <Checkbox
+                          sx={CalendarStyles().checkboxStyle}
+                          checked={selectedIds.includes(id)}
+                          onChange={(event) => handleCheckboxChange(event, id)}
+                        />
+                      }
+                      label={name}
+                    />
+                  ))}
+                </FormGroup>
+              </MenuItem>
+            </Menu>
+            <Button
+              id="basic-button"
+              size="medium"
+              aria-controls=""
+              aria-haspopup="true"
+              aria-expanded=""
+              onClick={() => setOpenFilter(!openFilter)}
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
               <TuneIcon sx={CalendarStyles().tuneIcon} />
             </Button>
-            <Menu
-              id="basic-menu"
-              anchorEl=""
-              open=""
-              onClose=""
-              MenuListProps={{
-                "aria-labelledby": "basic-button"
-              }}
-            >
-              <MenuItem sx={CalendarStyles().filterListBg}>
-                <Box sx={{ borderBottom: "1px solid #EDEDED", width: "100%" }}>
-                  <Checkbox
-                    sx={{
-                      borderRadius: 0,
-                      color: "#E4E4E4",
-                      "&.Mui-checked": { color: "#8C71DF" }
-                    }}
-                  />
-                  {locales[language].NAME}
-                </Box>
-              </MenuItem>
-            </Menu>
           </Box>
         </Box>
       </Box>
@@ -454,7 +490,7 @@ const CalenderView = () => {
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}
           views={views}
-          events={myEvents}
+          events={pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
           resources={resourceMap}
@@ -466,6 +502,7 @@ const CalenderView = () => {
           scrollToTime={new Date()}
           selectable
           resizable
+          onSelectSlot={(event, e) => handleSelectSlot(event, e)}
           onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
           components={{
             event: CustomEvent // Override the default Event component
@@ -482,9 +519,26 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
-          sx={CalendarStyles().popOverMainContainer}
+          sx={{
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+          }}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+        </Popover>
+        {/* For Showing ADD Event and Other */}
+        <Popover
+          open={showAddEvent}
+          anchorEl={showAddEvent}
+          onClose={handleCloseShowAddEvent}
+          anchorOrigin={{
+            vertical: popOverPosition?.y,
+            horizontal: popOverPosition?.x
+          }}
+        >
+          <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
         </Popover>
       </Box>
     </>

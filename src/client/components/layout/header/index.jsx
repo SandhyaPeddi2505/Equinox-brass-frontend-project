@@ -1,40 +1,38 @@
 // import packages
-import React, { useState, useSyncExternalStore } from "react";
-import { useDispatch } from "react-redux";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { rootPath } from "@routes/routePaths";
 import {
-  MenuItem,
-  Menu,
-  Button,
-  Typography,
-  IconButton,
-  Toolbar,
-  Box,
   AppBar,
   Autocomplete,
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  Menu,
+  MenuItem,
   TextField,
-  CircularProgress
+  Select,
+  Toolbar,
+  Typography
 } from "@mui/material";
-import { MenuRounded } from "@mui/icons-material";
-import { useTheme } from "@mui/material/styles";
-import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
-import LocationPin from "@assets/images/svg/location-pin.svg";
-import TranslateIcon from "@mui/icons-material/Translate";
-
-import { emitter } from "@utils/emitter";
-
-// import msal hook action
-import { triggerLogout } from "@config/msal-auth";
-
-// import redux actions
 import { darkModeAction, languageAction } from "@redux/slices/global";
-import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
-import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
-import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 
-import { getGroupIconURL } from "@utils/appointment";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import LocationPin from "@assets/images/svg/location-pin.svg";
+import { MenuRounded } from "@mui/icons-material";
+import TranslateIcon from "@mui/icons-material/Translate";
+import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
+import { emitter } from "@utils/emitter";
+import { getGroupIconURL } from "@utils/appointment";
+import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
+import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
+import { triggerLogout } from "@config/msal-auth";
+import { useDispatch } from "react-redux";
+import { useTheme } from "@mui/material/styles";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
@@ -44,6 +42,13 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [anchorElUser, setAnchorElUser] = useState(null);
   const [languageMenu, setLanguageMenu] = useState(null);
   const [time, setTime] = useState(false);
+  const [globalLocation, setGlobalLocation] = useState();
+  const [userLocationRoles, setUserLocationRoles] = useState([]);
+  let userLocations = [];
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
 
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
@@ -98,6 +103,15 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   if (IsHidden) {
     return null;
   }
+
+  const handleLocation = (e) => {
+    setGlobalLocation(e);
+    if (userLocations) {
+      const result = userLocations && userLocations?.find((item) => item.locationId === e);
+      localStorage.setItem("selectedLocation", JSON.stringify(result));
+    }
+  };
+
   return (
     <AppBar
       position="relative"
@@ -187,20 +201,23 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Typography
-                variant="body2"
-                sx={{
-                  color: (theme) => theme.palette.secondary.main,
-                  fontWeight: "400",
-                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
-                }}
-                component={"span"}
+              <Select
+                labelId="demo-select-small-label"
+                id="demo-select-small"
+                value={globalLocation}
+                onChange={(e) => handleLocation(e.target.value)}
+                size="small"
+                sx={{ m: 1, minWidth: 200 }}
               >
-                Dallas Market Place
-              </Typography>
-              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
-                <KeyboardArrowDownOutlinedIcon />
-              </IconButton>
+                {userLocations &&
+                  userLocations?.map((item, key) => {
+                    return (
+                      <MenuItem key={key} value={item.locationId}>
+                        {item.locationName}
+                      </MenuItem>
+                    );
+                  })}
+              </Select>
             </Box>
           </Typography>
         </Box>
@@ -288,6 +305,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 MenuListProps={{
                   "aria-labelledby": "basic-button"
                 }}
+                PaperProps={CommonStyleConstants().dropdownBackground}
               >
                 {headerBtnAttr.isLoading ? (
                   <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
@@ -300,8 +318,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                         onClick={() => {
                           headerBtnAttr.menuItemClick(option);
                         }}
+                        sx={CommonStyleConstants().headerMenuItem}
                       >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} />{" "}
+                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} height={20} />{" "}
                         {option.label}
                       </MenuItem>
                     );

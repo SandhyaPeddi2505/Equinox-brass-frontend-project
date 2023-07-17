@@ -19,7 +19,8 @@ function ServiceGroupTabs({
   selectedServiceGroupData,
   isExistingUser,
   searchParam,
-  setSelectedServiceGroupData
+  setSelectedServiceGroupData,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -53,7 +54,7 @@ function ServiceGroupTabs({
                   }}
                   sx={
                     selectedGroupId === serviceGrp.serviceGroupId
-                      ? ServiceStyles().activeServiceGroup
+                      ? ServiceStyles().activeServiceGroupAppointment
                       : ServiceStyles().deactiveServiceGroupAppointment
                   }
                   icon={
@@ -82,6 +83,7 @@ function ServiceGroupTabs({
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
+            isFormEditMode={isFormEditMode}
           />
         </>
       )}

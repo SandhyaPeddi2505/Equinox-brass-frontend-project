@@ -78,7 +78,6 @@ const ClientStyles = () => {
 
   const dropdownInputStyle = {
     width: "100%",
-    mt: 2,
     ".MuiInputLabel-root": {
       color: "#A1A2AE",
       fontWeight: "400",
@@ -472,7 +471,7 @@ const ClientStyles = () => {
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
   const profileData = { fontWeight: "400" };
-  const dialogBox = { ml: 3, mr: 3, mt: 2, mb: 2 };
+  const dialogBox = { ml: 3, mr: 3, mt: 4, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = {
     width: "100%",
@@ -726,6 +725,29 @@ const ClientStyles = () => {
     marginTop: "50px",
     paddingBottom: "24px"
   };
+
+  const dropdownBackground = {
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff"
+        }
+      }
+    }
+  };
+
+  const selectList = {
+    MenuProps: {
+      PaperProps: {
+        style: {
+          background: "#fff",
+          paddingTop: "12px",
+          maxHeight: "20vh"
+        }
+      }
+    }
+  };
+
   const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
   const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
   return {
@@ -842,8 +864,10 @@ const ClientStyles = () => {
     grandTotalGrid,
     servicePackagesBox,
     backButton,
+    dropdownBackground,
     appointmentHistoryTable,
-    appointmentHistoryTableHead
+    appointmentHistoryTableHead,
+    selectList
   };
 };
 

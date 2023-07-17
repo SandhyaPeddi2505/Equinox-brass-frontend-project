@@ -207,8 +207,8 @@ export const STANDARDAVAILABILITY = {
 };
 
 export const UNIVERSAL_CALENDAR = {
-  getResourcesList: (data) => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/${data?.locationId}/${data?.date}`;
+  getResourcesList: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`;
   },
   getAvailableSlots: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/timeslotdetails/${data}`;
@@ -221,6 +221,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   updateMarkAsPaid: () => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/markaspaid`;
+  },
+  updateEvent: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/quickappointment/tooltip/rescheduleEvent`;
   },
   updateCheckIn: (data) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/checkedin/${data?.appointmentId}/${data?.clientId}/${data?.isCheckIn}/${data?.updatedBy}`;
@@ -388,6 +391,9 @@ export const TECHNICIANS = {
   },
   getPractitionerByServiceId: (serviceId) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practioner/${serviceId}`;
+  },
+  getServicesByLocation: (locatinId) => {
+    return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locatinId}`;
   }
 };
 
@@ -457,8 +463,14 @@ export const APPOINTMENTS = {
   fetchAddonsByServices: () => {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
   },
+  fetchCheckAvailiblityServices: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`; 
+  },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;
+  },
+  updateAppointment: () => {
+    return `${API_BASE_ENDPOINT}event-manager-service/events/rescheduleEvent`;
   }
 };
 

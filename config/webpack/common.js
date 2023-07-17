@@ -1,14 +1,12 @@
 const path = require("path");
-const CaseSensitivePathsPlugin = require("case-sensitive-paths-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
+const TerserPlugin = require('terser-webpack-plugin');
 
 module.exports = {
-  entry: {
-    main: path.resolve(__dirname, "../../src/client")
-  },
+  entry: ["@babel/polyfill", path.resolve(__dirname, "../../src/client")],
   output: {
     path: path.resolve(__dirname, "../../dist"),
     filename: "[name].[contenthash].js",
@@ -19,14 +17,11 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(js|jsx)$/,
-        exclude: /node_modules/,
-        use: {
-          loader: "babel-loader",
-          options: {
-            presets: ["@babel/preset-env", "@babel/preset-react"]
-          }
-        }
+        test: /\.(js|jsx|ts|tsx)$/,
+        include: path.resolve(__dirname, "../../src/client"),
+        exclude: /(node_modules|bower_components|dist|build)/,
+        use: ["babel-loader"],
+        enforce: "pre"
       },
       {
         test: /\.(scss|css)$/,
@@ -55,7 +50,6 @@ module.exports = {
     ]
   },
   plugins: [
-    new CaseSensitivePathsPlugin(),
     new CleanWebpackPlugin(),
     new HtmlWebpackPlugin({
       template: "public/index.html",
@@ -88,12 +82,22 @@ module.exports = {
   performance: {
     maxEntrypointSize: 500000,
     maxAssetSize: 500000,
-    assetFilter: function (assetFilename) {
+    assetFilter: (assetFilename) => {
       return assetFilename.endsWith(".js");
     }
   },
   optimization: {
+    minimize: true,
     minimizer: [
+      new TerserPlugin({
+        // TerserPlugin options
+        extractComments: false, // Set to true if you want to preserve comments in the output
+        terserOptions: {
+          compress: {
+            drop_console: false, // Remove console.* statements
+          },
+        },
+      }),
       new CssMinimizerPlugin({
         parallel: true,
         minimizerOptions: {

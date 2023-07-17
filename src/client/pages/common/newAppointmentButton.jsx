@@ -1,6 +1,6 @@
 import { showSnackBar } from "@redux/slices/global";
 import { useDispatch, useSelector } from "react-redux";
-import React, { lazy, useState, useEffect } from "react";
+import React, { lazy, useState, useEffect, useRef } from "react";
 import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
@@ -60,7 +60,12 @@ function NewAppointmentButton({
     });
   }, [language, serviceGroups, open, anchorEl]);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     setLoading(true);
     dispatch(getAllServiceGroups())
       .unwrap()

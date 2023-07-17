@@ -45,6 +45,7 @@ const AddNewServiceDialog = ({
   const [currentStep, setCurrentStep] = useState(1);
   const [groupId, setGroupId] = useState();
   const [groupName, setGroupName] = useState("");
+  const [subServiceGroupCheckbox, setSubServiceGroupCheckbox] = useState(false);
 
   useEffect(() => {
     setIsAddOn(isAddOn);
@@ -136,14 +137,13 @@ const AddNewServiceDialog = ({
   }, [currentStep]);
 
   const currentFormValues = watch();
-
   const onSubmit = (data) => {
     const createdBy = getCachedUser().username;
     const payLoad = {
       eventGroupId: data?.serviceGroupId || 0,
       parentServiceId: selectedServiceId || 0,
       name: data?.name || "",
-      duration: data?.duration || 0,
+      duration: !subServiceGroupCheckbox ? data?.duration : 0,
       description: data?.description || "",
       displayName: data?.name || "",
       orgClientId: 1,
@@ -164,10 +164,11 @@ const AddNewServiceDialog = ({
       maxClient: 1,
       isPricingByLocation: true,
       addOnEventTypeIds: isAddOn ? [] : data?.addOnEventTypeIds,
-      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds
+      complementoryEventTypeIds: isAddOn ? [] : data?.complementoryEventTypeIds,
+      isServiceGroup: subServiceGroupCheckbox
     };
 
-    if (parseFloat(payLoad.duration) < 15) {
+    if (!subServiceGroupCheckbox && parseFloat(payLoad.duration) < 15) {
       dispatch(
         showSnackBar({
           open: true,
@@ -209,6 +210,7 @@ const AddNewServiceDialog = ({
         dispatch(getServiceGroups());
         setRefreshParent(false);
         setLoading(false);
+        setIsLoading(false);
       });
   };
 
@@ -237,6 +239,8 @@ const AddNewServiceDialog = ({
           setIsAddOn={setIsAddOn}
           groupId={groupId}
           setGroupId={setGroupId}
+          subServiceGroupCheckbox={subServiceGroupCheckbox}
+          setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
         />
       </Box>
     )
@@ -299,7 +303,9 @@ const AddNewServiceDialog = ({
   };
 
   const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
-  const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
+  const stepDefinationsServiceGroup = [step_0];
+  const maxStepsCount = subServiceGroupCheckbox ? stepDefinationsServiceGroup?.length-1 : stepDefinations && stepDefinations?.length - 1;
+
   async function validateFields(proceed) {
     const fieldsToBeValidated = [
       "serviceGroupId",
@@ -311,7 +317,8 @@ const AddNewServiceDialog = ({
       "cleanUpTime",
       "instructions"
     ];
-    const result = await trigger(fieldsToBeValidated);
+    const fieldsToBeValidatedForGroup = ["serviceGroupId", "name"];
+    const result = await trigger(subServiceGroupCheckbox ? fieldsToBeValidatedForGroup : fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
         typeof proceed === "function" && proceed();
@@ -337,13 +344,15 @@ const AddNewServiceDialog = ({
         <Container fixed sx={{ backgroundColor: (theme) => theme.palette.primary.contrastText }}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
-              stepDefinations={stepDefinations}
+              stepDefinations={subServiceGroupCheckbox ? stepDefinationsServiceGroup : stepDefinations}
               handleClose={handleClose}
               showBackButton={true}
               submitButtonText={locales[language].CREATE_SERVICE}
               submitButtonCallBack={onSubmitCallBack}
               setCurrentStepInParent={setCurrentStep}
               isLoading={isLoading}
+              title={locales[language].CREATE_SERVICE}
+              setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
             />
           </form>
         </Container>

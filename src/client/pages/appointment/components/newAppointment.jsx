@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Typography, Box, Button } from "@mui/material";
@@ -28,7 +28,8 @@ const NewAppointment = ({
   setIsShowAddAppointmentLine,
   setSelectUserApproach,
   selectUserApproach,
-  setIsShowBackButton
+  setIsShowBackButton,
+  isFormEditMode
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -81,6 +82,7 @@ const NewAppointment = ({
           <AutoCompleteSearch
             id="disabled-options-demo"
             loading={loading}
+            disabled={isFormEditMode}
             onChange={(event, value) => {
               if (event.target.value) {
                 setSelectUserApproach(USER_APPROACH.EXISTING);

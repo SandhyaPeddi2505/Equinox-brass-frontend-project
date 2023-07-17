@@ -20,6 +20,10 @@ export const styleData = {
   tableHead: {
     fontWeight: "700"
   },
+  selectListItem: {
+    PaperProps: { style: { background: "#fff", paddingTop: "12px", maxHeight: "30vh" } }
+  },
+
   backgroundColor: {
     backgroundColor: (theme) => theme.palette.primary.contrastText
   },

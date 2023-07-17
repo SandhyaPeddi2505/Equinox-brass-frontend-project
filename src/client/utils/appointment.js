@@ -50,7 +50,7 @@ export const findServiceElementId = (value, data, list = []) => {
 export const getTimeSlots = (timeSlots) => {
   const data = [];
   timeSlots?.forEach((x) => {
-    data.push(`${x.startTime} - ${x.endTime}`);
+    data.push(`${renderSlot(x.startTime)} - ${renderSlot(x.endTime)}`);
   });
   return data;
 };
@@ -76,7 +76,17 @@ export const renderSlot = (slot) => {
     return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
   }
 };
-
+export const convertTime12to24 = (time12h) => {
+  const [time, modifier] = time12h.split(" ");
+  let [hours, minutes] = time.split(":");
+  if (hours === "12") {
+    hours = "00";
+  }
+  if (modifier === "PM") {
+    hours = parseInt(hours, 10) + 12;
+  }
+  return `${hours}:${minutes}`;
+};
 export const getName = (userInfo) => {
   if (userInfo) {
     return `${userInfo.lastName} ${userInfo.firstName}`;
@@ -217,4 +227,29 @@ export const getPriceFormat = (price) => {
     return Number(price).toFixed(2);
   }
   return 0;
+};
+export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ignorePractitionerAvailability) => {
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (!ignorePractitionerAvailability ? item.trainerPref : true) {
+            const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === item.id) : [];
+            item.addOns = [];
+            if (addOns?.length) {
+              item.addOns = addOns.map((item) => {
+                return {
+                  id: item.id,
+                  name: item.name,
+                  rate: item.rate
+                };
+              });
+            }
+            list.push(item);
+          }
+        });
+      }
+    });
+  }
+  return list;
 };
