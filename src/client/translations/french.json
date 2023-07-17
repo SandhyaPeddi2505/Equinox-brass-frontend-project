@@ -435,5 +435,6 @@
   "CLEAR_FILTER": "Effacer les filtres",
   "SLOTS": "Le créneau horaire est disponible",
   "RESCHEDULE": "Rééchelonner",
-  "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous"
+  "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous",
+  "TIME_ERROR": "Le temps minimum doit être de 30 min"
 }
