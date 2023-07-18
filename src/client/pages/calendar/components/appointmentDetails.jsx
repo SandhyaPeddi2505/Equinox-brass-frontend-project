@@ -57,8 +57,8 @@ const AppointmentDetails = (props) => {
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
-          setLoading(false);
         }
+        setLoading(false);
       })
       .catch((err) => {
         setLoading(false);
@@ -134,14 +134,18 @@ const AppointmentDetails = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-
   const handleBackButton = () => {
     navigate("/appointment");
   };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+          isRescheduling={true}
+        />
       )}
       {isOpenAppointmentDialog && (
         <UpdateAppointmentDialog

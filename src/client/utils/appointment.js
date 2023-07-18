@@ -132,8 +132,10 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
       element.services.forEach((item) => {
         if (employeeId) {
           if (
-            (item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
-            ((!item.practitioner || item.practitioner.id < 0) && item.id === serviceId)
+            ((item.practitioner?.id > 0 && item.practitioner?.id === employeeId) ||
+              !item.practitioner ||
+              item.practitioner.id < 0) &&
+            item.id === serviceId
           ) {
             value = item.id;
             return "";
