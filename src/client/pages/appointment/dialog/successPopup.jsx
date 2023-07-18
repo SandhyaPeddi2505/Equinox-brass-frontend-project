@@ -8,11 +8,23 @@ import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { useTheme } from "@mui/material/styles";
 import moment from "moment";
 import { TIME_FORMAT, DATE_CONFIG } from "@config/app-config";
+import { useNavigate } from "react-router-dom";
+import { getYearMonthDateFormat } from "@utils/date";
 
-const SuccessPopUp = ({ open, onClose, data }) => {
+const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const theme = useTheme();
+  const navigate = useNavigate();
+  //to handle navigation
+  const handleClose = () => {
+    onClose();
+    if (isRescheduling) {
+      const selectedDate = getYearMonthDateFormat(successData.startTime);
+      if (selectedDate) {
+        navigate(`/appointment`, { state: { selectedDate } });
+      }
+    }
+  };
   return (
     <>
       <Dialog
@@ -40,19 +52,31 @@ const SuccessPopUp = ({ open, onClose, data }) => {
               </Box>
 
               <Box sx={AppointmentStyles().appointmentDataBox}>
-                <Typography sx={AppointmentStyles().appointmentClientName}>
-                  {data.clientFirstName} {data.clientLastName}
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {moment(data.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
-                  {moment(data.startTime).format(TIME_FORMAT.TIME)} - {moment(data.endTime).format(TIME_FORMAT.TIME)}
-                </Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>{data.eventTypeName}</Typography>
-                <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                  {locales[language].PRACTITIONERS} : {data.practitionerFirstName} {data.practitionerLastName}
-                </Typography>
+                {[successData]?.length
+                  ? [successData].map((eachResponse) => {
+                      return (
+                        <>
+                          <Typography sx={AppointmentStyles().appointmentClientName}>
+                            {eachResponse.clientFirstName} {eachResponse.clientLastName}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                            {moment(eachResponse.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
+                            {moment(eachResponse.startTime).format(TIME_FORMAT.TIME)} -{" "}
+                            {moment(eachResponse.endTime).format(TIME_FORMAT.TIME)}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                            {eachResponse.eventTypeName}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
+                            {locales[language].PRACTITIONERS} : {eachResponse.practitionerFirstName}{" "}
+                            {eachResponse.practitionerLastName}
+                          </Typography>
+                        </>
+                      );
+                    })
+                  : ""}
               </Box>
-              <Button autoFocus onClick={onClose} sx={AppointmentStyles().appointmentDoneBtn}>
+              <Button autoFocus onClick={handleClose} sx={AppointmentStyles().appointmentDoneBtn}>
                 {locales[language].DONE}
               </Button>
             </Box>

@@ -59,33 +59,35 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
               {getDateTime(bookingSummaryData?.appointmentDate, false)}
             </Typography>
           </Box>
-          <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RECURRING_EVENT}</Typography>
-            {recurringDetails?.length
-              ? recurringDetails.map((item) => {
-                  const selections = item?.recurring?.recurring_type_selections;
-                  return (
-                    <>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>
-                        {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""} -{" "}
-                        {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} -{" "}
-                        {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                      </Typography>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>
-                        {locales[language].OCCURS} {locales[language].EVERY}
-                        {selections &&
-                          Object.keys(selections)?.length &&
-                          renderRecurringText(
-                            selections,
-                            item?.recurring?.recurring_type,
-                            item?.recurring?.recurring_frequency
-                          )}
-                      </Typography>
-                    </>
-                  );
-                })
-              : ""}
-          </Box>
+          {recurringDetails?.length ? (
+            <Box sx={{ marginBottom: "28px" }}>
+              <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RECURRING_EVENT}</Typography>
+              {recurringDetails.map((item) => {
+                const selections = item?.recurring?.recurring_type_selections;
+                return (
+                  <>
+                    <Typography sx={AppointmentStyles().summaryDataLabel}>
+                      {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""} -{" "}
+                      {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} -{" "}
+                      {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                    </Typography>
+                    <Typography sx={AppointmentStyles().summarySubTitle}>
+                      {locales[language].OCCURS} {locales[language].EVERY}
+                      {selections &&
+                        Object.keys(selections)?.length &&
+                        renderRecurringText(
+                          selections,
+                          item?.recurring?.recurring_type,
+                          item?.recurring?.recurring_frequency
+                        )}
+                    </Typography>
+                  </>
+                );
+              })}
+            </Box>
+          ) : (
+            ""
+          )}
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>
             {services.length &&
