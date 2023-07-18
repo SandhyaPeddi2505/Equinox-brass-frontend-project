@@ -293,15 +293,9 @@ const UpdateAppointmentDialog = ({
           isDisableFormValues={true}
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
-          serviceSelection={serviceSelection}
-          setServiceSelection={setServiceSelection}
           serviceSelectionGrouped={serviceSelectionGrouped}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
-          getValues={getValues}
           control={control}
-          errors={errors}
-          register={register}
-          watch={watch}
           setSelectedGender={setSelectedGender}
           selectedGender={selectedGender}
           practitionerDetails={practitionerDetails}
@@ -313,6 +307,7 @@ const UpdateAppointmentDialog = ({
           currentStep={currentStep}
           isFormEditMode={isFormEditMode}
           practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
+          locationId={selectedStates?.location?.id}
         />
       )
     },

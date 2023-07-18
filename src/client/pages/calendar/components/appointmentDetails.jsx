@@ -25,8 +25,10 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import { emitter } from "@utils/emitter";
+import stepperStyle from "@components/CommonStyleConstants";
 
-const AppointmentDetails = (props) => {
+const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -137,6 +139,11 @@ const AppointmentDetails = (props) => {
   const handleBackButton = () => {
     navigate("/appointment");
   };
+
+  // RESETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({});
+  }, []);
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -245,11 +252,15 @@ const AppointmentDetails = (props) => {
             selectedEvent={selectedEvent}
           />
         </Grid>
-        <Grid item lg={12} md={12}>
-          <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtn}>
+        <Grid item lg={12} md={12} sx={DialogStyles().appointmentFooter}>
+          <Button
+            type="submit"
+            onClick={() => setAppointmentCancel(true)}
+            sx={DialogStyles().appointmentCancelOutlinedBtn}
+          >
             {locales[language].CANCEL_APPOINTMENT}
           </Button>
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={stepperStyle().proceedButtonsAppointment}>
             {locales[language].RESCHEDULE}
           </Button>
         </Grid>
