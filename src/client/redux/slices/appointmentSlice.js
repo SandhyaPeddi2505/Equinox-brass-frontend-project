@@ -37,15 +37,16 @@ export const appointmentSlice = createSlice({
       } else {
         state.multiRecurringPayload.data.push(payload?.data);
       }
-    },
-    resetMultiRecurringPayload: (state) => {
+    }, 
+    resetMultiRecurringPayload: (state,) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
-    popMultiRecurringPayload: (state) => {
-      if (state.multiRecurringPayload.data.length > 0) {
-        state.multiRecurringPayload.data.pop();
-      }
-    }
+    popMultiRecurringPayload: (state,action) => {
+      const serviceIdToRemove = action.payload;
+       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
+    item => item.serviceId !== serviceIdToRemove
+  );
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
