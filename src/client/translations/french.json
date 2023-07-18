@@ -3,6 +3,7 @@
   "FIRST_NAME": "Prénom",
   "LAST_NAME": "Nom de famille",
   "DOB": "Date de naissance",
+   "BIRTHDAY":"Anniversaire",
   "BIRTH_DATE": "Date de naissance",
   "EMAIL": "E-mail",
   "EMAIL_ID": "Identifiant de messagerie",

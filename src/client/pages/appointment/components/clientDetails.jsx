@@ -61,7 +61,7 @@ const ClientDetails = ({ detailsData }) => {
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
         </Grid>
         <Grid item lg={3} md={3}>
-          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTH_DATE}</Typography>
+          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTHDAY}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
             {detailsData?.birthDate ? moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : ""}{" "}
           </Typography>
