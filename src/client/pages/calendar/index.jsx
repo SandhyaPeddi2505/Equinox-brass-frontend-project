@@ -62,7 +62,8 @@ const CalenderView = (props) => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
+      locationId: 1173
+      // locationId: defaulLocation?.length && defaulLocation[0]?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()

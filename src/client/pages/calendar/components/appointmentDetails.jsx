@@ -134,7 +134,6 @@ const AppointmentDetails = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-  console.log({ isLoading });
   const handleBackButton = () => {
     navigate("/appointment");
   };
