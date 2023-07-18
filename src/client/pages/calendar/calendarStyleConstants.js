@@ -88,12 +88,39 @@ const CalendarStyles = () => {
       cursor: "pointer"
     }
   };
+  const gratuitySelected = {
+    width: "10%",
+    padding: "6px",
+    border: "1px solid #6391FC",
+    height: "33px"
+  };
+  const gratuityCollapseBox = {
+    width: "10%",
+    padding: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    height: "33px"
+  };
+  const gratuityCustomBox = {
+    width: "10%",
+    padding: "6px",
+    border: "1px solid rgba(0, 0, 0, 0.12)"
+  };
   const popOverHeaderText = {
     fontWeight: "600",
     fontSize: "14px",
     color: "#232429"
   };
-
+  const customGratuityDropdown = {
+    ".MuiOutlinedInput-notchedOutline": {
+      border: "none",
+      padding: "4px 0px"
+    },
+    ".MuiOutlinedInput-root": {
+      padding: "4px 0px !important",
+      width: "79% !important"
+   },
+    width: "18px"
+  };
   const popOverMemberText = {
     color: "gray",
     fontSize: "10px",
@@ -1189,7 +1216,11 @@ const CalendarStyles = () => {
     onlyMyCalendarButtonUnselected,
     disabledButton,
     timeIcon,
-    autoCompleteTextFeild
+    autoCompleteTextFeild,
+    gratuitySelected,
+    gratuityCustomBox,
+    gratuityCollapseBox,
+    customGratuityDropdown
   };
 };
 
