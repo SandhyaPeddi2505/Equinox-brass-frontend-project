@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "../../index.scss";
 import {
   Box,
@@ -31,40 +31,44 @@ import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 
-export default function AppointmentPopover({ selectedEvent, onClose }) {
+export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent.date).format(DATE_CONFIG.DATE_FORMAT));
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.date).format(DATE_CONFIG.DATE_FORMAT));
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
-      new Date(selectedEvent.end)
+    `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
+      new Date(selectedEvent?.end)
     ).format(DATE_CONFIG.TIME_FORMAT)}`
   );
+  const isSkip = useRef(true);
   useEffect(() => {
-    return () => {
-      dispatch(getAvailableSlots(selectedEvent?.resourceId))
-        .unwrap()
-        .then((resp) => {
-          if (resp[0]) {
-            setAvailableSlots(resp[0].availableSlots);
-          }
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    dispatch(getAvailableSlots(selectedEvent?.resourceId))
+      .unwrap()
+      .then((resp) => {
+        if (resp[0]) {
+          setAvailableSlots(resp[0].availableSlots);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   }, []);
 
   const handleCheckIn = () => {
@@ -81,6 +85,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       .unwrap()
       .then((resp) => {
         setIsCheckIn(true);
+        setIsCheckInUpdated(true);
       })
       .catch((err) => {
         dispatch(
@@ -93,8 +98,8 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       });
   };
   const formValues = {
-    date: new Date(selectedEvent.start),
-    timeSlot: selectedEvent.start + selectedEvent.end,
+    date: new Date(selectedEvent?.start),
+    timeSlot: selectedEvent?.start + selectedEvent?.end,
   };
   const {
     handleSubmit,
@@ -131,7 +136,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
             type: "success"
           })
         );
-        onClose();
+        isAppointmentUpdated();
       })
       .catch((err) => {
         dispatch(
@@ -199,7 +204,13 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
           </Box>
           <Box sx={CalendarStyles().textAlignEnd}>
             <IconButton size="small" sx={{}} aria-label="close">
-              <CloseIcon sx={CalendarStyles().closeIcon} fontSize="small" onClick={onClose} />
+              <CloseIcon
+                sx={CalendarStyles().closeIcon}
+                fontSize="small"
+                onClick={() => {
+                  onClose(isCheckInUpdated);
+                }}
+              />
             </IconButton>
             {!isCheckIn ? (
               <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
