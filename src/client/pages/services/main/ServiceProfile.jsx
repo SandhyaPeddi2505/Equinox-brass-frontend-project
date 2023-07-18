@@ -395,7 +395,7 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_TYPE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {selectedServiceData.isServiceGroup ? "NA" : eventServiceType}
+                    {selectedServiceData?.isServiceGroup ? "NA" : eventServiceType}
                   </Typography>
                 </Item>
               </Grid>
@@ -417,7 +417,7 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].PRICING_BY_LOCATION}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {selectedServiceData.isServiceGroup ? "NA" : Profile?.isPricingByLocation ? "Yes" : "No"}
+                    {selectedServiceData?.isServiceGroup ? "NA" : Profile?.isPricingByLocation ? "Yes" : "No"}
                   </Typography>
                 </Item>
               </Grid>
@@ -431,8 +431,8 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].MASTER_SERVICE}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {selectedServiceData.parentServiceId
-                      ? masterServiceGroupData(selectedServiceData.parentServiceId)?.displayName
+                    {selectedServiceData?.parentServiceId
+                      ? masterServiceGroupData(selectedServiceData?.parentServiceId)?.displayName
                       : "NA"}
                   </Typography>
                 </Item>

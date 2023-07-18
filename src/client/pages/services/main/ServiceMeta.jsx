@@ -266,7 +266,7 @@ const ServiceMeta = ({
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
                   {serviceDetails?.name} 
-                  {selectedService.isServiceGroup ? (
+                  {selectedService?.isServiceGroup ? (
                     " "
                   ) : (
                     <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
@@ -368,7 +368,7 @@ const ServiceMeta = ({
                           label={locales[language].LOCATION_DEFAULT}
                           value={2}
                           sx={ServiceStyles().tabStyle}
-                          disabled={selectedService.isServiceGroup}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       }
                       {isRegular && (
@@ -376,7 +376,7 @@ const ServiceMeta = ({
                           label={locales[language].ADDONS}
                           value={3}
                           sx={ServiceStyles().tabStyle}
-                          disabled={selectedService.isServiceGroup}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       )}
                       {isRegular && (
@@ -384,7 +384,7 @@ const ServiceMeta = ({
                           label={locales[language].COMPLIMENTARY}
                           value={4}
                           sx={ServiceStyles().tabStyle}
-                          disabled={selectedService.isServiceGroup}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       )}
                     </TabList>
