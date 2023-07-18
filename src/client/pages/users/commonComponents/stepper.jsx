@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CloseIcon from "@mui/icons-material/Close";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "./CommonStyleConstants";
 import { Divider } from "@mui/material";
 import DoneIcon from "@mui/icons-material/Done";
 import Grid from "@mui/material/Grid";
