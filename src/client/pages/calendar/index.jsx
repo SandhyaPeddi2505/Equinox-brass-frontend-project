@@ -100,6 +100,10 @@ const CalenderView = () => {
     }
   }, [defaultDate, isReschuduled]);
 
+  const isAppointmentUpdated = () => {
+    setIsReschuduled(true);
+    handleClose();
+  };
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
@@ -331,9 +335,12 @@ const CalenderView = () => {
   };
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
-  const handleClose = () => {
+  const handleClose = (isCheckInUpdated) => {
+    if (isCheckInUpdated) {
+      fetchEventsList();
+    }
     setIsPopOver(null);
-    setIsReschuduled(!isReschuduled);
+    setSelectedEvent(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -536,7 +543,11 @@ const CalenderView = () => {
             ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
           }}
         >
-          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentUpdated={isAppointmentUpdated}
+          />
         </Popover>
         {/* For Showing ADD Event and Other */}
         <Popover
