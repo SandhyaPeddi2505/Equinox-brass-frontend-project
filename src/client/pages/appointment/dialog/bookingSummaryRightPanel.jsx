@@ -180,7 +180,7 @@ function BookingSummaryRightPanel({
                     return (
                       <>
                         <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {locales[language].RECURRING_EVENT} for
+                          {locales[language].RECURRING_EVENT} -{" "}
                           {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
                         </Typography>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
