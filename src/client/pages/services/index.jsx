@@ -121,11 +121,11 @@ const Services = (props) => {
       if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
         setListData(serviceGrpObj.services);
-        setSelectedService(serviceGrpObj.services?.[0]);
+        setSelectedService(serviceGrpObj?.services?.[0]);
       } else {
-        setSelectedGroupId(serviceGroup.data[0].serviceGroupId);
-        setSelectedGroupName(serviceGroup.data[0].serviceGroupName);
-        setListData(serviceGroup.data[0].services);
+        setSelectedGroupId(serviceGroup?.data[0]?.serviceGroupId);
+        setSelectedGroupName(serviceGroup?.data[0]?.serviceGroupName);
+        setListData(serviceGroup?.data[0]?.services);
       }
     }
   }, [serviceGroup]);
@@ -158,7 +158,7 @@ const Services = (props) => {
     const listDt =
       serviceGroup &&
       serviceGroup?.data?.length &&
-      serviceGroup?.data?.find((item) => item.serviceGroupId === currentGroupID)?.services;
+      serviceGroup?.data?.find((item) => item?.serviceGroupId === currentGroupID)?.services;
 
     setListData(listDt);
     return listDt;
@@ -185,7 +185,7 @@ const Services = (props) => {
         .unwrap()
         .then((resp) => {
           resp?.data?.map((serviceGroup) => {
-            if (serviceGroup.serviceGroupId === selectedGroupId) {
+            if (serviceGroup?.serviceGroupId === selectedGroupId) {
               if (serviceGroup?.services?.length) {
                 setSelectedService(serviceGroup?.services[0]);
               }
