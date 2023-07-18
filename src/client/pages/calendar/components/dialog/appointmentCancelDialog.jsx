@@ -25,7 +25,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
   const [reason, setReason] = useState("");
   // handling penalty
   const targetDate = customerData?.serviceDetails?.date_and_time; // date props
-
+  console.log(customerData, "customerData");
   const { language } = globalReducer;
   const { control, handleSubmit } = useForm();
   const eventCancelledBy = getCachedUser();
@@ -103,29 +103,33 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 <Alert severity="error">{locales[language].CANCELLATION_WARNING}</Alert>
               </Box>
               <form onSubmit={handleSubmit(onSubmit)}>
-                <FormControl fullWidth>
-                  <Controller
-                    name="appointment"
-                    control={control}
-                    defaultValue="female"
-                    render={({ field }) => (
-                      <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
-                        <FormControlLabel
-                          sx={DialogStyles().radioLabel}
-                          value="notRecurring"
-                          control={<Radio sx={DialogStyles().checkBoxStyle} />}
-                          label={locales[language].CANCEL_CURRENT}
-                        />
-                        <FormControlLabel
-                          sx={DialogStyles().radioLabel}
-                          value="recurring"
-                          control={<Radio sx={DialogStyles().checkBoxStyle} />}
-                          label={locales[language].CANCEL_RECURRING}
-                        />
-                      </RadioGroup>
-                    )}
-                  />
-                </FormControl>
+                {customerData?.isRecurring ? (
+                  <FormControl fullWidth>
+                    <Controller
+                      name="appointment"
+                      control={control}
+                      defaultValue="female"
+                      render={({ field }) => (
+                        <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
+                          <FormControlLabel
+                            sx={DialogStyles().radioLabel}
+                            value="notRecurring"
+                            control={<Radio sx={DialogStyles().checkBoxStyle} />}
+                            label={locales[language].CANCEL_CURRENT}
+                          />
+                          <FormControlLabel
+                            sx={DialogStyles().radioLabel}
+                            value="recurring"
+                            control={<Radio sx={DialogStyles().checkBoxStyle} />}
+                            label={locales[language].CANCEL_RECURRING}
+                          />
+                        </RadioGroup>
+                      )}
+                    />
+                  </FormControl>
+                ) : (
+                  " "
+                )}
                 <TextField
                   sx={DialogStyles().commentTextBox}
                   maxRows={5}
