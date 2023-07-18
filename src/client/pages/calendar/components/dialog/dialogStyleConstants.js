@@ -87,11 +87,12 @@ const DialogStyles = () => {
     border: 1,
     borderColor: "#E25B7E",
     padding: "8px 26px",
-    fontSize: "14px",
+    fontSize: "12px",
     fontWeight: "500",
     textTransform: "capitalize",
     "&:hover": {
-      bgcolor: "#DF4970"
+      bgcolor: "#DF4970",
+      color: "#fff"
     },
     display: "flex"
   };
