@@ -164,6 +164,13 @@ export function getServicesTotalAmount(services) {
   return total;
 }
 
+export function getPercentage(partialValue, totalValue) {
+  if (partialValue && totalValue) {
+    return (100 * partialValue) / totalValue;
+  } else {
+    return 0;
+  }
+}
 // BFS algorithm to find node by his ID
 export const bfsSearchName = (graph, targetName) => {
   const queue = graph ? [...graph] : [];
