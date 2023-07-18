@@ -239,15 +239,9 @@ const NewAppointmentDialog = ({
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
-          serviceSelection={serviceSelection}
-          setServiceSelection={setServiceSelection}
           serviceSelectionGrouped={serviceSelectionGrouped}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
-          getValues={getValues}
           control={control}
-          errors={errors}
-          register={register}
-          watch={watch}
           setSelectedGender={setSelectedGender}
           selectedGender={selectedGender}
           practitionerDetails={practitionerDetails}
@@ -257,6 +251,7 @@ const NewAppointmentDialog = ({
           selectedPractitionerId={selectedPractitionerId}
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
+          locationId={selectedStates?.location?.id}
         />
       )
     },

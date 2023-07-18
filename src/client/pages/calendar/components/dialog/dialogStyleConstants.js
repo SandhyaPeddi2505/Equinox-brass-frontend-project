@@ -90,6 +90,20 @@ const DialogStyles = () => {
   const commentTextBox = { marginBottom: "21px", marginTop: "24px", bgcolor: "#fff" };
   const radioLabel = { ".MuiFormControlLabel-label": { color: "#44455D", fontSize: "12", fontWeight: "500" } };
   const appointmentDivider = { ml: 3, mr: 3 };
+  const appointmentCancelOutlinedBtn = {
+    bgcolor: (theme) => theme.palette.button.contrastText,
+    border: "1px solid #DF4970",
+    color: "#DF4970",
+    padding: "8px 26px",
+    fontSize: "14px",
+    fontWeight: "500",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.contrastText
+    },
+    display: "flex"
+  };
+  const appointmentFooter = { display: "flex", justifyContent: "flex-end" };
   return {
     appointmentDivider,
     dialogSuccessBoxPaperProps,
@@ -112,7 +126,9 @@ const DialogStyles = () => {
     appointmentDoneBtn,
     appointmentCancelBtn,
     appointmentCloseBtn,
-    appointmentClientName
+    appointmentClientName,
+    appointmentCancelOutlinedBtn,
+    appointmentFooter
   };
 };
 export default DialogStyles;
