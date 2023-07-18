@@ -3,6 +3,7 @@ import { Avatar, Box, Divider, Grid, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getDateTime, getYearMonthDateFormat } from "@utils/date";
+import { renderSlot } from "@utils/appointment";
 import { daysCheckBoxes } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { DATE_CONFIG, constants } from "@config/app-config";
@@ -95,7 +96,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                 if (item) {
                   return (
                     <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {item?.timeSlots?.start} - {item?.timeSlots?.end}
+                      {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
                     </Typography>
                   );
                 }

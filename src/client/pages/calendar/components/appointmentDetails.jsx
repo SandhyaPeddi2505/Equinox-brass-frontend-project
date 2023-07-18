@@ -25,8 +25,8 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-
-const AppointmentDetails = (props) => {
+import { emitter } from "@utils/emitter";
+const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -137,6 +137,11 @@ const AppointmentDetails = (props) => {
   const handleBackButton = () => {
     navigate("/appointment");
   };
+
+  // RESETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({});
+  }, []);
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
