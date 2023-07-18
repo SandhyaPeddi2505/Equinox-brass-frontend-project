@@ -51,34 +51,27 @@ const BookingSummaryDialog = ({
   const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
-  const [gratuity, setGratuity] = useState(15);
+  const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
+  const [gratuityPercent, setGratuityPercent] = useState(15);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
-  const [customGratuityType, setCustomGratuityType] = useState("");
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
 
   useEffect(() => {
-    if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
-      if (GRATUITY.CASH === gratuity) {
-        setGratuityAmount(0);
-      } else {
-        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuity) / 100)));
-      }
-      setCustomGratuityType("");
-      setCustomGratuityValue("");
-    } else if (gratuity === GRATUITY.CUSTOM) {
+    if (gratuityType === GRATUITY.CASH) {
       setGratuityAmount(0);
-      if (customGratuityValue && customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
-        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(customGratuityValue) / 100)));
-      } else if (customGratuityValue) {
-        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
-      }
+    } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
+      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
+    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
+      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+    } else {
+      setGratuityAmount(0);
     }
-  }, [gratuity, customGratuityType, customGratuityValue]);
+  }, [gratuityPercent, gratuityType, customGratuityValue]);
 
   useEffect(() => {
     if (taxByAllServices) {
@@ -157,9 +150,10 @@ const BookingSummaryDialog = ({
 
       paymentDetails: {
         gratuity: {
-          paymentType: "",
-          isInCash: true,
-          percentage: gratuityAmount
+          paymentType: gratuityType !== GRATUITY.CASH ? gratuityType : "",
+          isInCash: gratuityType === GRATUITY.CASH,
+          percentage: gratuityPercent,
+          gratuityAmount: Number(gratuityAmount)
         },
         recurringCharges: 0,
         grandTotal: calculateGrandTotal()
@@ -169,7 +163,6 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -244,8 +237,8 @@ const BookingSummaryDialog = ({
                 <Grid container spacing={3}>
                   <Grid item lg={6} md={6}>
                     <BookingSummaryRightPanel
-                      gratuity={gratuity}
-                      setGratuity={setGratuity}
+                      gratuityType={gratuityType}
+                      setGratuityType={setGratuityType}
                       recurringCharges={recurringCharges}
                       setIsShowRecurringCharges={setIsShowRecurringCharges}
                       isShowRecurringCharges={isShowRecurringCharges}
@@ -261,10 +254,11 @@ const BookingSummaryDialog = ({
                       gratuityPercentages={gratuityPercentages}
                       services={services}
                       setCustomGratuityValue={setCustomGratuityValue}
-                      setCustomGratuityType={setCustomGratuityType}
                       customGratuityValue={customGratuityValue}
                       handleAddOnChange={handleAddOnChange}
                       recurringDetails={recurringDetails}
+                      gratuityPercent={gratuityPercent}
+                      setGratuityPercent={setGratuityPercent}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
