@@ -1,50 +1,22 @@
 import React, { useEffect, useState } from "react";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormLabel,
-  InputAdornment,
-  Radio,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-  Grid
-} from "@mui/material";
+import { Box, Typography, Grid } from "@mui/material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import Icons from "@assets/images/icons";
-import SearchIcon from "@mui/icons-material/Search";
-import SkinCareIcon from "@assets/images/svg/skinCareIcon.svg";
 import { locales } from "@translations";
-import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
-import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
+import { useRef } from "react";
 
 const SelectPractitioner = ({
-  defaultServiceGroup,
   selectedGroupId,
   setSelectedGroupId,
-  serviceSelection,
-  setServiceSelection,
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
-  getValues,
   control,
-  errors,
-  register,
-  watch,
   setSelectedGender,
   selectedGender,
   practitionerDetails,
@@ -55,7 +27,8 @@ const SelectPractitioner = ({
   setSelectedPractitionerId,
   currentStep,
   isFormEditMode,
-  practitionerId
+  practitionerId,
+  locationId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -70,10 +43,15 @@ const SelectPractitioner = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (serviceId) {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId(serviceId))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
@@ -92,7 +70,7 @@ const SelectPractitioner = ({
           );
         });
     }
-  }, [serviceId]);
+  }, [serviceId, locationId]);
 
   useEffect(() => {
     if (practitionerData?.length !== 0) {

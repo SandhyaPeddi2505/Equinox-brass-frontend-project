@@ -266,7 +266,9 @@ const ServiceMeta = ({
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
                   {serviceDetails?.name}
-                  {!disableGroupsFields && (
+                  {selectedService?.isServiceGroup ? (
+                    " "
+                  ) : (
                     <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
                   )}
                 </Typography>
@@ -366,7 +368,7 @@ const ServiceMeta = ({
                           label={locales[language].LOCATION_DEFAULT}
                           value={2}
                           sx={ServiceStyles().tabStyle}
-                          disabled={disableGroupsFields}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       }
                       {isRegular && (
@@ -374,7 +376,7 @@ const ServiceMeta = ({
                           label={locales[language].ADDONS}
                           value={3}
                           sx={ServiceStyles().tabStyle}
-                          disabled={disableGroupsFields}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       )}
                       {isRegular && (
@@ -382,13 +384,14 @@ const ServiceMeta = ({
                           label={locales[language].COMPLIMENTARY}
                           value={4}
                           sx={ServiceStyles().tabStyle}
-                          disabled={disableGroupsFields}
+                          disabled={selectedService?.isServiceGroup}
                         />
                       )}
                     </TabList>
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
+                      selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
                       EditModeAttr={{

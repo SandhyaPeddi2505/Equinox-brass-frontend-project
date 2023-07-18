@@ -74,25 +74,29 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   }, [updateView]);
 
   const getScheduleSlotsByLocations = (standardAvaliabilityRecords, locationId) => {
-    const currentLocationDetails = find(standardAvaliabilityRecords.empWorkingHours, { locationId });
-    const tempData = [];
-    setWorkingHoursId(currentLocationDetails?.id);
-    const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
-    const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
-      const availabilityDate = moment(availability.activeFromDate).format(DATE_CONFIG.FORMAT);
-      return map(availability.timeSlots, (timeSlots, key) => {
-        const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
-        const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
-        tempData.push({
-          id: 0,
-          title: locationName,
-          start: new Date(dateWitStartTime),
-          end: new Date(dateWitEndTime),
-          locationId
-        });
-      })[0];
-    });
-    return tempData;
+    if (locationId && standardAvailabilityList) {
+      const currentLocationDetails = standardAvaliabilityRecords?.empWorkingHours?.find(
+        (x) => parseInt(x.locationId) === parseInt(locationId)
+      );
+      const tempData = [];
+      setWorkingHoursId(currentLocationDetails?.id);
+      const locationName = currentLocationDetails?.locationName ? currentLocationDetails?.locationName : "";
+      const scheduledData = map(currentLocationDetails?.avalabilities, (availability, key) => {
+        const availabilityDate = moment(availability?.activeFromDate).format(DATE_CONFIG.FORMAT);
+        return map(availability?.timeSlots, (timeSlots, key) => {
+          const dateWitStartTime = availabilityDate + " " + timeSlots.startTime;
+          const dateWitEndTime = availabilityDate + " " + timeSlots.endTime;
+          tempData.push({
+            id: 0,
+            title: locationName,
+            start: new Date(dateWitStartTime),
+            end: new Date(dateWitEndTime),
+            locationId
+          });
+        })[0];
+      });
+      return tempData;
+   }
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
@@ -234,7 +238,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
     let backgroundColor = "#BAAAEC";
     let color = "#232429";
 
-    if (event.locationId !== parseInt(selectedLocationId)) {
+    if (parseInt(event?.locationId) !== parseInt(selectedLocationId)) {
       backgroundColor = "#F0F0F0";
       color = "rgba(132, 133, 143, 0.8)";
     }
