@@ -175,14 +175,14 @@ function BookingSummaryRightPanel({
               </Typography>
               {recurringDetails?.length ? (
                 <Box sx={{ marginBottom: "28px" }}>
-                  <Typography sx={AppointmentStyles().summarySubTitle}>
-                    {locales[language].RECURRING_EVENT} for
-                    {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
-                  </Typography>
                   {recurringDetails.map((item) => {
                     const selections = item?.recurring?.recurring_type_selections;
                     return (
                       <>
+                        <Typography sx={AppointmentStyles().summarySubTitle}>
+                          {locales[language].RECURRING_EVENT} for
+                          {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
+                        </Typography>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
                             {locales[language].DURATION}
