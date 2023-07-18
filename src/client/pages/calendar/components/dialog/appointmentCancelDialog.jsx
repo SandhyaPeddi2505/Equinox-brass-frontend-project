@@ -108,7 +108,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                     <Controller
                       name="appointment"
                       control={control}
-                      defaultValue="female"
+                      defaultValue="notRecurring"
                       render={({ field }) => (
                         <RadioGroup aria-labelledby="demo-radio-buttons-group-label" {...field}>
                           <FormControlLabel
