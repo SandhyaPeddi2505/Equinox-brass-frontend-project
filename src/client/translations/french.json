@@ -349,7 +349,7 @@
   "NOCOUSTOMER": "Aucun client correspondant trouvé",
   "SORT_BY": "Trier par",
   "ACTIVE": "Actifs",
-  "MASTER_SERVICE": "Service principal",
+  "MASTER_SERVICE": "Service principal groupe",
   "ADD_SUB_SERVICE": "Ajouter un nouveau sous-service",
   "SHOW_IN_MEMBER_APP": "Afficher dans l'application membre",
   "CREATE_APPOINTMENT": "Créer un rendez-vous",
