@@ -100,10 +100,10 @@ const AppointmentDetails = () => {
 
   const renderMemberStatus = (status) => {
     if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChipMini}></Chip>;
     if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChip}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChipMini}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChipMini}></Chip>;
   };
   const handleCheckIn = () => {
     const body = {
@@ -208,7 +208,7 @@ const AppointmentDetails = () => {
                 </Box>
                 {!isCheckIn ? (
                   <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
                     {locales[language].CHECK_IN}
                   </Typography>
                 ) : (
@@ -252,19 +252,20 @@ const AppointmentDetails = () => {
             selectedEvent={selectedEvent}
           />
         </Grid>
-        <Grid item lg={12} md={12} sx={DialogStyles().appointmentFooter}>
-          <Button
-            type="submit"
-            onClick={() => setAppointmentCancel(true)}
-            sx={DialogStyles().appointmentCancelOutlinedBtn}
-          >
-            {locales[language].CANCEL_APPOINTMENT}
-          </Button>
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={stepperStyle().proceedButtonsAppointment}>
-            {locales[language].RESCHEDULE}
-          </Button>
-        </Grid>
       </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "end"
+        }}
+      >
+        <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtnBorder}>
+          {locales[language].CANCEL_APPOINTMENT}
+        </Button>
+        <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+          {locales[language].RESCHEDULE}
+        </Button>
+      </Box>
     </>
   ) : (
     <Backdrop open={isLoading} />
