@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { getDateTime, getYearMonthDateFormat } from "@utils/date";
 import { renderSlot } from "@utils/appointment";
-import { daysCheckBoxes } from "@utils/recurringAppointment";
+import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { DATE_CONFIG, constants } from "@config/app-config";
 
@@ -12,30 +12,6 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
-  const renderRecurringText = (selections, recurringType, recurringFrequency) => {
-    switch (recurringType) {
-      case constants.DAY:
-        return <>{selections.day > 1 ? `${selections.day} ${locales[language].DAYS}` : locales[language].DAY}</>;
-      case constants.MONTH:
-        return <>{recurringFrequency > 1 ? `${recurringFrequency} ${locales[language].MONTHS} ` : ""}</>;
-      case constants.WEEK:
-        const selectedDays = daysCheckBoxes.filter((dayCheckBox) => selections.week.includes(dayCheckBox.id));
-
-        let dayString = "";
-        if (selectedDays.length === 7) {
-          dayString = locales[language].EVERYDAY;
-        } else {
-          dayString = selectedDays.map((dayCheckBox, idx) => (idx > 0 ? ", " : "") + dayCheckBox.name).join("");
-        }
-        return (
-          <>
-            {recurringFrequency > 1 ? `${recurringFrequency} ${locales[language].WEEKSON}` : ""}
-            {dayString}
-          </>
-        );
-    }
-  };
 
   return (
     <>
@@ -79,7 +55,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                         renderRecurringText(
                           selections,
                           item?.recurring?.recurring_type,
-                          item?.recurring?.recurring_frequency
+                          item?.recurring?.recurring_frequency,
+                          language
                         )}
                     </Typography>
                   </>
