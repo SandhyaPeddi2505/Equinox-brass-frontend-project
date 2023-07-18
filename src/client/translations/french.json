@@ -437,5 +437,6 @@
   "RESCHEDULE": "Rééchelonner",
   "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous",
   "SELECT_NEW_PRACTITIONER": "Sélectionnez un nouveau praticien",
-  "SELECT_NEW_DATE_TIME": "Sélectionnez une nouvelle date et heure"
+  "SELECT_NEW_DATE_TIME": "Sélectionnez une nouvelle date et heure",
+  "TIME_ERROR": "Le temps minimum doit être de 30 min"
 }
