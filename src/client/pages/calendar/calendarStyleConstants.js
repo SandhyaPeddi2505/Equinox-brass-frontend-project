@@ -130,7 +130,7 @@ const CalendarStyles = () => {
     ".MuiOutlinedInput-root": {
       padding: "4px 0px !important"
     },
-    width: "46px"
+    width: "45px"
   };
   const popOverMemberText = {
     color: "gray",
