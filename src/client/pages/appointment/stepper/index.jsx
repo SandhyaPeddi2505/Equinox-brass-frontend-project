@@ -118,13 +118,13 @@ function Stepper({
           </Grid>
           <Grid item md={9}>
             <Box sx={stepperStyle().stepperStepsColumn}>
-              {/* {isFunction && (
+              {isFunction && (
                 <Box sx={stepperStyle().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />
                   </IconButton>
                 </Box>
-              )} */}
+              )}
               {renderSelectedStepComponent(currentStep)}
               <Box sx={stepperStyle().stepperButtonsRightAppointment}>
                 {showBackButton && !hideBackButton && (

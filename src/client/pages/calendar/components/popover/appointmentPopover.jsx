@@ -189,7 +189,6 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
         sx={{
           padding: "18px",
           maxWidth: "428px",
-          // backgroundColor: "red",
           backgroundImage: `url(${popoverBgImage})`,
           backgroundRepeat: "no-repeat",
           backgroundSize: "400px"
