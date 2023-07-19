@@ -20,7 +20,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
+              {service?.addOn?.length && service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
             </Typography>
           </Box>
         </Grid>
@@ -40,7 +40,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
+              {`${service?.addOn?.length && service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
             </Typography>
           </Box>
         </Grid>
