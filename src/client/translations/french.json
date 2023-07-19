@@ -349,7 +349,7 @@
   "NOCOUSTOMER": "Aucun client correspondant trouvé",
   "SORT_BY": "Trier par",
   "ACTIVE": "Actifs",
-  "MASTER_SERVICE": "Service principal",
+  "MASTER_SERVICE": "Service principal groupe",
   "ADD_SUB_SERVICE": "Ajouter un nouveau sous-service",
   "SHOW_IN_MEMBER_APP": "Afficher dans l'application membre",
   "CREATE_APPOINTMENT": "Créer un rendez-vous",
@@ -435,5 +435,9 @@
   "CLEAR_FILTER": "Effacer les filtres",
   "SLOTS": "Le créneau horaire est disponible",
   "RESCHEDULE": "Rééchelonner",
-  "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous"
+  "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous",
+  "SELECT_NEW_PRACTITIONER": "Sélectionnez un nouveau praticien",
+  "SELECT_NEW_DATE_TIME": "Sélectionnez une nouvelle date et heure",
+  "TIME_ERROR": "Le temps minimum doit être de 30 min",
+  "TO": "À"
 }

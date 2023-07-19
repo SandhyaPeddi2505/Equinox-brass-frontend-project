@@ -25,8 +25,10 @@ import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import { emitter } from "@utils/emitter";
+import stepperStyle from "@components/CommonStyleConstants";
 
-const AppointmentDetails = (props) => {
+const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -57,8 +59,8 @@ const AppointmentDetails = (props) => {
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
-          setLoading(false);
         }
+        setLoading(false);
       })
       .catch((err) => {
         setLoading(false);
@@ -98,10 +100,10 @@ const AppointmentDetails = (props) => {
 
   const renderMemberStatus = (status) => {
     if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChipMini}></Chip>;
     if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChip}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChipMini}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChipMini}></Chip>;
   };
   const handleCheckIn = () => {
     const body = {
@@ -134,14 +136,23 @@ const AppointmentDetails = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-
   const handleBackButton = () => {
     navigate("/appointment");
   };
+
+  // RESETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({});
+  }, []);
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+          isRescheduling={true}
+        />
       )}
       {isOpenAppointmentDialog && (
         <UpdateAppointmentDialog
@@ -197,7 +208,7 @@ const AppointmentDetails = (props) => {
                 </Box>
                 {!isCheckIn ? (
                   <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
                     {locales[language].CHECK_IN}
                   </Typography>
                 ) : (
@@ -241,15 +252,20 @@ const AppointmentDetails = (props) => {
             selectedEvent={selectedEvent}
           />
         </Grid>
-        <Grid item lg={12} md={12}>
-          <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtn}>
-            {locales[language].CANCEL_APPOINTMENT}
-          </Button>
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
-            {locales[language].RESCHEDULE}
-          </Button>
-        </Grid>
       </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "end"
+        }}
+      >
+        <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtnBorder}>
+          {locales[language].CANCEL_APPOINTMENT}
+        </Button>
+        <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+          {locales[language].RESCHEDULE}
+        </Button>
+      </Box>
     </>
   ) : (
     <Backdrop open={isLoading} />

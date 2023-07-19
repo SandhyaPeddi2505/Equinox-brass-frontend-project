@@ -366,7 +366,7 @@
   "TIME_SLOTS": "Time Slots",
   "SORT_BY": "Sort By",
   "ACTIVE": "Active",
-  "MASTER_SERVICE": "Master Service",
+  "MASTER_SERVICE": "Master Service Group",
   "ADD_SUB_SERVICE": "Add New Sub Service",
   "SHOW_IN_MEMBER_APP": "Show in Member App",
   "NOTE_TYPE": "Note Type",
@@ -459,5 +459,9 @@
   "ADD_FILTERS": "Add Filters",
   "CLEAR_FILTER": "Clear Filters",
   "SLOTS": "The time slot is available",
-  "UPDATE_APPOINTMENT": "Update Appointment"
+  "UPDATE_APPOINTMENT": "Update Appointment",
+  "SELECT_NEW_PRACTITIONER": "Select New Practitioner",
+  "SELECT_NEW_DATE_TIME": "Select New Date & Time",
+  "TIME_ERROR": "Minimum time sholud be 30 min",
+  "TO": "to"
 }

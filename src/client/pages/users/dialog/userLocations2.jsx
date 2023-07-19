@@ -619,7 +619,7 @@ const userLocations2 = (props) => {
                 )}
               </>
             )}
-            {formChipsState && (
+            {(formChipsState  || showSave )&&(
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}
