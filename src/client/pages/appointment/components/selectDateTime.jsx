@@ -26,7 +26,8 @@ const SelectDateTime = ({
   selectedDate,
   setSelectedDate,
   servicesWithPractitioners,
-  setServicesWithPractitioners
+  setServicesWithPractitioners,
+  locationId
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -98,6 +99,7 @@ const SelectDateTime = ({
               apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
+              apiPayload.locationId = locationId;
               setAvailabilitiesPayload(apiPayload);
             }
           });
@@ -189,7 +191,7 @@ const SelectDateTime = ({
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}          
+                  allTabsPayload={allTabsPayload}
                 />
               )}
             </div>

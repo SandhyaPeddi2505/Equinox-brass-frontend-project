@@ -160,17 +160,13 @@ const UpdateAppointmentDialog = ({
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
       getAllValidServices(allTabsPayload, serviceAddOns, services);
-      let taxByAllServices = 0;
-      services.forEach((element) => {
-        taxByAllServices += Number(element.taxdetails?.tax);
-      });
+
       delete appointmentDetails.customer;
 
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         services,
-        taxByAllServices,
         appointmentDate: selectedDate,
         appointmentDetails
       });
