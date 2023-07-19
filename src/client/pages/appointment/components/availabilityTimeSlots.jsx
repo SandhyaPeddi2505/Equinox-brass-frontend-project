@@ -65,7 +65,6 @@ function AvailabilityTimeSlots({
   }, [filteredMultiRecurringPayload]);
 
   useEffect(()=>{
-    console.log('dataDisplay',dataDisplay);
     if(dataDisplay){
       setTimeslotClicked(true);
     }
@@ -294,6 +293,7 @@ function AvailabilityTimeSlots({
           selectedDate={selectedDate}
           selectedStates={selectedStates}
           selecteSerId={selectedCriteria?.serviceId}
+          selectedSlots={selectedSlots}
         />
       ) : isRecurring && timeslotClicked && (<RecurringAppointment
         filteredMultiRecurringPayload={filteredMultiRecurringPayload}
@@ -302,6 +302,7 @@ function AvailabilityTimeSlots({
         selectedDate={selectedDate}
         selectedStates={selectedStates}
         selecteSerId={selectedCriteria?.serviceId}
+        selectedSlots={selectedSlots}
       />)}
 
     </>

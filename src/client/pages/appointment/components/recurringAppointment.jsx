@@ -34,7 +34,9 @@ import {
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes } from "@utils/recurringAppointment";
 
-const RecurringAppointment = ({selecteSerId, filteredMultiRecurringPayload, selectedSlotDate, timesSlot, selectedDate, selectedStates }) => {
+const RecurringAppointment = ({selectedSlots,selecteSerId, filteredMultiRecurringPayload, selectedSlotDate, timesSlot, selectedDate, selectedStates }) => {
+
+    const dataDisplay= selectedSlots.filter((e) => e.serviceId === selecteSerId);
     const globalReducer = useSelector((state) => state.globalReducer);
     const { language } = globalReducer;
     const [repeatInterval, setRepeatInterval] = useState(constants.WEEK);
@@ -253,8 +255,8 @@ const RecurringAppointment = ({selecteSerId, filteredMultiRecurringPayload, sele
             employeeId: timesSlot?.employeeId,
             locationId: selectedStates.location.id,
             timeSlot: {
-                start: timesSlot?.startTime,
-                end: timesSlot?.endTime,
+                start: timesSlot?.length? timesSlot?.startTime: dataDisplay[0]?.timeData.start,
+                end:  timesSlot?.length? timesSlot?.endTime: dataDisplay[0]?.timeData.end,
             },
             recurring: {
                 start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
