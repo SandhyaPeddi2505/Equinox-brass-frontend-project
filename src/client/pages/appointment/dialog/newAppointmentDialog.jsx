@@ -104,11 +104,6 @@ const NewAppointmentDialog = ({
   useEffect(() => {
     clearErrors();
   }, [currentStep]);
-  useEffect(() => {
-    if (currentStep == 4) {
-      dispatch(resetMultiRecurringPayload());
-    }
-  }, [currentStep]);
 
   useEffect(() => {
     setIsShowAddAppointmentLine(Boolean(customerId));
@@ -317,7 +312,7 @@ const NewAppointmentDialog = ({
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
         return (
-          !recurringCheckState?.state &&
+          !recurringCheckState?.data &&
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );

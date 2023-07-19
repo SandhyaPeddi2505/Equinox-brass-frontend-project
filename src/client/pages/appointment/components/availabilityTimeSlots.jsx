@@ -39,18 +39,37 @@ function AvailabilityTimeSlots({
   const [selectedSlotDate, setSelectedSlotDate] = useState();
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
+  const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const [isSlotSelected, setIsSlotSelected] = useState(false);
+  const [slotClicked, setslotClicked] = useState([]);
+  const dataDisplay= selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
 
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
-    dispatch(setEventRecurringState({ state: event.target.checked, data: event.target.checked }));
+    dispatch(setEventRecurringState({ state: true, data: event.target.checked }));
     if (!event.target.checked) {
-      dispatch(resetMultiRecurringPayload());
+      dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
   };
 
+  const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(item => item.serviceId === selectedCriteria.serviceId);
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
+
+  useEffect(() => {
+    if (filteredMultiRecurringPayload?.length) {
+      setIsRecurring(true)
+      setTimeslotClicked(true)
+    }
+  }, [filteredMultiRecurringPayload]);
+
+  useEffect(()=>{
+    if(dataDisplay){
+      setTimeslotClicked(true);
+    }
+    },[dataDisplay])
+
   useEffect(() => {
     const allSelectedSlots = [];
     const allUnSelectedSlots = [];
@@ -182,14 +201,14 @@ function AvailabilityTimeSlots({
         slotData?.end === timeSlot.endTime &&
         slotData?.employeeId === timeSlot.employeeId;
       return (
-        <Grid item lg={4} key={timeSlot.startTime}>
-          <Button
-            sx={isSlotSelected ? AppointmentStyles().activeSlotButton : CommonStyleConstants().borderBlueButtonsSmall}
-            onClick={() => handleSlotSelection(timeSlot)}
-          >
-            {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
-          </Button>
-        </Grid>
+          <Grid item lg={4} key={timeSlot.startTime}>
+            <Button
+              sx={isSlotSelected ? AppointmentStyles().activeSlotButton : CommonStyleConstants().borderBlueButtonsSmall}
+              onClick={() => handleSlotSelection(timeSlot)}
+            >
+              {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
+            </Button>
+          </Grid>
       );
     }
   };
@@ -214,12 +233,12 @@ function AvailabilityTimeSlots({
                 </Typography>
                 {uniqueSlotsData.selectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeslot, key) => {
-                      return (
-                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
-                          {renderTimeSlotButtons(timeslot)}
-                        </Grid>
-                      );
-                    })
+                    return (
+                      <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
+                        {renderTimeSlotButtons(timeslot)}
+                      </Grid>
+                    );
+                  })
                   : getNoSlotsMessage()}
               </>
             );
@@ -244,12 +263,12 @@ function AvailabilityTimeSlots({
                 </Typography>
                 {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeslot, key) => {
-                      return (
-                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
-                          {renderTimeSlotButtons(timeslot)}
-                        </Grid>
-                      );
-                    })
+                    return (
+                      <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
+                        {renderTimeSlotButtons(timeslot)}
+                      </Grid>
+                    );
+                  })
                   : ""}
               </>
             );
@@ -266,14 +285,26 @@ function AvailabilityTimeSlots({
           />
         </FormGroup>
       )}
-      {isRecurring && timeslotClicked && (
+      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
         <RecurringAppointment
-          selectedStates={selectedStates}
-          selectedDate={selectedDate}
-          timesSlot={timesSlot}
+          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
           selectedSlotDate={selectedSlotDate}
+          timesSlot={timesSlot}
+          selectedDate={selectedDate}
+          selectedStates={selectedStates}
+          selecteSerId={selectedCriteria?.serviceId}
+          selectedSlots={selectedSlots}
         />
-      )}
+      ) : isRecurring && timeslotClicked && (<RecurringAppointment
+        filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+        selectedSlotDate={selectedSlotDate}
+        timesSlot={timesSlot}
+        selectedDate={selectedDate}
+        selectedStates={selectedStates}
+        selecteSerId={selectedCriteria?.serviceId}
+        selectedSlots={selectedSlots}
+      />)}
+
     </>
   );
 }
