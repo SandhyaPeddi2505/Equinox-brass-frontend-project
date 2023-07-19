@@ -314,6 +314,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                     const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
                     return (
                       <MenuItem
+                        disableRipple
                         key={option.id}
                         onClick={() => {
                           headerBtnAttr.menuItemClick(option);
