@@ -304,6 +304,7 @@ const RecurringAppointment = ({
 
   const handleCheckAvailability = () => {
     dispatch(popMultiRecurringPayload(selecteSerId));
+    const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId,
       employeeId: timesSlot?.employeeId,
@@ -324,7 +325,7 @@ const RecurringAppointment = ({
       payload.recurring.recurring_type_selections.day = customInterval;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.WEEK) {
-      payload.recurring.recurring_type_selections.week = selectedWeekDays || [1];
+      payload.recurring.recurring_type_selections.week = selectedWeekDays || checkedDays;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.MONTH) {
       if (radioValue === constants.ONDAY) {
