@@ -232,6 +232,7 @@ const AppointmentStyles = () => {
   };
   const addMoreLinkText = {
     color: "#8C71DF  !important",
+    textTransform: "capitalize",
     fontSize: "12px",
     fontWeight: "500",
     textDecoration: "underline",
@@ -278,7 +279,8 @@ const AppointmentStyles = () => {
     textAlign: "center"
   };
   const addNewGiftCard = {
-    border: "1px solid",
+    border: "1px solid rgba(235, 235, 237, 1)",
+    borderRadius: "4px",
     padding: 1,
     marginTop: "24px",
     marginBottom: "24px",
