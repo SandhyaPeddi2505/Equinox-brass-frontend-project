@@ -26,8 +26,7 @@ const SelectDateTime = ({
   selectedDate,
   setSelectedDate,
   servicesWithPractitioners,
-  setServicesWithPractitioners,
-  locationId
+  setServicesWithPractitioners
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -36,7 +35,7 @@ const SelectDateTime = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-
+  const locationId = selectedStates?.location?.id;
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -77,7 +76,7 @@ const SelectDateTime = ({
   }, [servicesWithPractitioners]);
 
   useEffect(() => {
-    if (Object.keys(selectedCriteria)?.length) {
+    if (locationId && Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
         unselectedIds: null,
@@ -106,7 +105,7 @@ const SelectDateTime = ({
         }
       });
     }
-  }, [selectedCriteria]);
+  }, [locationId, selectedCriteria]);
 
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);

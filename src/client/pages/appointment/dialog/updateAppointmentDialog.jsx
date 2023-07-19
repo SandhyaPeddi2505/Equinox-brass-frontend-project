@@ -77,20 +77,6 @@ const UpdateAppointmentDialog = ({
     clearErrors
   } = useForm({
     defaultValues: {
-      name: "",
-      serviceGroupId: "",
-      description: "",
-      serviceType: "regular",
-      basePrice: null,
-      serviceCode: "",
-      isPricingByLocation: null,
-      duration: null,
-      preparationTime: null,
-      cleanUpTime: null,
-      instructions: "",
-      locationDefault: null,
-      addOns: null,
-      complementaryServices: null,
       customerName: ""
     }
   });
