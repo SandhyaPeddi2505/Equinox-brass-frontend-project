@@ -243,6 +243,7 @@ const AppointmentStyles = () => {
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
     paddingTop: "12px",
+    paddingBottom: "12px",
     paddingLeft: "12px",
     paddingRight: "12px"
   };
@@ -629,7 +630,7 @@ const AppointmentStyles = () => {
     marginRight: "auto"
   };
 
-  const datepickerStyle= {
+  const datepickerStyle = {
     width: "220",
     marginRight: "12px",
     svg: { color: "#8C71DF" }
@@ -653,7 +654,8 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
-    marginTop: "15px"};
+    marginTop: "15px"
+  };
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
     fontWeight: "600",

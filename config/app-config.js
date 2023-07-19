@@ -459,8 +459,8 @@ module.exports = {
     { id: "NA", name: "Non Binary" }
   ],
   RECURRING_TYPES: {
-    Month: "monthly",
-    Week: "weekly",
-    Day: "day"
+    MONTH: "Month",
+    WEEK: "Week",
+    DAY: "Day"
   }
 };

@@ -173,47 +173,53 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>
                 {locales[language].RECURRING_EVENT_DETAILS}
               </Typography>
-              {recurringDetails?.length ? (
-                <Box sx={{ marginBottom: "28px" }}>
-                  {recurringDetails.map((item) => {
+              {recurringDetails?.length
+                ? recurringDetails.map((item) => {
                     const selections = item?.recurring?.recurring_type_selections;
                     return (
                       <>
-                        <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {locales[language].RECURRING_EVENT} -{" "}
-                          {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
-                        </Typography>
-                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                          <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {locales[language].DURATION}
+                        <Box sx={{ marginTop: "20px" }}>
+                          <Typography sx={AppointmentStyles().summarySubTitle}>
+                            {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
                           </Typography>
-                          <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} to{" "}
-                            {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                          </Typography>
-                        </Box>
-                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                          <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {locales[language].OCCURS_EVERY}
-                          </Typography>
-                          <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {selections &&
-                              Object.keys(selections)?.length &&
-                              renderRecurringText(
-                                selections,
-                                item?.recurring?.recurring_type,
-                                item?.recurring?.recurring_frequency,
-                                language
-                              )}
-                          </Typography>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {locales[language].DURATION}
+                            </Typography>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                              {locales[language].TO}{" "}
+                              {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            </Typography>
+                          </Box>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Grid container>
+                              <Grid item lg={4}>
+                                <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                  {locales[language].OCCURS_EVERY}
+                                </Typography>
+                              </Grid>
+                              <Grid item lg={8}>
+                                <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                  <span style={{ display: "flex", textAlign: "right" }}>
+                                    {selections &&
+                                      Object.keys(selections)?.length &&
+                                      renderRecurringText(
+                                        selections,
+                                        item?.recurring?.recurring_type,
+                                        item?.recurring?.recurring_frequency,
+                                        language
+                                      )}
+                                  </span>
+                                </Typography>
+                              </Grid>
+                            </Grid>
+                          </Box>
                         </Box>
                       </>
                     );
-                  })}
-                </Box>
-              ) : (
-                ""
-              )}
+                  })
+                : ""}
             </Box>
           </Collapse>
         </Box>

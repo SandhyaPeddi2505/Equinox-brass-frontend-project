@@ -462,5 +462,6 @@
   "UPDATE_APPOINTMENT": "Update Appointment",
   "SELECT_NEW_PRACTITIONER": "Select New Practitioner",
   "SELECT_NEW_DATE_TIME": "Select New Date & Time",
-  "TIME_ERROR": "Minimum time sholud be 30 min"
+  "TIME_ERROR": "Minimum time sholud be 30 min",
+  "TO": "to"
 }
