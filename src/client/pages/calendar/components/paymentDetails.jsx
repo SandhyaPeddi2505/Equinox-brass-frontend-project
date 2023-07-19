@@ -52,17 +52,31 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [gratuityPercentages, setGratuityPercentages] = useState([15, 18, 20]);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
   const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.percentage);
-  const [gratuity, setGratuity] = useState(15);
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
-  const [customGratuityType, setCustomGratuityType] = useState("");
+  const [customGratuityType, setCustomGratuityType] = useState("$");
   const [isEdit, setIsEdit] = useState(false);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const getAddOnsRate = () => {
+    if (serviceDetails?.addOn) {
+      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
+    } else {
+      return 0;
+    }
+  };
 
+  const calculateSubTotal = () => {
+    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
+    const subTotal =
+      parseInt(serviceDetails?.rate ? serviceDetails.rate : 0) + getAddOnsRate() + parseInt(extraDiscount);
+     return subTotal;
+  };
+  const subTotal = calculateSubTotal();
+  const [gratuity, setGratuity] = useState(gratuityAmount ? getPercentage(gratuityAmount, subTotal) : 15);
   const isAdminTrue = (defaulLocation) => {
     if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
       return true;
@@ -73,14 +87,13 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
       if (GRATUITY.CASH === gratuity) {
         setGratuityAmount(0);
       } else {
-        setGratuityAmount(getPriceFormat(calculateSubTotal() * (Number(gratuity) / 100)));
+        setGratuityAmount(getPriceFormat(subTotal * (Number(gratuity) / 100)));
       }
-      setCustomGratuityType("");
       setCustomGratuityValue("");
     } else if (gratuity === GRATUITY.CUSTOM) {
       setGratuityAmount(0);
       if (customGratuityValue && customGratuityType === GRATUITY.CUSTOM_PERCENTAGE) {
-        setGratuityAmount(getPriceFormat(calculateSubTotal() * (Number(customGratuityValue) / 100)));
+        setGratuityAmount(getPriceFormat(subTotal * (Number(customGratuityValue) / 100)));
       } else if (customGratuityValue) {
         setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
       }
@@ -133,20 +146,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const onChageInvoice = (event) => {
     setInvoiceId(event.target.value);
   };
-  const getAddOnsRate = () => {
-    if (serviceDetails?.addOn) {
-      return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
-    } else {
-      return 0;
-    }
-  };
-
-  const calculateSubTotal = () => {
-    const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
-    const subTotal =
-      parseInt(serviceDetails?.rate ? serviceDetails.rate : 0) + getAddOnsRate() + parseInt(extraDiscount);
-     return subTotal;
-  };
+ 
 
   const getUserName = () => {
     return getCachedUser().username;
@@ -154,7 +154,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
   const calculateGrandTotal = () => {
     return (
-      calculateSubTotal() +
+      subTotal +
       (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
       parseFloat(gratuityAmount)
     );
@@ -214,8 +214,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     const inputValue = event.target.value;
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
-    if (isValidInput) {
-        setCustomGratuityValue(inputValue);
+    if (isValidInput && inputValue) {
+      setCustomGratuityValue(inputValue);
     }
   };
   return !isLoading ? (
@@ -413,7 +413,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>{`$${calculateSubTotal()}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`$${subTotal}`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
@@ -425,20 +425,23 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().gratuityText}>{locales[language].GRATUITY}</Typography>
-              {!isMarkAsPaid && (
+              {!isMarkAsPaid && subTotal > 0 && (
                 <img src={EditIconBlue} onClick={() => handleGratuityEdit()} style={CalendarStyles().editIcon} />
               )}
-              {!isMarkAsPaid && (
+              {!isMarkAsPaid && subTotal > 0 && (
                 <img src={DeleteAction} onClick={() => handleGratuityDelete()} style={CalendarStyles().editIcon} />
               )}
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>
-                {/* {`(${servicePaymentDetails?.gratuity?.percentage ? servicePaymentDetails?.gratuity?.percentage : 0}%)
-                 $${servicePaymentDetails?.gratuity?.value ? servicePaymentDetails?.gratuity?.value : 0}`} */}
-                {`(${getPercentage(gratuityAmount, calculateSubTotal())}%)`}
-                {`${gratuityAmount || 0}`}
-              </Typography>
+              {gratuity && (
+                <Typography sx={CalendarStyles().paymentValue}>
+                  {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity)
+                    ? customGratuityType === GRATUITY.CUSTOM_DOLLAR
+                      ? " "
+                      : `(${customGratuityValue}%)`
+                    : `(${getPercentage(gratuityAmount, subTotal)}%)`} ${gratuityAmount}
+                </Typography>
+              )}
             </Grid>
             <Collapse in={isEdit} timeout="auto" unmountOnExit>
               <Grid item lg={12} md={12}>
