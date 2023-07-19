@@ -186,6 +186,7 @@ const ServiceProfile = ({
               onChange={(e) => {
                 setSelectedPricingByLoc(e.target.value);
               }}
+              disabled={selectedServiceData?.isServiceGroup}
               MenuProps={CommonStyleConstants().selectDropDownBG}
             >
               {priceByLocData?.map((item, idx) => {
@@ -221,6 +222,7 @@ const ServiceProfile = ({
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
               MenuProps={CommonStyleConstants().selectDropDownBG}
+              disabled={selectedServiceData?.isServiceGroup}
             >
               {serviceTypeData?.map((item, idx) => {
                 return (
@@ -286,6 +288,7 @@ const ServiceProfile = ({
                     <FormControl sx={{ width: "100%" }}>
                       <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP_NAME}</InputLabel>
                       <Select
+                        disabled={selectedServiceData?.isServiceGroup}
                         labelId="serviceGroupId-helper-label"
                         value={groupId}
                         label={locales[language].SERVICE_GROUP_NAME}
@@ -321,6 +324,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -334,6 +338,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -350,6 +355,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -363,6 +369,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -376,6 +383,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -388,6 +396,7 @@ const ServiceProfile = ({
                   label="Instructions"
                   variant="outlined"
                   fullWidth
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
