@@ -1,14 +1,30 @@
 const AppointmentStyles = () => {
   const dialogBoxMaxWidth = "xl";
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
-  const dialogBoxPaperPropsAppointment = { sx: { minHeight: "92vh" } };
+  const dialogBoxPaperPropsAppointment = {
+    sx: {
+      minHeight: "92vh",
+      overflowY: "scroll",
+      msOverflowStyle: "move",
+      "&::-webkit-scrollbar": {
+        display: "none"
+      },
+      scrollbarWidth: "none"
+    }
+  };
   const preferenceDialogTitle = {
     fontWeight: "600",
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
   const dropdownItem = {
-    style: { backgroundColor: "#fff", paddingTop: "12PX" }
+    style: {
+      backgroundColor: "#fff",
+      paddingTop: "12px",
+      "&:hover": {
+        backgroundColor: "transparent"
+      }
+    }
   };
   const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
@@ -470,18 +486,20 @@ const AppointmentStyles = () => {
     "&:hover": { cursor: "pointer" }
   };
   const serviceNoteText = {
-    display: "flex",
-    alignItems: "flexStart",
     fontSize: "12px",
     fontStyle: "italic",
     color: "#84858F",
     fontFamily: "Poppins",
-    fontWeight: "400"
+    fontWeight: "400",
+    marginTop: "16px",
+    bottom: "99px",
+    width: "40%",
+    position: "fixed"
   };
   const serviceNoteToolTip = {
     width: "16px",
     marginRight: "5px",
-    height: "16px"
+    height: "12px"
   };
   const serviceToolTipIcon = {
     marginLeft: "5px",

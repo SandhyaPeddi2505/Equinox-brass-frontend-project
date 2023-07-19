@@ -156,6 +156,7 @@ function BookingSummaryRightPanel({
             <Box sx={{ display: "flex", gap: "12px" }}>
               <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
               <IconButton
+                sx={{ paddingTop: "0" }}
                 aria-label="expand row"
                 size="small"
                 onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
@@ -267,7 +268,12 @@ function BookingSummaryRightPanel({
                   ${gratuityAmount}
                 </Typography>
 
-                <IconButton aria-label="expand row" size="small" onClick={() => setIsOpenGratuity(!isOpenGratuity)}>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsOpenGratuity(!isOpenGratuity)}
+                >
                   {isOpenGratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
                 </IconButton>
               </Box>

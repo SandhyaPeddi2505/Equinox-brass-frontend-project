@@ -94,7 +94,7 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItem}>
+                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
                   {option?.name}
                 </li>
               )}
