@@ -101,7 +101,11 @@ function NewAppointmentButton({
   return (
     <>
       {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+        />
       )}
       {isAppointmentOpen && (
         <NewAppointmentDialog

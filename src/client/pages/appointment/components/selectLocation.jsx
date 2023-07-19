@@ -72,11 +72,11 @@ const SelectLocation = ({
             <Autocomplete
               {...field}
               id="disabled-options-demo"
-              freeSolo
               clearIcon={""}
+              noOptionsText={locales[language].NO_LOCATION}
               disabled={isDisableFormValues}
-              options={allLocation}
-              getOptionLabel={(option) => option.name}
+              options={allLocation || []}
+              getOptionLabel={(option) => option?.name}
               ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}
               value={preferredLocationName}
@@ -92,8 +92,8 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option.id} style={CommonStyleConstants().selectListItem}>
-                  {option.name}
+                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItem}>
+                  {option?.name}
                 </li>
               )}
               renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}

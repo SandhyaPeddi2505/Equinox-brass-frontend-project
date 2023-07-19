@@ -44,6 +44,7 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
   const [selectedStartDate, setStartDate] = useState("");
   const [selectedEndDate, setEndDate] = useState("");
+  const [timeLimitError, setTimeLimitError] = useState(false);
   const {
     handleSubmit,
     control,
@@ -61,12 +62,16 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
   });
 
   useEffect(() => {
+    setTimeLimitError(false);
     calculateHours();
   }, [isStartTimeSet, isEndTimeSet]);
 
   const calculateHours = () => {
     const { hours, minutes, duration } = getDurationBetweenTime(isStartTimeSet, isEndTimeSet);
-    if (duration < 0) {
+
+    if (duration === 0) {
+      setTimeLimitError(true);
+    } else if (duration < 0) {
       setEndTimeLower(true);
     } else {
       setEndTimeLower(false);
@@ -235,9 +240,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
                             label={locales[language].END_TIME}
                             variant="outlined"
                             onChange={onChange}
-                            error={!!errors.startTime || isEndLower}
+                            error={!!errors.startTime || isEndLower || timeLimitError}
                             helperText={
-                              errors.startTime
+                              timeLimitError
+                                ? locales[language].TIME_ERROR
+                                : errors.startTime
                                 ? errors.startTime.message
                                 : isEndLower
                                 ? locales[language].END_TIME_GREATER_START_TIME

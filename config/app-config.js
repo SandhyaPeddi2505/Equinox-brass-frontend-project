@@ -426,8 +426,17 @@ module.exports = {
     CASH: "CASH",
     CUSTOM: "CUSTOM",
     CUSTOM_DOLLAR: "$",
-    CUSTOM_PERCENTAGE: "%"
+    CUSTOM_PERCENTAGE: "%",
+    PERCENT: "percent",
+    DOLLAR: "dollar"
   },
+  CUSTOM_GRATUITY: [
+    {
+      key: "$",
+      value: "dollar"
+    },
+    { key: "%", value: "percent" }
+  ],
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
