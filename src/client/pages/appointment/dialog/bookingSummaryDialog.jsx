@@ -103,7 +103,6 @@ const BookingSummaryDialog = ({
               multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
             const recurringData = serviceRecurring?.recurring;
             const recurringTypeSelections = recurringData?.recurring_type_selections;
-
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
               id: serviceId,
@@ -124,18 +123,16 @@ const BookingSummaryDialog = ({
                           start: getYearMonthDateFormat(recurringData.start),
                           end: getYearMonthDateFormat(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
-                          recurring_type: RECURRING_TYPES[recurringData.recurring_type],
+                          recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
                             day:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Day
-                                ? recurringTypeSelections?.day
-                                : 0,
+                              recurringData.recurring_type === RECURRING_TYPES.DAY ? recurringTypeSelections?.day : 0,
                             week:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Week
+                              recurringData.recurring_type === RECURRING_TYPES.WEEK
                                 ? recurringTypeSelections?.week
                                 : null,
                             month:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Month
+                              recurringData.recurring_type === RECURRING_TYPES.MONTH
                                 ? recurringTypeSelections?.month
                                 : null
                           }

@@ -9,7 +9,7 @@ function PaymentDetails({ grandTotal }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   return (
-    <Paper sx={AppointmentStyles().paymentCardPaper}>
+    <Paper disableElevation sx={AppointmentStyles().paymentCardPaper}>
       <Box sx={{ marginLeft: "30px", marginRight: "30px", marginTop: "30px" }}>
         <Typography sx={AppointmentStyles().paymentCardDescription}>
           {" "}

@@ -6,7 +6,7 @@ import { getDateTime, getYearMonthDateFormat } from "@utils/date";
 import { renderSlot } from "@utils/appointment";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
-import { DATE_CONFIG, constants } from "@config/app-config";
+import { DATE_CONFIG } from "@config/app-config";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
@@ -42,14 +42,16 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
               {recurringDetails.map((item) => {
                 const selections = item?.recurring?.recurring_type_selections;
                 return (
-                  <>
+                  <Box sx={{ marginTop: "10px" }} key={item.serviceId}>
                     <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""} -{" "}
-                      {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} -{" "}
-                      {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                      {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}{" "}
+                    </Typography>{" "}
+                    <Typography sx={AppointmentStyles().summaryDataLabel}>
+                      {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                      {locales[language].TO} {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
                     </Typography>
                     <Typography sx={AppointmentStyles().summarySubTitle}>
-                      {locales[language].OCCURS} {locales[language].EVERY}
+                      {locales[language].OCCURS} {locales[language].EVERY}{" "}
                       {selections &&
                         Object.keys(selections)?.length &&
                         renderRecurringText(
@@ -59,7 +61,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                           language
                         )}
                     </Typography>
-                  </>
+                  </Box>
                 );
               })}
             </Box>

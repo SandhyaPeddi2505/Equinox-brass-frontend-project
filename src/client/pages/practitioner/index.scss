@@ -7,6 +7,7 @@
   border-top: none;
   border-bottom: none;
 }
+
 .MuiDataGrid-columnHeaderTitle {
 color: #44455D;
 font-size: 13px;
@@ -14,10 +15,25 @@ font-style: normal;
 font-weight: 600;
 text-transform: capitalize;
 }
-.MuiDataGrid-cellContent {
+.MuiDataGrid-cell {
 color:  #737485;
 font-size: 13px;
 font-style: normal;
 font-weight: 500;
 line-height: normal;
+cursor: pointer;
+}
+.MuiDataGrid-cell {
+  &:focus {
+    outline: none !important;
+  }
+}
+.MuiTablePagination-root {
+  color:  #737485;
+font-size: 13px;
+font-style: normal;
+font-weight: 500;
+}
+.MuiDataGrid-footerContainer {
+  border-top: none;
 }
