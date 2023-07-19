@@ -78,6 +78,14 @@ const AppointmentStyles = () => {
 
     "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "500" }
   };
+  const disabledCheckBoxStyle = {
+    color: "#E4E4E4",
+    "&.Mui-checked": {
+      color: "#ccc"
+    },
+
+    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "500" }
+  };
   const yourSelection = {
     marginBottom: "12px",
     marginLeft: "12px",
@@ -789,6 +797,7 @@ const AppointmentStyles = () => {
     leftSpace,
     customGratuityDropdown,
     datepickerStyle,
+    disabledCheckBoxStyle,
     leftSpace,
     repeatTypography,
     recurringTimeText,

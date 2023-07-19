@@ -46,23 +46,25 @@ function ServicesTreeView({
         onClick={() => handleExpandClick(nodes.id)}
         label={
           <>
-            {!nodes.isServiceGroup && (
-              <Checkbox
-                disabled={isDisableFormValues}
-                sx={AppointmentStyles().checkBoxStyle}
-                checked={
-                  serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false
-                }
-                tabIndex={-1}
-                disableRipple
-                onClick={(event) => {
-                  handleServiceGroup(event, {
-                    ...nodes,
-                    serviceGroupName
-                  });
-                }}
-              />
-            )}
+            <Checkbox
+              disabled={nodes.isServiceGroup ? true : isDisableFormValues}
+              sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
+              checked={
+                nodes.isServiceGroup
+                  ? true
+                  : serviceSelection?.length
+                  ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id)
+                  : false
+              }
+              tabIndex={-1}
+              disableRipple
+              onClick={(event) => {
+                handleServiceGroup(event, {
+                  ...nodes,
+                  serviceGroupName
+                });
+              }}
+            />
             {nodes.name}{" "}
             {nodes.isAvailableInServicePackage && (
               <CustomTooltip
