@@ -232,6 +232,7 @@ const AppointmentStyles = () => {
   };
   const addMoreLinkText = {
     color: "#8C71DF  !important",
+    textTransform: "capitalize",
     fontSize: "12px",
     fontWeight: "500",
     textDecoration: "underline",
@@ -243,6 +244,7 @@ const AppointmentStyles = () => {
   const recurringCollapseBox = {
     backgroundColor: "#F7F5FD",
     paddingTop: "12px",
+    paddingBottom: "12px",
     paddingLeft: "12px",
     paddingRight: "12px"
   };
@@ -277,7 +279,8 @@ const AppointmentStyles = () => {
     textAlign: "center"
   };
   const addNewGiftCard = {
-    border: "1px solid",
+    border: "1px solid rgba(235, 235, 237, 1)",
+    borderRadius: "4px",
     padding: 1,
     marginTop: "24px",
     marginBottom: "24px",
@@ -629,7 +632,7 @@ const AppointmentStyles = () => {
     marginRight: "auto"
   };
 
-  const datepickerStyle= {
+  const datepickerStyle = {
     width: "220",
     marginRight: "12px",
     svg: { color: "#8C71DF" }
@@ -653,7 +656,8 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
-    marginTop: "15px"};
+    marginTop: "15px"
+  };
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
     fontWeight: "600",

@@ -13,7 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { GRATUITY, REGEX } from "@config/app-config";
+import { CUSTOM_GRATUITY, GRATUITY, REGEX, DATE_CONFIG } from "@config/app-config";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
@@ -21,11 +21,11 @@ import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import { getPriceFormat } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
+import { renderRecurringText } from "@utils/recurringAppointment";
+import { getYearMonthDateFormat } from "@utils/date";
 
 function BookingSummaryRightPanel({
-  gratuity,
-  setGratuity,
   recurringCharges,
   setIsShowRecurringCharges,
   isShowRecurringCharges,
@@ -40,10 +40,14 @@ function BookingSummaryRightPanel({
   setIsOpenGratuity,
   gratuityPercentages,
   services,
-  setCustomGratuityType,
   setCustomGratuityValue,
   customGratuityValue,
-  handleAddOnChange
+  handleAddOnChange,
+  gratuityPercent,
+  setGratuityPercent,
+  gratuityType,
+  setGratuityType,
+  recurringDetails
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -52,25 +56,26 @@ function BookingSummaryRightPanel({
     const inputValue = event.target.value;
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
-
     if (isValidInput) {
+      if (gratuityType === GRATUITY.PERCENT) {
+        setGratuityPercent(inputValue);
+      } else if (gratuityType === GRATUITY.DOLLAR) {
+        setGratuityPercent(0);
+      }
       setCustomGratuityValue(inputValue);
     }
   };
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-            paddingBottom: 1
-          }}
-        >
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
-        </Box>
+        <Grid container spacing={1}>
+          <Grid item lg={10}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
+          </Grid>
+        </Grid>
         <Box
           sx={{
             borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
@@ -164,14 +169,53 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>
                 {locales[language].RECURRING_EVENT_DETAILS}
               </Typography>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].DURATION}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
-              </Box>
-              <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                <Typography sx={AppointmentStyles().recurringCollapseText}>{locales[language].OCCURS_EVERY}</Typography>
-                <Typography sx={AppointmentStyles().recurringCollapseText}></Typography>
-              </Box>
+              {recurringDetails?.length
+                ? recurringDetails.map((item) => {
+                    const selections = item?.recurring?.recurring_type_selections;
+                    return (
+                      <>
+                        <Box sx={{ marginTop: "20px" }}>
+                          <Typography sx={AppointmentStyles().summarySubTitle}>
+                            {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
+                          </Typography>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {locales[language].DURATION}
+                            </Typography>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                              {locales[language].TO}{" "}
+                              {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            </Typography>
+                          </Box>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Grid container>
+                              <Grid item lg={4}>
+                                <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                  {locales[language].OCCURS_EVERY}
+                                </Typography>
+                              </Grid>
+                              <Grid item lg={8}>
+                                <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                  <span style={{ display: "flex", textAlign: "right" }}>
+                                    {selections &&
+                                      Object.keys(selections)?.length &&
+                                      renderRecurringText(
+                                        selections,
+                                        item?.recurring?.recurring_type,
+                                        item?.recurring?.recurring_frequency,
+                                        language
+                                      )}
+                                  </span>
+                                </Typography>
+                              </Grid>
+                            </Grid>
+                          </Box>
+                        </Box>
+                      </>
+                    );
+                  })
+                : ""}
             </Box>
           </Collapse>
         </Box>
@@ -204,11 +248,12 @@ function BookingSummaryRightPanel({
             >
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
-                {gratuity && (
-                  <Typography>
-                    {[GRATUITY.CASH, GRATUITY.CUSTOM].includes(gratuity) ? "" : `(${gratuity}%)`} ${gratuityAmount}
-                  </Typography>
-                )}
+                <Typography>
+                  {gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                    ? `(${gratuityPercent}%)`
+                    : ""}{" "}
+                  ${gratuityAmount}
+                </Typography>
 
                 <IconButton aria-label="expand row" size="small" onClick={() => setIsOpenGratuity(!isOpenGratuity)}>
                   {isOpenGratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
@@ -221,21 +266,21 @@ function BookingSummaryRightPanel({
                   return (
                     <Box
                       sx={
-                        gratuity === item
+                        gratuityPercent === item
                           ? AppointmentStyles().gratuitySelected
                           : AppointmentStyles().gratuityCollapseBox
                       }
                       key={item}
-                      onClick={() => setGratuity(item)}
+                      onClick={() => {
+                        setGratuityType(GRATUITY.PERCENT);
+                        setGratuityPercent(item);
+                      }}
                     >
                       <Typography>{item}%</Typography>
                     </Box>
                   );
                 })}
                 <TextField
-                  onClick={() => {
-                    setGratuity(GRATUITY.CUSTOM);
-                  }}
                   value={customGratuityValue}
                   type="number"
                   placeholder={locales[language].CUSTOM}
@@ -248,18 +293,25 @@ function BookingSummaryRightPanel({
                       <InputAdornment position="end">
                         <FormControl>
                           <Select
-                            onClick={() => {
-                              setGratuity(GRATUITY.CUSTOM);
-                            }}
                             labelId="select-label"
-                            onChange={(e) => setCustomGratuityType(e.target.value)}
+                            onChange={(e) => {
+                              if (e.target.value) {
+                                setCustomGratuityValue(0);
+                                setGratuityPercent(0);
+                                if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
+                                  setGratuityType(GRATUITY.PERCENT);
+                                } else {
+                                  setGratuityType(GRATUITY.DOLLAR);
+                                }
+                              }
+                            }}
                             sx={AppointmentStyles().customGratuityDropdown}
                             MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
-                            {[GRATUITY.CUSTOM_DOLLAR, GRATUITY.CUSTOM_PERCENTAGE].map((item) => {
+                            {CUSTOM_GRATUITY.map((item) => {
                               return (
-                                <MenuItem key={item} value={item}>
-                                  {item}
+                                <MenuItem key={item.value} value={item.key}>
+                                  {item.key}
                                 </MenuItem>
                               );
                             })}
@@ -272,12 +324,13 @@ function BookingSummaryRightPanel({
 
                 <Box
                   sx={
-                    gratuity === GRATUITY.CASH
+                    gratuityType === GRATUITY.CASH
                       ? AppointmentStyles().gratuitySelected
                       : AppointmentStyles().gratuityCollapseBox
                   }
                   onClick={() => {
-                    setGratuity(GRATUITY.CASH);
+                    setGratuityType(GRATUITY.CASH);
+                    setGratuityPercent(0);
                   }}
                 >
                   <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>
