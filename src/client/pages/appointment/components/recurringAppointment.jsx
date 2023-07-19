@@ -435,7 +435,7 @@ const RecurringAppointment = ({
       return (
         <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
           <FormLabel component="legend"></FormLabel>
-          <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "130px" }}>
+          <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "70px" }}>
             <Box sx={{ display: "flex", gap: "57px" }}>
               <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
               <Input
@@ -444,7 +444,7 @@ const RecurringAppointment = ({
                 onChange={handelOnDayInputChange}
                 placeholder={constants.DAY}
                 disabled={disableOnDay}
-                sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
+                sx={{ marginRight: "8px", width: "30px", paddingLeft: "10px" }}
               />
             </Box>
             <Box sx={{ color: "red" }}>{dayInputError ? locales[language].REQUIRED : ""}</Box>
@@ -577,7 +577,7 @@ const RecurringAppointment = ({
           {locales[language].OCCURS} {locales[language].EVERY} {locales[language].YEAR}{" "}
           {radioValue === constants.ONTHE
             ? `${locales[language].ONTHE} ${selectedWeekChange} ${selectedDayChange} of ${monthName}`
-            : `${locales[language].ONDAY} ${onDayInput} ${locales[language].OF} 
+            : `${locales[language].ONDAY} ${onDayInput} ${locales[language].OF}
                 ${monthName}`}{" "}
           {formattedEndDate && `${locales[language].UNTIL}  ${formattedEndDate}`}
         </Typography>
@@ -647,7 +647,7 @@ const RecurringAppointment = ({
               value={customInterval}
               onChange={handleCustomIntervalChange}
               placeholder="Custom Interval"
-              sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
+              sx={{ marginRight: "8px", width: "30px", paddingLeft: "11px" }}
               disabled={repeatInterval === constants.YEAR}
               error={customIntervalError}
             />
@@ -665,7 +665,8 @@ const RecurringAppointment = ({
             <Box sx={{ color: "red" }}>{monthIntervalError ? locales[language].BETWEENONETOSIX : ""}</Box>
           </Box>
         </Grid>
-        <Grid item lg={12}>
+        <Grid item lg={2}></Grid>
+        <Grid item lg={10}>
           {renderRadioButtons()}
         </Grid>
         <Grid item lg={3}>
@@ -689,7 +690,7 @@ const RecurringAppointment = ({
           </Box>
         </Grid>
         <Grid item lg={3}></Grid>
-        <Grid item lg={9}>
+        <Grid item lg={9} sx={{ paddingLeft: "20px" }}>
           <Box sx={AppointmentStyles().recurringSelectLine}>{renderselectedLine()}</Box>
         </Grid>
         {errorString && (

@@ -266,7 +266,7 @@ const ServiceMeta = ({
             <>
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
-                  {serviceDetails?.name} 
+                  {serviceDetails?.name}
                   {selectedService?.isServiceGroup ? (
                     " "
                   ) : (
