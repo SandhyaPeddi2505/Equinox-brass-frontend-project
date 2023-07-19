@@ -9,7 +9,7 @@ import { SERVICE_TYPES } from "@config/app-config";
 import ServiceStyles from "../ServicesStyleConstants";
 import Stepper from "@components/stepper";
 import { find as _find } from "lodash";
-import { addServicesData } from "@redux/slices/services.slice";
+import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { createServiceDetails } from "@redux/slices/serviceDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
@@ -189,6 +189,7 @@ const AddNewServiceDialog = ({
         setNewRecordDetails(resp?.data);
         serviceGroups();
         setSelectedGroupId(data?.serviceGroupId);
+        dispatch(setServiceCurrentState({ state: "service.mapped", data: {} }));
         reset();
         setLoading(false);
         setRefreshParent(true);
@@ -353,6 +354,7 @@ const AddNewServiceDialog = ({
               isLoading={isLoading}
               title={locales[language].CREATE_SERVICE}
               setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+              showSwitchBtn={true}
             />
           </form>
         </Container>

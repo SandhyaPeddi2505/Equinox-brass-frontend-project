@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, Box, FormGroup, FormControlLabel } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
 import { locales } from "@translations";
 import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
@@ -7,13 +7,7 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
 import { getDayNameFromDate, isDateInRange } from "@utils/date";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import {
-  fetcCheckAvailiblityServices,
-  setEventRecurringState,
-  resetMultiRecurringPayload,
-  popMultiRecurringPayload
-} from "@redux/slices/appointmentSlice";
+import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { REDUX_KEYS } from "@config/app-config";
 
@@ -295,6 +289,7 @@ function AvailabilityTimeSlots({
           selectedDate={selectedDate}
           selectedStates={selectedStates}
           selecteSerId={selectedCriteria?.serviceId}
+          selectedSlots={selectedSlots}
         />
       ) : (
         isRecurring &&
@@ -306,6 +301,7 @@ function AvailabilityTimeSlots({
             selectedDate={selectedDate}
             selectedStates={selectedStates}
             selecteSerId={selectedCriteria?.serviceId}
+            selectedSlots={selectedSlots}
           />
         )
       )}

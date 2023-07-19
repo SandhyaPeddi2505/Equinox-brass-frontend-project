@@ -21,15 +21,15 @@
       "date": "06-01-2023",
       "notes": "Some Notes will come here"
     },
-    "serviceDetails": {
+    "serviceDetail": {
       "serviceId": 1,
-      "serviceName": "Waxing",
+      "name": "Waxing",
       "rate": 100,
       "totalDuration": "50m",
       "serviceLocation": "Princeton",
       "date_and_time": "Monday, 06/12/2023 8:00 AM - 8: 50 AM",
       "products": [],
-      "addOns": [
+      "addOn": [
         {
           "id": 1,
           "name": "Salt scrub",

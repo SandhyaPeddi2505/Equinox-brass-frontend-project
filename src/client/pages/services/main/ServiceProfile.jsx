@@ -32,7 +32,8 @@ const ServiceProfile = ({
   setSelectedGroupId,
   setGroupData,
   setDataForGroupDetails,
-  setIsLoading
+  setIsLoading,
+  servicesListData
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -235,6 +236,12 @@ const ServiceProfile = ({
   const handleClose = () => {
     setIsOpen(!open);
   };
+
+  const isSubService =
+    servicesListData.length > 0 &&
+    servicesListData.some((s) => {
+      return s.serviceId === Profile.parentServiceId;
+    });
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -456,11 +463,13 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            <Box sx={{ textAlign: "end" }}>
-              <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
-                {locales[language].ADD_SUB_SERVICE}
-              </Button>
-            </Box>
+            {(Profile.parentServiceId === 0 || isSubService) && (
+              <Box sx={{ textAlign: "end" }}>
+                <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
+                  {locales[language].ADD_SUB_SERVICE}
+                </Button>
+              </Box>
+            )}
           </>
         )}
       </form>

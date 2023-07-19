@@ -213,7 +213,7 @@ const AppointmentDetails = () => {
                   </Typography>
                 ) : (
                   <Typography sx={CalendarStyles().checkedInText}>
-                    <img src={CheckedInIcon} />
+                    <img height={16} src={CheckedInIcon} />
                     {locales[language].CHECKED_IN}
                   </Typography>
                 )}
@@ -237,7 +237,7 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.notes} />
+                  <Notes notes={customerData?.clientNotes} />
                 </TabPanel>
               </TabContext>
             </Box>
