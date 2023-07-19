@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
@@ -39,8 +39,13 @@ const SelectLocation = ({
   const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
   const [isLoading, setIsLoading] = useState(false);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (clientID && !isFormEditMode && !selectedStates?.location) {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (clientID && !isFormEditMode) {
       setIsLoading(true);
       dispatch(masterLocationsById(clientID))
         .then((resp) => {
@@ -64,12 +69,10 @@ const SelectLocation = ({
   }, [clientID, isFormEditMode, selectedStates]);
 
   useEffect(() => {
-    if (isLoading) {
-      dispatch(masterAllLocations()).then((resp) => {
-        setAllLocation(resp?.payload?.data);
-      });
-    }
-  }, [isLoading]);
+    dispatch(masterAllLocations()).then((resp) => {
+      setAllLocation(resp?.payload?.data);
+    });
+  }, []);
 
   return (
     <>
