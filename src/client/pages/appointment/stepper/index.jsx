@@ -113,7 +113,7 @@ function Stepper({
     <>
       <Box sx={stepperStyle().stepperBoxAppointment}>
         <Grid container>
-          <Grid item md={3} sx={stepperStyle().stepperGridBorderRight}>
+          <Grid item md={3} sx={{ borderRight: "1px solid rgba(0, 0, 0, 0.04)", backgroundColor: "#fff !important" }}>
             {stepManager(completedStep, currentStep)}
           </Grid>
           <Grid item md={9}>

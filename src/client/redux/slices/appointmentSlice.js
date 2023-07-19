@@ -10,7 +10,7 @@ const initialState = {
   data: [],
   recurringData: [],
   recurringError: "",
-  recurringCheckState: { state: "", data: {} },
+  recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] }
 };
@@ -37,16 +37,16 @@ export const appointmentSlice = createSlice({
       } else {
         state.multiRecurringPayload.data.push(payload?.data);
       }
-    }, 
-    resetMultiRecurringPayload: (state,) => {
+    },
+    resetMultiRecurringPayload: (state) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
-    popMultiRecurringPayload: (state,action) => {
+    popMultiRecurringPayload: (state, action) => {
       const serviceIdToRemove = action.payload;
-       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
-    item => item.serviceId !== serviceIdToRemove
-  );
-    },
+      state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {

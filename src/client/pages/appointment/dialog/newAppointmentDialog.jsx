@@ -113,15 +113,10 @@ const NewAppointmentDialog = ({
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
       getAllValidServices(allTabsPayload, serviceAddOns, services);
-      let taxByAllServices = 0;
-      services.forEach((element) => {
-        taxByAllServices += Number(element.taxdetails?.tax);
-      });
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
         services,
-        taxByAllServices,
         appointmentDate: selectedDate
       });
       setIsShowBookingSummary(true);

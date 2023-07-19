@@ -17,6 +17,7 @@ function PaymentDetails({ grandTotal }) {
         </Typography>
         <Box sx={{ marginBottom: "24px", marginTop: "24px" }}>
           <TextField
+            disableUnderline
             size="small"
             fullWidth
             InputProps={{
@@ -31,6 +32,7 @@ function PaymentDetails({ grandTotal }) {
 
         <Box sx={{ marginBottom: "24px" }}>
           <TextField
+            disableUnderline
             size="small"
             fullWidth
             InputProps={{
@@ -44,6 +46,7 @@ function PaymentDetails({ grandTotal }) {
         </Box>
         <Box sx={{ marginBottom: "24px" }}>
           <TextField
+            disableUnderline
             size="small"
             fullWidth
             InputProps={{

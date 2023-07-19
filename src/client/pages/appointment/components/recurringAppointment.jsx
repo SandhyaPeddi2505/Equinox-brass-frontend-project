@@ -6,17 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import {
-  REGEX,
-  dayOfWeek,
-  constants,
-  DATE_CONFIG,
-  days,
-  week,
-  months,
-  calenderInverval,
-  REDUX_KEYS
-} from "@config/app-config";
+import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -37,13 +27,11 @@ import {
   Typography,
   RadioGroup,
   Radio,
-  FormGroup,
   Select,
   MenuItem,
   Input,
   Button,
   Grid,
-  InputLabel,
   CircularProgress
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
@@ -316,6 +304,7 @@ const RecurringAppointment = ({
 
   const handleCheckAvailability = () => {
     dispatch(popMultiRecurringPayload(selecteSerId));
+    const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId,
       employeeId: timesSlot?.employeeId,
@@ -336,7 +325,7 @@ const RecurringAppointment = ({
       payload.recurring.recurring_type_selections.day = customInterval;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.WEEK) {
-      payload.recurring.recurring_type_selections.week = selectedWeekDays || [1];
+      payload.recurring.recurring_type_selections.week = selectedWeekDays || checkedDays;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.MONTH) {
       if (radioValue === constants.ONDAY) {

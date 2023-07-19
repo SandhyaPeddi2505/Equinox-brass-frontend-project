@@ -44,10 +44,12 @@ const SelectLocation = ({
         if (resp?.payload?.data) {
           const data = resp?.payload?.data?.find((item) => item.type === constants.locationType);
           const defaultLocation = data || null;
-          setSelectedStates({
-            ...selectedStates,
-            location: defaultLocation
-          });
+          if (!selectedStates?.location?.id) {
+            setSelectedStates({
+              ...selectedStates,
+              location: defaultLocation
+            });
+          }
         }
       });
     }
@@ -87,12 +89,12 @@ const SelectLocation = ({
                   setShowUserLocation(false);
                 }
                 if (reason === "clear") {
-                  setPreferredLocationName({});
+                  setPreferredLocationName(null);
                   setShowUserLocation(true);
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItem}>
+                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
                   {option?.name}
                 </li>
               )}
