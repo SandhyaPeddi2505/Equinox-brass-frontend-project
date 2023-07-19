@@ -31,7 +31,7 @@ import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
 import { triggerLogout } from "@config/msal-auth";
 import { useDispatch } from "react-redux";
 import { useTheme } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
@@ -45,9 +45,21 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [globalLocation, setGlobalLocation] = useState();
   const [userLocationRoles, setUserLocationRoles] = useState([]);
   let userLocations = [];
+  let selectedSpaLocaion = {};
 
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+    console.log("selectedSpaLocaion1 ", selectedSpaLocaion);
+  } else {
+    console.log("else", userLocations);
+    selectedSpaLocaion = userLocations.filter((data) => {
+      return data.isDefault;
+    });
+    console.log("else1", selectedSpaLocaion);
   }
 
   const handleOpenUserMenu = (event) => {
@@ -108,7 +120,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     setGlobalLocation(e);
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
-      localStorage.setItem("selectedLocation", JSON.stringify(result));
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
     }
   };
 
@@ -201,16 +213,19 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
+              {console.log("selectedSpaLocaion ", selectedSpaLocaion.locationId)}
               <Select
                 labelId="demo-select-small-label"
                 id="demo-select-small"
-                value={globalLocation}
+                value={selectedSpaLocaion.locationId}
                 onChange={(e) => handleLocation(e.target.value)}
                 size="small"
                 sx={{ m: 1, minWidth: 200 }}
+                defaultValue={selectedSpaLocaion.locationId || 0}
               >
                 {userLocations &&
                   userLocations?.map((item, key) => {
+                    console.log("item ", item.locationId, "selected ", selectedSpaLocaion.locationId);
                     return (
                       <MenuItem key={key} value={item.locationId}>
                         {item.locationName}
