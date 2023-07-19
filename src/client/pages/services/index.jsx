@@ -118,7 +118,7 @@ const Services = (props) => {
 
   useEffect(() => {
     if (serviceGroup?.data) {
-      if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+      if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
         setListData(serviceGrpObj.services);
         setSelectedService(serviceGrpObj?.services?.[0]);
@@ -149,7 +149,7 @@ const Services = (props) => {
 
   // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
   useEffect(() => {
-    if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+    if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
       setDataForGroupDetails();
     }
   }, [serviceCurrentState]);
@@ -208,18 +208,18 @@ const Services = (props) => {
   }, [statusDel]);
   return (
     <>
+      {serviceGroup && serviceGroup?.data && (
+        <ServiceGroup
+          serviceData={serviceGroup?.data}
+          getSelectedGroupId={getSelectedGroupId}
+          getSelectedGroupName={getSelectedGroupName}
+          setRefreshServiceGroup={setRefreshServiceGroup}
+          setSelectedGroupId={setSelectedGroupId}
+          selectedGroupId={selectedGroupId}
+        />
+      )}
       {!isLoading ? (
         <>
-          {serviceGroup && serviceGroup?.data && (
-            <ServiceGroup
-              serviceData={serviceGroup?.data}
-              getSelectedGroupId={getSelectedGroupId}
-              getSelectedGroupName={getSelectedGroupName}
-              setRefreshServiceGroup={setRefreshServiceGroup}
-              setSelectedGroupId={setSelectedGroupId}
-              selectedGroupId={selectedGroupId}
-            />
-          )}
           {serviceGroup && serviceGroup.data?.length ? (
             <Box sx={serviceManagerStyle().serviceManagerMidSection}>
               <ServicesList
@@ -255,6 +255,7 @@ const Services = (props) => {
                 setDataForGroupDetails={setDataForGroupDetails}
                 setIsLoading={setIsLoading}
                 disableGroupsFields={disableGroupsFields}
+                servicesListData={listData}
               ></ServiceMeta>
             </Box>
           ) : null}
