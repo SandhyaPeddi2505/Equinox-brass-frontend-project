@@ -87,7 +87,6 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     }
   }, [gratuity, customGratuityType, customGratuityValue]);
 
-
   const handleGratuityEdit = () => {
     setIsEdit(!isEdit);
   };
@@ -145,7 +144,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     const extraDiscount = servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0;
     const subTotal =
       parseInt(serviceDetails?.rate ? serviceDetails.rate : 0) + getAddOnsRate() + parseInt(extraDiscount);
-     return subTotal;
+    return subTotal;
   };
 
   const getUserName = () => {
@@ -215,7 +214,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     // Validate the input using a regular expression
     const isValidInput = REGEX.CUSTOM_GRATUITY.test(inputValue);
     if (isValidInput) {
-        setCustomGratuityValue(inputValue);
+      setCustomGratuityValue(inputValue);
     }
   };
   return !isLoading ? (
@@ -441,8 +440,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               </Typography>
             </Grid>
             <Collapse in={isEdit} timeout="auto" unmountOnExit>
-              <Grid item lg={12} md={12}>
-                <Box sx={{ display: "flex", gap: "4px" }}>
+              <Grid item lg={12} md={12} sx={{ paddingTop: "10px" }}>
+                <Box sx={{ display: "flex", gap: "8px" }}>
                   {gratuityPercentages.map((item) => {
                     return (
                       <Box
@@ -465,7 +464,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     placeholder={locales[language].CUSTOM}
                     onChange={handleCustomGratuityChange}
                     InputProps={{
-                      sx: { padding: "0px", height: "33px" },
+                      sx: { padding: "0px", height: "33px", fontSize: "11px" },
                       min: "0",
                       step: "0.01",
                       endAdornment: (
@@ -497,8 +496,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                   <Box
                     sx={
                       gratuity === GRATUITY.CASH
-                        ? CalendarStyles().gratuitySelected
-                        : CalendarStyles().gratuityCollapseBox
+                        ? CalendarStyles().cashGratuitySelected
+                        : CalendarStyles().cashGratuityCollapseBox
                     }
                     onClick={() => {
                       setGratuity(GRATUITY.CASH);
