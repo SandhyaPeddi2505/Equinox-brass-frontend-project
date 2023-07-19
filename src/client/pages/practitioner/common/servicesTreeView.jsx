@@ -17,7 +17,8 @@ function ServicesTreeView({
   setExpanded,
   serviceGroupName,
   searchParam,
-  selectedGroupId
+  selectedGroupId,
+  isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -40,19 +41,21 @@ function ServicesTreeView({
   const renderTree = (nodes) => {
     return (
       <TreeItem
-        sx={{
-          ".MuiTreeItem-content": {
-            paddingLeft: "0"
-          }
-        }}
         key={nodes.id}
         nodeId={nodes.id}
         onClick={() => handleExpandClick(nodes.id)}
         label={
           <>
             <Checkbox
-              sx={AppointmentStyles().checkBoxStyle}
-              checked={serviceSelection?.length ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id) : false}
+              disabled={nodes.isServiceGroup ? true : isDisableFormValues}
+              sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
+              checked={
+                nodes.isServiceGroup
+                  ? true
+                  : serviceSelection?.length
+                  ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id)
+                  : false
+              }
               tabIndex={-1}
               disableRipple
               onClick={(event) => {
