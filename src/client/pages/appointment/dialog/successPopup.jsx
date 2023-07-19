@@ -18,8 +18,8 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   //to handle navigation
   const handleClose = () => {
     onClose();
-    if (isRescheduling) {
-      const selectedDate = getYearMonthDateFormat(successData.startTime);
+    if (isRescheduling && successData?.length) {
+      const selectedDate = getYearMonthDateFormat(successData[0]?.startTime);
       if (selectedDate) {
         navigate(`/appointment`, { state: { selectedDate } });
       }
@@ -52,8 +52,8 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
               </Box>
 
               <Box sx={AppointmentStyles().appointmentDataBox}>
-                {[successData]?.length
-                  ? [successData].map((eachResponse) => {
+                {successData?.length
+                  ? successData.map((eachResponse) => {
                       return (
                         <>
                           <Typography sx={AppointmentStyles().appointmentClientName}>

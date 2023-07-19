@@ -394,7 +394,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     })}
                   </Typography>
                 </Grid>
-                <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+                <Divider sx={{ mt: 2, marginBottom: "16px" }}></Divider>
               </>
             )}
           </Grid>

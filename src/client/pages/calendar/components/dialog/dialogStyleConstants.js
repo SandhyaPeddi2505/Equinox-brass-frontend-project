@@ -81,6 +81,31 @@ const DialogStyles = () => {
     marginLeft: "auto",
     marginRight: "auto"
   };
+  const appointmentCancelBtnBorder = {
+    bgcolor: "transparent",
+    color: "#E25B7E",
+    border: 1,
+    borderColor: "#E25B7E",
+    padding: "8px 26px",
+    fontSize: "12px",
+    fontWeight: "500",
+    textTransform: "capitalize",
+    "&:hover": {
+      bgcolor: "#DF4970",
+      color: "#fff"
+    },
+    display: "flex"
+  };
+  const proceedButtons = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 1
+  };
   const checkBoxStyle = {
     color: "#E4E4E4",
     "&.Mui-checked": {
@@ -125,6 +150,8 @@ const DialogStyles = () => {
     appointmentDataboxTypography,
     appointmentDoneBtn,
     appointmentCancelBtn,
+    appointmentCancelBtnBorder,
+    proceedButtons,
     appointmentCloseBtn,
     appointmentClientName,
     appointmentCancelOutlinedBtn,
