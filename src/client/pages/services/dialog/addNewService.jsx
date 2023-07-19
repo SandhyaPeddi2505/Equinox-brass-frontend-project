@@ -354,6 +354,7 @@ const AddNewServiceDialog = ({
               isLoading={isLoading}
               title={locales[language].CREATE_SERVICE}
               setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+              showSwitchBtn={true}
             />
           </form>
         </Container>
