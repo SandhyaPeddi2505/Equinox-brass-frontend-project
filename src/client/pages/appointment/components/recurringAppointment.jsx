@@ -6,17 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import {
-  REGEX,
-  dayOfWeek,
-  constants,
-  DATE_CONFIG,
-  days,
-  week,
-  months,
-  calenderInverval,
-  REDUX_KEYS
-} from "@config/app-config";
+import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -37,13 +27,11 @@ import {
   Typography,
   RadioGroup,
   Radio,
-  FormGroup,
   Select,
   MenuItem,
   Input,
   Button,
   Grid,
-  InputLabel,
   CircularProgress
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";

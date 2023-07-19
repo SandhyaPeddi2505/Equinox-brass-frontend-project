@@ -13,8 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CUSTOM_GRATUITY, GRATUITY, REGEX, DATE_CONFIG } from "@config/app-config";
-
+import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -47,7 +46,8 @@ function BookingSummaryRightPanel({
   setGratuityPercent,
   gratuityType,
   setGratuityType,
-  recurringDetails
+  recurringDetails,
+  servicesWithRecurring
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -197,7 +197,7 @@ function BookingSummaryRightPanel({
                               </Grid>
                               <Grid item lg={8}>
                                 <Typography sx={AppointmentStyles().recurringCollapseText}>
-                                  <span style={{ display: "flex", textAlign: "right" }}>
+                                  <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
                                     {selections &&
                                       Object.keys(selections)?.length &&
                                       renderRecurringText(
@@ -210,6 +210,18 @@ function BookingSummaryRightPanel({
                                 </Typography>
                               </Grid>
                             </Grid>
+                          </Box>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {locales[language].TOTAL}
+                            </Typography>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {servicesWithRecurring?.length
+                                ? getPriceFormat(
+                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                  )
+                                : 0}
+                            </Typography>
                           </Box>
                         </Box>
                       </>

@@ -120,7 +120,7 @@ const Services = (props) => {
     if (serviceGroup?.data) {
       if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
-        setListData(serviceGrpObj.services);
+        setListData(serviceGrpObj?.services);
         setSelectedService(serviceGrpObj?.services?.[0]);
       } else {
         setSelectedGroupId(serviceGroup?.data[0]?.serviceGroupId);
