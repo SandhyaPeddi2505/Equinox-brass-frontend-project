@@ -47,6 +47,7 @@ const Services = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [groupData, setGroupData] = useState();
   const [disableGroupsFields, setDisableGroupFields] = useState(true);
+  const [subServiceGroupCheckbox, setSubServiceGroupCheckbox] = useState(false);
 
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
@@ -132,6 +133,7 @@ const Services = (props) => {
 
   const handleClose = () => {
     setIsOpen(false);
+    setSubServiceGroupCheckbox(false);
   };
 
   const handleSelectedService = (e) => {
@@ -176,6 +178,7 @@ const Services = (props) => {
 
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
+    setSubServiceGroupCheckbox(false);
   };
 
   useEffect(() => {
@@ -256,6 +259,8 @@ const Services = (props) => {
                 setIsLoading={setIsLoading}
                 disableGroupsFields={disableGroupsFields}
                 servicesListData={listData}
+                subServiceGroupCheckbox={subServiceGroupCheckbox}
+                setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -278,6 +283,8 @@ const Services = (props) => {
         setSelectedGroupId={setSelectedGroupId}
         setDataForGroupDetails={setDataForGroupDetails}
         setIsLoading={setIsAddOn}
+        subServiceGroupCheckbox={subServiceGroupCheckbox}
+        setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}
