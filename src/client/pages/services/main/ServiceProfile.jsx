@@ -33,7 +33,9 @@ const ServiceProfile = ({
   setGroupData,
   setDataForGroupDetails,
   setIsLoading,
-  servicesListData
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -235,6 +237,7 @@ const ServiceProfile = ({
   };
   const handleClose = () => {
     setIsOpen(!open);
+    setSubServiceGroupCheckbox(false);
   };
 
   const isSubService =
@@ -489,6 +492,8 @@ const ServiceProfile = ({
         setGroupData={setGroupData}
         setIsLoading={setIsLoading}
         setDataForGroupDetails={setDataForGroupDetails}
+        subServiceGroupCheckbox={subServiceGroupCheckbox}
+        setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
       />
     </Box>
   );
