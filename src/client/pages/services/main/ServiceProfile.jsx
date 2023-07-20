@@ -475,7 +475,7 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            {(Profile.parentServiceId === 0 || isSubService) && (
+            {(Profile.parentServiceId === 0 || isSubService || Profile.isServiceGroup) && (
               <Box sx={{ textAlign: "end" }}>
                 <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
                   {locales[language].ADD_SUB_SERVICE}
