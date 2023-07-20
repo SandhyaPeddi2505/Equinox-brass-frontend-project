@@ -7,11 +7,10 @@ import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useSelector } from "react-redux";
 
-const nameAndImageComponent = (setProfileImage, profileImage, isEditOpen, language) => {
+const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
     setProfileImage(null);
   };
-  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
   return (
     <ListItem sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
       <ListItemAvatar>
