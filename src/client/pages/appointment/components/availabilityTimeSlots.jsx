@@ -274,7 +274,18 @@ function AvailabilityTimeSlots({
       {timeslotClicked && (
         <FormGroup>
           <FormControlLabel
-            control={<Checkbox checked={isRecurring} onChange={handleCheckboxChange} />}
+            control={
+              <Checkbox
+                sx={{
+                  color: "#E4E4E4",
+                  "&.Mui-checked": {
+                    color: "#8C71DF"
+                  }
+                }}
+                checked={isRecurring}
+                onChange={handleCheckboxChange}
+              />
+            }
             label={locales[language].SET_RECURRING}
           />
         </FormGroup>

@@ -101,14 +101,35 @@ const UserHeaderInfo = ({
           {`${data?.firstName || ""} ${data?.lastName || ""}`}
           <form>
             <Box sx={UserStyles().userHeaderBoxSubInfo}>
-              <Paper elevation={0}>
+              <Paper
+                elevation={0}
+                sx={{
+                  backgroundColor: (theme) => theme.palette.primary.contrastText,
+                  color: "#8C71DF",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  marginRight: "16px"
+                }}
+              >
                 <Controller
                   name={locales[language].ACTIVE}
                   control={control}
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <>
-                      {locales[language].ACTIVE}
                       <Switch
+                        color="primary"
+                        sx={{
+                          width: 50,
+                          marginRight: "12px",
+                          ".Mui-checked": {
+                            ".MuiSwitch-thumb": {
+                              color: "#8C71DF"
+                            },
+                            ".MuiSwitch-track": {
+                              backgroundColor: "rgba(132, 133, 143, 0.8)"
+                            }
+                          }
+                        }}
                         label={locales[language].ACTIVE}
                         defaultChecked={!data?.accessLocked}
                         onChange={(event) => {
@@ -116,6 +137,7 @@ const UserHeaderInfo = ({
                           handleSwitchActiveState(value);
                         }}
                       />
+                      {locales[language].ACTIVE}
                     </>
                   )}
                 />

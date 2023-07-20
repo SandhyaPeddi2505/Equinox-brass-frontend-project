@@ -51,10 +51,11 @@ const UserStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     marginRight: "16px",
-    marginBottom: "6px"
+    marginBottom: "6px",
+    lineHeight: 3
   };
   const userHeaderBoxInfo = { fontWeight: "600", fontSize: "16px" };
-  const userHeaderBoxSubInfo = { display: "flex", mt: 1 };
+  const userHeaderBoxSubInfo = { display: "flex", mt: 0 };
   const userHeaderDataLabel = { color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" };
   const locationDetailData = {
     color: "#44455D",

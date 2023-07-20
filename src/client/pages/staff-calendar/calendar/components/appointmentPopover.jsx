@@ -126,10 +126,11 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         sx={{
           padding: "18px",
           maxWidth: "428px",
-          // backgroundColor: "red",
           backgroundImage: `url(${popoverBgImage})`,
           backgroundRepeat: "no-repeat",
-          backgroundSize: "400px"
+          backgroundSize: "436px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+          borderRadius: "10px"
         }}
       >
         <Box sx={CalendarStyles().popOverContent}>
