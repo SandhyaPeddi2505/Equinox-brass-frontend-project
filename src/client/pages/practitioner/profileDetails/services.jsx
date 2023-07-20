@@ -290,6 +290,7 @@ const PractitionerServices = (props) => {
                       setExpanded={setExpanded}
                       selectedGroupId={grp.serviceGroupId}
                       serviceGroupName={grp.serviceGroupName}
+                      isDisableFormValues={false}
                     />
                   </Box>
                 </Grid>

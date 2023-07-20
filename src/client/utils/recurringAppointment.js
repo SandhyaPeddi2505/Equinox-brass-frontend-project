@@ -11,6 +11,7 @@ import ticonselected from "@assets/images/svg/ticonselected.svg";
 import ficonselected from "@assets/images/svg/ficonselected.svg";
 import { REGEX, dayOfWeek, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import { locales } from "@translations";
+import { RECURRING_TYPES } from "../../../config/app-config";
 
 export const daysCheckBoxes = [
   {
@@ -93,4 +94,68 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
         </>
       );
   }
+};
+export const getWeekdayOccurrences = (startDate, endDate, selectedWeekdays) => {
+  const weekdaysOccurrences = [0, 0, 0, 0, 0, 0, 0];
+  let currentDate = new Date(startDate);
+
+  while (currentDate <= endDate) {
+    const weekday = currentDate.getDay();
+    if (selectedWeekdays.includes(weekday)) {
+      weekdaysOccurrences[weekday]++;
+    }
+    currentDate = new Date(currentDate.setDate(currentDate.getDate() + 1));
+  }
+
+  return weekdaysOccurrences;
+};
+
+// Helper function to get the week number of the month for a given date
+const getWeekNumber = (date) => {
+  const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+  const dayOfWeek = firstDayOfMonth.getDay();
+  const adjustedDate = date.getDate() + dayOfWeek - 1;
+  return Math.floor(adjustedDate / 7) + 1;
+};
+
+// Helper function to get  number of appointments for a given date range and recurring data
+export const getNumberOfAppointments = (recurringData) => {
+  let startDate = new Date(recurringData.start);
+  let endDate = new Date(recurringData.end);
+  let totalAppointments = 0;
+  const frequency = recurringData.recurring_frequency;
+  if (recurringData.recurring_type === RECURRING_TYPES.WEEK) {
+    const selectedWeekdays = recurringData?.recurring_type_selections?.week;
+    const occurrences = getWeekdayOccurrences(startDate, endDate, selectedWeekdays);
+    totalAppointments = occurrences.reduce((acc, count) => acc + count, 0);
+  } else if (recurringData.recurring_type === RECURRING_TYPES.DAY) {
+    const daysInterval = Number(recurringData?.recurring_type_selections?.day);
+    while (startDate <= endDate) {
+      totalAppointments++;
+      startDate = new Date(startDate.setDate(startDate.getDate() + daysInterval));
+    }
+  } else if (recurringData.recurring_type === RECURRING_TYPES.MONTH) {
+    if (recurringData?.recurring_type_selections?.date_of_month) {
+      while (startDate <= endDate) {
+        if (startDate.getDate() === dayOfMonth) {
+          totalAppointments++;
+        }
+        startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
+      }
+    } else {
+      const dayOfWeek = recurringData?.recurring_type_selections?.day_of_month?.day;
+      const weekNumber = recurringData?.recurring_type_selections?.day_of_month?.week;
+      while (startDate <= endDate) {
+        if (startDate.getDay() === dayOfWeek && getWeekNumber(startDate) === weekNumber) {
+          totalAppointments++;
+        }
+        startDate = new Date(startDate.setMonth(startDate.getMonth() + 1));
+      }
+    }
+  }
+  if (frequency && totalAppointments > 1) {
+    totalAppointments = Math.floor(totalAppointments / frequency);
+  }
+
+  return totalAppointments;
 };

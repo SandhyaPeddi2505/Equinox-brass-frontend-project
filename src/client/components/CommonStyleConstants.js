@@ -8,6 +8,11 @@ const CommonStyleConstants = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const stepperGridBorderRight = { borderRight: "1px solid rgba(0, 0, 0, 0.04)" };
+  const stepperGridBorderRightAppointment = {
+    borderRight: "1px solid rgba(0, 0, 0, 0.04)",
+    backgroundColor: "#fff !important"
+  };
+
   const stepperHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
   const stepperTitleProp = {
     fontWeight: "700",
@@ -184,7 +189,10 @@ const CommonStyleConstants = () => {
     marginLeft: "8px",
     paddingTop: "14px",
     paddingBottom: "14px",
-    marginRight: "12px"
+    marginRight: "12px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
   };
   const selectListItem = {
     fontWeight: "600",
@@ -196,6 +204,20 @@ const CommonStyleConstants = () => {
     paddingTop: "14px",
     paddingBottom: "14px",
     marginRight: "12px"
+  };
+  const selectListItemAppointment = {
+    fontWeight: "600",
+    fontSize: "12px",
+    color: (theme) => theme.palette.header.groupText,
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "15px",
+    paddingTop: "14px",
+    paddingBottom: "14px",
+    marginRight: "12px",
+    "&:hover": {
+      backgroundColor: "transparent !important"
+    }
   };
 
   const calendarViewButton = {
@@ -312,6 +334,7 @@ const CommonStyleConstants = () => {
     saveChangesButton,
     cancelButton,
     stepperBox,
+    selectListItemAppointment,
     selectListItem,
     selectDropDownBG,
     stepperBoxAppointment,
@@ -325,6 +348,8 @@ const CommonStyleConstants = () => {
     headerMenuItem,
     stepperButtonsRightAppointment,
     stepperCloseButtonsRight,
+    stepperGridBorderRightAppointment,
+
     stepperContentBox,
     filterButton,
     dropdownBackground,

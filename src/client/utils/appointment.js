@@ -152,16 +152,47 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
   }
   return value;
 };
-export function getServicesTotalAmount(services) {
+export function getServicesTotalAmount(services, validServices, servicesWithRecurring) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && services.find((e) => e.id === item.id)) {
-        total += item.basePrice;
+      if (services.length && validServices.find((e) => e.id === item.id)) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const addons = validServices.filter((e) => e.id === item.id)?.addOns;
+        let addonsTotalAmount = 0;
+        if (addons?.length) {
+          addons.forEach((eachAddon) => {
+            addonsTotalAmount += eachAddon.rate;
+          });
+        }
+        if (addonsTotalAmount && recurringService.appointmentCount) {
+          total += recurringService.appointmentCount * Number(addonsTotalAmount);
+        }
+        if (recurringService) {
+          total += recurringService.recurringCharges;
+        } else {
+          total += item.basePrice;
+        }
       }
     });
   }
   return total;
+}
+export function getServicesTotalTax(services, validServices, servicesWithRecurring) {
+  let totalTax = 0;
+  if (services.length) {
+    services.forEach((item) => {
+      if (services.length && validServices.find((e) => e.id === item.id)) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        if (recurringService) {
+          totalTax += recurringService.tax;
+        } else {
+          totalTax += item?.taxdetails?.tax;
+        }
+      }
+    });
+  }
+  return totalTax;
 }
 
 export function getPercentage(partialValue, totalValue) {

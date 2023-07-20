@@ -3,7 +3,11 @@ import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
-import { CustomHeaderWeek, HeaderDateDayView, HeaderDateWeekView } from "./components/customPickersDay";
+import CustomPickersDay, {
+  CustomHeaderWeek,
+  HeaderDateDayView,
+  HeaderDateWeekView
+} from "./components/customPickersDay";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
@@ -12,7 +16,7 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
-import CustomPickersDay from "./components/customPickersDay";
+
 import { DATE_CONFIG } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -70,19 +74,21 @@ const CalenderView = () => {
       dispatch(getResourcesList(params))
         .unwrap()
         .then((resp) => {
-          setResourceMap(resp);
-          resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
-          tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.practitionerId;
-            delete event?.practitionerId;
-            event.start = new Date(event?.timeSlot?.startTime);
-            event.end = new Date(event?.timeSlot?.endTime);
-          });
-          setMyEvents(flatten(tempEvents));
-          const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-            if (eve.resourceId === Number(currentUserId)) return eve;
-          });
-          setOnlyMyAppointments(onlyMyAppointments);
+          if (resp?.length) {
+            setResourceMap(resp);
+            resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+            setMyEvents(flatten(tempEvents));
+            const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
+              if (eve.resourceId === Number(currentUserId)) return eve;
+            });
+            setOnlyMyAppointments(onlyMyAppointments);
+          }
           setIsLoading(false);
         })
         .catch((err) => {
@@ -109,14 +115,16 @@ const CalenderView = () => {
       const tempEvents = [];
       dispatch(getWeeklyEventsList(data))
         .then((resp) => {
-          resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
-          tempEvents?.flat().forEach((event) => {
-            event.resourceId = event?.practitionerId;
-            delete event?.practitionerId;
-            event.start = new Date(event?.timeSlot?.startTime);
-            event.end = new Date(event?.timeSlot?.endTime);
-          });
-          setOnlyMyAppointments(flatten(tempEvents));
+          if (resp?.payload?.length) {
+            resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+            setOnlyMyAppointments(flatten(tempEvents));
+          }
           setIsLoading(false);
         })
         .catch((err) => {

@@ -33,7 +33,9 @@ const AddNewServiceDialog = ({
   setGroupData,
   setIsLoading,
   setRefreshServiceGroup,
-  setDataForGroupDetails
+  setDataForGroupDetails,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -45,7 +47,6 @@ const AddNewServiceDialog = ({
   const [currentStep, setCurrentStep] = useState(1);
   const [groupId, setGroupId] = useState();
   const [groupName, setGroupName] = useState("");
-  const [subServiceGroupCheckbox, setSubServiceGroupCheckbox] = useState(false);
 
   useEffect(() => {
     setIsAddOn(isAddOn);

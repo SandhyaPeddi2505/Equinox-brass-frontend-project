@@ -6,17 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import {
-  REGEX,
-  dayOfWeek,
-  constants,
-  DATE_CONFIG,
-  days,
-  week,
-  months,
-  calenderInverval,
-  REDUX_KEYS
-} from "@config/app-config";
+import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -37,13 +27,11 @@ import {
   Typography,
   RadioGroup,
   Radio,
-  FormGroup,
   Select,
   MenuItem,
   Input,
   Button,
   Grid,
-  InputLabel,
   CircularProgress
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
@@ -316,6 +304,7 @@ const RecurringAppointment = ({
 
   const handleCheckAvailability = () => {
     dispatch(popMultiRecurringPayload(selecteSerId));
+    const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId,
       employeeId: timesSlot?.employeeId,
@@ -336,7 +325,7 @@ const RecurringAppointment = ({
       payload.recurring.recurring_type_selections.day = customInterval;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.WEEK) {
-      payload.recurring.recurring_type_selections.week = selectedWeekDays || [1];
+      payload.recurring.recurring_type_selections.week = selectedWeekDays || checkedDays;
       checkAvailabilityCall(payload);
     } else if (repeatInterval === constants.MONTH) {
       if (radioValue === constants.ONDAY) {
@@ -435,7 +424,7 @@ const RecurringAppointment = ({
       return (
         <FormControl sx={{ "&.MuiFormControl-root ": { width: "100%" } }}>
           <FormLabel component="legend"></FormLabel>
-          <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "130px" }}>
+          <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "70px" }}>
             <Box sx={{ display: "flex", gap: "57px" }}>
               <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
               <Input
@@ -444,7 +433,7 @@ const RecurringAppointment = ({
                 onChange={handelOnDayInputChange}
                 placeholder={constants.DAY}
                 disabled={disableOnDay}
-                sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
+                sx={{ marginRight: "8px", width: "30px", paddingLeft: "10px" }}
               />
             </Box>
             <Box sx={{ color: "red" }}>{dayInputError ? locales[language].REQUIRED : ""}</Box>
@@ -577,7 +566,7 @@ const RecurringAppointment = ({
           {locales[language].OCCURS} {locales[language].EVERY} {locales[language].YEAR}{" "}
           {radioValue === constants.ONTHE
             ? `${locales[language].ONTHE} ${selectedWeekChange} ${selectedDayChange} of ${monthName}`
-            : `${locales[language].ONDAY} ${onDayInput} ${locales[language].OF} 
+            : `${locales[language].ONDAY} ${onDayInput} ${locales[language].OF}
                 ${monthName}`}{" "}
           {formattedEndDate && `${locales[language].UNTIL}  ${formattedEndDate}`}
         </Typography>
@@ -647,7 +636,7 @@ const RecurringAppointment = ({
               value={customInterval}
               onChange={handleCustomIntervalChange}
               placeholder="Custom Interval"
-              sx={{ marginRight: "8px", width: "50px", paddingLeft: "20px" }}
+              sx={{ marginRight: "8px", width: "30px", paddingLeft: "11px" }}
               disabled={repeatInterval === constants.YEAR}
               error={customIntervalError}
             />
@@ -665,7 +654,8 @@ const RecurringAppointment = ({
             <Box sx={{ color: "red" }}>{monthIntervalError ? locales[language].BETWEENONETOSIX : ""}</Box>
           </Box>
         </Grid>
-        <Grid item lg={12}>
+        <Grid item lg={2}></Grid>
+        <Grid item lg={10}>
           {renderRadioButtons()}
         </Grid>
         <Grid item lg={3}>
@@ -689,7 +679,7 @@ const RecurringAppointment = ({
           </Box>
         </Grid>
         <Grid item lg={3}></Grid>
-        <Grid item lg={9}>
+        <Grid item lg={9} sx={{ paddingLeft: "20px" }}>
           <Box sx={AppointmentStyles().recurringSelectLine}>{renderselectedLine()}</Box>
         </Grid>
         {errorString && (

@@ -43,7 +43,9 @@ const ServiceMeta = ({
   setDataForGroupDetails,
   setIsLoading,
   disableGroupsFields,
-  servicesListData
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -266,7 +268,7 @@ const ServiceMeta = ({
             <>
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
-                  {serviceDetails?.name} 
+                  {serviceDetails?.name}
                   {selectedService?.isServiceGroup ? (
                     " "
                   ) : (
@@ -417,6 +419,8 @@ const ServiceMeta = ({
                       setDataForGroupDetails={setDataForGroupDetails}
                       setIsLoading={setIsLoading}
                       servicesListData={servicesListData}
+                      subServiceGroupCheckbox={subServiceGroupCheckbox}
+                      setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
                     />
                   </TabPanel>
                   {locationDetailsData && (

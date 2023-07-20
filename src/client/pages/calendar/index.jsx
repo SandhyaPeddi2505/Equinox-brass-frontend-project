@@ -416,6 +416,13 @@ const CalenderView = () => {
           />
         </Box>
         <Popover
+          PaperProps={{
+            style: {
+              backgroundColor: "transparent",
+              boxShadow: "none",
+              borderRadius: 0
+            }
+          }}
           id={idCalendar}
           open={openDatePicker}
           anchorEl={dateAnchorEl}
@@ -427,8 +434,9 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            "&.MuiPaper-root": {
+              backgroundColor: "transparent !important"
+            }
           }}
         >
           <DateCalendar
@@ -532,6 +540,13 @@ const CalenderView = () => {
           eventPropGetter={eventStyleGetter}
         />
         <Popover
+          PaperProps={{
+            style: {
+              backgroundColor: "transparent",
+              boxShadow: "none",
+              borderRadius: 0
+            }
+          }}
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
@@ -543,8 +558,10 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+
+            "&.MuiPaper-root": {
+              backgroundColor: "transparent !important"
+            }
           }}
         >
           <AppointmentPopover

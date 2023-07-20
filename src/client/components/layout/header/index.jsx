@@ -202,9 +202,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 }}
               />
               <Select
-                labelId="demo-select-small-label"
                 variant="standard"
                 disableUnderline
+                labelId="demo-select-small-label"
                 id="demo-select-small"
                 value={globalLocation}
                 onChange={(e) => handleLocation(e.target.value)}
