@@ -20,7 +20,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
+              {service?.addOn?.length && service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
             </Typography>
           </Box>
         </Grid>
@@ -40,7 +40,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
+              {`${service?.addOn?.length && service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
             </Typography>
           </Box>
         </Grid>
@@ -73,11 +73,14 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
+              {service?.dateAndTime &&
+                moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
-              {moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+              {selectedEvent?.timeSlot?.startTime &&
+                moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}
+              {"-"}
+              {selectedEvent?.timeSlot?.endTime && moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>

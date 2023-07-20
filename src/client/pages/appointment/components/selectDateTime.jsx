@@ -35,7 +35,7 @@ const SelectDateTime = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-
+  const locationId = selectedStates?.location?.id;
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -76,7 +76,7 @@ const SelectDateTime = ({
   }, [servicesWithPractitioners]);
 
   useEffect(() => {
-    if (Object.keys(selectedCriteria)?.length) {
+    if (locationId && Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
         unselectedIds: null,
@@ -98,13 +98,14 @@ const SelectDateTime = ({
               apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
+              apiPayload.locationId = locationId;
               setAvailabilitiesPayload(apiPayload);
             }
           });
         }
       });
     }
-  }, [selectedCriteria]);
+  }, [locationId, selectedCriteria]);
 
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);
@@ -189,7 +190,7 @@ const SelectDateTime = ({
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}          
+                  allTabsPayload={allTabsPayload}
                 />
               )}
             </div>

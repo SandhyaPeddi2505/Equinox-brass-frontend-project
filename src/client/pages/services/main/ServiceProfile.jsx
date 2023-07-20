@@ -21,6 +21,7 @@ const ServiceProfile = ({
   formRef,
   selectedGroupId,
   serviceGroupData,
+  selectedServiceData,
   selectedServiceId,
   setIsAddOn,
   isAddOn,
@@ -31,7 +32,10 @@ const ServiceProfile = ({
   setSelectedGroupId,
   setGroupData,
   setDataForGroupDetails,
-  setIsLoading
+  setIsLoading,
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -41,7 +45,6 @@ const ServiceProfile = ({
   const [selectedPricingByLoc, setSelectedPricingByLoc] = useState();
   const [isLoading, setLoading] = useState(false);
   const dispatch = useDispatch();
-
   useEffect(() => {
     if (selectedGroupId) {
       setGroupId(selectedGroupId);
@@ -51,6 +54,26 @@ const ServiceProfile = ({
 
     if (Profile?.isPricingByLocation !== undefined) setSelectedPricingByLoc(Profile?.isPricingByLocation);
   }, [selectedGroupId, ServiceType, Profile]);
+
+  const masterServiceGroupData = (serviceId) => {
+    let serviceData;
+    function getServiceDetails(item) {
+      item.services.forEach((eachService) => {
+        if (eachService?.serviceId === serviceId) {
+          serviceData = { ...eachService };
+          return "";
+        } else if (eachService?.services?.length) {
+          getServiceDetails(eachService);
+        }
+      });
+    }
+    serviceGroupData.forEach((item) => {
+      if (item?.services?.length) {
+        getServiceDetails(item);
+      }
+    });
+    return serviceData;
+  };
 
   const { register, control, handleSubmit } = useForm({
     values: {
@@ -163,6 +186,7 @@ const ServiceProfile = ({
               onChange={(e) => {
                 setSelectedPricingByLoc(e.target.value);
               }}
+              disabled={selectedServiceData?.isServiceGroup}
               MenuProps={CommonStyleConstants().selectDropDownBG}
             >
               {priceByLocData?.map((item, idx) => {
@@ -198,6 +222,7 @@ const ServiceProfile = ({
               label={locales[language].SERVICE_CODE}
               onChange={(e) => setEventServiceType(e.target.value)}
               MenuProps={CommonStyleConstants().selectDropDownBG}
+              disabled={selectedServiceData?.isServiceGroup}
             >
               {serviceTypeData?.map((item, idx) => {
                 return (
@@ -214,7 +239,14 @@ const ServiceProfile = ({
   };
   const handleClose = () => {
     setIsOpen(!open);
+    setSubServiceGroupCheckbox(false);
   };
+
+  const isSubService =
+    servicesListData.length > 0 &&
+    servicesListData.some((s) => {
+      return s.serviceId === Profile.parentServiceId;
+    });
 
   return (
     <Box sx={{ flexGrow: 1 }}>
@@ -256,6 +288,7 @@ const ServiceProfile = ({
                     <FormControl sx={{ width: "100%" }}>
                       <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP_NAME}</InputLabel>
                       <Select
+                        disabled={selectedServiceData?.isServiceGroup}
                         labelId="serviceGroupId-helper-label"
                         value={groupId}
                         label={locales[language].SERVICE_GROUP_NAME}
@@ -291,6 +324,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -304,6 +338,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -320,6 +355,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -333,6 +369,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -346,6 +383,7 @@ const ServiceProfile = ({
                   fullWidth
                   sx={{ mb: 2 }}
                   control={control}
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -358,6 +396,7 @@ const ServiceProfile = ({
                   label="Instructions"
                   variant="outlined"
                   fullWidth
+                  disabled={selectedServiceData?.isServiceGroup}
                 />
               </Item>
             </Grid>
@@ -374,7 +413,9 @@ const ServiceProfile = ({
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_TYPE}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{eventServiceType || "NA"}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>
+                    {selectedServiceData?.isServiceGroup ? "NA" : eventServiceType}
+                  </Typography>
                 </Item>
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
@@ -395,7 +436,7 @@ const ServiceProfile = ({
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].PRICING_BY_LOCATION}</Typography>
                   <Typography sx={ServiceStyles().profileContent}>
-                    {Profile?.isPricingByLocation ? "Yes" : "No"}
+                    {selectedServiceData?.isServiceGroup ? "NA" : Profile?.isPricingByLocation ? "Yes" : "No"}
                   </Typography>
                 </Item>
               </Grid>
@@ -408,7 +449,11 @@ const ServiceProfile = ({
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
                   <Typography sx={ServiceStyles().profileTitle}>{locales[language].MASTER_SERVICE}</Typography>
-                  <Typography sx={ServiceStyles().profileContent}>{Profile?.masterService || "NA"}</Typography>
+                  <Typography sx={ServiceStyles().profileContent}>
+                    {selectedServiceData?.parentServiceId
+                      ? masterServiceGroupData(selectedServiceData?.parentServiceId)?.displayName
+                      : "NA"}
+                  </Typography>
                 </Item>
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
@@ -430,11 +475,13 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            <Box sx={{ textAlign: "end" }}>
-              <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
-                {locales[language].ADD_SUB_SERVICE}
-              </Button>
-            </Box>
+            {(Profile.parentServiceId === 0 || isSubService) && (
+              <Box sx={{ textAlign: "end" }}>
+                <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
+                  {locales[language].ADD_SUB_SERVICE}
+                </Button>
+              </Box>
+            )}
           </>
         )}
       </form>
@@ -454,6 +501,8 @@ const ServiceProfile = ({
         setGroupData={setGroupData}
         setIsLoading={setIsLoading}
         setDataForGroupDetails={setDataForGroupDetails}
+        subServiceGroupCheckbox={subServiceGroupCheckbox}
+        setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
       />
     </Box>
   );

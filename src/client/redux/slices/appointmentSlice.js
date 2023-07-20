@@ -10,7 +10,7 @@ const initialState = {
   data: [],
   recurringData: [],
   recurringError: "",
-  recurringCheckState: { state: "", data: {} },
+  recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] }
 };
@@ -41,10 +41,11 @@ export const appointmentSlice = createSlice({
     resetMultiRecurringPayload: (state) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
-    popMultiRecurringPayload: (state) => {
-      if (state.multiRecurringPayload.data.length > 0) {
-        state.multiRecurringPayload.data.pop();
-      }
+    popMultiRecurringPayload: (state, action) => {
+      const serviceIdToRemove = action.payload;
+      state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
     }
   },
   extraReducers: (builder) => {

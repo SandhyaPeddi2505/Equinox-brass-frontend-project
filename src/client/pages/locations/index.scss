@@ -9,7 +9,7 @@ font-style: normal;
 font-weight: 600;
 text-transform: capitalize;
 }
-.MuiDataGrid-cellContent {
+.MuiDataGrid-cell {
 color:  #737485;
 font-size: 13px;
 font-style: normal;
@@ -18,5 +18,10 @@ line-height: normal;
 }
 .MuiDataGrid-footerContainer {
   border-top: none;
-
+}
+.MuiTablePagination-root {
+  color:  #737485;
+font-size: 13px;
+font-style: normal;
+font-weight: 500;
 }

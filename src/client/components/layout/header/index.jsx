@@ -215,13 +215,16 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               />
               {console.log("selectedSpaLocaion ", selectedSpaLocaion.locationId)}
               <Select
+                variant="standard"
+                disableUnderline
                 labelId="demo-select-small-label"
                 id="demo-select-small"
                 value={selectedSpaLocaion.locationId}
                 onChange={(e) => handleLocation(e.target.value)}
                 size="small"
-                sx={{ m: 1, minWidth: 200 }}
+                // sx={{ m: 1, minWidth: 200 }}
                 defaultValue={selectedSpaLocaion.locationId || 0}
+                sx={{ m: 1 }}
               >
                 {userLocations &&
                   userLocations?.map((item, key) => {
@@ -329,6 +332,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                     const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
                     return (
                       <MenuItem
+                        disableRipple
                         key={option.id}
                         onClick={() => {
                           headerBtnAttr.menuItemClick(option);

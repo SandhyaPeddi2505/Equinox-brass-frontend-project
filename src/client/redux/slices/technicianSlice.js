@@ -163,8 +163,10 @@ export const updateServices = createAsyncThunk("updateServices", (data) => {
   return apiCall({ url: `${TECHNICIANS.getSelectedServices()}`, method: "PUT", data }).then((response) => response);
 });
 
-export const getPractitionerByServiceId = createAsyncThunk("getPractitionerByServiceId", (id) => {
-  return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(id)}`, method: "GET" }).then((response) => response);
+export const getPractitionerByServiceId = createAsyncThunk("getPractitionerByServiceId", (data) => {
+  return apiCall({ url: `${TECHNICIANS.getPractitionerByServiceId(data)}`, method: "GET" }).then(
+    (response) => response
+  );
 });
 
 export const getServicesByLocationId = createAsyncThunk("getPractitionerByServiceId", (id) => {

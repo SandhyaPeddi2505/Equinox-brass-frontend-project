@@ -63,7 +63,7 @@ export default function PurchaseHistory(props) {
       <TextField
         size="medium"
         onChange={purchaseHistorySearch}
-        sx={{ mb: 2, mt: 1, ml: 3, width: "300px" }}
+        sx={{ mb: 2, mt: 1, width: "300px" }}
         label={locales[language].SEARCH_PURCHASE_HISTORY}
         InputProps={{
           endAdornment: (
