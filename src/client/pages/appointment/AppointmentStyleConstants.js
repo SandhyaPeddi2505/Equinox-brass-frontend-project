@@ -499,10 +499,7 @@ const AppointmentStyles = () => {
     color: "#84858F",
     fontFamily: "Poppins",
     fontWeight: "400",
-    marginTop: "16px",
-    bottom: "99px",
-    width: "40%",
-    position: "fixed"
+    marginTop: "28px"
   };
   const serviceNoteToolTip = {
     width: "16px",
