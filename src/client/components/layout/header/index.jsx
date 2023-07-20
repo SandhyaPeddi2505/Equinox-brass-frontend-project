@@ -203,11 +203,13 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               />
               <Select
                 labelId="demo-select-small-label"
+                variant="standard"
+                disableUnderline
                 id="demo-select-small"
                 value={globalLocation}
                 onChange={(e) => handleLocation(e.target.value)}
                 size="small"
-                sx={{ m: 1, minWidth: 200 }}
+                sx={{ m: 1 }}
               >
                 {userLocations &&
                   userLocations?.map((item, key) => {
