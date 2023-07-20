@@ -12,7 +12,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
-import { getDateISO } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 
@@ -123,7 +123,7 @@ const SelectDateTime = ({
 
   useEffect(() => {
     if (Object.keys(availabilitiesPayload)?.length) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getYearMonthDateFormat(selectedDate) });
     }
   }, [availabilitiesPayload, selectedDate]);
 

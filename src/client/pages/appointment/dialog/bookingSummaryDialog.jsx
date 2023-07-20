@@ -120,13 +120,14 @@ const BookingSummaryDialog = ({
       setServicesWithRecurring(serviceAppointments);
     }
   }, [recurringDetails, serviceSelection]);
+
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getTimeStampFormat(appointmentDate),
+    appointmentDate: getYearMonthDateFormat(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
