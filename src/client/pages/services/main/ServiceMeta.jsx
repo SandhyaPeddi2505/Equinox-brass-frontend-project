@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import stepperStyle from "../../../components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -57,6 +57,7 @@ const ServiceMeta = ({
   const [hasServicesData, setHasServicesData] = useState();
   const [updatedAddOnServiceIds, setUpdatedAddOnServiceIds] = useState([]);
   const [updatedComplementryServiceIds, setUpdatedComplementryServiceIds] = useState([]);
+  const [serviceGrpCheck, setServiceGrpCheck] = useState(false);
   const dispatch = useDispatch();
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -87,6 +88,7 @@ const ServiceMeta = ({
 
   const handleClickClose = (row) => {
     setIsOpen(!isOpen);
+    setServiceGrpCheck(false);
   };
 
   const saveAddOnsData = (addOnIds) => {
@@ -232,7 +234,8 @@ const ServiceMeta = ({
       maxClient: null,
       showInMemberApp: e.target.checked,
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
+      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
+      isServiceGroup: serviceGrpCheck
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
@@ -314,6 +317,13 @@ const ServiceMeta = ({
                   {activeTab === 1 &&
                     (editModeOn ? (
                       <>
+                        <FormControlLabel
+                          onChange={(e) => setServiceGrpCheck(e.target.checked)}
+                          value="end"
+                          control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
+                          label="Create as sub service group"
+                          labelPlacement="end"
+                        />
                         <IconButton
                           edge="start"
                           color="inherit"
@@ -394,6 +404,7 @@ const ServiceMeta = ({
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
+                      serviceGrpCheck={serviceGrpCheck}
                       selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
