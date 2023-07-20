@@ -493,21 +493,26 @@ const Notes = (props) => {
                         <Typography sx={ClientStyles().notesTimeDate}>
                           {data?.modifiedOn ? (
                             <>
-                              Modified Date {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
+                              {locales[language].MODIFIED_DATE}
+                              {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
                               {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
                             </>
                           ) : (
                             <>
-                              Created Date {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)} I{" "}
-                              {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                              {locales[language].CREATED_DATE} {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                              I {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
                             </>
                           )}
                         </Typography>
                         <Typography sx={ClientStyles().notesTimeDate}>
                           {data?.modifiedBy ? (
-                            <>modified By : {data?.modifiedBy}</>
+                            <>
+                              {locales[language].MODIFIED_BY} : {data?.modifiedBy}
+                            </>
                           ) : (
-                            <>Created By : {data?.createdBy}</>
+                            <>
+                              {locales[language].CREATED_BY} : {data?.createdBy}
+                            </>
                           )}
                         </Typography>
                       </Box>
@@ -590,7 +595,7 @@ const Notes = (props) => {
                       <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
                       <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
                       <Typography>
-                        Characters : {characterCount}/{maxCharacters}
+                        {locales[language].CHARACTERS}: {characterCount}/{maxCharacters}
                       </Typography>
                       <Box sx={ClientStyles().errorMessage}>
                         {displayCountError ? locales[language].MAX_CHARACTERS : ""}
