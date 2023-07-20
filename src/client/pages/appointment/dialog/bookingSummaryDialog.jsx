@@ -200,7 +200,7 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-
+  console.log({ appointmentPayload, services });
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {

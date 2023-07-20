@@ -124,10 +124,15 @@ function BookingSummaryRightPanel({
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
-                                      <Close
-                                        sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
-                                      />
+                                      <Box sx={{ display: "flex" }}>
+                                        <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                          ${eachAddOn.rate}
+                                        </Typography>
+                                        <Close
+                                          sx={AppointmentStyles().rateCloseButton}
+                                          onClick={() => handleAddOnChange(eachAddOn)}
+                                        />
+                                      </Box>
                                     </Box>
                                   </Grid>
                                 );
