@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import stepperStyle from "../../../components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -42,7 +42,10 @@ const ServiceMeta = ({
   setGroupData,
   setDataForGroupDetails,
   setIsLoading,
-  disableGroupsFields
+  disableGroupsFields,
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -54,6 +57,7 @@ const ServiceMeta = ({
   const [hasServicesData, setHasServicesData] = useState();
   const [updatedAddOnServiceIds, setUpdatedAddOnServiceIds] = useState([]);
   const [updatedComplementryServiceIds, setUpdatedComplementryServiceIds] = useState([]);
+  const [serviceGrpCheck, setServiceGrpCheck] = useState(false);
   const dispatch = useDispatch();
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -84,6 +88,7 @@ const ServiceMeta = ({
 
   const handleClickClose = (row) => {
     setIsOpen(!isOpen);
+    setServiceGrpCheck(false);
   };
 
   const saveAddOnsData = (addOnIds) => {
@@ -229,7 +234,8 @@ const ServiceMeta = ({
       maxClient: null,
       showInMemberApp: e.target.checked,
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
+      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
+      isServiceGroup: serviceGrpCheck
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
@@ -266,7 +272,11 @@ const ServiceMeta = ({
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
                   {serviceDetails?.name}
-                  {!disableGroupsFields && <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} /> }
+                  {selectedService?.isServiceGroup ? (
+                    " "
+                  ) : (
+                    <Chip label={serviceDetails?.eventServiceType} sx={ServiceStyles().groupServiceChip} />
+                  )}
                 </Typography>
                 <Box display="flex" justifyContent="flex-end">
                   {!editModeOn && (
@@ -307,6 +317,13 @@ const ServiceMeta = ({
                   {activeTab === 1 &&
                     (editModeOn ? (
                       <>
+                        <FormControlLabel
+                          onChange={(e) => setServiceGrpCheck(e.target.checked)}
+                          value="end"
+                          control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
+                          label="Create as sub service group"
+                          labelPlacement="end"
+                        />
                         <IconButton
                           edge="start"
                           color="inherit"
@@ -359,15 +376,36 @@ const ServiceMeta = ({
                   <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <TabList onChange={handleChange}>
                       <Tab label={locales[language].PROFILE} value={1} sx={ServiceStyles().tabStyle} />
-                      {<Tab label={locales[language].LOCATION_DEFAULT} value={2} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>}
-                      {isRegular && <Tab label={locales[language].ADDONS} value={3} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>}
+                      {
+                        <Tab
+                          label={locales[language].LOCATION_DEFAULT}
+                          value={2}
+                          sx={ServiceStyles().tabStyle}
+                          disabled={selectedService?.isServiceGroup}
+                        />
+                      }
                       {isRegular && (
-                        <Tab label={locales[language].COMPLIMENTARY} value={4} sx={ServiceStyles().tabStyle} disabled={disableGroupsFields}/>
+                        <Tab
+                          label={locales[language].ADDONS}
+                          value={3}
+                          sx={ServiceStyles().tabStyle}
+                          disabled={selectedService?.isServiceGroup}
+                        />
+                      )}
+                      {isRegular && (
+                        <Tab
+                          label={locales[language].COMPLIMENTARY}
+                          value={4}
+                          sx={ServiceStyles().tabStyle}
+                          disabled={selectedService?.isServiceGroup}
+                        />
                       )}
                     </TabList>
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
+                      serviceGrpCheck={serviceGrpCheck}
+                      selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
                       EditModeAttr={{
@@ -391,6 +429,9 @@ const ServiceMeta = ({
                       setGroupData={setGroupData}
                       setDataForGroupDetails={setDataForGroupDetails}
                       setIsLoading={setIsLoading}
+                      servicesListData={servicesListData}
+                      subServiceGroupCheckbox={subServiceGroupCheckbox}
+                      setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
                     />
                   </TabPanel>
                   {locationDetailsData && (

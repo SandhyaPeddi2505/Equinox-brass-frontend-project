@@ -77,20 +77,6 @@ const NewAppointmentDialog = ({
     clearErrors
   } = useForm({
     defaultValues: {
-      name: "",
-      serviceGroupId: "",
-      description: "",
-      serviceType: "regular",
-      basePrice: null,
-      serviceCode: "",
-      isPricingByLocation: null,
-      duration: null,
-      preparationTime: null,
-      cleanUpTime: null,
-      instructions: "",
-      locationDefault: null,
-      addOns: null,
-      complementaryServices: null,
       customerName: ""
     }
   });
@@ -104,11 +90,6 @@ const NewAppointmentDialog = ({
   useEffect(() => {
     clearErrors();
   }, [currentStep]);
-  useEffect(() => {
-    if (currentStep == 4) {
-      dispatch(resetMultiRecurringPayload());
-    }
-  }, [currentStep]);
 
   useEffect(() => {
     setIsShowAddAppointmentLine(Boolean(customerId));
@@ -118,15 +99,10 @@ const NewAppointmentDialog = ({
     if (currentStep === 5 && isShowNextButton(currentStep)) {
       const services = [];
       getAllValidServices(allTabsPayload, serviceAddOns, services);
-      let taxByAllServices = 0;
-      services.forEach((element) => {
-        taxByAllServices += Number(element.taxdetails?.tax);
-      });
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
         services,
-        taxByAllServices,
         appointmentDate: selectedDate
       });
       setIsShowBookingSummary(true);
@@ -239,15 +215,9 @@ const NewAppointmentDialog = ({
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
-          serviceSelection={serviceSelection}
-          setServiceSelection={setServiceSelection}
           serviceSelectionGrouped={serviceSelectionGrouped}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
-          getValues={getValues}
           control={control}
-          errors={errors}
-          register={register}
-          watch={watch}
           setSelectedGender={setSelectedGender}
           selectedGender={selectedGender}
           practitionerDetails={practitionerDetails}
@@ -257,6 +227,7 @@ const NewAppointmentDialog = ({
           selectedPractitionerId={selectedPractitionerId}
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
+          locationId={selectedStates?.location?.id}
         />
       )
     },
@@ -322,7 +293,7 @@ const NewAppointmentDialog = ({
         return anyPractitioner.length > 0 || hasPractitionerData;
       case 5:
         return (
-          !recurringCheckState?.state &&
+          !recurringCheckState?.data &&
           selectedSlots?.length > 0 &&
           selectedSlots.length === getAllValidServices(allTabsPayload, serviceAddOns)?.length
         );

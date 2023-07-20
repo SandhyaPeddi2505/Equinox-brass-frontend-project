@@ -12,7 +12,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
-import { getDateISO } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 
@@ -35,7 +35,7 @@ const SelectDateTime = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-
+  const locationId = selectedStates?.location?.id;
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
@@ -76,7 +76,7 @@ const SelectDateTime = ({
   }, [servicesWithPractitioners]);
 
   useEffect(() => {
-    if (Object.keys(selectedCriteria)?.length) {
+    if (locationId && Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
         unselectedIds: null,
@@ -98,13 +98,14 @@ const SelectDateTime = ({
               apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
+              apiPayload.locationId = locationId;
               setAvailabilitiesPayload(apiPayload);
             }
           });
         }
       });
     }
-  }, [selectedCriteria]);
+  }, [locationId, selectedCriteria]);
 
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);
@@ -122,7 +123,7 @@ const SelectDateTime = ({
 
   useEffect(() => {
     if (Object.keys(availabilitiesPayload)?.length) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getYearMonthDateFormat(selectedDate) });
     }
   }, [availabilitiesPayload, selectedDate]);
 
@@ -189,7 +190,7 @@ const SelectDateTime = ({
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}          
+                  allTabsPayload={allTabsPayload}
                 />
               )}
             </div>

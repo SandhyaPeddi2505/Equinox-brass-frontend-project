@@ -24,8 +24,8 @@ export default function preferences() {
                   <Typography sx={ClientStyles().cardTitle}>Dallas Market Place</Typography>
                   <img src={HomeIcon} style={ClientStyles().homeIcon} />
                 </Box>
-                <Box sx={{ mt: 1 }}>
-                  <img src={EditAction} />
+                <Box sx={{ marginTop: "16px" }}>
+                  <img src={EditAction} style={{ marginRight: "8px" }} />
                   <img src={DeleteAction} />
                 </Box>
               </Box>
@@ -66,8 +66,8 @@ export default function preferences() {
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography sx={ClientStyles().cardTitle}>Princeton</Typography>
                 </Box>
-                <Box sx={{ mt: 1 }}>
-                  <img src={EditAction} />
+                <Box sx={{ marginTop: "16px" }}>
+                  <img src={EditAction} style={{ marginRight: "8px" }} />
                   <img src={DeleteAction} />
                 </Box>
               </Box>
@@ -108,8 +108,8 @@ export default function preferences() {
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography sx={ClientStyles().cardTitle}>Highland Park</Typography>
                 </Box>
-                <Box sx={{ mt: 1 }}>
-                  <img src={EditAction} />
+                <Box sx={{ marginTop: "16px" }}>
+                  <img src={EditAction} style={{ marginRight: "8px" }} />
                   <img src={DeleteAction} />
                 </Box>
               </Box>
