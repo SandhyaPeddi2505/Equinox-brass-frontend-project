@@ -32,7 +32,6 @@ const details = (props) => {
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
-  console.log(technicianDetails);
   const {
     handleSubmit,
     control,
