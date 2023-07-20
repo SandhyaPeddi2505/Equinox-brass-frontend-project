@@ -125,6 +125,7 @@ function Stepper({
                     <Box>
                       {showSwitchBtn && (
                         <FormControlLabel
+                          sx={{ color: "#2C2E48", fontSize: "12px", fontFamily: "Poppins", fontWeight: "400" }}
                           onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
                           value="end"
                           control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
