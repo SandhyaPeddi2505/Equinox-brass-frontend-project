@@ -328,6 +328,7 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
+    fontFamily: "Poppins",
     color: (theme) => theme.palette.secondary.grey,
     width: "100%",
     border: "none",
@@ -596,7 +597,10 @@ const AppointmentStyles = () => {
     padding: "8px 20px",
     fontSize: "12px",
     borderColor: "#6391FC",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    "&:hover": {
+      color: "#6391FC"
+    }
   };
   const gratuitySelected = {
     width: "10%",
