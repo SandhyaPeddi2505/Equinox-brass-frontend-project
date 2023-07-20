@@ -97,12 +97,9 @@ const NewAppointmentDialog = ({
 
   const onSubmit = (data) => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
-      const services = [];
-      getAllValidServices(allTabsPayload, serviceAddOns, services);
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        services,
         appointmentDate: selectedDate
       });
       setIsShowBookingSummary(true);
@@ -125,16 +122,31 @@ const NewAppointmentDialog = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
       }
-      setServiceSelection((prevSelectedNodes) =>
-        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
-      );
+      setServiceAddOns((prev) => prev.filter((node) => ![service.id].includes(node.serviceId)));
+      const modifyAllTabsPayload = [];
+      allTabsPayload.forEach((item) => {
+        if (item.services?.length) {
+          let modifiedServices = [];
+          item.services.forEach((eachService) => {
+            if (eachService.id !== service.id) {
+              modifiedServices.push(eachService);
+            }
+          });
+          modifyAllTabsPayload.push({
+            ...item,
+            services: modifiedServices
+          });
+        }
+      });
+      setAllTabsPayload(modifyAllTabsPayload);
+
+      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
     }
   };
-
   const stepDefinations = [
     {
       stepCount: 0,
@@ -301,6 +313,8 @@ const NewAppointmentDialog = ({
         return true;
     }
   };
+  let services = [];
+  getAllValidServices(allTabsPayload, serviceAddOns, services);
   return (
     <>
       {isShowBookingSummary ? (
@@ -317,6 +331,7 @@ const NewAppointmentDialog = ({
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
+          services={services}
         />
       ) : (
         <Dialog

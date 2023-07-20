@@ -38,12 +38,13 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode
+  isFormEditMode,
+  services
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, services, appointmentDetails } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, appointmentDetails } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -200,7 +201,6 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -262,7 +262,10 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} recurringDetails={recurringDetails} />
+              <BookingSummaryLeftPanel
+                bookingSummaryData={{ ...bookingSummaryData, services }}
+                recurringDetails={recurringDetails}
+              />
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
