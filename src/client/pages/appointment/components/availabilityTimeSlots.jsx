@@ -34,8 +34,6 @@ function AvailabilityTimeSlots({
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
-  const [isSlotSelected, setIsSlotSelected] = useState(false);
-  const [slotClicked, setslotClicked] = useState([]);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
 
   const handleCheckboxChange = (event) => {
