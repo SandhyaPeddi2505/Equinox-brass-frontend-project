@@ -28,7 +28,8 @@ const SelectLocation = ({
   preferredLocationName,
   control,
   isFormEditMode,
-  isDisableFormValues
+  isDisableFormValues,
+  handleLocationChange
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -74,6 +75,7 @@ const SelectLocation = ({
           ...selectedStates,
           location: defaultLocation
         });
+        handleLocationChange();
       }
     }
   }, [locationData, selectedStates]);
@@ -109,11 +111,13 @@ const SelectLocation = ({
                   setSelectedStates({ ...selectedStates, location });
                   setPreferredLocationName(location);
                   setShowUserLocation(false);
+                  handleLocationChange();
                 }
                 if (reason === "clear") {
                   setSelectedStates({});
                   setPreferredLocationName(null);
                   setShowUserLocation(true);
+                  handleLocationChange();
                 }
               }}
               renderOption={(props, option) => (
