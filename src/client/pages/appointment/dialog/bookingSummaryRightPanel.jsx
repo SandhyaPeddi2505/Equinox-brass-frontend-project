@@ -124,10 +124,15 @@ function BookingSummaryRightPanel({
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
-                                      <Close
-                                        sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
-                                      />
+                                      <Box sx={{ display: "flex" }}>
+                                        <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                          ${eachAddOn.rate}
+                                        </Typography>
+                                        <Close
+                                          sx={AppointmentStyles().rateCloseButton}
+                                          onClick={() => handleAddOnChange(eachAddOn)}
+                                        />
+                                      </Box>
                                     </Box>
                                   </Grid>
                                 );
@@ -151,20 +156,24 @@ function BookingSummaryRightPanel({
             padding: 2
           }}
         >
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
-            <Box sx={{ display: "flex", gap: "12px" }}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
-              <IconButton
-                sx={{ paddingTop: "0" }}
-                aria-label="expand row"
-                size="small"
-                onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
-              >
-                {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
-              </IconButton>
+          {recurringDetails?.length ? (
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
+              <Box sx={{ display: "flex", gap: "12px" }}>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
+                >
+                  {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+                </IconButton>
+              </Box>
             </Box>
-          </Box>
+          ) : (
+            ""
+          )}
           <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
             <Box sx={AppointmentStyles().recurringCollapseBox}>
               <Typography sx={AppointmentStyles().recurringEventDetails}>
