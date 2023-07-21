@@ -11,6 +11,7 @@ import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import Backdrop from "@components/loader";
 import { emitter } from "@utils/emitter";
+import "./index.scss";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
@@ -64,7 +65,7 @@ const index = () => {
       <Box display="flex" sx={{ justifyContent: "start" }}>
         <TextField
           size="small"
-          sx={{ mb: 2, mt: 4, width: "299px" }}
+          sx={{ mb: 2, width: "299px" }}
           label="Search Practitioner Name"
           onChange={searchValue}
           InputProps={{

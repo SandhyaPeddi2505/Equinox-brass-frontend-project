@@ -56,3 +56,8 @@ export function getTimeFromDate(dateString) {
   const time = date.format("HH:mm");
   return time;
 }
+export const getTimeStampFormat = (date) => {
+  const givenDate = new Date(date);
+
+  return givenDate.toISOString().slice(0, 19).replace("T", " ") + ".000";
+};

@@ -213,7 +213,7 @@ const AppointmentDetails = () => {
                   </Typography>
                 ) : (
                   <Typography sx={CalendarStyles().checkedInText}>
-                    <img src={CheckedInIcon} />
+                    <img height={16} src={CheckedInIcon} />
                     {locales[language].CHECKED_IN}
                   </Typography>
                 )}

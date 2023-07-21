@@ -4,7 +4,7 @@ import React from "react";
 import { TextField } from "@mui/material";
 import { errorMessage } from "@config/app-config";
 
-const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequired, hidden }) => {
+const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequired, hidden, ...rest }) => {
   return (
     <Controller
       name={id}
@@ -20,6 +20,7 @@ const TextFieldInput = ({ id, type, label, control, multiline, pattern, isRequir
           maxRows={4}
           helperText={error ? error.message : null}
           {...field}
+          {...rest}
         />
       )}
       rules={{

@@ -47,6 +47,7 @@ const Services = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [groupData, setGroupData] = useState();
   const [disableGroupsFields, setDisableGroupFields] = useState(true);
+  const [subServiceGroupCheckbox, setSubServiceGroupCheckbox] = useState(false);
 
   const setDataForGroupDetails = (groupID = "") => {
     setIsLoading(true);
@@ -118,9 +119,9 @@ const Services = (props) => {
 
   useEffect(() => {
     if (serviceGroup?.data) {
-      if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+      if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
         const serviceGrpObj = _find(serviceGroup.data, { serviceGroupId: selectedGroupId });
-        setListData(serviceGrpObj.services);
+        setListData(serviceGrpObj?.services);
         setSelectedService(serviceGrpObj?.services?.[0]);
       } else {
         setSelectedGroupId(serviceGroup?.data[0]?.serviceGroupId);
@@ -132,6 +133,7 @@ const Services = (props) => {
 
   const handleClose = () => {
     setIsOpen(false);
+    setSubServiceGroupCheckbox(false);
   };
 
   const handleSelectedService = (e) => {
@@ -149,7 +151,7 @@ const Services = (props) => {
 
   // WHEN SERVICE PROFILE UPDATED, GET LIST DATA AGAIN
   useEffect(() => {
-    if (["profile.updated", "service.deleted"].includes(serviceCurrentState.state)) {
+    if (["profile.updated", "service.deleted", "service.mapped"].includes(serviceCurrentState.state)) {
       setDataForGroupDetails();
     }
   }, [serviceCurrentState]);
@@ -176,6 +178,7 @@ const Services = (props) => {
 
   const handleInfoPopupModalClose = () => {
     setRecodeAddedSuccessfully(false);
+    setSubServiceGroupCheckbox(false);
   };
 
   useEffect(() => {
@@ -208,18 +211,18 @@ const Services = (props) => {
   }, [statusDel]);
   return (
     <>
+      {serviceGroup && serviceGroup?.data && (
+        <ServiceGroup
+          serviceData={serviceGroup?.data}
+          getSelectedGroupId={getSelectedGroupId}
+          getSelectedGroupName={getSelectedGroupName}
+          setRefreshServiceGroup={setRefreshServiceGroup}
+          setSelectedGroupId={setSelectedGroupId}
+          selectedGroupId={selectedGroupId}
+        />
+      )}
       {!isLoading ? (
         <>
-          {serviceGroup && serviceGroup?.data && (
-            <ServiceGroup
-              serviceData={serviceGroup?.data}
-              getSelectedGroupId={getSelectedGroupId}
-              getSelectedGroupName={getSelectedGroupName}
-              setRefreshServiceGroup={setRefreshServiceGroup}
-              setSelectedGroupId={setSelectedGroupId}
-              selectedGroupId={selectedGroupId}
-            />
-          )}
           {serviceGroup && serviceGroup.data?.length ? (
             <Box sx={serviceManagerStyle().serviceManagerMidSection}>
               <ServicesList
@@ -255,6 +258,9 @@ const Services = (props) => {
                 setDataForGroupDetails={setDataForGroupDetails}
                 setIsLoading={setIsLoading}
                 disableGroupsFields={disableGroupsFields}
+                servicesListData={listData}
+                subServiceGroupCheckbox={subServiceGroupCheckbox}
+                setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -277,6 +283,8 @@ const Services = (props) => {
         setSelectedGroupId={setSelectedGroupId}
         setDataForGroupDetails={setDataForGroupDetails}
         setIsLoading={setIsAddOn}
+        subServiceGroupCheckbox={subServiceGroupCheckbox}
+        setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

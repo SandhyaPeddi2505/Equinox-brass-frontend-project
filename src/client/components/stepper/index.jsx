@@ -24,7 +24,8 @@ function Stepper({
   setCurrentStepInParent,
   isLoading,
   title,
-  setSubServiceGroupCheckbox
+  setSubServiceGroupCheckbox,
+  showSwitchBtn
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
@@ -122,13 +123,15 @@ function Stepper({
                   <Box sx={stepperStyle().stepperHeaderBox}>
                     <Typography sx={stepperStyle().stepperTitleProp}>{title}</Typography>
                     <Box>
-                      <FormControlLabel
-                        onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
-                        value="end"
-                        control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
-                        label="Create as sub service group"
-                        labelPlacement="end"
-                      />
+                      {showSwitchBtn && (
+                        <FormControlLabel
+                          onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
+                          value="end"
+                          control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
+                          label="Create as sub service group"
+                          labelPlacement="end"
+                        />
+                      )}
                       <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "21px" }}>
                         <CloseIcon />
                       </IconButton>

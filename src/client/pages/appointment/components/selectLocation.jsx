@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Autocomplete,
   Box,
+  CircularProgress,
   FormControl,
   FormControlLabel,
   Paper,
@@ -36,22 +37,36 @@ const SelectLocation = ({
   const [allLocation, setAllLocation] = useState(null);
   const [showUserLocation, setShowUserLocation] = useState(true);
   const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
+  const [isLoading, setIsLoading] = useState(false);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (clientID && !isFormEditMode) {
-      dispatch(masterLocationsById(clientID)).then((resp) => {
-        setLocationData(resp?.payload?.data);
-        if (resp?.payload?.data) {
-          const data = resp?.payload?.data?.find((item) => item.type === constants.locationType);
-          const defaultLocation = data || null;
-          setSelectedStates({
-            ...selectedStates,
-            location: defaultLocation
-          });
-        }
-      });
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
     }
-  }, [clientID, isFormEditMode]);
+    if (clientID && !isFormEditMode) {
+      setIsLoading(true);
+      dispatch(masterLocationsById(clientID))
+        .then((resp) => {
+          setIsLoading(false);
+          if (resp?.payload?.data) {
+            setLocationData(resp.payload.data);
+            const data = resp.payload.data?.find((item) => item.type === constants.locationType);
+            const defaultLocation = data || null;
+            if (!selectedStates?.location?.id) {
+              setSelectedStates({
+                ...selectedStates,
+                location: defaultLocation
+              });
+            }
+          }
+        })
+        .catch((e) => {
+          setIsLoading(false);
+        });
+    }
+  }, [clientID, isFormEditMode, selectedStates]);
 
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
@@ -74,7 +89,7 @@ const SelectLocation = ({
               id="disabled-options-demo"
               clearIcon={""}
               noOptionsText={locales[language].NO_LOCATION}
-              disabled={isDisableFormValues}
+              disabled={isDisableFormValues || isLoading}
               options={allLocation || []}
               getOptionLabel={(option) => option?.name}
               ListboxProps={AppointmentStyles().dropdownItem}
@@ -87,12 +102,13 @@ const SelectLocation = ({
                   setShowUserLocation(false);
                 }
                 if (reason === "clear") {
-                  setPreferredLocationName({});
+                  setSelectedStates({});
+                  setPreferredLocationName(null);
                   setShowUserLocation(true);
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItem}>
+                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
                   {option?.name}
                 </li>
               )}
@@ -108,43 +124,49 @@ const SelectLocation = ({
             }}
           />
         )}
-        {!isFormEditMode && showUserLocation && clientID && (
-          <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
-            <FormControl sx={AppointmentStyles().widthFull}>
-              <Controller
-                name="selectedLocation"
-                control={control}
-                defaultValue=""
-                render={({ field }) => (
-                  <RadioGroup
-                    aria-labelledby="demo-radio-buttons-group-label"
-                    defaultValue=""
-                    name="radio-buttons-group"
-                  >
-                    {!isEmpty(locationData) ? (
-                      locationData.map((item) => (
-                        <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
-                          <FormControlLabel
-                            value={item.id}
-                            name="location"
-                            control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
-                            label={item.locationName}
-                            checked={item.id === selectedStates?.location?.id}
-                            onChange={() => setSelectedStates({ ...selectedStates, location: item })}
-                          />
-                          <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
-                        </Box>
-                      ))
-                    ) : (
-                      <Typography sx={AppointmentStyles().locationRadioInfo}>
-                        {locales[language].NO_LOCATION}
-                      </Typography>
-                    )}
-                  </RadioGroup>
-                )}
-              />
-            </FormControl>
-          </Paper>
+        {isLoading ? (
+          <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "20px auto" }} />
+        ) : (
+          !isFormEditMode &&
+          showUserLocation &&
+          clientID && (
+            <Paper variant="outlined" elevation={0} sx={AppointmentStyles().selectLocationPaper}>
+              <FormControl sx={AppointmentStyles().widthFull}>
+                <Controller
+                  name="selectedLocation"
+                  control={control}
+                  defaultValue=""
+                  render={({ field }) => (
+                    <RadioGroup
+                      aria-labelledby="demo-radio-buttons-group-label"
+                      defaultValue=""
+                      name="radio-buttons-group"
+                    >
+                      {!isEmpty(locationData) ? (
+                        locationData.map((item) => (
+                          <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
+                            <FormControlLabel
+                              value={item.id}
+                              name="location"
+                              control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                              label={item.locationName}
+                              checked={item.id === selectedStates?.location?.id}
+                              onChange={() => setSelectedStates({ ...selectedStates, location: item })}
+                            />
+                            <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
+                          </Box>
+                        ))
+                      ) : (
+                        <Typography sx={AppointmentStyles().locationRadioInfo}>
+                          {locales[language].NO_LOCATION}
+                        </Typography>
+                      )}
+                    </RadioGroup>
+                  )}
+                />
+              </FormControl>
+            </Paper>
+          )
         )}
       </Box>
     </>

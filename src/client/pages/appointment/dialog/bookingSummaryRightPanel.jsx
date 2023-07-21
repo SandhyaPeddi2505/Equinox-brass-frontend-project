@@ -13,8 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CUSTOM_GRATUITY, GRATUITY, REGEX } from "@config/app-config";
-
+import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -24,7 +23,6 @@ import { useSelector } from "react-redux";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { getYearMonthDateFormat } from "@utils/date";
-import { DATE_CONFIG } from "@config/app-config";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -48,7 +46,8 @@ function BookingSummaryRightPanel({
   setGratuityPercent,
   gratuityType,
   setGratuityType,
-  recurringDetails
+  recurringDetails,
+  servicesWithRecurring
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -69,17 +68,14 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-            paddingBottom: 1
-          }}
-        >
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
-        </Box>
+        <Grid container spacing={1}>
+          <Grid item lg={10}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
+          </Grid>
+        </Grid>
         <Box
           sx={{
             borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
@@ -160,6 +156,7 @@ function BookingSummaryRightPanel({
             <Box sx={{ display: "flex", gap: "12px" }}>
               <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
               <IconButton
+                sx={{ paddingTop: "0" }}
                 aria-label="expand row"
                 size="small"
                 onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
@@ -201,7 +198,7 @@ function BookingSummaryRightPanel({
                               </Grid>
                               <Grid item lg={8}>
                                 <Typography sx={AppointmentStyles().recurringCollapseText}>
-                                  <span style={{ display: "flex", textAlign: "right" }}>
+                                  <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
                                     {selections &&
                                       Object.keys(selections)?.length &&
                                       renderRecurringText(
@@ -214,6 +211,18 @@ function BookingSummaryRightPanel({
                                 </Typography>
                               </Grid>
                             </Grid>
+                          </Box>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {locales[language].TOTAL}
+                            </Typography>
+                            <Typography sx={AppointmentStyles().recurringCollapseText}>
+                              {servicesWithRecurring?.length
+                                ? getPriceFormat(
+                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                  )
+                                : 0}
+                            </Typography>
                           </Box>
                         </Box>
                       </>
@@ -259,7 +268,12 @@ function BookingSummaryRightPanel({
                   ${gratuityAmount}
                 </Typography>
 
-                <IconButton aria-label="expand row" size="small" onClick={() => setIsOpenGratuity(!isOpenGratuity)}>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsOpenGratuity(!isOpenGratuity)}
+                >
                   {isOpenGratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
                 </IconButton>
               </Box>

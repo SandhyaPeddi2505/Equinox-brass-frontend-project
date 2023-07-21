@@ -89,14 +89,26 @@ const CalendarStyles = () => {
     }
   };
   const gratuitySelected = {
-    width: "10%",
-    padding: "6px",
+    width: "15%",
+    padding: "4px",
     border: "1px solid #6391FC",
     height: "33px"
   };
   const gratuityCollapseBox = {
     width: "10%",
+    padding: "4px",
+    border: "1px solid rgba(0, 0, 0, 0.12)",
+    height: "33px"
+  };
+  const cashGratuitySelected = {
+    width: "20%",
     padding: "6px",
+    border: "1px solid #6391FC",
+    height: "33px"
+  };
+  const cashGratuityCollapseBox = {
+    width: "20%",
+    padding: "8px",
     border: "1px solid rgba(0, 0, 0, 0.12)",
     height: "33px"
   };
@@ -116,10 +128,9 @@ const CalendarStyles = () => {
       padding: "4px 0px"
     },
     ".MuiOutlinedInput-root": {
-      padding: "4px 0px !important",
-      width: "79% !important"
-   },
-    width: "18px"
+      padding: "4px 0px !important"
+    },
+    width: "45px"
   };
   const popOverMemberText = {
     color: "gray",
@@ -335,7 +346,8 @@ const CalendarStyles = () => {
     fontSize: "18px",
     color: "#39383B",
     display: "flex",
-    width: "216px"
+    width: "216px",
+    lineHeight: "20px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
@@ -1257,7 +1269,9 @@ const CalendarStyles = () => {
     gratuitySelected,
     gratuityCustomBox,
     gratuityCollapseBox,
-    customGratuityDropdown
+    customGratuityDropdown,
+    cashGratuitySelected,
+    cashGratuityCollapseBox
   };
 };
 
