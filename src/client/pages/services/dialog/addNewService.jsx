@@ -35,7 +35,8 @@ const AddNewServiceDialog = ({
   setRefreshServiceGroup,
   setDataForGroupDetails,
   subServiceGroupCheckbox,
-  setSubServiceGroupCheckbox
+  setSubServiceGroupCheckbox,
+  isSubService
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -306,7 +307,9 @@ const AddNewServiceDialog = ({
 
   const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
   const stepDefinationsServiceGroup = [step_0];
-  const maxStepsCount = subServiceGroupCheckbox ? stepDefinationsServiceGroup?.length-1 : stepDefinations && stepDefinations?.length - 1;
+  const maxStepsCount = subServiceGroupCheckbox
+    ? stepDefinationsServiceGroup?.length - 1
+    : stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
     const fieldsToBeValidated = [
@@ -355,7 +358,7 @@ const AddNewServiceDialog = ({
               isLoading={isLoading}
               title={locales[language].CREATE_SERVICE}
               setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
-              showSwitchBtn={true}
+              showSwitchBtn={!isSubService}
             />
           </form>
         </Container>

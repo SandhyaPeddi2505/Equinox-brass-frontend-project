@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography, Grid } from "@mui/material";
+import { Box, Typography, Grid, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
@@ -14,6 +15,7 @@ import { useRef } from "react";
 const SelectPractitioner = ({
   selectedGroupId,
   setSelectedGroupId,
+  handleClose,
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
   control,
@@ -156,20 +158,32 @@ const SelectPractitioner = ({
   };
 
   return (
-    <Box sx={AppointmentStyles().selectPractitionerWrapper}>
-      <Typography sx={AppointmentStyles().dialogTitle}>
-        {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
-      </Typography>
-      <Typography sx={AppointmentStyles().dialogTitleDesc}>
-        {locales[language].PLEASE.concat(
-          " ",
-          locales[language].SELECT,
-          " ",
-          locales[language].PRACTITIONER,
-          " ",
-          locales[language].TO_CONTINUE
-        )}
-      </Typography>
+    <Box sx={AppointmentStyles().newAppointmentBox}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+        <Box>
+          <Typography sx={AppointmentStyles().dialogTitle}>
+            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
+          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitleDesc}>
+            {locales[language].PLEASE.concat(
+              " ",
+              locales[language].SELECT,
+              " ",
+              locales[language].PRACTITIONER,
+              " ",
+              locales[language].TO_CONTINUE
+            )}
+          </Typography>
+        </Box>
+        <IconButton
+          aria-label="close"
+          color="inherit"
+          onClick={handleClose}
+          sx={AppointmentStyles().appointmentIconButton}
+        >
+          <CloseIcon sx={AppointmentStyles().appointmentClose} />
+        </IconButton>
+      </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         label={locales[language].SEARCH}
