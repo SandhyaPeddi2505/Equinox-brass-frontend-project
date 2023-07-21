@@ -20,7 +20,7 @@ function ServiceSelection({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  //to handle switching btwn direct services and package services
+  // to handle switching btwn direct services and package services
   function handleServiceSwitch(serviceData, isPackages) {
     handleServiceGroup(isPackages, serviceData);
     handleServicePackage(isPackages, serviceData);
@@ -112,7 +112,7 @@ function ServiceSelection({
         <>
           <Divider />
           <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
-            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_PACKAGE}
+            <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} /> {locales[language].SERVICE_PACKAGE}
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {
