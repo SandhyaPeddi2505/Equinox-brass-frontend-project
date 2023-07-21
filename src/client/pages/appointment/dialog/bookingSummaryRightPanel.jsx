@@ -277,8 +277,6 @@ function BookingSummaryRightPanel({
                 <Typography>
                   {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
-                    : customGratuityValue
-                    ? `(${customGratuityValue}%)`
                     : ""}{" "}
                   ${gratuityAmount}
                 </Typography>
