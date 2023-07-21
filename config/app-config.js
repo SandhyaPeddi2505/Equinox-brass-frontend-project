@@ -462,5 +462,10 @@ module.exports = {
     MONTH: "Month",
     WEEK: "Week",
     DAY: "Day"
+  },
+  APPOINTMENT_CONSTANSTS: {
+    SERVICEGROUP_NAME: "serviceGroupName",
+    EMPLOYEE_NAME: "employeeName",
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
   }
 };
