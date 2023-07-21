@@ -124,10 +124,15 @@ function BookingSummaryRightPanel({
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
-                                      <Close
-                                        sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
-                                      />
+                                      <Box sx={{ display: "flex" }}>
+                                        <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                          ${eachAddOn.rate}
+                                        </Typography>
+                                        <Close
+                                          sx={AppointmentStyles().rateCloseButton}
+                                          onClick={() => handleAddOnChange(eachAddOn)}
+                                        />
+                                      </Box>
                                     </Box>
                                   </Grid>
                                 );
@@ -145,93 +150,96 @@ function BookingSummaryRightPanel({
           </Box>
         </Box>
 
-        <Box
-          sx={{
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-            padding: 2
-          }}
-        >
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
-            <Box sx={{ display: "flex", gap: "12px" }}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
-              <IconButton
-                sx={{ paddingTop: "0" }}
-                aria-label="expand row"
-                size="small"
-                onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
-              >
-                {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
-              </IconButton>
+        {recurringDetails?.length ? (
+          <Box
+            sx={{
+              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+              padding: 2
+            }}
+          >
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
+              <Box sx={{ display: "flex", gap: "12px" }}>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
+                >
+                  {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+                </IconButton>
+              </Box>
             </Box>
-          </Box>
-          <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
-            <Box sx={AppointmentStyles().recurringCollapseBox}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>
-                {locales[language].RECURRING_EVENT_DETAILS}
-              </Typography>
-              {recurringDetails?.length
-                ? recurringDetails.map((item) => {
-                    const selections = item?.recurring?.recurring_type_selections;
-                    return (
-                      <>
-                        <Box sx={{ marginTop: "20px" }}>
-                          <Typography sx={AppointmentStyles().summarySubTitle}>
-                            {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
+
+            <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
+              <Box sx={AppointmentStyles().recurringCollapseBox}>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>
+                  {locales[language].RECURRING_EVENT_DETAILS}
+                </Typography>
+                {recurringDetails.map((item) => {
+                  const selections = item?.recurring?.recurring_type_selections;
+                  return (
+                    <>
+                      <Box sx={{ marginTop: "20px" }}>
+                        <Typography sx={AppointmentStyles().summarySubTitle}>
+                          {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
+                        </Typography>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                          <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            {locales[language].DURATION}
                           </Typography>
-                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                            <Typography sx={AppointmentStyles().recurringCollapseText}>
-                              {locales[language].DURATION}
-                            </Typography>
-                            <Typography sx={AppointmentStyles().recurringCollapseText}>
-                              {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                              {locales[language].TO}{" "}
-                              {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                            </Typography>
-                          </Box>
-                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                            <Grid container>
-                              <Grid item lg={4}>
-                                <Typography sx={AppointmentStyles().recurringCollapseText}>
-                                  {locales[language].OCCURS_EVERY}
-                                </Typography>
-                              </Grid>
-                              <Grid item lg={8}>
-                                <Typography sx={AppointmentStyles().recurringCollapseText}>
-                                  <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
-                                    {selections &&
-                                      Object.keys(selections)?.length &&
-                                      renderRecurringText(
-                                        selections,
-                                        item?.recurring?.recurring_type,
-                                        item?.recurring?.recurring_frequency,
-                                        language
-                                      )}
-                                  </span>
-                                </Typography>
-                              </Grid>
-                            </Grid>
-                          </Box>
-                          <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-                            <Typography sx={AppointmentStyles().recurringCollapseText}>
-                              {locales[language].TOTAL}
-                            </Typography>
-                            <Typography sx={AppointmentStyles().recurringCollapseText}>
-                              {servicesWithRecurring?.length
-                                ? getPriceFormat(
-                                    servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
-                                  )
-                                : 0}
-                            </Typography>
-                          </Box>
+                          <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            {locales[language].TO}{" "}
+                            {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                          </Typography>
                         </Box>
-                      </>
-                    );
-                  })
-                : ""}
-            </Box>
-          </Collapse>
-        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                          <Grid container>
+                            <Grid item lg={4}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                {locales[language].OCCURS_EVERY}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={8}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
+                                  {selections &&
+                                    Object.keys(selections)?.length &&
+                                    renderRecurringText(
+                                      selections,
+                                      item?.recurring?.recurring_type,
+                                      item?.recurring?.recurring_frequency,
+                                      language
+                                    )}
+                                </span>
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                          <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            {locales[language].TOTAL}
+                          </Typography>
+                          <Typography sx={AppointmentStyles().recurringCollapseText}>
+                            {servicesWithRecurring?.length
+                              ? getPriceFormat(
+                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                )
+                              : 0}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </>
+                  );
+                })}
+              </Box>
+            </Collapse>
+          </Box>
+        ) : (
+          ""
+        )}
         <Box
           sx={{
             borderBottom: "1px solid rgba(0, 0, 0, 0.12)",

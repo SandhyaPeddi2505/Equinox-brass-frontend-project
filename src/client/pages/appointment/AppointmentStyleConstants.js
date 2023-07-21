@@ -328,6 +328,7 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.header.groupText
   };
   const notesDescription = {
+    fontFamily: "Poppins",
     color: (theme) => theme.palette.secondary.grey,
     width: "100%",
     border: "none",
@@ -499,10 +500,7 @@ const AppointmentStyles = () => {
     color: "#84858F",
     fontFamily: "Poppins",
     fontWeight: "400",
-    marginTop: "16px",
-    bottom: "99px",
-    width: "40%",
-    position: "fixed"
+    marginTop: "28px"
   };
   const serviceNoteToolTip = {
     width: "16px",
@@ -599,7 +597,10 @@ const AppointmentStyles = () => {
     padding: "8px 20px",
     fontSize: "12px",
     borderColor: "#6391FC",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    "&:hover": {
+      color: "#6391FC"
+    }
   };
   const gratuitySelected = {
     width: "10%",

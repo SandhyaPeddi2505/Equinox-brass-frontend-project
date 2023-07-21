@@ -52,22 +52,31 @@ const SelectLocation = ({
           setIsLoading(false);
           if (resp?.payload?.data) {
             setLocationData(resp.payload.data);
-            const data = resp.payload.data?.find((item) => item.type === constants.locationType);
-            const defaultLocation = data || null;
-            if (!selectedStates?.location?.id) {
-              setSelectedStates({
-                ...selectedStates,
-                location: defaultLocation
-              });
-            }
           }
         })
         .catch((e) => {
           setIsLoading(false);
         });
     }
-  }, [clientID, isFormEditMode, selectedStates]);
+  }, [clientID, isFormEditMode]);
 
+  const isSkipSecondRun = useRef(true);
+  useEffect(() => {
+    if (isSkipSecondRun.current) {
+      isSkipSecondRun.current = false;
+      return;
+    }
+    if (locationData && Object.keys(locationData)?.length && !selectedStates?.location) {
+      const data = locationData.find((item) => item.type === constants.locationType);
+      const defaultLocation = data || null;
+      if (!selectedStates?.location?.id) {
+        setSelectedStates({
+          ...selectedStates,
+          location: defaultLocation
+        });
+      }
+    }
+  }, [locationData, selectedStates]);
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
       setAllLocation(resp?.payload?.data);

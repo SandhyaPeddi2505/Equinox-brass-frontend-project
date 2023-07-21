@@ -144,15 +144,11 @@ const UpdateAppointmentDialog = ({
 
   const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
-      const services = [];
-      getAllValidServices(allTabsPayload, serviceAddOns, services);
-
       delete appointmentDetails.customer;
 
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
-        services,
         appointmentDate: selectedDate,
         appointmentDetails
       });
@@ -176,13 +172,28 @@ const UpdateAppointmentDialog = ({
     }
   };
   const handleRemoveService = (service) => {
-    if (serviceSelection?.length && serviceSelection.find((e) => e.serviceId === service.serviceId)) {
+    if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
       }
-      setServiceSelection((prevSelectedNodes) =>
-        prevSelectedNodes.filter((node) => ![service.serviceId].includes(node.serviceId))
-      );
+      setServiceAddOns((prev) => prev.filter((node) => ![service.id].includes(node.serviceId)));
+      const modifyAllTabsPayload = [];
+      allTabsPayload.forEach((item) => {
+        if (item.services?.length) {
+          let modifiedServices = [];
+          item.services.forEach((eachService) => {
+            if (eachService.id !== service.id) {
+              modifiedServices.push(eachService);
+            }
+          });
+          modifyAllTabsPayload.push({
+            ...item,
+            services: modifiedServices
+          });
+        }
+      });
+      setAllTabsPayload(modifyAllTabsPayload);
+      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
     }
   };
 
@@ -379,6 +390,7 @@ const UpdateAppointmentDialog = ({
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
           isFormEditMode={isFormEditMode}
+          services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
         />
       ) : (
         <Dialog
