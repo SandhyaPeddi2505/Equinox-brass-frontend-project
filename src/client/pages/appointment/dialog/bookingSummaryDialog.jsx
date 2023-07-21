@@ -25,7 +25,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat, getTimeStampFormat } from "@utils/date";
+import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 
 const BookingSummaryDialog = ({
@@ -62,7 +62,6 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
-
   //calculating gratuity
   useEffect(() => {
     if (servicesTotalAmount > 0) {
@@ -203,6 +202,7 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
+
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
       setSuccessData(resp);

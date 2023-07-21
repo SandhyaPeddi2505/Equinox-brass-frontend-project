@@ -137,7 +137,7 @@ export default function AddNewRoleDialog(props) {
                 <Divider sx={RolesStyles().dialogDivider}></Divider>
               </Box>
               <DialogContent sx={RolesStyles().backgroundColor}>
-                <Box sx={{ mb: 3 }}>
+                <Box>
                   <TextFieldInput
                     isRequired
                     type={"text"}

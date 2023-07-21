@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress } from "@mui/material";
+import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress, IconButton } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import CloseIcon from "@mui/icons-material/Close";
 import DateCalendarNotes from "./dateCalendarNotes";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -18,6 +19,7 @@ import moment from "moment";
 
 const SelectDateTime = ({
   selectedStates,
+  handleClose,
   serviceSelectionGrouped,
   setAllTabsPayload,
   allTabsPayload,
@@ -145,10 +147,21 @@ const SelectDateTime = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
-
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
+            <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleClose}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <CloseIcon sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
         <Grid container spacing={1}>
           <Grid item lg={8}>
             <Divider sx={AppointmentStyles().dividerText}>
