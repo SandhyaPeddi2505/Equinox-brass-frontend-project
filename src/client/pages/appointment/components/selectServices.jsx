@@ -27,7 +27,8 @@ const SelectServices = ({
   servicePackageSelection,
   locationId,
   isFormEditMode,
-  isDisableFormValues
+  isDisableFormValues,
+  handleRemoveService
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -35,7 +36,6 @@ const SelectServices = ({
   const isServiceGroupsLoading = useSelector((state) => state.appointment.loading);
   const servicesByLocation = useSelector((state) => state.appointment?.data?.data);
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
-  const [serviceGroups, setServiceGroups] = useState([]);
   const [isShowServicePackages, setIsShowServicePackages] = useState(false);
   const [expanded, setExpanded] = useState([]);
   const [selectedServiceGroupData, setSelectedServiceGroupData] = useState(null);
@@ -64,54 +64,32 @@ const SelectServices = ({
   }, [locationId]);
 
   useEffect(() => {
-    if (selectedGroupId && serviceGroups?.length) {
-      const ServicesByServiceGroupId = serviceGroups.find((e) => e.serviceGroupId === selectedGroupId);
+    if (selectedGroupId && servicesByLocation?.length) {
+      const ServicesByServiceGroupId = servicesByLocation.find((e) => e.serviceGroupId === selectedGroupId);
       setSelectedServiceGroupData(ServicesByServiceGroupId);
+    } else {
+      setSelectedServiceGroupData(null);
     }
-  }, [serviceGroups, selectedGroupId]);
+  }, [servicesByLocation, selectedGroupId]);
 
   useEffect(() => {
-    if (defaultServiceGroup?.serviceGroupId && serviceGroups?.length) {
-      if (serviceGroups.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
+    if (defaultServiceGroup?.serviceGroupId && servicesByLocation?.length) {
+      if (servicesByLocation.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
         setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
       } else {
-        setSelectedGroupId(serviceGroups[0]?.serviceGroupId);
+        setSelectedGroupId(servicesByLocation[0]?.serviceGroupId);
       }
-    }
-  }, [defaultServiceGroup, serviceGroups]);
-
-  useEffect(() => {
-    if (servicesByLocation?.length) {
-      setServiceGroups(servicesByLocation);
-    }
-  }, [servicesByLocation]);
-
-  useEffect(() => {
-    if (serviceSelection?.length || servicePackageSelection?.length) {
-      const allServices = serviceSelection.concat(servicePackageSelection);
-      const grouped_data = _.groupBy(allServices, "serviceGroupName");
-      const modifiedData = Object.keys(grouped_data).map((item) => {
-        return {
-          serviceGroupName: item,
-          serviceGroupId: grouped_data[item][0]?.eventGroupId,
-          services: grouped_data[item]
-        };
-      });
-      setServiceSelectionGrouped(modifiedData);
     } else {
-      setServiceSelectionGrouped([]);
+      setSelectedGroupId(null);
     }
-  }, [serviceSelection, servicePackageSelection]);
+  }, [defaultServiceGroup, servicesByLocation]);
 
   const handleServiceGroup = (event, service) => {
     if (event?.stopPropagation) {
       event.stopPropagation();
     }
     if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
-      if (serviceSelection?.length === 1) {
-        setServiceSelectionGrouped([]);
-      }
-      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
+      handleRemoveService(service);
     } else {
       if (service.services) {
         delete service.services;
@@ -180,7 +158,7 @@ const SelectServices = ({
           }
         });
       }
-      serviceGroups.forEach((item) => {
+      servicesByLocation.forEach((item) => {
         if (item.services?.length) {
           getServiceDetails(item);
         }
@@ -247,7 +225,7 @@ const SelectServices = ({
               <>
                 <Grid item lg={7} md={7}>
                   <ServiceGroupTabs
-                    serviceGroups={serviceGroups}
+                    serviceGroups={servicesByLocation}
                     setSelectedGroupId={setSelectedGroupId}
                     selectedGroupId={selectedGroupId}
                     serviceSelection={serviceSelection}

@@ -57,14 +57,14 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
-  const [customGratuityValue, setCustomGratuityValue] = useState("");
+  const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
   //calculating gratuity
   useEffect(() => {
-    if (servicesTotalAmount) {
+    if (servicesTotalAmount > 0) {
       if (gratuityType === GRATUITY.CASH) {
         setGratuityAmount(0);
       } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
@@ -74,6 +74,8 @@ const BookingSummaryDialog = ({
       } else {
         setGratuityAmount(0);
       }
+    } else {
+      setGratuityAmount(0);
     }
   }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
 
@@ -201,6 +203,20 @@ const BookingSummaryDialog = ({
     modifiedBy: createdBy
   };
 
+  const handleApiResponse = (resp, isUpdate) => {
+    if (resp) {
+      setSuccessData(resp);
+      handleAppointmentSuccess(true);
+    } else {
+      showSnackBar({
+        open: true,
+        message: isUpdate
+          ? locales[language].FAILED_TO_UPDATE_APPOINTMENT
+          : locales[language].FAILED_TO_CREATE_APPOINTMENT,
+        type: "error"
+      });
+    }
+  };
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -215,8 +231,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, true);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -233,8 +248,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -301,6 +315,7 @@ const BookingSummaryDialog = ({
                       gratuityPercent={gratuityPercent}
                       setGratuityPercent={setGratuityPercent}
                       servicesWithRecurring={servicesWithRecurring}
+                      isFormEditMode={isFormEditMode}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>

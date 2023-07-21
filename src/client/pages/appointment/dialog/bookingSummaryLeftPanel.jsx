@@ -69,17 +69,18 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
           )}
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>
-            {services.length &&
-              services.map((item) => {
-                if (item) {
-                  return (
-                    <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
-                    </Typography>
-                  );
-                }
-                return null;
-              })}
+            {services.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
+                        {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
+                      </Typography>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].LOCATION}</Typography>
@@ -89,34 +90,36 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].PRACTITIONER}</Typography>
-            {services?.length &&
-              services.map((item) => {
-                if (item) {
-                  return (
-                    <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {item?.selectedPractitioner?.name?.split(" ")[0]}
-                    </Typography>
-                  );
-                }
-                return null;
-              })}
+            {services?.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
+                        {item?.selectedPractitioner?.name?.split(" ")[0]}
+                      </Typography>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].SERVICES}</Typography>
-            {services?.length &&
-              services.map((item) => {
-                if (item) {
-                  return (
-                    <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>
-                        {item?.selectedPractitioner?.name?.split(" ")[0]}
-                      </Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
-                    </Box>
-                  );
-                }
-                return null;
-              })}
+            {services?.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
+                        <Typography sx={AppointmentStyles().summarySubTitle}>
+                          {item?.selectedPractitioner?.name?.split(" ")[0]}
+                        </Typography>
+                        <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
+                      </Box>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].ADD_ONS}</Typography>

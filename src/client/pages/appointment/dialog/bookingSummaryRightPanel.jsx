@@ -47,7 +47,8 @@ function BookingSummaryRightPanel({
   gratuityType,
   setGratuityType,
   recurringDetails,
-  servicesWithRecurring
+  servicesWithRecurring,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -109,10 +110,12 @@ function BookingSummaryRightPanel({
                                 <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                   ${item.basePrice}
                                 </Typography>
-                                <Close
-                                  sx={AppointmentStyles().rateCloseButton}
-                                  onClick={() => handleRemoveService(item)}
-                                />
+                                {!isFormEditMode && (
+                                  <Close
+                                    sx={AppointmentStyles().rateCloseButton}
+                                    onClick={() => handleRemoveService(item)}
+                                  />
+                                )}
                               </Box>
                             </Box>
                           </Grid>
@@ -128,10 +131,12 @@ function BookingSummaryRightPanel({
                                         <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                           ${eachAddOn.rate}
                                         </Typography>
-                                        <Close
-                                          sx={AppointmentStyles().rateCloseButton}
-                                          onClick={() => handleAddOnChange(eachAddOn)}
-                                        />
+                                        {!isFormEditMode && (
+                                          <Close
+                                            sx={AppointmentStyles().rateCloseButton}
+                                            onClick={() => handleAddOnChange(eachAddOn)}
+                                          />
+                                        )}
                                       </Box>
                                     </Box>
                                   </Grid>
@@ -270,7 +275,7 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : customGratuityValue
                     ? `(${customGratuityValue}%)`
