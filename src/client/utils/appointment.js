@@ -296,3 +296,19 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
   }
   return list;
 };
+
+export const checkPractitionerData = (practitionerDetails, serviceId) => {
+  let serviceData;
+  if (practitionerDetails?.length) {
+    practitionerDetails.forEach((group) => {
+      if (group?.services?.length) {
+        group.services.forEach((service) => {
+          if (serviceId === service.id) {
+            serviceData = service;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
+};

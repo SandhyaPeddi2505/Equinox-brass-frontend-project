@@ -465,5 +465,7 @@
   "SELECT_NEW_DATE_TIME": "Select New Date & Time",
   "TIME_ERROR": "Minimum time sholud be 30 min",
   "TO": "to",
-  "TOTAL": "Total"
+  "TOTAL": "Total",
+  "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
+  "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment."
 }

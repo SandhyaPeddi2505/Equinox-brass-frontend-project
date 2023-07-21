@@ -32,7 +32,9 @@ const NewAppointment = ({
   selectUserApproach,
   setIsShowBackButton,
   isFormEditMode,
-  isDisableFormValues
+  isDisableFormValues,
+  setSelectedStates,
+  setPreferredLocationName
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -107,6 +109,8 @@ const NewAppointment = ({
                 setIsShowBackButton(true);
                 setSelectedCustomer(value);
                 setCustomerId(value.clientId);
+                setSelectedStates({});
+                setPreferredLocationName(null);
               }
             }}
             resetField={() => {
