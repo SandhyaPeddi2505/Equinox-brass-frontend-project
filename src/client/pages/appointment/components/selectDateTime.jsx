@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress } from "@mui/material";
+import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress, IconButton } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
+import CloseIcon from "@mui/icons-material/Close";
 import DateCalendarNotes from "./dateCalendarNotes";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -12,12 +13,13 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import { getPractitionersAvailabilities } from "@redux/slices/appointmentSlice";
 import AvailabilityTabs from "./availabilityTabs";
 import AvailabilityTimeSlots from "./availabilityTimeSlots";
-import { getDateISO } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 
 const SelectDateTime = ({
   selectedStates,
+  handleClose,
   serviceSelectionGrouped,
   setAllTabsPayload,
   allTabsPayload,
@@ -35,29 +37,29 @@ const SelectDateTime = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [availabilities, setAvailabilities] = useState([]);
   const [availabilitiesPayload, setAvailabilitiesPayload] = useState({});
-
+  const locationId = selectedStates?.location?.id;
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
-    serviceSelectionGrouped.forEach((serviceGrp) => {
-      const services = [];
-      if (serviceGrp.services?.length) {
-        serviceGrp.services.forEach((element) => {
-          if (element.trainerPref) {
-            services.push(element);
-          }
-        });
-      }
-      if (services.length) {
-        serviceGroups.push({
-          ...serviceGrp,
-          services
-        });
-      }
-    });
-    if (serviceGroups?.length) {
-      setServicesWithPractitioners(serviceGroups);
+    if (serviceSelectionGrouped?.length) {
+      serviceSelectionGrouped.forEach((serviceGrp) => {
+        const services = [];
+        if (serviceGrp.services?.length) {
+          serviceGrp.services.forEach((element) => {
+            if (element.trainerPref) {
+              services.push(element);
+            }
+          });
+        }
+        if (services.length) {
+          serviceGroups.push({
+            ...serviceGrp,
+            services
+          });
+        }
+      });
     }
+    setServicesWithPractitioners(serviceGroups);
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
@@ -72,11 +74,13 @@ const SelectDateTime = ({
           });
         }
       }
+    } else {
+      setSelectedCriteria({});
     }
   }, [servicesWithPractitioners]);
 
   useEffect(() => {
-    if (Object.keys(selectedCriteria)?.length) {
+    if (locationId && Object.keys(selectedCriteria)?.length) {
       const apiPayload = {
         selectedIds: [],
         unselectedIds: null,
@@ -98,13 +102,14 @@ const SelectDateTime = ({
               apiPayload.unselectedIds = service.unSelectedIds?.length
                 ? service.unSelectedIds.map((item) => item.id)
                 : [];
+              apiPayload.locationId = locationId;
               setAvailabilitiesPayload(apiPayload);
             }
           });
         }
       });
     }
-  }, [selectedCriteria]);
+  }, [locationId, selectedCriteria]);
 
   const fetchAvailabilities = (payload) => {
     setIsLoading(true);
@@ -122,7 +127,7 @@ const SelectDateTime = ({
 
   useEffect(() => {
     if (Object.keys(availabilitiesPayload)?.length) {
-      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getDateISO(selectedDate) });
+      fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getYearMonthDateFormat(selectedDate) });
     }
   }, [availabilitiesPayload, selectedDate]);
 
@@ -142,10 +147,21 @@ const SelectDateTime = ({
 
   return (
     <>
-      <Box sx={{ margin: "60px" }}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
-
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
+            <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleClose}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <CloseIcon sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
         <Grid container spacing={1}>
           <Grid item lg={8}>
             <Divider sx={AppointmentStyles().dividerText}>
@@ -189,7 +205,7 @@ const SelectDateTime = ({
                   selectedCriteria={selectedCriteria}
                   setSelectedSlots={setSelectedSlots}
                   setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}          
+                  allTabsPayload={allTabsPayload}
                 />
               )}
             </div>

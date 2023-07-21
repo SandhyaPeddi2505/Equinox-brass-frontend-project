@@ -15,6 +15,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -99,7 +100,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   };
   const formValues = {
     date: new Date(selectedEvent?.start),
-    timeSlot: selectedEvent?.start + selectedEvent?.end,
+    timeSlot: selectedEvent?.start + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -158,7 +159,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
       setOpenWarningDialog(true);
     } else {
       onClose();
-      navigate("/appointment-details", { state: { selectedEvent } });  
+      navigate("/appointment-details", { state: { selectedEvent } });
     }
   };
 
@@ -190,7 +191,17 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
 
   return (
     <>
-      <Box sx={CalendarStyles().popOverContainer}>
+      <Box
+        sx={{
+          padding: "18px",
+          maxWidth: "428px",
+          backgroundImage: `url(${popoverBgImage})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "436px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+          borderRadius: "10px"
+        }}
+      >
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>

@@ -14,6 +14,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
+import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
 import { getTimeSlots, getInitials, getFullName } from "@utils/appointment";
@@ -121,7 +122,17 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
   };
   return (
     <>
-      <Box sx={CalendarStyles().popOverContainer}>
+      <Box
+        sx={{
+          padding: "18px",
+          maxWidth: "428px",
+          backgroundImage: `url(${popoverBgImage})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "436px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+          borderRadius: "10px"
+        }}
+      >
         <Box sx={CalendarStyles().popOverContent}>
           <Box sx={CalendarStyles().popOverHeader}>
             <Box sx={CalendarStyles().popOverInitials}>

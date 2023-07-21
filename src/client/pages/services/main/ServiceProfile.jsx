@@ -32,7 +32,11 @@ const ServiceProfile = ({
   setSelectedGroupId,
   setGroupData,
   setDataForGroupDetails,
-  setIsLoading
+  setIsLoading,
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox,
+  serviceGrpCheck
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -90,7 +94,8 @@ const ServiceProfile = ({
       duration: Profile?.duration,
       prepTime: Profile?.prepTime,
       cleanupTime: Profile?.cleanupTime,
-      instructions: Profile?.instructions
+      instructions: Profile?.instructions,
+      isServiceGroup: serviceGrpCheck
     }
   });
 
@@ -112,9 +117,9 @@ const ServiceProfile = ({
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
-
+    obj.parentServiceId = Profile?.parentServiceId || 0;
     const duration = parseInt(obj.duration);
-    if (duration < 15) {
+    if (!serviceGrpCheck && duration < 15) {
       dispatch(
         showSnackBar({
           open: true,
@@ -234,15 +239,22 @@ const ServiceProfile = ({
   };
   const handleClose = () => {
     setIsOpen(!open);
+    setSubServiceGroupCheckbox(false);
   };
+
+  const isSubService =
+    servicesListData.length > 0 &&
+    servicesListData.some((s) => {
+      return s.serviceId === Profile.parentServiceId;
+    });
 
   return (
     <Box sx={{ flexGrow: 1 }}>
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-            <Grid md={4} p={0}>
-              <Item>
+            <Grid md={4} p={0} sx={{ padding: 0 }}>
+              <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   isRequired
                   id="name"
@@ -254,7 +266,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid md={8} p={0}>
+            <Grid md={8} p={0} sx={{ padding: 0 }}>
               <Item>
                 <TextFieldInput
                   id="description"
@@ -266,7 +278,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
+            <Grid xs={2} sm={4} md={4} p={0} sx={{ padding: 0 }}>
               <Item>
                 <Controller
                   name="serviceGroupId"
@@ -276,6 +288,7 @@ const ServiceProfile = ({
                     <FormControl sx={{ width: "100%" }}>
                       <InputLabel id="serviceGroupId-helper-label">{locales[language].SERVICE_GROUP_NAME}</InputLabel>
                       <Select
+                        disabled={serviceGrpCheck}
                         labelId="serviceGroupId-helper-label"
                         value={groupId}
                         label={locales[language].SERVICE_GROUP_NAME}
@@ -297,90 +310,96 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>{serviceDropdown()}</Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <TextFieldInput
-                  isRequired
-                  id="basePrice"
-                  defaultValue={Profile?.basePrice}
-                  label={locales[language].BASE_PRICE}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ mb: 2 }}
-                  control={control}
-                />
-              </Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <TextFieldInput
-                  isRequired
-                  id="eventCode"
-                  label={locales[language].SERVICE_CODE}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ mb: 2 }}
-                  control={control}
-                />
-              </Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>{priceByLocDropdown()}</Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <TextFieldInput
-                  isRequired
-                  id="duration"
-                  label={locales[language].DURATION}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ mb: 2 }}
-                  control={control}
-                />
-              </Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <TextFieldInput
-                  isRequired
-                  id="prepTime"
-                  label={locales[language].PREPARATION_TIME}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ mb: 2 }}
-                  control={control}
-                />
-              </Item>
-            </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
-                <TextFieldInput
-                  isRequired
-                  id="cleanupTime"
-                  label={locales[language].CLEANUP_TIME}
-                  variant="outlined"
-                  fullWidth
-                  sx={{ mb: 2 }}
-                  control={control}
-                />
-              </Item>
-            </Grid>
+            {serviceGrpCheck ? (
+              ""
+            ) : (
+              <>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>{serviceDropdown()}</Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextFieldInput
+                      isRequired
+                      id="basePrice"
+                      defaultValue={Profile?.basePrice}
+                      label={locales[language].BASE_PRICE}
+                      variant="outlined"
+                      fullWidth
+                      sx={{ mb: 2 }}
+                      control={control}
+                    />
+                  </Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextFieldInput
+                      isRequired
+                      id="eventCode"
+                      label={locales[language].SERVICE_CODE}
+                      variant="outlined"
+                      fullWidth
+                      sx={{ mb: 2 }}
+                      control={control}
+                    />
+                  </Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>{priceByLocDropdown()}</Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextFieldInput
+                      isRequired
+                      id="duration"
+                      label={locales[language].DURATION}
+                      variant="outlined"
+                      fullWidth
+                      sx={{ mb: 2 }}
+                      control={control}
+                    />
+                  </Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextFieldInput
+                      isRequired
+                      id="prepTime"
+                      label={locales[language].PREPARATION_TIME}
+                      variant="outlined"
+                      fullWidth
+                      sx={{ mb: 2 }}
+                      control={control}
+                    />
+                  </Item>
+                </Grid>
+                <Grid xs={2} sm={4} md={4} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextFieldInput
+                      isRequired
+                      id="cleanupTime"
+                      label={locales[language].CLEANUP_TIME}
+                      variant="outlined"
+                      fullWidth
+                      sx={{ mb: 2 }}
+                      control={control}
+                    />
+                  </Item>
+                </Grid>
 
-            <Grid xs={12} sm={12} md={12} p={0}>
-              <Item>
-                <TextField
-                  {...register("instructions")}
-                  id="instructions"
-                  label="Instructions"
-                  variant="outlined"
-                  fullWidth
-                />
-              </Item>
-            </Grid>
+                <Grid xs={12} sm={12} md={12} p={0}>
+                  <Item sx={{ padding: 0 }}>
+                    <TextField
+                      {...register("instructions")}
+                      id="instructions"
+                      label="Instructions"
+                      variant="outlined"
+                      fullWidth
+                    />
+                  </Item>
+                </Grid>
+              </>
+            )}
           </Grid>
         ) : (
           <>
@@ -456,11 +475,13 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            <Box sx={{ textAlign: "end" }}>
-              <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
-                {locales[language].ADD_SUB_SERVICE}
-              </Button>
-            </Box>
+            {Profile.isServiceGroup && (
+              <Box sx={{ textAlign: "end" }}>
+                <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
+                  {locales[language].ADD_SUB_SERVICE}
+                </Button>
+              </Box>
+            )}
           </>
         )}
       </form>
@@ -480,6 +501,9 @@ const ServiceProfile = ({
         setGroupData={setGroupData}
         setIsLoading={setIsLoading}
         setDataForGroupDetails={setDataForGroupDetails}
+        subServiceGroupCheckbox={subServiceGroupCheckbox}
+        setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        isSubService={isSubService}
       />
     </Box>
   );

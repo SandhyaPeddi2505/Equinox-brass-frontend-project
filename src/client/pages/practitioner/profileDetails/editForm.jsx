@@ -1,6 +1,6 @@
 import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, GENDERS, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -19,7 +19,7 @@ const details = (props) => {
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const { getData } = props;
-  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
+  const { technicianDetails } = props;
   const formValues = {
     firstName: technicianDetails?.firstName || "",
     lastName: technicianDetails?.lastName || "",
@@ -91,6 +91,7 @@ const details = (props) => {
         );
       })
       .catch((err) => {
+        props.handleEdit();
         dispatch(
           showSnackBar({
             open: true,
@@ -247,19 +248,19 @@ const details = (props) => {
                     width="100%"
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value?.toLowerCase())}
+                    value={String(field?.value)}
                     helperText={errors.gender ? errors.gender.message : null}
                     SelectProps={styleData.dropdownBackground}
                   >
-                    {genders &&
-                      genders.map((option) => (
+                    {GENDERS &&
+                      GENDERS.map((option) => (
                         <MenuItem
-                          key={option.key}
-                          value={option.value}
+                          key={option.id}
+                          value={option.id}
                           sx={{ minWidth: "100%" }}
                           sx={CommonStyleConstants().selectListItem}
                         >
-                          {option.label}
+                          {option.name}
                         </MenuItem>
                       ))}
                   </TextField>

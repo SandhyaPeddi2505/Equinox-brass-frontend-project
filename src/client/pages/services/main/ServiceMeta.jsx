@@ -1,10 +1,10 @@
-import { Box, Chip, IconButton, Paper, Switch, Tab, Typography } from "@mui/material";
+import { Box, Chip, IconButton, Paper, Switch, Tab, Typography, CircularProgress } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-
+import stepperStyle from "../../../components/CommonStyleConstants";
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -42,7 +42,10 @@ const ServiceMeta = ({
   setGroupData,
   setDataForGroupDetails,
   setIsLoading,
-  disableGroupsFields
+  disableGroupsFields,
+  servicesListData,
+  subServiceGroupCheckbox,
+  setSubServiceGroupCheckbox
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -229,7 +232,8 @@ const ServiceMeta = ({
       maxClient: null,
       showInMemberApp: e.target.checked,
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
-      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds
+      complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
+      isServiceGroup: serviceDetails?.isServiceGroup
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
@@ -265,7 +269,7 @@ const ServiceMeta = ({
             <>
               <Box sx={ServiceStyles().listItemParentBox}>
                 <Typography sx={ServiceStyles().groupServiceName}>
-                  {serviceDetails?.name} 
+                  {serviceDetails?.name}
                   {selectedService?.isServiceGroup ? (
                     " "
                   ) : (
@@ -391,6 +395,7 @@ const ServiceMeta = ({
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
+                      serviceGrpCheck={selectedService?.isServiceGroup ? true : false}
                       selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
@@ -415,6 +420,9 @@ const ServiceMeta = ({
                       setGroupData={setGroupData}
                       setDataForGroupDetails={setDataForGroupDetails}
                       setIsLoading={setIsLoading}
+                      servicesListData={servicesListData}
+                      subServiceGroupCheckbox={subServiceGroupCheckbox}
+                      setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
                     />
                   </TabPanel>
                   {locationDetailsData && (
@@ -456,7 +464,11 @@ const ServiceMeta = ({
           ) : (
             <Box>
               <Typography variant="h5" mt="25px" align="center">
-                {hasServicesData ? locales[language].LOADING_DATA : locales[language].SERVICES_NOT_FOUND}
+                {hasServicesData ? (
+                  <CircularProgress color="inherit" size={16} />
+                ) : (
+                  locales[language].SERVICES_NOT_FOUND
+                )}
               </Typography>
             </Box>
           )}

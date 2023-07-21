@@ -152,16 +152,50 @@ export const getSelectedKeyValue = (data, employeeId, serviceId) => {
   }
   return value;
 };
-export function getServicesTotalAmount(services) {
+export function getServicesTotalAmount(services, validServices, servicesWithRecurring) {
   let total = 0;
   if (services.length) {
     services.forEach((item) => {
-      if (services.length && services.find((e) => e.id === item.id)) {
-        total += item.basePrice;
+      if (services.length && validServices.find((e) => e.id === item.id)) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const appointmentsCount = Number(recurringService?.appointmentCount) || 0;
+        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        let addonsTotalAmount = 0;
+        if (addons?.length) {
+          addons.forEach((eachAddon) => {
+            addonsTotalAmount += eachAddon.rate;
+          });
+        }
+        if (addonsTotalAmount && appointmentsCount) {
+          total += appointmentsCount * Number(addonsTotalAmount);
+        } else if (addonsTotalAmount) {
+          total += addonsTotalAmount;
+        }
+        if (recurringService) {
+          total += recurringService.recurringCharges;
+        } else {
+          total += item.basePrice;
+        }
       }
     });
   }
   return total;
+}
+export function getServicesTotalTax(services, validServices, servicesWithRecurring) {
+  let totalTax = 0;
+  if (services.length) {
+    services.forEach((item) => {
+      if (services.length && validServices.find((e) => e.id === item.id)) {
+        const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        if (recurringService) {
+          totalTax += Number(recurringService.tax);
+        } else {
+          totalTax += Number(item?.taxdetails?.tax);
+        }
+      }
+    });
+  }
+  return totalTax;
 }
 
 export function getPercentage(partialValue, totalValue) {
@@ -261,4 +295,20 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
     });
   }
   return list;
+};
+
+export const checkPractitionerData = (practitionerDetails, serviceId) => {
+  let serviceData;
+  if (practitionerDetails?.length) {
+    practitionerDetails.forEach((group) => {
+      if (group?.services?.length) {
+        group.services.forEach((service) => {
+          if (serviceId === service.id) {
+            serviceData = service;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
 };
