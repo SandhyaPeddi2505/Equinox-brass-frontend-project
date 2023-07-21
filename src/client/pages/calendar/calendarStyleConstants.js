@@ -398,7 +398,7 @@ const CalendarStyles = () => {
     marginTop: "8px"
   };
   const serviceText = {
-    fontWeight: "400",
+    fontWeight: "500",
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
