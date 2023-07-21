@@ -39,25 +39,25 @@ const SelectDateTime = ({
   // selecting only services which are having practitioners
   useEffect(() => {
     const serviceGroups = [];
-    serviceSelectionGrouped.forEach((serviceGrp) => {
-      const services = [];
-      if (serviceGrp.services?.length) {
-        serviceGrp.services.forEach((element) => {
-          if (element.trainerPref) {
-            services.push(element);
-          }
-        });
-      }
-      if (services.length) {
-        serviceGroups.push({
-          ...serviceGrp,
-          services
-        });
-      }
-    });
-    if (serviceGroups?.length) {
-      setServicesWithPractitioners(serviceGroups);
+    if (serviceSelectionGrouped?.length) {
+      serviceSelectionGrouped.forEach((serviceGrp) => {
+        const services = [];
+        if (serviceGrp.services?.length) {
+          serviceGrp.services.forEach((element) => {
+            if (element.trainerPref) {
+              services.push(element);
+            }
+          });
+        }
+        if (services.length) {
+          serviceGroups.push({
+            ...serviceGrp,
+            services
+          });
+        }
+      });
     }
+    setServicesWithPractitioners(serviceGroups);
   }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
@@ -72,6 +72,8 @@ const SelectDateTime = ({
           });
         }
       }
+    } else {
+      setSelectedCriteria({});
     }
   }, [servicesWithPractitioners]);
 

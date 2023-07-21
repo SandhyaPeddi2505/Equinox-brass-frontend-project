@@ -113,34 +113,6 @@ function PractitionerGroupTabs({
     updatePractitionerId(serviceId, false, pId);
   };
 
-  const checkPractitionerData = (serviceId) => {
-    let serviceData;
-    practitionerDetails.forEach((group) => {
-      group.services.forEach((service) => {
-        if (serviceId === service.id) {
-          serviceData = service;
-        }
-      });
-    });
-    return serviceData;
-  };
-
-  useEffect(() => {
-    if (practitionerDetails?.length && serviceSelectionGrouped?.length) {
-      const updatedValues = serviceSelectionGrouped.map((group) => {
-        return {
-          ...group,
-          services: group.services.map((service) => {
-            return checkPractitionerData(service.id) ? checkPractitionerData(service.id) : service;
-          })
-        };
-      });
-      if (!isEmpty(updatedValues)) {
-        setServiceSelectionGrouped(updatedValues);
-      }
-    }
-  }, [practitionerDetails]);
-
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {
       if (group.services?.length) {
@@ -154,7 +126,7 @@ function PractitionerGroupTabs({
   };
 
   useEffect(() => {
-    if (serviceSelectionGrouped && serviceId) {
+    if (serviceSelectionGrouped?.length && serviceId) {
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
   }, [serviceSelectionGrouped, serviceId]);
@@ -162,7 +134,7 @@ function PractitionerGroupTabs({
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
 
   const getRadioOptions = (data, label, field) => {
-    return (
+    return data?.length ? (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
           {practitionerValues?.male?.length ? label === PRACTITIONER_TYPES.MALE_LABEL &&
@@ -216,6 +188,8 @@ function PractitionerGroupTabs({
           </RadioGroup>
         </FormControl>
       </Box>
+    ) : (
+      ""
     );
   };
   return (
