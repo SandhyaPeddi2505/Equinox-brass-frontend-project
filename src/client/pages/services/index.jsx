@@ -21,7 +21,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import serviceManagerStyle from "./ServicesStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
-
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const Services = (props) => {
@@ -68,6 +67,7 @@ const Services = (props) => {
         setIsLoading(false);
       });
   };
+  console.log(serviceGroup);
   useEffect(() => {
     const btnAttr = {
       pageHeader: locales[language].SERVICES,
@@ -137,8 +137,10 @@ const Services = (props) => {
   };
 
   const handleSelectedService = (e) => {
-    dispatch(getServiceDetailsById(e?.serviceId));
-    setSelectedService(e);
+    if (selectedService.serviceId !== e.serviceId) {
+      dispatch(getServiceDetailsById(e?.serviceId));
+      setSelectedService(e);
+    }
   };
 
   const getSelectedGroupId = (groupId) => {

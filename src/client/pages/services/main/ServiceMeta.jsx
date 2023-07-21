@@ -234,7 +234,7 @@ const ServiceMeta = ({
       showInMemberApp: e.target.checked,
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
       complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
-      isServiceGroup: selectedService?.isServiceGroup
+      isServiceGroup: serviceDetails?.isServiceGroup
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
@@ -465,7 +465,11 @@ const ServiceMeta = ({
           ) : (
             <Box>
               <Typography variant="h5" mt="25px" align="center">
-                {hasServicesData ? <CircularProgress color="inherit" size={16} /> : locales[language].SERVICES_NOT_FOUND}
+                {hasServicesData ? (
+                  <CircularProgress color="inherit" size={16} />
+                ) : (
+                  locales[language].SERVICES_NOT_FOUND
+                )}
               </Typography>
             </Box>
           )}

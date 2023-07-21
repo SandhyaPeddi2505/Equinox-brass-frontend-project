@@ -117,7 +117,7 @@ const ServiceProfile = ({
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
-
+    obj.parentServiceId = Profile?.parentServiceId || 0;
     const duration = parseInt(obj.duration);
     if (!serviceGrpCheck && duration < 15) {
       dispatch(
@@ -475,7 +475,7 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            {(Profile.parentServiceId === 0 || isSubService || Profile.isServiceGroup) && (
+            {Profile.isServiceGroup && (
               <Box sx={{ textAlign: "end" }}>
                 <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
                   {locales[language].ADD_SUB_SERVICE}
@@ -503,6 +503,7 @@ const ServiceProfile = ({
         setDataForGroupDetails={setDataForGroupDetails}
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        isSubService={isSubService}
       />
     </Box>
   );
