@@ -253,8 +253,8 @@ const ServiceProfile = ({
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-            <Grid md={4} p={0}>
-              <Item>
+            <Grid md={4} p={0} sx={{ padding: 0 }}>
+              <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   isRequired
                   id="name"
@@ -266,7 +266,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid md={8} p={0}>
+            <Grid md={8} p={0} sx={{ padding: 0 }}>
               <Item>
                 <TextFieldInput
                   id="description"
@@ -278,7 +278,7 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
+            <Grid xs={2} sm={4} md={4} p={0} sx={{ padding: 0 }}>
               <Item>
                 <Controller
                   name="serviceGroupId"
@@ -315,10 +315,10 @@ const ServiceProfile = ({
             ) : (
               <>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>{serviceDropdown()}</Item>
+                  <Item sx={{ padding: 0 }}>{serviceDropdown()}</Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextFieldInput
                       isRequired
                       id="basePrice"
@@ -332,7 +332,7 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextFieldInput
                       isRequired
                       id="eventCode"
@@ -345,10 +345,10 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>{priceByLocDropdown()}</Item>
+                  <Item sx={{ padding: 0 }}>{priceByLocDropdown()}</Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextFieldInput
                       isRequired
                       id="duration"
@@ -361,7 +361,7 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextFieldInput
                       isRequired
                       id="prepTime"
@@ -374,7 +374,7 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
                 <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextFieldInput
                       isRequired
                       id="cleanupTime"
@@ -388,7 +388,7 @@ const ServiceProfile = ({
                 </Grid>
 
                 <Grid xs={12} sm={12} md={12} p={0}>
-                  <Item>
+                  <Item sx={{ padding: 0 }}>
                     <TextField
                       {...register("instructions")}
                       id="instructions"
