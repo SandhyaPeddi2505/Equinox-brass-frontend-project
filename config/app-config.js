@@ -477,5 +477,10 @@ module.exports = {
     ManageLocations: 6,
     ManageBookings: 4,
     ViewSOAPnotes: 5
+  },
+  APPOINTMENT_CONSTANSTS: {
+    SERVICEGROUP_NAME: "serviceGroupName",
+    EMPLOYEE_NAME: "employeeName",
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
   }
 };

@@ -150,9 +150,11 @@ function BookingSummaryRightPanel({
                 : ""}
             </Grid>
           </Box>
-          <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-            <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
-          </Box>
+          {!isFormEditMode && (
+            <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
+              <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
+            </Box>
+          )}
         </Box>
 
         {recurringDetails?.length ? (

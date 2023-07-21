@@ -472,5 +472,6 @@
   "TO": "to",
   "TOTAL": "Total",
   "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
-  "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment."
+  "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
+  "SKU_REQUIRE": "SKU is required."
 }

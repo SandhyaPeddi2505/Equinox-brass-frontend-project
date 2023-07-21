@@ -64,8 +64,15 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   useEffect(() => {
     if (appointmentDate) {
       setInitialValue(dayjs(appointmentDate));
+      setNotesRecord([]);
     }
   }, [appointmentDate]);
+
+  useEffect(() => {
+    if (!employeeId) {
+      setHighlightedDays([]);
+    }
+  }, [employeeId]);
 
   useEffect(() => {
     if (employeeId && appointmentDate) {
@@ -79,8 +86,8 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       )
         .unwrap()
         .then((response) => {
-          if (response.length > 0) {
-            setCalenderDates(response[0]);
+          if (Object.keys(response)?.length) {
+            setCalenderDates(response);
           } else {
             setHighlightedDays([]);
           }
@@ -102,24 +109,24 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
       .unwrap()
       .then((response) => {
-        if (response.length > 0) {
-          setCalenderDates(response[0]);
+        if (Object.keys(response)?.length) {
+          setCalenderDates(response);
         } else {
           setHighlightedDays([]);
         }
       });
   };
-  const handleDateClick = (newValue) => {
-    setInitialValue(newValue);
-    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
-    handleAppointmentDate(newValue.$d);
-    const noteRecord = filter(notesRecord, (value, key) => {
-      if (moment(value.date).date() - 1 === moment(newValue.$d).date()) {
-        if (value.note) {
-          return { note: value.note, timeSlots: value.timeSlots };
-        }
-      }
-    });
+  useEffect(() => {
+    const noteRecord =
+      notesRecord?.length && initialValue
+        ? filter(notesRecord, (value, key) => {
+            if (moment(value.date).date() === moment(initialValue?.$d).date()) {
+              if (value.note || value.timeSlots?.length) {
+                return { note: value.note, timeSlots: value.timeSlots };
+              }
+            }
+          })
+        : [];
     if (noteRecord.length > 0) {
       setNote(noteRecord[0]?.note);
       setAvailableTimeSlot(noteRecord[0]?.timeSlots);
@@ -127,12 +134,18 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       setNote("");
       setAvailableTimeSlot([]);
     }
+  }, [notesRecord, initialValue]);
+
+  const handleDateClick = (newValue) => {
+    setInitialValue(newValue);
+    setSelectedDate(moment(newValue.$d).format(DATE_CONFIG.FORMAT));
+    handleAppointmentDate(newValue.$d);
   };
   const renderTimeSlot = () => {
     return map(availableTimeSlot, (value, key) => {
       return (
         <p>
-          {value.start} - {value.end}
+          {value.startTime} - {value.endTime}
         </p>
       );
     });
@@ -154,7 +167,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           renderLoading={() => <DayCalendarSkeleton />}
           sx={{
             width: "276px",
-            maxHeight: "290px",
+            maxHeight: "322px",
             "& .MuiDateCalendar-root": {}
           }}
           slots={{
