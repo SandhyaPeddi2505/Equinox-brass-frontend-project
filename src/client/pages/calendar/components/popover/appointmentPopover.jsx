@@ -163,7 +163,13 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   };
 
   const getAvailableDateSlots = (slots) => {
-    const dateSlots = slots?.map((x) => moment(x.date).format(DATE_CONFIG.DATE_FORMAT));
+    const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
+
+    const dateSlots = slots?.map((x) => {
+      if (moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) < maxDate) {
+        return moment(x.date).format(DATE_CONFIG.DATE_FORMAT);
+      }
+    });
     return [...new Set(dateSlots)];
   };
 

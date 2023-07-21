@@ -227,9 +227,7 @@ const AppointmentDetails = () => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  <Typography sx={CalendarStyles().notesListTitle}>
-                    {customerData?.serviceDetails?.serviceName}
-                  </Typography>
+                  <Typography sx={CalendarStyles().notesListTitle}>{customerData?.serviceDetail?.name}</Typography>
                   <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
                 </TabPanel>
                 <TabPanel value="2">

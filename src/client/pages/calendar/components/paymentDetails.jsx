@@ -51,7 +51,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [invoiceId, setInvoiceId] = useState("");
   const [gratuityPercentages, setGratuityPercentages] = useState([15, 18, 20]);
   const [customGratuityValue, setCustomGratuityValue] = useState("");
-  const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.percentage);
+  const [gratuityAmount, setGratuityAmount] = useState(servicePaymentDetails?.gratuity?.gratuityAmount);
   const dispatch = useDispatch();
   const [isLoading, setLoading] = useState(false);
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
@@ -374,9 +374,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                   <Typography sx={CalendarStyles().collapseTablePurchaseBold}>{serviceDetails?.name}</Typography>
                 </Grid>
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-                  <Typography
-                    sx={CalendarStyles().paymentValue}
-                  >{`${GRATUITY.CUSTOM_DOLLAR}${serviceDetails?.rate}`}</Typography>
+                  <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(
+                    serviceDetails?.rate
+                  )}`}</Typography>
                 </Grid>
               </>
             )}
@@ -392,7 +392,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                 <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
                   <Typography sx={CalendarStyles().collapseTableBody}>
                     {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${addOn?.rate}`}</div>;
+                      return <div key={key}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(addOn?.rate)}`}</div>;
                     })}
                   </Typography>
                 </Grid>
@@ -400,6 +400,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               </>
             )}
           </Grid>
+          <Divider sx={CalendarStyles().divider} />
           <Grid container spacing={2}>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>
@@ -409,7 +410,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography sx={CalendarStyles().paymentValue}>
                 {`${GRATUITY.CUSTOM_DOLLAR}${
-                  servicePaymentDetails?.extraDiscount ? servicePaymentDetails?.extraDiscount : 0
+                  servicePaymentDetails?.extraDiscount
+                    ? getPriceFormat(servicePaymentDetails?.extraDiscount)
+                    : getPriceFormat(0)
                 }`}
               </Typography>
             </Grid>
@@ -417,14 +420,16 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].SUB_TOTAL}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
-              <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${subTotal}`}</Typography>
+              <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${getPriceFormat(
+                subTotal
+              )}`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
               <Typography sx={CalendarStyles().collapseTablePurchaseText}>{locales[language].TAX}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={CalendarStyles().gridAlignEnd}>
               <Typography sx={CalendarStyles().paymentValue}>{`${GRATUITY.CUSTOM_DOLLAR}${
-                servicePaymentDetails?.tax ? servicePaymentDetails?.tax : 0
+                servicePaymentDetails?.tax ? getPriceFormat(servicePaymentDetails?.tax) : getPriceFormat(0)
               }`}</Typography>
             </Grid>
             <Grid item lg={6} md={6} sx={{ paddingLeft: "0" }}>
