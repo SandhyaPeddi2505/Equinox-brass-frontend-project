@@ -62,7 +62,6 @@ const BookingSummaryDialog = ({
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
-
   //calculating gratuity
   useEffect(() => {
     if (servicesTotalAmount) {

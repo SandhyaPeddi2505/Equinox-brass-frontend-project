@@ -12,7 +12,6 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <>
       <Grid item lg={3} md={3} spacing={4}>
@@ -95,7 +94,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                 if (item) {
                   return (
                     <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {item?.selectedPractitioner?.name}
+                      {item?.selectedPractitioner?.name?.split(" ")[0]}
                     </Typography>
                   );
                 }
@@ -110,9 +109,26 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                       <Typography sx={AppointmentStyles().summarySubTitle}>
-                        {item?.selectedPractitioner?.name}
+                        {item?.selectedPractitioner?.name?.split(" ")[0]}
                       </Typography>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
+                    </Box>
+                  );
+                }
+                return null;
+              })}
+          </Box>
+          <Box sx={{ marginBottom: "28px" }}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].ADD_ONS}</Typography>
+            {services?.length &&
+              services.map((item) => {
+                const remainingCount = "+" + (item?.addOns?.length - 1);
+                if (item) {
+                  return (
+                    <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
+                      <Typography sx={AppointmentStyles().summaryDataLabel}>
+                        {item?.addOns[0].name} {item?.addOns?.length > 1 ? remainingCount : ""}
+                      </Typography>
                     </Box>
                   );
                 }
