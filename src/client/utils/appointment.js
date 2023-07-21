@@ -115,6 +115,8 @@ export const getTrainerPrefColors = (genderPreference) => {
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
     case "female":
       return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
+    case "na":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
