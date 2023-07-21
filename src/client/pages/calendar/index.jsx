@@ -240,7 +240,8 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+              lineHeight: 0
             }
           }}
         >
@@ -416,13 +417,6 @@ const CalenderView = () => {
           />
         </Box>
         <Popover
-          PaperProps={{
-            style: {
-              backgroundColor: "transparent",
-              boxShadow: "none",
-              borderRadius: 0
-            }
-          }}
           id={idCalendar}
           open={openDatePicker}
           anchorEl={dateAnchorEl}
@@ -434,8 +428,9 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
             "&.MuiPaper-root": {
-              backgroundColor: "transparent !important"
+              backgroundColor: "#fafafa"
             }
           }}
         >
@@ -558,10 +553,8 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
-
-            "&.MuiPaper-root": {
-              backgroundColor: "transparent !important"
-            }
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
         >
           <AppointmentPopover

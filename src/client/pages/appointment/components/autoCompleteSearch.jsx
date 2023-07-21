@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { Autocomplete, TextField, createFilterOptions } from "@mui/material";
+import { Autocomplete, TextField, createFilterOptions, ListItem } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import debounce from "lodash.debounce";
@@ -63,13 +63,16 @@ function SearchField({
       }}
       onChange={(event, value) => onChange(event, value)}
       value={value}
-      options={optionsData ? optionsData : []}
+      options={optionsData || []}
       filterOptions={filterOptions}
       ListboxProps={AppointmentStyles().dropdownItem}
-      sx={{ width: 540, marginRight: "12px" }}
+      sx={{
+        width: 540,
+        marginRight: "12px"
+      }}
       getOptionLabel={(option) => option?.[optionLabel]}
       renderOption={(props, option) => (
-        <li
+        <ListItem
           {...props}
           value={option?.[optionId]}
           key={option?.[optionId]}
@@ -77,7 +80,7 @@ function SearchField({
         >
           {option?.[optionLabel]}
           <span style={{ display: "none" }}>{option.email} </span>
-        </li>
+        </ListItem>
       )}
       renderInput={(params) => (
         <TextField {...params} size="small" name="customerName" label={locales[language].SEARCH_CUSTOMER} />

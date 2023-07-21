@@ -51,7 +51,7 @@ const ClientDetails = ({ detailsData }) => {
         </Box>
       </Box>
       <Divider sx={AppointmentStyles().dividerStyle} />
-      <Grid container spacing={2}>
+      <Grid container spacing={2} mb={3}>
         <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].PHONE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.phoneNo}</Typography>

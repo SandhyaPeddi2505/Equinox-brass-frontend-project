@@ -180,7 +180,7 @@ const SelectServices = ({
       const value = serviceSelection[0].name.substring(0, 2);
       if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
         const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
-        //Collecting all parent ID's to expand the tree
+        // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
         getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
       }
