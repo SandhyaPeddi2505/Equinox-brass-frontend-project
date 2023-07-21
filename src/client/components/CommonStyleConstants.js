@@ -175,7 +175,8 @@ const CommonStyleConstants = () => {
     PaperProps: {
       style: {
         background: "#fff",
-        paddingTop: "12px"
+        paddingTop: "12px",
+        maxHeight: "40vh"
       }
     }
   };

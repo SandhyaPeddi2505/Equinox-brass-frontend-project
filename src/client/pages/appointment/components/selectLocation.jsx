@@ -6,6 +6,7 @@ import {
   CircularProgress,
   FormControl,
   FormControlLabel,
+  IconButton,
   Paper,
   Radio,
   RadioGroup,
@@ -13,6 +14,7 @@ import {
   Typography,
   ListItem
 } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { masterAllLocations, masterLocationsById } from "@redux/slices/master.slice";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
@@ -24,6 +26,7 @@ import { Controller } from "react-hook-form";
 const SelectLocation = ({
   selectedCustomer,
   selectedStates,
+  handleClose,
   setSelectedStates,
   setPreferredLocationName,
   preferredLocationName,
@@ -89,8 +92,22 @@ const SelectLocation = ({
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
-        <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_LOCATION}</Typography>
-        <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_LOCATION_TO_CONTINUE}</Typography>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_LOCATION}</Typography>
+            <Typography sx={AppointmentStyles().selectLocDesc}>
+              {locales[language].SELECT_LOCATION_TO_CONTINUE}
+            </Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleClose}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <CloseIcon sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
         <Controller
           name="selectedLocation"
           control={control}

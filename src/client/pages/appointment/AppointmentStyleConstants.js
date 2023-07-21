@@ -30,7 +30,7 @@ const AppointmentStyles = () => {
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
-    marginBottom: "50px",
+    marginBottom: "25px",
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
@@ -394,7 +394,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: "60px" };
+  const newAppointmentBox = { margin: "60px", marginTop: "32px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
@@ -700,6 +700,9 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     padding: "5px"
   };
+  const appointmentIconButton = { bottom: "20px", left: "40px", "&:hover": { backgroundColor: "transparent" } };
+  const appointmentClose = { color: (theme) => theme.palette.secondary.main };
+  const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -827,11 +830,13 @@ const AppointmentStyles = () => {
     customGratuityDropdown,
     datepickerStyle,
     disabledCheckBoxStyle,
-    leftSpace,
     repeatTypography,
     recurringTimeText,
     recurringSelectLine,
-    addonTitle
+    addonTitle,
+    appointmentIconButton,
+    appointmentClose,
+    titleCloseBoxAppointment
   };
 };
 export default AppointmentStyles;
