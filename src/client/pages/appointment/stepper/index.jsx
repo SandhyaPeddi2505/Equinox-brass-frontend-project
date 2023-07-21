@@ -49,19 +49,19 @@ function Stepper({
   const stepManager = (completedStep, currentStep) => {
     return stepDefinations.map((item, index) => {
       return currentStep === item?.stepCount
-        ? stepCurrentVisual(item?.caption, index)
+        ? stepCurrentVisual(item?.caption, item.subCaption, index)
         : item?.stepCount < currentStep
-        ? stepDoneVisual(item?.caption, index)
-        : stepNotActive(item?.caption, index);
+        ? stepDoneVisual(item?.caption, item.subCaption, index)
+        : stepNotActive(item?.caption, item.subCaption, index);
     });
   };
 
-  const stepDoneVisual = (caption, index) => {
+  const stepDoneVisual = (caption, subCaption, index) => {
     return (
-      <div className="stepDone" key={index}>
-        <Typography variant="p" className="doneTitle">
+      <div className="stepDone" key={index} style={{display:"block"}}>
+        <div className="doneTitle">
           {caption}
-        </Typography>
+        </div>
         <div className="circle">
           <DoneIcon className="doneIcon" />
         </div>
@@ -69,21 +69,25 @@ function Stepper({
     );
   };
 
-  const stepNotActive = (caption, index) => {
+  const stepNotActive = (caption, subCaption, index) => {
     return (
-      <div className="stepUntouched" key={index}>
-        <Typography variant="p" className="doneTitle">
+      <div className="stepUntouched" key={index} style={{display:"block"}}>
+        <div className="doneTitle">
           {caption}
-        </Typography>
+        </div>
+        <div className="doneTitle">
+          {subCaption}
+        </div>
       </div>
     );
   };
 
-  const stepCurrentVisual = (caption, index) => {
+  const stepCurrentVisual = (caption, subCaption, index) => {
     return (
       <div className="speech-bubble" key={index}>
         <img src={profile_data}></img>
         {caption}
+        <p>{subCaption}</p>
       </div>
     );
   };

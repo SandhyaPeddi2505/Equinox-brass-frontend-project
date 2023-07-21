@@ -191,6 +191,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
+      subCaption: "Select a customer",
       renderComponent: (
         <NewAppointment
           getValues={getValues}
@@ -218,6 +219,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 1,
       caption: locales[language].SELECT_LOCATION,
+      subCaption: "Select location",
       renderComponent: (
         <SelectLocation
           selectedCustomer={selectedCustomer}
@@ -237,6 +239,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 2,
       caption: locales[language].SELECT_SERVICES,
+      subCaption: "Select Services",
       renderComponent: (
         <SelectServices
           locationId={selectedStates?.location?.id}
@@ -259,6 +262,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
+      subCaption: "Select Addons",
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
@@ -271,6 +275,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_PRACTITIONER,
+      subCaption: "Select Practitioner",
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
@@ -295,6 +300,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 5,
       caption: locales[language].SELECT_DATE_TIME,
+      subCaption: "Select Date and time",
       renderComponent: (
         <SelectDateTime
           allTabsPayload={allTabsPayload}
