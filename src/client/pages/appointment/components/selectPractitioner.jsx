@@ -113,7 +113,7 @@ const SelectPractitioner = ({
       setServiceGroups(serviceGroupsData);
     }
   }, [serviceGroupsData]);
-  console.log(serviceId);
+
   const getGroupData = (groupId, serviceId) => {
     setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
