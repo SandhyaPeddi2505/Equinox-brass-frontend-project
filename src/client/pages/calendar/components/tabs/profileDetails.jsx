@@ -17,7 +17,7 @@ export default function ProfileDetails({ profileDetails }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].DEFAULT_LOCATION}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
               {profileDetails?.defaultLocation}
             </Typography>
           </Box>
@@ -77,7 +77,7 @@ export default function ProfileDetails({ profileDetails }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].GENDER}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
               {profileDetails?.gender}
             </Typography>
           </Box>
@@ -87,7 +87,7 @@ export default function ProfileDetails({ profileDetails }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].PERSONAL_ADDRESS}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
               {profileDetails?.personalAddress}
             </Typography>
           </Box>

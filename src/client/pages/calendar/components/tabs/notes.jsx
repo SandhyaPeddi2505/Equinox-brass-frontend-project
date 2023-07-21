@@ -11,7 +11,9 @@ export default function Notes({ notes }) {
           return (
             <>
               <Typography sx={CalendarStyles().profileDataLabel}>{note?.date && note?.date}</Typography>
-              <Typography sx={CalendarStyles().profileData}>{note?.notes && note?.notes}</Typography>
+              <Typography sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+                {note?.notes && note?.notes}
+              </Typography>
             </>
           );
         })}

@@ -398,7 +398,8 @@ module.exports = {
   },
   TIME_FORMAT: {
     TIME: "hh:mm A",
-    TIME_PATTERN: "HHmmss"
+    TIME_PATTERN: "HHmmss",
+    MIN: "min"
   },
   SERVICE_TYPES: {
     ADDONS: "ADDON",

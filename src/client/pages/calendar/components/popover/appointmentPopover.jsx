@@ -340,7 +340,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].ADD_ONS}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
               {selectedEvent?.services && selectedEvent?.services[0].addOn.map((x) => x.name).join(", ") }
             </Typography>
           </Box>

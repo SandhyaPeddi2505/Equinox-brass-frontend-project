@@ -15,6 +15,9 @@ const CalendarStyles = () => {
     fontWeight: "400",
     fontSize: "12px"
   };
+  const textCaptilize = {
+    textTransform: "capitalize"
+  }
   const collapseTableBodyData = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -175,6 +178,12 @@ const CalendarStyles = () => {
     fontSize: "14px",
     color: (theme) => theme.palette.success.accentGreen
   };
+  const paymentGridPadding = {
+    "&.MuiGrid-root": {
+      paddingTop: "5px",
+      paddingLeft: "16px"
+    }
+  };
 
   const noButton = {
     borderColor: (theme) => theme.palette.button.main,
@@ -294,7 +303,6 @@ const CalendarStyles = () => {
     color: "#ffb400"
   };
   const gridAlignEnd = {
-    paddingLeft: "0",
     textAlign: "end"
   };
   const gridAlignStart = {
@@ -900,7 +908,7 @@ const CalendarStyles = () => {
   };
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
-  const profileData = { fontWeight: "400" };
+  const profileData = { fontWeight: "500" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = { width: "100%" };
@@ -1278,7 +1286,9 @@ const CalendarStyles = () => {
     customGratuityDropdown,
     wordWrap,
     cashGratuitySelected,
-    cashGratuityCollapseBox
+    cashGratuityCollapseBox,
+    paymentGridPadding,
+    textCaptilize
   };
 };
 
