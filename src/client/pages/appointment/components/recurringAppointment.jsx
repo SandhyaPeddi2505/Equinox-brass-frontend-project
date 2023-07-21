@@ -44,7 +44,8 @@ const RecurringAppointment = ({
   selectedSlotDate,
   timesSlot,
   selectedDate,
-  selectedStates
+  selectedStates,
+  selectedSlotEmpID
 }) => {
   const dataDisplay = selectedSlots.filter((e) => e.serviceId === selecteSerId);
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -309,7 +310,7 @@ const RecurringAppointment = ({
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
-      employeeId: timesSlot?.employeeId,
+      employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId :selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
         start: timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start,
