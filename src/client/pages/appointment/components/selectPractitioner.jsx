@@ -159,7 +159,7 @@ const SelectPractitioner = ({
 
   return (
     <Box sx={AppointmentStyles().newAppointmentBox}>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
           <Typography sx={AppointmentStyles().dialogTitle}>
             {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}

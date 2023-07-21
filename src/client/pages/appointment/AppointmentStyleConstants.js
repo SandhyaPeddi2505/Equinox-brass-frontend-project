@@ -693,6 +693,7 @@ const AppointmentStyles = () => {
   };
   const appointmentIconButton = { bottom: "20px", left: "40px", "&:hover": { backgroundColor: "transparent" } };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main };
+  const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -819,13 +820,13 @@ const AppointmentStyles = () => {
     customGratuityDropdown,
     datepickerStyle,
     disabledCheckBoxStyle,
-    leftSpace,
     repeatTypography,
     recurringTimeText,
     recurringSelectLine,
     addonTitle,
     appointmentIconButton,
-    appointmentClose
+    appointmentClose,
+    titleCloseBoxAppointment
   };
 };
 export default AppointmentStyles;

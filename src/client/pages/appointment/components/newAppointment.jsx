@@ -82,7 +82,7 @@ const NewAppointment = ({
     <>
       {selectUserApproach !== USER_APPROACH.NEW ? (
         <Box sx={AppointmentStyles().newAppointmentBox}>
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
             <Box>
               <Typography sx={AppointmentStyles().preferenceDialogTitle}>
                 {locales[language].NEW_APPOINTMENT}

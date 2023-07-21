@@ -148,7 +148,7 @@ const SelectDateTime = ({
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
           <Box>
             <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_TIME}</Typography>
             <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_TIME_TO_CONTINUE}</Typography>

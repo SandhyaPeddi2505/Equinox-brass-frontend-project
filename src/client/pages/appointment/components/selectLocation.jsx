@@ -91,7 +91,7 @@ const SelectLocation = ({
   return (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
           <Box>
             <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].SELECT_LOCATION}</Typography>
             <Typography sx={AppointmentStyles().selectLocDesc}>
