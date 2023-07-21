@@ -312,3 +312,41 @@ export const checkPractitionerData = (practitionerDetails, serviceId) => {
   }
   return serviceData;
 };
+export const isSlotSelected = (timeSlot, selectedSlots) => {
+  const slotData = selectedSlots?.length ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData : {};
+  return (
+    slotData?.start === timeSlot.startTime &&
+    slotData?.end === timeSlot.endTime &&
+    slotData?.employeeId === timeSlot.employeeId
+  );
+};
+export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots) => {
+  let isSlotAvailable = true;
+  if (selectedSlots?.length && selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId)?.length) {
+    const slotsData = selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId);
+    if (slotsData?.length) {
+      slotsData.forEach((item) => {
+        if (
+          item?.timeData &&
+          item.timeData.start === practitionerTimeSlot.startTime &&
+          item.timeData.end === practitionerTimeSlot.endTime
+        ) {
+          isSlotAvailable = false;
+          return;
+        }
+      });
+    }
+  }
+  return isSlotAvailable;
+};
+export const removeItemFromArray = (items, timeSlot) => {
+  const { serviceId, startTime, endTime } = timeSlot;
+  const index = items.findIndex(
+    (item) => item.serviceId === serviceId && item.timeData.start === startTime && item.timeData.end === endTime
+  );
+
+  if (index !== -1) {
+    items.splice(index, 1);
+  }
+  return items;
+};

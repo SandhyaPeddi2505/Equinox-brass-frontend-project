@@ -214,11 +214,11 @@ const SelectDateTime = ({
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
               <DateCalendarNotes
                 locationId={selectedStates?.location?.id}
-                appointmentDate={selectedDate}
                 employeeId={
                   selectedSlots?.length &&
                   selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId
                 }
+                appointmentDate={selectedDate}
                 handleAppointmentDate={handleAppointmentDate}
               />
             </Paper>
