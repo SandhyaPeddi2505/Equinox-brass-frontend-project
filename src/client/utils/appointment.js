@@ -348,8 +348,5 @@ export const removeItemFromArray = (items, timeSlot) => {
   if (index !== -1) {
     items.splice(index, 1);
   }
-
-  const newArray = items.filter((item, i) => i !== index);
-
-  return newArray;
+  return items;
 };

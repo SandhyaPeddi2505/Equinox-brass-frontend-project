@@ -364,15 +364,17 @@ const NewAppointmentDialog = ({
       const allServices = serviceSelection.concat(servicePackageSelection);
       const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
       const modifiedData = [];
-      Object.keys(grouped_data).forEach((item) => {
-        if (item !== "undefined") {
-          modifiedData.push({
-            serviceGroupName: item,
-            serviceGroupId: grouped_data[item][0]?.eventGroupId,
-            services: grouped_data[item]
-          });
-        }
-      });
+      if (grouped_data) {
+        Object.keys(grouped_data).forEach((item) => {
+          if (item !== "undefined") {
+            modifiedData.push({
+              serviceGroupName: item,
+              serviceGroupId: grouped_data[item][0]?.eventGroupId,
+              services: grouped_data[item]
+            });
+          }
+        });
+      }
       setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection, servicePackageSelection]);
