@@ -275,6 +275,7 @@ const RecurringAppointment = ({
   };
   const checkAvailabilityCall = (payload) => {
     setIsLoading(true);
+    setDaysCheckBoxesData(daysCheckBoxes)
     dispatch(fetcCheckAvailiblityServices(payload))
       .unwrap()
       .then((resp) => {
@@ -292,7 +293,7 @@ const RecurringAppointment = ({
           );
           setErrorString(null);
         } else {
-          dispatch(setEventRecurringState({ state: true, data: false }));
+          dispatch(setEventRecurringState({ state: true, data: true }));
           setErrorString(resp.messages[0].errorMessage);
           setIsLoading(false);
         }
@@ -303,10 +304,11 @@ const RecurringAppointment = ({
   };
 
   const handleCheckAvailability = () => {
+    dispatch(setEventRecurringState({ state: true, data: true }));
     dispatch(popMultiRecurringPayload(selecteSerId));
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
-      serviceId: timesSlot?.serviceId,
+      serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
       employeeId: timesSlot?.employeeId,
       locationId: selectedStates.location.id,
       timeSlot: {

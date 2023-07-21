@@ -46,9 +46,7 @@ function PractitionerGroupTabs({
   practitionerId
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
-
-  const findPractitionerById = (practitioners, id) => {
+  const { language } = globalReducer;  const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
       const { firstName, lastName, id } = practitioner;
@@ -167,12 +165,13 @@ function PractitionerGroupTabs({
     return (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
-          {label === PRACTITIONER_TYPES.MALE_LABEL &&
-            locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === PRACTITIONER_TYPES.FEMALE_LABEL &&
-            locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
-            locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
+          {practitionerValues?.male?.length ? label === PRACTITIONER_TYPES.MALE_LABEL &&
+            locales[language].MALE.concat(" ", locales[language].PRACTITIONER): ''}
+          
+          {practitionerValues?.female?.length ? label === PRACTITIONER_TYPES.FEMALE_LABEL &&
+            locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER):''}
+          {practitionerValues?.nonBinary?.length ? label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
+            locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER):''}
         </Typography>
         <FormControl>
           <RadioGroup
