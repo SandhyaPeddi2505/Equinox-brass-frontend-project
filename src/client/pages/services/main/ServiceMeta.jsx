@@ -196,7 +196,6 @@ const ServiceMeta = ({
         handleClickClose();
       })
       .catch((err) => {
-        console.log(err);
         dispatch(
           showSnackBar({
             open: true,
