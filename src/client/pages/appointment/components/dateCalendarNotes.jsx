@@ -64,6 +64,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   useEffect(() => {
     if (appointmentDate) {
       setInitialValue(dayjs(appointmentDate));
+      setNotesRecord([]);
     }
   }, [appointmentDate]);
 
