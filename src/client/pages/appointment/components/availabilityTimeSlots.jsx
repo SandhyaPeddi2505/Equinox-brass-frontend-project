@@ -7,7 +7,8 @@ import {
   getSelectedKeyValue,
   renderSlot,
   isSlotSelected,
-  isUniquePractitionerTimeSlot
+  isUniquePractitionerTimeSlot,
+  removeItemFromArray
 } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -16,7 +17,7 @@ import { getDayNameFromDate, isDateInRange } from "@utils/date";
 import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { REDUX_KEYS } from "@config/app-config";
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -123,15 +124,15 @@ function AvailabilityTimeSlots({
         any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? getUniqueObjects(allSelectedSlots, ["startTime", "endTime", "employeeId"])
+            ? getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
             : allSelectedSlots,
-          "employeeName"
+          APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? getUniqueObjects(allUnSelectedSlots, ["startTime", "endTime", "employeeId"])
+            ? getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
             : allUnSelectedSlots,
-          "employeeName"
+          APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )
       }));
     }
@@ -139,61 +140,65 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot) {
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
-    setTimeslotClicked(true);
-    const data = moment(new Date(selectedDate)).format("L");
-    const SlotDate = {
-      year: moment(data).year(),
-      month: moment(data).month() + 1,
-      date: moment(data).date()
-    };
-    setTimeSlot(timeSlot);
-    setSelectedSlotDate(SlotDate);
+    if (!isSlotSelected(timeSlot, modifiedSlots)) {
+      setTimeslotClicked(true);
+      const data = moment(new Date(selectedDate)).format("L");
+      const SlotDate = {
+        year: moment(data).year(),
+        month: moment(data).month() + 1,
+        date: moment(data).date()
+      };
+      setTimeSlot(timeSlot);
+      setSelectedSlotDate(SlotDate);
 
-    const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
-      if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
-        return {
-          ...serviceGrp,
-          services: serviceGrp.services.map((eachService) => {
-            if (eachService.id === selectedCriteria.serviceId) {
-              const timeData = {
-                start: timeSlot.startTime,
-                end: timeSlot.endTime,
-                isRecurring: false,
-                employeeId: timeSlot.employeeId
-              };
-              if (
-                selectedSlots?.length &&
-                selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId
-              ) {
-                modifiedSlots = selectedSlots.map((item) => {
-                  if (item.serviceId === selectedCriteria.serviceId) {
-                    return { ...item, employeeId: timeSlot.employeeId, timeData };
-                  } else {
-                    return { ...item };
-                  }
-                });
-              } else {
-                modifiedSlots.push({
-                  groupId: serviceGrp.serviceGroupId,
-                  serviceId: eachService.id,
-                  employeeId: timeSlot.employeeId,
-                  timeData
-                });
+      const updatedTimeSlots = allTabsPayload.map((serviceGrp) => {
+        if (serviceGrp.serviceGroupId === selectedCriteria.groupId) {
+          return {
+            ...serviceGrp,
+            services: serviceGrp.services.map((eachService) => {
+              if (eachService.id === selectedCriteria.serviceId) {
+                const timeData = {
+                  start: timeSlot.startTime,
+                  end: timeSlot.endTime,
+                  isRecurring: false,
+                  employeeId: timeSlot.employeeId
+                };
+                if (
+                  selectedSlots?.length &&
+                  selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId
+                ) {
+                  modifiedSlots = selectedSlots.map((item) => {
+                    if (item.serviceId === selectedCriteria.serviceId) {
+                      return { ...item, employeeId: timeSlot.employeeId, timeData };
+                    } else {
+                      return { ...item };
+                    }
+                  });
+                } else {
+                  modifiedSlots.push({
+                    groupId: serviceGrp.serviceGroupId,
+                    serviceId: eachService.id,
+                    employeeId: timeSlot.employeeId,
+                    timeData
+                  });
+                }
+                return {
+                  ...eachService,
+                  selectedPractitioner: { id: timeSlot.employeeId, name: timeSlot.employeeName },
+                  timeSlots: timeData
+                };
               }
-              return {
-                ...eachService,
-                selectedPractitioner: { id: timeSlot.employeeId, name: timeSlot.employeeName },
-                timeSlots: timeData
-              };
-            }
-            return { ...eachService };
-          })
-        };
-      }
-      return { ...serviceGrp };
-    });
+              return { ...eachService };
+            })
+          };
+        }
+        return { ...serviceGrp };
+      });
+      setAllTabsPayload(updatedTimeSlots);
+    } else {
+      modifiedSlots = removeItemFromArray(modifiedSlots, timeSlot);
+    }
     setSelectedSlots(modifiedSlots);
-    setAllTabsPayload(updatedTimeSlots);
   }
   const renderTimeSlotButtons = (timeSlot) => {
     if (timeSlot.startTime && timeSlot.endTime) {
@@ -232,7 +237,6 @@ function AvailabilityTimeSlots({
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
                   {locales[language].SELECTED_PRACTITIONERS} - {item}{" "}
                 </Typography>
-                {console.log("hello inside select ")}
                 {uniqueSlotsData.selectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
                       return (
@@ -265,16 +269,11 @@ function AvailabilityTimeSlots({
                 </Typography>
                 {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
                   ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
-                      // if (
-                      //   isUniquePractitionerTimeSlot(timeSlot, selectedSlots) ||
-                      //   isSlotSelected(timeSlot, selectedSlots)
-                      // ) {
                       return (
                         <Grid container spacing={2} mb={2} key={timeSlot.employeeId}>
                           {renderTimeSlotButtons(timeSlot)}
                         </Grid>
                       );
-                      // }
                     })
                   : ""}
               </>

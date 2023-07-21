@@ -71,7 +71,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {eachResponse.eventTypeName}{" "}
-                                {`(${eachResponse.recurringDates ? locales[language].RECURRING_EVENT : ""})`}
+                                {eachResponse.recurringDates ? `(${locales[language].RECURRING_EVENT})` : ""}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {locales[language].PRACTITIONERS} : {eachResponse.practitionerFirstName}{" "}

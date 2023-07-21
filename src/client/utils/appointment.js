@@ -339,3 +339,17 @@ export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots
   }
   return isSlotAvailable;
 };
+export const removeItemFromArray = (items, timeSlot) => {
+  const { serviceId, startTime, endTime } = timeSlot;
+  const index = items.findIndex(
+    (item) => item.serviceId === serviceId && item.timeData.start === startTime && item.timeData.end === endTime
+  );
+
+  if (index !== -1) {
+    items.splice(index, 1);
+  }
+
+  const newArray = items.filter((item, i) => i !== index);
+
+  return newArray;
+};
