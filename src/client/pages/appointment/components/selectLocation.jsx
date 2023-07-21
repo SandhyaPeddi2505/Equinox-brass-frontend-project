@@ -174,7 +174,7 @@ const SelectLocation = ({
                     >
                       {!isEmpty(locationData) ? (
                         locationData.map((item) => (
-                          <Box sx={AppointmentStyles().flexSpaceBetween} key={item.id}>
+                          <Box sx={{ display: "flex", justifyContent: "space-between", height: "66px" }} key={item.id}>
                             <FormControlLabel
                               value={item.id}
                               name="location"

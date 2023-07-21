@@ -374,7 +374,8 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: "#A1A2AE",
-    paddingTop: "9px"
+    paddingTop: "9px",
+    lineHeight: 4
   };
   const userHeaderBoxContent = {
     display: "flex",
@@ -398,7 +399,7 @@ const AppointmentStyles = () => {
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
-  const selectLocationPaper = { p: 2, marginTop: "42px", width: "536px" };
+  const selectLocationPaper = { p: 2, marginTop: "42px", width: "536px", borderRadius: "10px" };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
     paddingRight: "8px",
