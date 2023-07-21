@@ -345,10 +345,15 @@
   "CLICK_HERE": "cliquez ici",
   "USE_FROM_SERVICE_PACKAGE": "pour utiliser ce service à partir du package.",
   "MAX_CHARACTERS": "Veuillez entrer des caractères jusqu'à 300",
+  "CHARACTERS":"Personnages",
   "TIME_SLOTS": "Tranches de temps",
   "NOTE_TYPE": "Type de note",
   "NOCOUSTOMER": "Aucun client correspondant trouvé",
   "SORT_BY": "Trier par",
+  "MODIFIED_DATE":"Date modifiée",
+  "CREATED_DATE":"Date de création",
+   "MODIFIED_BY":"modifié par",
+   "CREATED_BY":"Créé par",
   "ACTIVE": "Actifs",
   "MASTER_SERVICE": "Service principal groupe",
   "ADD_SUB_SERVICE": "Ajouter un nouveau sous-service",
@@ -441,5 +446,7 @@
   "SELECT_NEW_DATE_TIME": "Sélectionnez une nouvelle date et heure",
   "TIME_ERROR": "Le temps minimum doit être de 30 min",
   "TO": "À",
-  "TOTAL": "Totale"
+  "TOTAL": "Totale",
+  "FAILED_TO_CREATE_APPOINTMENT": "Impossible de créer un rendez-vous.",
+  "FAILED_TO_UPDATE_APPOINTMENT": "Impossible de mettre à jour le rendez-vous."
 }

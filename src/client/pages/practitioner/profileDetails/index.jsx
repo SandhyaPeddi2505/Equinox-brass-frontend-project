@@ -112,7 +112,8 @@ const PractitionerEdit = () => {
           .catch(() => {
             if (!loading) setIsLoading(false);
           });
-      }).catch(()=>{
+      })
+      .catch(() => {
         if (!loading) setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -121,7 +122,7 @@ const PractitionerEdit = () => {
             type: "error"
           })
         );
-      })
+      });
   };
   useEffect(() => {
     getTechniciansData();
@@ -269,6 +270,7 @@ const PractitionerEdit = () => {
 
               <Box sx={styleData.textfieldBox}>
                 <TextField
+                  size="small"
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}
                   fullWidth
