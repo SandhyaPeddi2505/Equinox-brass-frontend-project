@@ -272,6 +272,8 @@ function BookingSummaryRightPanel({
                 <Typography>
                   {gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
+                    : customGratuityValue
+                    ? `(${customGratuityValue}%)`
                     : ""}{" "}
                   ${gratuityAmount}
                 </Typography>
@@ -300,6 +302,7 @@ function BookingSummaryRightPanel({
                       onClick={() => {
                         setGratuityType(GRATUITY.PERCENT);
                         setGratuityPercent(item);
+                        setCustomGratuityValue("");
                       }}
                     >
                       <Typography>{item}%</Typography>
@@ -322,8 +325,8 @@ function BookingSummaryRightPanel({
                             labelId="select-label"
                             onChange={(e) => {
                               if (e.target.value) {
-                                setCustomGratuityValue(0);
-                                setGratuityPercent(0);
+                                setCustomGratuityValue(10);
+                                setGratuityPercent(10);
                                 if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
                                   setGratuityType(GRATUITY.PERCENT);
                                 } else {
@@ -357,6 +360,7 @@ function BookingSummaryRightPanel({
                   onClick={() => {
                     setGratuityType(GRATUITY.CASH);
                     setGratuityPercent(0);
+                    setCustomGratuityValue(0);
                   }}
                 >
                   <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>

@@ -25,7 +25,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat, getTimeStampFormat } from "@utils/date";
+import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 
 const BookingSummaryDialog = ({
@@ -128,7 +128,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getYearMonthDateFormat(appointmentDate),
+    appointmentDate: convertDateToUTC(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -156,13 +156,13 @@ const BookingSummaryDialog = ({
                 trainerPref: service.trainerPref,
                 timeSlots: [
                   {
-                    start: service.timeSlots?.start,
-                    end: service.timeSlots?.end,
+                    start: service.timeSlots?.start && convertTimeToUTC(service.timeSlots?.start),
+                    end: service.timeSlots?.end && convertTimeToUTC(service.timeSlots?.end),
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
-                          start: getYearMonthDateFormat(recurringData.start),
-                          end: getYearMonthDateFormat(recurringData.end),
+                          start: convertDateToUTC(recurringData.start),
+                          end: convertDateToUTC(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
@@ -201,6 +201,7 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
+
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
