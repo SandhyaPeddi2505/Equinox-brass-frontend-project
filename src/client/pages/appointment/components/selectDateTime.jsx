@@ -155,7 +155,14 @@ const SelectDateTime = ({
               <Chip
                 sx={AppointmentStyles().appointmentDateChip}
                 label={
-                  <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      lineHeight: "19px"
+                    }}
+                  >
                     <img
                       src={leftArrowPurple}
                       style={{ marginLeft: "8px", cursor: "pointer" }}
@@ -163,7 +170,10 @@ const SelectDateTime = ({
                     />
                     <span style={{ display: "flex" }}>
                       <img src={calendarIcon} style={{ marginRight: "8px" }} />
-                      <strong> {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}</strong>
+                      <div style={{ fontSize: "16px", fontWeight: "600" }}>
+                        {" "}
+                        {moment(new Date(selectedDate)).format(DATE_CONFIG.DATE_MONTH_YEAR_FORMAT)}
+                      </div>
                     </span>
                     <img
                       src={rightArrowPurple}

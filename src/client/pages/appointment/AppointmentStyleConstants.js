@@ -35,6 +35,13 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
+  const selectLocDescNote = {
+    marginBottom: "50px",
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    marginTop: "16px"
+  };
   const dateTimeText = {
     marginTop: "24px",
     marginBottom: "24px",
@@ -453,6 +460,8 @@ const AppointmentStyles = () => {
   };
   const appointmentDateChip = {
     minWidth: "244px",
+    border: "0.15px #8C71DF solid",
+    backgroundColor: "#F5F6FA",
     height: "42px",
     borderRadius: "40px",
     display: "flex",
@@ -794,6 +803,7 @@ const AppointmentStyles = () => {
     tooltipLink,
     practitionerTabs,
     radioGroups,
+    selectLocDescNote,
     practitionerTabsBox,
     subTabsButton,
     tabsButtonAppointment,

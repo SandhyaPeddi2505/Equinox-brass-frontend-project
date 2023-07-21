@@ -10,7 +10,8 @@ import {
   Radio,
   RadioGroup,
   TextField,
-  Typography
+  Typography,
+  ListItem
 } from "@mui/material";
 import { masterAllLocations, masterLocationsById } from "@redux/slices/master.slice";
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -120,9 +121,9 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <li {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
+                <ListItem {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
                   {option?.name}
-                </li>
+                </ListItem>
               )}
               renderInput={(params) => <TextField {...params} size="small" label={locales[language].SEARCH_LOCATION} />}
             />
@@ -130,9 +131,9 @@ const SelectLocation = ({
         />
         {preferredLocationName?.notes && (
           <Typography
-            sx={AppointmentStyles().selectLocDesc}
+            sx={AppointmentStyles().selectLocDescNote}
             dangerouslySetInnerHTML={{
-              __html: `Notes: ${preferredLocationName.notes}`
+              __html: `Note: ${preferredLocationName.notes}`
             }}
           />
         )}
