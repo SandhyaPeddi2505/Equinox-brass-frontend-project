@@ -161,7 +161,6 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
-  const roles = false;
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
