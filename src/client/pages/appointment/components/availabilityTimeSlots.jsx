@@ -117,7 +117,6 @@ function AvailabilityTimeSlots({
         });
       }
     });
-
     if (allUnSelectedSlots?.length || allSelectedSlots?.length) {
       setUniqueSlotsData((prev) => ({
         ...prev,
