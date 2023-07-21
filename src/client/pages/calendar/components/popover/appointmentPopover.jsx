@@ -214,7 +214,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               </Typography>
               <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                 <span style={CalendarStyles().popOverCustomerIdSpan}>
-                  {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
+                  {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
                 </span>
               </Typography>
             </Box>

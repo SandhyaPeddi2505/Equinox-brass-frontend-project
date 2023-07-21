@@ -74,6 +74,10 @@ const CalendarStyles = () => {
   const dateAndTimeText = { color: "#84858F", fontSize: "12px", fontWeight: "600" };
   const invoiceText = { justifyContent: "end", width: "100%" };
   const divider = { mt: 2, mb: 2 };
+  const validationText = {
+    color: "red",
+    fontSize: "12px"
+  };
   const datePicker = {
     width: "100%",
     ".MuiInputBase-root": {
@@ -168,6 +172,7 @@ const CalendarStyles = () => {
   };
 
   const fullWidth = { width: "100%" };
+ 
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const flexStart = { display: "flex", justifyContent: "start" };
   const userProfileImg = { marginRight: "16px" };
@@ -815,7 +820,6 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px",
     cursor: "pointer",
     lineHeight: "1"
   };
@@ -1288,7 +1292,8 @@ const CalendarStyles = () => {
     cashGratuitySelected,
     cashGratuityCollapseBox,
     paymentGridPadding,
-    textCaptilize
+    textCaptilize,
+    validationText
   };
 };
 

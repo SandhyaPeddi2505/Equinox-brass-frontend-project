@@ -56,6 +56,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [isMarkAsPaid, setIsMarkAsPaid] = useState(customerDetails?.isPaid);
   const [customGratuityType, setCustomGratuityType] = useState(GRATUITY.CUSTOM_DOLLAR);
   const [isEdit, setIsEdit] = useState(false);
+  const [isValidForm, setIsValidForm] = useState(true);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
@@ -195,6 +196,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const handleSave = (e) => {
     // setLoading(true);
     if (invoiceId && updatedBy) {
+      setIsValidForm(true);
       const payload = {
         updatedBy,
         invoiceId,
@@ -203,6 +205,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         isMarkAsPaid: !isMarkAsPaid
       };
       updateMarkAsPaid1(payload);
+    } else {
+      setIsValidForm(false)
     }
     e.preventDefault();
   };
@@ -312,7 +316,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     })}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth sx={{ marginTop: "24px" }}>
+                <FormControl fullWidth>
                   <TextField
                     size="small"
                     placeholder={locales[language].INVOICE_ID}
@@ -325,12 +329,15 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               </Box>
             )}
           </Box>
+          {!isValidForm &&
+            <Typography sx={CalendarStyles().validationText}>{locales[language].INVOICE_VALIDATION_MESSAGE}</Typography>
+          }
         </form>
         <Box sx={{ textAlign: "center", marginTop: "32px" }}>
           <Button onClick={handleUpdateClose} sx={CalendarStyles().updateNoButton}>
             {locales[language].NO}
           </Button>
-          <Button onClick={(e) => handleSave(e)} disabled={!validateUpdateForm} sx={CalendarStyles().updateYesButton}>
+          <Button onClick={(e) => handleSave(e)} sx={CalendarStyles().updateYesButton}>
             {locales[language].YES}
           </Button>
         </Box>
