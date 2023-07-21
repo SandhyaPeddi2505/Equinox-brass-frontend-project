@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE, PERMISSIONS } from "@config/app-config";
 import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
@@ -27,6 +27,8 @@ import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointment
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { emitter } from "@utils/emitter";
 import stepperStyle from "@components/CommonStyleConstants";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -45,6 +47,20 @@ const AppointmentDetails = () => {
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const navigate = useNavigate();
+
+  let userLocations = [];
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+  const hasAccess = (accessId) => {
+    if (userLocations.length === 0) {
+      return false;
+    }
+    return userLocations.some((item) =>
+      item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
+    );
+  };
 
   const fetchEventDetails = () => {
     setLoading(true);
@@ -144,6 +160,8 @@ const AppointmentDetails = () => {
   useEffect(() => {
     emitter.setHeaderButtonAttr({});
   }, []);
+
+  const roles = false;
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -259,12 +277,20 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtnBorder}>
-          {locales[language].CANCEL_APPOINTMENT}
-        </Button>
-        <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
-          {locales[language].RESCHEDULE}
-        </Button>
+        {hasAccess(PERMISSIONS.CancelBooking) && (
+          <Button
+            type="submit"
+            onClick={() => setAppointmentCancel(true)}
+            sx={DialogStyles().appointmentCancelBtnBorder}
+          >
+            {locales[language].CANCEL_APPOINTMENT}
+          </Button>
+        )}
+        {hasAccess(PERMISSIONS.RescheduleBooking) && (
+          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+            {locales[language].RESCHEDULE}
+          </Button>
+        )}
       </Box>
     </>
   ) : (
