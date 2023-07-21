@@ -34,9 +34,8 @@ function AvailabilityTimeSlots({
   const [timesSlot, setTimeSlot] = useState();
   const [timeslotClicked, setTimeslotClicked] = useState(false);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
-  const [isSlotSelected, setIsSlotSelected] = useState(false);
-  const [slotClicked, setslotClicked] = useState([]);
   const dataDisplay = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.serviceId;
+  const selectedSlotEmpID = selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.employeeId;
 
   const handleCheckboxChange = (event) => {
     setIsRecurring(event.target.checked);
@@ -276,7 +275,18 @@ function AvailabilityTimeSlots({
       {timeslotClicked && (
         <FormGroup>
           <FormControlLabel
-            control={<Checkbox checked={isRecurring} onChange={handleCheckboxChange} />}
+            control={
+              <Checkbox
+                sx={{
+                  color: "#E4E4E4",
+                  "&.Mui-checked": {
+                    color: "#8C71DF"
+                  }
+                }}
+                checked={isRecurring}
+                onChange={handleCheckboxChange}
+              />
+            }
             label={locales[language].SET_RECURRING}
           />
         </FormGroup>
@@ -290,6 +300,7 @@ function AvailabilityTimeSlots({
           selectedStates={selectedStates}
           selecteSerId={selectedCriteria?.serviceId}
           selectedSlots={selectedSlots}
+          selectedSlotEmpID={selectedSlotEmpID}
         />
       ) : (
         isRecurring &&
@@ -302,6 +313,7 @@ function AvailabilityTimeSlots({
             selectedStates={selectedStates}
             selecteSerId={selectedCriteria?.serviceId}
             selectedSlots={selectedSlots}
+            selectedSlotEmpID={selectedSlotEmpID}
           />
         )
       )}

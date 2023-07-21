@@ -376,6 +376,7 @@ const Roles = () => {
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
                     <TextFieldInput
+                      size="small"
                       type={"text"}
                       isRequired
                       id={"roleName"}

@@ -38,12 +38,13 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode
+  isFormEditMode,
+  services
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, services, appointmentDetails } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, appointmentDetails } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -56,7 +57,7 @@ const BookingSummaryDialog = ({
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
-  const [customGratuityValue, setCustomGratuityValue] = useState("");
+  const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
@@ -64,7 +65,7 @@ const BookingSummaryDialog = ({
 
   //calculating gratuity
   useEffect(() => {
-    if (servicesTotalAmount) {
+    if (servicesTotalAmount > 0) {
       if (gratuityType === GRATUITY.CASH) {
         setGratuityAmount(0);
       } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
@@ -74,6 +75,8 @@ const BookingSummaryDialog = ({
       } else {
         setGratuityAmount(0);
       }
+    } else {
+      setGratuityAmount(0);
     }
   }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
 
@@ -120,13 +123,14 @@ const BookingSummaryDialog = ({
       setServicesWithRecurring(serviceAppointments);
     }
   }, [recurringDetails, serviceSelection]);
+
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
   };
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getTimeStampFormat(appointmentDate),
+    appointmentDate: getYearMonthDateFormat(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -199,7 +203,20 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
-
+  const handleApiResponse = (resp, isUpdate) => {
+    if (resp) {
+      setSuccessData(resp);
+      handleAppointmentSuccess(true);
+    } else {
+      showSnackBar({
+        open: true,
+        message: isUpdate
+          ? locales[language].FAILED_TO_UPDATE_APPOINTMENT
+          : locales[language].FAILED_TO_CREATE_APPOINTMENT,
+        type: "error"
+      });
+    }
+  };
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -214,8 +231,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, true);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -232,8 +248,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -261,7 +276,10 @@ const BookingSummaryDialog = ({
         <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
           <Box>
             <Grid container>
-              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} recurringDetails={recurringDetails} />
+              <BookingSummaryLeftPanel
+                bookingSummaryData={{ ...bookingSummaryData, services }}
+                recurringDetails={recurringDetails}
+              />
               <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={AppointmentStyles().bookingSummaryTitle}>
@@ -297,6 +315,7 @@ const BookingSummaryDialog = ({
                       gratuityPercent={gratuityPercent}
                       setGratuityPercent={setGratuityPercent}
                       servicesWithRecurring={servicesWithRecurring}
+                      isFormEditMode={isFormEditMode}
                     />
                   </Grid>
                   <Grid item lg={6} md={6}>
