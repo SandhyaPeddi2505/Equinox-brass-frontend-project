@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Box, Button, CircularProgress, Divider, Grid, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Divider, Grid, IconButton, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import ServiceGroupTabs from "@pages/appointment/components/serviceTabs";
@@ -17,6 +18,7 @@ const SelectServices = ({
   clientId,
   defaultServiceGroup,
   selectUserApproach,
+  handleClose,
   selectedGroupId,
   setSelectedGroupId,
   serviceSelection,
@@ -186,20 +188,32 @@ const SelectServices = ({
     }
   }, [isFormEditMode, serviceSelection, selectedServiceGroupData]);
   return (
-    <Box sx={AppointmentStyles().leftSpace}>
-      <Typography sx={AppointmentStyles().dialogTitle}>
-        {locales[language].SELECT.concat(" ", locales[language].SERVICES)}
-      </Typography>
-      <Typography sx={AppointmentStyles().dialogTitleDesc}>
-        {locales[language].PLEASE.concat(
-          " ",
-          locales[language].SELECT,
-          " ",
-          locales[language].SERVICES,
-          " ",
-          locales[language].TO_CONTINUE
-        )}
-      </Typography>
+    <Box sx={AppointmentStyles().newAppointmentBox}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+        <Box>
+          <Typography sx={AppointmentStyles().dialogTitle}>
+            {locales[language].SELECT.concat(" ", locales[language].SERVICES)}
+          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitleDesc}>
+            {locales[language].PLEASE.concat(
+              " ",
+              locales[language].SELECT,
+              " ",
+              locales[language].SERVICES,
+              " ",
+              locales[language].TO_CONTINUE
+            )}
+          </Typography>
+        </Box>
+        <IconButton
+          aria-label="close"
+          color="inherit"
+          onClick={handleClose}
+          sx={AppointmentStyles().appointmentIconButton}
+        >
+          <CloseIcon sx={AppointmentStyles().appointmentClose} />
+        </IconButton>
+      </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         label={locales[language].SEARCH}

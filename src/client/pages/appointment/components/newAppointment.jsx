@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Button } from "@mui/material";
+import { Typography, Box, Button, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import customerServices from "@assets/images/customer-services.png";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -16,6 +17,7 @@ import { USER_APPROACH } from "@config/app-config";
 const NewAppointment = ({
   control,
   watch,
+  handleClose,
   customerId,
   customers,
   errors,
@@ -80,8 +82,23 @@ const NewAppointment = ({
     <>
       {selectUserApproach !== USER_APPROACH.NEW ? (
         <Box sx={AppointmentStyles().newAppointmentBox}>
-          <Typography sx={AppointmentStyles().preferenceDialogTitle}>{locales[language].NEW_APPOINTMENT}</Typography>
-          <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
+          <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+            <Box>
+              <Typography sx={AppointmentStyles().preferenceDialogTitle}>
+                {locales[language].NEW_APPOINTMENT}
+              </Typography>
+              <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
+            </Box>
+            <IconButton
+              aria-label="close"
+              color="inherit"
+              onClick={handleClose}
+              sx={AppointmentStyles().appointmentIconButton}
+            >
+              <CloseIcon sx={AppointmentStyles().appointmentClose} />
+            </IconButton>
+          </Box>
+
           <AutoCompleteSearch
             id="disabled-options-demo"
             loading={loading}

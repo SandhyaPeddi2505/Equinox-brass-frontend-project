@@ -165,12 +165,15 @@ const NewAppointmentDialog = ({
       setServiceSelection(allServices);
     }
   };
-
+  const handleCloseDialog = () => {
+    onClose();
+  };
   useEffect(() => {
     if (practitionerDetails?.length && serviceSelectionGrouped?.length) {
       const updatedValues = serviceSelectionGrouped.map((group) => {
         return {
           ...group,
+
           services: group.services.map((service) => {
             return checkPractitionerData(practitionerDetails, service.id)
               ? checkPractitionerData(practitionerDetails, service.id)
@@ -178,12 +181,12 @@ const NewAppointmentDialog = ({
           })
         };
       });
+
       if (updatedValues?.length) {
         setServiceSelectionGrouped(updatedValues);
       }
     }
   }, [practitionerDetails]);
-
   const stepDefinations = [
     {
       stepCount: 0,
@@ -193,6 +196,7 @@ const NewAppointmentDialog = ({
           getValues={getValues}
           control={control}
           errors={errors}
+          handleClose={handleCloseDialog}
           watch={watch}
           register={register}
           customerId={customerId}
@@ -217,6 +221,7 @@ const NewAppointmentDialog = ({
       renderComponent: (
         <SelectLocation
           selectedCustomer={selectedCustomer}
+          handleClose={handleCloseDialog}
           setSelectedStates={setSelectedStates}
           selectedStates={selectedStates}
           getValues={getValues}
@@ -235,6 +240,7 @@ const NewAppointmentDialog = ({
       renderComponent: (
         <SelectServices
           locationId={selectedStates?.location?.id}
+          handleClose={handleCloseDialog}
           defaultServiceGroup={defaultServiceGroup}
           clientId={customerId}
           selectUserApproach={selectUserApproach}
@@ -256,6 +262,7 @@ const NewAppointmentDialog = ({
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
+          handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
         />
@@ -268,6 +275,7 @@ const NewAppointmentDialog = ({
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
+          handleClose={handleCloseDialog}
           serviceSelectionGrouped={serviceSelectionGrouped}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
           control={control}
@@ -291,6 +299,7 @@ const NewAppointmentDialog = ({
         <SelectDateTime
           allTabsPayload={allTabsPayload}
           selectedStates={selectedStates}
+          handleClose={handleCloseDialog}
           serviceSelectionGrouped={serviceSelectionGrouped}
           setAllTabsPayload={setAllTabsPayload}
           setSelectedSlots={setSelectedSlots}
@@ -399,18 +408,6 @@ const NewAppointmentDialog = ({
           fullWidth
           open={isOpen}
         >
-          <Box sx={dialogStyle().newAppointmentDialogBox}>
-            <IconButton
-              sx={dialogStyle().newAppointmentDialogCloseIcon}
-              size="small"
-              aria-label="close"
-              color="inherit"
-              onClick={onClose}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
-          </Box>
-
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
