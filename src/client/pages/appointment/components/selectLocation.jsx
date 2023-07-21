@@ -70,11 +70,12 @@ const SelectLocation = ({
     if (locationData && Object.keys(locationData)?.length && !selectedStates?.location) {
       const data = locationData.find((item) => item.type === constants.locationType);
       const defaultLocation = data || null;
-      if (!selectedStates?.location?.id) {
+      if (defaultLocation && !selectedStates?.location?.id) {
         setSelectedStates({
           ...selectedStates,
           location: defaultLocation
         });
+        console.log("inside useeffect");
         handleLocationChange();
       }
     }
@@ -111,13 +112,14 @@ const SelectLocation = ({
                   setSelectedStates({ ...selectedStates, location });
                   setPreferredLocationName(location);
                   setShowUserLocation(false);
+                  console.log("change");
                   handleLocationChange();
                 }
                 if (reason === "clear") {
                   setSelectedStates({});
                   setPreferredLocationName(null);
                   setShowUserLocation(true);
-                  handleLocationChange();
+                  console.log("clear");
                 }
               }}
               renderOption={(props, option) => (
@@ -164,7 +166,12 @@ const SelectLocation = ({
                               control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
                               label={item.locationName}
                               checked={item.id === selectedStates?.location?.id}
-                              onChange={() => setSelectedStates({ ...selectedStates, location: item })}
+                              onChange={() => {
+                                setSelectedStates({ ...selectedStates, location: item });
+                                console.log("in radio button");
+                                setPreferredLocationName(null);
+                                handleLocationChange();
+                              }}
                             />
                             <Typography sx={AppointmentStyles().locationRadioInfo}>{item.type}</Typography>
                           </Box>
