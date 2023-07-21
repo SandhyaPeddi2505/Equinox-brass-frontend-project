@@ -130,7 +130,8 @@ const AddNewServiceDialog = ({
       instructions: "",
       locationDefault: null,
       addOns: null,
-      complementaryServices: null
+      complementaryServices: null,
+      eventCode: null
     }
   });
 
@@ -158,7 +159,7 @@ const AddNewServiceDialog = ({
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: "MT",
+      eventCode: data?.eventCode,
       prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
@@ -320,7 +321,8 @@ const AddNewServiceDialog = ({
       "preparationTime",
       "duration",
       "cleanUpTime",
-      "instructions"
+      "instructions",
+      "eventCode"
     ];
     const fieldsToBeValidatedForGroup = ["serviceGroupId", "name"];
     const result = await trigger(subServiceGroupCheckbox ? fieldsToBeValidatedForGroup : fieldsToBeValidated);
