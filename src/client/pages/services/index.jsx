@@ -67,7 +67,6 @@ const Services = (props) => {
         setIsLoading(false);
       });
   };
-  console.log(serviceGroup);
   useEffect(() => {
     const btnAttr = {
       pageHeader: locales[language].SERVICES,

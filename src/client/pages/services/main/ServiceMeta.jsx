@@ -87,7 +87,6 @@ const ServiceMeta = ({
 
   const handleClickClose = (row) => {
     setIsOpen(!isOpen);
-    // setServiceGrpCheck(false);
   };
 
   const saveAddOnsData = (addOnIds) => {
