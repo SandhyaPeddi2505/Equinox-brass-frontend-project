@@ -220,7 +220,7 @@ const SelectDateTime = ({
               )}
             </div>
           </Grid>
-          <Grid item lg={4}>
+          <Grid item lg={4} sx={{ marginTop: "20px" }}>
             <Paper variant="outlined" sx={AppointmentStyles().paperForDateCalender}>
               <DateCalendarNotes
                 locationId={selectedStates?.location?.id}
