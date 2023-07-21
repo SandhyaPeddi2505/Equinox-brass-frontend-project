@@ -427,9 +427,9 @@ const AppointmentStyles = () => {
     marginBottom: "6px",
     marginLeft: "12px",
     fontWeight: "700",
-    fontSize: "14px",
+    fontSize: "12px",
     display: "flex",
-    color: (theme) => theme.palette.primary.main
+    color: "#8C71DF"
   };
   const selectedServiceIcon = {
     width: "20px"
@@ -471,21 +471,23 @@ const AppointmentStyles = () => {
     }
   };
   const servicePackageChip = {
-    backgroundColor: "#00000014",
-    padding: "10px",
-    margin: "20px 0 20px 18px",
+    backgroundColor: "#EFEFEF",
+    padding: "11px 16px",
+    margin: "16px",
     display: "flex",
-    borderRadius: "8px",
+    borderRadius: "4px",
     justifyContent: "space-between"
   };
   const servicePackageChipHeader = {
-    fontSize: "15px",
-    fontWeight: 600
+    fontSize: "12px",
+    fontWeight: 500,
+    color: "#232429"
   };
   const servicePackageChipSubHeader = {
-    color: (theme) => theme.palette.secondary.grey,
-    fontSize: "14px",
-    paddingTop: "3px"
+    color: "#84858F",
+    fontWeight: 400,
+    fontSize: "12px",
+    paddingTop: "10px"
   };
   const servicePackageChipDelete = {
     backgroundColor: "rgba(0, 0, 0, 0.26)",
@@ -500,7 +502,8 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.error.main,
     marginTop: "12px",
     textDecoration: "underline",
-    fontSize: "13px",
+    fontWeight: 500,
+    fontSize: "11px",
     "&:hover": { cursor: "pointer" }
   };
   const serviceNoteText = {
