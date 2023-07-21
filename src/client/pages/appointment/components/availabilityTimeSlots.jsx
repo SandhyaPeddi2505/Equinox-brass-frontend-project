@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
 import { locales } from "@translations";
-import { getName, getUniqueObjects, getSelectedKeyValue, renderSlot } from "@utils/appointment";
+import {
+  getName,
+  getUniqueObjects,
+  getSelectedKeyValue,
+  renderSlot,
+  isSlotSelected,
+  isUniquePractitionerTimeSlot
+} from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import RecurringAppointment from "@pages/appointment/components/recurringAppointment";
@@ -93,13 +100,16 @@ function AvailabilityTimeSlots({
                   ? isDateInRange(currentDate, startDate, endDate)
                   : selectedDay === availabilityData?.dayOfWeek)
               ) {
-                element.newSlotsList.push({
+                const slot = {
                   ...eachSlot,
                   ...availabilityData,
                   employeeName: getName(item),
                   employeeId: item.employeeId,
                   serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
-                });
+                };
+                if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
+                  element.newSlotsList.push(slot);
+                }
               }
             });
           });
@@ -125,7 +135,7 @@ function AvailabilityTimeSlots({
         )
       }));
     }
-  }, [availabilities, selectedDate, selectedCriteria]);
+  }, [selectedSlots, availabilities, selectedDate, selectedCriteria]);
 
   function handleSlotSelection(timeSlot) {
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
@@ -187,17 +197,14 @@ function AvailabilityTimeSlots({
   }
   const renderTimeSlotButtons = (timeSlot) => {
     if (timeSlot.startTime && timeSlot.endTime) {
-      const slotData = selectedSlots?.length
-        ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData
-        : {};
-      const isSlotSelected =
-        slotData?.start === timeSlot.startTime &&
-        slotData?.end === timeSlot.endTime &&
-        slotData?.employeeId === timeSlot.employeeId;
       return (
         <Grid item lg={4} key={timeSlot.startTime}>
           <Button
-            sx={isSlotSelected ? AppointmentStyles().activeSlotButton : CommonStyleConstants().borderBlueButtonsSmall}
+            sx={
+              isSlotSelected(timeSlot, selectedSlots)
+                ? AppointmentStyles().activeSlotButton
+                : CommonStyleConstants().borderBlueButtonsSmall
+            }
             onClick={() => handleSlotSelection(timeSlot)}
           >
             {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
@@ -225,11 +232,12 @@ function AvailabilityTimeSlots({
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
                   {locales[language].SELECTED_PRACTITIONERS} - {item}{" "}
                 </Typography>
+                {console.log("hello inside select ")}
                 {uniqueSlotsData.selectedIdTimeSlots[item]?.length
-                  ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeslot, key) => {
+                  ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
                       return (
-                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
-                          {renderTimeSlotButtons(timeslot)}
+                        <Grid container spacing={2} mb={2} key={timeSlot.employeeId}>
+                          {renderTimeSlotButtons(timeSlot)}
                         </Grid>
                       );
                     })
@@ -256,12 +264,17 @@ function AvailabilityTimeSlots({
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} - {item}{" "}
                 </Typography>
                 {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
-                  ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeslot, key) => {
+                  ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
+                      // if (
+                      //   isUniquePractitionerTimeSlot(timeSlot, selectedSlots) ||
+                      //   isSlotSelected(timeSlot, selectedSlots)
+                      // ) {
                       return (
-                        <Grid container spacing={2} mb={2} key={timeslot.employeeId}>
-                          {renderTimeSlotButtons(timeslot)}
+                        <Grid container spacing={2} mb={2} key={timeSlot.employeeId}>
+                          {renderTimeSlotButtons(timeSlot)}
                         </Grid>
                       );
+                      // }
                     })
                   : ""}
               </>
