@@ -75,7 +75,6 @@ const SelectLocation = ({
           ...selectedStates,
           location: defaultLocation
         });
-        console.log("inside useeffect");
         handleLocationChange();
       }
     }
@@ -112,14 +111,12 @@ const SelectLocation = ({
                   setSelectedStates({ ...selectedStates, location });
                   setPreferredLocationName(location);
                   setShowUserLocation(false);
-                  console.log("change");
                   handleLocationChange();
                 }
                 if (reason === "clear") {
                   setSelectedStates({});
                   setPreferredLocationName(null);
                   setShowUserLocation(true);
-                  console.log("clear");
                 }
               }}
               renderOption={(props, option) => (
@@ -168,7 +165,6 @@ const SelectLocation = ({
                               checked={item.id === selectedStates?.location?.id}
                               onChange={() => {
                                 setSelectedStates({ ...selectedStates, location: item });
-                                console.log("in radio button");
                                 setPreferredLocationName(null);
                                 handleLocationChange();
                               }}
