@@ -473,5 +473,6 @@
   "TOTAL": "Total",
   "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
   "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
-  "SKU_REQUIRE": "SKU is required."
+  "SKU_REQUIRE": "SKU is required.",
+  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id"
 }
