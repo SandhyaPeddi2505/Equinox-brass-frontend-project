@@ -26,7 +26,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
   useEffect(() => {
     if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
       setIsShowAddAppointmentLine(true);
-      setHookFormName(firstName);
+      setHookFormName(firstName + " " + lastName);
     } else {
       setIsShowAddAppointmentLine(false);
       setHookFormName("");
