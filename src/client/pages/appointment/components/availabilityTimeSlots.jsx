@@ -18,6 +18,7 @@ import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
+import {get} from "lodash";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -58,8 +59,8 @@ function AvailabilityTimeSlots({
   );
 
   const matchSlot = () => {
-    if (filteredMultiRecurringPayload[0]?.employeeId === selectedSlotEmpID) {
-      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start === filteredMultiRecurringPayload[0]?.timeSlot?.start && selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end === filteredMultiRecurringPayload[0]?.timeSlot?.end) {
+    if ( get(filteredMultiRecurringPayload[0],"employeeId",null) === selectedSlotEmpID) {
+      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start === get(filteredMultiRecurringPayload[0].timeSlot,"start",null) && selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end === get(filteredMultiRecurringPayload[0].timeSlot,"end",null)) {
         setIsRecurring(true);
       }
       else {
