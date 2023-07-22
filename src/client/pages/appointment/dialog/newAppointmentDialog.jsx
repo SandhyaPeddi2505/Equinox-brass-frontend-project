@@ -1,23 +1,24 @@
 import "../index.scss";
-import React, { useRef, useState, useEffect } from "react";
-import { Dialog, IconButton, Box } from "@mui/material";
+
+import { APPOINTMENT_CONSTANSTS, REDUX_KEYS, USER_APPROACH } from "@config/app-config";
+import { Box, Dialog, IconButton } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
+
+import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
+import CloseIcon from "@mui/icons-material/Close";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
+import SelectAddons from "@pages/appointment/components/selectAddons";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
 import SelectPractitioner from "@pages/appointment/components/selectPractitioner";
 import SelectServices from "@pages/appointment/components/selectServices";
 import Stepper from "@pages/appointment/stepper";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import { useForm } from "react-hook-form";
-import CloseIcon from "@mui/icons-material/Close";
-import { locales } from "@translations";
-import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
-import SelectAddons from "@pages/appointment/components/selectAddons";
-import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
-import { useDispatch, useSelector } from "react-redux";
-
 import get from "lodash.get";
+import { locales } from "@translations";
+import { useForm } from "react-hook-form";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -294,18 +295,22 @@ const NewAppointmentDialog = ({
       caption: locales[language].SELECT_PRACTITIONER,
       subCaption: practitionerDetails.length
         ? practitionerDetails.map((item) => {
-            const firstNames = item?.services.map((it) => {
-              if (it.practitioner) {
-                return it.practitioner.name ? it.practitioner.name.split(" ")[0] : null;
+            const namesArray = item?.services.map((it) => {
+              if (it.practitioner && it.practitioner.name) {
+                return it.practitioner.name.split(" ")[0];
               }
-              return null;
-            });
-            const validNames = firstNames.filter(Boolean);
-            const firstTwoNames = validNames.slice(0, 2);
-            if (firstTwoNames.length > 1) {
-              return firstTwoNames.join(", ");
+            }).filter(name => name !== null && typeof name !== 'undefined');
+            if (namesArray.length === 0) {
+              return "No practitioner selected";
+            }
+          
+            const response = namesArray.slice(0, 2).join(', ');
+            const additionalCount = Math.max(namesArray.length - 2, 0);
+          
+            if (additionalCount > 0) {
+              return `${response}, + ${additionalCount}`;
             } else {
-              return " + " + validNames.slice(2, 10).length;
+              return response;
             }
           })
         : locales[language].STEPPER_REQUIRED_TEXT,
