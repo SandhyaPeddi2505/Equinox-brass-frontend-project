@@ -33,6 +33,11 @@ const UserStyles = () => {
     marginBottom: "12px",
     marginLeft: "22px"
   };
+  const addNewLocationText = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    marginBottom: "19px"
+  };
   const locationHeaderAdd = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
@@ -64,7 +69,7 @@ const UserStyles = () => {
   };
 
   const flexEnd = {
-    justifyContent: "flex-end"
+    justifyContent: "flex-start"
   };
 
   const backGroundColorTheme = {
@@ -352,7 +357,8 @@ const UserStyles = () => {
     activeChip,
     inactiveChip,
     locationListButton,
-    selectionLocationItem
+    selectionLocationItem,
+    addNewLocationText
   };
 };
 

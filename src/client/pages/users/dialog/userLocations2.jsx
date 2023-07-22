@@ -202,6 +202,7 @@ const userLocations2 = (props) => {
           </>
         )}
         <img
+          style={{ marginLeft: "34px" }}
           src={DeleteBlueAction}
           onClick={() => {
             setIsDeleteOpen(true);
@@ -511,46 +512,49 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <Autocomplete
-                  onChange={(event, newValue) => {
-                    handleLocationChange(event, newValue);
-                  }}
-                  renderOption={(props, option) => (
-                    <li sx={UserStyles().selectionLocationItem} {...props}>
-                      {option.label}
-                    </li>
+                <Box>
+                  <Typography sx={UserStyles().addNewLocationText}>{locales[language].ADD_NEW_LOCATION}</Typography>
+                  <Autocomplete
+                    onChange={(event, newValue) => {
+                      handleLocationChange(event, newValue);
+                    }}
+                    renderOption={(props, option) => (
+                      <li sx={UserStyles().selectionLocationItem} {...props}>
+                        {option.label}
+                      </li>
+                    )}
+                    options={locationsListData}
+                    renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
+                  ></Autocomplete>
+                  {newlySelctedLocation && (
+                    <>
+                      <Box sx={{ display: "flex" }}>
+                        <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                          {locales[language].LOCATION_NAME}{" "}
+                        </Typography>
+                        <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
+                      </Box>
+                      <Box sx={{ display: "flex" }}>
+                        <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
+                          {locales[language].ADDRESS}
+                        </Typography>
+                        <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
+                      </Box>
+                    </>
                   )}
-                  options={locationsListData}
-                  renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
-                ></Autocomplete>
-                {newlySelctedLocation && (
-                  <>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
-                        {locales[language].LOCATION_NAME}{" "}
-                      </Typography>
-                      <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.name} </Typography>
-                    </Box>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography sx={{ marginTop: "28px", marginRight: "8px" }}>
-                        {locales[language].ADDRESS}
-                      </Typography>
-                      <Typography sx={UserStyles().locationHeaderAdd}>{newlySelctedLocation.address} </Typography>
-                    </Box>
-                  </>
-                )}
-                <SelectUnselectChips
-                  selectText={locales[language].SELECTED_ROLES}
-                  assignedData={[]}
-                  selectData={allRoles}
-                  addForm={true}
-                  setSelectedData={handleSelectRoles}
-                  setFormChipsState={setFormChipsState}
-                  formChipsState={formChipsState}
-                  assignButtonText={locales[language].ASSIGN_ROLES}
-                  showSave={showSave}
-                  setShowSave={setShowSave}
-                />
+                  <SelectUnselectChips
+                    selectText={locales[language].SELECTED_ROLES}
+                    assignedData={[]}
+                    selectData={allRoles}
+                    addForm={true}
+                    setSelectedData={handleSelectRoles}
+                    setFormChipsState={setFormChipsState}
+                    formChipsState={formChipsState}
+                    assignButtonText={locales[language].ASSIGN_ROLES}
+                    showSave={showSave}
+                    setShowSave={setShowSave}
+                  />
+                </Box>
               </FormControl>
             )}
             {!isSetupNewLocation && (
