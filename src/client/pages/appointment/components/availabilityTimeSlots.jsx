@@ -8,7 +8,8 @@ import {
   renderSlot,
   isSlotSelected,
   isUniquePractitionerTimeSlot,
-  removeItemFromArray
+  removeItemFromArray,
+  getServiceBasedOnId
 } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -18,7 +19,8 @@ import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
-import {get} from "lodash";
+import { get } from "lodash";
+import { breakTimingsIntoSlots } from "@utils/breakTimingsIntoSlots";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -59,20 +61,23 @@ function AvailabilityTimeSlots({
   );
 
   const matchSlot = () => {
-    if ( get(filteredMultiRecurringPayload[0],"employeeId",null) === selectedSlotEmpID) {
-      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start === get(filteredMultiRecurringPayload[0].timeSlot,"start",null) && selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end === get(filteredMultiRecurringPayload[0].timeSlot,"end",null)) {
+    if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
+      if (
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
+          get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
+          get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
+      ) {
         setIsRecurring(true);
-      }
-      else {
+      } else {
         setIsRecurring(false);
         dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
       }
-    }
-    else {
+    } else {
       setIsRecurring(false);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
-  }
+  };
 
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
@@ -81,7 +86,7 @@ function AvailabilityTimeSlots({
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
       setIsRecurring(true);
-      matchSlot()
+      matchSlot();
     }
   }, [filteredMultiRecurringPayload]);
 
@@ -120,15 +125,34 @@ function AvailabilityTimeSlots({
                   ? isDateInRange(currentDate, startDate, endDate)
                   : selectedDay === availabilityData?.dayOfWeek)
               ) {
-                const slot = {
-                  ...eachSlot,
-                  ...availabilityData,
-                  employeeName: getName(item),
-                  employeeId: item.employeeId,
-                  serviceId: getSelectedKeyValue(allTabsPayload, item.employeeId, selectedCriteria.serviceId)
-                };
-                if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
-                  element.newSlotsList.push(slot);
+                const selectedServiceId = getSelectedKeyValue(
+                  allTabsPayload,
+                  item.employeeId,
+                  selectedCriteria.serviceId
+                );
+                const serviceDuration = getServiceBasedOnId(allTabsPayload, selectedServiceId)?.duration;
+                //filtering selected employee slots to hide overlapped slots with same practitioner
+                const employeeSlots = selectedSlots?.length
+                  ? selectedSlots.filter(
+                      (e) => e.serviceId !== selectedCriteria.serviceId && e.employeeId === item.employeeId
+                    )
+                  : [];
+                const timeSpans = breakTimingsIntoSlots(eachSlot, serviceDuration || 30, employeeSlots);
+                if (timeSpans?.length) {
+                  timeSpans.forEach((eachItem) => {
+                    const slot = {
+                      ...eachItem,
+                      ...availabilityData,
+                      employeeName: getName(item),
+                      employeeId: item.employeeId,
+                      serviceId: selectedServiceId
+                    };
+                    /*pushing into the stack only if it is selectedslot for that service or
+                     slot which is not matching with selected slot with same practitioner*/
+                    if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
+                      element.newSlotsList.push(slot);
+                    }
+                  });
                 }
               }
             });
@@ -158,7 +182,7 @@ function AvailabilityTimeSlots({
 
   function handleSlotSelection(timeSlot, clickValue) {
     setTimeslotClicked(!clickValue);
-    setIsRecurring(false)
+    setIsRecurring(false);
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     if (!isSlotSelected(timeSlot, modifiedSlots)) {
       const data = moment(new Date(selectedDate)).format("L");
