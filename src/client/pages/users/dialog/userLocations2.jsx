@@ -11,7 +11,9 @@ import {
   ListItemButton,
   ListItemIcon,
   Paper,
-  Typography
+  Typography,
+  Autocomplete,
+  TextField
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
@@ -143,10 +145,12 @@ const userLocations2 = (props) => {
           setCurrentLocation({ ...modifiedAssignedLoc[0], roles: rolesArray });
           setAssignedLoc(modifiedAssignedLoc);
         } else {
-          setAssignedLoc([locationsArray[0]]);
-          const rolesArray = asssignedRolesArray(locationsArray[0]);
+          const defaultLoc = locationsArray[0];
+          defaultLoc.isDefault = true;
+          setAssignedLoc([defaultLoc]);
+          const rolesArray = asssignedRolesArray(defaultLoc);
           setRoles(rolesArray);
-          setCurrentLocation({ ...locationsArray[0], roles: rolesArray });
+          setCurrentLocation({ ...defaultLoc, roles: rolesArray });
         }
       });
   }, []);
@@ -167,11 +171,12 @@ const userLocations2 = (props) => {
     if (isSetupNewLocation === true) setupNewLocation(!isSetupNewLocation);
   };
 
-  const handleLocationChange = (e) => {
+  const handleLocationChange = (e, newValue) => {
+    console.log(e.target.value, newValue);
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
-        if (loc.id === e.target.value) return loc;
+        if (loc.id === newValue.id || loc.name === newValue.label) return loc;
       });
     const asLoc =
       assignedLoc &&
@@ -438,6 +443,19 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setCurrentLocation(asLoc);
   };
+  const pets = [
+    { label: "The Godfather", id: 1 },
+    { label: "Pulp Fiction", id: 2 }
+  ];
+  const getLocationsObj = () => {
+    const locs = [];
+    locations.map((loc) => {
+      console.log(loc.id);
+      locs.push({ label: loc?.name, id: loc?.id });
+    });
+    return locs;
+  };
+  const locationsListData = getLocationsObj();
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -493,25 +511,18 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <InputLabel htmlFor="location">{locales[language].SELECT_LOCATION}</InputLabel>
-                <Select
-                  label={locales[language].SELECT_LOCATION}
-                  inputProps={{
-                    name: "location",
-                    id: "location",
-                    "data-testid": "select-input"
+                <Autocomplete
+                  onChange={(event, newValue) => {
+                    handleLocationChange(event, newValue);
                   }}
-                  onChange={handleLocationChange}
-                  MenuProps={{ sx: { maxHeight: "32vh", paddingTop: "12px" } }}
-                >
-                  {locations?.map((data) => {
-                    return (
-                      <MenuItem sx={UserStyles().selectionLocationItem} value={data.id}>
-                        {data.name}
-                      </MenuItem>
-                    );
-                  })}
-                </Select>
+                  renderOption={(props, option) => (
+                    <li sx={UserStyles().selectionLocationItem} {...props}>
+                      {option.label}
+                    </li>
+                  )}
+                  options={locationsListData}
+                  renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
+                ></Autocomplete>
                 {newlySelctedLocation && (
                   <>
                     <Box sx={{ display: "flex" }}>
@@ -619,7 +630,7 @@ const userLocations2 = (props) => {
                 )}
               </>
             )}
-            {(formChipsState  || showSave )&&(
+            {(formChipsState || showSave) && (
               <Box sx={{ textAlign: "end", marginBottom: "24px", marginTop: "50px" }}>
                 <Button type="submit" onClick={() => saveChanges()} sx={UserStyles().proceedButton}>
                   {locales[language].ADD}

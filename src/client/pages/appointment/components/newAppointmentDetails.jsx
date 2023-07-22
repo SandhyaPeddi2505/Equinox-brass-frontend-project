@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Box, CircularProgress, Tab, Tabs } from "@mui/material";
+import { Box, Tab, Tabs } from "@mui/material";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import TabContext from "@mui/lab/TabContext";
@@ -12,6 +12,7 @@ import AppointmentHistoryTable from "../table/appointmentHistory";
 import ServicePackagesTable from "../table/servicePackages";
 import { REDUX_KEYS } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import Backdrop from "@components/loader";
 
 const NewAppointmentDetails = ({ customerId }) => {
   const dispatch = useDispatch();
@@ -23,8 +24,10 @@ const NewAppointmentDetails = ({ customerId }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const detailsDataLoading = useSelector((state) => state.clientDetails?.loading);
+  const appointmentHistoryLoading = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]?.loading);
   const appointmentHistoryData = useSelector((store) => store[REDUX_KEYS.CLIENT_HISTORY]).data.data;
   const servicePackagesData = useSelector((state) => state.servicePackage.data?.data);
+  const servicePackagesDataLoading = useSelector((state) => state.servicePackage?.loading);
   const { language } = globalReducer;
   const AppointmentHistoryTableCells = [
     locales[language].SERVICES,
@@ -50,8 +53,8 @@ const NewAppointmentDetails = ({ customerId }) => {
   return (
     <>
       <>
-        {detailsDataLoading ? (
-          <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
+        {detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading ? (
+          <Backdrop open={detailsDataLoading || appointmentHistoryLoading || servicePackagesDataLoading} />
         ) : (
           <Box sx={AppointmentStyles().newAppointmentDetailsWrapper}>
             <ClientDetails detailsData={detailsData} />
