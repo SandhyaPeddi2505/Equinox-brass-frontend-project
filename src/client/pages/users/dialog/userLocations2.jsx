@@ -511,26 +511,6 @@ const userLocations2 = (props) => {
           <Paper variant="outlined" sx={UserStyles().userDialogPaper}>
             {isSetupNewLocation && (
               <FormControl style={{ minWidth: 300 }}>
-                <InputLabel htmlFor="location">{locales[language].SELECT_LOCATION}</InputLabel>
-                <Select
-                  label={locales[language].SELECT_LOCATION}
-                  inputProps={{
-                    name: "location",
-                    id: "location",
-                    "data-testid": "select-input"
-                  }}
-                  onChange={handleLocationChange}
-                  MenuProps={{ sx: { maxHeight: "32vh", paddingTop: "12px" } }}
-                >
-                  {locations?.map((data) => {
-                    return (
-                      <MenuItem sx={UserStyles().selectionLocationItem} value={data.id}>
-                        {data.name}
-                      </MenuItem>
-                    );
-                  })}
-                </Select>
-
                 <Autocomplete
                   onChange={(event, newValue) => {
                     handleLocationChange(event, newValue);
@@ -541,7 +521,7 @@ const userLocations2 = (props) => {
                     </li>
                   )}
                   options={locationsListData}
-                  renderInput={(params) => <TextField label="Select your favourite pet" {...params} />}
+                  renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
                 ></Autocomplete>
                 {newlySelctedLocation && (
                   <>
