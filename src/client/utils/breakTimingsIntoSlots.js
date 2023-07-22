@@ -8,7 +8,7 @@ export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, exis
     (slotStartTime <= existingStartTime && slotEndTime >= existingEndTime)
   );
 }
-export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots) {
+export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employeeId) {
   const { startTime, endTime } = timeSlot;
   const dividedTimeSlots = [];
   const givenTimeSlots = selectedSlots?.length
@@ -32,8 +32,19 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots) {
         const existingEndTimeObj = new Date(`1970/01/01 ${existingEndTime}`);
         return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
       });
-    if (!isOverlap) {
-      dividedTimeSlots.push({ startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) });
+    const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };
+    //filtering selected employee slots to hide overlapped slots with all practitioner
+    if (
+      !isOverlap ||
+      (selectedSlots?.length &&
+        selectedSlots.find(
+          (e) =>
+            e.employeeId === employeeId &&
+            e.timeData.start === slotTimes.startTime &&
+            e.timeData.end === slotTimes.endTime
+        ))
+    ) {
+      dividedTimeSlots.push(slotTimes);
     }
 
     slotStartTime = new Date(slotStartTime.getTime() + 30 * 60000); // Increment slot start time by 30 minutes

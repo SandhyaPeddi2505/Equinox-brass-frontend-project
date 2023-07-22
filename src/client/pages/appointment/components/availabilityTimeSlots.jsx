@@ -131,13 +131,13 @@ function AvailabilityTimeSlots({
                   selectedCriteria.serviceId
                 );
                 const serviceDuration = getServiceBasedOnId(allTabsPayload, selectedServiceId)?.duration;
-                //filtering selected employee slots to hide overlapped slots with same practitioner
-                const employeeSlots = selectedSlots?.length
-                  ? selectedSlots.filter(
-                      (e) => e.serviceId !== selectedCriteria.serviceId && e.employeeId === item.employeeId
-                    )
-                  : [];
-                const timeSpans = breakTimingsIntoSlots(eachSlot, serviceDuration || 30, employeeSlots);
+
+                const timeSpans = breakTimingsIntoSlots(
+                  eachSlot,
+                  serviceDuration || 30,
+                  selectedSlots,
+                  item.employeeId
+                );
                 if (timeSpans?.length) {
                   timeSpans.forEach((eachItem) => {
                     const slot = {
