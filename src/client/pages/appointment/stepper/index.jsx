@@ -58,9 +58,11 @@ function Stepper({
 
   const stepDoneVisual = (caption, subCaption, index) => {
     return (
-      <div className="stepDone" key={index} style={{display:"block"}}>
+      <div className="stepDone" key={index}>
         <div className="doneTitle">
           {caption}
+          <br />
+          <b>{subCaption}</b>
         </div>
         <div className="circle">
           <DoneIcon className="doneIcon" />
@@ -71,12 +73,11 @@ function Stepper({
 
   const stepNotActive = (caption, subCaption, index) => {
     return (
-      <div className="stepUntouched" key={index} style={{display:"block"}}>
+      <div className="stepUntouched" key={index}>
         <div className="doneTitle">
           {caption}
-        </div>
-        <div className="doneTitle">
-          {subCaption}
+          <br />
+          <b>{subCaption}</b>
         </div>
       </div>
     );
@@ -87,7 +88,8 @@ function Stepper({
       <div className="speech-bubble" key={index}>
         <img src={profile_data}></img>
         {caption}
-        <p>{subCaption}</p>
+        <br />
+        <b>{subCaption}</b>
       </div>
     );
   };

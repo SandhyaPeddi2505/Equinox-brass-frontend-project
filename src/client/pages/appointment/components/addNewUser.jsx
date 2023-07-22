@@ -10,7 +10,7 @@ import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
-const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
+const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch, setHookFormName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
@@ -26,8 +26,10 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
   useEffect(() => {
     if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
       setIsShowAddAppointmentLine(true);
+      setHookFormName(firstName);
     } else {
       setIsShowAddAppointmentLine(false);
+      setHookFormName("");
     }
   }, [firstName, lastName, email, phone]);
 
