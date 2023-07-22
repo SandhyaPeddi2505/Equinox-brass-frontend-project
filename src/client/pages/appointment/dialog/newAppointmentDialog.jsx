@@ -301,8 +301,12 @@ const NewAppointmentDialog = ({
               return null;
             });
             const validNames = firstNames.filter(Boolean);
-            const firstName = validNames.length > 1 ? validNames.join(", ") : validNames[0];
-            return firstName || "";
+            const firstTwoNames = validNames.slice(0, 2);
+            if (firstTwoNames.length > 1) {
+              return firstTwoNames.join(", ");
+            } else {
+              return " + " + validNames.slice(2, 10).length;
+            }
           })
         : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (

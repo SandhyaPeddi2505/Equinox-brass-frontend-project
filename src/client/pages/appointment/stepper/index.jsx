@@ -62,7 +62,7 @@ function Stepper({
         <div className="doneTitle">
           {caption}
           <br />
-          <b>{subCaption}</b>
+          <p className="subCaption">{subCaption}</p>
         </div>
         <div className="circle">
           <DoneIcon className="doneIcon" />
@@ -77,7 +77,7 @@ function Stepper({
         <div className="doneTitle">
           {caption}
           <br />
-          <b>{subCaption}</b>
+          <p className="subCaption">{subCaption}</p>
         </div>
       </div>
     );
@@ -89,7 +89,7 @@ function Stepper({
         <img src={profile_data}></img>
         {caption}
         <br />
-        <b>{subCaption}</b>
+        <p className="subCaption">{subCaption}</p>
       </div>
     );
   };
