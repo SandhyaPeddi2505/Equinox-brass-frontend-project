@@ -17,7 +17,7 @@ const CalendarStyles = () => {
   };
   const textCaptilize = {
     textTransform: "capitalize"
-  }
+  };
   const collapseTableBodyData = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -73,7 +73,7 @@ const CalendarStyles = () => {
   };
   const dateAndTimeText = { color: "#84858F", fontSize: "12px", fontWeight: "600" };
   const invoiceText = { justifyContent: "end", width: "100%" };
-  const divider = { mt: 2, mb: 2 };
+  const divider = { mt: 1.5, mb: 2.2 };
   const validationText = {
     color: "red",
     fontSize: "12px"
@@ -126,6 +126,7 @@ const CalendarStyles = () => {
   };
   const popOverHeaderText = {
     fontWeight: "600",
+    marginBottom: "1px",
     fontSize: "14px",
     color: "#232429"
   };
@@ -172,7 +173,7 @@ const CalendarStyles = () => {
   };
 
   const fullWidth = { width: "100%" };
- 
+
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const flexStart = { display: "flex", justifyContent: "start" };
   const userProfileImg = { marginRight: "16px" };
@@ -180,6 +181,7 @@ const CalendarStyles = () => {
   const closeIcon = { color: "rgba(132, 133, 143, 1)", cursor: "pointer" };
   const popOverCheckInText = {
     fontWeight: "500",
+    marginRight: "20px",
     fontSize: "14px",
     color: (theme) => theme.palette.success.accentGreen
   };
@@ -234,7 +236,7 @@ const CalendarStyles = () => {
   };
   const paymentSummaryContainer = { display: "flex", justifyContent: "space-between", marginBottom: "12px" };
   const grandTotalText = { color: "#232429", fontSize: "12px", fontWeight: "600" };
-  const serviceContainer = { marginTop: "24px" };
+  const serviceContainer = { marginTop: "19px" };
   const eventServiceText = {
     fontSize: "12px",
     color: (theme) => theme.palette.secondary.grey,
@@ -256,20 +258,23 @@ const CalendarStyles = () => {
   const popOverMainContainer = { width: "100%", height: "100%" };
   const serviceTitles = {
     fontWeight: "400",
-    color: (theme) => theme.palette.header.groupText,
+    color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px"
   };
   const footerButtons = {
     display: "flex",
+    gap: "8px",
     justifyContent: "right",
-    marginTop: "8px"
+    marginTop: "13px"
   };
   const viewDetails = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
     border: 1,
     textTransform: "capitalize",
-    marginRight: "8px"
+    marginRight: "7px",
+    paddingRight: "20px",
+    paddingLeft: "20px"
   };
   const buttonAppointment = {
     textTransform: "capitalize",
@@ -423,13 +428,15 @@ const CalendarStyles = () => {
     marginTop: "8px"
   };
   const serviceText = {
-    fontWeight: "500",
+    fontWeight: "400",
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
-    color: "#84858F",
-    marginTop: "8px"
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "80",
+    marginTop: "2px"
   };
+  const serviceTextNotes = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -817,12 +824,14 @@ const CalendarStyles = () => {
   const checkInText = {
     display: "flex",
     gap: "8px",
+    marginRight: "20px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
     cursor: "pointer",
     lineHeight: "1"
   };
+  const popOverCloseIcon = { left: "8px", bottom: "3px", "&:hover": { backgroundColor: "transparent" } };
   const checkedInText = {
     display: "flex",
     gap: "8px",
@@ -1045,7 +1054,9 @@ const CalendarStyles = () => {
     color: "#ffff",
     backgroundColor: (theme) => theme.palette.button.main,
     border: 1,
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    paddingRight: "14px",
+    paddingLeft: "14px"
   };
   const timeIcon = { color: "#8c71df" };
   const autoCompleteTextFeild = {
@@ -1164,6 +1175,7 @@ const CalendarStyles = () => {
     addNote,
     profileDataTitle,
     profileDataLabel,
+    popOverCloseIcon,
     profileData,
     visaTextField,
     cardTitle,
@@ -1184,6 +1196,7 @@ const CalendarStyles = () => {
     addNotesTitle,
     addNotesDesc,
     notesDialogBox,
+    serviceTextNotes,
     checkBoxStyle,
     activeServiceGroup,
     deactiveServiceGroup,
