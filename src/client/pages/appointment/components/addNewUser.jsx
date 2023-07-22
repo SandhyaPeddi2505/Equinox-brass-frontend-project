@@ -1,15 +1,14 @@
-import React, { useEffect, useCallback, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
 import { Typography, Box, Grid, TextField } from "@mui/material";
 import TextFieldInput from "@components/textField";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { REGEX, errorMessage } from "@config/app-config";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
-import debounce from "lodash.debounce";
 import { Controller } from "react-hook-form";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
+import Backdrop from "@components/loader";
 
 const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -33,7 +32,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
     }
   }, [firstName, lastName, email, phone]);
 
-  const validateEmailExists = async (email) => {
+  const validateEmailExists = async (email, xyz) => {
     if (!REGEX.EMAILVALID.test(email)) {
       return errorMessage.validEmail;
     } else {
@@ -57,11 +56,9 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
     }
   };
 
-  const validateEmail = useCallback(
-    debounce((e) => validateEmailExists(e), 500),
-    []
-  );
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <form>
       <Box sx={AppointmentStyles().addNewCustomerWrapper}>
         <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
@@ -98,7 +95,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
               rules={{
                 required: errorMessage.Required,
                 pattern: { value: REGEX.EMAILVALID, message: errorMessage.validEmail },
-                validate: validateEmail
+                validate: validateEmailExists
               }}
               render={({ field, fieldState: { error } }) => (
                 <>
@@ -114,7 +111,6 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
                     helperText={error ? error.message : null}
                     onChange={(e) => {
                       field.onChange(e);
-                      validateEmail(e.target.value);
                     }}
                   />
                 </>
