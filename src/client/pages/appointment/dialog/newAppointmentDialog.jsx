@@ -1,6 +1,6 @@
 import "../index.scss";
 import React, { useRef, useState, useEffect } from "react";
-import { Dialog, IconButton, Box } from "@mui/material";
+import { Dialog } from "@mui/material";
 import NewAppointment from "@pages/appointment/components/newAppointment.jsx";
 import SelectDateTime from "@pages/appointment/components/selectDateTime.jsx";
 import SelectLocation from "@pages/appointment/components/selectLocation.jsx";
@@ -9,14 +9,12 @@ import SelectServices from "@pages/appointment/components/selectServices";
 import Stepper from "@pages/appointment/stepper";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
-import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
-import { getAllValidServices } from "@utils/appointment";
-import { useDispatch, useSelector } from "react-redux";
-import { checkPractitionerData } from "@utils/appointment";
+import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
+import { useSelector } from "react-redux";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -63,7 +61,6 @@ const NewAppointmentDialog = ({
   const [bookingSummaryData, setBookingSummaryData] = useState();
   const [servicesWithPractitioners, setServicesWithPractitioners] = useState([]);
   const recurringCheckState = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].recurringCheckState);
-  const dispatch = useDispatch();
 
   const {
     register,

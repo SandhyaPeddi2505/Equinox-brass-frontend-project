@@ -73,7 +73,8 @@ module.exports = {
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
-    notAvailable: "not available"
+    notAvailable: "not available",
+    emailExist: "Entered email is already exist."
   },
   successMessage: {
     userCreated: "User Created Successfully!",
