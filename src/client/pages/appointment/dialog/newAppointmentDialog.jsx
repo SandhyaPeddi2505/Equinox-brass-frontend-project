@@ -134,13 +134,13 @@ const NewAppointmentDialog = ({
         setServiceSelectionGrouped([]);
         setAllTabsPayload([]);
       }
-      const allServices = [];
+      let allServices = [];
       setServiceAddOns((prev) => prev.filter((node) => ![service.id].includes(node.serviceId)));
       const modifyAllTabsPayload = [];
       if (allTabsPayload?.length) {
         allTabsPayload.forEach((item) => {
           if (item.services?.length) {
-            const modifiedServices = [];
+            let modifiedServices = [];
             item.services.forEach((eachService) => {
               if (eachService.id !== service.id) {
                 const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
@@ -247,7 +247,6 @@ const NewAppointmentDialog = ({
     {
       stepCount: 2,
       caption: locales[language].SELECT_SERVICES,
-      // subCaption: "Select Services",
       subCaption:
         serviceSelectionGrouped?.length > 0 && get(serviceSelectionGrouped, "[0].serviceGroupName")
           ? get(serviceSelectionGrouped, "[0].serviceGroupName") +
