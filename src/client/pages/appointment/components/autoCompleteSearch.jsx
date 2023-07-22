@@ -78,8 +78,8 @@ function SearchField({
           key={option?.[optionId]}
           style={CommonStyleConstants().selectListItemAppointment}
         >
-          {option?.[optionLabel]}
-          <span style={{ display: "none" }}>{option.email} </span>
+          {` ${option?.[optionLabel]} 
+          ( ${option.email} )`}
         </ListItem>
       )}
       renderInput={(params) => (

@@ -1,22 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import React, { useEffect, useCallback, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import { Autocomplete, Typography, Box, Button, Grid } from "@mui/material";
+import { Typography, Box, Grid, TextField } from "@mui/material";
 import TextFieldInput from "@components/textField";
-import { find as _find, isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 import { locales } from "@translations";
-import customerServices from "@assets/images/customer-services.png";
-import CommonStyleConstants from "../../../components/CommonStyleConstants";
 import { REGEX, errorMessage } from "@config/app-config";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import debounce from "lodash.debounce";
+import { Controller } from "react-hook-form";
+import { fetchSearchClientList } from "@redux/slices/addNewClient";
 
 const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    setIsShowAddAppointmentLine(true);
     watch("firstName");
     watch("lastName");
     watch("email");
@@ -31,8 +33,36 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
     }
   }, [firstName, lastName, email, phone]);
 
+  const validateEmailExists = async (email) => {
+    if (!REGEX.EMAILVALID.test(email)) {
+      return errorMessage.validEmail;
+    } else {
+      const paginationData = {
+        searchData: email || "*",
+        page: 0,
+        pageSize: 0
+      };
+      let emailExists = false;
+      setIsLoading(true);
+      try {
+        const response = await dispatch(fetchSearchClientList(paginationData));
+        const data = await response;
+        const customers = data?.payload?.data?.filteredClient;
+        emailExists = customers?.length > 0 && customers?.some((customer) => customer.email === email);
+        setIsLoading(false);
+      } catch (error) {
+        setIsLoading(false);
+      }
+      return emailExists ? errorMessage.emailExist : true;
+    }
+  };
+
+  const validateEmail = useCallback(
+    debounce((e) => validateEmailExists(e), 500),
+    []
+  );
   return (
-    <>
+    <form>
       <Box sx={AppointmentStyles().addNewCustomerWrapper}>
         <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
         <Typography sx={AppointmentStyles().addNewCustomerSubtext}>{locales[language].MENDETORY_FIELDS}</Typography>
@@ -62,15 +92,33 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
             />
           </Grid>
           <Grid item lg={6} md={6}>
-            <TextFieldInput
-              isRequired
-              id="email"
-              label={locales[language].EMAIL}
-              variant="outlined"
-              fullWidth
-              sx={{ mb: 2 }}
+            <Controller
+              name="email"
               control={control}
-              pattern={{ value: REGEX.EMAILVALID, message: errorMessage.validEmail }}
+              rules={{
+                required: errorMessage.Required,
+                pattern: { value: REGEX.EMAILVALID, message: errorMessage.validEmail },
+                validate: validateEmail
+              }}
+              render={({ field, fieldState: { error } }) => (
+                <>
+                  <TextField
+                    id="email"
+                    name="email"
+                    label={locales[language].EMAIL}
+                    variant="outlined"
+                    fullWidth
+                    {...field}
+                    sx={{ mb: 2 }}
+                    error={error}
+                    helperText={error ? error.message : null}
+                    onChange={(e) => {
+                      field.onChange(e);
+                      validateEmail(e.target.value);
+                    }}
+                  />
+                </>
+              )}
             />
           </Grid>
           <Grid item lg={6} md={6}>
@@ -87,7 +135,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
           </Grid>
         </Grid>
       </Box>
-    </>
+    </form>
   );
 };
 
