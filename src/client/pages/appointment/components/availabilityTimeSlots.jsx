@@ -136,7 +136,7 @@ function AvailabilityTimeSlots({
         )
       }));
     }
-  }, [selectedSlots, availabilities, selectedDate, selectedCriteria]);
+  }, [selectedSlots, availabilities, selectedDate, selectedCriteria, allTabsPayload]);
 
   function handleSlotSelection(timeSlot) {
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
@@ -203,7 +203,7 @@ function AvailabilityTimeSlots({
   const renderTimeSlotButtons = (timeSlot) => {
     if (timeSlot.startTime && timeSlot.endTime) {
       return (
-        <Grid item lg={4} key={timeSlot.startTime}>
+        <Grid item lg={4} key={timeSlot.employeeId}>
           <Button
             sx={
               isSlotSelected(timeSlot, selectedSlots)
@@ -237,15 +237,13 @@ function AvailabilityTimeSlots({
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
                   {locales[language].SELECTED_PRACTITIONERS} - {item}{" "}
                 </Typography>
-                {uniqueSlotsData.selectedIdTimeSlots[item]?.length
-                  ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
-                      return (
-                        <Grid container spacing={2} mb={2} key={timeSlot.employeeId}>
-                          {renderTimeSlotButtons(timeSlot)}
-                        </Grid>
-                      );
-                    })
-                  : getNoSlotsMessage()}
+                <Grid container spacing={2} mb={2}>
+                  {uniqueSlotsData.selectedIdTimeSlots[item]?.length
+                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
+                        return renderTimeSlotButtons(timeSlot);
+                      })
+                    : getNoSlotsMessage()}
+                </Grid>
               </>
             );
           })}
@@ -267,15 +265,13 @@ function AvailabilityTimeSlots({
                 <Typography sx={AppointmentStyles().dateTimeText}>
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} - {item}{" "}
                 </Typography>
-                {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
-                  ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
-                      return (
-                        <Grid container spacing={2} mb={2} key={timeSlot.employeeId}>
-                          {renderTimeSlotButtons(timeSlot)}
-                        </Grid>
-                      );
-                    })
-                  : ""}
+                <Grid container spacing={2} mb={2}>
+                  {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
+                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
+                        return renderTimeSlotButtons(timeSlot);
+                      })
+                    : ""}
+                </Grid>
               </>
             );
           })}

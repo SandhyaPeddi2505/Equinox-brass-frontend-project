@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Box, Typography, Grid, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -10,7 +10,6 @@ import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
-import { useRef } from "react";
 
 const SelectPractitioner = ({
   selectedGroupId,
@@ -30,7 +29,8 @@ const SelectPractitioner = ({
   currentStep,
   isFormEditMode,
   practitionerId,
-  locationId
+  locationId,
+  setSelectedSlots
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -83,9 +83,9 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (practitioner.length) {
-      const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-      const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-      const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+      const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      const female = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      const nonBinary = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
       female.length > 0 && female.unshift(anyFemalePractitioner);
       male.length > 0 && male.unshift(anyMalePractitioner);
       nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
@@ -216,6 +216,7 @@ const SelectPractitioner = ({
               practitionerValues={practitionerValues}
               isFormEditMode={isFormEditMode}
               practitionerId={practitionerId}
+              setSelectedSlots={setSelectedSlots}
             />
           </Grid>
         </>
