@@ -36,6 +36,7 @@ import {
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes } from "@utils/recurringAppointment";
+import {get} from "lodash";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -296,7 +297,8 @@ const RecurringAppointment = ({
           setErrorString(null);
         } else {
           dispatch(setEventRecurringState({ state: true, data: true }));
-          setErrorString(resp?.messages[0]?.errorMessage);
+         
+          setErrorString(get(resp?.messages[0],"errorMessage",null));
           setIsLoading(false);
         }
       })
