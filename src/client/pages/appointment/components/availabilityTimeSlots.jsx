@@ -18,6 +18,7 @@ import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
+import {get} from "lodash";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -56,6 +57,23 @@ function AvailabilityTimeSlots({
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
+
+  const matchSlot = () => {
+    if ( get(filteredMultiRecurringPayload[0],"employeeId",null) === selectedSlotEmpID) {
+      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start === get(filteredMultiRecurringPayload[0].timeSlot,"start",null) && selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end === get(filteredMultiRecurringPayload[0].timeSlot,"end",null)) {
+        setIsRecurring(true);
+      }
+      else {
+        setIsRecurring(false);
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      }
+    }
+    else {
+      setIsRecurring(false);
+      dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+    }
+  }
+
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
@@ -63,7 +81,7 @@ function AvailabilityTimeSlots({
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
       setIsRecurring(true);
-      setTimeslotClicked(true);
+      matchSlot()
     }
   }, [filteredMultiRecurringPayload]);
 
@@ -138,10 +156,11 @@ function AvailabilityTimeSlots({
     }
   }, [selectedSlots, availabilities, selectedDate, selectedCriteria, allTabsPayload]);
 
-  function handleSlotSelection(timeSlot) {
+  function handleSlotSelection(timeSlot, clickValue) {
+    setTimeslotClicked(!clickValue);
+    setIsRecurring(false)
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     if (!isSlotSelected(timeSlot, modifiedSlots)) {
-      setTimeslotClicked(true);
       const data = moment(new Date(selectedDate)).format("L");
       const SlotDate = {
         year: moment(data).year(),
@@ -210,7 +229,7 @@ function AvailabilityTimeSlots({
                 ? AppointmentStyles().activeSlotButton
                 : CommonStyleConstants().borderBlueButtonsSmall
             }
-            onClick={() => handleSlotSelection(timeSlot)}
+            onClick={() => handleSlotSelection(timeSlot, isSlotSelected(timeSlot, selectedSlots))}
           >
             {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
           </Button>

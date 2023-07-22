@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Box, Button, CircularProgress, Divider, Grid, IconButton, Typography } from "@mui/material";
+import { Box, Button, Divider, Grid, IconButton, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,6 +13,7 @@ import { findServiceElementId, getAllFathers } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
+import Backdrop from "@components/loader";
 
 const SelectServices = ({
   clientId,
@@ -187,7 +188,9 @@ const SelectServices = ({
       setExpanded(nodeIds);
     }
   }, [isFormEditMode, serviceSelection, selectedServiceGroupData]);
-  return (
+  return isServiceGroupsLoading ? (
+    <Backdrop open={isServiceGroupsLoading} />
+  ) : (
     <Box sx={AppointmentStyles().newAppointmentBox}>
       <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
@@ -235,41 +238,39 @@ const SelectServices = ({
       {!isShowServicePackages ? (
         <Grid container sx={AppointmentStyles().servicePackageContainerStyle}>
           <>
-            {(isServiceGroupsLoading && <CircularProgress color="primary" size={30} />) || (
-              <>
-                <Grid item lg={7} md={7}>
-                  <ServiceGroupTabs
-                    serviceGroups={servicesByLocation}
-                    setSelectedGroupId={setSelectedGroupId}
-                    selectedGroupId={selectedGroupId}
-                    serviceSelection={serviceSelection}
+            <>
+              <Grid item lg={7} md={7}>
+                <ServiceGroupTabs
+                  serviceGroups={servicesByLocation}
+                  setSelectedGroupId={setSelectedGroupId}
+                  selectedGroupId={selectedGroupId}
+                  serviceSelection={serviceSelection}
+                  handleServiceGroup={handleServiceGroup}
+                  setServiceSelection={setServiceSelection}
+                  expanded={expanded}
+                  setExpanded={setExpanded}
+                  setSelectedServiceGroupData={setSelectedServiceGroupData}
+                  isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
+                  selectedServiceGroupData={selectedServiceGroupData}
+                  searchParam={searchParam}
+                  isDisableFormValues={isDisableFormValues}
+                />
+              </Grid>
+              {!isDisableFormValues && (
+                <>
+                  <Divider orientation="vertical" flexItem></Divider>
+                  <YourServiceSelection
+                    serviceSelectionGrouped={serviceSelectionGrouped}
+                    servicePackageSelection={servicePackageSelection}
+                    handleServicePackage={handleServicePackage}
                     handleServiceGroup={handleServiceGroup}
-                    setServiceSelection={setServiceSelection}
-                    expanded={expanded}
-                    setExpanded={setExpanded}
-                    setSelectedServiceGroupData={setSelectedServiceGroupData}
                     isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                    selectedServiceGroupData={selectedServiceGroupData}
-                    searchParam={searchParam}
-                    isDisableFormValues={isDisableFormValues}
+                    isServiceAvailable={isServiceAvailable}
+                    isFormEditMode={isFormEditMode}
                   />
-                </Grid>
-                {!isDisableFormValues && (
-                  <>
-                    <Divider orientation="vertical" flexItem></Divider>
-                    <YourServiceSelection
-                      serviceSelectionGrouped={serviceSelectionGrouped}
-                      servicePackageSelection={servicePackageSelection}
-                      handleServicePackage={handleServicePackage}
-                      handleServiceGroup={handleServiceGroup}
-                      isExistingUser={selectUserApproach === USER_APPROACH.EXISTING}
-                      isServiceAvailable={isServiceAvailable}
-                      isFormEditMode={isFormEditMode}
-                    />
-                  </>
-                )}
-              </>
-            )}
+                </>
+              )}
+            </>
           </>
         </Grid>
       ) : (
