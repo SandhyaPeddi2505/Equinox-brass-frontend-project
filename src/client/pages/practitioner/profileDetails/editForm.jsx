@@ -32,7 +32,7 @@ const details = (props) => {
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
-  console.log(technicianDetails, "technicianDetails");
+
   const {
     handleSubmit,
     control,
@@ -105,7 +105,6 @@ const details = (props) => {
   const onError = (data) => {};
   const rowData = {};
 
-  console.log(GENDERS);
   return (
     <Container>
       <Grid container spacing={3}>
