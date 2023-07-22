@@ -32,16 +32,17 @@ export const apiCall = async ({ url, method = "GET", data = {} }) => {
     function (error) {
       if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_401) {
         window.location = "/";
-        return new Promise(() => {});
+        return new Promise(() => { });
       } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_500) {
         if (error?.response?.data?.messages[0]?.friendlyMessage) {
           return Promise.reject(error?.response?.data?.messages[0]?.friendlyMessage);
         }
         return Promise.reject(error?.response);
-      } else if (error && error.response && error.response.status === ERROR_STATUS_CODE.CODE_400) {
-        return Promise.reject({
-          message: error.response?.data?.detail
-        });
+      } else if (error && error?.response && error?.response?.status === ERROR_STATUS_CODE.CODE_400) {
+        return Promise.reject(
+          {
+            message: error?.response?.data?.detail ? error?.response?.data?.detail : error?.response?.data?.messages[0]?.errorMessage
+          });
       } else {
         return Promise.reject(error);
       }

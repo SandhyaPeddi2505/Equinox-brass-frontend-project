@@ -6,7 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
+import { REGEX,REDUX_KEYS, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -50,7 +50,7 @@ const RecurringAppointment = ({
   const dataDisplay = selectedSlots.filter((e) => e.serviceId === selecteSerId);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [repeatInterval, setRepeatInterval] = useState(constants.WEEK);
+  const [repeatInterval, setRepeatInterval] = useState(constants.DAY);
   const [customInterval, setCustomInterval] = useState(1);
   const [onDayInput, setOnDayInput] = useState(selectedSlotDate?.date);
   const [startDate, setStartDate] = useState(new Date(selectedDate));
@@ -280,7 +280,8 @@ const RecurringAppointment = ({
     dispatch(fetcCheckAvailiblityServices(payload))
       .unwrap()
       .then((resp) => {
-        if (resp.availability) {
+        setIsLoading(false);
+        if (resp?.availability) {
           setIsLoading(false);
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
           dispatch(setMultiRecurringPayload({ state: "Success", data: payload }));
@@ -295,12 +296,14 @@ const RecurringAppointment = ({
           setErrorString(null);
         } else {
           dispatch(setEventRecurringState({ state: true, data: true }));
-          setErrorString(resp.messages[0].errorMessage);
+          setErrorString(resp?.messages[0]?.errorMessage);
           setIsLoading(false);
         }
       })
       .catch((err) => {
         setIsLoading(false);
+        dispatch(setEventRecurringState({ state: true, data: true }));
+        setErrorString(err?.message);
       });
   };
 

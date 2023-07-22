@@ -56,6 +56,23 @@ function AvailabilityTimeSlots({
   const filteredMultiRecurringPayload = multiRecurringPayload?.data?.filter(
     (item) => item.serviceId === selectedCriteria.serviceId
   );
+
+  const matchSlot = () => {
+    if (filteredMultiRecurringPayload[0]?.employeeId === selectedSlotEmpID) {
+      if (selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start === filteredMultiRecurringPayload[0]?.timeSlot?.start && selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end === filteredMultiRecurringPayload[0]?.timeSlot?.end) {
+        setIsRecurring(true);
+      }
+      else {
+        setIsRecurring(false);
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+      }
+    }
+    else {
+      setIsRecurring(false);
+      dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+    }
+  }
+
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
@@ -63,7 +80,7 @@ function AvailabilityTimeSlots({
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
       setIsRecurring(true);
-      setTimeslotClicked(true);
+      matchSlot()
     }
   }, [filteredMultiRecurringPayload]);
 
@@ -138,10 +155,11 @@ function AvailabilityTimeSlots({
     }
   }, [selectedSlots, availabilities, selectedDate, selectedCriteria, allTabsPayload]);
 
-  function handleSlotSelection(timeSlot) {
+  function handleSlotSelection(timeSlot, clickValue) {
+    setTimeslotClicked(!clickValue);
+    setIsRecurring(false)
     let modifiedSlots = selectedSlots?.length ? [...selectedSlots] : [];
     if (!isSlotSelected(timeSlot, modifiedSlots)) {
-      setTimeslotClicked(true);
       const data = moment(new Date(selectedDate)).format("L");
       const SlotDate = {
         year: moment(data).year(),
@@ -210,7 +228,7 @@ function AvailabilityTimeSlots({
                 ? AppointmentStyles().activeSlotButton
                 : CommonStyleConstants().borderBlueButtonsSmall
             }
-            onClick={() => handleSlotSelection(timeSlot)}
+            onClick={() => handleSlotSelection(timeSlot, isSlotSelected(timeSlot, selectedSlots))}
           >
             {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
           </Button>
