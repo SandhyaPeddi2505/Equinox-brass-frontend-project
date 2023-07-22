@@ -12,7 +12,7 @@ import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
@@ -303,7 +303,7 @@ const NewAppointmentDialog = ({
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
           handleClose={handleCloseDialog}
-          serviceSelectionGrouped={serviceSelectionGrouped}
+          serviceSelectionGrouped={allTabsPayload}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
           control={control}
           setSelectedGender={setSelectedGender}
@@ -316,6 +316,7 @@ const NewAppointmentDialog = ({
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
           locationId={selectedStates?.location?.id}
+          setSelectedSlots={setSelectedSlots}
         />
       )
     },
@@ -399,14 +400,19 @@ const NewAppointmentDialog = ({
     }
     if (serviceSelection?.length || servicePackageSelection?.length) {
       const allServices = serviceSelection.concat(servicePackageSelection);
-      const grouped_data = _.groupBy(allServices, "serviceGroupName");
-      const modifiedData = Object.keys(grouped_data).map((item) => {
-        return {
-          serviceGroupName: item,
-          serviceGroupId: grouped_data[item][0]?.eventGroupId,
-          services: grouped_data[item]
-        };
-      });
+      const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
+      const modifiedData = [];
+      if (grouped_data) {
+        Object.keys(grouped_data).forEach((item) => {
+          if (item !== "undefined") {
+            modifiedData.push({
+              serviceGroupName: item,
+              serviceGroupId: grouped_data[item][0]?.eventGroupId,
+              services: grouped_data[item]
+            });
+          }
+        });
+      }
       setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection, servicePackageSelection]);

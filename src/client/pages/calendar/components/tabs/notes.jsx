@@ -5,8 +5,18 @@ import CalendarStyles from "../../calendarStyleConstants";
 export default function Notes({ notes }) {
   return (
     <>
-      <Typography sx={CalendarStyles().profileDataLabel}>{notes?.date && notes?.date}</Typography>
-      <Typography sx={CalendarStyles().profileData}>{notes?.notes && notes?.notes}</Typography>
+      {notes &&
+        notes.length &&
+        notes.map((note) => {
+          return (
+            <>
+              <Typography sx={CalendarStyles().profileDataLabel}>{note?.date && note?.date}</Typography>
+              <Typography sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+                {note?.notes && note?.notes}
+              </Typography>
+            </>
+          );
+        })}
     </>
   );
 }

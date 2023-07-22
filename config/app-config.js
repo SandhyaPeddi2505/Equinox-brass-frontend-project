@@ -398,7 +398,8 @@ module.exports = {
   },
   TIME_FORMAT: {
     TIME: "hh:mm A",
-    TIME_PATTERN: "HHmmss"
+    TIME_PATTERN: "HHmmss",
+    MIN: "min"
   },
   SERVICE_TYPES: {
     ADDONS: "ADDON",
@@ -462,5 +463,25 @@ module.exports = {
     MONTH: "Month",
     WEEK: "Week",
     DAY: "Day"
+  },
+  PERMISSIONS: {
+    ManageSOAPnotes: 7,
+    ManageClient: 8,
+    ManageRolesAndPermissions: 9,
+    CreateNotes: 10,
+    ManagePractitioner: 11,
+    RescheduleBooking: 12,
+    CancelBooking: 13,
+    ManageUsers: 1,
+    ViewNotes: 2,
+    ManageServices: 3,
+    ManageLocations: 6,
+    ManageBookings: 4,
+    ViewSOAPnotes: 5
+  },
+  APPOINTMENT_CONSTANSTS: {
+    SERVICEGROUP_NAME: "serviceGroupName",
+    EMPLOYEE_NAME: "employeeName",
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
   }
 };

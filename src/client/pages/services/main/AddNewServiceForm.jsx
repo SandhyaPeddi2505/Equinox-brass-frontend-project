@@ -107,6 +107,17 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
           </Grid>
           {!subServiceGroupCheckbox && (
             <>
+            <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].SKU}
+                  variant="outlined"
+                  fullWidth
+                  {...register("eventCode", { required: true, min: 0 })}
+                />
+                {errors.eventCode && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].SKU_REQUIRE}</Typography>
+                )}
+              </Grid>
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].BASE_PRICE}

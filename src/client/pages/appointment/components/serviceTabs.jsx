@@ -73,7 +73,7 @@ function ServiceGroupTabs({
         </Tabs>
       </Box>
       {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
-        <>
+        <Box sx={{ height: "208px", overflowY: "scroll" }}>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
@@ -85,7 +85,7 @@ function ServiceGroupTabs({
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
             isDisableFormValues={isDisableFormValues}
           />
-        </>
+        </Box>
       )}
       {isExistingUser && (
         <Box sx={AppointmentStyles().serviceNoteText}>

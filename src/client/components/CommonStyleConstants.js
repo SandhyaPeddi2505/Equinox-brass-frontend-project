@@ -210,15 +210,8 @@ const CommonStyleConstants = () => {
     fontWeight: "600",
     fontSize: "12px",
     color: (theme) => theme.palette.header.groupText,
-    borderBottom: "0.6px solid #EDEDED",
-    paddingLeft: "0px",
-    marginLeft: "15px",
-    paddingTop: "14px",
-    paddingBottom: "14px",
-    marginRight: "12px",
-    "&:hover": {
-      backgroundColor: "transparent !important"
-    }
+    padding: "12px 16px",
+    backgroundColor: "transparent"
   };
 
   const calendarViewButton = {

@@ -203,6 +203,8 @@ const ServiceMeta = ({
             type: "error"
           })
         );
+        handleClickClose();
+        dispatch(getServiceDetailsById(serviceDetails.id));
       });
   };
   const handleChangeValue = (e) => {
@@ -260,7 +262,7 @@ const ServiceMeta = ({
         setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
       });
   };
-
+  const showDeleteButton = serviceDetails?.services?.length === 0;
   return (
     <>
       <Box sx={ServiceStyles().parentBoxMeta}>
@@ -346,7 +348,7 @@ const ServiceMeta = ({
                       </IconButton>
                     ))}
 
-                  {!editModeOn && (
+                  {!editModeOn && showDeleteButton && (
                     <IconButton
                       edge="start"
                       color="inherit"

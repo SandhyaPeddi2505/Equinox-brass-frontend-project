@@ -43,10 +43,12 @@ function PractitionerGroupTabs({
   isLoading,
   practitionerValues,
   isFormEditMode,
-  practitionerId
+  practitionerId,
+  setSelectedSlots
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;  const findPractitionerById = (practitioners, id) => {
+  const { language } = globalReducer;
+  const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
       const { firstName, lastName, id } = practitioner;
@@ -63,10 +65,9 @@ function PractitionerGroupTabs({
       return { trainerPref: PRACTITIONER_TYPES.ANY };
     }
   };
-
   const updatePractitionerId = (serviceId, any, pId, defaultData) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
-      if (group.services) {
+      if (group.services?.length) {
         const updatedServices = group.services.map((service) => {
           if (service.id === serviceId) {
             const practitioner =
@@ -137,13 +138,19 @@ function PractitionerGroupTabs({
     return data?.length ? (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
-          {practitionerValues?.male?.length ? label === PRACTITIONER_TYPES.MALE_LABEL &&
-            locales[language].MALE.concat(" ", locales[language].PRACTITIONER): ''}
-          
-          {practitionerValues?.female?.length ? label === PRACTITIONER_TYPES.FEMALE_LABEL &&
-            locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER):''}
-          {practitionerValues?.nonBinary?.length ? label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
-            locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER):''}
+          {practitionerValues?.male?.length
+            ? label === PRACTITIONER_TYPES.MALE_LABEL &&
+              locales[language].MALE.concat(" ", locales[language].PRACTITIONER)
+            : ""}
+
+          {practitionerValues?.female?.length
+            ? label === PRACTITIONER_TYPES.FEMALE_LABEL &&
+              locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)
+            : ""}
+          {practitionerValues?.nonBinary?.length
+            ? label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
+              locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)
+            : ""}
         </Typography>
         <FormControl>
           <RadioGroup
@@ -291,6 +298,9 @@ function PractitionerGroupTabs({
                                   updatePractitionerId(serviceId, true, e.target.value);
                                 } else {
                                   const updateArr = anyPractitioner.filter((item) => item !== serviceId);
+                                  setSelectedSlots((prev) =>
+                                    prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []
+                                  );
                                   setAnyPractitioner(updateArr);
                                   updatePractitionerId(serviceId, false, e.target.value);
                                 }

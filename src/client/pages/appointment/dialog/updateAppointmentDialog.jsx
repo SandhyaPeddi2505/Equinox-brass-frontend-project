@@ -13,7 +13,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
-import { USER_APPROACH, REDUX_KEYS } from "@config/app-config";
+import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { checkPractitionerData } from "../../../utils/appointment";
@@ -309,7 +309,7 @@ const UpdateAppointmentDialog = ({
           isDisableFormValues={true}
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
-          serviceSelectionGrouped={serviceSelectionGrouped}
+          serviceSelectionGrouped={allTabsPayload}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
           control={control}
           setSelectedGender={setSelectedGender}
@@ -324,6 +324,7 @@ const UpdateAppointmentDialog = ({
           isFormEditMode={isFormEditMode}
           practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
+          setSelectedSlots={setSelectedSlots}
         />
       )
     },
@@ -405,7 +406,7 @@ const UpdateAppointmentDialog = ({
     }
     if (serviceSelection?.length || servicePackageSelection?.length) {
       const allServices = serviceSelection.concat(servicePackageSelection);
-      const grouped_data = _.groupBy(allServices, "serviceGroupName");
+      const grouped_data = _.groupBy(allServices, APPOINTMENT_CONSTANSTS.SERVICEGROUP_NAME);
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
