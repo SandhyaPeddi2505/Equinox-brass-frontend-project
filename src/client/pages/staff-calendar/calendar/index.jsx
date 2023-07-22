@@ -197,7 +197,7 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
