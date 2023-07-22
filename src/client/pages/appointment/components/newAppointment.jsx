@@ -34,7 +34,8 @@ const NewAppointment = ({
   isFormEditMode,
   isDisableFormValues,
   setSelectedStates,
-  setPreferredLocationName
+  setPreferredLocationName,
+  setHookFormName
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -154,6 +155,7 @@ const NewAppointment = ({
             register={register}
             getValues={getValues}
             setIsShowAddAppointmentLine={setIsShowAddAppointmentLine}
+            setHookFormName={setHookFormName}
           />
         )
       )}
