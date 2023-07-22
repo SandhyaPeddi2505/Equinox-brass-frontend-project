@@ -293,20 +293,22 @@ const NewAppointmentDialog = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_PRACTITIONER,
-      subCaption: practitionerDetails.length
-        ? practitionerDetails.map((item) => {
-            const namesArray = item?.services.map((it) => {
-              if (it.practitioner && it.practitioner.name) {
-                return it.practitioner.name.split(" ")[0];
-              }
-            }).filter(name => name !== null && typeof name !== 'undefined');
+      subCaption: practitionerDetails?.length
+        ? practitionerDetails?.map((item) => {
+            const namesArray = item?.services
+              .map((it) => {
+                if (it.practitioner && it.practitioner.name) {
+                  return it.practitioner.name.split(" ")[0];
+                }
+              })
+              .filter((name) => name !== null && typeof name !== "undefined");
             if (namesArray.length === 0) {
-              return "No practitioner selected";
+              return "";
             }
-          
-            const response = namesArray.slice(0, 2).join(', ');
+
+            const response = namesArray?.slice(0, 2).join(", ");
             const additionalCount = Math.max(namesArray.length - 2, 0);
-          
+
             if (additionalCount > 0) {
               return `${response}, + ${additionalCount}`;
             } else {
