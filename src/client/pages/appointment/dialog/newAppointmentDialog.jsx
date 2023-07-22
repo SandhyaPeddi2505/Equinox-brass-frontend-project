@@ -276,7 +276,7 @@ const NewAppointmentDialog = ({
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
           handleClose={handleCloseDialog}
-          serviceSelectionGrouped={serviceSelectionGrouped}
+          serviceSelectionGrouped={allTabsPayload}
           setServiceSelectionGrouped={setServiceSelectionGrouped}
           control={control}
           setSelectedGender={setSelectedGender}
@@ -289,6 +289,7 @@ const NewAppointmentDialog = ({
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
           locationId={selectedStates?.location?.id}
+          setSelectedSlots={setSelectedSlots}
         />
       )
     },

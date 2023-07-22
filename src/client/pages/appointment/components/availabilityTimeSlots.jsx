@@ -226,7 +226,6 @@ function AvailabilityTimeSlots({
       </Typography>
     );
   };
-  console.log(uniqueSlotsData, selectedSlots);
   return (
     <>
       {Object.keys(uniqueSlotsData?.selectedIdTimeSlots)?.length ? (
