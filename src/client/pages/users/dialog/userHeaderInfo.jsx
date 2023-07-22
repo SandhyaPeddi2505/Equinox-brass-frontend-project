@@ -143,7 +143,7 @@ const UserHeaderInfo = ({
                 />
               </Paper>
               <Typography sx={UserStyles().userHeaderContent}>
-                Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.userId}`}</span>
+                Employee ID <span style={UserStyles().userHeaderDataLabel}>{`${data?.externalId}`}</span>
               </Typography>
               <Typography sx={UserStyles().userHeaderContent}>
                 {isPhoneEdit ? (

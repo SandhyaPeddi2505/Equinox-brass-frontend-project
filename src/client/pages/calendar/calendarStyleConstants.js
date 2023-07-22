@@ -181,6 +181,7 @@ const CalendarStyles = () => {
   const closeIcon = { color: "rgba(132, 133, 143, 1)", cursor: "pointer" };
   const popOverCheckInText = {
     fontWeight: "500",
+    marginRight: "20px",
     fontSize: "14px",
     color: (theme) => theme.palette.success.accentGreen
   };
@@ -834,7 +835,6 @@ const CalendarStyles = () => {
   const checkedInText = {
     display: "flex",
     gap: "8px",
-    marginRight: "20px",
     fontWeight: "500",
     fontSize: "14px",
     marginTop: "24px",

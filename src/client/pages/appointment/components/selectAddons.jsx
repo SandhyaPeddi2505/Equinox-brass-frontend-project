@@ -17,7 +17,7 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
-
+import Backdrop from "@components/loader";
 function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, isFormEditMode, handleClose }) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
@@ -71,7 +71,9 @@ function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, 
     }
     return hasAddOnsForSelectedServices;
   };
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <Box sx={AppointmentStyles().newAppointmentBox}>
       <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
