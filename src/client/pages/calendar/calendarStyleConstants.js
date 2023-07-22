@@ -830,6 +830,7 @@ const CalendarStyles = () => {
     cursor: "pointer",
     lineHeight: "1"
   };
+  const popOverCloseIcon = { left: "8px", bottom: "3px", "&:hover": { backgroundColor: "transparent" } };
   const checkedInText = {
     display: "flex",
     gap: "8px",
@@ -1174,6 +1175,7 @@ const CalendarStyles = () => {
     addNote,
     profileDataTitle,
     profileDataLabel,
+    popOverCloseIcon,
     profileData,
     visaTextField,
     cardTitle,

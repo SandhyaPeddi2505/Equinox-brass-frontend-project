@@ -222,7 +222,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             </Box>
           </Box>
           <Box sx={CalendarStyles().textAlignEnd}>
-            <IconButton size="small" sx={{ left: "8px", bottom: "3px" }} aria-label="close">
+            <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
               <CloseIcon
                 sx={CalendarStyles().closeIcon}
                 onClick={() => {
