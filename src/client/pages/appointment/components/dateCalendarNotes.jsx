@@ -152,7 +152,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
   };
 
   function shouldDisableDate(date) {
-    //disabling date after 6 months from current date
+    // disabling date after 6 months from current date
     const maxDate = new Date();
     maxDate.setMonth(maxDate.getMonth() + 6);
     return date > maxDate;
@@ -168,7 +168,23 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           sx={{
             width: "276px",
             maxHeight: "322px",
-            "& .MuiDateCalendar-root": {}
+
+            ".MuiPickersDay-root": {
+              "&.Mui-selected": {
+                border: "1px solid #737485",
+                backgroundColor: "transparent",
+                color: "rgba(0, 0, 0, 0.87)"
+              },
+              "&:not(.Mui-selected)": {
+                borderColor: "#737485"
+              },
+              "&:focus.Mui-selected": {
+                backgroundColor: "transparent"
+              },
+              "&:hover": {
+                border: "1px solid #737485"
+              }
+            }
           }}
           slots={{
             day: ServerDay

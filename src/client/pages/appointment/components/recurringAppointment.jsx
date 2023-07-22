@@ -276,7 +276,7 @@ const RecurringAppointment = ({
   };
   const checkAvailabilityCall = (payload) => {
     setIsLoading(true);
-    setDaysCheckBoxesData(daysCheckBoxes)
+    setDaysCheckBoxesData(daysCheckBoxes);
     dispatch(fetcCheckAvailiblityServices(payload))
       .unwrap()
       .then((resp) => {
@@ -310,7 +310,7 @@ const RecurringAppointment = ({
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
     const payload = {
       serviceId: timesSlot?.serviceId?.length ? timesSlot?.serviceId : selecteSerId,
-      employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId :selectedSlotEmpID,
+      employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
         start: timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start,
@@ -419,7 +419,9 @@ const RecurringAppointment = ({
             })}
           </Grid>
           <Grid sx={{ textAlign: "center" }}>
-            {checkboxError && <Box sx={{ color: "red" }}>{locales[language].DAY_REQUIRED}</Box>}
+            {checkboxError && (
+              <Box sx={{ color: (theme) => theme.palette.error.main }}>{locales[language].DAY_REQUIRED}</Box>
+            )}
           </Grid>
         </>
       );
@@ -439,7 +441,9 @@ const RecurringAppointment = ({
                 sx={{ marginRight: "8px", width: "30px", paddingLeft: "10px" }}
               />
             </Box>
-            <Box sx={{ color: "red" }}>{dayInputError ? locales[language].REQUIRED : ""}</Box>
+            <Box sx={{ color: (theme) => theme.palette.error.main }}>
+              {dayInputError ? locales[language].REQUIRED : ""}
+            </Box>
             <Box sx={{ display: "flex", gap: "30px" }}>
               <FormControlLabel
                 disabled={ontheDisabled}
@@ -491,7 +495,13 @@ const RecurringAppointment = ({
               <Input type="tel" value={onDayInput} onChange={handelOnDayInputChange} placeholder={constants.DAY} />
             </Box>
             <br></br>
-            <Box sx={{ display: "flex", justifyContent: "space-evenly", backgroundColor: "red" }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-evenly",
+                backgroundColor: (theme) => theme.palette.error.main
+              }}
+            >
               <FormControlLabel value={constants.ONTHE} control={<Radio />} label={locales[language].ONTHE} />
 
               <FormControl>
@@ -616,7 +626,9 @@ const RecurringAppointment = ({
               />
             </LocalizationProvider>
 
-            {datePickerError && <Box sx={{ color: "red" }}>{locales[language].STARTREQUIRED}</Box>}
+            {datePickerError && (
+              <Box sx={{ color: (theme) => theme.palette.error.main }}>{locales[language].STARTREQUIRED}</Box>
+            )}
           </Box>
         </Grid>
         <Grid item lg={3}>
@@ -653,8 +665,12 @@ const RecurringAppointment = ({
                   ))}
               </Select>
             </FormControl>
-            <Box sx={{ color: "red" }}>{customIntervalError ? locales[language].REQUIRED : ""}</Box>
-            <Box sx={{ color: "red" }}>{monthIntervalError ? locales[language].BETWEENONETOSIX : ""}</Box>
+            <Box sx={{ color: (theme) => theme.palette.error.main }}>
+              {customIntervalError ? locales[language].REQUIRED : ""}
+            </Box>
+            <Box sx={{ color: (theme) => theme.palette.error.main }}>
+              {monthIntervalError ? locales[language].BETWEENONETOSIX : ""}
+            </Box>
           </Box>
         </Grid>
         <Grid item lg={2}></Grid>
@@ -678,7 +694,9 @@ const RecurringAppointment = ({
                 />
               </LocalizationProvider>
             </Box>
-            {endDateError && <Box sx={{ color: "red" }}>{locales[language].ENDREQUIRED}</Box>}
+            {endDateError && (
+              <Box sx={{ color: (theme) => theme.palette.error.main }}>{locales[language].ENDREQUIRED}</Box>
+            )}
           </Box>
         </Grid>
         <Grid item lg={3}></Grid>

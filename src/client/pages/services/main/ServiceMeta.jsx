@@ -199,10 +199,12 @@ const ServiceMeta = ({
         dispatch(
           showSnackBar({
             open: true,
-            message: err.detail,
+            message: err.message,
             type: "error"
           })
         );
+        handleClickClose();
+        dispatch(getServiceDetailsById(serviceDetails.id));
       });
   };
   const handleChangeValue = (e) => {

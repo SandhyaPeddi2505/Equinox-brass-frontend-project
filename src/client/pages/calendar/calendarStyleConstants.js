@@ -15,6 +15,9 @@ const CalendarStyles = () => {
     fontWeight: "400",
     fontSize: "12px"
   };
+  const textCaptilize = {
+    textTransform: "capitalize"
+  }
   const collapseTableBodyData = {
     color: (theme) => theme.palette.header.groupText,
     fontWeight: "500",
@@ -71,6 +74,10 @@ const CalendarStyles = () => {
   const dateAndTimeText = { color: "#84858F", fontSize: "12px", fontWeight: "600" };
   const invoiceText = { justifyContent: "end", width: "100%" };
   const divider = { mt: 2, mb: 2 };
+  const validationText = {
+    color: "red",
+    fontSize: "12px"
+  };
   const datePicker = {
     width: "100%",
     ".MuiInputBase-root": {
@@ -142,7 +149,8 @@ const CalendarStyles = () => {
     display: "inline-flex",
     color: "gray",
     fontSize: "12px",
-    padding: "10px 0px"
+    padding: "10px 0px",
+    cursor: "pointer"
   };
 
   const smallFont = {
@@ -164,6 +172,7 @@ const CalendarStyles = () => {
   };
 
   const fullWidth = { width: "100%" };
+ 
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const flexStart = { display: "flex", justifyContent: "start" };
   const userProfileImg = { marginRight: "16px" };
@@ -173,6 +182,12 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: (theme) => theme.palette.success.accentGreen
+  };
+  const paymentGridPadding = {
+    "&.MuiGrid-root": {
+      paddingTop: "5px",
+      paddingLeft: "16px"
+    }
   };
 
   const noButton = {
@@ -293,7 +308,6 @@ const CalendarStyles = () => {
     color: "#ffb400"
   };
   const gridAlignEnd = {
-    paddingLeft: "0",
     textAlign: "end"
   };
   const gridAlignStart = {
@@ -409,7 +423,7 @@ const CalendarStyles = () => {
     marginTop: "8px"
   };
   const serviceText = {
-    fontWeight: "400",
+    fontWeight: "500",
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
@@ -806,7 +820,6 @@ const CalendarStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px",
     cursor: "pointer",
     lineHeight: "1"
   };
@@ -821,6 +834,7 @@ const CalendarStyles = () => {
   const checkInIcon = {
     marginRight: "4px"
   };
+
   const profileChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.success.vividCyan,
@@ -898,7 +912,7 @@ const CalendarStyles = () => {
   };
   const keyBoardArrowDown = { color: (theme) => theme.palette.background.filterColor };
   const visaTextField = { width: "90%" };
-  const profileData = { fontWeight: "400" };
+  const profileData = { fontWeight: "500" };
   const dialogBox = { backgroundColor: (theme) => theme.palette.primary.contrastText, ml: 5, mr: 5, mt: 2, mb: 2 };
   const dialogTitle = { display: "flex", justifyContent: "space-between", marginTop: "4px", marginLeft: "8px" };
   const dialogTextField = { width: "100%" };
@@ -1040,7 +1054,7 @@ const CalendarStyles = () => {
   const disabledButton = {
     borderColor: (theme) => theme.palette.button.main,
     color: "#ffff",
-    backgroundColor: "gray",
+    backgroundColor: "#d0d1d6",
     border: 1,
     textTransform: "capitalize"
   };
@@ -1076,6 +1090,10 @@ const CalendarStyles = () => {
     justifyContent: "space-between",
     alignItems: "center",
     textTransform: "capitalize"
+  };
+
+  const wordWrap = {
+    wordBreak: "break-word"
   };
   return {
     changeTrainerCalendarViewText,
@@ -1270,8 +1288,12 @@ const CalendarStyles = () => {
     gratuityCustomBox,
     gratuityCollapseBox,
     customGratuityDropdown,
+    wordWrap,
     cashGratuitySelected,
-    cashGratuityCollapseBox
+    cashGratuityCollapseBox,
+    paymentGridPadding,
+    textCaptilize,
+    validationText
   };
 };
 
