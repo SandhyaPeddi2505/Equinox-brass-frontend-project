@@ -10,7 +10,7 @@ import { Controller } from "react-hook-form";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import Backdrop from "@components/loader";
 
-const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch }) => {
+const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch, setHookFormName }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
@@ -27,8 +27,10 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
   useEffect(() => {
     if (!isEmpty(firstName) && !isEmpty(lastName) && !isEmpty(email) && !isEmpty(phone)) {
       setIsShowAddAppointmentLine(true);
+      setHookFormName(firstName + " " + lastName);
     } else {
       setIsShowAddAppointmentLine(false);
+      setHookFormName("");
     }
   }, [firstName, lastName, email, phone]);
 

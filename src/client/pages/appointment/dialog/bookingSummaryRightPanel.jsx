@@ -128,7 +128,9 @@ function BookingSummaryRightPanel({
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
                                       <Box sx={{ display: "flex" }}>
-                                        <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                        <Typography
+                                          sx={(AppointmentStyles().microdermabrasionRate, { marginRight: "7px" })}
+                                        >
                                           ${eachAddOn.rate}
                                         </Typography>
                                         {!isFormEditMode && (
