@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Typography, Box, Grid, Paper, Divider, Chip, CircularProgress, IconButton } from "@mui/material";
+import { Typography, Box, Grid, Paper, Divider, Chip, IconButton } from "@mui/material";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import CloseIcon from "@mui/icons-material/Close";
@@ -16,6 +16,7 @@ import AvailabilityTimeSlots from "./availabilityTimeSlots";
 import { getYearMonthDateFormat } from "@utils/date";
 import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
+import Backdrop from "@components/loader";
 
 const SelectDateTime = ({
   selectedStates,
@@ -145,7 +146,9 @@ const SelectDateTime = ({
     setSelectedSlots([]);
   };
 
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <>
       <Box sx={AppointmentStyles().newAppointmentBox}>
         <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
@@ -204,20 +207,17 @@ const SelectDateTime = ({
                 getGroupData={getGroupData}
                 isLoading={isLoading}
               />
-              {isLoading ? (
-                <CircularProgress color="primary" size={25} sx={AppointmentStyles().appointmentLoader} />
-              ) : (
-                <AvailabilityTimeSlots
-                  availabilities={availabilities}
-                  selectedStates={selectedStates}
-                  selectedDate={selectedDate}
-                  selectedSlots={selectedSlots}
-                  selectedCriteria={selectedCriteria}
-                  setSelectedSlots={setSelectedSlots}
-                  setAllTabsPayload={setAllTabsPayload}
-                  allTabsPayload={allTabsPayload}
-                />
-              )}
+
+              <AvailabilityTimeSlots
+                availabilities={availabilities}
+                selectedStates={selectedStates}
+                selectedDate={selectedDate}
+                selectedSlots={selectedSlots}
+                selectedCriteria={selectedCriteria}
+                setSelectedSlots={setSelectedSlots}
+                setAllTabsPayload={setAllTabsPayload}
+                allTabsPayload={allTabsPayload}
+              />
             </div>
           </Grid>
           <Grid item lg={4} sx={{ marginTop: "20px" }}>
