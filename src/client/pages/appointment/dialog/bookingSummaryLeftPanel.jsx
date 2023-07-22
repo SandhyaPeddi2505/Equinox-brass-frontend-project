@@ -7,6 +7,7 @@ import { renderSlot } from "@utils/appointment";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
+import get from "lodash.get";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
@@ -95,7 +96,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                   if (item) {
                     return (
                       <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                        {item?.selectedPractitioner?.name?.split(" ")[0]}
+                        {get(item, "practitioner.name", "").split(" ")[0]}
                       </Typography>
                     );
                   }
@@ -111,7 +112,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                     return (
                       <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                         <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {item?.selectedPractitioner?.name?.split(" ")[0]}
+                          {get(item, "practitioner.name", "").split(" ")[0]}
                         </Typography>
                         <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
                       </Box>

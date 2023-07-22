@@ -52,10 +52,15 @@
   }
 
   .doneTitle {
-    color: #949494;
+    color: #313131;
     padding-left: 20px;
     font-weight: 500;
     font-size: 14px;
+  }
+  .subCaption{
+    color: #313131;
+    font-weight: 500;
+    font-size: 12px;
   }
 }
 
@@ -70,6 +75,12 @@
   font-weight: 500;
   font-size: 14px;
   background-color: #fff;
+}
+
+.subCaption{
+  color: #949494;
+  font-weight: 500;
+  font-size: 12px;
 }
 
 .iconButton {
