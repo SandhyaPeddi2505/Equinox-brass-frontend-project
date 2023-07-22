@@ -126,7 +126,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             {services?.length &&
               services.map((item) => {
                 const remainingCount = "+" + (item?.addOns?.length - 1);
-                if (item && item.addOns?.length) {
+                if (item?.addOns?.length) {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>
