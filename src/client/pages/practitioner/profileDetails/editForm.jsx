@@ -27,11 +27,12 @@ const details = (props) => {
     email: technicianDetails?.email || "",
     alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
-    gender: technicianDetails?.gender || "",
+    gender: "",
     joiningDate: technicianDetails?.joiningDate || "",
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
+  console.log(technicianDetails, "technicianDetails");
   const {
     handleSubmit,
     control,
@@ -103,6 +104,8 @@ const details = (props) => {
   };
   const onError = (data) => {};
   const rowData = {};
+
+  console.log(GENDERS);
   return (
     <Container>
       <Grid container spacing={3}>
@@ -203,10 +206,6 @@ const details = (props) => {
               <Controller
                 name="alternatePhoneNo"
                 control={control}
-                rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -217,8 +216,6 @@ const details = (props) => {
                     margin="dense"
                     size="medium"
                     width="100%"
-                    error={!!errors.alternatePhoneNo}
-                    helperText={errors.alternatePhoneNo ? errors.alternatePhoneNo.message : null}
                     inputProps={{
                       style: {
                         height: "12px"
@@ -257,8 +254,7 @@ const details = (props) => {
                         <MenuItem
                           key={option.id}
                           value={option.id}
-                          sx={{ minWidth: "100%" }}
-                          sx={CommonStyleConstants().selectListItem}
+                          sx={(CommonStyleConstants().selectListItem, { minWidth: "100%" })}
                         >
                           {option.name}
                         </MenuItem>
@@ -300,10 +296,6 @@ const details = (props) => {
               <Controller
                 name="alternateEmail"
                 control={control}
-                rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -314,8 +306,6 @@ const details = (props) => {
                     margin="dense"
                     size="medium"
                     width="100%"
-                    error={!!errors.alternateEmail}
-                    helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
                     inputProps={{
                       style: {
                         height: "12px"
