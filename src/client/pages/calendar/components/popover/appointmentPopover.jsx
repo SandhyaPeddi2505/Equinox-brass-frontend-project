@@ -193,7 +193,9 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     <>
       <Box
         sx={{
-          padding: "18px",
+          padding: "15px",
+          paddingLeft: "27px",
+          paddingTop: "9px",
           maxWidth: "428px",
           backgroundImage: `url(${popoverBgImage})`,
           backgroundRepeat: "no-repeat",
@@ -220,10 +222,9 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             </Box>
           </Box>
           <Box sx={CalendarStyles().textAlignEnd}>
-            <IconButton size="small" sx={{}} aria-label="close">
+            <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
               <CloseIcon
                 sx={CalendarStyles().closeIcon}
-                fontSize="small"
                 onClick={() => {
                   onClose(isCheckInUpdated);
                 }}
@@ -341,14 +342,14 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               {locales[language].ADD_ONS}
             </Typography>
             <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
-              {selectedEvent?.services && selectedEvent?.services[0].addOn?.map((x) => x.name).join(", ") }
+              {selectedEvent?.services && selectedEvent?.services[0].addOn?.map((x) => x.name).join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].NOTES}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
               {selectedEvent?.notes &&
                 selectedEvent?.notes?.length &&
                 selectedEvent?.notes?.map((x) => <div key={x}>{x?.notes}</div>)}
