@@ -354,6 +354,7 @@
   "CREATED_DATE": "Date de création",
   "MODIFIED_BY": "modifié par",
   "CREATED_BY": "Créé par",
+  "ADD_NEW_SERVICE":"Ajouter un nouveau service",
   "ACTIVE": "Actifs",
   "MASTER_SERVICE": "Service principal groupe",
   "ADD_SUB_SERVICE": "Ajouter un nouveau sous-service",
