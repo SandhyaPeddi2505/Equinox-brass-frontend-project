@@ -1,4 +1,4 @@
-import { Box, Chip, IconButton, Paper, Switch, Tab, Typography } from "@mui/material";
+import { Box, Chip, IconButton, Paper, Switch, Tab, Typography, CircularProgress } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
@@ -57,7 +57,6 @@ const ServiceMeta = ({
   const [hasServicesData, setHasServicesData] = useState();
   const [updatedAddOnServiceIds, setUpdatedAddOnServiceIds] = useState([]);
   const [updatedComplementryServiceIds, setUpdatedComplementryServiceIds] = useState([]);
-  const [serviceGrpCheck, setServiceGrpCheck] = useState(false);
   const dispatch = useDispatch();
 
   const serviceDetailsData = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
@@ -88,7 +87,6 @@ const ServiceMeta = ({
 
   const handleClickClose = (row) => {
     setIsOpen(!isOpen);
-    setServiceGrpCheck(false);
   };
 
   const saveAddOnsData = (addOnIds) => {
@@ -205,6 +203,8 @@ const ServiceMeta = ({
             type: "error"
           })
         );
+        handleClickClose();
+        dispatch(getServiceDetailsById(serviceDetails.id));
       });
   };
   const handleChangeValue = (e) => {
@@ -235,7 +235,7 @@ const ServiceMeta = ({
       showInMemberApp: e.target.checked,
       addOnEventTypeIds: serviceDetails?.addOnEventTypeID,
       complementoryEventTypeIds: serviceDetails?.complementoryEventTypeIds,
-      isServiceGroup: serviceGrpCheck
+      isServiceGroup: serviceDetails?.isServiceGroup
     };
     dispatch(updateServiceDetails(payload))
       .unwrap()
@@ -262,7 +262,7 @@ const ServiceMeta = ({
         setSelectedServiceData({ id: serviceDetails.id, name: serviceDetails.name });
       });
   };
-
+  const showDeleteButton = serviceDetails?.services?.length === 0;
   return (
     <>
       <Box sx={ServiceStyles().parentBoxMeta}>
@@ -317,13 +317,6 @@ const ServiceMeta = ({
                   {activeTab === 1 &&
                     (editModeOn ? (
                       <>
-                        <FormControlLabel
-                          onChange={(e) => setServiceGrpCheck(e.target.checked)}
-                          value="end"
-                          control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
-                          label="Create as sub service group"
-                          labelPlacement="end"
-                        />
                         <IconButton
                           edge="start"
                           color="inherit"
@@ -355,7 +348,7 @@ const ServiceMeta = ({
                       </IconButton>
                     ))}
 
-                  {!editModeOn && (
+                  {!editModeOn && showDeleteButton && (
                     <IconButton
                       edge="start"
                       color="inherit"
@@ -404,7 +397,7 @@ const ServiceMeta = ({
                   </Box>
                   <TabPanel value={1}>
                     <ServiceProfile
-                      serviceGrpCheck={serviceGrpCheck}
+                      serviceGrpCheck={selectedService?.isServiceGroup ? true : false}
                       selectedServiceData={selectedService}
                       Profile={serviceDetails}
                       ServiceType={serviceDetails?.eventServiceType}
@@ -473,7 +466,11 @@ const ServiceMeta = ({
           ) : (
             <Box>
               <Typography variant="h5" mt="25px" align="center">
-                {hasServicesData ? locales[language].LOADING_DATA : locales[language].SERVICES_NOT_FOUND}
+                {hasServicesData ? (
+                  <CircularProgress color="inherit" size={16} />
+                ) : (
+                  locales[language].SERVICES_NOT_FOUND
+                )}
               </Typography>
             </Box>
           )}

@@ -175,7 +175,8 @@ const CommonStyleConstants = () => {
     PaperProps: {
       style: {
         background: "#fff",
-        paddingTop: "12px"
+        paddingTop: "12px",
+        maxHeight: "40vh"
       }
     }
   };
@@ -203,7 +204,8 @@ const CommonStyleConstants = () => {
     marginLeft: "15px",
     paddingTop: "14px",
     paddingBottom: "14px",
-    marginRight: "12px"
+    marginRight: "12px",
+    backgroundColor: "transparent"
   };
   const selectListItemAppointment = {
     fontWeight: "600",
@@ -214,10 +216,9 @@ const CommonStyleConstants = () => {
     marginLeft: "15px",
     paddingTop: "14px",
     paddingBottom: "14px",
-    marginRight: "12px",
-    "&:hover": {
-      backgroundColor: "transparent !important"
-    }
+    marginRight: "10px",
+    width: 510,
+    backgroundColor: "transparent"
   };
 
   const calendarViewButton = {

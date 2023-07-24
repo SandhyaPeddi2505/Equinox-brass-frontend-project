@@ -7,12 +7,12 @@ import { renderSlot } from "@utils/appointment";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
+import get from "lodash.get";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   return (
     <>
       <Grid item lg={3} md={3} spacing={4}>
@@ -70,17 +70,18 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
           )}
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>
-            {services.length &&
-              services.map((item) => {
-                if (item) {
-                  return (
-                    <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
-                    </Typography>
-                  );
-                }
-                return null;
-              })}
+            {services.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
+                        {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
+                      </Typography>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].LOCATION}</Typography>
@@ -90,29 +91,48 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].PRACTITIONER}</Typography>
-            {services?.length &&
-              services.map((item) => {
-                if (item) {
-                  return (
-                    <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                      {item?.selectedPractitioner?.name}
-                    </Typography>
-                  );
-                }
-                return null;
-              })}
+            {services?.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
+                        {get(item, "practitioner.name", "").split(" ")[0]}
+                      </Typography>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].SERVICES}</Typography>
+            {services?.length
+              ? services.map((item) => {
+                  if (item) {
+                    return (
+                      <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
+                        <Typography sx={AppointmentStyles().summarySubTitle}>
+                          {get(item, "practitioner.name", "").split(" ")[0]}
+                        </Typography>
+                        <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
+                      </Box>
+                    );
+                  }
+                  return null;
+                })
+              : ""}
+          </Box>
+          <Box sx={{ marginBottom: "28px" }}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].ADD_ONS}</Typography>
             {services?.length &&
               services.map((item) => {
-                if (item) {
+                const remainingCount = "+" + (item?.addOns?.length - 1);
+                if (item && item.addOns?.length) {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
-                      <Typography sx={AppointmentStyles().summarySubTitle}>
-                        {item?.selectedPractitioner?.name}
+                      <Typography sx={AppointmentStyles().summaryDataLabel}>
+                        {item?.addOns[0].name} {item?.addOns?.length > 1 ? remainingCount : ""}
                       </Typography>
-                      <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
                     </Box>
                   );
                 }

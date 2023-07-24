@@ -115,6 +115,8 @@ export const getTrainerPrefColors = (genderPreference) => {
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
     case "female":
       return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
+    case "na":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
@@ -259,7 +261,7 @@ export function getSpecificPractioners(practitionerData, idList) {
 }
 
 export const getSumOfDuration = (addOns) => {
-  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}m `;
+  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}`;
 };
 
 export const getCapitalizedText = (text) => {
@@ -295,4 +297,58 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
     });
   }
   return list;
+};
+
+export const checkPractitionerData = (practitionerDetails, serviceId) => {
+  let serviceData;
+  if (practitionerDetails?.length) {
+    practitionerDetails.forEach((group) => {
+      if (group?.services?.length) {
+        group.services.forEach((service) => {
+          if (serviceId === service.id) {
+            serviceData = service;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
+};
+export const isSlotSelected = (timeSlot, selectedSlots) => {
+  const slotData = selectedSlots?.length ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData : {};
+  return (
+    slotData?.start === timeSlot.startTime &&
+    slotData?.end === timeSlot.endTime &&
+    slotData?.employeeId === timeSlot.employeeId
+  );
+};
+export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots) => {
+  let isSlotAvailable = true;
+  if (selectedSlots?.length && selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId)?.length) {
+    const slotsData = selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId);
+    if (slotsData?.length) {
+      slotsData.forEach((item) => {
+        if (
+          item?.timeData &&
+          item.timeData.start === practitionerTimeSlot.startTime &&
+          item.timeData.end === practitionerTimeSlot.endTime
+        ) {
+          isSlotAvailable = false;
+          return;
+        }
+      });
+    }
+  }
+  return isSlotAvailable;
+};
+export const removeItemFromArray = (items, timeSlot) => {
+  const { serviceId, startTime, endTime } = timeSlot;
+  const index = items.findIndex(
+    (item) => item.serviceId === serviceId && item.timeData.start === startTime && item.timeData.end === endTime
+  );
+
+  if (index !== -1) {
+    items.splice(index, 1);
+  }
+  return items;
 };

@@ -35,7 +35,8 @@ const AddNewServiceDialog = ({
   setRefreshServiceGroup,
   setDataForGroupDetails,
   subServiceGroupCheckbox,
-  setSubServiceGroupCheckbox
+  setSubServiceGroupCheckbox,
+  isSubService
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -129,7 +130,8 @@ const AddNewServiceDialog = ({
       instructions: "",
       locationDefault: null,
       addOns: null,
-      complementaryServices: null
+      complementaryServices: null,
+      eventCode: null
     }
   });
 
@@ -157,7 +159,7 @@ const AddNewServiceDialog = ({
       eventCategory: null,
       eventSubCategory: null,
       evetClassification: null,
-      eventCode: "MT",
+      eventCode: data?.eventCode,
       prepTime: data?.preparationTime || 0,
       cleanupTime: data?.cleanUpTime || 0,
       basePrice: data?.basePrice || 0,
@@ -306,7 +308,9 @@ const AddNewServiceDialog = ({
 
   const stepDefinations = isAddOn ? [step_0, step_3] : [step_0, step_1, step_2, step_3];
   const stepDefinationsServiceGroup = [step_0];
-  const maxStepsCount = subServiceGroupCheckbox ? stepDefinationsServiceGroup?.length-1 : stepDefinations && stepDefinations?.length - 1;
+  const maxStepsCount = subServiceGroupCheckbox
+    ? stepDefinationsServiceGroup?.length - 1
+    : stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
     const fieldsToBeValidated = [
@@ -317,7 +321,8 @@ const AddNewServiceDialog = ({
       "preparationTime",
       "duration",
       "cleanUpTime",
-      "instructions"
+      "instructions",
+      "eventCode"
     ];
     const fieldsToBeValidatedForGroup = ["serviceGroupId", "name"];
     const result = await trigger(subServiceGroupCheckbox ? fieldsToBeValidatedForGroup : fieldsToBeValidated);
@@ -355,7 +360,7 @@ const AddNewServiceDialog = ({
               isLoading={isLoading}
               title={locales[language].CREATE_SERVICE}
               setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
-              showSwitchBtn={true}
+              showSwitchBtn={!isSubService}
             />
           </form>
         </Container>

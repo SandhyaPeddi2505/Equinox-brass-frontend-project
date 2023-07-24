@@ -153,6 +153,7 @@
   "MIDDLE_NAME": "Middle Name",
   "USER_ID": "User Id",
   "STATUS": "Status",
+  "CHARACTERS":"Characters",
   "NAME_REQUIRE": "Name is required",
   "DESCRIPTION_REQUIRE": "Description is required",
   "BASEPRICE_REQUIRE": "Base Price is required",
@@ -323,6 +324,10 @@
   "COMPLETED": "COMPLETED",
   "NO_SHOW": "NO SHOW",
   "CANECLED": "CANCELED",
+  "MODIFIED_DATE":"Modified Date",
+  "CREATED_DATE":"Created Date",
+  "MODIFIED_BY":"modified By",
+  "CREATED_BY":"Created By",
   "MENDETORY_FIELDS": "Please fill the mandatory details to Add New Customer",
   "ADD_TO_APPOINTMENTLINE": "Add to appointment line",
   "NOTES_ENTER": "Enter Your Notes",
@@ -465,5 +470,10 @@
   "SELECT_NEW_DATE_TIME": "Select New Date & Time",
   "TIME_ERROR": "Minimum time sholud be 30 min",
   "TO": "to",
-  "TOTAL": "Total"
+  "TOTAL": "Total",
+  "FAILED_TO_CREATE_APPOINTMENT": "Failed to create appointment.",
+  "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
+  "SKU_REQUIRE": "SKU is required.",
+  "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
+  "STEPPER_REQUIRED_TEXT":"Enter the required information"
 }

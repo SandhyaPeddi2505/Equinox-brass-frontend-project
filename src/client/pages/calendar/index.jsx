@@ -193,7 +193,7 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -240,7 +240,8 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+              lineHeight: 0
             }
           }}
         >
@@ -380,14 +381,12 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      {openFilter && (
-        <FilterDialogTabs
-          open={openFilter}
-          onClose={() => setOpenFilter(false)}
-          practitionersData={resourceMap}
-          filterData={filterData}
-        />
-      )}
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -416,13 +415,6 @@ const CalenderView = () => {
           />
         </Box>
         <Popover
-          PaperProps={{
-            style: {
-              backgroundColor: "transparent",
-              boxShadow: "none",
-              borderRadius: 0
-            }
-          }}
           id={idCalendar}
           open={openDatePicker}
           anchorEl={dateAnchorEl}
@@ -434,8 +426,9 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
+            backgroundColor: "rgba(0,0,0,0.3)",
             "&.MuiPaper-root": {
-              backgroundColor: "transparent !important"
+              backgroundColor: "#fafafa"
             }
           }}
         >
@@ -558,10 +551,8 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
-
-            "&.MuiPaper-root": {
-              backgroundColor: "transparent !important"
-            }
+            backgroundColor: "rgba(0,0,0,0.3)",
+            ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
         >
           <AppointmentPopover

@@ -388,7 +388,6 @@ const Roles = () => {
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
                       type={"text"}
-                      size="small"
                       fullWidth
                       isRequired
                       id={"roleDescription"}

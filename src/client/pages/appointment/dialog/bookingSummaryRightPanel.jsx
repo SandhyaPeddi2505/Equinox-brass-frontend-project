@@ -47,7 +47,8 @@ function BookingSummaryRightPanel({
   gratuityType,
   setGratuityType,
   recurringDetails,
-  servicesWithRecurring
+  servicesWithRecurring,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -109,10 +110,12 @@ function BookingSummaryRightPanel({
                                 <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                   ${item.basePrice}
                                 </Typography>
-                                <Close
-                                  sx={AppointmentStyles().rateCloseButton}
-                                  onClick={() => handleRemoveService(item)}
-                                />
+                                {!isFormEditMode && (
+                                  <Close
+                                    sx={AppointmentStyles().rateCloseButton}
+                                    onClick={() => handleRemoveService(item)}
+                                  />
+                                )}
                               </Box>
                             </Box>
                           </Grid>
@@ -125,13 +128,17 @@ function BookingSummaryRightPanel({
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
                                       <Box sx={{ display: "flex" }}>
-                                        <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                        <Typography
+                                          sx={(AppointmentStyles().microdermabrasionRate, { marginRight: "7px" })}
+                                        >
                                           ${eachAddOn.rate}
                                         </Typography>
-                                        <Close
-                                          sx={AppointmentStyles().rateCloseButton}
-                                          onClick={() => handleAddOnChange(eachAddOn)}
-                                        />
+                                        {!isFormEditMode && (
+                                          <Close
+                                            sx={AppointmentStyles().rateCloseButton}
+                                            onClick={() => handleAddOnChange(eachAddOn)}
+                                          />
+                                        )}
                                       </Box>
                                     </Box>
                                   </Grid>
@@ -145,9 +152,11 @@ function BookingSummaryRightPanel({
                 : ""}
             </Grid>
           </Box>
-          <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-            <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
-          </Box>
+          {!isFormEditMode && (
+            <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
+              <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
+            </Box>
+          )}
         </Box>
 
         {recurringDetails?.length ? (
@@ -270,7 +279,7 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   ${gratuityAmount}
@@ -300,6 +309,7 @@ function BookingSummaryRightPanel({
                       onClick={() => {
                         setGratuityType(GRATUITY.PERCENT);
                         setGratuityPercent(item);
+                        setCustomGratuityValue("");
                       }}
                     >
                       <Typography>{item}%</Typography>
@@ -322,8 +332,8 @@ function BookingSummaryRightPanel({
                             labelId="select-label"
                             onChange={(e) => {
                               if (e.target.value) {
-                                setCustomGratuityValue(0);
-                                setGratuityPercent(0);
+                                setCustomGratuityValue(10);
+                                setGratuityPercent(10);
                                 if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
                                   setGratuityType(GRATUITY.PERCENT);
                                 } else {
@@ -357,6 +367,7 @@ function BookingSummaryRightPanel({
                   onClick={() => {
                     setGratuityType(GRATUITY.CASH);
                     setGratuityPercent(0);
+                    setCustomGratuityValue(0);
                   }}
                 >
                   <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>
