@@ -69,12 +69,18 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Grid container spacing={1}>
-          <Grid item lg={10}>
+        <Grid container spacing={1} sx={{ padding: "0 8px" }}>
+          <Grid item lg={6}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
           </Grid>
           <Grid item lg={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].AMOUNT}</Typography>
           </Grid>
         </Grid>
         <Box
@@ -84,76 +90,91 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={AppointmentStyles().microdermabrasionBox}>
-            <Grid container spacing={1}>
-              {" "}
-              {services?.length
-                ? services.map((item, index) => {
-                    if (
-                      index < 6 &&
-                      serviceSelection?.length &&
-                      serviceSelection.find((e) => e.id === item.id) &&
-                      item?.trainerPref
-                    ) {
-                      return (
-                        <>
-                          {" "}
-                          <Grid item lg={12} md={12}>
-                            <Box
-                              sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                              key={item.id}
-                            >
+            {" "}
+            {services?.length
+              ? services.map((item, index) => {
+                  if (
+                    index < 6 &&
+                    serviceSelection?.length &&
+                    serviceSelection.find((e) => e.id === item.id) &&
+                    item?.trainerPref
+                  ) {
+                    return (
+                      <>
+                        {" "}
+                        <Box
+                          sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                          key={item.id}
+                        >
+                          <Grid container spacing={1}>
+                            <Grid item lg={6} md={6} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {item.name}
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                  ${getPriceFormat(item.basePrice)}
-                                </Typography>
-                                {!isFormEditMode && (
-                                  <Close
-                                    sx={AppointmentStyles().rateCloseButton}
-                                    onClick={() => handleRemoveService(item)}
-                                  />
-                                )}
-                              </Box>
-                            </Box>
+                            </Grid>
+                            <Grid item lg={2} md={2} sx={{ textAlign: "center" }}>
+                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                ${getPriceFormat(item.basePrice)}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={2} md={2} sx={{ textAlign: "center" }}>
+                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                {`${Number(item.taxdetails?.tax)} %`}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={2} md={2} sx={{ textAlign: "right" }}>
+                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                $
+                                {item.taxdetails?.tax
+                                  ? getPriceFormat((Number(item.basePrice) * Number(item.taxdetails?.tax)) / 100)
+                                  : getPriceFormat(Number(item.basePrice))}
+                              </Typography>
+                            </Grid>
                           </Grid>
-                          {item.addOns?.length
-                            ? item.addOns.map((eachAddOn) => {
-                                return (
-                                  <Grid item lg={12} md={12} key={eachAddOn.id} sx={{ paddingLeft: "10px" }}>
-                                    <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                                      <Typography sx={AppointmentStyles().addonTitle}>
-                                        {locales[language].ADD_ON} {eachAddOn.name}
+                          <Box sx={{ display: "flex", gap: 1 }}>
+                            {!isFormEditMode && (
+                              <Close
+                                sx={AppointmentStyles().rateCloseButton}
+                                onClick={() => handleRemoveService(item)}
+                              />
+                            )}
+                          </Box>
+                        </Box>
+                        {item.addOns?.length
+                          ? item.addOns.map((eachAddOn) => {
+                              return (
+                                <Grid item lg={12} md={12} key={eachAddOn.id} sx={{ paddingLeft: "10px" }}>
+                                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                                    <Typography sx={AppointmentStyles().addonTitle}>
+                                      {locales[language].ADD_ON} {eachAddOn.name}
+                                    </Typography>
+                                    <Box sx={{ display: "flex" }}>
+                                      <Typography
+                                        sx={
+                                          (AppointmentStyles().microdermabrasionRate,
+                                          { fontSize: "12px", marginRight: "7px" })
+                                        }
+                                      >
+                                        ${getPriceFormat(eachAddOn.rate)}
                                       </Typography>
-                                      <Box sx={{ display: "flex" }}>
-                                        <Typography
-                                          sx={
-                                            (AppointmentStyles().microdermabrasionRate,
-                                            { fontSize: "12px", marginRight: "7px" })
-                                          }
-                                        >
-                                          ${getPriceFormat(eachAddOn.rate)}
-                                        </Typography>
-                                        {!isFormEditMode && (
-                                          <Close
-                                            sx={AppointmentStyles().rateCloseButton}
-                                            onClick={() => handleAddOnChange(eachAddOn)}
-                                          />
-                                        )}
-                                      </Box>
+                                      {!isFormEditMode && (
+                                        <Close
+                                          sx={AppointmentStyles().rateCloseButton}
+                                          onClick={() => handleAddOnChange(eachAddOn)}
+                                        />
+                                      )}
                                     </Box>
-                                  </Grid>
-                                );
-                              })
-                            : ""}
-                        </>
-                      );
-                    }
-                  })
-                : ""}
-            </Grid>
+                                  </Box>
+                                </Grid>
+                              );
+                            })
+                          : ""}
+                      </>
+                    );
+                  }
+                })
+              : ""}
           </Box>
           {!isFormEditMode && (
             <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>

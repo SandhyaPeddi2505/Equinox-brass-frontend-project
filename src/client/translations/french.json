@@ -451,5 +451,6 @@
   "FAILED_TO_UPDATE_APPOINTMENT": "Impossible de mettre à jour le rendez-vous.",
   "SKU_REQUIRE": "SKU est requis",
   "INVOICE_VALIDATION_MESSAGE": "Veuillez saisir l'identifiant de la facture",
-  "STEPPER_REQUIRED_TEXT":"Entrez les informations requises"
+  "STEPPER_REQUIRED_TEXT": "Entrez les informations requises",
+  "AMOUNT": "Montant"
 }
