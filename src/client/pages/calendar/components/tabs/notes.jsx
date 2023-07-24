@@ -12,12 +12,19 @@ export default function Notes({ notes }) {
         notes.map((note) => {
           return (
             <>
-              <Typography sx={CalendarStyles().profileDataLabel}>
+              <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
                 {note?.date && moment(note?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
               </Typography>
-              <Typography sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+              <Typography
+                sx={{
+                  ...CalendarStyles().profileData,
+                  ...CalendarStyles().textCaptilize,
+                  ...CalendarStyles().smallFont
+                }}
+              >
                 {note?.notes && note?.notes}
               </Typography>
+              <br />
             </>
           );
         })}
