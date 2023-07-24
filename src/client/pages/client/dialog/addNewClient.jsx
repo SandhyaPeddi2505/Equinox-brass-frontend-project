@@ -214,6 +214,16 @@ const AddNewClient = (props) => {
     }
   };
 
+  locations.sort(function (a, b) {
+    if (a.name.toLowerCase() < b.name.toLowerCase()) {
+      return -1;
+    }
+    if (a.name.toLowerCase() > b.name.toLowerCase()) {
+      return 1;
+    }
+    return 0;
+  });
+
   return (
     <>
       <Dialog disableEscapeKeyDown fullWidth onClose={handleClose} open={clientDialogopen} maxWidth="lg">
@@ -288,7 +298,7 @@ const AddNewClient = (props) => {
                         render={({ field }) => (
                           <Autocomplete
                             {...field}
-                            id="combo-box-demo"
+                            id="default location"
                             clearIcon={""}
                             options={locations || []}
                             sx={ClientStyles().dropdownInputStyle}
