@@ -124,6 +124,9 @@ const RecurringAppointment = ({
     if (filteredMultiRecurringPayload?.length) {
       serviceSelectedData();
     }
+    else{
+      setDaysCheckBoxesData([...daysCheckBoxesData]);
+    }
   }, [filteredMultiRecurringPayload]);
 
   const serviceSelectedData = () => {
@@ -193,10 +196,10 @@ const RecurringAppointment = ({
       if (updatedDaysCheckBoxesData) {
         setDaysCheckBoxesData(updatedDaysCheckBoxesData);
       } else {
-        setDaysCheckBoxesData(daysCheckBoxes);
+        setDaysCheckBoxesData([...daysCheckBoxesData]);
       }
     } else {
-      setDaysCheckBoxesData(daysCheckBoxes);
+      setDaysCheckBoxesData([...daysCheckBoxesData]);
     }
   };
 
@@ -212,7 +215,7 @@ const RecurringAppointment = ({
       }
     }
     setRepeatInterval(event.target.value);
-    setDaysCheckBoxesData(daysCheckBoxes);
+    setDaysCheckBoxesData([...daysCheked]);
   };
 
   const handelMonthChange = (event) => {
@@ -277,8 +280,8 @@ const RecurringAppointment = ({
   };
   const checkAvailabilityCall = (payload) => {
     setIsLoading(true);
-    setDaysCheckBoxesData(daysCheckBoxes);
-    dispatch(fetcCheckAvailiblityServices(payload))
+    setDaysCheckBoxesData([...daysCheckBoxesData]);
+      dispatch(fetcCheckAvailiblityServices(payload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
@@ -306,10 +309,12 @@ const RecurringAppointment = ({
         setIsLoading(false);
         dispatch(setEventRecurringState({ state: true, data: true }));
         setErrorString(err?.message);
+        setDaysCheckBoxesData([...daysCheckBoxesData]);
       });
   };
 
   const handleCheckAvailability = () => {
+    setDaysCheckBoxesData([...daysCheckBoxesData]);
     dispatch(setEventRecurringState({ state: true, data: true }));
     dispatch(popMultiRecurringPayload(selecteSerId));
     const checkedDays = daysCheckBoxesData.filter((checkbox) => checkbox.isChecked).map((checkbox) => checkbox.id);
