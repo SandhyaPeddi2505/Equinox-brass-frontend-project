@@ -104,7 +104,7 @@ const CommonStyleConstants = () => {
   };
   const borderBlueButtonsSmall = {
     color: "#6391FC",
-    backgroundColor: (theme) => theme.palette.button.contrastText,
+    backgroundColor: "#FAFAFA",
     border: 1,
     padding: "8px 20px",
     fontSize: "12px",

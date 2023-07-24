@@ -196,7 +196,17 @@ const BookingSummaryDialog = ({
 
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
-      setSuccessData(resp);
+      let updatedResponse = [];
+      if (resp?.length) {
+        resp.forEach((item) => {
+          const getTrimmedText = (name) => name?.toLowerCase()?.trim();
+          const addOns =
+            services?.length &&
+            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
+          updatedResponse.push({ ...item, addOns });
+        });
+      }
+      setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
     } else {
       showSnackBar({
