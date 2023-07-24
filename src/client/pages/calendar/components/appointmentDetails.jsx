@@ -283,11 +283,11 @@ const AppointmentDetails = () => {
             {locales[language].CANCEL_APPOINTMENT}
           </Button>
         )}
-        {hasAccess(PERMISSIONS.RescheduleBooking) && (
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
-            {locales[language].RESCHEDULE}
-          </Button>
-        )}
+        {/* {hasAccess(PERMISSIONS.RescheduleBooking) && ( */}
+        <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+          {locales[language].RESCHEDULE}
+        </Button>
+        {/* )} */}
       </Box>
     </>
   ) : (
