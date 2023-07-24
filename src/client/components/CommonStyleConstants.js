@@ -118,7 +118,7 @@ const CommonStyleConstants = () => {
   };
   const borderBlueButtonsSmall = {
     color: "#6391FC",
-    backgroundColor: (theme) => theme.palette.button.contrastText,
+    backgroundColor: "#FAFAFA",
     border: 1,
     padding: "8px 20px",
     fontSize: "12px",
@@ -209,13 +209,20 @@ const CommonStyleConstants = () => {
     marginLeft: "15px",
     paddingTop: "14px",
     paddingBottom: "14px",
-    marginRight: "12px"
+    marginRight: "12px",
+    backgroundColor: "transparent"
   };
   const selectListItemAppointment = {
     fontWeight: "600",
     fontSize: "12px",
     color: (theme) => theme.palette.header.groupText,
-    padding: "12px 16px",
+    borderBottom: "0.6px solid #EDEDED",
+    paddingLeft: "0px",
+    marginLeft: "15px",
+    paddingTop: "14px",
+    paddingBottom: "14px",
+    marginRight: "10px",
+    width: 510,
     backgroundColor: "transparent"
   };
 

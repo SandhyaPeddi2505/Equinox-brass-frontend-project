@@ -47,12 +47,14 @@ const profileCommon = (props) => {
         {!isEditOpen && (
           <ListItem sx={{ justifyContent: "end", padding: "0" }}>
             <Button
+              disableRipple
               onClick={props.handleEdit}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.main,
                 p: 0,
-                justifyContent: "end"
+                justifyContent: "end",
+                "&:hover": { backgroundColor: "transparent" }
               }}
             >
               <img src={EditAction} />

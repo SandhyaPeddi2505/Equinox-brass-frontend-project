@@ -395,7 +395,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: "60px", marginTop: "32px" };
+  const newAppointmentBox = { margin: "60px", marginTop: "28px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
@@ -704,8 +704,12 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     padding: "5px"
   };
-  const appointmentIconButton = { bottom: "20px", left: "40px", "&:hover": { backgroundColor: "transparent" } };
-  const appointmentClose = { color: (theme) => theme.palette.secondary.main };
+  const appointmentIconButton = {
+    bottom: "23px",
+    left: "40px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
   const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
   return {
     dialogBoxMaxWidth,

@@ -191,17 +191,19 @@ export default function ServicePackages({
           </TableRow>
         </TableHead>
         <TableBody sx={{ backgroundColor: "#fafafa" }}>
-          {servicePackagesData.map((row) => (
-            <Row
-              sx={{ backgroundColor: "#fafafa" }}
-              key={row.name}
-              row={row}
-              isServicesTab={isServicesTab}
-              handleServicePackage={handleServicePackage}
-              servicePackageSelection={servicePackageSelection}
-              isServiceAvailable={isServiceAvailable}
-            />
-          ))}
+          {servicePackagesData?.length
+            ? servicePackagesData.map((row) => (
+                <Row
+                  sx={{ backgroundColor: "#fafafa" }}
+                  key={row.name}
+                  row={row}
+                  isServicesTab={isServicesTab}
+                  handleServicePackage={handleServicePackage}
+                  servicePackageSelection={servicePackageSelection}
+                  isServiceAvailable={isServiceAvailable}
+                />
+              ))
+            : ""}
         </TableBody>
       </Table>
     </TableContainer>

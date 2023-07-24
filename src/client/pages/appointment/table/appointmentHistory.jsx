@@ -92,9 +92,9 @@ export default function AppointmentHistoryTable(props) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {appointmentHistoryData?.map((row, index) => (
-              <Row key={index} row={row} />
-            ))}
+            {appointmentHistoryData?.length
+              ? appointmentHistoryData.map((row, index) => <Row key={index} row={row} />)
+              : ""}
           </TableBody>
         </Table>
       </TableContainer>
