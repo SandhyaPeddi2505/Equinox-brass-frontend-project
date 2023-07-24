@@ -25,7 +25,8 @@ const UpdateAppointmentDialog = ({
   onClose,
   handleClose,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  defaultStep
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -110,6 +111,8 @@ const UpdateAppointmentDialog = ({
           clientId: customerId,
           value: customerId,
           ...customer,
+          firstName: customer.firstname,
+          lastName: customer.lastname,
           name: `${customer.firstname} ${customer.lastname}`
         });
 
@@ -222,7 +225,7 @@ const UpdateAppointmentDialog = ({
       }
     }
   }, [practitionerDetails]);
-  console.log(serviceSelection);
+
   const remainingServiceCount = "+" + (serviceSelectionGrouped?.length - 1);
   const stepDefinations = [
     {
@@ -233,7 +236,7 @@ const UpdateAppointmentDialog = ({
         : hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
-          isDisableFormValues={true}
+          isDisableFormValues={currentStep < defaultStep}
           isFormEditMode={isFormEditMode}
           getValues={getValues}
           control={control}
@@ -265,7 +268,7 @@ const UpdateAppointmentDialog = ({
         : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
-          isDisableFormValues={true}
+          isDisableFormValues={currentStep < defaultStep}
           isFormEditMode={isFormEditMode}
           selectedCustomer={selectedCustomer}
           setSelectedStates={setSelectedStates}
@@ -290,7 +293,7 @@ const UpdateAppointmentDialog = ({
           : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectServices
-          isDisableFormValues={true}
+          isDisableFormValues={currentStep < defaultStep}
           locationId={selectedStates?.location?.id}
           defaultServiceGroup={serviceSelection?.length && serviceSelection[0]}
           clientId={customerId}
@@ -314,7 +317,7 @@ const UpdateAppointmentDialog = ({
       subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
-          isDisableFormValues={true}
+          isDisableFormValues={currentStep < defaultStep}
           isFormEditMode={isFormEditMode}
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
           serviceAddOns={serviceAddOns}
@@ -350,7 +353,6 @@ const UpdateAppointmentDialog = ({
         : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectPractitioner
-          isDisableFormValues={true}
           selectedGroupId={selectedGroupId}
           setSelectedGroupId={setSelectedGroupId}
           serviceSelectionGrouped={allTabsPayload}
@@ -369,7 +371,7 @@ const UpdateAppointmentDialog = ({
           practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
-          defaultService={serviceSelection?.length && serviceSelection[0]}
+          defaultService={defaultStep === currentStep && serviceSelection?.length && serviceSelection[0]}
         />
       )
     },
@@ -480,9 +482,9 @@ const UpdateAppointmentDialog = ({
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
-          isFormEditMode={isFormEditMode}
+          isFormEditMode={defaultStep == 4}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
-          isDisableFormValues={isDisableFormValues}
+          isDisableFormValues={defaultStep == 4}
         />
       ) : (
         <Dialog

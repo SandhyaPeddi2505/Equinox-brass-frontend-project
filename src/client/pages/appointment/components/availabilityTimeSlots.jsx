@@ -246,10 +246,10 @@ function AvailabilityTimeSlots({
     }
     setSelectedSlots(modifiedSlots);
   }
-  const renderTimeSlotButtons = (timeSlot) => {
+  const renderTimeSlotButtons = (timeSlot, index) => {
     if (timeSlot.startTime && timeSlot.endTime) {
       return (
-        <Grid item lg={4} key={timeSlot.employeeId}>
+        <Grid item lg={4} key={`${timeSlot.employeeId}-${index}`}>
           <Button
             sx={
               isSlotSelected(timeSlot, selectedSlots)
@@ -285,8 +285,8 @@ function AvailabilityTimeSlots({
                 </Typography>
                 <Grid container spacing={2} mb={2}>
                   {uniqueSlotsData.selectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
-                        return renderTimeSlotButtons(timeSlot);
+                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot, index) => {
+                        return renderTimeSlotButtons(timeSlot, index);
                       })
                     : getNoSlotsMessage()}
                 </Grid>
@@ -315,8 +315,8 @@ function AvailabilityTimeSlots({
                 </Typography>
                 <Grid container spacing={2} mb={2}>
                   {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
-                        return renderTimeSlotButtons(timeSlot);
+                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot, index) => {
+                        return renderTimeSlotButtons(timeSlot, index);
                       })
                     : ""}
                 </Grid>
