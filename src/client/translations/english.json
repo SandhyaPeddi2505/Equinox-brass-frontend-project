@@ -374,6 +374,7 @@
   "ACTIVE": "Active",
   "MASTER_SERVICE": "Master Service Group",
   "ADD_SUB_SERVICE": "Add New Sub Service",
+  "CREATE_COMPLIMENTARY_SERVICE":"Create Complimentary Service for",
   "SHOW_IN_MEMBER_APP": "Show in Member App",
   "NOTE_TYPE": "Note Type",
   "NOCOUSTOMER": "No matching customers found",
