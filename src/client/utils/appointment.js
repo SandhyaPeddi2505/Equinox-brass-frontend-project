@@ -89,7 +89,7 @@ export const convertTime12to24 = (time12h) => {
 };
 export const getName = (userInfo) => {
   if (userInfo) {
-    return `${userInfo.lastName} ${userInfo.firstName}`;
+    return `${userInfo.firstName} ${userInfo.lastName}`;
   }
 };
 
