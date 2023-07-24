@@ -393,7 +393,10 @@ const Roles = () => {
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
-                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                      pattern={[
+                        { value: REGEX.ALPHABATES, message: errorMessage.validText },
+                        { value: REGEX.NUMERIC, message: errorMessage.validText }
+                      ]}
                     />
                   </Grid>
                 </Grid>
