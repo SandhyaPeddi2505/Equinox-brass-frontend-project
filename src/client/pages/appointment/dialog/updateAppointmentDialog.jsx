@@ -274,6 +274,8 @@ const UpdateAppointmentDialog = ({
           setSelectedCustomer={setSelectedCustomer}
           handleStepOneBackButton={handleStepOneBackButton}
           setHookFormName={setHookFormName}
+          setSelectedStates={setSelectedStates}
+          handleClose={handleCloseDialog}
         />
       )
     },
@@ -299,6 +301,7 @@ const UpdateAppointmentDialog = ({
           preferredLocationName={preferredLocationName}
           setPreferredLocationName={setPreferredLocationName}
           handleLocationChange={handleLocationChange}
+          handleClose={handleCloseDialog}
         />
       )
     },
@@ -328,6 +331,7 @@ const UpdateAppointmentDialog = ({
           servicePackageSelection={servicePackageSelection}
           isFormEditMode={isFormEditMode}
           handleRemoveService={handleRemoveService}
+          handleClose={handleCloseDialog}
         />
       )
     },
@@ -342,6 +346,7 @@ const UpdateAppointmentDialog = ({
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          handleClose={handleCloseDialog}
         />
       )
     },
@@ -392,6 +397,7 @@ const UpdateAppointmentDialog = ({
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
           defaultService={defaultStep === currentStep && serviceSelection?.length && serviceSelection[0]}
+          handleClose={handleCloseDialog}
         />
       )
     },
@@ -411,6 +417,7 @@ const UpdateAppointmentDialog = ({
           setSelectedDate={setSelectedDate}
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
+          handleClose={handleCloseDialog}
         />
       )
     }
