@@ -294,7 +294,7 @@ const Services = (props) => {
         showCancel={false}
         onSave={() => setRecodeAddedSuccessfully(false)}
         buttonAlign="center"
-        sx={{ maxWidth: "400px", minHeight: "300px", margin: "auto" }}
+        sx={serviceManagerStyle().successDialogServices}
       >
         <Box component="div">
           <Grid container>

@@ -267,6 +267,7 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.header.titleColor,
     opacity: "60"
   };
+  const successDialogServices = { maxWidth: "400px", minHeight: "300px", margin: "auto" };
   return {
     servicePaper,
     listItemParentBox,
@@ -319,7 +320,9 @@ const ServiceStyles = () => {
     awesomeText,
     creationServiceText,
     newRecordSuccess,
-    newRecordDetails
+    newRecordDetails,
+    successDialogServices
+  };
 };
 
 export default ServiceStyles;
