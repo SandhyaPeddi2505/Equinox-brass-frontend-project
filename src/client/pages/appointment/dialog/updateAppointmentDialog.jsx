@@ -165,6 +165,9 @@ const UpdateAppointmentDialog = ({
       setIsShowBookingSummary(true);
     }
   };
+  const handleCloseDialog = () => {
+    onClose();
+  };
   const handleLocationChange = () => {
     setServiceSelection([]);
     setServicePackageSelection([]);
