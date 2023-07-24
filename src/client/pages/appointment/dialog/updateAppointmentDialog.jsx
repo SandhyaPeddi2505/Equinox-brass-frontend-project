@@ -165,6 +165,15 @@ const UpdateAppointmentDialog = ({
       setIsShowBookingSummary(true);
     }
   };
+  const handleLocationChange = () => {
+    setServiceSelection([]);
+    setServicePackageSelection([]);
+    setServiceSelectionGrouped([]);
+    setPractitionerDetails([]);
+    setSelectedSlots([]);
+    setServiceAddOns([]);
+  };
+
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
     setCustomerId(null);
@@ -172,6 +181,7 @@ const UpdateAppointmentDialog = ({
     setCustomers([]);
     setSelectUserApproach(false);
     setIsShowBackButton(false);
+    handleLocationChange();
     reset();
   };
   const handleAddOnChange = (addon) => {
@@ -185,27 +195,36 @@ const UpdateAppointmentDialog = ({
     if (serviceSelection?.length && serviceSelection.find((e) => e.id === service.id)) {
       if (serviceSelection?.length === 1) {
         setServiceSelectionGrouped([]);
+        setAllTabsPayload([]);
       }
+      let allServices = [];
       setServiceAddOns((prev) => prev.filter((node) => ![service.id].includes(node.serviceId)));
       const modifyAllTabsPayload = [];
-      allTabsPayload.forEach((item) => {
-        if (item.services?.length) {
-          let modifiedServices = [];
-          item.services.forEach((eachService) => {
-            if (eachService.id !== service.id) {
-              modifiedServices.push(eachService);
-            }
-          });
-          modifyAllTabsPayload.push({
-            ...item,
-            services: modifiedServices
-          });
-        }
-      });
-      setSelectedSlots((prev) => prev.filter((node) => node.serviceId === service.id));
+      if (allTabsPayload?.length) {
+        allTabsPayload.forEach((item) => {
+          if (item.services?.length) {
+            let modifiedServices = [];
+            item.services.forEach((eachService) => {
+              if (eachService.id !== service.id) {
+                const practitionerService = checkPractitionerData(allTabsPayload, eachService.id)
+                  ? checkPractitionerData(allTabsPayload, eachService.id)
+                  : eachService;
+                modifiedServices.push(practitionerService);
+                allServices.push(practitionerService);
+              }
+            });
+            modifyAllTabsPayload.push({
+              ...item,
+              services: modifiedServices
+            });
+          }
+        });
+      }
+      setSelectedSlots((prev) => prev.filter((node) => node.serviceId !== service.id));
       setPractitionerDetails(modifyAllTabsPayload);
-      setServiceSelectionGrouped(modifyAllTabsPayload);
-      setServiceSelection((prevSelectedNodes) => prevSelectedNodes.filter((node) => ![service.id].includes(node.id)));
+      const updateArr = anyPractitioner.filter((item) => item !== service.id);
+      setAnyPractitioner(updateArr);
+      setServiceSelection(allServices);
     }
   };
   useEffect(() => {
@@ -279,6 +298,7 @@ const UpdateAppointmentDialog = ({
           register={register}
           preferredLocationName={preferredLocationName}
           setPreferredLocationName={setPreferredLocationName}
+          handleLocationChange={handleLocationChange}
         />
       )
     },
