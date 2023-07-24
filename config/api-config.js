@@ -233,6 +233,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   weekAppointments: (locationId, start, end, practitionerId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
+  },
+  calendarFilter:()=>{
+    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`
   }
 };
 export const PERMISSIONS = {

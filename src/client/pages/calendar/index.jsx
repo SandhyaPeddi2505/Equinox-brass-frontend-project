@@ -16,7 +16,7 @@ import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
-import { getResourcesList } from "@redux/slices/universalCalendar.slice";
+import { getResourcesList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
@@ -102,7 +102,7 @@ const CalenderView = () => {
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
-  }, [defaultDate, isReschuduled]);
+  }, [isReschuduled]);
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
@@ -350,11 +350,13 @@ const CalenderView = () => {
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
+    fetchEventsList(lastDate);
   };
 
   const handleNextDay = () => {
     const nextDate = new Date(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
+    fetchEventsList(nextDate);
   };
 
   const [dateAnchorEl, setDateAnchorEl] = React.useState(null);
@@ -372,13 +374,48 @@ const CalenderView = () => {
   const setValue = (val) => {
     const date = new Date(val);
     setDefaultDate(date);
+    fetchEventsList(date);
     setDateAnchorEl(null);
   };
-
+  const [filteredData, setFilteredData] = useState([]);
+  const [filteredResources, setFilteredResources] = useState([]);
+  const [filterApplied, setFilterApplied] = useState(false);
+  const [filters, setFilters] = useState({});
+  console.log(filters);
   const filterData = (req) => {
+    setFilters(req);
+    const tempEvents = [];
     setDefaultDate(req.date.$d);
-    console.log(req);
+    setIsLoading(true);
+    dispatch(calendarFilter(req))
+      .unwrap()
+      .then((resp) => {
+        console.log(resp);
+        if (resp?.length) {
+          setFilteredResources(resp);
+          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          if (tempEvents?.length > 0) {
+            tempEvents?.flat().forEach((event) => {
+              event.resourceId = event?.practitionerId;
+              delete event?.practitionerId;
+              event.start = new Date(event?.timeSlot?.startTime);
+              event.end = new Date(event?.timeSlot?.endTime);
+            });
+          }
+        }
+        setOpenFilter(!openFilter);
+        setFilteredData(flatten(tempEvents));
+        setFilterApplied(true);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setOpenFilter(!openFilter);
+        setIsLoading(false);
+      });
   };
+  console.log(filterApplied, filterApplied ? filteredData : pactitionerEvents);
+  console.log(filteredData, "FilteredData", pactitionerEvents, "practitionersData");
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -386,6 +423,9 @@ const CalenderView = () => {
         onClose={() => setOpenFilter(false)}
         practitionersData={resourceMap}
         filterData={filterData}
+        setOpenFilter={setOpenFilter}
+        setFilterApplied={setFilterApplied}
+        filters={filters}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
@@ -512,10 +552,10 @@ const CalenderView = () => {
           onEventDrop={moveEvent}
           onEventResize={resizeEvent}
           views={views}
-          events={pactitionerEvents}
+          events={filterApplied ? filteredData : pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
-          resources={resourceMap}
+          resources={filterApplied ? filteredResources : resourceMap}
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
           endAccessor="end"
