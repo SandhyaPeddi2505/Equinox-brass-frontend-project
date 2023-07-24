@@ -1,5 +1,6 @@
+import { DATE_CONFIG } from "@config/app-config";
 import { renderSlot } from "./appointment";
-import { getMilitaryTime } from "./date";
+import { getMilitaryTime, getYearMonthDateFormat } from "./date";
 
 export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, existingEndTime) {
   return (
@@ -9,6 +10,7 @@ export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, exis
   );
 }
 export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employeeId) {
+  const TIMESLOT_DATE = getYearMonthDateFormat(new Date(), DATE_CONFIG.YEAR_DATE_FORMAT_SLASH);
   const { startTime, endTime } = timeSlot;
   const dividedTimeSlots = [];
   const givenTimeSlots = selectedSlots?.length
@@ -17,8 +19,8 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
       })
     : [];
   // Convert start and end time to Date objects
-  const startDate = new Date(`1970/01/01 ${startTime}`);
-  const endDate = new Date(`1970/01/01 ${endTime}`);
+  const startDate = new Date(`${TIMESLOT_DATE} ${startTime}`);
+  const endDate = new Date(`${TIMESLOT_DATE} ${endTime}`);
 
   // Generate the time slots
   let slotStartTime = new Date(startDate); // Initialize slot start time with the start date
@@ -28,8 +30,8 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
       givenTimeSlots?.length &&
       givenTimeSlots.some((existingSlot) => {
         const [existingStartTime, existingEndTime] = existingSlot.split(" - ");
-        const existingStartTimeObj = new Date(`1970/01/01 ${existingStartTime}`);
-        const existingEndTimeObj = new Date(`1970/01/01 ${existingEndTime}`);
+        const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
+        const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
         return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
       });
     const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };

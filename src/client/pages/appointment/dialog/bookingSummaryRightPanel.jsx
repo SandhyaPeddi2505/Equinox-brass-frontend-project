@@ -129,7 +129,10 @@ function BookingSummaryRightPanel({
                                       </Typography>
                                       <Box sx={{ display: "flex" }}>
                                         <Typography
-                                          sx={(AppointmentStyles().microdermabrasionRate, { marginRight: "7px" })}
+                                          sx={
+                                            (AppointmentStyles().microdermabrasionRate,
+                                            { fontSize: "12px", marginRight: "7px" })
+                                          }
                                         >
                                           ${getPriceFormat(eachAddOn.rate)}
                                         </Typography>
