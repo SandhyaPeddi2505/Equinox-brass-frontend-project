@@ -165,7 +165,8 @@ module.exports = {
     DATE_YEAR_FORMAT: "yy",
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
-    TIME_FORMAT: "h:mm A"
+    TIME_FORMAT: "h:mm A",
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
