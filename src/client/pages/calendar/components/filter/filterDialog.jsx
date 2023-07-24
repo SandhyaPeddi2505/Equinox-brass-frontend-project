@@ -14,6 +14,7 @@ import ServicesTab from "./tabs/servicesTabs";
 import PractitionerTab from "./tabs/practitionerTab";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { useRef } from "react";
 
 const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -49,8 +50,12 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(getServiceGroups()).then((resp) => {
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);

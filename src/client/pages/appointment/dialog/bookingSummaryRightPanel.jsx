@@ -48,7 +48,8 @@ function BookingSummaryRightPanel({
   setGratuityType,
   recurringDetails,
   servicesWithRecurring,
-  isFormEditMode
+  isFormEditMode,
+  isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -113,17 +114,17 @@ function BookingSummaryRightPanel({
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                             </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: "center" }}>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "center" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 ${getPriceFormat(item.basePrice)}
                               </Typography>
                             </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: "center" }}>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "center" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {`${Number(item.taxdetails?.tax)} %`}
+                                {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
                               </Typography>
                             </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: "right" }}>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 $
                                 {item.taxdetails?.tax
@@ -133,7 +134,7 @@ function BookingSummaryRightPanel({
                             </Grid>
                           </Grid>
                           <Box sx={{ display: "flex", gap: 1 }}>
-                            {!isFormEditMode && (
+                            {!isDisableFormValues && (
                               <Close
                                 sx={AppointmentStyles().rateCloseButton}
                                 onClick={() => handleRemoveService(item)}
@@ -158,7 +159,7 @@ function BookingSummaryRightPanel({
                                       >
                                         ${getPriceFormat(eachAddOn.rate)}
                                       </Typography>
-                                      {!isFormEditMode && (
+                                      {!isDisableFormValues && (
                                         <Close
                                           sx={AppointmentStyles().rateCloseButton}
                                           onClick={() => handleAddOnChange(eachAddOn)}
@@ -176,7 +177,7 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-          {!isFormEditMode && (
+          {!isDisableFormValues && (
             <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
               <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
             </Box>

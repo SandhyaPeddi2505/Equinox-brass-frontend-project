@@ -30,7 +30,8 @@ const BookingSummaryDialog = ({
   handleAppointmentSuccess,
   handleAddOnChange,
   isFormEditMode,
-  services
+  services,
+  isDisableFormValues
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -318,6 +319,7 @@ const BookingSummaryDialog = ({
                     setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
                     isFormEditMode={isFormEditMode}
+                    isDisableFormValues={isDisableFormValues}
                   />
                 </Grid>
                 <Grid item lg={4} md={4}>

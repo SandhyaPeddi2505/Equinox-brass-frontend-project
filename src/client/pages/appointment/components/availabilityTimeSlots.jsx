@@ -309,7 +309,9 @@ function AvailabilityTimeSlots({
             return (
               <>
                 <Typography sx={AppointmentStyles().dateTimeText}>
-                  {locales[language].AVAILABLE_TIME_SLOTS_FOR} - {item}{" "}
+                  {locales[language].AVAILABLE_TIME_SLOTS_FOR}{" "}
+                  {uniqueSlotsData.any ? `${locales[language].YOUR} ${locales[language].SELECTED_PRACTITIONERS} ` : ""}{" "}
+                  - {item}{" "}
                 </Typography>
                 <Grid container spacing={2} mb={2}>
                   {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length

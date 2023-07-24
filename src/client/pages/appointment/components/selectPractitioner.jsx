@@ -30,7 +30,8 @@ const SelectPractitioner = ({
   isFormEditMode,
   practitionerId,
   locationId,
-  setSelectedSlots
+  setSelectedSlots,
+  defaultService
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -120,6 +121,11 @@ const SelectPractitioner = ({
     setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
   };
+  useEffect(() => {
+    if (defaultService) {
+      getGroupData(defaultService.serviceGroupId, defaultService.id);
+    }
+  }, [defaultService]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {

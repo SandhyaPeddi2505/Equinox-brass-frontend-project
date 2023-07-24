@@ -17,6 +17,7 @@ import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-c
 import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { checkPractitionerData } from "../../../utils/appointment";
+import get from "lodash.get";
 
 const UpdateAppointmentDialog = ({
   appointmentDetails,
@@ -37,6 +38,8 @@ const UpdateAppointmentDialog = ({
   const [selectUserApproach, setSelectUserApproach] = useState(null);
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [hookFormName, setHookFormName] = useState("");
+
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState("");
   const [selectedStates, setSelectedStates] = useState({});
@@ -112,6 +115,7 @@ const UpdateAppointmentDialog = ({
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
         const service = appointmentDetails.customer?.serviceDetail;
+        delete service.practitioner;
         if (service) {
           const addons = service?.addOn?.length
             ? service?.addOn.map((item) => {
@@ -218,11 +222,15 @@ const UpdateAppointmentDialog = ({
       }
     }
   }, [practitionerDetails]);
-
+  console.log(serviceSelection);
+  const remainingServiceCount = "+" + (serviceSelectionGrouped?.length - 1);
   const stepDefinations = [
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
+      subCaption: get(selectedCustomer, "name")
+        ? get(selectedCustomer, "name")
+        : hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           isDisableFormValues={true}
@@ -243,12 +251,18 @@ const UpdateAppointmentDialog = ({
           selectedCustomer={selectedCustomer}
           setSelectedCustomer={setSelectedCustomer}
           handleStepOneBackButton={handleStepOneBackButton}
+          setHookFormName={setHookFormName}
         />
       )
     },
     {
       stepCount: 1,
       caption: locales[language].SELECT_LOCATION,
+      subCaption: get(selectedStates, "location")
+        ? get(selectedStates, "location.name")
+          ? get(selectedStates, "location.name")
+          : get(selectedStates, "location.locationName")
+        : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
           isDisableFormValues={true}
@@ -268,6 +282,12 @@ const UpdateAppointmentDialog = ({
     {
       stepCount: 2,
       caption: locales[language].SELECT_SERVICES,
+      subCaption:
+        serviceSelectionGrouped?.length > 0 && get(serviceSelectionGrouped, "[0].serviceGroupName")
+          ? get(serviceSelectionGrouped, "[0].serviceGroupName") +
+            " " +
+            (serviceSelectionGrouped?.length > 1 ? remainingServiceCount : "")
+          : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectServices
           isDisableFormValues={true}
@@ -291,6 +311,7 @@ const UpdateAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
+      subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           isDisableFormValues={true}
@@ -304,6 +325,29 @@ const UpdateAppointmentDialog = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_NEW_PRACTITIONER,
+      subCaption: practitionerDetails?.length
+        ? practitionerDetails?.map((item) => {
+            const namesArray = item?.services
+              .map((it) => {
+                if (it.practitioner && it.practitioner.name) {
+                  return it.practitioner.name.split(" ")[0];
+                }
+              })
+              .filter((name) => name !== null && typeof name !== "undefined");
+            if (namesArray.length === 0) {
+              return "";
+            }
+
+            const response = namesArray?.slice(0, 2).join(", ");
+            const additionalCount = Math.max(namesArray.length - 2, 0);
+
+            if (additionalCount > 0) {
+              return `${response}, + ${additionalCount}`;
+            } else {
+              return response;
+            }
+          })
+        : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectPractitioner
           isDisableFormValues={true}
@@ -325,12 +369,14 @@ const UpdateAppointmentDialog = ({
           practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
+          defaultService={serviceSelection?.length && serviceSelection[0]}
         />
       )
     },
     {
       stepCount: 5,
       caption: locales[language].SELECT_NEW_DATE_TIME,
+      subCaption: locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectDateTime
           allTabsPayload={allTabsPayload}
@@ -436,6 +482,7 @@ const UpdateAppointmentDialog = ({
           handleAddOnChange={handleAddOnChange}
           isFormEditMode={isFormEditMode}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
+          isDisableFormValues={isDisableFormValues}
         />
       ) : (
         <Dialog
@@ -444,9 +491,6 @@ const UpdateAppointmentDialog = ({
           fullWidth
           open={isOpen}
         >
-          <IconButton sx={{ justifyContent: "end" }} size="small" aria-label="close" color="inherit" onClick={onClose}>
-            <CloseIcon fontSize="small" />
-          </IconButton>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}
