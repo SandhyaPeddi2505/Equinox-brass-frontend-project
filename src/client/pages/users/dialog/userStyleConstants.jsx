@@ -33,6 +33,11 @@ const UserStyles = () => {
     marginBottom: "12px",
     marginLeft: "22px"
   };
+  const addNewLocationText = {
+    color: (theme) => theme.palette.header.contrastText,
+    fontWeight: "700",
+    marginBottom: "19px"
+  };
   const locationHeaderAdd = {
     color: (theme) => theme.palette.header.contrastText,
     fontWeight: "700",
@@ -51,10 +56,11 @@ const UserStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     marginRight: "16px",
-    marginBottom: "6px"
+    marginBottom: "6px",
+    lineHeight: 3
   };
   const userHeaderBoxInfo = { fontWeight: "600", fontSize: "16px" };
-  const userHeaderBoxSubInfo = { display: "flex", mt: 1 };
+  const userHeaderBoxSubInfo = { display: "flex", mt: 0 };
   const userHeaderDataLabel = { color: "rgba(35, 36, 41, 1)", paddingLeft: "8px" };
   const locationDetailData = {
     color: "#44455D",
@@ -63,7 +69,7 @@ const UserStyles = () => {
   };
 
   const flexEnd = {
-    justifyContent: "flex-end"
+    justifyContent: "flex-start"
   };
 
   const backGroundColorTheme = {
@@ -351,7 +357,8 @@ const UserStyles = () => {
     activeChip,
     inactiveChip,
     locationListButton,
-    selectionLocationItem
+    selectionLocationItem,
+    addNewLocationText
   };
 };
 

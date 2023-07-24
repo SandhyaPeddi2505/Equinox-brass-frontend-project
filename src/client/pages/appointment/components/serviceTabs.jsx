@@ -20,7 +20,7 @@ function ServiceGroupTabs({
   isExistingUser,
   searchParam,
   setSelectedServiceGroupData,
-  isFormEditMode
+  isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -73,7 +73,7 @@ function ServiceGroupTabs({
         </Tabs>
       </Box>
       {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
-        <>
+        <Box sx={{ height: "208px", overflowY: "scroll" }}>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
@@ -83,9 +83,9 @@ function ServiceGroupTabs({
             setExpanded={setExpanded}
             selectedGroupId={selectedGroupId}
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
-            isFormEditMode={isFormEditMode}
+            isDisableFormValues={isDisableFormValues}
           />
-        </>
+        </Box>
       )}
       {isExistingUser && (
         <Box sx={AppointmentStyles().serviceNoteText}>

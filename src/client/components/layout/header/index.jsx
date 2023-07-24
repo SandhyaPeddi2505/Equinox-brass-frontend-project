@@ -202,12 +202,14 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 }}
               />
               <Select
+                variant="standard"
+                disableUnderline
                 labelId="demo-select-small-label"
                 id="demo-select-small"
                 value={globalLocation}
                 onChange={(e) => handleLocation(e.target.value)}
                 size="small"
-                sx={{ m: 1, minWidth: 200 }}
+                sx={{ m: 1 }}
               >
                 {userLocations &&
                   userLocations?.map((item, key) => {
@@ -307,25 +309,30 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 }}
                 PaperProps={CommonStyleConstants().dropdownBackground}
               >
-                {headerBtnAttr.isLoading ? (
-                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
-                ) : (
-                  headerBtnAttr.options?.map((option) => {
-                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
-                    return (
-                      <MenuItem
-                        key={option.id}
-                        onClick={() => {
-                          headerBtnAttr.menuItemClick(option);
-                        }}
-                        sx={CommonStyleConstants().headerMenuItem}
-                      >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} height={20} />{" "}
-                        {option.label}
-                      </MenuItem>
-                    );
-                  })
-                )}
+                {headerBtnAttr?.options?.length
+                  ? headerBtnAttr.options.map((option) => {
+                      const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                      return (
+                        <MenuItem
+                          disableRipple
+                          key={option.id}
+                          onClick={() => {
+                            headerBtnAttr.menuItemClick(option);
+                          }}
+                          sx={CommonStyleConstants().headerMenuItem}
+                        >
+                          <img
+                            src={IconURL}
+                            alt="servicegroup"
+                            style={{ marginRight: "10px" }}
+                            width={20}
+                            height={20}
+                          />{" "}
+                          {option.label}
+                        </MenuItem>
+                      );
+                    })
+                  : ""}
               </Menu>
             )}
           </Box>

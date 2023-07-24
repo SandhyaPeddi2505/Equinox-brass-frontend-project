@@ -201,6 +201,20 @@ const ServiceStyles = () => {
   const StyleTypographyDoller = { color: "#737485", height: "15px" };
   const centerAlign = { textAlign: "center" };
   const tableHead = { fontWeight: "700", fontSize: "14px", color: (theme) => theme.palette.header.titleColor };
+  const groupServiceName = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.info.darkBlue,
+    opacity: "80"
+  };
+
+  const groupServiceDesc = {
+    fontSize: "13px",
+    fontWeight: "400",
+    color: (theme) => theme.palette.info.greyText,
+    opacity: "40"
+  };
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "1px" };
 
   return {
     servicePaper,
@@ -239,7 +253,10 @@ const ServiceStyles = () => {
     StyleTypographyDoller,
     tabStyle,
     centerAlign,
-    tableHead
+    tableHead,
+    groupServiceName,
+    groupServiceDesc,
+    groupServiceChip
   };
 };
 

@@ -56,3 +56,32 @@ export function getTimeFromDate(dateString) {
   const time = date.format("HH:mm");
   return time;
 }
+export const getTimeStampFormat = (date) => {
+  const givenDate = new Date(date);
+
+  return givenDate.toISOString().slice(0, 19).replace("T", " ") + ".000";
+};
+
+export function convertTimeToUTC(inputTime) {
+  const [hours, minutes] = inputTime.split(":");
+  // Create a Date object with the time components
+  const dateObject = new Date(2000, 0, 1, parseInt(hours), parseInt(minutes));
+  // Format the time in a readable format (you can customize the output format as needed)
+  const formattedUTCTime = dateObject.toISOString().split("T")[1].slice(0, 8) + "Z";
+  return formattedUTCTime;
+}
+
+export function convertDateToUTC(inputDate) {
+  const dateObject = new Date(inputDate);
+  const utcTimestamp = Date.UTC(
+    dateObject.getUTCFullYear(),
+    dateObject.getUTCMonth(),
+    dateObject.getUTCDate(),
+    dateObject.getUTCHours(),
+    dateObject.getUTCMinutes(),
+    dateObject.getUTCSeconds()
+  );
+  const utcDateObject = new Date(utcTimestamp);
+  const formattedUTCDate = utcDateObject.toUTCString();
+  return formattedUTCDate;
+}

@@ -1,50 +1,23 @@
-import React, { useEffect, useState } from "react";
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  FormLabel,
-  InputAdornment,
-  Radio,
-  RadioGroup,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-  Grid
-} from "@mui/material";
+import React, { useEffect, useState, useRef } from "react";
+import { Box, Typography, Grid, IconButton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import Icons from "@assets/images/icons";
-import SearchIcon from "@mui/icons-material/Search";
-import SkinCareIcon from "@assets/images/svg/skinCareIcon.svg";
 import { locales } from "@translations";
-import { tabsClasses } from "@mui/material/Tabs";
 import { useDispatch, useSelector } from "react-redux";
 import PractitionerGroupTabs from "./practitionerTabs";
-import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
 
 const SelectPractitioner = ({
-  defaultServiceGroup,
   selectedGroupId,
   setSelectedGroupId,
-  serviceSelection,
-  setServiceSelection,
+  handleClose,
   serviceSelectionGrouped,
   setServiceSelectionGrouped,
-  getValues,
   control,
-  errors,
-  register,
-  watch,
   setSelectedGender,
   selectedGender,
   practitionerDetails,
@@ -55,7 +28,9 @@ const SelectPractitioner = ({
   setSelectedPractitionerId,
   currentStep,
   isFormEditMode,
-  practitionerId
+  practitionerId,
+  locationId,
+  setSelectedSlots
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -70,10 +45,15 @@ const SelectPractitioner = ({
   const [selectedCriteria, setSelectedCriteria] = useState({});
   const [practitionerValues, setPractitionerValues] = useState({ male: [], female: [], nonBinary: [] });
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (serviceId) {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
+    if (serviceId && locationId) {
       setIsLoading(true);
-      dispatch(getPractitionerByServiceId(serviceId))
+      dispatch(getPractitionerByServiceId({ locationId, serviceId }))
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
@@ -92,7 +72,7 @@ const SelectPractitioner = ({
           );
         });
     }
-  }, [serviceId]);
+  }, [serviceId, locationId]);
 
   useEffect(() => {
     if (practitionerData?.length !== 0) {
@@ -103,9 +83,9 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (practitioner.length) {
-      const male = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
-      const female = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
-      const nonBinary = practitioner && practitioner?.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
+      const male = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.MALE);
+      const female = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.FEMALE);
+      const nonBinary = practitioner.filter((item) => item?.gender === PRACTITIONER_TYPES.NA);
       female.length > 0 && female.unshift(anyFemalePractitioner);
       male.length > 0 && male.unshift(anyMalePractitioner);
       nonBinary.length > 0 && nonBinary.unshift(anyNonBinaryPractitioner);
@@ -178,20 +158,32 @@ const SelectPractitioner = ({
   };
 
   return (
-    <Box sx={AppointmentStyles().selectPractitionerWrapper}>
-      <Typography sx={AppointmentStyles().dialogTitle}>
-        {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
-      </Typography>
-      <Typography sx={AppointmentStyles().dialogTitleDesc}>
-        {locales[language].PLEASE.concat(
-          " ",
-          locales[language].SELECT,
-          " ",
-          locales[language].PRACTITIONER,
-          " ",
-          locales[language].TO_CONTINUE
-        )}
-      </Typography>
+    <Box sx={AppointmentStyles().newAppointmentBox}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+        <Box>
+          <Typography sx={AppointmentStyles().dialogTitle}>
+            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
+          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitleDesc}>
+            {locales[language].PLEASE.concat(
+              " ",
+              locales[language].SELECT,
+              " ",
+              locales[language].PRACTITIONER,
+              " ",
+              locales[language].TO_CONTINUE
+            )}
+          </Typography>
+        </Box>
+        <IconButton
+          aria-label="close"
+          color="inherit"
+          onClick={handleClose}
+          sx={AppointmentStyles().appointmentIconButton}
+        >
+          <CloseIcon sx={AppointmentStyles().appointmentClose} />
+        </IconButton>
+      </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         label={locales[language].SEARCH}
@@ -224,6 +216,7 @@ const SelectPractitioner = ({
               practitionerValues={practitionerValues}
               isFormEditMode={isFormEditMode}
               practitionerId={practitionerId}
+              setSelectedSlots={setSelectedSlots}
             />
           </Grid>
         </>

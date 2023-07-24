@@ -9,8 +9,8 @@ const initialState = {
   success: "",
   data: [],
   recurringData: [],
-  recurringError: "",
-  recurringCheckState: { state: "", data: {} },
+  recurringError: {},
+  recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] }
 };
@@ -41,10 +41,11 @@ export const appointmentSlice = createSlice({
     resetMultiRecurringPayload: (state) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
-    popMultiRecurringPayload: (state) => {
-      if (state.multiRecurringPayload.data.length > 0) {
-        state.multiRecurringPayload.data.pop();
-      }
+    popMultiRecurringPayload: (state, action) => {
+      const serviceIdToRemove = action.payload;
+      state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
     }
   },
   extraReducers: (builder) => {
@@ -79,10 +80,8 @@ export const appointmentSlice = createSlice({
       state.recurringError = "";
     });
     builder.addCase(fetcCheckAvailiblityServices.rejected, (state, action) => {
-      state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
-      state.data = [];
+      state.loading = false; 
+      state.recurringError = action.payload; // action.error.message;
     });
     builder.addCase(createAppointment.pending, (state) => {
       state.loading = true;
@@ -98,7 +97,7 @@ export const appointmentSlice = createSlice({
     });
     builder.addCase(createAppointment.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.success = { IsSuccess: true };
       state.error = ""; // action.error.message;
       state.data = [];
     });
@@ -130,8 +129,8 @@ export const getPractitionersAvailabilities = createAsyncThunk("practitionerTime
 export const createAppointment = createAsyncThunk("createAppointment", (data) => {
   return apiCall({ url: APPOINTMENTS.createAppointment(), method: "POST", data }).then((response) => response);
 });
-export const updateAppointment = createAsyncThunk("createAppointment", (data) => {
-  return apiCall({ url: APPOINTMENTS.createAppointment(), method: "PUT", data }).then((response) => response);
+export const updateAppointment = createAsyncThunk("updateAppointment", (data) => {
+  return apiCall({ url: APPOINTMENTS.updateAppointment(), method: "PUT", data }).then((response) => response);
 });
 export const fetchAddonsByServices = createAsyncThunk("fetchAddonsByServices", (data) => {
   return apiCall({ url: APPOINTMENTS.fetchAddonsByServices(data), method: "POST", data }).then((response) => response);

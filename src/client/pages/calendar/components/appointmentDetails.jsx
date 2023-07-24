@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
+import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE, PERMISSIONS } from "@config/app-config";
 import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
@@ -20,13 +20,17 @@ import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
 import { getCapitalizedText } from "@utils/appointment";
-import { getEventDetails } from "@redux/slices/universalCalendar.slice";
+import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateCheckIn } from "@redux/slices/universalCalendar.slice";
-import UpdateAppointmentDialog from "../../appointment/dialog/updateAppointmentDialog";
+import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import { emitter } from "@utils/emitter";
+import stepperStyle from "@components/CommonStyleConstants";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
 
-const AppointmentDetails = (props) => {
+const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
@@ -44,39 +48,66 @@ const AppointmentDetails = (props) => {
   const [appointmentDetails, setAppointmentDetails] = useState(null);
   const navigate = useNavigate();
 
+  let userLocations = [];
+
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+    userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+  const hasAccess = (accessId) => {
+    if (userLocations.length === 0) {
+      return false;
+    }
+    return userLocations.some((item) =>
+      item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
+    );
+  };
+
+  const fetchEventDetails = () => {
+    setLoading(true);
+    const params = {
+      appointmentId: selectedEvent?.id,
+      clientId: selectedEvent?.customerId
+    };
+    dispatch(getEventDetails(params))
+      .unwrap()
+      .then((resp) => {
+        if (resp) {
+          setAppointmentDetails(resp);
+          setCusomerData(resp.customer);
+          setIsCheckIn(resp.customer?.isCheckedIn);
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        setLoading(false);
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
+  };
+
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
     if (isSkipFirstRun.current) {
       isSkipFirstRun.current = false;
       return;
     }
-    setLoading(true);
-    return () => {
-      const params = {
-        appointmentId: selectedEvent?.id,
-        clientId: selectedEvent?.customerId
-      };
-      dispatch(getEventDetails(params))
-        .unwrap()
-        .then((resp) => {
-          if (resp) {
-            setAppointmentDetails(resp);
-            setCusomerData(resp.customer);
-            setIsCheckIn(resp.customer?.isCheckedIn);
-            setLoading(false);
-          }
-        })
-        .catch((err) => {
-          setLoading(false);
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
+    fetchEventDetails();
+  }, []);
+
+  const isSkipSecondRun = useRef(true);
+  useEffect(() => {
+    if (isSkipSecondRun.current) {
+      isSkipSecondRun.current = false;
+      return;
+    }
+    if (isCheckIn) {
+      fetchEventDetails();
+    }
   }, [isCheckIn]);
 
   const handleChange = (event, newValue) => {
@@ -85,10 +116,10 @@ const AppointmentDetails = (props) => {
 
   const renderMemberStatus = (status) => {
     if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChipMini}></Chip>;
     if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChip}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChip}></Chip>;
+      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChipMini}></Chip>;
+    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChipMini}></Chip>;
   };
   const handleCheckIn = () => {
     const body = {
@@ -103,7 +134,9 @@ const AppointmentDetails = (props) => {
     dispatch(updateCheckIn(body))
       .unwrap()
       .then((resp) => {
-        setIsCheckIn(true);
+        if (resp) {
+          setIsCheckIn(true);
+        }
       })
       .catch((err) => {
         dispatch(
@@ -119,14 +152,24 @@ const AppointmentDetails = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-
   const handleBackButton = () => {
     navigate("/appointment");
   };
+
+  // RESETTING UP HEADER BUTTON
+  useEffect(() => {
+    emitter.setHeaderButtonAttr({});
+  }, []);
+
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+          isRescheduling={true}
+        />
       )}
       {isOpenAppointmentDialog && (
         <UpdateAppointmentDialog
@@ -182,12 +225,12 @@ const AppointmentDetails = (props) => {
                 </Box>
                 {!isCheckIn ? (
                   <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-                    <img src={CheckInIcon} style={CalendarStyles().checkInIcon} />
+                    <img height={16} src={CheckInIcon} style={CalendarStyles().checkInIcon} />
                     {locales[language].CHECK_IN}
                   </Typography>
                 ) : (
                   <Typography sx={CalendarStyles().checkedInText}>
-                    <img src={CheckedInIcon} />
+                    <img height={16} src={CheckedInIcon} />
                     {locales[language].CHECKED_IN}
                   </Typography>
                 )}
@@ -201,9 +244,7 @@ const AppointmentDetails = (props) => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  <Typography sx={CalendarStyles().notesListTitle}>
-                    {customerData?.serviceDetails?.serviceName}
-                  </Typography>
+                  <Typography sx={CalendarStyles().notesListTitle}>{customerData?.serviceDetail?.name}</Typography>
                   <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
                 </TabPanel>
                 <TabPanel value="2">
@@ -211,7 +252,7 @@ const AppointmentDetails = (props) => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.notes} />
+                  <Notes notes={customerData?.clientNotes} />
                 </TabPanel>
               </TabContext>
             </Box>
@@ -226,15 +267,28 @@ const AppointmentDetails = (props) => {
             selectedEvent={selectedEvent}
           />
         </Grid>
-        <Grid item lg={12} md={12}>
-          <Button type="submit" onClick={() => setAppointmentCancel(true)} sx={DialogStyles().appointmentCancelBtn}>
+      </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "end"
+        }}
+      >
+        {hasAccess(PERMISSIONS.CancelBooking) && (
+          <Button
+            type="submit"
+            onClick={() => setAppointmentCancel(true)}
+            sx={DialogStyles().appointmentCancelBtnBorder}
+          >
             {locales[language].CANCEL_APPOINTMENT}
           </Button>
+        )}
+        {hasAccess(PERMISSIONS.RescheduleBooking) && (
           <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
             {locales[language].RESCHEDULE}
           </Button>
-        </Grid>
-      </Grid>
+        )}
+      </Box>
     </>
   ) : (
     <Backdrop open={isLoading} />

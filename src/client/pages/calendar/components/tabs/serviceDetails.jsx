@@ -19,8 +19,8 @@ export default function ServiceDetails({ service, selectedEvent }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].ADD_ONS}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+              {service?.addOn?.length && service?.addOn?.map((addOn) => addOn?.name)?.join(", ")}
             </Typography>
           </Box>
         </Grid>
@@ -30,7 +30,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].TOTAL_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.totalDuration ? service?.totalDuration : 0}m`}
+              {`${service?.totalDuration ? service?.totalDuration : 0} ${TIME_FORMAT.MIN}`}
             </Typography>
           </Box>
         </Grid>
@@ -39,8 +39,8 @@ export default function ServiceDetails({ service, selectedEvent }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].ADD_ONS} {locales[language].ADD_ON_DURATION}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.addOn ? getSumOfDuration(service?.addOn) : "0m"}`}
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
+              {service?.addOn?.length && service?.addOn ? getSumOfDuration(service?.addOn) : "0"} {TIME_FORMAT.MIN}
             </Typography>
           </Box>
         </Grid>
@@ -49,7 +49,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].PRACTITIONER}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
               {service?.practitioner?.name}
             </Typography>
           </Box>
@@ -59,7 +59,7 @@ export default function ServiceDetails({ service, selectedEvent }) {
             <Typography variant="subtitle2" sx={CalendarStyles().profileDataLabel}>
               {locales[language].SERVICE_LOCATION}
             </Typography>
-            <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
+            <Typography variant="subtitle2" sx={{ ...CalendarStyles().profileData, ...CalendarStyles().textCaptilize }}>
               {service?.serviceLocation}
             </Typography>
           </Box>
@@ -73,11 +73,14 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
+              {service?.dateAndTime &&
+                moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
-              {moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+              {selectedEvent?.timeSlot?.startTime &&
+                moment(selectedEvent?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}
+              {"-"}
+              {selectedEvent?.timeSlot?.endTime && moment(selectedEvent?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
             </Typography>
           </Box>
         </Grid>

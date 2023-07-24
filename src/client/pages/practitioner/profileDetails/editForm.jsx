@@ -1,6 +1,6 @@
 import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, genders, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, GENDERS, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -19,7 +19,7 @@ const details = (props) => {
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const { getData } = props;
-  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
+  const { technicianDetails } = props;
   const formValues = {
     firstName: technicianDetails?.firstName || "",
     lastName: technicianDetails?.lastName || "",
@@ -27,11 +27,12 @@ const details = (props) => {
     email: technicianDetails?.email || "",
     alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
-    gender: technicianDetails?.gender || "",
+    gender: "",
     joiningDate: technicianDetails?.joiningDate || "",
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
   };
+
   const {
     handleSubmit,
     control,
@@ -74,7 +75,29 @@ const details = (props) => {
       createdOn: technicianDetails?.createdOn,
       modifiedOn: technicianDetails?.modifiedOn,
       createdBy: technicianDetails?.createdBy,
-      modifiedBy: getCachedUser().username
+      modifiedBy: getCachedUser().username,
+      locationId: technicianDetails?.locationId,
+      locations: technicianDetails?.locations?.map((item) => item.id),
+      addressList: technicianDetails?.addressList?.map((item) => {
+        return {
+          addressId: item.addressId,
+          addressLine1: item.addressLine1,
+          addressLine2: item.addressLine2,
+          addressType: item.addressType,
+          asyncRequest: item.asyncRequest,
+          city: item.city,
+          country: item.country,
+          createdBy: item.createdBy,
+          createdOn: item.createdOn,
+          employeeId: item.employeeId,
+          ignoreWarnings: item.ignoreWarnings,
+          modifiedBy: item.modifiedBy,
+          modifiedOn: item.modifiedOn,
+          state: item.state,
+          validationOnly: item.validationOnly,
+          zip: item.zip
+        };
+      })
     };
 
     dispatch(updateTechnicianDetailsData(payload))
@@ -91,6 +114,7 @@ const details = (props) => {
         );
       })
       .catch((err) => {
+        props.handleEdit();
         dispatch(
           showSnackBar({
             open: true,
@@ -102,6 +126,7 @@ const details = (props) => {
   };
   const onError = (data) => {};
   const rowData = {};
+
   return (
     <Container>
       <Grid container spacing={3}>
@@ -202,10 +227,6 @@ const details = (props) => {
               <Controller
                 name="alternatePhoneNo"
                 control={control}
-                rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -216,8 +237,6 @@ const details = (props) => {
                     margin="dense"
                     size="medium"
                     width="100%"
-                    error={!!errors.alternatePhoneNo}
-                    helperText={errors.alternatePhoneNo ? errors.alternatePhoneNo.message : null}
                     inputProps={{
                       style: {
                         height: "12px"
@@ -247,19 +266,18 @@ const details = (props) => {
                     width="100%"
                     error={!!errors.gender}
                     label={locales[language].GENDER}
-                    value={String(field?.value?.toLowerCase())}
+                    value={String(field?.value)}
                     helperText={errors.gender ? errors.gender.message : null}
                     SelectProps={styleData.dropdownBackground}
                   >
-                    {genders &&
-                      genders.map((option) => (
+                    {GENDERS &&
+                      GENDERS.map((option) => (
                         <MenuItem
-                          key={option.key}
-                          value={option.value}
-                          sx={{ minWidth: "100%" }}
-                          sx={CommonStyleConstants().selectListItem}
+                          key={option.id}
+                          value={option.id}
+                          sx={(CommonStyleConstants().selectListItem, { minWidth: "100%" })}
                         >
-                          {option.label}
+                          {option.name}
                         </MenuItem>
                       ))}
                   </TextField>
@@ -299,10 +317,6 @@ const details = (props) => {
               <Controller
                 name="alternateEmail"
                 control={control}
-                rules={{
-                  required: errorMessage.Required,
-                  pattern: { value: REGEX.EMAIL, message: errorMessage.validEmail }
-                }}
                 defaultValue=""
                 render={({ field }) => (
                   <TextField
@@ -313,8 +327,6 @@ const details = (props) => {
                     margin="dense"
                     size="medium"
                     width="100%"
-                    error={!!errors.alternateEmail}
-                    helperText={errors.alternateEmail ? errors.alternateEmail.message : null}
                     inputProps={{
                       style: {
                         height: "12px"

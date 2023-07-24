@@ -250,20 +250,7 @@ const ServiceStyles = () => {
     overflowY: "auto",
     backgroundColor: (theme) => theme.palette.primary.contrastText
   };
-  const groupServiceName = {
-    fontWeight: "600",
-    fontSize: "14px",
-    color: (theme) => theme.palette.info.darkBlue,
-    opacity: "80"
-  };
 
-  const groupServiceDesc = {
-    fontSize: "13px",
-    fontWeight: "400",
-    color: (theme) => theme.palette.info.greyText,
-    opacity: "40"
-  };
-  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "1px" };
   return {
     servicePaper,
     stepperTitle,
@@ -292,10 +279,7 @@ const ServiceStyles = () => {
     serviceSummaryLabelInfo,
     errorMessage,
     checkBoxStyle,
-    serviceListPaper,
-    groupServiceName,
-    groupServiceDesc,
-    groupServiceChip
+    serviceListPaper
   };
 };
 

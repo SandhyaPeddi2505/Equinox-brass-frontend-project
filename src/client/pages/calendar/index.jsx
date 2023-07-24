@@ -1,5 +1,5 @@
 import "./react-big-calendar.css";
-import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
+import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -27,7 +27,7 @@ import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { isEmpty } from "lodash";
+import { useLocation } from "react-router-dom";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -39,11 +39,15 @@ const localizer = momentLocalizer(moment);
 const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  const location = useLocation();
+  const selectedDate = location?.state?.selectedDate;
+
   const [pactitionerEvents, setPractitionerEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
   const [isPopOver, setIsPopOver] = useState(null);
-  const [defaultDate, setDefaultDate] = useState(new Date());
+  const [defaultDate, setDefaultDate] = useState(selectedDate || new Date());
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [showAddEvent, setShowAddEvent] = useState(false);
@@ -53,7 +57,7 @@ const CalenderView = () => {
   const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
-  useEffect(() => {
+  const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
@@ -88,8 +92,22 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
+  };
+  const isSkip = useRef(true);
+  useEffect(() => {
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    if (defaultDate || isReschuduled) {
+      fetchEventsList();
+    }
   }, [defaultDate, isReschuduled]);
 
+  const isAppointmentUpdated = () => {
+    setIsReschuduled(true);
+    handleClose();
+  };
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
@@ -175,7 +193,7 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -222,7 +240,8 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+              lineHeight: 0
             }
           }}
         >
@@ -321,9 +340,12 @@ const CalenderView = () => {
   };
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
-  const handleClose = () => {
+  const handleClose = (isCheckInUpdated) => {
+    if (isCheckInUpdated) {
+      fetchEventsList();
+    }
     setIsPopOver(null);
-    setIsReschuduled(!isReschuduled);
+    setSelectedEvent(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -359,14 +381,12 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      {openFilter && (
-        <FilterDialogTabs
-          open={openFilter}
-          onClose={() => setOpenFilter(false)}
-          practitionersData={resourceMap}
-          filterData={filterData}
-        />
-      )}
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -407,7 +427,9 @@ const CalenderView = () => {
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            "&.MuiPaper-root": {
+              backgroundColor: "#fafafa"
+            }
           }}
         >
           <DateCalendar
@@ -511,6 +533,13 @@ const CalenderView = () => {
           eventPropGetter={eventStyleGetter}
         />
         <Popover
+          PaperProps={{
+            style: {
+              backgroundColor: "transparent",
+              boxShadow: "none",
+              borderRadius: 0
+            }
+          }}
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
@@ -523,10 +552,14 @@ const CalenderView = () => {
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
         >
-          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentUpdated={isAppointmentUpdated}
+          />
         </Popover>
         {/* For Showing ADD Event and Other */}
         <Popover

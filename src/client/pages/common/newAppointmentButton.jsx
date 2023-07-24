@@ -5,6 +5,7 @@ import { getAllServiceGroups } from "@redux/slices/serviceGroup";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { locales } from "@translations";
 import { emitter } from "@utils/emitter";
+import Backdrop from "@components/loader";
 const NewAppointmentDialog = lazy(() => import("../appointment/dialog/newAppointmentDialog"));
 
 function NewAppointmentButton({
@@ -98,10 +99,16 @@ function NewAppointmentButton({
     setIsOpenSuccessPopup(true);
     setAppointmentOpen(false);
   };
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <>
       {isOpenSuccessPopup && (
-        <SuccessPopUp open={isOpenSuccessPopup} onClose={() => setIsOpenSuccessPopup(false)} data={successData} />
+        <SuccessPopUp
+          open={isOpenSuccessPopup}
+          onClose={() => setIsOpenSuccessPopup(false)}
+          successData={successData}
+        />
       )}
       {isAppointmentOpen && (
         <NewAppointmentDialog

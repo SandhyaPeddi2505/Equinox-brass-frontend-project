@@ -730,7 +730,9 @@ const ClientStyles = () => {
     MenuProps: {
       PaperProps: {
         style: {
-          background: "#fff"
+          background: "#fff",
+          paddingTop: "12px",
+          maxHeight: "40vh"
         }
       }
     }

@@ -375,7 +375,7 @@ export const SERVICEDETAILS = {
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employees`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practitioners`;
   },
   getTechniciansDetails: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
@@ -383,14 +383,14 @@ export const TECHNICIANS = {
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
-  updateTechnicianData: (id) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
+  updateTechnicianData: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee`;
   },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;
   },
-  getPractitionerByServiceId: (serviceId) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practioner/${serviceId}`;
+  getPractitionerByServiceId: (data) => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practioner/${data.locationId}/${data.serviceId}`;
   },
   getServicesByLocation: (locatinId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locatinId}`;
@@ -464,7 +464,7 @@ export const APPOINTMENTS = {
     return `${API_BASE_ENDPOINT}event-service/event-type/Add-on`;
   },
   fetchCheckAvailiblityServices: () => {
-    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`; 
+    return `${API_BASE_ENDPOINT}event-manager-service/events/checkAvailability`;
   },
   fetchServicesByLocation: (locationId) => {
     return `${API_BASE_ENDPOINT}event-service/event-type/servicesByLocation/${locationId}`;

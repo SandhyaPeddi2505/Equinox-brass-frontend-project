@@ -2,7 +2,7 @@ import { Grid, TextField } from "@mui/material";
 import React, { useState } from "react";
 
 import ClientStyles from "../../ClientStyleConstants";
-import CommonStyleConstants from "../../../../components/CommonStyleConstants";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 import { Controller } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import { errorMessage } from "@config/app-config";
@@ -89,7 +89,7 @@ function countryAndState(props) {
               value={value}
               error={!!errors.country}
               label={locales[language].COUNTRY}
-              SelectProps={ClientStyles().selectList}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countries &&
                 Object.values(countries).map((option) => (
@@ -116,7 +116,7 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].STATE}
-              SelectProps={ClientStyles().selectList}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {countryData &&
                 countryData?.states &&
@@ -143,7 +143,7 @@ function countryAndState(props) {
               }}
               value={value}
               label={locales[language].CITY}
-              SelectProps={ClientStyles().selectList}
+              SelectProps={ClientStyles().dropdownBackground}
             >
               {stateData &&
                 stateData.cities &&
