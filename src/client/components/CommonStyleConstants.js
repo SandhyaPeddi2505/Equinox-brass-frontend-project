@@ -60,6 +60,11 @@ const CommonStyleConstants = () => {
     textTransform: "capitalize",
     ml: 1
   };
+  const EditDeleteHover = {
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
+  };
   const proceedButtonsAppointment = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
@@ -357,6 +362,7 @@ const CommonStyleConstants = () => {
     proceedButtonsAppointment,
     assignedText,
     confirmNoButton,
+    EditDeleteHover,
     confirmYesButton,
     headerButton,
     headerButtonLoading,
