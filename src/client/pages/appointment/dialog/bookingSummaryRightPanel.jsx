@@ -70,8 +70,11 @@ function BookingSummaryRightPanel({
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Grid container spacing={1}>
-          <Grid item lg={10}>
+          <Grid item lg={9}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={1}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
           <Grid item lg={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
@@ -107,6 +110,14 @@ function BookingSummaryRightPanel({
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                               <Box sx={{ display: "flex", gap: 1 }}>
+                                <Typography
+                                  sx={
+                                    (AppointmentStyles().microdermabrasionRate,
+                                    { fontSize: "12px", marginRight: "17px" })
+                                  }
+                                >
+                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$10"}
+                                </Typography>
                                 <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                   ${getPriceFormat(item.basePrice)}
                                 </Typography>
@@ -128,6 +139,14 @@ function BookingSummaryRightPanel({
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
                                       <Box sx={{ display: "flex" }}>
+                                        <Typography
+                                          sx={
+                                            (AppointmentStyles().microdermabrasionRate,
+                                            { fontSize: "12px", marginRight: "16px" })
+                                          }
+                                        >
+                                          $0
+                                        </Typography>
                                         <Typography
                                           sx={
                                             (AppointmentStyles().microdermabrasionRate,
