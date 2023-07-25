@@ -1,5 +1,5 @@
 // import packages
-import React, { useState, useEffect, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useSyncExternalStore, useMemo } from "react";
 import { rootPath } from "@routes/routePaths";
 import {
   AppBar,
@@ -15,8 +15,8 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import { darkModeAction, languageAction } from "@redux/slices/global";
-
+import { darkModeAction, languageAction, showSnackBar } from "@redux/slices/global";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
@@ -28,7 +28,7 @@ import { emitter } from "@utils/emitter";
 import { getGroupIconURL } from "@utils/appointment";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
 import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
-import { triggerLogout } from "@config/msal-auth";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { useDispatch } from "react-redux";
 import { useTheme } from "@mui/material/styles";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
@@ -44,8 +44,43 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [time, setTime] = useState(false);
   const [globalLocation, setGlobalLocation] = useState();
   const [userLocationRoles, setUserLocationRoles] = useState([]);
+  const [username, setUsername] = useState("");
+  let selectedSpaLocaion;
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase()
+    setUsername(username);
+    return username;
+  };
+  useEffect(() => {
+    getUserName().then((res) => {
+      dispatch(getUserRoles(res))
+        .unwrap()
+        .then((resp) => {
+          setUserLocationRoles(resp?.locationRoles);
+          localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+          setSPALocation(resp?.locationRoles);
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    });
+
+  }, []);
+
   let userLocations = [];
-  let selectedSpaLocaion = {};
+  const setSPALocation = async (locations) => {
+    selectedSpaLocaion = await locations?.filter((data) => {
+      return data.isDefault;
+    });
+
+    localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+  };
 
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
@@ -53,10 +88,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
 
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
-  } else {
-    selectedSpaLocaion = userLocations.filter((data) => {
-      return data.isDefault;
-    });
   }
 
   const handleOpenUserMenu = (event) => {
@@ -160,7 +191,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
             <br></br>
-
             <Box sx={{ mt: 1 }}>
               <img
                 src={LocationPin}
@@ -210,27 +240,29 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Select
-                variant="standard"
-                disableUnderline
-                labelId="demo-select-small-label"
-                id="demo-select-small"
-                value={selectedSpaLocaion.locationId}
-                onChange={(e) => handleLocation(e.target.value)}
-                size="small"
-                // sx={{ m: 1, minWidth: 200 }}
-                defaultValue={selectedSpaLocaion.locationId || 0}
-                sx={{ m: 1 }}
-              >
-                {userLocations &&
-                  userLocations?.map((item, key) => {
-                    return (
-                      <MenuItem key={key} value={item.locationId}>
-                        {item.locationName}
-                      </MenuItem>
-                    );
-                  })}
-              </Select>
+              {selectedSpaLocaion && (
+                <Select
+                  variant="standard"
+                  disableUnderline
+                  labelId="demo-select-small-label"
+                  id="demo-select-small"
+                  value={selectedSpaLocaion.locationId}
+                  onChange={(e) => handleLocation(e.target.value)}
+                  size="small"
+                  // sx={{ m: 1, minWidth: 200 }}
+                  defaultValue={selectedSpaLocaion.locationId || 0}
+                  sx={{ m: 1 }}
+                >
+                  {userLocations &&
+                    userLocations?.map((item, key) => {
+                      return (
+                        <MenuItem key={key} value={item.locationId}>
+                          {item.locationName}
+                        </MenuItem>
+                      );
+                    })}
+                </Select>
+                )}
             </Box>
           </Typography>
         </Box>
