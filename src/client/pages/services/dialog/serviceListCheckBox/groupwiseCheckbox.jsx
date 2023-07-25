@@ -248,7 +248,7 @@ const GroupwiseCheckbox = ({
 
   return (
     <>
-      <Box>
+      <Box sx={{ marginTop: "24px" }}>
         <Grid container direction="row" justifyContent="space-between" alignItems="left">
           <TextField
             size="small"
