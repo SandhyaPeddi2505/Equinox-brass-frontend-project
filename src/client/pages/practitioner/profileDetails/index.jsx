@@ -159,7 +159,7 @@ const PractitionerEdit = () => {
             </Typography>
             <Button
               sx={{
-                textTransform: "capitalize",
+                textTransform: "capitalize !important",
                 padding: "8px 28px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,

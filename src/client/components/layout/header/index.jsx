@@ -352,26 +352,30 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 }}
                 PaperProps={CommonStyleConstants().dropdownBackground}
               >
-                {headerBtnAttr.isLoading ? (
-                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
-                ) : (
-                  headerBtnAttr.options?.map((option) => {
-                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
-                    return (
-                      <MenuItem
-                        disableRipple
-                        key={option.id}
-                        onClick={() => {
-                          headerBtnAttr.menuItemClick(option);
-                        }}
-                        sx={CommonStyleConstants().headerMenuItem}
-                      >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} height={20} />{" "}
-                        {option.label}
-                      </MenuItem>
-                    );
-                  })
-                )}
+                {headerBtnAttr?.options?.length
+                  ? headerBtnAttr.options.map((option) => {
+                      const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                      return (
+                        <MenuItem
+                          disableRipple
+                          key={option.id}
+                          onClick={() => {
+                            headerBtnAttr.menuItemClick(option);
+                          }}
+                          sx={CommonStyleConstants().headerMenuItem}
+                        >
+                          <img
+                            src={IconURL}
+                            alt="servicegroup"
+                            style={{ marginRight: "10px" }}
+                            width={20}
+                            height={20}
+                          />{" "}
+                          {option.label}
+                        </MenuItem>
+                      );
+                    })
+                  : ""}
               </Menu>
             )}
           </Box>

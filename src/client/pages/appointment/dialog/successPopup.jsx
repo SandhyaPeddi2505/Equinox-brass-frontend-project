@@ -24,6 +24,15 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
       }
     }
   };
+  const joinEventTypesWithAddons = (services) => {
+    let serviceName = services.eventTypeName;
+    if (services?.addOns?.length) {
+      services?.addOns.forEach((eachAddon) => {
+        serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
+      });
+    }
+    return serviceName;
+  };
   return (
     <>
       <Dialog
@@ -70,7 +79,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                                 {moment(eachResponse.endTime).format(TIME_FORMAT.TIME)}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                                {eachResponse.eventTypeName}{" "}
+                                {joinEventTypesWithAddons(eachResponse)}{" "}
                                 {eachResponse.recurringDates ? `(${locales[language].RECURRING_EVENT})` : ""}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>

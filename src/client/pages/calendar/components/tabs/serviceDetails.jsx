@@ -73,8 +73,8 @@ export default function ServiceDetails({ service, selectedEvent }) {
             </Box>
 
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {service?.dateAndTime &&
-                moment(service?.dateAndTime).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT} `)}
+              {selectedEvent?.date &&
+                moment(selectedEvent?.date).format(`${DATE_CONFIG.DATE_DAY_FORMAT} ${DATE_CONFIG.DATE_FORMAT}`)}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
               {selectedEvent?.timeSlot?.startTime &&
