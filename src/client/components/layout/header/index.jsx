@@ -249,7 +249,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   value={selectedSpaLocaion.locationId}
                   onChange={(e) => handleLocation(e.target.value)}
                   size="small"
-                  // sx={{ m: 1, minWidth: 200 }}
                   defaultValue={selectedSpaLocaion.locationId || 0}
                   sx={{ m: 1 }}
                 >
