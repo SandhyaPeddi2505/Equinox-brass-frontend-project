@@ -22,7 +22,8 @@ const FilterDialogTabs = ({
   filterData,
   setFilterApplied,
   setOpenFilter,
-  filters
+  filters,
+  fetchEventsList
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -31,14 +32,6 @@ const FilterDialogTabs = ({
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
   const dispatch = useDispatch();
-  // const reqBody = {
-  //   locationId: defaulLocation[0]?.locationId,
-  //   date: datePref,
-  //   customerId,
-  //   service: selectedServices,
-  //   gender: genderPref,
-  //   practitionerIds: practitionerId
-  // };
   // gender selection tab
   const [genderPref, setGenderPref] = useState(filters.gender || []);
   // dateSelector tab
@@ -130,9 +123,9 @@ const FilterDialogTabs = ({
     setCustomerId(null);
     setSelectedCustomer(null);
     setCleatCustomer(true);
-    setDatePref(dayjs(new Date()));
+    setDatePref(dayjs(filters.date));
     setFilterApplied(false);
-    setOpenFilter(false);
+    // setOpenFilter(false);
   };
 
   const reqBody = {
@@ -193,6 +186,15 @@ const FilterDialogTabs = ({
       "aria-controls": `vertical-tabpanel-${index}`
     };
   }
+  const selectedServicesIds = () => {
+    const services = [];
+    if (filters?.service?.length > 0) {
+      filters?.service?.map((ser) => {
+        services.push({ id: ser });
+      });
+    }
+    return services;
+  };
   return (
     <>
       <Dialog
@@ -242,9 +244,10 @@ const FilterDialogTabs = ({
             </TabPanel>
             <TabPanel value={value} index={3}>
               <ServicesTab
+                serviceSelection={selectedServicesIds()}
                 serviceGroupsData={serviceGroupsData}
                 setServiceSelection={setServiceSelection}
-                serviceSelection={serviceSelection}
+                // serviceSelection={serviceSelection}
                 selectedGroupId={selectedGroupId}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedServiceGroupData={selectedServiceGroupData}

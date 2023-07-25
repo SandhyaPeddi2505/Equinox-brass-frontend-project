@@ -68,6 +68,7 @@ const CalenderView = () => {
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
+          console.log(resp);
           setResourceMap(resp);
           resp.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
@@ -350,13 +351,23 @@ const CalenderView = () => {
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
-    fetchEventsList(lastDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(lastDate);
   };
 
   const handleNextDay = () => {
     const nextDate = new Date(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
-    fetchEventsList(nextDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(nextDate);
   };
 
   const [dateAnchorEl, setDateAnchorEl] = React.useState(null);
@@ -374,23 +385,31 @@ const CalenderView = () => {
   const setValue = (val) => {
     const date = new Date(val);
     setDefaultDate(date);
-    fetchEventsList(date);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchEventsList(date);
     setDateAnchorEl(null);
   };
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
   const [filterApplied, setFilterApplied] = useState(false);
   const [filters, setFilters] = useState({});
-  console.log(filters);
   const filterData = (req) => {
-    setFilters(req);
-    const tempEvents = [];
     setDefaultDate(req.date.$d);
+    req.date = moment(req.date.$d).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    setFilters(req);
+    fetchFilteredEvents(req);
+  };
+
+  const fetchFilteredEvents = (requset) => {
     setIsLoading(true);
-    dispatch(calendarFilter(req))
+    const tempEvents = [];
+    dispatch(calendarFilter(requset))
       .unwrap()
       .then((resp) => {
-        console.log(resp);
         if (resp?.length) {
           setFilteredResources(resp);
           resp?.forEach((resource) => tempEvents.push(resource?.appointments));
@@ -403,19 +422,16 @@ const CalenderView = () => {
             });
           }
         }
-        setOpenFilter(!openFilter);
+        setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
         setFilterApplied(true);
         setIsLoading(false);
       })
       .catch((err) => {
-        console.log(err);
-        setOpenFilter(!openFilter);
+        setOpenFilter(false);
         setIsLoading(false);
       });
   };
-  console.log(filterApplied, filterApplied ? filteredData : pactitionerEvents);
-  console.log(filteredData, "FilteredData", pactitionerEvents, "practitionersData");
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -426,6 +442,7 @@ const CalenderView = () => {
         setOpenFilter={setOpenFilter}
         setFilterApplied={setFilterApplied}
         filters={filters}
+        fetchEventsList={fetchEventsList}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
