@@ -137,7 +137,7 @@ export default function AddNewRoleDialog(props) {
                 <Divider sx={RolesStyles().dialogDivider}></Divider>
               </Box>
               <DialogContent sx={RolesStyles().backgroundColor}>
-                <Box>
+                <Box sx={{ marginBottom: "24px" }}>
                   <TextFieldInput
                     isRequired
                     type={"text"}
@@ -160,7 +160,10 @@ export default function AddNewRoleDialog(props) {
                     variant="outlined"
                     fullWidth
                     sx={{ marginTop: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={[
+                      { value: REGEX.ALPHABATES, message: errorMessage.validText },
+                      { value: REGEX.NUMERIC, message: errorMessage.validText }
+                    ]}
                   />
                 </Box>
                 <Box>

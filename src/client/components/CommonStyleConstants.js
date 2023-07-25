@@ -166,7 +166,7 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
-  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px" } };
+  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh" } };
   const selectDropDownBG = {
     PaperProps: {
       style: {
