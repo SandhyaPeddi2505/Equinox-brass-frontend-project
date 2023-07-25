@@ -116,7 +116,7 @@ function BookingSummaryRightPanel({
                                     { fontSize: "12px", marginRight: "17px" })
                                   }
                                 >
-                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$10"}
+                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$0"}
                                 </Typography>
                                 <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                   ${getPriceFormat(item.basePrice)}
