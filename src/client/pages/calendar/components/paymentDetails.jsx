@@ -34,6 +34,7 @@ import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice"
 import { showSnackBar } from "@redux/slices/global";
 import CloseIcon from "@mui/icons-material/Close";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getDateTime } from "@utils/date.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getFullName } from "@utils/appointment.js";
 import Backdrop from "@components/loader";
@@ -272,7 +273,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {serviceDetails?.date_and_time}
+              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
             </Typography>
             <br />
             {isAdmin ? (
