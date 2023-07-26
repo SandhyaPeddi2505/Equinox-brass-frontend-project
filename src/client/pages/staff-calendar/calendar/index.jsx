@@ -297,6 +297,7 @@ const CalenderView = () => {
               <Typography
                 component="span"
                 sx={{
+                  marginLeft: "8px",
                   fontWeight: "600",
                   fontSize: "12px",
                   lineHeight: "18px",

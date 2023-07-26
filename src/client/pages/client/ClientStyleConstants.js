@@ -147,8 +147,6 @@ const ClientStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
-    display: "flex",
-    justifyContent: "space-between",
     padding: "0 16px 0 28px",
     "&:hover": {
       cursor: "pointer",
