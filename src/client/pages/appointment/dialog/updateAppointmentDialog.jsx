@@ -29,7 +29,7 @@ const UpdateAppointmentDialog = ({
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [currentStep, setCurrentStep] = useState(defaultStep);
+  const [currentStep, setCurrentStep] = useState(4);
   /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
   const [isShowAddAppointmentLine, setIsShowAddAppointmentLine] = useState(null);

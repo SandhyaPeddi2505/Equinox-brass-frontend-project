@@ -20,7 +20,7 @@ import { useParams } from "react-router-dom";
 import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
-import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
+import QuickBookAppointment from "./quickBookAppointment";
 
 const Client = (props) => {
   const { clientId } = useParams();
@@ -90,8 +90,8 @@ const Client = (props) => {
             />
           )}
           {isOpenAppointmentDialog && (
-            <UpdateAppointmentDialog
-              appointmentDetails={detailsData}
+            <QuickBookAppointment
+              clientDetails={detailsData}
               isOpen={isOpenAppointmentDialog}
               onClose={() => setIsOpenAppointmentDialog(false)}
               handleAppointmentSuccess={handleAppointmentSuccess}

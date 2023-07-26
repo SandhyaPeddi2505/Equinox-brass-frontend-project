@@ -28,7 +28,7 @@ const QuickBookAppointment = ({
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(1);
   const [selectedStates, setSelectedStates] = useState({});
   /* -----customer tab utils----- */
   const [customerId, setCustomerId] = useState(null);
@@ -430,6 +430,27 @@ const QuickBookAppointment = ({
       setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection, servicePackageSelection]);
+  useEffect(() => {
+    if (clientDetails && Object.keys(appointmentDetails)?.length) {
+      setIsShowAddAppointmentLine(true);
+      const customer = appointmentDetails?.customer && JSON.parse(JSON.stringify(appointmentDetails.customer));
+      if (customer) {
+        delete customer.serviceDetail;
+        delete customer.servicePaymentDetails;
+        setCustomerId(customer.customerId);
+        setSelectedCustomer({
+          clientId: customer.customerId,
+          value: customer.customerId,
+          ...customer,
+          firstName: customer.firstname,
+          lastName: customer.lastname,
+          name: `${customer.firstname} ${customer.lastname}`
+        });
+
+        setSelectUserApproach(USER_APPROACH.EXISTING);
+      }
+    }
+  }, [clientDetails]);
   return (
     <>
       {isShowBookingSummary ? (
