@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel,Box } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel, Box } from "@mui/material";
 import { locales } from "@translations";
 import {
   getName,
@@ -83,11 +83,10 @@ function AvailabilityTimeSlots({
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
 
-  const renderRecurringComponent=()=>{
-    return(
-      <>
-      {timeslotClicked && (
-        <FormGroup>
+  const renderRecurringComponent = () => {
+    return (
+      timeslotClicked && (
+        <FormGroup style={{ width: "200%" }}>
           <FormControlLabel
             control={
               <Checkbox
@@ -104,21 +103,13 @@ function AvailabilityTimeSlots({
             label={locales[language].SET_RECURRING}
           />
         </FormGroup>
-      )}
-      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
-        <RecurringAppointment
-          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-          selectedSlotDate={selectedSlotDate}
-          timesSlot={timesSlot}
-          selectedDate={selectedDate}
-          selectedStates={selectedStates}
-          selecteSerId={selectedCriteria?.serviceId}
-          selectedSlots={selectedSlots}
-          selectedSlotEmpID={selectedSlotEmpID}
-        />
-      ) : (
-        isRecurring &&
-        timeslotClicked && (
+      )
+    );
+  };
+  const renderRecurringCriteria = () => {
+    return (
+      <>
+        {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
           <RecurringAppointment
             filteredMultiRecurringPayload={filteredMultiRecurringPayload}
             selectedSlotDate={selectedSlotDate}
@@ -129,11 +120,24 @@ function AvailabilityTimeSlots({
             selectedSlots={selectedSlots}
             selectedSlotEmpID={selectedSlotEmpID}
           />
-        )
-      )}
+        ) : (
+          isRecurring &&
+          timeslotClicked && (
+            <RecurringAppointment
+              filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+              selectedSlotDate={selectedSlotDate}
+              timesSlot={timesSlot}
+              selectedDate={selectedDate}
+              selectedStates={selectedStates}
+              selecteSerId={selectedCriteria?.serviceId}
+              selectedSlots={selectedSlots}
+              selectedSlotEmpID={selectedSlotEmpID}
+            />
+          )
+        )}
       </>
     );
-  }
+  };
 
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
@@ -302,22 +306,22 @@ function AvailabilityTimeSlots({
     if (timeSlot.startTime && timeSlot.endTime) {
       return (
         <>
-        <Grid item lg={4} key={timeSlot.employeeId}>
-          <Box sx={{padding:"0px",display:"flex",flexDirection:"column"}}>
-          <Button
-            sx={
-              isSlotSelected(timeSlot, selectedSlots)
-                ? AppointmentStyles().activeSlotButton
-                : CommonStyleConstants().borderBlueButtonsSmall
-            }
-            onClick={() => handleSlotSelection(timeSlot, isSlotSelected(timeSlot, selectedSlots))}
-          >
-            {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
-          </Button>
-          {isSlotSelected(timeSlot, selectedSlots)&&renderRecurringComponent()}
-          </Box>
-        </Grid>
-      
+          <Grid item lg={4} key={timeSlot.employeeId}>
+            {/* <Box sx={{ padding: "0px", display: "flex", flexDirection: "column" }}> */}
+            <Button
+              sx={
+                isSlotSelected(timeSlot, selectedSlots)
+                  ? AppointmentStyles().activeSlotButton
+                  : CommonStyleConstants().borderBlueButtonsSmall
+              }
+              onClick={() => handleSlotSelection(timeSlot, isSlotSelected(timeSlot, selectedSlots))}
+            >
+              {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
+            </Button>
+            {/* </Box> */}
+            {isSlotSelected(timeSlot, selectedSlots) && renderRecurringComponent()}
+          </Grid>
+          {isSlotSelected(timeSlot, selectedSlots) && renderRecurringCriteria()}
         </>
       );
     }
@@ -348,7 +352,6 @@ function AvailabilityTimeSlots({
                       })
                     : getNoSlotsMessage()}
                 </Grid>
-              
               </>
             );
           })}
@@ -377,7 +380,6 @@ function AvailabilityTimeSlots({
                       })
                     : ""}
                 </Grid>
-               
               </>
             );
           })}
