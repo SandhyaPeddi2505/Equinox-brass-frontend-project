@@ -83,6 +83,8 @@ const SelectServices = ({
       } else {
         setSelectedGroupId(_first(servicesByLocation)?.serviceGroupId);
       }
+    } else if (servicesByLocation?.length) {
+      setSelectedGroupId(_first(servicesByLocation)?.serviceGroupId);
     } else {
       setSelectedGroupId(null);
     }

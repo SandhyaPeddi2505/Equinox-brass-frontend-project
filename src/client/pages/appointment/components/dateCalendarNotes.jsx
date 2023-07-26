@@ -17,7 +17,7 @@ import dayjs from "dayjs";
 import { DATE_CONFIG } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { first as _first, isEmpty } from "lodash";
-const moment = require("moment");
+import moment from "moment";
 
 function ServerDay(props) {
   const { highlightedDays = [], day, ...other } = props;
