@@ -66,12 +66,14 @@ export default function BaseLayout({ children }) {
             overflowY: "auto"
           }}
         >
-          <Header
-            IsHidden={IsHidden}
-            user={user}
-            handleDrawerToggle={handleDrawerToggle}
-            sx={{ paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
-          />
+          {isAuthenticated && (
+            <Header
+              IsHidden={IsHidden}
+              user={user}
+              handleDrawerToggle={handleDrawerToggle}
+              sx={{ paddingRight: { sm: "0px", md: "0px", lg: location.pathname === rootPath ? "0px" : "100px" } }}
+            />
+          )}
           {IsHidden && showRender && children}
           {!IsHidden && (
             <>

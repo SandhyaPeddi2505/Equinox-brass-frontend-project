@@ -9,8 +9,7 @@ import {
   Typography,
   RadioGroup,
   Radio,
-  FormGroup,
-  CircularProgress
+  FormGroup
 } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
@@ -20,6 +19,7 @@ import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
 import { isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
+import Backdrop from "@components/loader";
 
 function PractitionerGroupTabs({
   searchParam,
@@ -43,11 +43,11 @@ function PractitionerGroupTabs({
   isLoading,
   practitionerValues,
   isFormEditMode,
-  practitionerId
+  practitionerId,
+  setSelectedSlots
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-
   const findPractitionerById = (practitioners, id) => {
     const practitioner = practitioners.find((practitioner) => practitioner.id === id);
     if (practitioner) {
@@ -65,10 +65,9 @@ function PractitionerGroupTabs({
       return { trainerPref: PRACTITIONER_TYPES.ANY };
     }
   };
-
   const updatePractitionerId = (serviceId, any, pId, defaultData) => {
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
-      if (group.services) {
+      if (group.services?.length) {
         const updatedServices = group.services.map((service) => {
           if (service.id === serviceId) {
             const practitioner =
@@ -115,34 +114,6 @@ function PractitionerGroupTabs({
     updatePractitionerId(serviceId, false, pId);
   };
 
-  const checkPractitionerData = (serviceId) => {
-    let serviceData;
-    practitionerDetails.forEach((group) => {
-      group.services.forEach((service) => {
-        if (serviceId === service.id) {
-          serviceData = service;
-        }
-      });
-    });
-    return serviceData;
-  };
-
-  useEffect(() => {
-    if (practitionerDetails?.length && serviceSelectionGrouped?.length) {
-      const updatedValues = serviceSelectionGrouped.map((group) => {
-        return {
-          ...group,
-          services: group.services.map((service) => {
-            return checkPractitionerData(service.id) ? checkPractitionerData(service.id) : service;
-          })
-        };
-      });
-      if (!isEmpty(updatedValues)) {
-        setServiceSelectionGrouped(updatedValues);
-      }
-    }
-  }, [practitionerDetails]);
-
   const getPractitionerIdToMatch = (serviceSelectionGrouped) => {
     serviceSelectionGrouped?.map((group) => {
       if (group.services?.length) {
@@ -156,7 +127,7 @@ function PractitionerGroupTabs({
   };
 
   useEffect(() => {
-    if (serviceSelectionGrouped && serviceId) {
+    if (serviceSelectionGrouped?.length && serviceId) {
       getPractitionerIdToMatch(serviceSelectionGrouped);
     }
   }, [serviceSelectionGrouped, serviceId]);
@@ -164,15 +135,22 @@ function PractitionerGroupTabs({
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
 
   const getRadioOptions = (data, label, field) => {
-    return (
+    return data?.length ? (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
-          {label === PRACTITIONER_TYPES.MALE_LABEL &&
-            locales[language].MALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === PRACTITIONER_TYPES.FEMALE_LABEL &&
-            locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)}
-          {label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
-            locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)}
+          {practitionerValues?.male?.length
+            ? label === PRACTITIONER_TYPES.MALE_LABEL &&
+              locales[language].MALE.concat(" ", locales[language].PRACTITIONER)
+            : ""}
+
+          {practitionerValues?.female?.length
+            ? label === PRACTITIONER_TYPES.FEMALE_LABEL &&
+              locales[language].FEMALE.concat(" ", locales[language].PRACTITIONER)
+            : ""}
+          {practitionerValues?.nonBinary?.length
+            ? label === PRACTITIONER_TYPES.NON_BINARY_LABEL &&
+              locales[language].NON_BINARY.concat(" ", locales[language].PRACTITIONER)
+            : ""}
         </Typography>
         <FormControl>
           <RadioGroup
@@ -217,9 +195,13 @@ function PractitionerGroupTabs({
           </RadioGroup>
         </FormControl>
       </Box>
+    ) : (
+      ""
     );
   };
-  return (
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
     <>
       <Box sx={AppointmentStyles().practitionerTabsBox}>
         <Tabs value={false} variant="scrollable" sx={AppointmentStyles().practitionerTabs}>
@@ -289,79 +271,78 @@ function PractitionerGroupTabs({
         </Box>
       </Box>
 
-      {isLoading ? (
-        <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
-      ) : (
-        <>
-          {isEmpty(practitionerValues.male) &&
-          isEmpty(practitionerValues.female) &&
-          isEmpty(practitionerValues.nonBinary) ? (
-            locales[language].NO_PRACTITIONER
-          ) : (
-            <>
-              {serviceSelectionGrouped.map((group) => {
-                if (group.services) {
-                  return group.services.map((service, key) => {
-                    if (service.id === serviceId) {
-                      return (
-                        <React.Fragment key={service.id}>
-                          <FormGroup sx={AppointmentStyles().radioGroups}>
-                            <FormControlLabel
-                              sx={AppointmentStyles().anyPractitioner}
-                              control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
-                              value=""
-                              label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
-                              checked={anyPractitioner.includes(serviceId)}
-                              onChange={(e) => {
-                                if (e.target.checked) {
-                                  setAnyPractitioner((prev) => [...prev, service.id]);
-                                  updatePractitionerId(serviceId, true, e.target.value);
-                                } else {
-                                  const updateArr = anyPractitioner.filter((item) => item !== serviceId);
-                                  setAnyPractitioner(updateArr);
-                                  updatePractitionerId(serviceId, false, e.target.value);
-                                }
-
-                                setSelectedGender("");
-                              }}
-                            />
-                          </FormGroup>
-                        </React.Fragment>
-                      );
-                    }
-                    return null;
-                  });
-                }
-                return null;
-              })}
-
-              <>
-                {serviceSelectionGrouped?.map((item) => {
-                  if (item.serviceGroupId === selectedGroupId) {
+      <>
+        {isEmpty(practitionerValues.male) &&
+        isEmpty(practitionerValues.female) &&
+        isEmpty(practitionerValues.nonBinary) ? (
+          locales[language].NO_PRACTITIONER
+        ) : (
+          <>
+            {serviceSelectionGrouped.map((group) => {
+              if (group.services) {
+                return group.services.map((service, key) => {
+                  if (service.id === serviceId) {
                     return (
-                      <Controller
-                        key={item.serviceGroupId}
-                        control={control}
-                        name={item.serviceGroupName}
-                        render={({ field }) => (
-                          <Box sx={{ display: "flex" }}>
-                            {Object.values(practitionerValues).length &&
-                              getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
-                            {Object.values(practitionerValues).length &&
-                              getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
-                            {Object.values(practitionerValues).length &&
-                              getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
-                          </Box>
-                        )}
-                      />
+                      <React.Fragment key={service.id}>
+                        <FormGroup sx={AppointmentStyles().radioGroups}>
+                          <FormControlLabel
+                            sx={AppointmentStyles().anyPractitioner}
+                            control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                            value=""
+                            label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
+                            checked={anyPractitioner.includes(serviceId)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setAnyPractitioner((prev) => [...prev, service.id]);
+                                updatePractitionerId(serviceId, true, e.target.value);
+                              } else {
+                                const updateArr = anyPractitioner.filter((item) => item !== serviceId);
+                                setSelectedSlots((prev) =>
+                                  prev?.length ? prev.filter((e) => e.serviceId !== serviceId) : []
+                                );
+                                setAnyPractitioner(updateArr);
+                                updatePractitionerId(serviceId, false, e.target.value);
+                              }
+
+                              setSelectedGender("");
+                            }}
+                          />
+                        </FormGroup>
+                      </React.Fragment>
                     );
                   }
-                })}
-              </>
+                  return null;
+                });
+              }
+              return null;
+            })}
+
+            <>
+              {serviceSelectionGrouped?.map((item) => {
+                if (item.serviceGroupId === selectedGroupId) {
+                  return (
+                    <Controller
+                      key={item.serviceGroupId}
+                      control={control}
+                      name={item.serviceGroupName}
+                      render={({ field }) => (
+                        <Box sx={{ display: "flex" }}>
+                          {Object.values(practitionerValues).length &&
+                            getRadioOptions(practitionerValues.male, PRACTITIONER_TYPES.MALE_LABEL, field)}
+                          {Object.values(practitionerValues).length &&
+                            getRadioOptions(practitionerValues.female, PRACTITIONER_TYPES.FEMALE_LABEL, field)}
+                          {Object.values(practitionerValues).length &&
+                            getRadioOptions(practitionerValues.nonBinary, PRACTITIONER_TYPES.NON_BINARY_LABEL, field)}
+                        </Box>
+                      )}
+                    />
+                  );
+                }
+              })}
             </>
-          )}
-        </>
-      )}
+          </>
+        )}
+      </>
     </>
   );
 }

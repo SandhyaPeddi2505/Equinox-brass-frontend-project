@@ -9,8 +9,8 @@ const initialState = {
   success: "",
   data: [],
   recurringData: [],
-  recurringError: "",
-  recurringCheckState: { state: "", data: {} },
+  recurringError: {},
+  recurringCheckState: { state: "", data: false },
   recurringPayloadCheck: { state: "", data: {} },
   multiRecurringPayload: { state: "", data: [] }
 };
@@ -37,16 +37,16 @@ export const appointmentSlice = createSlice({
       } else {
         state.multiRecurringPayload.data.push(payload?.data);
       }
-    }, 
-    resetMultiRecurringPayload: (state,) => {
+    },
+    resetMultiRecurringPayload: (state) => {
       state.multiRecurringPayload = { state: "", data: [] };
     },
-    popMultiRecurringPayload: (state,action) => {
+    popMultiRecurringPayload: (state, action) => {
       const serviceIdToRemove = action.payload;
-       state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
-    item => item.serviceId !== serviceIdToRemove
-  );
-    },
+      state.multiRecurringPayload.data = state.multiRecurringPayload.data.filter(
+        (item) => item.serviceId !== serviceIdToRemove
+      );
+    }
   },
   extraReducers: (builder) => {
     builder.addCase(getPractitionersAvailabilities.pending, (state) => {
@@ -80,10 +80,8 @@ export const appointmentSlice = createSlice({
       state.recurringError = "";
     });
     builder.addCase(fetcCheckAvailiblityServices.rejected, (state, action) => {
-      state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
-      state.error = ""; // action.error.message;
-      state.data = [];
+      state.loading = false; 
+      state.recurringError = action.payload; // action.error.message;
     });
     builder.addCase(createAppointment.pending, (state) => {
       state.loading = true;
@@ -99,7 +97,7 @@ export const appointmentSlice = createSlice({
     });
     builder.addCase(createAppointment.rejected, (state, action) => {
       state.loading = false;
-      state.success = { IsSuccess: true }; // LOADING MOCK DATA FOR NOW;
+      state.success = { IsSuccess: true };
       state.error = ""; // action.error.message;
       state.data = [];
     });

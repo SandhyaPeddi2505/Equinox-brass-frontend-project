@@ -11,7 +11,6 @@ import { locales } from "@translations";
 import profile_data from "@assets/images/svg/profile_data.svg";
 import stepperStyle from "../CommonStyleConstants";
 import { useSelector } from "react-redux";
-import { Divider, FormControlLabel, Switch } from "@mui/material";
 
 function Stepper({
   stepDefinations,
@@ -23,8 +22,7 @@ function Stepper({
   module,
   setCurrentStepInParent,
   isLoading,
-  title,
-  setSubServiceGroupCheckbox
+  title
 }) {
   const [completedStep, setCompletedStep] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
@@ -117,34 +115,13 @@ function Stepper({
           </Grid>
           <Grid item md={9}>
             <Box sx={stepperStyle().stepperStepsColumn}>
-              {isFunction && currentStep === 0 && (
-                <>
-                  <Box sx={stepperStyle().stepperHeaderBox}>
-                    <Typography sx={stepperStyle().stepperTitleProp}>{title}</Typography>
-                    <Box>
-                      <FormControlLabel
-                        onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
-                        value="end"
-                        control={<Switch color="primary" sx={stepperStyle().switchBtnStyle} />}
-                        label="Create as sub service group"
-                        labelPlacement="end"
-                      />
-                      <IconButton onClick={handleClose} aria-label="close" sx={{ marginRight: "21px" }}>
-                        <CloseIcon />
-                      </IconButton>
-                    </Box>
-                  </Box>
-                  <Divider sx={stepperStyle().stepperDivider}></Divider>
-                </>
-              )}
-              {isFunction && currentStep !== 0 && (
+              {isFunction && (
                 <Box sx={stepperStyle().stepperCloseButtonsRight}>
                   <IconButton onClick={handleClose} aria-label="close">
                     <CloseIcon />
                   </IconButton>
                 </Box>
               )}
-
               {renderSelectedStepComponent(currentStep)}
             </Box>
             <Grid item lg={12} md={12}>

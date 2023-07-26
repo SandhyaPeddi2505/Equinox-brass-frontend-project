@@ -112,7 +112,8 @@ const PractitionerEdit = () => {
           .catch(() => {
             if (!loading) setIsLoading(false);
           });
-      }).catch(()=>{
+      })
+      .catch(() => {
         if (!loading) setIsLoading(false);
         dispatch(
           showSnackBar({
@@ -121,7 +122,7 @@ const PractitionerEdit = () => {
             type: "error"
           })
         );
-      })
+      });
   };
   useEffect(() => {
     getTechniciansData();
@@ -158,7 +159,7 @@ const PractitionerEdit = () => {
             </Typography>
             <Button
               sx={{
-                textTransform: "capitalize",
+                textTransform: "capitalize !important",
                 padding: "8px 28px",
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
@@ -269,6 +270,7 @@ const PractitionerEdit = () => {
 
               <Box sx={styleData.textfieldBox}>
                 <TextField
+                  size="small"
                   label={locales[language].SEARCH_LOCATIONS}
                   onChange={searchValue}
                   fullWidth

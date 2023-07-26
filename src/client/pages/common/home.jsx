@@ -104,27 +104,6 @@ const Home = () => {
       });
   }, []);
 
-  // get Roles
-  useEffect(() => {
-    setLoading(true);
-    dispatch(getUserRoles(getCachedUser().username?.toLowerCase()))
-      .unwrap()
-      .then((resp) => {
-        setLoading(false);
-        localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
-      })
-      .catch((err) => {
-        setLoading(false);
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-      });
-  }, []);
-
   return (
     <>
       <Grid container spacing={4}>

@@ -1,14 +1,4 @@
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Dialog,
-  DialogContent,
-  Grid,
-  Paper,
-  TextareaAutosize,
-  Typography
-} from "@mui/material";
+import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -16,7 +6,7 @@ import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import React, { useEffect, useState } from "react";
 import { locales } from "@translations";
 import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount, getPriceFormat } from "@utils/appointment";
+import { getServicesTotalAmount, getPriceFormat, getServicesTotalTax } from "@utils/appointment";
 import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
 import { createAppointment } from "@redux/slices/appointmentSlice";
@@ -25,7 +15,9 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat } from "@utils/date";
+import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
+import { getNumberOfAppointments } from "@utils/recurringAppointment";
+import Backdrop from "@components/loader";
 
 const BookingSummaryDialog = ({
   open,
@@ -37,13 +29,13 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode
+  isFormEditMode,
+  services
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, services, taxByAllServices, appointmentDetails } =
-    bookingSummaryData;
+  const { appointmentDate, customerDetails, location, appointmentDetails } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -55,31 +47,72 @@ const BookingSummaryDialog = ({
   const [gratuityPercent, setGratuityPercent] = useState(15);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
-  const servicesTotalAmount = getServicesTotalAmount(serviceSelection, services);
-  const [customGratuityValue, setCustomGratuityValue] = useState("");
+  const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
+  const [customGratuityValue, setCustomGratuityValue] = useState(0);
+  const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
 
   const recurringDetails = multiRecurringPayload?.data;
-
+  //calculating gratuity
   useEffect(() => {
-    if (gratuityType === GRATUITY.CASH) {
-      setGratuityAmount(0);
-    } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
-      setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
-    } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
-      setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+    if (servicesTotalAmount > 0) {
+      if (gratuityType === GRATUITY.CASH) {
+        setGratuityAmount(0);
+      } else if (gratuityType === GRATUITY.PERCENT && gratuityPercent) {
+        setGratuityAmount(getPriceFormat(servicesTotalAmount * (Number(gratuityPercent) / 100)));
+      } else if (gratuityType === GRATUITY.DOLLAR && customGratuityValue) {
+        setGratuityAmount(getPriceFormat(Number(customGratuityValue)));
+      } else {
+        setGratuityAmount(0);
+      }
     } else {
       setGratuityAmount(0);
     }
-  }, [gratuityPercent, gratuityType, customGratuityValue]);
+  }, [gratuityPercent, gratuityType, customGratuityValue, servicesTotalAmount]);
+
+  //calculating total recurring charges for services
+  useEffect(() => {
+    if (servicesWithRecurring?.length) {
+      const allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
+      setRecurringCharges(getPriceFormat(allRecurringCharges));
+    } else {
+      setRecurringCharges(0);
+    }
+  }, [servicesWithRecurring]);
+
+  //calculating services subtotal and tax based on recurring data
+  useEffect(() => {
+    let totalServicesAmount = 0;
+    let taxByAllServices = 0;
+    if (serviceSelection?.length && services?.length) {
+      totalServicesAmount = getServicesTotalAmount(serviceSelection, services, servicesWithRecurring);
+      taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring);
+    }
+    setServicesTotalAmount(getPriceFormat(totalServicesAmount));
+    setTax(getPriceFormat(totalServicesAmount * (Number(taxByAllServices) / 100)));
+  }, [servicesWithRecurring, services, serviceSelection]);
 
   useEffect(() => {
-    if (taxByAllServices) {
-      setTax(getPriceFormat(servicesTotalAmount * (Number(taxByAllServices) / 100)));
-    } else {
-      setTax(0);
+    if (recurringDetails?.length && serviceSelection?.length) {
+      let serviceAppointments = [];
+      recurringDetails.forEach((item) => {
+        const service = serviceSelection.find((e) => e.id === item.serviceId);
+        if (service) {
+          const totalAppointmentsForEachService = getNumberOfAppointments(item.recurring);
+          serviceAppointments.push({
+            serviceId: item.serviceId,
+            appointmentCount: totalAppointmentsForEachService,
+            basePrice: service?.basePrice,
+            recurringCharges: service?.basePrice
+              ? Number(totalAppointmentsForEachService * Number(service.basePrice))
+              : 0,
+            tax: service?.taxdetails?.tax ? Number(service?.taxdetails?.tax) * totalAppointmentsForEachService : 0
+          });
+        }
+      });
+      setServicesWithRecurring(serviceAppointments);
     }
-  }, [taxByAllServices]);
+  }, [recurringDetails, serviceSelection]);
 
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
@@ -103,7 +136,6 @@ const BookingSummaryDialog = ({
               multiRecurringPayload?.data?.length && multiRecurringPayload?.data.find((e) => e.serviceId === serviceId);
             const recurringData = serviceRecurring?.recurring;
             const recurringTypeSelections = recurringData?.recurring_type_selections;
-
             return {
               servicePackageId: service.isPackage ? service.packageId : 0,
               id: serviceId,
@@ -124,18 +156,16 @@ const BookingSummaryDialog = ({
                           start: getYearMonthDateFormat(recurringData.start),
                           end: getYearMonthDateFormat(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
-                          recurring_type: RECURRING_TYPES[recurringData.recurring_type],
+                          recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
                             day:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Day
-                                ? recurringTypeSelections?.day
-                                : 0,
+                              recurringData.recurring_type === RECURRING_TYPES.DAY ? recurringTypeSelections?.day : 0,
                             week:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Week
+                              recurringData.recurring_type === RECURRING_TYPES.WEEK
                                 ? recurringTypeSelections?.week
                                 : null,
                             month:
-                              RECURRING_TYPES[recurringData.recurring_type] === RECURRING_TYPES.Month
+                              recurringData.recurring_type === RECURRING_TYPES.MONTH
                                 ? recurringTypeSelections?.month
                                 : null
                           }
@@ -163,6 +193,31 @@ const BookingSummaryDialog = ({
     createdBy,
     modifiedBy: createdBy
   };
+
+  const handleApiResponse = (resp, isUpdate) => {
+    if (resp) {
+      let updatedResponse = [];
+      if (resp?.length) {
+        resp.forEach((item) => {
+          const getTrimmedText = (name) => name?.toLowerCase()?.trim();
+          const addOns =
+            services?.length &&
+            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
+          updatedResponse.push({ ...item, addOns });
+        });
+      }
+      setSuccessData(updatedResponse);
+      handleAppointmentSuccess(true);
+    } else {
+      showSnackBar({
+        open: true,
+        message: isUpdate
+          ? locales[language].FAILED_TO_UPDATE_APPOINTMENT
+          : locales[language].FAILED_TO_CREATE_APPOINTMENT,
+        type: "error"
+      });
+    }
+  };
   const handleSubmit = () => {
     setIsLoading(true);
     if (isFormEditMode) {
@@ -177,8 +232,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, true);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -195,8 +249,7 @@ const BookingSummaryDialog = ({
         .unwrap()
         .then((resp) => {
           setIsLoading(false);
-          setSuccessData(resp);
-          handleAppointmentSuccess(true);
+          handleApiResponse(resp, false);
         })
         .catch((err) => {
           setIsLoading(false);
@@ -211,102 +264,106 @@ const BookingSummaryDialog = ({
     }
   };
 
-  return (
-    <>
-      <Dialog
-        disableEscapeKeyDown
-        open={open}
-        onClose={onClose}
-        fullWidth
-        maxWidth="xl"
-        PaperProps={AppointmentStyles().dialogBoxPaperProps}
-      >
-        <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
-          <Box>
-            <Grid container>
-              <BookingSummaryLeftPanel bookingSummaryData={bookingSummaryData} recurringDetails={recurringDetails} />
-              <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Typography sx={AppointmentStyles().bookingSummaryTitle}>
-                    {locales[language].BOOKING_SUMMARY}
-                  </Typography>
-                  <Button onClick={onClose} sx={AppointmentStyles().summaryClose}>
-                    <Close />
-                  </Button>
-                </Box>
-                <Grid container spacing={3}>
-                  <Grid item lg={6} md={6}>
-                    <BookingSummaryRightPanel
-                      gratuityType={gratuityType}
-                      setGratuityType={setGratuityType}
-                      recurringCharges={recurringCharges}
-                      setIsShowRecurringCharges={setIsShowRecurringCharges}
-                      isShowRecurringCharges={isShowRecurringCharges}
-                      calculateGrandTotal={calculateGrandTotal}
-                      handleRemoveService={handleRemoveService}
-                      handleServiceAddMore={handleServiceAddMore}
-                      servicesTotalAmount={servicesTotalAmount}
-                      gratuityAmount={gratuityAmount}
-                      serviceSelection={serviceSelection}
-                      tax={tax}
-                      isOpenGratuity={isOpenGratuity}
-                      setIsOpenGratuity={setIsOpenGratuity}
-                      gratuityPercentages={gratuityPercentages}
-                      services={services}
-                      setCustomGratuityValue={setCustomGratuityValue}
-                      customGratuityValue={customGratuityValue}
-                      handleAddOnChange={handleAddOnChange}
-                      recurringDetails={recurringDetails}
-                      gratuityPercent={gratuityPercent}
-                      setGratuityPercent={setGratuityPercent}
-                    />
-                  </Grid>
-                  <Grid item lg={6} md={6}>
-                    <PaymentDetails grandTotal={calculateGrandTotal()} />
-                  </Grid>
-                  <Grid item lg={12} md={12}>
-                    <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>
-                      <Box sx={{ margin: "24px" }}>
-                        <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
-                          <img src={NotesIcon} />
-                          <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
-                        </Box>
-                        <TextareaAutosize
-                          fullWidth
-                          minRows={3}
-                          placeholder={locales[language].NOTES_ENTER}
-                          style={AppointmentStyles().notesDescription}
-                          onChange={(e) => setNotes(e.target.value)}
-                        />
-                      </Box>
-                    </Paper>
-                  </Grid>
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
+    <Dialog
+      disableEscapeKeyDown
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="xl"
+      PaperProps={AppointmentStyles().dialogBoxPaperProps}
+    >
+      <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
+        <Box>
+          <Grid container>
+            <BookingSummaryLeftPanel
+              bookingSummaryData={{ ...bookingSummaryData, services }}
+              recurringDetails={recurringDetails}
+            />
+            <Grid item lg={9} md={9} sx={{ paddingLeft: "30px" }}>
+              <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                <Typography sx={AppointmentStyles().bookingSummaryTitle}>
+                  {locales[language].BOOKING_SUMMARY}
+                </Typography>
+                <Button onClick={onClose} sx={AppointmentStyles().summaryClose}>
+                  <Close />
+                </Button>
+              </Box>
+              <Grid container spacing={3}>
+                <Grid item lg={6} md={6}>
+                  <BookingSummaryRightPanel
+                    gratuityType={gratuityType}
+                    setGratuityType={setGratuityType}
+                    recurringCharges={recurringCharges}
+                    setIsShowRecurringCharges={setIsShowRecurringCharges}
+                    isShowRecurringCharges={isShowRecurringCharges}
+                    calculateGrandTotal={calculateGrandTotal}
+                    handleRemoveService={handleRemoveService}
+                    handleServiceAddMore={handleServiceAddMore}
+                    servicesTotalAmount={servicesTotalAmount}
+                    gratuityAmount={gratuityAmount}
+                    serviceSelection={serviceSelection}
+                    tax={tax}
+                    isOpenGratuity={isOpenGratuity}
+                    setIsOpenGratuity={setIsOpenGratuity}
+                    gratuityPercentages={gratuityPercentages}
+                    services={services}
+                    setCustomGratuityValue={setCustomGratuityValue}
+                    customGratuityValue={customGratuityValue}
+                    handleAddOnChange={handleAddOnChange}
+                    recurringDetails={recurringDetails}
+                    gratuityPercent={gratuityPercent}
+                    setGratuityPercent={setGratuityPercent}
+                    servicesWithRecurring={servicesWithRecurring}
+                    isFormEditMode={isFormEditMode}
+                  />
                 </Grid>
-                <Box sx={{ textAlign: "end", marginTop: "12px" }}>
-                  <Button
-                    sx={AppointmentStyles().summaryBackButton}
-                    disabled={isLoading}
-                    onClick={() => {
-                      onClose();
-                    }}
-                  >
-                    {" "}
-                    {locales[language].BACK}
-                  </Button>
-                  {serviceSelection?.length > 0 && (
-                    <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
-                      {" "}
-                      {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
-                      {isLoading && <CircularProgress size={20} color="inherit" sx={{ marginLeft: "5px" }} />}
-                    </Button>
-                  )}
-                </Box>
+                <Grid item lg={6} md={6}>
+                  <PaymentDetails grandTotal={calculateGrandTotal()} />
+                </Grid>
+                <Grid item lg={12} md={12}>
+                  <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>
+                    <Box sx={{ margin: "24px" }}>
+                      <Box sx={{ display: "flex", marginBottom: "24px", gap: 1 }}>
+                        <img src={NotesIcon} />
+                        <Typography sx={AppointmentStyles().notesTitle}>{locales[language].NOTES}</Typography>
+                      </Box>
+                      <TextareaAutosize
+                        fullWidth
+                        minRows={3}
+                        placeholder={locales[language].NOTES_ENTER}
+                        style={AppointmentStyles().notesDescription}
+                        onChange={(e) => setNotes(e.target.value)}
+                      />
+                    </Box>
+                  </Paper>
+                </Grid>
               </Grid>
+              <Box sx={{ textAlign: "end", marginTop: "12px" }}>
+                <Button
+                  sx={AppointmentStyles().summaryBackButton}
+                  disabled={isLoading}
+                  onClick={() => {
+                    onClose();
+                  }}
+                >
+                  {" "}
+                  {locales[language].BACK}
+                </Button>
+                {serviceSelection?.length > 0 && (
+                  <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
+                    {" "}
+                    {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
+                  </Button>
+                )}
+              </Box>
             </Grid>
-          </Box>
-        </DialogContent>
-      </Dialog>
-    </>
+          </Grid>
+        </Box>
+      </DialogContent>
+    </Dialog>
   );
 };
 export default BookingSummaryDialog;

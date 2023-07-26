@@ -54,15 +54,14 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
+      locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -193,7 +192,7 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
@@ -240,7 +239,8 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+              lineHeight: 0
             }
           }}
         >
@@ -380,14 +380,12 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
-      {openFilter && (
-        <FilterDialogTabs
-          open={openFilter}
-          onClose={() => setOpenFilter(false)}
-          practitionersData={resourceMap}
-          filterData={filterData}
-        />
-      )}
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        filterData={filterData}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
@@ -428,7 +426,9 @@ const CalenderView = () => {
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            "&.MuiPaper-root": {
+              backgroundColor: "#fafafa"
+            }
           }}
         >
           <DateCalendar
@@ -532,6 +532,13 @@ const CalenderView = () => {
           eventPropGetter={eventStyleGetter}
         />
         <Popover
+          PaperProps={{
+            style: {
+              backgroundColor: "transparent",
+              boxShadow: "none",
+              borderRadius: 0
+            }
+          }}
           id={popOverId}
           open={open}
           anchorEl={isPopOver}
@@ -544,7 +551,7 @@ const CalenderView = () => {
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundImage: `url(${popoverBgImage})`, backgroundRepeat: "no-repeat" }
+            ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
         >
           <AppointmentPopover

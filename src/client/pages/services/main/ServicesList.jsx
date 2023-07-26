@@ -72,10 +72,7 @@ function ServicesList({
   };
   return (
     <Box sx={ServiceStyles().parentBoxList}>
-      <Paper
-        variant="outlined"
-        sx={ServiceStyles().serviceListPaper}
-      >
+      <Paper variant="outlined" sx={ServiceStyles().serviceListPaper}>
         <Box>
           <List>
             <Box sx={ServiceStyles().listHeaderBox}>
@@ -86,6 +83,7 @@ function ServicesList({
             </Box>
             <Box sx={ServiceStyles().listItemParentBox}>
               <TextField
+                size="small"
                 id="searchService"
                 label={locales[language].SEARCH_SERVICES}
                 variant="outlined"
@@ -123,12 +121,10 @@ function ServicesList({
                     selected={
                       newlyAddedServiceId > 0
                         ? newlyAddedServiceId === service.serviceId
-                          ? true
-                          : false
-                        : selectedService?.serviceId === service.serviceId ||
-                          (selectedService?.serviceId === undefined && index === 0)
-                        ? true
-                        : false
+                        : !!(
+                            selectedService?.serviceId === service.serviceId ||
+                            (selectedService?.serviceId === undefined && index === 0)
+                          )
                     }
                   >
                     {updatedServiceData?.id == service.serviceId ? updatedServiceData.name : service.serviceName}
@@ -156,12 +152,10 @@ function ServicesList({
                     isSelected={
                       newlyAddedServiceId > 0
                         ? newlyAddedServiceId === service.serviceId
-                          ? true
-                          : false
-                        : selectedService?.serviceId === service.serviceId ||
-                          (selectedService?.serviceId === undefined && index === 0)
-                        ? true
-                        : false
+                        : !!(
+                            selectedService?.serviceId === service.serviceId ||
+                            (selectedService?.serviceId === undefined && index === 0)
+                          )
                     }
                     isChildSelected={isChildSelected(service)}
                   />
@@ -171,7 +165,7 @@ function ServicesList({
           </List>
         </Box>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>
-          {locales[language].ADD_SERVICE}
+          {locales[language].ADD_NEW_SERVICE}
         </Button>
       </Paper>
     </Box>

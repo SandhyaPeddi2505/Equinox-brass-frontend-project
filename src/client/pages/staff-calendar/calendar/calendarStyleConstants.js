@@ -284,7 +284,8 @@ const CalendarStyles = () => {
     fontSize: "18px",
     color: "#39383B",
     display: "flex",
-    width: "216px"
+    width: "216px",
+    lineHeight: "20px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
@@ -350,7 +351,7 @@ const CalendarStyles = () => {
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
-    color: "#232429",
+    color: "#84858F",
     marginTop: "8px"
   };
   const clientPaper = {

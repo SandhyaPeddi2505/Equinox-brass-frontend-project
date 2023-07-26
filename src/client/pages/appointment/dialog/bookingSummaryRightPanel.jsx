@@ -13,8 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CUSTOM_GRATUITY, GRATUITY, REGEX } from "@config/app-config";
-
+import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -24,7 +23,6 @@ import { useSelector } from "react-redux";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { getYearMonthDateFormat } from "@utils/date";
-import { DATE_CONFIG } from "@config/app-config";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -48,7 +46,9 @@ function BookingSummaryRightPanel({
   setGratuityPercent,
   gratuityType,
   setGratuityType,
-  recurringDetails
+  recurringDetails,
+  servicesWithRecurring,
+  isFormEditMode
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -69,17 +69,17 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-            paddingBottom: 1
-          }}
-        >
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
-          <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
-        </Box>
+        <Grid container spacing={1}>
+          <Grid item lg={8}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
+          </Grid>
+        </Grid>
         <Box
           sx={{
             borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
@@ -110,13 +110,23 @@ function BookingSummaryRightPanel({
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                               <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                  ${item.basePrice}
+                                <Typography
+                                  sx={
+                                    (AppointmentStyles().microdermabrasionRate,
+                                    { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "3px" })
+                                  }
+                                >
+                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$0"}
                                 </Typography>
-                                <Close
-                                  sx={AppointmentStyles().rateCloseButton}
-                                  onClick={() => handleRemoveService(item)}
-                                />
+                                <Typography sx={AppointmentStyles().microdermabrasionRate, {width: "70px", textAlign: "right", fontSize:"12px"}}>
+                                  ${getPriceFormat(item.basePrice)}
+                                </Typography>
+                                {!isFormEditMode && (
+                                  <Close
+                                    sx={AppointmentStyles().rateCloseButton}
+                                    onClick={() => handleRemoveService(item)}
+                                  />
+                                )}
                               </Box>
                             </Box>
                           </Grid>
@@ -128,10 +138,30 @@ function BookingSummaryRightPanel({
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
-                                      <Close
-                                        sx={AppointmentStyles().rateCloseButton}
-                                        onClick={() => handleAddOnChange(eachAddOn)}
-                                      />
+                                      <Box sx={{ display: "flex" }}>
+                                        <Typography
+                                          sx={
+                                            (AppointmentStyles().microdermabrasionRate,
+                                            { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "10px" })
+                                          }
+                                        >
+                                          $0
+                                        </Typography>
+                                        <Typography
+                                          sx={
+                                            (AppointmentStyles().microdermabrasionRate,
+                                            { fontSize: "12px", marginRight: "7px", width: "70px", textAlign: "right" })
+                                          }
+                                        >
+                                          ${getPriceFormat(eachAddOn.rate)}
+                                        </Typography>
+                                        {!isFormEditMode && (
+                                          <Close
+                                            sx={AppointmentStyles().rateCloseButton}
+                                            onClick={() => handleAddOnChange(eachAddOn)}
+                                          />
+                                        )}
+                                      </Box>
                                     </Box>
                                   </Grid>
                                 );
@@ -144,43 +174,46 @@ function BookingSummaryRightPanel({
                 : ""}
             </Grid>
           </Box>
-          <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-            <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
-          </Box>
+          {!isFormEditMode && (
+            <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
+              <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
+            </Box>
+          )}
         </Box>
 
-        <Box
-          sx={{
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
-            padding: 2
-          }}
-        >
-          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
-            <Box sx={{ display: "flex", gap: "12px" }}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
-              <IconButton
-                aria-label="expand row"
-                size="small"
-                onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
-              >
-                {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
-              </IconButton>
+        {recurringDetails?.length ? (
+          <Box
+            sx={{
+              borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+              padding: 2
+            }}
+          >
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Typography sx={AppointmentStyles().descriptionLabel}>{locales[language].RECURRING_CHARGE}</Typography>
+              <Box sx={{ display: "flex", gap: "12px" }}>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>${recurringCharges}</Typography>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsShowRecurringCharges(!isShowRecurringCharges)}
+                >
+                  {isShowRecurringCharges ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+                </IconButton>
+              </Box>
             </Box>
-          </Box>
-          <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
-            <Box sx={AppointmentStyles().recurringCollapseBox}>
-              <Typography sx={AppointmentStyles().recurringEventDetails}>
-                {locales[language].RECURRING_EVENT_DETAILS}
-              </Typography>
-              {recurringDetails?.length ? (
-                <Box sx={{ marginBottom: "28px" }}>
-                  {recurringDetails.map((item) => {
-                    const selections = item?.recurring?.recurring_type_selections;
-                    return (
-                      <>
+
+            <Collapse in={isShowRecurringCharges} timeout="auto" unmountOnExit>
+              <Box sx={AppointmentStyles().recurringCollapseBox}>
+                <Typography sx={AppointmentStyles().recurringEventDetails}>
+                  {locales[language].RECURRING_EVENT_DETAILS}
+                </Typography>
+                {recurringDetails.map((item) => {
+                  const selections = item?.recurring?.recurring_type_selections;
+                  return (
+                    <>
+                      <Box sx={{ marginTop: "20px" }}>
                         <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {locales[language].RECURRING_EVENT} -{" "}
                           {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
                         </Typography>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
@@ -188,35 +221,56 @@ function BookingSummaryRightPanel({
                             {locales[language].DURATION}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)} to{" "}
+                            {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                            {locales[language].TO}{" "}
                             {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
                           </Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
+                          <Grid container>
+                            <Grid item lg={4}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                {locales[language].OCCURS_EVERY}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={8}>
+                              <Typography sx={AppointmentStyles().recurringCollapseText}>
+                                <span style={{ display: "flex", textAlign: "right", justifyContent: "flex-end" }}>
+                                  {selections &&
+                                    Object.keys(selections)?.length &&
+                                    renderRecurringText(
+                                      selections,
+                                      item?.recurring?.recurring_type,
+                                      item?.recurring?.recurring_frequency,
+                                      language
+                                    )}
+                                </span>
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {locales[language].OCCURS_EVERY}
+                            {locales[language].TOTAL}
                           </Typography>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
-                            {selections &&
-                              Object.keys(selections)?.length &&
-                              renderRecurringText(
-                                selections,
-                                item?.recurring?.recurring_type,
-                                item?.recurring?.recurring_frequency,
-                                language
-                              )}
+                            {servicesWithRecurring?.length
+                              ? getPriceFormat(
+                                  servicesWithRecurring.find((e) => e.serviceId === item.serviceId)?.recurringCharges
+                                )
+                              : 0}
                           </Typography>
                         </Box>
-                      </>
-                    );
-                  })}
-                </Box>
-              ) : (
-                ""
-              )}
-            </Box>
-          </Collapse>
-        </Box>
+                      </Box>
+                    </>
+                  );
+                })}
+              </Box>
+            </Collapse>
+          </Box>
+        ) : (
+          ""
+        )}
         <Box
           sx={{
             borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
@@ -247,13 +301,18 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   ${gratuityAmount}
                 </Typography>
 
-                <IconButton aria-label="expand row" size="small" onClick={() => setIsOpenGratuity(!isOpenGratuity)}>
+                <IconButton
+                  sx={{ paddingTop: "0" }}
+                  aria-label="expand row"
+                  size="small"
+                  onClick={() => setIsOpenGratuity(!isOpenGratuity)}
+                >
                   {isOpenGratuity ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
                 </IconButton>
               </Box>
@@ -272,6 +331,7 @@ function BookingSummaryRightPanel({
                       onClick={() => {
                         setGratuityType(GRATUITY.PERCENT);
                         setGratuityPercent(item);
+                        setCustomGratuityValue("");
                       }}
                     >
                       <Typography>{item}%</Typography>
@@ -294,8 +354,8 @@ function BookingSummaryRightPanel({
                             labelId="select-label"
                             onChange={(e) => {
                               if (e.target.value) {
-                                setCustomGratuityValue(0);
-                                setGratuityPercent(0);
+                                setCustomGratuityValue(10);
+                                setGratuityPercent(10);
                                 if (e.target.value === GRATUITY.CUSTOM_PERCENTAGE) {
                                   setGratuityType(GRATUITY.PERCENT);
                                 } else {
@@ -329,6 +389,7 @@ function BookingSummaryRightPanel({
                   onClick={() => {
                     setGratuityType(GRATUITY.CASH);
                     setGratuityPercent(0);
+                    setCustomGratuityValue(0);
                   }}
                 >
                   <Typography sx={AppointmentStyles().descriptionLabel}> {locales[language].CASH}</Typography>

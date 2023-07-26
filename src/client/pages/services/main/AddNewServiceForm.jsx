@@ -1,6 +1,19 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { Box, Divider, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography, Switch } from "@mui/material";
+import {
+  Box,
+  Divider,
+  FormControl,
+  Grid,
+  InputLabel,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+  Switch,
+  IconButton
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import Checkbox from "@mui/material/Checkbox";
@@ -13,7 +26,20 @@ import InputAdornment from "@mui/material/InputAdornment";
 import ServiceStyles from "./ServicesStyleConstants";
 import { locales } from "@translations";
 
-const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn, isAddOn, groupId, setGroupId, subServiceGroupCheckbox }) => {
+const AddNewServiceForm = ({
+  serviceGroup,
+  control,
+  errors,
+  handleClose,
+  register,
+  setIsAddOn,
+  isAddOn,
+  groupId,
+  showSwitchBtn,
+  setSubServiceGroupCheckbox,
+  setGroupId,
+  subServiceGroupCheckbox
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const handleChange = (event) => {
@@ -22,6 +48,26 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
   return (
     <>
       <Box>
+        <Box sx={ServiceStyles().createServiceHeaderBox}>
+          <Typography sx={ServiceStyles().createServiceTitle}>{locales[language].CREATE_SERVICE}</Typography>
+          <Box>
+            {showSwitchBtn && (
+              <FormControlLabel
+                sx={ServiceStyles().createServiceSwitchText}
+                onChange={(e) => setSubServiceGroupCheckbox(e.target.checked)}
+                value="end"
+                control={<Switch color="primary" sx={ServiceStyles().switchBtnStyle} />}
+                label="Create as sub service group"
+                labelPlacement="end"
+              />
+            )}
+            <IconButton onClick={handleClose} aria-label="close" sx={ServiceStyles().createServiceIconClose}>
+              <CloseIcon sx={ServiceStyles().createServiceClose} />
+            </IconButton>
+          </Box>
+        </Box>
+        <Divider sx={ServiceStyles().createServiceDivider}></Divider>
+
         <FormGroup>
           {!subServiceGroupCheckbox && (
             <FormControlLabel
@@ -107,6 +153,17 @@ const AddNewServiceForm = ({ serviceGroup, control, errors, register, setIsAddOn
           </Grid>
           {!subServiceGroupCheckbox && (
             <>
+              <Grid item lg={6} md={6} mb={2}>
+                <TextField
+                  label={locales[language].SKU}
+                  variant="outlined"
+                  fullWidth
+                  {...register("eventCode", { required: true, min: 0 })}
+                />
+                {errors.eventCode && (
+                  <Typography sx={ServiceStyles().errorMessage}>{locales[language].SKU_REQUIRE}</Typography>
+                )}
+              </Grid>
               <Grid item lg={6} md={6} mb={2}>
                 <TextField
                   label={locales[language].BASE_PRICE}

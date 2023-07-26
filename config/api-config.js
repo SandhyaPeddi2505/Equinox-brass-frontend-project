@@ -375,7 +375,7 @@ export const SERVICEDETAILS = {
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employees`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practitioners`;
   },
   getTechniciansDetails: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
@@ -383,8 +383,8 @@ export const TECHNICIANS = {
   getSelectedServices: () => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/save`;
   },
-  updateTechnicianData: (id) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;
+  updateTechnicianData: () => {
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee`;
   },
   updateTechnicianDetailsServices: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/service-profile/${id}`;

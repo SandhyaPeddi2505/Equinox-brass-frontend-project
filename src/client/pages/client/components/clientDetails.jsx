@@ -14,7 +14,7 @@ import { addServicesData } from "@redux/slices/services.slice";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
 import dialogUserImg from "@assets/images/user-img.png";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
-import ClientPreferences from "@pages/client/main/preferences";
+import ClientPreferences from "@pages/client/preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useParams } from "react-router-dom";
 import { emitter } from "@utils/emitter";

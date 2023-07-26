@@ -73,7 +73,8 @@ module.exports = {
     validPassword: "Password must contain 1 number and be at least 6 characters long.",
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
-    notAvailable: "not available"
+    notAvailable: "not available",
+    emailExist: "Entered email is already exist."
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -86,7 +87,8 @@ module.exports = {
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
-    availabilityUpdated: "Availbility Updated Successfully"
+    availabilityUpdated: "Availbility Updated Successfully",
+    paymentUpdated: "Payment Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -155,6 +157,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     YEAR_FORMAT: "yyyy-MM-DD",
+    DATE_FORMAT_DASH: "MM-DD-YYYY",
     DATE_FORMAT: "MM/DD/YYYY",
     DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
@@ -164,7 +167,8 @@ module.exports = {
     DATE_YEAR_FORMAT: "yy",
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
-    TIME_FORMAT: "h:mm A"
+    TIME_FORMAT: "h:mm A",
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -398,7 +402,8 @@ module.exports = {
   },
   TIME_FORMAT: {
     TIME: "hh:mm A",
-    TIME_PATTERN: "HHmmss"
+    TIME_PATTERN: "HHmmss",
+    MIN: "min"
   },
   SERVICE_TYPES: {
     ADDONS: "ADDON",
@@ -459,8 +464,28 @@ module.exports = {
     { id: "NA", name: "Non Binary" }
   ],
   RECURRING_TYPES: {
-    Month: "monthly",
-    Week: "weekly",
-    Day: "day"
+    MONTH: "Month",
+    WEEK: "Week",
+    DAY: "Day"
+  },
+  PERMISSIONS: {
+    ManageSOAPnotes: 7,
+    ManageClient: 8,
+    ManageRolesAndPermissions: 9,
+    CreateNotes: 10,
+    ManagePractitioner: 11,
+    RescheduleBooking: 12,
+    CancelBooking: 13,
+    ManageUsers: 1,
+    ViewNotes: 2,
+    ManageServices: 3,
+    ManageLocations: 6,
+    ManageBookings: 4,
+    ViewSOAPnotes: 5
+  },
+  APPOINTMENT_CONSTANSTS: {
+    SERVICEGROUP_NAME: "serviceGroupName",
+    EMPLOYEE_NAME: "employeeName",
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
   }
 };

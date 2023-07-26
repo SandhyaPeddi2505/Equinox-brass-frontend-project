@@ -7,11 +7,10 @@ import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useSelector } from "react-redux";
 
-const nameAndImageComponent = (setProfileImage, profileImage, isEditOpen, language) => {
+const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage, isEditOpen, language) => {
   const deleteImage = () => {
     setProfileImage(null);
   };
-  const technicianDetails = useSelector((state) => state.techniciansSliceReducer.technicianData.data);
   return (
     <ListItem sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
       <ListItemAvatar>
@@ -29,7 +28,7 @@ const nameAndImageComponent = (setProfileImage, profileImage, isEditOpen, langua
         } ${technicianDetails?.lastName || "--"}`}</Typography>
 
         <Box sx={{ display: "flex" }}>
-          <Typography sx={styleData.profileDataLabel}>{`Employee Id - `}</Typography>
+          <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
           <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
         </Box>
       </Box>
@@ -48,12 +47,14 @@ const profileCommon = (props) => {
         {!isEditOpen && (
           <ListItem sx={{ justifyContent: "end", padding: "0" }}>
             <Button
+              disableRipple
               onClick={props.handleEdit}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.main,
                 p: 0,
-                justifyContent: "end"
+                justifyContent: "end",
+                "&:hover": { backgroundColor: "transparent" }
               }}
             >
               <img src={EditAction} />

@@ -376,6 +376,7 @@ const Roles = () => {
                 <Grid container spacing={3}>
                   <Grid item xs={6} md={4}>
                     <TextFieldInput
+                      size="small"
                       type={"text"}
                       isRequired
                       id={"roleName"}
@@ -387,13 +388,15 @@ const Roles = () => {
                   <Grid item xs={6} md={8}>
                     <TextFieldInput
                       type={"text"}
-                      size="small"
                       fullWidth
                       isRequired
                       id={"roleDescription"}
                       label={locales[language].ROLE.concat(" ", locales[language].DESCRIPTION)}
                       control={control}
-                      pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                      pattern={[
+                        { value: REGEX.ALPHABATES, message: errorMessage.validText },
+                        { value: REGEX.NUMERIC, message: errorMessage.validText }
+                      ]}
                     />
                   </Grid>
                 </Grid>
