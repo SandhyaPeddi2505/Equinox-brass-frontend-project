@@ -426,6 +426,7 @@
   "OPTIONAL": "(optional)",
   "ENDREQUIRED": "End date is required",
   "STARTREQUIRED": "Start date is required",
+  "STARTVALID": "Enter Valid Date",
   "REQUIRED": "This field is required",
   "BETWEENONETOSIX": "please enter in between 1-6",
   "NO_ADDONS_FOUND": "No add-ons found for selected services",
