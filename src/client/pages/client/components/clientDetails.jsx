@@ -76,7 +76,6 @@ const Client = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-  console.log(detailsData);
   return (
     <>
       {!isLoading ? (
