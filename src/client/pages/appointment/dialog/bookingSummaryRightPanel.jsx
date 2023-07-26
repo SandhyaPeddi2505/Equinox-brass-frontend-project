@@ -79,12 +79,6 @@ function BookingSummaryRightPanel({
           <Grid item lg={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
           </Grid>
-          <Grid item lg={2}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
-          </Grid>
-          <Grid item lg={2}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].AMOUNT}</Typography>
-          </Grid>
         </Grid>
         <Box
           sx={{
