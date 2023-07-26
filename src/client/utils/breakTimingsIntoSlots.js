@@ -26,29 +26,30 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
   let slotStartTime = new Date(startDate); // Initialize slot start time with the start date
   while (slotStartTime < endDate) {
     const slotEndTime = new Date(slotStartTime.getTime() + duration * 60000);
-    const isOverlap =
-      givenTimeSlots?.length &&
-      givenTimeSlots.some((existingSlot) => {
-        const [existingStartTime, existingEndTime] = existingSlot.split(" - ");
-        const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
-        const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
-        return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
-      });
-    const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };
-    //filtering selected employee slots to hide overlapped slots with all practitioner
-    if (
-      !isOverlap ||
-      (selectedSlots?.length &&
-        selectedSlots.find(
-          (e) =>
-            e.employeeId === employeeId &&
-            e.timeData.start === slotTimes.startTime &&
-            e.timeData.end === slotTimes.endTime
-        ))
-    ) {
-      dividedTimeSlots.push(slotTimes);
+    if (slotEndTime <= endDate) {
+      const isOverlap =
+        givenTimeSlots?.length &&
+        givenTimeSlots.some((existingSlot) => {
+          const [existingStartTime, existingEndTime] = existingSlot.split(" - ");
+          const existingStartTimeObj = new Date(`${TIMESLOT_DATE} ${existingStartTime}`);
+          const existingEndTimeObj = new Date(`${TIMESLOT_DATE} ${existingEndTime}`);
+          return checkOverlap(slotStartTime, slotEndTime, existingStartTimeObj, existingEndTimeObj);
+        });
+      const slotTimes = { startTime: getMilitaryTime(slotStartTime), endTime: getMilitaryTime(slotEndTime) };
+      //filtering selected employee slots to hide overlapped slots with all practitioner
+      if (
+        !isOverlap ||
+        (selectedSlots?.length &&
+          selectedSlots.find(
+            (e) =>
+              e.employeeId === employeeId &&
+              e.timeData.start === slotTimes.startTime &&
+              e.timeData.end === slotTimes.endTime
+          ))
+      ) {
+        dividedTimeSlots.push(slotTimes);
+      }
     }
-
     slotStartTime = new Date(slotStartTime.getTime() + 30 * 60000); // Increment slot start time by 30 minutes
   }
 
