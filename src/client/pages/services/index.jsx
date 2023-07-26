@@ -80,13 +80,6 @@ const Services = (props) => {
     setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
-  // useEffect(() => {
-  //   dispatch(getServicesData())
-  //     .unwrap()
-  //     .then((resp) => {
-  //       dispatch(setServicesData(resp.data));
-  //     });
-  // }, []);
 
   useEffect(() => {
     // Update on isOpen Change
