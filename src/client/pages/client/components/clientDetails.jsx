@@ -19,6 +19,9 @@ import { getClientDetails } from "@redux/slices/client/details.slice";
 import { useParams } from "react-router-dom";
 import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import QuickBookAppointment from "./quickBookAppointment";
+
 const Client = (props) => {
   const { clientId } = useParams();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -32,12 +35,20 @@ const Client = (props) => {
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
 
+  const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+
   useEffect(() => {
-    const onClickMethod = () => {};
+    const onClickMethod = () => {
+      setIsOpenAppointmentDialog(true);
+    };
     const btnAttr = {
       pageHeader: "Client",
+      title: locales[language].QUICK_BOOK,
       onClickMethod,
-      isVisible: false
+      disabled: !detailsData,
+      isVisible: true
     };
 
     emitter.setHeaderButtonAttr(btnAttr);
@@ -61,10 +72,34 @@ const Client = (props) => {
 
   const personalDetails = detailsData;
 
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setIsOpenAppointmentDialog(false);
+  };
+
   return (
     <>
       {!isLoading ? (
         <>
+          {isOpenSuccessPopup && (
+            <SuccessPopUp
+              open={isOpenSuccessPopup}
+              onClose={() => setIsOpenSuccessPopup(false)}
+              successData={successData}
+            />
+          )}
+          {isOpenAppointmentDialog && (
+            <QuickBookAppointment
+              clientDetails={detailsData}
+              isOpen={isOpenAppointmentDialog}
+              onClose={() => setIsOpenAppointmentDialog(false)}
+              handleAppointmentSuccess={handleAppointmentSuccess}
+              setSuccessData={(data) => setSuccessData(data)}
+              isOpenSuccessPopup={isOpenSuccessPopup}
+              setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+              successData={successData}
+            />
+          )}
           <Button disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             Back

@@ -511,9 +511,8 @@ const UpdateAppointmentDialog = ({
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
-          isFormEditMode={isFormEditMode}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
-          isDisableFormValues={true}
+          isUpdateAppointment={true}
         />
       ) : (
         <Dialog
