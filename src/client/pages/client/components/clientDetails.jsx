@@ -86,7 +86,6 @@ const Client = (props) => {
               open={isOpenSuccessPopup}
               onClose={() => setIsOpenSuccessPopup(false)}
               successData={successData}
-              isRescheduling={true}
             />
           )}
           {isOpenAppointmentDialog && (
