@@ -376,7 +376,7 @@
   "ACTIVE": "Active",
   "MASTER_SERVICE": "Master Service Group",
   "ADD_SUB_SERVICE": "Add New Sub Service",
-  "CREATE_COMPLIMENTARY_SERVICE":"Create Complimentary Service for",
+  "CREATE_COMPLIMENTARY_SERVICE": "Create Complimentary Service for",
   "SHOW_IN_MEMBER_APP": "Show in Member App",
   "NOTE_TYPE": "Note Type",
   "NOCOUSTOMER": "No matching customers found",
@@ -480,5 +480,7 @@
   "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
   "STEPPER_REQUIRED_TEXT": "Enter the required information",
   "AMOUNT": "Amount",
-  "QUICK_BOOK": "Quick Book"
+  "QUICK_BOOK": "Quick Book",
+  "CREATION_DATE": "Creation Date",
+  "APPOINTMENT_DATE_AND_TIME": "Appointment Date & Time"
 }

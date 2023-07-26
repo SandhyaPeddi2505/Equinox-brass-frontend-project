@@ -293,7 +293,7 @@ const BookingSummaryDialog = ({
                 </Button>
               </Box>
               <Grid container spacing={3}>
-                <Grid item lg={8} md={8}>
+                <Grid item lg={7} md={7}>
                   <BookingSummaryRightPanel
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
@@ -322,7 +322,7 @@ const BookingSummaryDialog = ({
                     isDisableFormValues={isDisableFormValues}
                   />
                 </Grid>
-                <Grid item lg={4} md={4}>
+                <Grid item lg={5} md={5}>
                   <PaymentDetails grandTotal={calculateGrandTotal()} />
                 </Grid>
                 <Grid item lg={12} md={12}>

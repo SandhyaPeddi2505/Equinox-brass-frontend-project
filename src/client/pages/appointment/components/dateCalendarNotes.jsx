@@ -16,8 +16,8 @@ import PropTypes from "prop-types";
 import dayjs from "dayjs";
 import { DATE_CONFIG } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { first as _first } from "lodash";
-const moment = require("moment");
+import { first as _first, isEmpty } from "lodash";
+import moment from "moment";
 
 function ServerDay(props) {
   const { highlightedDays = [], day, ...other } = props;
@@ -86,7 +86,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
       )
         .unwrap()
         .then((response) => {
-          if (Object.keys(response)?.length) {
+          if (!isEmpty(response)) {
             setCalenderDates(response);
           } else {
             setHighlightedDays([]);
@@ -109,7 +109,7 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
     dispatch(calanderNotesList({ locationId, employeeId, month, year: getYearFromDate(new Date(date)) }))
       .unwrap()
       .then((response) => {
-        if (Object.keys(response)?.length) {
+        if (!isEmpty(response)) {
           setCalenderDates(response);
         } else {
           setHighlightedDays([]);

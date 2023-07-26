@@ -337,7 +337,10 @@ const UpdateAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (serviceAddOns.length &&
+          _first(serviceAddOns)?.name + " " + (serviceAddOns.length > 1 ? `+${serviceAddOns.length - 1}` : "")) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           isDisableFormValues={true}

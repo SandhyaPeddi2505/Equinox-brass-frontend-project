@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
 import { locales } from "@translations";

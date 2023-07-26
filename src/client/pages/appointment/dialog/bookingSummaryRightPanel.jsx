@@ -48,7 +48,6 @@ function BookingSummaryRightPanel({
   setGratuityType,
   recurringDetails,
   servicesWithRecurring,
-  isFormEditMode,
   isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -70,9 +69,12 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Grid container spacing={1} sx={{ padding: "0 8px" }}>
-          <Grid item lg={6}>
+        <Grid container spacing={1}>
+          <Grid item lg={8}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
           <Grid item lg={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
@@ -108,28 +110,21 @@ function BookingSummaryRightPanel({
                           key={item.id}
                         >
                           <Grid container spacing={1}>
-                            <Grid item lg={6} md={6} sx={{ paddingLeft: "0px" }}>
+                            <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {item.name}
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                             </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "center" }}>
-                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                ${getPriceFormat(item.basePrice)}
-                              </Typography>
-                            </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "center" }}>
+
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
                               </Typography>
                             </Grid>
                             <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                $
-                                {item.taxdetails?.tax
-                                  ? getPriceFormat((Number(item.basePrice) * Number(item.taxdetails?.tax)) / 100)
-                                  : getPriceFormat(Number(item.basePrice))}
+                                ${getPriceFormat(item.basePrice)}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -145,29 +140,41 @@ function BookingSummaryRightPanel({
                         {item.addOns?.length
                           ? item.addOns.map((eachAddOn) => {
                               return (
-                                <Grid item lg={12} md={12} key={eachAddOn.id} sx={{ paddingLeft: "10px" }}>
-                                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                                    <Typography sx={AppointmentStyles().addonTitle}>
-                                      {locales[language].ADD_ON} {eachAddOn.name}
-                                    </Typography>
-                                    <Box sx={{ display: "flex" }}>
+                                <Box
+                                  sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                                  key={item.id}
+                                >
+                                  <Grid container spacing={1}>
+                                    <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
+                                      <Typography sx={AppointmentStyles().addonTitle}>
+                                        {locales[language].ADD_ON} {eachAddOn.name}
+                                      </Typography>
+                                    </Grid>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
                                       <Typography
                                         sx={
                                           (AppointmentStyles().microdermabrasionRate,
                                           { fontSize: "12px", marginRight: "7px" })
                                         }
+                                      ></Typography>
+                                    </Grid>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                      <Typography
+                                        sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         ${getPriceFormat(eachAddOn.rate)}
                                       </Typography>
-                                      {!isDisableFormValues && (
-                                        <Close
-                                          sx={AppointmentStyles().rateCloseButton}
-                                          onClick={() => handleAddOnChange(eachAddOn)}
-                                        />
-                                      )}
-                                    </Box>
+                                    </Grid>
+                                  </Grid>
+                                  <Box sx={{ display: "flex", gap: 1 }}>
+                                    {!isDisableFormValues && (
+                                      <Close
+                                        sx={AppointmentStyles().rateCloseButton}
+                                        onClick={() => handleAddOnChange(eachAddOn)}
+                                      />
+                                    )}
                                   </Box>
-                                </Grid>
+                                </Box>
                               );
                             })
                           : ""}

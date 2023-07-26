@@ -14,7 +14,7 @@ import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
-import { first as _first } from "lodash";
+import { first as _first, isEmpty } from "lodash";
 
 const SelectServices = ({
   clientId,
@@ -124,7 +124,7 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
-    if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
+    if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
@@ -172,15 +172,10 @@ const SelectServices = ({
   };
 
   useEffect(() => {
-    if (
-      isFormEditMode &&
-      selectedServiceGroupData &&
-      Object.keys(selectedServiceGroupData)?.length &&
-      serviceSelection?.length
-    ) {
+    if (isFormEditMode && selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && serviceSelection?.length) {
       let nodeIds = [];
       const value = _first(serviceSelection).name.substring(0, 2);
-      if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
+      if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
         const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
         // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));

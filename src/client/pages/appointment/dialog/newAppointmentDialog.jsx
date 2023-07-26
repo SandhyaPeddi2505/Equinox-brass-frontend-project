@@ -224,9 +224,7 @@ const NewAppointmentDialog = ({
       stepCount: 1,
       caption: locales[language].SELECT_LOCATION,
       subCaption: get(selectedStates, "location")
-        ? get(selectedStates, "location.name")
-          ? get(selectedStates, "location.name")
-          : get(selectedStates, "location.locationName")
+        ? get(selectedStates, "location.name") || get(selectedStates, "location.locationName")
         : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
@@ -275,7 +273,10 @@ const NewAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (serviceAddOns.length &&
+          _first(serviceAddOns)?.name + " " + (serviceAddOns.length > 1 ? `+${serviceAddOns.length - 1}` : "")) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
