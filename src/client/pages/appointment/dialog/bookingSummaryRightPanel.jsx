@@ -116,9 +116,16 @@ function BookingSummaryRightPanel({
                                     { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "3px" })
                                   }
                                 >
-                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$0"}
+                                  {Number(item?.taxdetails?.tax) ? `${item?.taxdetails?.tax}%` : ""}
                                 </Typography>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate, {width: "70px", textAlign: "right", fontSize:"12px"}}>
+                                <Typography
+                                  sx={{
+                                    ...AppointmentStyles().microdermabrasionRate,
+                                    width: "70px",
+                                    textAlign: "right",
+                                    fontSize: "12px"
+                                  }}
+                                >
                                   ${getPriceFormat(item.basePrice)}
                                 </Typography>
                                 {!isFormEditMode && (
@@ -142,7 +149,12 @@ function BookingSummaryRightPanel({
                                         <Typography
                                           sx={
                                             (AppointmentStyles().microdermabrasionRate,
-                                            { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "10px" })
+                                            {
+                                              fontSize: "12px",
+                                              width: "40px",
+                                              textAlign: "right",
+                                              marginRight: "10px"
+                                            })
                                           }
                                         >
                                           $0
