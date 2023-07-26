@@ -83,32 +83,43 @@ function AvailabilityTimeSlots({
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
 
-  const renderRecurringComponent = () => {
-    return (
-      timeslotClicked && (
-        <FormGroup style={{ width: "200%" }}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                sx={{
-                  color: "#E4E4E4",
-                  "&.Mui-checked": {
-                    color: "#8C71DF"
-                  }
-                }}
-                checked={isRecurring}
-                onChange={handleCheckboxChange}
-              />
-            }
-            label={locales[language].SET_RECURRING}
-          />
-        </FormGroup>
-      )
-    );
+  const renderRecurringComponent = (timeSlots, selectedSlots) => {
+    let isSelectedTimeSlot = false;
+    if (timeSlots?.length) {
+      timeSlots.forEach((slot) => {
+        if (isSlotSelected(slot, selectedSlots)) {
+          isSelectedTimeSlot = true;
+          return "";
+        }
+      });
+    }
+    return isSelectedTimeSlot;
   };
   const renderRecurringCriteria = () => {
     return (
       <>
+        {timeslotClicked && (
+          <FormGroup>
+            <FormControlLabel
+              sx={{ paddingLeft: "13px" }}
+              control={
+                <Checkbox
+                  sx={{
+                    color: "#E4E4E4",
+                    fontSize: "14px",
+                    fontWeight: "500",
+                    "&.Mui-checked": {
+                      color: "#8C71DF"
+                    }
+                  }}
+                  checked={isRecurring}
+                  onChange={handleCheckboxChange}
+                />
+              }
+              label={locales[language].SET_RECURRING}
+            />
+          </FormGroup>
+        )}
         {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
           <RecurringAppointment
             filteredMultiRecurringPayload={filteredMultiRecurringPayload}
@@ -307,7 +318,6 @@ function AvailabilityTimeSlots({
       return (
         <>
           <Grid item lg={4} key={timeSlot.employeeId}>
-            {/* <Box sx={{ padding: "0px", display: "flex", flexDirection: "column" }}> */}
             <Button
               sx={
                 isSlotSelected(timeSlot, selectedSlots)
@@ -318,10 +328,7 @@ function AvailabilityTimeSlots({
             >
               {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
             </Button>
-            {/* </Box> */}
-            {isSlotSelected(timeSlot, selectedSlots) && renderRecurringComponent()}
           </Grid>
-          {isSlotSelected(timeSlot, selectedSlots) && renderRecurringCriteria()}
         </>
       );
     }
@@ -351,6 +358,11 @@ function AvailabilityTimeSlots({
                         return renderTimeSlotButtons(timeSlot);
                       })
                     : getNoSlotsMessage()}
+                  <Grid lg={12} md={12}>
+                    {console.log(renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots))}
+                    {renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
@@ -379,6 +391,10 @@ function AvailabilityTimeSlots({
                         return renderTimeSlotButtons(timeSlot);
                       })
                     : ""}
+                  <Grid lg={12} md={12}>
+                    {renderRecurringComponent(uniqueSlotsData.unSelectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
