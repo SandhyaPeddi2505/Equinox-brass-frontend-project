@@ -201,7 +201,7 @@ export default function EditServiceGroupDialog(props) {
                     variant="outlined"
                     fullWidth
                     sx={{ marginBottom: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={{ message: errorMessage.validText }}
                   />
                 </Box>
                 <TextField
