@@ -16,7 +16,7 @@ import PropTypes from "prop-types";
 import dayjs from "dayjs";
 import { DATE_CONFIG } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
-
+import { first as _first } from "lodash";
 const moment = require("moment");
 
 function ServerDay(props) {
@@ -128,8 +128,8 @@ export default function DateCalendarNotes({ appointmentDate, employeeId, handleA
           })
         : [];
     if (noteRecord.length > 0) {
-      setNote(noteRecord[0]?.note);
-      setAvailableTimeSlot(noteRecord[0]?.timeSlots);
+      setNote(_first(noteRecord)?.note);
+      setAvailableTimeSlot(_first(noteRecord)?.timeSlots);
     } else {
       setNote("");
       setAvailableTimeSlot([]);

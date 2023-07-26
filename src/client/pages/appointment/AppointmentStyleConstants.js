@@ -109,6 +109,73 @@ const AppointmentStyles = () => {
 
     "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "500" }
   };
+  const otherAppointmentDialog = {
+    width: "600px",
+    margin: "auto"
+  };
+  const otherAppointmentDialogPaper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const otherAppointmentDialogTitleWrapper = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const otherAppointmentDialogTitle = {
+    fontSize: "14px",
+    fontWeight: "bold",
+    color: (theme) => theme.palette.header.titleColor
+  };
+  const otherAppointmentDialogWrapper = {
+    display: "flex",
+    justifyContent: "space-between",
+    marginLeft: "4px",
+    marginRight: "1px"
+  };
+  const otherAppointmentDialogClose = {
+    color: (theme) => theme.palette.secondary.main,
+    float: "right"
+  };
+  const otherAppointmentDialogContentBg = {
+    backgroundColor: (theme) => theme.palette.primary.contrastText
+  };
+  const otherAppointmentDialogContent = {
+    display: "flex",
+    justifyContent: "start",
+    marginBottom: "40px"
+  };
+  const otherAppointmentTime = { color: "#232429", fontSize: "14px", fontWeight: "600" };
+
+  const otherAppointmentDate = { color: "#232429", fontSize: "14px", fontWeight: "600", marginRight: "40px" };
+  const otherAppointmentTabSection = { display: "flex", justifyContent: "space-between", marginBottom: "40px" };
+  const otherAppointmentTabButton = {
+    width: "152px",
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    padding: "8px 20px",
+    border: "0.50px #84858F solid",
+    textTransform: "capitalize"
+  };
+  const otherAppointmentTabButtonActive = {
+    width: "152px",
+    color: "#84858F",
+    fontSize: "14px",
+    fontWeight: "500",
+    padding: "8px 20px",
+    border: "0.50px #84858F solid",
+    textTransform: "capitalize"
+  };
+  const otherAppointmentSubmitButton = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    mt: 4,
+    mb: 3,
+    pl: 3,
+    pr: 3,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize"
+  };
   const yourSelection = {
     marginBottom: "12px",
     marginLeft: "12px",
@@ -844,7 +911,21 @@ const AppointmentStyles = () => {
     addonTitle,
     appointmentIconButton,
     appointmentClose,
-    titleCloseBoxAppointment
+    titleCloseBoxAppointment,
+    otherAppointmentDialog,
+    otherAppointmentDialogPaper,
+    otherAppointmentDialogTitle,
+    otherAppointmentDialogWrapper,
+    otherAppointmentDialogTitleWrapper,
+    otherAppointmentDialogClose,
+    otherAppointmentDialogContentBg,
+    otherAppointmentDialogContent,
+    otherAppointmentTime,
+    otherAppointmentDate,
+    otherAppointmentTabSection,
+    otherAppointmentTabButtonActive,
+    otherAppointmentTabButton,
+    otherAppointmentSubmitButton
   };
 };
 export default AppointmentStyles;

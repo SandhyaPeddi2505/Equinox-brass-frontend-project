@@ -7,8 +7,8 @@ import { get, find as _find } from "lodash";
 import { locales } from "@translations";
 import EditServiceGroupDialog from "../dialog/editServiceGroup";
 import ServiceGroupDialog from "../dialog/addNewServiceGroup";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ServiceStyles from "../ServicesStyleConstants";
+import EditIcon from "@assets/images/svg/editAction.svg";
 
 function ServiceGroup(props) {
   const {
@@ -102,12 +102,21 @@ function ServiceGroup(props) {
                   icon={
                     <Box sx={{ display: "flex" }}>
                       {IconURL && <img src={IconURL} alt="" />}
-                      <Typography variant="body2" sx={{ paddingLeft: "8px", paddingRight: "8px" }}>
+                      <Typography
+                        variant="body2"
+                        sx={
+                          selectedGroupId === serviceGrp.serviceGroupId
+                            ? ServiceStyles().selectedGroupText
+                            : ServiceStyles().unSelectedGroupText
+                        }
+                      >
                         {serviceGrp.serviceGroupName}
                       </Typography>
                       {serviceGrp.serviceGroupId === selectedGroupId ? (
-                        <EditOutlinedIcon
-                          sx={{ height: "16px", width: "16px" }}
+                        <img
+                          src={EditIcon}
+                          alt=""
+                          style={ServiceStyles().selectedGroupEditIcon}
                           onClick={() => {
                             openEditDialog(serviceGrp);
                           }}

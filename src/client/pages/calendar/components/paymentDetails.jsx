@@ -34,6 +34,7 @@ import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice"
 import { showSnackBar } from "@redux/slices/global";
 import CloseIcon from "@mui/icons-material/Close";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getDateTime } from "@utils/date.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getFullName } from "@utils/appointment.js";
 import Backdrop from "@components/loader";
@@ -173,7 +174,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.availabilityUpdated,
+            message: successMessage.paymentUpdated,
             type: "success"
           })
         );
@@ -206,7 +207,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
       };
       updateMarkAsPaid1(payload);
     } else {
-      setIsValidForm(false)
+      setIsValidForm(false);
     }
     e.preventDefault();
   };
@@ -272,7 +273,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {serviceDetails?.date_and_time}
+              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
             </Typography>
             <br />
             {isAdmin ? (
@@ -329,9 +330,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               </Box>
             )}
           </Box>
-          {!isValidForm &&
+          {!isValidForm && (
             <Typography sx={CalendarStyles().validationText}>{locales[language].INVOICE_VALIDATION_MESSAGE}</Typography>
-          }
+          )}
         </form>
         <Box sx={{ textAlign: "center", marginTop: "32px" }}>
           <Button onClick={handleUpdateClose} sx={CalendarStyles().updateNoButton}>
@@ -409,7 +410,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
                     {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{addOn?.name}</div>
+                      return <div key={key}>{addOn?.name}</div>;
                     })}
                   </Typography>
                 </Grid>

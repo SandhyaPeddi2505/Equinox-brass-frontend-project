@@ -253,7 +253,7 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.clientNotes} />
+                  <Notes notes={customerData?.appointmentNotes} />
                 </TabPanel>
               </TabContext>
             </Box>

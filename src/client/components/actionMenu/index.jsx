@@ -7,6 +7,7 @@ import EditAction from "@assets/images/svg/editAction.svg";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Print } from "@mui/icons-material";
 import PrintIcon from "@mui/icons-material/Print";
+import CommonStyleConstants from "../CommonStyleConstants";
 
 const ITEM_HEIGHT = 48;
 const defaultProps = {
@@ -85,6 +86,7 @@ const ActionMenu = (props) => {
               onClick={() => {
                 handleActionClick(rowData, option);
               }}
+              sx={CommonStyleConstants().EditDeleteHover}
             >
               {option === ACTION_OPTIONS.EDIT ? <img src={EditAction} /> : null}
               {option === ACTION_OPTIONS.DELETE ? <img src={DeleteAction} /> : null}
