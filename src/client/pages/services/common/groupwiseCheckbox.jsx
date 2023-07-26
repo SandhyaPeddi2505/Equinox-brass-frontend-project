@@ -39,7 +39,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
   const [submitInProgress, setSubmitInProgress] = useState(false);
-
   useEffect(() => {
     if (!servicesData.length) {
       dispatch(getServicesData())

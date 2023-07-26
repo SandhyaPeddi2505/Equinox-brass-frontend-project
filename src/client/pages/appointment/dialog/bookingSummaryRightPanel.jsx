@@ -48,7 +48,7 @@ function BookingSummaryRightPanel({
   setGratuityType,
   recurringDetails,
   servicesWithRecurring,
-  isFormEditMode
+  isDisableFormValues
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -87,94 +87,98 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={AppointmentStyles().microdermabrasionBox}>
-            <Grid container spacing={1}>
-              {" "}
-              {services?.length
-                ? services.map((item, index) => {
-                    if (
-                      index < 6 &&
-                      serviceSelection?.length &&
-                      serviceSelection.find((e) => e.id === item.id) &&
-                      item?.trainerPref
-                    ) {
-                      return (
-                        <>
-                          {" "}
-                          <Grid item lg={12} md={12}>
-                            <Box
-                              sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
-                              key={item.id}
-                            >
+            {" "}
+            {services?.length
+              ? services.map((item, index) => {
+                  if (
+                    index < 6 &&
+                    serviceSelection?.length &&
+                    serviceSelection.find((e) => e.id === item.id) &&
+                    item?.trainerPref
+                  ) {
+                    return (
+                      <>
+                        {" "}
+                        <Box
+                          sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                          key={item.id}
+                        >
+                          <Grid container spacing={1}>
+                            <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
                                 {item.name}
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
-                              <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography
-                                  sx={
-                                    (AppointmentStyles().microdermabrasionRate,
-                                    { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "3px" })
-                                  }
-                                >
-                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$0"}
-                                </Typography>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate, {width: "70px", textAlign: "right", fontSize:"12px"}}>
-                                  ${getPriceFormat(item.basePrice)}
-                                </Typography>
-                                {!isFormEditMode && (
-                                  <Close
-                                    sx={AppointmentStyles().rateCloseButton}
-                                    onClick={() => handleRemoveService(item)}
-                                  />
-                                )}
-                              </Box>
-                            </Box>
+                            </Grid>
+
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
+                              </Typography>
+                            </Grid>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                              <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                ${getPriceFormat(item.basePrice)}
+                              </Typography>
+                            </Grid>
                           </Grid>
-                          {item.addOns?.length
-                            ? item.addOns.map((eachAddOn) => {
-                                return (
-                                  <Grid item lg={12} md={12} key={eachAddOn.id} sx={{ paddingLeft: "10px" }}>
-                                    <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                          <Box sx={{ display: "flex", gap: 1 }}>
+                            {!isDisableFormValues && (
+                              <Close
+                                sx={AppointmentStyles().rateCloseButton}
+                                onClick={() => handleRemoveService(item)}
+                              />
+                            )}
+                          </Box>
+                        </Box>
+                        {item.addOns?.length
+                          ? item.addOns.map((eachAddOn) => {
+                              return (
+                                <Box
+                                  sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}
+                                  key={item.id}
+                                >
+                                  <Grid container spacing={1}>
+                                    <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                                       <Typography sx={AppointmentStyles().addonTitle}>
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
-                                      <Box sx={{ display: "flex" }}>
-                                        <Typography
-                                          sx={
-                                            (AppointmentStyles().microdermabrasionRate,
-                                            { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "10px" })
-                                          }
-                                        >
-                                          $0
-                                        </Typography>
-                                        <Typography
-                                          sx={
-                                            (AppointmentStyles().microdermabrasionRate,
-                                            { fontSize: "12px", marginRight: "7px", width: "70px", textAlign: "right" })
-                                          }
-                                        >
-                                          ${getPriceFormat(eachAddOn.rate)}
-                                        </Typography>
-                                        {!isFormEditMode && (
-                                          <Close
-                                            sx={AppointmentStyles().rateCloseButton}
-                                            onClick={() => handleAddOnChange(eachAddOn)}
-                                          />
-                                        )}
-                                      </Box>
-                                    </Box>
+                                    </Grid>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                      <Typography
+                                        sx={
+                                          (AppointmentStyles().microdermabrasionRate,
+                                          { fontSize: "12px", marginRight: "7px" })
+                                        }
+                                      ></Typography>
+                                    </Grid>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                      <Typography
+                                        sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
+                                      >
+                                        ${getPriceFormat(eachAddOn.rate)}
+                                      </Typography>
+                                    </Grid>
                                   </Grid>
-                                );
-                              })
-                            : ""}
-                        </>
-                      );
-                    }
-                  })
-                : ""}
-            </Grid>
+                                  <Box sx={{ display: "flex", gap: 1 }}>
+                                    {!isDisableFormValues && (
+                                      <Close
+                                        sx={AppointmentStyles().rateCloseButton}
+                                        onClick={() => handleAddOnChange(eachAddOn)}
+                                      />
+                                    )}
+                                  </Box>
+                                </Box>
+                              );
+                            })
+                          : ""}
+                      </>
+                    );
+                  }
+                })
+              : ""}
           </Box>
-          {!isFormEditMode && (
+          {!isDisableFormValues && (
             <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
               <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
             </Box>
