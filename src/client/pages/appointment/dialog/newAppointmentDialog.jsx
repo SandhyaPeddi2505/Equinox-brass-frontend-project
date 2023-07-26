@@ -16,6 +16,7 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
+import { first as _first } from "lodash";
 
 const NewAppointmentDialog = ({
   isOpen,
@@ -224,9 +225,7 @@ const NewAppointmentDialog = ({
       stepCount: 1,
       caption: locales[language].SELECT_LOCATION,
       subCaption: get(selectedStates, "location")
-        ? get(selectedStates, "location.name")
-          ? get(selectedStates, "location.name")
-          : get(selectedStates, "location.locationName")
+        ? get(selectedStates, "location.name") || get(selectedStates, "location.locationName")
         : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
@@ -248,10 +247,10 @@ const NewAppointmentDialog = ({
       stepCount: 2,
       caption: locales[language].SELECT_SERVICES,
       subCaption:
-        serviceSelectionGrouped?.length > 0 && get(serviceSelectionGrouped, "[0].serviceGroupName")
-          ? get(serviceSelectionGrouped, "[0].serviceGroupName") +
-            " " +
-            (serviceSelectionGrouped?.length > 1 ? remainingServiceCount : "")
+        serviceSelectionGrouped?.length > 0
+          ? `${_first(serviceSelectionGrouped)?.serviceGroupName} ${
+              (serviceSelectionGrouped?.length > 1 && remainingServiceCount) || ""
+            }`
           : locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectServices
@@ -275,7 +274,10 @@ const NewAppointmentDialog = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (serviceAddOns.length &&
+          _first(serviceAddOns)?.name + " " + (serviceAddOns.length > 1 ? `+${serviceAddOns.length - 1}` : "")) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
@@ -420,7 +422,7 @@ const NewAppointmentDialog = ({
           if (item !== "undefined") {
             modifiedData.push({
               serviceGroupName: item,
-              serviceGroupId: grouped_data[item][0]?.eventGroupId,
+              serviceGroupId: _first(grouped_data[item])?.eventGroupId,
               services: grouped_data[item]
             });
           }
