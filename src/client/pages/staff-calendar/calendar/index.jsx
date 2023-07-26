@@ -34,7 +34,7 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-
+const ShowAddEventPopover = lazy(() => import("@pages/calendar/components/popover/showAddEventPopover"));
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
@@ -416,6 +416,29 @@ const CalenderView = () => {
     setWeekStart(moment(date).startOf("week").format());
     setDateAnchorEl(null);
   };
+
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [popOverPosition, setPopOverPosition] = useState({});
+  const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
+  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
+  const openSlotPopover = Boolean(slotAnchorEl);
+  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
+  const handleSelectSlot = (event, e) => {
+    setSlotAnchorEl(event.currentTarget);
+    setSelectedEmptySlot(event);
+    setShowAddEvent(true);
+    const position = {
+      x: event?.box?.x,
+      y: event?.box?.y
+    };
+    setPopOverPosition(position);
+  };
+
+  const handleCloseShowAddEvent = () => {
+    setShowAddEvent(false);
+    setSlotAnchorEl(null);
+  };
+
   return !isLoading ? (
     <>
       <Box sx={CalendarStyles().calendarHeaderContainer}>
@@ -629,6 +652,7 @@ const CalenderView = () => {
             scrollToTime={new Date()}
             selectable
             resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
             onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
             components={{
               event: CustomEvent // Override the default Event component
@@ -655,6 +679,7 @@ const CalenderView = () => {
             scrollToTime={new Date()}
             selectable
             resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
             onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
             components={{
               event: CustomEvent, // Override the default Event component
@@ -679,6 +704,22 @@ const CalenderView = () => {
           sx={CalendarStyles().popOverMainContainer}
         >
           <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+        </Popover>
+        <Popover
+          open={showAddEvent}
+          id={idSlotPopover}
+          anchorEl={slotAnchorEl}
+          onClose={handleCloseShowAddEvent}
+          anchorOrigin={{
+            vertical: popOverPosition?.y,
+            horizontal: popOverPosition?.x
+          }}
+        >
+          <ShowAddEventPopover
+            event={selectedEmptySlot}
+            onClose={handleCloseShowAddEvent}
+            trainerId={navigations?.data?.employeeId}
+          />
         </Popover>
       </Box>
     </>

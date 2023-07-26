@@ -34,6 +34,7 @@ export default function AddOtherDialog(props) {
     return initialState;
   });
   const [selectedMeetingType, setMeetingType] = useState(null);
+  const [showError, setShowError] = useState(false);
   const durations = {
     0: { duration: 24, unit: "hr" },
     1: { duration: 30, unit: "min" },
@@ -60,15 +61,17 @@ export default function AddOtherDialog(props) {
   ];
   const handleChangeSelect = (event) => {
     console.log(event.target.value);
+    setShowError(!showError);
     setMeetingType(event.target.value);
   };
 
   const submitDetails = () => {
+    if (!selectedMeetingType) setShowError(!showError);
     const payload = {
       date: moment(startTime).format("YYYY-MM-DD"),
       startTime: moment(startTime).format("YYYY-MM-DD hh:mm:ss"),
       endTime: moment(endTime).format("YYYY-MM-DD hh:mm:ss"),
-      trainerId: event?.resourceId,
+      trainerId: event?.resourceId || props?.trainerId,
       otherAppointentType: selectedMeetingType
       // otherAppointmentId: "2"
     };
@@ -139,15 +142,12 @@ export default function AddOtherDialog(props) {
                         );
                       })}
                     </Select>
+                    {showError&&<Typography>Please Select the reason.</Typography>}
                   </FormControl>
                 </Box>
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
-                <Button
-                  autoFocus
-                  sx={AppointmentStyles().otherAppointmentSubmitButton}
-                  onClick={submitDetails}
-                >
+                <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>
                   Submit
                 </Button>
               </DialogActions>

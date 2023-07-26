@@ -3,7 +3,7 @@ import "../appointment/index.scss";
 import React, { useState } from "react";
 import CalendarView from "../calendar/index.jsx";
 import NewAppointmentButton from "../common/newAppointmentButton";
-
+import StaffCalendar from "../staff-calendar/calendar/index"
 const Appointment = () => {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
@@ -22,7 +22,7 @@ const Appointment = () => {
         setSuccessData={setSuccessData}
       />
 
-      {!isAppointmentOpen && <CalendarView />}
+      {!isAppointmentOpen && <StaffCalendar />}
     </>
   );
 };
