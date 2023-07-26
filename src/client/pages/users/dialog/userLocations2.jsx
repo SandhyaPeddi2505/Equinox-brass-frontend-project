@@ -125,7 +125,7 @@ const userLocations2 = (props) => {
             const location = {};
             location.id = loc.id;
             location.name = loc.name;
-            location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.address = `${loc.addressLine1}${loc.addressLine2 ? (", " + loc.addressLine2) : ""}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
