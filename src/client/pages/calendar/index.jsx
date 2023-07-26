@@ -54,14 +54,14 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  const selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedLocation?.locationId
+      locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
