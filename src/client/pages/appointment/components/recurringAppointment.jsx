@@ -126,11 +126,13 @@ const RecurringAppointment = ({
   ]);
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
+      const dateOnDayInput=filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.date_of_month;
       serviceSelectedData();
+      setOnDayInput(dateOnDayInput)
     }
     else{
       setDaysCheckBoxesData([...daysCheckBoxesData]);
-    }
+    }   
   }, [filteredMultiRecurringPayload]);
 
   const serviceSelectedData = () => {
