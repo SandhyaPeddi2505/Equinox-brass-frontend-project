@@ -99,7 +99,6 @@ const Client = (props) => {
               isOpenSuccessPopup={isOpenSuccessPopup}
               setIsOpenSuccessPopup={setIsOpenSuccessPopup}
               successData={successData}
-              defaultStep={1}
             />
           )}
           <Button disableRipple sx={ClientStyles().backButton}>

@@ -16,14 +16,16 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
-import { first as _first } from "lodash";
+import { first as _first, isEmpty } from "lodash";
+
 const QuickBookAppointment = ({
   isOpen,
   onClose,
   handleClose,
   defaultServiceGroup,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  clientDetails
 }) => {
   const formRef = useRef();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -276,7 +278,10 @@ const QuickBookAppointment = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      subCaption: serviceAddOns.length ? serviceAddOns.length : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption:
+        (serviceAddOns.length &&
+          _first(serviceAddOns)?.name + " " + (serviceAddOns.length > 1 ? `+${serviceAddOns.length - 1}` : "")) ||
+        locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
@@ -431,24 +436,17 @@ const QuickBookAppointment = ({
     }
   }, [serviceSelection, servicePackageSelection]);
   useEffect(() => {
-    if (clientDetails && Object.keys(appointmentDetails)?.length) {
+    if (clientDetails && !isEmpty(clientDetails)) {
+      setIsShowBackButton(true);
       setIsShowAddAppointmentLine(true);
-      const customer = appointmentDetails?.customer && JSON.parse(JSON.stringify(appointmentDetails.customer));
-      if (customer) {
-        delete customer.serviceDetail;
-        delete customer.servicePaymentDetails;
-        setCustomerId(customer.customerId);
-        setSelectedCustomer({
-          clientId: customer.customerId,
-          value: customer.customerId,
-          ...customer,
-          firstName: customer.firstname,
-          lastName: customer.lastname,
-          name: `${customer.firstname} ${customer.lastname}`
-        });
-
-        setSelectUserApproach(USER_APPROACH.EXISTING);
-      }
+      setCustomerId(clientDetails.clientId);
+      setSelectedCustomer({
+        clientId: clientDetails.clientId,
+        value: clientDetails.clientId,
+        ...clientDetails,
+        name: `${clientDetails.firstName} ${clientDetails.lastName}`
+      });
+      setSelectUserApproach(USER_APPROACH.EXISTING);
     }
   }, [clientDetails]);
   return (
@@ -468,6 +466,7 @@ const QuickBookAppointment = ({
           setSuccessData={setSuccessData}
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
+          appointmentDetails={clientDetails}
         />
       ) : (
         <Dialog

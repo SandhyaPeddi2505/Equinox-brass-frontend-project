@@ -181,7 +181,6 @@ const AppointmentDetails = () => {
           isOpenSuccessPopup={isOpenSuccessPopup}
           setIsOpenSuccessPopup={setIsOpenSuccessPopup}
           successData={successData}
-          defaultStep={4}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
