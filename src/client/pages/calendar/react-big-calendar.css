@@ -812,7 +812,7 @@ scrollbar-width: none;
 }
 
 .rbc-day-slot.rbc-time-column, .rbc-time-header-content {
-  min-width: 13% !important;
+  min-width: 15.2 vw !important;
 }
 
 .rbc-event-label {

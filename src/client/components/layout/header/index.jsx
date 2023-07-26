@@ -149,6 +149,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
       localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
+      window.location.reload();
     }
   };
 
