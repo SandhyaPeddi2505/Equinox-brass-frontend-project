@@ -38,8 +38,8 @@ export default function EditServiceGroupDialog(props) {
   const { open, seteditopen, editdata, setRefreshServiceGroup, setSelectedGroupId } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
-      name: "",
-      description: ""
+      name: editdata?.serviceGroupName,
+      description: editdata?.description
     }
   });
   const globalReducer = useSelector((state) => state.globalReducer);
