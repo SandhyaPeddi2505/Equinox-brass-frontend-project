@@ -101,13 +101,18 @@ function AvailabilityTimeSlots({
         {timeslotClicked && (
           <FormGroup>
             <FormControlLabel
-              sx={{ paddingLeft: "13px" }}
+              sx={{
+                paddingLeft: "13px",
+                "&.MuiFormControlLabel-label": {
+                  fontSize: "14px",
+                  fontWeight: "500"
+                }
+              }}
               control={
                 <Checkbox
+                  label
                   sx={{
                     color: "#E4E4E4",
-                    fontSize: "14px",
-                    fontWeight: "500",
                     "&.Mui-checked": {
                       color: "#8C71DF"
                     }
