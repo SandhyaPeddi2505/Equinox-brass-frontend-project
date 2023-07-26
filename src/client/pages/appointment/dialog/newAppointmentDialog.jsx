@@ -16,7 +16,7 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
-import _ from "lodash";
+import { first as _first } from "lodash";
 const NewAppointmentDialog = ({
   isOpen,
   onClose,
@@ -249,7 +249,7 @@ const NewAppointmentDialog = ({
       caption: locales[language].SELECT_SERVICES,
       subCaption:
         serviceSelectionGrouped?.length > 0
-          ? `${_.first(serviceSelectionGrouped)?.serviceGroupName} ${
+          ? `${_first(serviceSelectionGrouped)?.serviceGroupName} ${
               (serviceSelectionGrouped?.length > 1 && remainingServiceCount) || ""
             }`
           : locales[language].STEPPER_REQUIRED_TEXT,
@@ -420,7 +420,7 @@ const NewAppointmentDialog = ({
           if (item !== "undefined") {
             modifiedData.push({
               serviceGroupName: item,
-              serviceGroupId: _.first(grouped_data[item])?.eventGroupId,
+              serviceGroupId: _first(grouped_data[item])?.eventGroupId,
               services: grouped_data[item]
             });
           }

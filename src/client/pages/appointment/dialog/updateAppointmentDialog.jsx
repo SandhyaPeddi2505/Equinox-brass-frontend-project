@@ -17,7 +17,7 @@ import SelectAddons from "@pages/appointment/components/selectAddons";
 import { getAllValidServices } from "@utils/appointment";
 import { checkPractitionerData } from "../../../utils/appointment";
 import get from "lodash.get";
-import _ from "lodash";
+import { first as _first } from "lodash";
 const UpdateAppointmentDialog = ({
   appointmentDetails,
   isOpen,
@@ -309,7 +309,7 @@ const UpdateAppointmentDialog = ({
       caption: locales[language].SELECT_SERVICES,
       subCaption:
         serviceSelectionGrouped?.length > 0
-          ? `${_.first(serviceSelectionGrouped)?.serviceGroupName} ${
+          ? `${_first(serviceSelectionGrouped)?.serviceGroupName} ${
               (serviceSelectionGrouped?.length > 1 && remainingServiceCount) || ""
             }`
           : locales[language].STEPPER_REQUIRED_TEXT,
@@ -317,7 +317,7 @@ const UpdateAppointmentDialog = ({
         <SelectServices
           isDisableFormValues={true}
           locationId={selectedStates?.location?.id}
-          defaultServiceGroup={serviceSelection?.length && _.first(serviceSelection)}
+          defaultServiceGroup={serviceSelection?.length && _first(serviceSelection)}
           clientId={customerId}
           selectUserApproach={selectUserApproach}
           selectedGroupId={selectedGroupId}
@@ -395,7 +395,7 @@ const UpdateAppointmentDialog = ({
           practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
-          defaultService={serviceSelection?.length && _.first(serviceSelection)}
+          defaultService={serviceSelection?.length && _first(serviceSelection)}
           handleClose={handleCloseDialog}
         />
       )
@@ -484,7 +484,7 @@ const UpdateAppointmentDialog = ({
       const modifiedData = Object.keys(grouped_data).map((item) => {
         return {
           serviceGroupName: item,
-          serviceGroupId: _.first(grouped_data[item])?.eventGroupId,
+          serviceGroupId: _first(grouped_data[item])?.eventGroupId,
           services: grouped_data[item]
         };
       });
