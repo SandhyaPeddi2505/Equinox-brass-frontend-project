@@ -46,7 +46,7 @@ export const columnsData = (locales, language) => {
     {
       field: "firstName",
       valueGetter: (params) => `${params.row.firstName || ""} ${params.row.lastName || ""}`,
-      headerName: locales[language].NAME,
+      headerName: locales[language].PRACTITIONER_NAME,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,
@@ -62,7 +62,7 @@ export const columnsData = (locales, language) => {
     },
     {
       field: "locations",
-      headerName: locales[language].LOCATIONS,
+      headerName: locales[language].LOCATION,
       headerAlign: "left",
       minWidth: 150,
       flex: 1,

@@ -172,7 +172,6 @@ const userLocations2 = (props) => {
   };
 
   const handleLocationChange = (e, newValue) => {
-    console.log(e.target.value, newValue);
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
@@ -336,7 +335,7 @@ const userLocations2 = (props) => {
       validationOnly: true,
       ignoreWarnings: true,
       user: {
-        externalId: userData?.employeeId || 0,
+        externalId: userData?.externalId || userData?.employeeId || 0,
         firstName: userData?.firstName || "",
         lastName: userData?.lastName || "",
         applicationId: 1,
@@ -451,7 +450,6 @@ const userLocations2 = (props) => {
   const getLocationsObj = () => {
     const locs = [];
     locations.map((loc) => {
-      console.log(loc.id);
       locs.push({ label: loc?.name, id: loc?.id });
     });
     return locs;

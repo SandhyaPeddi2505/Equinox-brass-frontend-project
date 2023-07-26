@@ -830,7 +830,10 @@ scrollbar-width: none;
   justify-content: space-between;
   flex-direction: column
 }
-
+.rbc-day-slot .rbc-event {
+  margin: 2px;
+  width: 96% !important; 
+}
 .rbc-addons-dnd-resizable {
   width: 100% !important
 }
