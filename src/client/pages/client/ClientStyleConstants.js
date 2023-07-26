@@ -147,8 +147,6 @@ const ClientStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
-    display: "flex",
-    justifyContent: "space-between",
     padding: "0 16px 0 28px",
     "&:hover": {
       cursor: "pointer",
@@ -749,7 +747,15 @@ const ClientStyles = () => {
       }
     }
   };
-
+  const notesTypoLabel = { color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" };
+  const fiberManualRecordRoundedIcon = {
+    marginLeft: "4px",
+    marginRight: "4px",
+    color: "#D9D9D9",
+    height: "8px",
+    width: "8px",
+    marginTop: "5px"
+  };
   const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
   const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
   return {
@@ -869,7 +875,9 @@ const ClientStyles = () => {
     dropdownBackground,
     appointmentHistoryTable,
     appointmentHistoryTableHead,
-    selectList
+    selectList,
+    notesTypoLabel,
+    fiberManualRecordRoundedIcon
   };
 };
 
