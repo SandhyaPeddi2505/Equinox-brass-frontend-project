@@ -11,3 +11,26 @@ export const getRoutes = (data) => {
     });
   return allRoutes;
 };
+
+export const getAllServices = (data) => {
+  const serviceGrps = [];
+  const grpdata = data;
+  grpdata.length > 0 &&
+    grpdata.map((sg) => {
+      const servicesData = [];
+      sg?.services?.length > 0 &&
+        sg?.services?.map((s) => {
+          servicesData.push(s);
+          s.services.length > 0 &&
+            s.services.map((ss) => {
+              servicesData.push(ss);
+              ss.services.length > 0 &&
+                ss.services.map((sss) => {
+                  servicesData.push(sss);
+                });
+            });
+        });
+      serviceGrps.push({ ...sg, services: servicesData });
+    });
+  return serviceGrps;
+};

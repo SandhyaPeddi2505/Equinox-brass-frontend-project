@@ -53,6 +53,7 @@ const Services = (props) => {
     dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
+        dispatch(setServicesData(resp.data));
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setIsLoading(false);
       })
@@ -79,13 +80,13 @@ const Services = (props) => {
     setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
-  useEffect(() => {
-    dispatch(getServicesData())
-      .unwrap()
-      .then((resp) => {
-        dispatch(setServicesData(resp.data));
-      });
-  }, []);
+  // useEffect(() => {
+  //   dispatch(getServicesData())
+  //     .unwrap()
+  //     .then((resp) => {
+  //       dispatch(setServicesData(resp.data));
+  //     });
+  // }, []);
 
   useEffect(() => {
     // Update on isOpen Change
@@ -262,6 +263,7 @@ const Services = (props) => {
                 servicesListData={listData}
                 subServiceGroupCheckbox={subServiceGroupCheckbox}
                 setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+                setRefreshServiceGroup={setRefreshServiceGroup}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -286,6 +288,7 @@ const Services = (props) => {
         setIsLoading={setIsAddOn}
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}
