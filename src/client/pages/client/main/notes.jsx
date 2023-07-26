@@ -494,9 +494,7 @@ const Notes = (props) => {
                           {data?.modifiedOn ? (
                             <>
                               {locales[language].MODIFIED_DATE}
-                              <span
-                                style={{ color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" }}
-                              >
+                              <span style={ClientStyles().notesTypoLabel}>
                                 {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
                                 {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
                               </span>
@@ -505,9 +503,7 @@ const Notes = (props) => {
                             <>
                               {locales[language].CREATED_DATE} {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
                               I
-                              <span
-                                style={{ color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" }}
-                              >
+                              <span style={ClientStyles().notesTypoLabel}>
                                 {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
                               </span>
                             </>
@@ -517,20 +513,12 @@ const Notes = (props) => {
                           {data?.modifiedBy ? (
                             <>
                               {locales[language].MODIFIED_BY}
-                              <span
-                                style={{ color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" }}
-                              >
-                                {data?.modifiedBy}
-                              </span>
+                              <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
                             </>
                           ) : (
                             <>
                               {locales[language].CREATED_BY}{" "}
-                              <span
-                                style={{ color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" }}
-                              >
-                                {data?.createdBy}
-                              </span>
+                              <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
                             </>
                           )}
                         </Typography>
@@ -740,17 +728,7 @@ const Notes = (props) => {
                       <Box sx={ClientStyles().defaultContent}>
                         {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
                       </Box>
-                      <FiberManualRecordRoundedIcon
-                        fontSize="1px"
-                        sx={{
-                          marginLeft: "4px",
-                          marginRight: "4px",
-                          color: "#D9D9D9",
-                          height: "8px",
-                          width: "8px",
-                          marginTop: "5px"
-                        }}
-                      />
+                      <FiberManualRecordRoundedIcon fontSize="1px" sx={ClientStyles().fiberManualRecordRoundedIcon} />
                       <Box sx={ClientStyles().defaultContent}>
                         {selectedList?.modifiedOn
                           ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
