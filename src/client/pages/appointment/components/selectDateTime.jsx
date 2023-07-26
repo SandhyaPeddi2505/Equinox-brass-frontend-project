@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Typography, Box, Grid, Paper, Divider, Chip, IconButton } from "@mui/material";
-import { find as _find } from "lodash";
+import { find as _find, first as _first, isEmpty } from "lodash";
 import { locales } from "@translations";
 import CloseIcon from "@mui/icons-material/Close";
 import DateCalendarNotes from "./dateCalendarNotes";
@@ -66,11 +66,11 @@ const SelectDateTime = ({
   // for default selection of tabs while naviagting
   useEffect(() => {
     if (servicesWithPractitioners?.length) {
-      const serviceGrp = servicesWithPractitioners[0];
+      const serviceGrp = _first(servicesWithPractitioners);
       if (serviceGrp.serviceGroupId) {
-        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].id,
+            serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           });
         }
@@ -81,7 +81,7 @@ const SelectDateTime = ({
   }, [servicesWithPractitioners]);
 
   useEffect(() => {
-    if (locationId && Object.keys(selectedCriteria)?.length) {
+    if (locationId && !isEmpty(selectedCriteria)) {
       const apiPayload = {
         selectedIds: [],
         unselectedIds: null,
@@ -127,7 +127,7 @@ const SelectDateTime = ({
   };
 
   useEffect(() => {
-    if (Object.keys(availabilitiesPayload)?.length) {
+    if (!isEmpty(availabilitiesPayload)) {
       fetchAvailabilities({ ...availabilitiesPayload, selectedDate: getYearMonthDateFormat(selectedDate) });
     }
   }, [availabilitiesPayload, selectedDate]);
