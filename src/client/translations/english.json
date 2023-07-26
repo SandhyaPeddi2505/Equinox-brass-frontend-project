@@ -476,5 +476,6 @@
   "SKU_REQUIRE": "SKU is required.",
   "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
   "STEPPER_REQUIRED_TEXT": "Enter the required information",
-  "AMOUNT": "Amount"
+  "AMOUNT": "Amount",
+  "QUICK_BOOK": "Quick Book"
 }

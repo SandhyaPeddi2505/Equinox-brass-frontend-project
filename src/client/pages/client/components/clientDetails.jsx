@@ -40,10 +40,14 @@ const Client = (props) => {
   const [successData, setSuccessData] = useState(null);
 
   useEffect(() => {
-    const onClickMethod = () => {};
+    const onClickMethod = () => {
+      setIsOpenAppointmentDialog(true);
+    };
     const btnAttr = {
       pageHeader: "Client",
+      title: locales[language].QUICK_BOOK,
       onClickMethod,
+      disabled: !detailsData,
       isVisible: true
     };
 
@@ -72,6 +76,7 @@ const Client = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
+  console.log(detailsData);
   return (
     <>
       {!isLoading ? (
@@ -86,7 +91,7 @@ const Client = (props) => {
           )}
           {isOpenAppointmentDialog && (
             <UpdateAppointmentDialog
-              // appointmentDetails={appointmentDetails}
+              appointmentDetails={detailsData}
               isOpen={isOpenAppointmentDialog}
               onClose={() => setIsOpenAppointmentDialog(false)}
               handleAppointmentSuccess={handleAppointmentSuccess}
@@ -94,6 +99,7 @@ const Client = (props) => {
               isOpenSuccessPopup={isOpenSuccessPopup}
               setIsOpenSuccessPopup={setIsOpenSuccessPopup}
               successData={successData}
+              defaultStep={1}
             />
           )}
           <Button disableRipple sx={ClientStyles().backButton}>
