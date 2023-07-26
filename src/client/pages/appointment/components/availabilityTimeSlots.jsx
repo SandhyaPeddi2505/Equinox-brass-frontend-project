@@ -408,51 +408,6 @@ function AvailabilityTimeSlots({
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
       )}
-      {/* {timeslotClicked && (
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                sx={{
-                  color: "#E4E4E4",
-                  "&.Mui-checked": {
-                    color: "#8C71DF"
-                  }
-                }}
-                checked={isRecurring}
-                onChange={handleCheckboxChange}
-              />
-            }
-            label={locales[language].SET_RECURRING}
-          />
-        </FormGroup>
-      )} */}
-      {/* {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
-        <RecurringAppointment
-          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-          selectedSlotDate={selectedSlotDate}
-          timesSlot={timesSlot}
-          selectedDate={selectedDate}
-          selectedStates={selectedStates}
-          selecteSerId={selectedCriteria?.serviceId}
-          selectedSlots={selectedSlots}
-          selectedSlotEmpID={selectedSlotEmpID}
-        />
-      ) : (
-        isRecurring &&
-        timeslotClicked && (
-          <RecurringAppointment
-            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-            selectedSlotDate={selectedSlotDate}
-            timesSlot={timesSlot}
-            selectedDate={selectedDate}
-            selectedStates={selectedStates}
-            selecteSerId={selectedCriteria?.serviceId}
-            selectedSlots={selectedSlots}
-            selectedSlotEmpID={selectedSlotEmpID}
-          />
-        )
-      )} */}
     </>
   );
 }
