@@ -124,7 +124,11 @@ const CalenderView = () => {
     });
   };
 
+  const [slotAnchorEl, setSlotAnchorEl] = useState(null);
+  const openSlotPopover = Boolean(slotAnchorEl);
+  const idSlotPopover = openSlotPopover ? "simple-popover-slot" : undefined;
   const handleSelectSlot = (event, e) => {
+    setSlotAnchorEl(event.currentTarget);
     setSelectedEmptySlot(event);
     setShowAddEvent(true);
     const position = {
@@ -135,6 +139,7 @@ const CalenderView = () => {
   };
   const handleCloseShowAddEvent = () => {
     setShowAddEvent(false);
+    setSlotAnchorEl(null);
   };
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
@@ -564,7 +569,8 @@ const CalenderView = () => {
         {/* For Showing ADD Event and Other */}
         <Popover
           open={showAddEvent}
-          anchorEl={showAddEvent}
+          id={idSlotPopover}
+          anchorEl={slotAnchorEl}
           onClose={handleCloseShowAddEvent}
           anchorOrigin={{
             vertical: popOverPosition?.y,
