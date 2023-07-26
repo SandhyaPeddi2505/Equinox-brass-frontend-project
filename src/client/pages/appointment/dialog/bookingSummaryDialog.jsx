@@ -29,9 +29,8 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode,
   services,
-  isDisableFormValues
+  isUpdateAppointment
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -221,7 +220,7 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
-    if (isFormEditMode) {
+    if (isUpdateAppointment) {
       const updateAppointmentPayload = {
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
@@ -318,8 +317,7 @@ const BookingSummaryDialog = ({
                     gratuityPercent={gratuityPercent}
                     setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
-                    isFormEditMode={isFormEditMode}
-                    isDisableFormValues={isDisableFormValues}
+                    isUpdateAppointment={isUpdateAppointment}
                   />
                 </Grid>
                 <Grid item lg={5} md={5}>
@@ -357,7 +355,7 @@ const BookingSummaryDialog = ({
                 {serviceSelection?.length > 0 && (
                   <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
-                    {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
+                    {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
                 )}
               </Box>

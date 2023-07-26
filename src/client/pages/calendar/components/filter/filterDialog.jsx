@@ -49,7 +49,6 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
     if (isSkipFirstRun.current) {
