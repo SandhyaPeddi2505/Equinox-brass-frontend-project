@@ -70,8 +70,11 @@ function BookingSummaryRightPanel({
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Grid container spacing={1}>
-          <Grid item lg={10}>
+          <Grid item lg={8}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+          </Grid>
+          <Grid item lg={2}>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
           <Grid item lg={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
@@ -107,7 +110,15 @@ function BookingSummaryRightPanel({
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                               <Box sx={{ display: "flex", gap: 1 }}>
-                                <Typography sx={AppointmentStyles().microdermabrasionRate}>
+                                <Typography
+                                  sx={
+                                    (AppointmentStyles().microdermabrasionRate,
+                                    { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "3px" })
+                                  }
+                                >
+                                  {item?.taxdetails?.tax ? item?.taxdetails?.tax : "$0"}
+                                </Typography>
+                                <Typography sx={AppointmentStyles().microdermabrasionRate, {width: "70px", textAlign: "right", fontSize:"12px"}}>
                                   ${getPriceFormat(item.basePrice)}
                                 </Typography>
                                 {!isFormEditMode && (
@@ -131,7 +142,15 @@ function BookingSummaryRightPanel({
                                         <Typography
                                           sx={
                                             (AppointmentStyles().microdermabrasionRate,
-                                            { fontSize: "12px", marginRight: "7px" })
+                                            { fontSize: "12px", width: "40px", textAlign: "right", marginRight: "10px" })
+                                          }
+                                        >
+                                          $0
+                                        </Typography>
+                                        <Typography
+                                          sx={
+                                            (AppointmentStyles().microdermabrasionRate,
+                                            { fontSize: "12px", marginRight: "7px", width: "70px", textAlign: "right" })
                                           }
                                         >
                                           ${getPriceFormat(eachAddOn.rate)}

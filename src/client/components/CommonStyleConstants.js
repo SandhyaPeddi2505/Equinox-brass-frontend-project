@@ -13,15 +13,6 @@ const CommonStyleConstants = () => {
     backgroundColor: "#fff !important"
   };
 
-  const stepperHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
-  const stepperTitleProp = {
-    fontWeight: "700",
-    fontSize: "14px",
-    color: "#44455D",
-    paddingLeft: "53px",
-    paddingTop: "10px"
-  };
-  const stepperDivider = { marginLeft: "54px", marginRight: "32px", marginTop: "4px", marginBottom: "4px" };
   const stepperStepsColumn = { minWidth: "md", maxWidth: "lg", height: "518px", overflowY: "auto" };
 
   const stepperCloseButtonsRight = {
@@ -56,7 +47,7 @@ const CommonStyleConstants = () => {
     "&:hover": {
       bgcolor: (theme) => theme.palette.button.main
     },
-    padding: "8px 16px",
+    padding: "5px 32px",
     textTransform: "capitalize"
   };
   const proceedButtons = {
@@ -68,6 +59,11 @@ const CommonStyleConstants = () => {
     },
     textTransform: "capitalize",
     ml: 1
+  };
+  const EditDeleteHover = {
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
   };
   const proceedButtonsAppointment = {
     bgcolor: (theme) => theme.palette.button.main,
@@ -170,7 +166,7 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
-  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px" } };
+  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh" } };
   const selectDropDownBG = {
     PaperProps: {
       style: {
@@ -341,9 +337,6 @@ const CommonStyleConstants = () => {
     stepperBoxAppointment,
     newAppoinmentStepperbg,
     stepperGridBorderRight,
-    stepperHeaderBox,
-    stepperDivider,
-    stepperTitleProp,
     stepperStepsColumn,
     stepperButtonsRight,
     headerMenuItem,
@@ -369,6 +362,7 @@ const CommonStyleConstants = () => {
     proceedButtonsAppointment,
     assignedText,
     confirmNoButton,
+    EditDeleteHover,
     confirmYesButton,
     headerButton,
     headerButtonLoading,

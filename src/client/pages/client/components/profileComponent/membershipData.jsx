@@ -12,7 +12,7 @@ function membershipData(props) {
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
-        <Typography sx={ClientStyles().profileDataTitle}>{locales[language].MEMBERSHIP_DATA}</Typography>
+        <Typography sx={ClientStyles().profileDataTitle}>{locales[language].ENGAGEMENT_INFO}</Typography>
       </Box>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>
         <Grid item lg={3} md={3}>

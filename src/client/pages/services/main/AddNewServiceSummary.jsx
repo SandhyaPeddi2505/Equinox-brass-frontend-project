@@ -1,4 +1,5 @@
-import { Box, Chip, Divider, FormLabel, Grid, Typography } from "@mui/material";
+import { Box, Chip, Divider, FormLabel, Grid, IconButton, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 
 import React from "react";
 import ServiceStyles from "./ServicesStyleConstants";
@@ -6,7 +7,15 @@ import { locales } from "@translations";
 import { experimentalStyled as styled } from "@mui/material/styles";
 import { useSelector } from "react-redux";
 
-const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selectedComplList, isAddOn, groupName }) => {
+const AddNewServiceSummary = ({
+  getValues,
+  addOnsData,
+  selectedAddOnsList,
+  selectedComplList,
+  isAddOn,
+  groupName,
+  handleClose
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
 
@@ -47,17 +56,18 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
     <Box>
       <Grid container spacing={2}>
         <Grid item xs={12}>
-          <Typography
-            sx={{
-              fontWeight: "700",
-              fontSize: "14px",
-              color: (theme) => theme.palette.header.titleColor,
-              marginBottom: "8px"
-            }}
-            gutterBottom
-          >
-            {summary?.name} <Chip label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR} />
-          </Typography>
+          <Box sx={ServiceStyles().createServiceHeaderBox}>
+            <Typography sx={ServiceStyles().createServiceTitle} gutterBottom>
+              {summary?.name}
+              <Chip
+                label={summary?.serviceType ? locales[language].ADDONS : locales[language].REGULAR}
+                sx={ServiceStyles().groupServiceChip}
+              />
+            </Typography>
+            <IconButton onClick={handleClose} aria-label="close" sx={ServiceStyles().createServiceIconClose}>
+              <CloseIcon sx={ServiceStyles().createServiceClose} />
+            </IconButton>
+          </Box>
         </Grid>
         <Grid item xs={12}>
           <Typography
@@ -68,7 +78,7 @@ const AddNewServiceSummary = ({ getValues, addOnsData, selectedAddOnsList, selec
           </Typography>
         </Grid>
         <Grid item xs={12}>
-          <Divider sx={{ mt: 2, mb: 2 }}></Divider>
+          <Divider sx={ServiceStyles().createServiceDivider}></Divider>
         </Grid>
         <Grid item xs={12} container spacing={2}>
           <Item>
