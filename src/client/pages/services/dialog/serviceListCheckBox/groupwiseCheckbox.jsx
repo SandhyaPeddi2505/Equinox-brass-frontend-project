@@ -183,7 +183,8 @@ const GroupwiseCheckbox = ({
 
     checkBoxDataList?.map((list) => {
       if (list?.services.length) {
-        list.services?.map(({ serviceId, eventServiceType, complementoryEventTypeIds }) => {
+        list.services?.map(({ serviceId, eventServiceType, complementoryEventTypeIds, isServiceGroup }) => {
+          console.log(isServiceGroup);
           const parentMapped =
             type === locales[language].REGULAR.toUpperCase() &&
             complementoryEventTypeIds?.length &&
@@ -213,8 +214,15 @@ const GroupwiseCheckbox = ({
               <FormGroup>
                 <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                 {services?.map(
-                  ({ serviceId, serviceName, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
-                    if (showGroupServices.includes(`S${serviceId}`)) {
+                  ({
+                    serviceId,
+                    serviceName,
+                    eventServiceType,
+                    addOnEventTypeIds,
+                    complementoryEventTypeIds,
+                    isServiceGroup
+                  }) => {
+                    if (showGroupServices.includes(`S${serviceId}`) && !isServiceGroup) {
                       return (
                         <FormControlLabel
                           key={serviceId}
