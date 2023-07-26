@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel,Box } from "@mui/material";
 import { locales } from "@translations";
 import {
   getName,
@@ -82,6 +82,58 @@ function AvailabilityTimeSlots({
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
   };
+
+  const renderRecurringComponent=()=>{
+    return(
+      <>
+      {timeslotClicked && (
+        <FormGroup>
+          <FormControlLabel
+            control={
+              <Checkbox
+                sx={{
+                  color: "#E4E4E4",
+                  "&.Mui-checked": {
+                    color: "#8C71DF"
+                  }
+                }}
+                checked={isRecurring}
+                onChange={handleCheckboxChange}
+              />
+            }
+            label={locales[language].SET_RECURRING}
+          />
+        </FormGroup>
+      )}
+      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
+        <RecurringAppointment
+          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+          selectedSlotDate={selectedSlotDate}
+          timesSlot={timesSlot}
+          selectedDate={selectedDate}
+          selectedStates={selectedStates}
+          selecteSerId={selectedCriteria?.serviceId}
+          selectedSlots={selectedSlots}
+          selectedSlotEmpID={selectedSlotEmpID}
+        />
+      ) : (
+        isRecurring &&
+        timeslotClicked && (
+          <RecurringAppointment
+            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+            selectedSlotDate={selectedSlotDate}
+            timesSlot={timesSlot}
+            selectedDate={selectedDate}
+            selectedStates={selectedStates}
+            selecteSerId={selectedCriteria?.serviceId}
+            selectedSlots={selectedSlots}
+            selectedSlotEmpID={selectedSlotEmpID}
+          />
+        )
+      )}
+      </>
+    );
+  }
 
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
@@ -249,7 +301,9 @@ function AvailabilityTimeSlots({
   const renderTimeSlotButtons = (timeSlot) => {
     if (timeSlot.startTime && timeSlot.endTime) {
       return (
+        <>
         <Grid item lg={4} key={timeSlot.employeeId}>
+          <Box sx={{padding:"0px",display:"flex",flexDirection:"column"}}>
           <Button
             sx={
               isSlotSelected(timeSlot, selectedSlots)
@@ -260,7 +314,11 @@ function AvailabilityTimeSlots({
           >
             {renderSlot(timeSlot.startTime)} - {renderSlot(timeSlot.endTime)}{" "}
           </Button>
+          {isSlotSelected(timeSlot, selectedSlots)&&renderRecurringComponent()}
+          </Box>
         </Grid>
+      
+        </>
       );
     }
   };
@@ -290,6 +348,7 @@ function AvailabilityTimeSlots({
                       })
                     : getNoSlotsMessage()}
                 </Grid>
+              
               </>
             );
           })}
@@ -318,6 +377,7 @@ function AvailabilityTimeSlots({
                       })
                     : ""}
                 </Grid>
+               
               </>
             );
           })}
@@ -325,7 +385,7 @@ function AvailabilityTimeSlots({
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
       )}
-      {timeslotClicked && (
+      {/* {timeslotClicked && (
         <FormGroup>
           <FormControlLabel
             control={
@@ -343,8 +403,8 @@ function AvailabilityTimeSlots({
             label={locales[language].SET_RECURRING}
           />
         </FormGroup>
-      )}
-      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
+      )} */}
+      {/* {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
         <RecurringAppointment
           filteredMultiRecurringPayload={filteredMultiRecurringPayload}
           selectedSlotDate={selectedSlotDate}
@@ -369,7 +429,7 @@ function AvailabilityTimeSlots({
             selectedSlotEmpID={selectedSlotEmpID}
           />
         )
-      )}
+      )} */}
     </>
   );
 }
