@@ -60,8 +60,7 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   useEffect(() => {
     if (calendarView === "day") {
@@ -69,7 +68,7 @@ const CalenderView = () => {
       const tempEvents = [];
       const params = {
         date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-        locationId: defaulLocation[0]?.locationId
+        locationId: selectedLocation?.locationId
       };
       dispatch(getResourcesList(params))
         .unwrap()

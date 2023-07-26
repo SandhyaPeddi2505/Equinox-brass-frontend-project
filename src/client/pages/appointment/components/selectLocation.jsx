@@ -71,7 +71,7 @@ const SelectLocation = ({
       isSkipSecondRun.current = false;
       return;
     }
-    if (locationData && Object.keys(locationData)?.length && !selectedStates?.location) {
+    if (locationData && !isEmpty(locationData) && !selectedStates?.location) {
       const data = locationData.find((item) => item.type === constants.locationType);
       const defaultLocation = data || null;
       if (defaultLocation && !selectedStates?.location?.id) {
