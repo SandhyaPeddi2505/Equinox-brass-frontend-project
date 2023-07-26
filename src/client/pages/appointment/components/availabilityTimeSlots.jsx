@@ -20,7 +20,7 @@ import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import { breakTimingsIntoSlots } from "@utils/breakTimingsIntoSlots";
+import { breakTimingsIntoSlots, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -169,13 +169,13 @@ function AvailabilityTimeSlots({
         any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
+            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
             : allSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
+            ? sortTimeSlots(getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
             : allUnSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )

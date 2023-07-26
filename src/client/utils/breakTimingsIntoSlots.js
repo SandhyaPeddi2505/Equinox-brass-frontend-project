@@ -1,7 +1,15 @@
 import { DATE_CONFIG } from "@config/app-config";
 import { renderSlot } from "./appointment";
 import { getMilitaryTime, getYearMonthDateFormat } from "./date";
+import { sortBy as _sortBy } from "lodash";
 
+export function sortTimeSlots(timeSlots) {
+  const timeToMinutes = (timeString) => {
+    const [hours, minutes] = timeString.split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+  return _sortBy(timeSlots, (event) => timeToMinutes(event.startTime));
+}
 export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, existingEndTime) {
   return (
     (slotStartTime >= existingStartTime && slotStartTime < existingEndTime) ||
@@ -52,6 +60,5 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
     }
     slotStartTime = new Date(slotStartTime.getTime() + 30 * 60000); // Increment slot start time by 30 minutes
   }
-
   return dividedTimeSlots;
 }
