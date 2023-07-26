@@ -479,5 +479,7 @@
   "FAILED_TO_UPDATE_APPOINTMENT": "Failed to update appointment.",
   "SKU_REQUIRE": "SKU is required.",
   "INVOICE_VALIDATION_MESSAGE": "Please Enter Invoice Id",
-  "STEPPER_REQUIRED_TEXT":"Enter the required information"
+  "STEPPER_REQUIRED_TEXT":"Enter the required information",
+  "CREATION_DATE":"Creation Date",
+  "APPOINTMENT_DATE_AND_TIME":"Appointment Date & Time"
 }
