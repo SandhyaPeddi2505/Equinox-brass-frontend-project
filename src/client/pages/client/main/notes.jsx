@@ -44,6 +44,7 @@ import DeleteAction from "@assets/images/svg/deleteAction.svg";
 import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
 import { useMsal, useAccount } from "@azure/msal-react";
+import Backdrop from "@components/loader";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -58,16 +59,32 @@ const Notes = (props) => {
   } = useForm();
 
   const dispatch = useDispatch();
-  const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+  const filteredNotesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
+  const notesList = viewOnlyGeneralNotes
+    ? filteredNotesList?.filter((note) => note.type === 2)
+    : filteredNotesList;
   const { accounts } = useMsal();
   const account = useAccount(accounts[0] || {});
   const createdBy = account?.name;
-  const { clientId, sharingOptions, noteTypes } = props;
+  const { clientId, sharingOptions, noteTypes, hideEditIconAndfilter, viewOnlyGeneralNotes } = props;
+
   useEffect(() => {
-    dispatch(fetchSharingOptionsListing());
+    dispatch(fetchSharingOptionsListing())
+      .unwrap()
+      .then((resp) => {
+        setshowLoader(false);
+      })
+      .catch(() => {
+        setshowLoader(false);
+      });
     dispatch(fetchGetNoteType());
     dispatch(fetchAllnotes(clientId));
   }, []);
+  
+  useEffect(() => {
+    setAllNotes(notesList);
+    setSelectedList(notesList?.[0]);
+  }, [filteredNotesList]);
 
   const [allNotes, setAllNotes] = useState(notesList);
   const [selectedList, setSelectedList] = useState(notesList?.[0]);
@@ -93,6 +110,7 @@ const Notes = (props) => {
   const [displayCountError, setDisplayCountError] = useState(false);
   const globalReducer = useSelector((state) => state.globalReducer);
   const [characterCount, setCharacterCount] = useState(0);
+  const [showLoader, setshowLoader] = useState(true);
 
   const { language } = globalReducer;
   const maxCharacters = 300;

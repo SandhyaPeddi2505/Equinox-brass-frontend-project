@@ -20,6 +20,9 @@ import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
+import { get } from "lodash";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+
 
 const Client = (props) => {
   const navigate = useNavigate();
@@ -39,6 +42,11 @@ const Client = (props) => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
 
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const roleNames = selectedSpaLocation.roles.map(role => role.roleName);
+  console.log('roleNames',roleNames);
+
+  const soapRole = roleNames.some(role => role?.toUpperCase() === ('Spa Manager').toUpperCase() || role?.toUpperCase() === ('Practitioner').toUpperCase() || role?.toUpperCase() === ('Admin').toUpperCase());
   useEffect(() => {
     const onClickMethod = () => {
       setIsOpenAppointmentDialog(true);
