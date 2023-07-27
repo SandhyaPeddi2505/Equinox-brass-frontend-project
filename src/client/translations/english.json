@@ -366,7 +366,7 @@
   "SEARCH_LOCATION": "Search Location",
   "SERVICE_PACKAGE": "Service Package",
   "REGULAR_SERVICE": "Use regular service instead",
-  "PART_OF_PACKAGE": "This service is part of one of your packages!",
+  "PART_OF_PACKAGE": "This mark signifies that service is part of one of your packages!",
   "SERVICE_NOTE": " If you prefer not to use it from the package, you can change it under 'Your selection",
   "CLICK_HERE": "click here",
   "USE_FROM_SERVICE_PACKAGE": "to use this service from package.",
