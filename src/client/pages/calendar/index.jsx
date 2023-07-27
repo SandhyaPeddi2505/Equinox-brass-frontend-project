@@ -15,7 +15,8 @@ import TuneIcon from "@mui/icons-material/Tune";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import flatten from "lodash.flatten";
+import  flatten from "lodash.flatten";
+import { isEmpty } from "lodash";
 import { getResourcesList } from "@redux/slices/universalCalendar.slice";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
@@ -54,8 +55,11 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  let selectedSPALocation = {};
 
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
