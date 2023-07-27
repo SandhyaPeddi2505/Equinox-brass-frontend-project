@@ -345,7 +345,7 @@ const CalendarStyles = () => {
     width: "260px",
     wordWrap: "break-word"
   };
-  const loginIcon = { color: "rgb(140 113 223)" };
+  const loginIcon = { color: "rgb(140 113 223)", marginRight: "5px", width: "15px" };
 
   const calendarHeaderContainer = {
     display: "flex",

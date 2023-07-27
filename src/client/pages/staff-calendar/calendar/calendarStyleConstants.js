@@ -264,7 +264,7 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "gray"
   };
-  const loginIcon = { color: "rgb(140 113 223)" };
+  const loginIcon = { color: "rgb(140 113 223)", marginRight: "5px", width: "15px" };
 
   const calendarHeaderContainer = {
     display: "flex",
@@ -708,11 +708,14 @@ const CalendarStyles = () => {
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
   const checkInText = {
+    display: "flex",
+    gap: "8px",
+    marginRight: "10px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px",
-    cursor: "pointer"
+    cursor: "pointer",
+    lineHeight: "1"
   };
   const checkedInText = {
     fontWeight: "500",
