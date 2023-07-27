@@ -6,23 +6,23 @@ import ServicePackage from "@pages/client/main/servicePackage";
 import Notes from "@pages/client/main/notes";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import Profile from "./profileComponent/index";
-import { MEMBERSHIP_TYPE, REDUX_KEYS } from "@config/app-config";
+import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
-import { addServicesData } from "@redux/slices/services.slice";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
 import dialogUserImg from "@assets/images/user-img.png";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import ClientPreferences from "@pages/client/preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
 
 const Client = (props) => {
+  const navigate = useNavigate();
   const { clientId } = useParams();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -100,9 +100,9 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          <Button disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(clientRoutes.list)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
-            Back
+            {locales[language].BACK}
           </Button>
           <Box sx={ClientStyles().tabPanelPaper}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
