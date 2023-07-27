@@ -27,7 +27,7 @@ const details = (props) => {
     email: technicianDetails?.email || "",
     alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
-    gender: "",
+    gender: ["Male", "Female", "NA"].includes.technicianDetails?.gender ? technicianDetails?.gender : "Select Gender",
     joiningDate: technicianDetails?.joiningDate || "",
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
@@ -77,27 +77,8 @@ const details = (props) => {
       createdBy: technicianDetails?.createdBy,
       modifiedBy: getCachedUser().username,
       locationId: technicianDetails?.locationId,
-      locations: technicianDetails?.locations?.map((item) => item.id),
-      addressList: technicianDetails?.addressList?.map((item) => {
-        return {
-          addressId: item.addressId,
-          addressLine1: item.addressLine1,
-          addressLine2: item.addressLine2,
-          addressType: item.addressType,
-          asyncRequest: item.asyncRequest,
-          city: item.city,
-          country: item.country,
-          createdBy: item.createdBy,
-          createdOn: item.createdOn,
-          employeeId: item.employeeId,
-          ignoreWarnings: item.ignoreWarnings,
-          modifiedBy: item.modifiedBy,
-          modifiedOn: item.modifiedOn,
-          state: item.state,
-          validationOnly: item.validationOnly,
-          zip: item.zip
-        };
-      })
+      locationList: technicianDetails?.locations?.map((item) => item.id),
+      addressList: technicianDetails?.addressList
     };
 
     dispatch(updateTechnicianDetailsData(payload))
