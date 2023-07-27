@@ -139,7 +139,7 @@ const FilterDialogTabs = ({
   const reqBody = {
     locationId: defaulLocation[0]?.locationId,
     date: dayjs(datePref),
-    customerId: customerId?.clientId,
+    customerId,
     service: selectedServices,
     gender: genderPref,
     practitionerIds: practitionerId
