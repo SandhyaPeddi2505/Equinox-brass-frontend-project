@@ -297,13 +297,13 @@ const CalendarStyles = () => {
   const warningConfirmContainer = { ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } };
   const paidButton = {
     background: "white",
-    color: "lightgreen",
-    fontSize: "10px",
+    color: "#16d5a5",
+    fontSize: "12px",
     height: "24px",
     width: "auto",
-    textTransform: "capitalize",
+    textTransform: "uppercase",
     borderRadius: "10px",
-    border: "1px solid green",
+    border: "1px solid #16d5a5",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "white"
@@ -859,7 +859,7 @@ const CalendarStyles = () => {
   const paidFlag = {
     position: "absolute",
     top: 0,
-    left: "0px" //left value should equal to left padding of parent box
+    left: 0
   };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
@@ -1112,6 +1112,12 @@ const CalendarStyles = () => {
   const wordWrap = {
     wordBreak: "break-word"
   };
+  const clientDetailsBox = {
+    paddingLeft: "10px"
+  };
+  const paidClientDetailsBox = {
+    paddingLeft: "15px"
+  };
   const recurringIcon ={paddingRight: "3px",paddingBottom:"5px"}
   return {
     changeTrainerCalendarViewText,
@@ -1314,6 +1320,8 @@ const CalendarStyles = () => {
     paymentGridPadding,
     textCaptilize,
     validationText,
+    clientDetailsBox,
+    paidClientDetailsBox,
     recurringIcon
   };
 };

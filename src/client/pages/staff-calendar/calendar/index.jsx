@@ -253,7 +253,10 @@ const CalenderView = () => {
             setIsPopOver(e.target);
           }}
         >
-          <Box component="div">
+          <Box
+            component="div"
+            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+          >
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>

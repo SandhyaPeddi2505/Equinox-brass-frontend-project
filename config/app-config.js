@@ -490,6 +490,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

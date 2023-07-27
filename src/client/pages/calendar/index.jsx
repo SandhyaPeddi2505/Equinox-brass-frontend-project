@@ -15,7 +15,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import  flatten from "lodash.flatten";
+import flatten from "lodash.flatten";
 import { isEmpty } from "lodash";
 import { getResourcesList } from "@redux/slices/universalCalendar.slice";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -66,7 +66,7 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationId
+      locationId: selectedSPALocation?.locationIdy
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -253,7 +253,10 @@ const CalenderView = () => {
             setIsPopOver(e.target);
           }}
         >
-          <Box component="div">
+          <Box
+            component="div"
+            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+          >
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
