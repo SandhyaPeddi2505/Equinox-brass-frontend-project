@@ -60,8 +60,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [isValidForm, setIsValidForm] = useState(true);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+
   const getAddOnsRate = () => {
     if (serviceDetails?.addOn) {
       return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
@@ -77,11 +77,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     return subTotal;
   };
   const subTotal = calculateSubTotal();
-  const [gratuity, setGratuity] = useState(gratuityAmount ? getPercentage(gratuityAmount, subTotal) : 15);
-  const isAdminTrue = (defaulLocation) => {
-    if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
-      return true;
-    } else return false;
+  const [gratuity, setGratuity] = useState(
+    gratuityAmount ? getPriceFormat(getPercentage(gratuityAmount, subTotal)) : 15
+  );
+  const isAdminTrue = () => {
+    return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
@@ -107,7 +107,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const handleGratuityDelete = () => {
     setGratuityAmount(0);
   };
-  const isAdmin = isAdminTrue(defaulLocation);
+  const isAdmin = isAdminTrue();
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
@@ -317,6 +317,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     })}
                   </Select>
                 </FormControl>
+                <br />
+                <br />
                 <FormControl fullWidth>
                   <TextField
                     size="small"
@@ -492,8 +494,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     ? customGratuityType === GRATUITY.CUSTOM_DOLLAR
                       ? " "
                       : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                    : `(${getPercentage(gratuityAmount, subTotal)}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-                  ${gratuityAmount}
+                    : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
+                  ${getPriceFormat(gratuityAmount)}
                 </Typography>
               )}
             </Grid>

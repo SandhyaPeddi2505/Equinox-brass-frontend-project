@@ -17,6 +17,7 @@ import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { getResourcesList, calendarFilter } from "@redux/slices/universalCalendar.slice";
+import { isEmpty } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
@@ -28,6 +29,7 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
+import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -54,8 +56,11 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  let selectedSPALocation = {};
 
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
@@ -199,38 +204,6 @@ const CalenderView = () => {
     []
   );
 
-  const getEventServicesFormatted = (services) => {
-    if (services?.length > 0) {
-      return services?.map((item) => {
-        const serviceName = item?.name;
-        const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-        return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-      });
-    }
-  };
-
-  const getTimeDurationFormatted = (startDate, endDate) => {
-    // Format start time
-    const startTime = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Format end time
-    const endTime = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Calculate duration in minutes
-    const duration = Math.round((endDate - startDate) / 1000 / 60);
-
-    // Construct the final output string
-    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
-  };
-
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
@@ -295,10 +268,10 @@ const CalenderView = () => {
               <Typography
                 component="span"
                 sx={{
-                  marginLeft: "8px",
                   fontWeight: "600",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   lineHeight: "18px",
+                  paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref).secondaryColor
                 }}
@@ -317,17 +290,17 @@ const CalenderView = () => {
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
               {event?.clientType}
             </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event?.services)}</Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {getEventServicesFormatted(event?.services, language)}
+            </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          {event?.isRecurring ? (
+          {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img src={shuffleIcon} />
             </Box>
-          ) : (
-            ""
           )}
         </Box>
       </>
