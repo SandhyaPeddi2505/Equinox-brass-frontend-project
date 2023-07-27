@@ -139,6 +139,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -147,6 +148,9 @@ module.exports = {
     edit: "/event-types/edit/",
     details: "/event-types/details/",
     register: "/event-types/register"
+  },
+  clientRoutes: {
+    list: "/client"
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",

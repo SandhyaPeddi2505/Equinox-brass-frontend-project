@@ -200,13 +200,17 @@ const CalenderView = () => {
   );
 
   const getEventServicesFormatted = (services) => {
+    let serviceName = "";
     if (services?.length > 0) {
-      return services?.map((item) => {
-        const serviceName = item?.name;
-        const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-        return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
+      services?.forEach((item) => {
+        const addOnsLength = item?.addOn?.length;
+        const addonsInfo = addOnsLength > 0 ? `+ ${addOnsLength} ${locales[language].ADDONS}` : "";
+        serviceName = `${item?.name} ${addonsInfo}`;
+
+        return serviceName;
       });
     }
+    return serviceName;
   };
 
   const getTimeDurationFormatted = (startDate, endDate) => {
@@ -296,8 +300,9 @@ const CalenderView = () => {
                 component="span"
                 sx={{
                   fontWeight: "600",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   lineHeight: "18px",
+                  paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref).secondaryColor
                 }}
@@ -321,12 +326,10 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          {event?.isRecurring ? (
+          {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img src={shuffleIcon} />
             </Box>
-          ) : (
-            ""
           )}
         </Box>
       </>

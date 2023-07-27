@@ -40,6 +40,7 @@ import { getFullName } from "@utils/appointment.js";
 import Backdrop from "@components/loader";
 import { getPriceFormat, getPercentage } from "@utils/appointment";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import { first as _first } from "lodash";
 
 export default function PaymentDetails({ servicePaymentDetails, serviceDetails, customerDetails, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -77,11 +78,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     return subTotal;
   };
   const subTotal = calculateSubTotal();
-  const [gratuity, setGratuity] = useState(gratuityAmount ? getPercentage(gratuityAmount, subTotal) : 15);
+  const [gratuity, setGratuity] = useState(
+    gratuityAmount ? getPriceFormat(getPercentage(gratuityAmount, subTotal)) : 15
+  );
   const isAdminTrue = (defaulLocation) => {
-    if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
-      return true;
-    } else return false;
+    return _first(defaulLocation)?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
@@ -492,8 +493,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     ? customGratuityType === GRATUITY.CUSTOM_DOLLAR
                       ? " "
                       : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                    : `(${getPercentage(gratuityAmount, subTotal)}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-                  ${gratuityAmount}
+                    : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
+                  ${getPriceFormat(gratuityAmount)}
                 </Typography>
               )}
             </Grid>
