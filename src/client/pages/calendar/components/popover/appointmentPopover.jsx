@@ -278,7 +278,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                           ),
                           startAdornment: (
                             <InputAdornment position="start">
-                              <img src={CalendarBlueIcon} />
+                              <img src={CalendarBlueIcon} width={20} />
                             </InputAdornment>
                           )
                         }}
