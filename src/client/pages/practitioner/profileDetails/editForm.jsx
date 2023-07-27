@@ -27,7 +27,7 @@ const details = (props) => {
     email: technicianDetails?.email || "",
     alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
-    gender: ["Male", "Female", "NA"].includes.technicianDetails?.gender ? technicianDetails?.gender : "Select Gender",
+    gender: technicianDetails?.gender || "",
     joiningDate: technicianDetails?.joiningDate || "",
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
