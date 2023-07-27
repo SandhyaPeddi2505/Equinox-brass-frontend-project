@@ -252,7 +252,6 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
-          sx={{ position: "relative" }}
         >
           <Box
             component="div"
@@ -301,7 +300,7 @@ const CalenderView = () => {
           </Box>
           {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
-              <img src={shuffleIcon} />
+              <img  style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
           )}
         </Box>

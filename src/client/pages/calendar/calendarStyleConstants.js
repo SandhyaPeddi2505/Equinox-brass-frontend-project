@@ -403,7 +403,7 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "8px 0px 2px"
+    padding: "4px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
@@ -418,7 +418,7 @@ const CalendarStyles = () => {
     lineHeight: "12px",
     textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px",
+    marginRight: "0px",
     marginLeft: "0px"
   };
   const clientTypeText = {
@@ -1118,6 +1118,7 @@ const CalendarStyles = () => {
   const paidClientDetailsBox = {
     paddingLeft: "15px"
   };
+  const recurringIcon ={paddingRight: "3px",paddingBottom:"5px"}
   return {
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
@@ -1320,7 +1321,8 @@ const CalendarStyles = () => {
     textCaptilize,
     validationText,
     clientDetailsBox,
-    paidClientDetailsBox
+    paidClientDetailsBox,
+    recurringIcon
   };
 };
 
