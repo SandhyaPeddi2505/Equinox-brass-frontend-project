@@ -18,19 +18,14 @@ const AddNewServiceSummary = ({
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const servicesData = useSelector((state) => state.services);
-
   const selectedAdOns = [];
-  servicesData?.addOnsData?.data?.data?.map((service) => {
-    service?.services?.map((addOns) => {
-      selectedAddOnsList.includes(addOns.serviceId) && selectedAdOns.push(addOns.serviceName);
-    });
+  servicesData?.allServices?.data?.map((service) => {
+    selectedAddOnsList.includes(service.serviceId) && selectedAdOns.push(service.serviceName);
   });
 
   const selectedComple = [];
-  servicesData?.addOnsData?.data?.data?.map((service) => {
-    service?.services?.map((addOns) => {
-      selectedComplList.includes(addOns.serviceId) && selectedComple.push(addOns.serviceName);
-    });
+  servicesData?.allServices?.data?.map((service) => {
+    selectedComplList.includes(service.serviceId) && selectedComple.push(service.serviceName);
   });
 
   const { language } = globalReducer;

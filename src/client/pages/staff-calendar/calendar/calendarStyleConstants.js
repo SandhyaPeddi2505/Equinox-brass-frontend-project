@@ -344,7 +344,8 @@ const CalendarStyles = () => {
     lineHeight: "18px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#737485",
-    marginTop: "8px"
+    marginTop: "8px",
+    marginLeft: "8px"
   };
   const serviceText = {
     fontWeight: "400",
