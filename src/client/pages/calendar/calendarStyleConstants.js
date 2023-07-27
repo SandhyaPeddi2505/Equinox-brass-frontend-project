@@ -826,7 +826,7 @@ const CalendarStyles = () => {
   const checkInText = {
     display: "flex",
     gap: "8px",
-    marginRight: "20px",
+    marginRight: "10px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",

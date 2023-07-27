@@ -7,27 +7,23 @@ import { DATE_CONFIG } from "@config/app-config";
 export default function Notes({ notes }) {
   return (
     <>
-      {notes &&
-        notes.length &&
-        notes.map((note) => {
-          return (
-            <>
-              <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
-                {note?.date && moment(note?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
-              </Typography>
-              <Typography
-                sx={{
-                  ...CalendarStyles().profileData,
-                  ...CalendarStyles().textCaptilize,
-                  ...CalendarStyles().smallFont
-                }}
-              >
-                {note?.notes && note?.notes}
-              </Typography>
-              <br />
-            </>
-          );
-        })}
+      {notes && (
+        <>
+          <Typography sx={{ ...CalendarStyles().profileDataLabel, ...CalendarStyles().smallFont }}>
+            {notes?.date && moment(notes?.date).format(`${DATE_CONFIG.DATE_FORMAT_DASH}`)}
+          </Typography>
+          <Typography
+            sx={{
+              ...CalendarStyles().profileData,
+              ...CalendarStyles().textCaptilize,
+              ...CalendarStyles().smallFont
+            }}
+          >
+            {notes?.notes && notes?.notes}
+          </Typography>
+          <br />
+        </>
+      )}
     </>
   );
 }
