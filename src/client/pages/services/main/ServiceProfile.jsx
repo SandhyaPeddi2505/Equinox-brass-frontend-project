@@ -36,7 +36,8 @@ const ServiceProfile = ({
   servicesListData,
   subServiceGroupCheckbox,
   setSubServiceGroupCheckbox,
-  serviceGrpCheck
+  serviceGrpCheck,
+  setRefreshServiceGroup
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -506,6 +507,7 @@ const ServiceProfile = ({
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
         isSubService={isSubService}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       />
     </Box>
   );

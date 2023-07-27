@@ -350,9 +350,9 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               {locales[language].NOTES}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-              {selectedEvent?.notes &&
-                selectedEvent?.notes?.length &&
-                selectedEvent?.notes?.map((x) => <div key={x}>{x?.notes}</div>)}
+              {selectedEvent?.appointmentNotes &&
+                selectedEvent?.appointmentNotes?.length &&
+                selectedEvent?.appointmentNotes?.map((x) => <div key={x}>{x?.notes}</div>)}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().footerButtons}>

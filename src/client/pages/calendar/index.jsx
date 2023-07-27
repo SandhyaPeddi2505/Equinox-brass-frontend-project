@@ -54,15 +54,14 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: defaulLocation?.length && defaulLocation[0]?.locationId
+      locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -142,7 +141,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 22px",
+      padding: "0px 6px 4px 0px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -299,6 +298,7 @@ const CalenderView = () => {
               <Typography
                 component="span"
                 sx={{
+                  marginLeft: "8px",
                   fontWeight: "600",
                   fontSize: "13px",
                   lineHeight: "18px",

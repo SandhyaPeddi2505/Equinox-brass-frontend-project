@@ -201,6 +201,7 @@ const AddNewServiceDialog = ({
         setRecodeAddedSuccessfully(true);
         setGroupId(0);
         setGroupName("");
+        setRefreshServiceGroup(true);
         setSelectedAddOnsList([]);
         setSelectedComplList([]);
       })
