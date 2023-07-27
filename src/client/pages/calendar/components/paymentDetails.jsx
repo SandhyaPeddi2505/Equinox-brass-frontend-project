@@ -40,6 +40,7 @@ import { getFullName } from "@utils/appointment.js";
 import Backdrop from "@components/loader";
 import { getPriceFormat, getPercentage } from "@utils/appointment";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
+import get from "lodash.get";
 
 export default function PaymentDetails({ servicePaymentDetails, serviceDetails, customerDetails, selectedEvent }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -60,8 +61,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [isValidForm, setIsValidForm] = useState(true);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+
   const getAddOnsRate = () => {
     if (serviceDetails?.addOn) {
       return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
@@ -78,8 +79,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   };
   const subTotal = calculateSubTotal();
   const [gratuity, setGratuity] = useState(gratuityAmount ? getPercentage(gratuityAmount, subTotal) : 15);
-  const isAdminTrue = (defaulLocation) => {
-    if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
+  const isAdminTrue = () => {
+    if (selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
       return true;
     } else return false;
   };
@@ -107,7 +108,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const handleGratuityDelete = () => {
     setGratuityAmount(0);
   };
-  const isAdmin = isAdminTrue(defaulLocation);
+  const isAdmin = isAdminTrue();
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
@@ -317,6 +318,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     })}
                   </Select>
                 </FormControl>
+                <br />
+                <br />
                 <FormControl fullWidth>
                   <TextField
                     size="small"
