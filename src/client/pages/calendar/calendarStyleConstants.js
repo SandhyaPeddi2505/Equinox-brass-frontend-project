@@ -403,7 +403,7 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "8px 0px 2px"
+    padding: "4px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
@@ -418,7 +418,7 @@ const CalendarStyles = () => {
     lineHeight: "12px",
     textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px",
+    marginRight: "0px",
     marginLeft: "0px"
   };
   const clientTypeText = {
@@ -859,7 +859,7 @@ const CalendarStyles = () => {
   const paidFlag = {
     position: "absolute",
     top: 0,
-    left: "-22px" //left value should equal to left padding of parent box
+    left: "0px" //left value should equal to left padding of parent box
   };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
@@ -1112,6 +1112,7 @@ const CalendarStyles = () => {
   const wordWrap = {
     wordBreak: "break-word"
   };
+  const recurringIcon ={paddingRight: "3px",paddingBottom:"5px"}
   return {
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
@@ -1312,7 +1313,8 @@ const CalendarStyles = () => {
     cashGratuityCollapseBox,
     paymentGridPadding,
     textCaptilize,
-    validationText
+    validationText,
+    recurringIcon
   };
 };
 
