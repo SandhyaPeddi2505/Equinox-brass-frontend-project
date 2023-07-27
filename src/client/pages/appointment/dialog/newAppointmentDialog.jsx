@@ -17,7 +17,6 @@ import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-c
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
 import { first as _first } from "lodash";
-
 const NewAppointmentDialog = ({
   isOpen,
   onClose,

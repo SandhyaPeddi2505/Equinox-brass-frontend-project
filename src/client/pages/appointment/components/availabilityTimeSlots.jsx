@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel, Box } from "@mui/material";
 import { locales } from "@translations";
 import {
   getName,
@@ -81,6 +81,78 @@ function AvailabilityTimeSlots({
 
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
+  };
+
+  const renderRecurringComponent = (timeSlots, selectedSlots) => {
+    let isSelectedTimeSlot = false;
+    if (timeSlots?.length) {
+      timeSlots.forEach((slot) => {
+        if (isSlotSelected(slot, selectedSlots)) {
+          isSelectedTimeSlot = true;
+          return "";
+        }
+      });
+    }
+    return isSelectedTimeSlot;
+  };
+  const renderRecurringCriteria = () => {
+    return (
+      <>
+        {timeslotClicked && (
+          <FormGroup>
+            <FormControlLabel
+              sx={{
+                paddingLeft: "13px",
+                "&.MuiFormControlLabel-label": {
+                  fontSize: "14px",
+                  fontWeight: "500"
+                }
+              }}
+              control={
+                <Checkbox
+                  label
+                  sx={{
+                    color: "#E4E4E4",
+                    "&.Mui-checked": {
+                      color: "#8C71DF"
+                    }
+                  }}
+                  checked={isRecurring}
+                  onChange={handleCheckboxChange}
+                />
+              }
+              label={locales[language].SET_RECURRING}
+            />
+          </FormGroup>
+        )}
+        {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
+          <RecurringAppointment
+            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+            selectedSlotDate={selectedSlotDate}
+            timesSlot={timesSlot}
+            selectedDate={selectedDate}
+            selectedStates={selectedStates}
+            selecteSerId={selectedCriteria?.serviceId}
+            selectedSlots={selectedSlots}
+            selectedSlotEmpID={selectedSlotEmpID}
+          />
+        ) : (
+          isRecurring &&
+          timeslotClicked && (
+            <RecurringAppointment
+              filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+              selectedSlotDate={selectedSlotDate}
+              timesSlot={timesSlot}
+              selectedDate={selectedDate}
+              selectedStates={selectedStates}
+              selecteSerId={selectedCriteria?.serviceId}
+              selectedSlots={selectedSlots}
+              selectedSlotEmpID={selectedSlotEmpID}
+            />
+          )
+        )}
+      </>
+    );
   };
 
   useEffect(() => {
@@ -289,6 +361,11 @@ function AvailabilityTimeSlots({
                         return renderTimeSlotButtons(timeSlot, index);
                       })
                     : getNoSlotsMessage()}
+                  <Grid lg={12} md={12}>
+                    {console.log(renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots))}
+                    {renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
@@ -319,6 +396,10 @@ function AvailabilityTimeSlots({
                         return renderTimeSlotButtons(timeSlot, index);
                       })
                     : ""}
+                  <Grid lg={12} md={12}>
+                    {renderRecurringComponent(uniqueSlotsData.unSelectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
@@ -326,51 +407,6 @@ function AvailabilityTimeSlots({
         </>
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
-      )}
-      {timeslotClicked && (
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                sx={{
-                  color: "#E4E4E4",
-                  "&.Mui-checked": {
-                    color: "#8C71DF"
-                  }
-                }}
-                checked={isRecurring}
-                onChange={handleCheckboxChange}
-              />
-            }
-            label={locales[language].SET_RECURRING}
-          />
-        </FormGroup>
-      )}
-      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
-        <RecurringAppointment
-          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-          selectedSlotDate={selectedSlotDate}
-          timesSlot={timesSlot}
-          selectedDate={selectedDate}
-          selectedStates={selectedStates}
-          selecteSerId={selectedCriteria?.serviceId}
-          selectedSlots={selectedSlots}
-          selectedSlotEmpID={selectedSlotEmpID}
-        />
-      ) : (
-        isRecurring &&
-        timeslotClicked && (
-          <RecurringAppointment
-            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-            selectedSlotDate={selectedSlotDate}
-            timesSlot={timesSlot}
-            selectedDate={selectedDate}
-            selectedStates={selectedStates}
-            selecteSerId={selectedCriteria?.serviceId}
-            selectedSlots={selectedSlots}
-            selectedSlotEmpID={selectedSlotEmpID}
-          />
-        )
       )}
     </>
   );

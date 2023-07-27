@@ -601,7 +601,7 @@ button.rbc-input::-moz-focus-inner {
   border-top: 1px solid #f7f7f7;
 }
 .rbc-day-slot .rbc-event {
-  margin: 2px;
+    margin: 2px !important;
   width: 96% !important;
 }
 .rbc-time-view-resources .rbc-time-gutter,

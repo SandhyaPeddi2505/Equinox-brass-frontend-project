@@ -812,7 +812,7 @@ scrollbar-width: none;
 }
 
 .rbc-day-slot.rbc-time-column, .rbc-time-header-content {
-  min-width: 13% !important;
+  min-width: 15.2vw !important;
 }
 
 .rbc-event-label {
@@ -831,7 +831,7 @@ scrollbar-width: none;
   flex-direction: column
 }
 .rbc-day-slot .rbc-event {
-  margin: 2px;
+  margin: 1px 2px !important;
   width: 96% !important; 
 }
 .rbc-addons-dnd-resizable {
