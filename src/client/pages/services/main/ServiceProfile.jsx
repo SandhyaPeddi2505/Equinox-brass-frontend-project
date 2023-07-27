@@ -36,7 +36,8 @@ const ServiceProfile = ({
   servicesListData,
   subServiceGroupCheckbox,
   setSubServiceGroupCheckbox,
-  serviceGrpCheck
+  serviceGrpCheck,
+  setRefreshServiceGroup
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -117,7 +118,7 @@ const ServiceProfile = ({
     obj.addOnEventTypeIds = Profile?.addOnEventTypeIds;
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
-
+    obj.parentServiceId = Profile?.parentServiceId || 0;
     const duration = parseInt(obj.duration);
     if (!serviceGrpCheck && duration < 15) {
       dispatch(
@@ -253,8 +254,8 @@ const ServiceProfile = ({
       <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
         {EditModeAttr.state ? (
           <Grid container p={0} spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-            <Grid md={4} p={0}>
-              <Item>
+            <Grid md={4} p={0} sx={{ padding: 0 }}>
+              <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   isRequired
                   id="name"
@@ -266,8 +267,8 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid md={8} p={0}>
-              <Item>
+            <Grid md={8} p={0} sx={{ padding: 0 }}>
+              <Item sx={{ padding: "16px" }}>
                 <TextFieldInput
                   id="description"
                   label={locales[language].DESCRIPTION}
@@ -278,8 +279,8 @@ const ServiceProfile = ({
                 />
               </Item>
             </Grid>
-            <Grid xs={2} sm={4} md={4} p={0}>
-              <Item>
+            <Grid xs={2} sm={4} md={4} p={0} sx={{ padding: 0 }}>
+              <Item sx={{ padding: "16px" }}>
                 <Controller
                   name="serviceGroupId"
                   id="serviceGroupId"
@@ -314,11 +315,11 @@ const ServiceProfile = ({
               ""
             ) : (
               <>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>{serviceDropdown()}</Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>{serviceDropdown()}</Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="basePrice"
@@ -331,12 +332,12 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="eventCode"
-                      label={locales[language].SERVICE_CODE}
+                      label={`${locales[language].SERVICE_CODE} (${locales[language].SKU})`}
                       variant="outlined"
                       fullWidth
                       sx={{ mb: 2 }}
@@ -344,11 +345,11 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>{priceByLocDropdown()}</Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>{priceByLocDropdown()}</Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="duration"
@@ -360,8 +361,8 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="prepTime"
@@ -373,8 +374,8 @@ const ServiceProfile = ({
                     />
                   </Item>
                 </Grid>
-                <Grid xs={2} sm={4} md={4} p={0}>
-                  <Item>
+                <Grid xs={2} sm={4} md={4} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextFieldInput
                       isRequired
                       id="cleanupTime"
@@ -387,8 +388,8 @@ const ServiceProfile = ({
                   </Item>
                 </Grid>
 
-                <Grid xs={12} sm={12} md={12} p={0}>
-                  <Item>
+                <Grid xs={12} sm={12} md={12} sx={{ padding: 0 }}>
+                  <Item sx={{ padding: "16px" }}>
                     <TextField
                       {...register("instructions")}
                       id="instructions"
@@ -428,7 +429,9 @@ const ServiceProfile = ({
               </Grid>
               <Grid xs={2} sm={4} md={4} p={0}>
                 <Item sx={{ paddingTop: "32px", paddingBottom: "0" }}>
-                  <Typography sx={ServiceStyles().profileTitle}>{locales[language].SERVICE_CODE}</Typography>
+                  <Typography sx={ServiceStyles().profileTitle}>
+                    {locales[language].SERVICE_CODE} ({locales[language].SKU})
+                  </Typography>
                   <Typography sx={ServiceStyles().profileContent}>{Profile?.eventCode || "NA"}</Typography>
                 </Item>
               </Grid>
@@ -475,7 +478,7 @@ const ServiceProfile = ({
                 </Item>
               </Grid>
             </Grid>
-            {(Profile.parentServiceId === 0 || isSubService) && (
+            {Profile.isServiceGroup && (
               <Box sx={{ textAlign: "end" }}>
                 <Button sx={ServiceStyles().addSubServiceButton} onClick={handleClose}>
                   {locales[language].ADD_SUB_SERVICE}
@@ -503,6 +506,8 @@ const ServiceProfile = ({
         setDataForGroupDetails={setDataForGroupDetails}
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        isSubService={isSubService}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       />
     </Box>
   );

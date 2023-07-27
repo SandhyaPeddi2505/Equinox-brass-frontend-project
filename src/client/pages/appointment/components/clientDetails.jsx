@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Typography, Box, Grid, Divider, Link } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 
@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
+import { first as _first } from "lodash";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -51,7 +52,7 @@ const ClientDetails = ({ detailsData }) => {
         </Box>
       </Box>
       <Divider sx={AppointmentStyles().dividerStyle} />
-      <Grid container spacing={2}>
+      <Grid container spacing={2} mb={3}>
         <Grid item lg={3} md={3}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].PHONE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.phoneNo}</Typography>
@@ -70,14 +71,14 @@ const ClientDetails = ({ detailsData }) => {
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
             <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              {cardImages[detailsData.cardOnFile[0].cardType] && (
+              {cardImages[_first(detailsData.cardOnFile)?.cardType] && (
                 <img
-                  src={cardImages[detailsData.cardOnFile[0].cardType]}
+                  src={cardImages[_first(detailsData.cardOnFile)?.cardType]}
                   style={AppointmentStyles().visaIconStyle}
                   alt="card-icon"
                 />
               )}
-              XXXX XXXX XXXX {detailsData.cardOnFile[0].cardNumber}
+              XXXX XXXX XXXX {_first(detailsData.cardOnFile)?.cardNumber}
               {detailsData.cardOnFile.length - 1 > 0 ? (
                 <Link sx={AppointmentStyles().linkStyle}>
                   <CardsMenu

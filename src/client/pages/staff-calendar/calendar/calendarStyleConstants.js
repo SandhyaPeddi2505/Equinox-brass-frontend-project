@@ -171,8 +171,9 @@ const CalendarStyles = () => {
   const serviceContainer = { marginTop: "24px" };
   const eventServiceText = {
     fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey,
-    fontWeight: "400"
+    color: "#000",
+    fontWeight: "400",
+    paddingTop: "4px"
   };
   const eventDurationText = {
     fontWeight: "400",
@@ -263,7 +264,7 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "gray"
   };
-  const loginIcon = { color: "rgb(140 113 223)" };
+  const loginIcon = { color: "rgb(140 113 223)", marginRight: "5px", width: "15px" };
 
   const calendarHeaderContainer = {
     display: "flex",
@@ -321,7 +322,7 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "5px 0px"
+    padding: "8px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
@@ -334,9 +335,10 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "uppercase",
+    textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px"
+    marginRight: "6px",
+    marginLeft: "0px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -351,8 +353,8 @@ const CalendarStyles = () => {
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
-    color: "#232429",
-    marginTop: "8px"
+    color: "#84858F",
+    marginTop: "2px"
   };
   const clientPaper = {
     backgroundColor,
@@ -706,11 +708,14 @@ const CalendarStyles = () => {
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
   const checkInText = {
+    display: "flex",
+    gap: "8px",
+    marginRight: "10px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px",
-    cursor: "pointer"
+    cursor: "pointer",
+    lineHeight: "1"
   };
   const checkedInText = {
     fontWeight: "500",
@@ -731,7 +736,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
-  const paidFlag = { position: "absolute", top: 0, left: 0 };
+  const paidFlag = { position: "absolute", top: 0, left: "-22px" };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.main,

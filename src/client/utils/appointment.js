@@ -89,7 +89,7 @@ export const convertTime12to24 = (time12h) => {
 };
 export const getName = (userInfo) => {
   if (userInfo) {
-    return `${userInfo.lastName} ${userInfo.firstName}`;
+    return `${userInfo.firstName} ${userInfo.lastName}`;
   }
 };
 
@@ -115,6 +115,8 @@ export const getTrainerPrefColors = (genderPreference) => {
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
     case "female":
       return { primaryColor: "#F9DBE2", secondaryColor: "#DF4970" };
+    case "na":
+      return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
@@ -158,15 +160,18 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const addons = validServices.filter((e) => e.id === item.id)?.addOns;
+        const appointmentsCount = Number(recurringService?.appointmentCount) || 0;
+        const addons = validServices.find((e) => e.id === item.id)?.addOns;
         let addonsTotalAmount = 0;
         if (addons?.length) {
           addons.forEach((eachAddon) => {
             addonsTotalAmount += eachAddon.rate;
           });
         }
-        if (addonsTotalAmount && recurringService.appointmentCount) {
-          total += recurringService.appointmentCount * Number(addonsTotalAmount);
+        if (addonsTotalAmount && appointmentsCount) {
+          total += appointmentsCount * Number(addonsTotalAmount);
+        } else if (addonsTotalAmount) {
+          total += addonsTotalAmount;
         }
         if (recurringService) {
           total += recurringService.recurringCharges;
@@ -185,9 +190,9 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
         if (recurringService) {
-          totalTax += recurringService.tax;
+          totalTax += Number(recurringService.tax);
         } else {
-          totalTax += item?.taxdetails?.tax;
+          totalTax += Number(item?.taxdetails?.tax);
         }
       }
     });
@@ -256,7 +261,7 @@ export function getSpecificPractioners(practitionerData, idList) {
 }
 
 export const getSumOfDuration = (addOns) => {
-  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}m `;
+  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}`;
 };
 
 export const getCapitalizedText = (text) => {
@@ -292,4 +297,74 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
     });
   }
   return list;
+};
+
+export const checkPractitionerData = (practitionerDetails, serviceId) => {
+  let serviceData;
+  if (practitionerDetails?.length) {
+    practitionerDetails.forEach((group) => {
+      if (group?.services?.length) {
+        group.services.forEach((service) => {
+          if (serviceId === service.id) {
+            serviceData = service;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
+};
+export const isSlotSelected = (timeSlot, selectedSlots) => {
+  const slotData = selectedSlots?.length ? selectedSlots.find((e) => e.serviceId === timeSlot.serviceId)?.timeData : {};
+  return (
+    slotData?.start === timeSlot.startTime &&
+    slotData?.end === timeSlot.endTime &&
+    slotData?.employeeId === timeSlot.employeeId
+  );
+};
+export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots) => {
+  let isSlotAvailable = true;
+  if (selectedSlots?.length && selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId)?.length) {
+    const slotsData = selectedSlots.filter((e) => e.employeeId === practitionerTimeSlot.employeeId);
+    if (slotsData?.length) {
+      slotsData.forEach((item) => {
+        if (
+          item?.timeData &&
+          item.timeData.start === practitionerTimeSlot.startTime &&
+          item.timeData.end === practitionerTimeSlot.endTime
+        ) {
+          isSlotAvailable = false;
+          return "";
+        }
+      });
+    }
+  }
+  return isSlotAvailable;
+};
+export const removeItemFromArray = (items, timeSlot) => {
+  const { serviceId, startTime, endTime } = timeSlot;
+  const index = items.findIndex(
+    (item) => item.serviceId === serviceId && item.timeData.start === startTime && item.timeData.end === endTime
+  );
+
+  if (index !== -1) {
+    items.splice(index, 1);
+  }
+  return items;
+};
+export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
+  let serviceData;
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (item.id === serviceId) {
+            serviceData = item;
+            return;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
 };

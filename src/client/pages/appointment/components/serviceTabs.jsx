@@ -7,6 +7,7 @@ import ServiceStyles from "../../services/ServicesStyleConstants";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "./servicesTreeView";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
+import { isEmpty } from "lodash";
 
 function ServiceGroupTabs({
   serviceGroups,
@@ -72,8 +73,8 @@ function ServiceGroupTabs({
           )}
         </Tabs>
       </Box>
-      {selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length && (
-        <>
+      {selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && (
+        <Box sx={{ height: "208px", overflowY: "scroll" }}>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}
@@ -85,7 +86,7 @@ function ServiceGroupTabs({
             serviceGroupName={selectedServiceGroupData?.serviceGroupName}
             isDisableFormValues={isDisableFormValues}
           />
-        </>
+        </Box>
       )}
       {isExistingUser && (
         <Box sx={AppointmentStyles().serviceNoteText}>

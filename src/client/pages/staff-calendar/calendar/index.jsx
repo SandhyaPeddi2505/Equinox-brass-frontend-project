@@ -34,6 +34,7 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -60,8 +61,7 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   useEffect(() => {
     if (calendarView === "day") {
@@ -69,7 +69,7 @@ const CalenderView = () => {
       const tempEvents = [];
       const params = {
         date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-        locationId: defaulLocation[0]?.locationId
+        locationId: selectedLocation?.locationId
       };
       dispatch(getResourcesList(params))
         .unwrap()
@@ -197,41 +197,11 @@ const CalenderView = () => {
         // the day header in the 'week' and 'day' (Time Grid) views
         dayFormat: (date, culture, localizer) => localizer.format(date, "dddd", culture),
         // the time in the gutter in the Time Grid views
-        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "hh:mm a", culture)
+        timeGutterFormat: (date, culture, localizer) => localizer.format(date, "h A", culture)
       }
     }),
     []
   );
-
-  const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item?.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
-  };
-
-  const getTimeDurationFormatted = (startDate, endDate) => {
-    // Format start time
-    const startTime = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Format end time
-    const endTime = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Calculate duration in minutes
-    const duration = Math.round((endDate - startDate) / 1000 / 60);
-
-    // Construct the final output string
-    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
-  };
 
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
@@ -242,7 +212,8 @@ const CalenderView = () => {
           sx={{
             "& .MuiBadge-badge": {
               color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor
+              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+              lineHeight: 0
             }
           }}
         >
@@ -297,8 +268,9 @@ const CalenderView = () => {
                 component="span"
                 sx={{
                   fontWeight: "600",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   lineHeight: "18px",
+                  paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref).secondaryColor
                 }}
@@ -317,7 +289,9 @@ const CalenderView = () => {
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
               {event?.clientType}
             </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event?.services)}</Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {getEventServicesFormatted(event?.services, language)}
+            </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>

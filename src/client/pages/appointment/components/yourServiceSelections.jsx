@@ -8,6 +8,7 @@ import { getGroupIconURL } from "@utils/appointment";
 import ServicePackageChip from "./servicePackageChip";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import CustomTooltip from "./tootlTip";
+import { first as _first } from "lodash";
 
 function ServiceSelection({
   handleServiceGroup,
@@ -20,7 +21,7 @@ function ServiceSelection({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  //to handle switching btwn direct services and package services
+  // to handle switching btwn direct services and package services
   function handleServiceSwitch(serviceData, isPackages) {
     handleServiceGroup(isPackages, serviceData);
     handleServicePackage(isPackages, serviceData);
@@ -46,7 +47,9 @@ function ServiceSelection({
         ? hasDirectServices(serviceSelectionGrouped)?.map((serviceGroup) => {
             const IconURL =
               (serviceGroup?.services?.length &&
-                getGroupIconURL(serviceGroup?.services[0]?.iconURL ? serviceGroup?.services[0]?.iconURL : "")) ||
+                getGroupIconURL(
+                  _first(serviceGroup?.services)?.iconURL ? _first(serviceGroup?.services).iconURL : ""
+                )) ||
               "";
             return (
               <>
@@ -112,7 +115,7 @@ function ServiceSelection({
         <>
           <Divider />
           <Typography variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
-            <img src={ServicePackagesIcon} /> {locales[language].SERVICE_PACKAGE}
+            <img src={ServicePackagesIcon} style={{ marginRight: "8px" }} /> {locales[language].SERVICE_PACKAGE}
           </Typography>
           <>
             {servicePackageSelection.map((servicePackage) => {

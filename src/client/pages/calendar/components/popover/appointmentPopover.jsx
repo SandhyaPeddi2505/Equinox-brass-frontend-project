@@ -31,6 +31,7 @@ import { getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/uni
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+import { first as _first } from "lodash";
 
 export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -164,7 +165,13 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   };
 
   const getAvailableDateSlots = (slots) => {
-    const dateSlots = slots?.map((x) => moment(x.date).format(DATE_CONFIG.DATE_FORMAT));
+    const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
+
+    const dateSlots = slots?.map((x) => {
+      if (moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) < maxDate) {
+        return moment(x.date).format(DATE_CONFIG.DATE_FORMAT);
+      }
+    });
     return [...new Set(dateSlots)];
   };
 
@@ -187,11 +194,15 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     <>
       <Box
         sx={{
-          padding: "18px",
+          padding: "15px",
+          paddingLeft: "27px",
+          paddingTop: "9px",
           maxWidth: "428px",
           backgroundImage: `url(${popoverBgImage})`,
           backgroundRepeat: "no-repeat",
-          backgroundSize: "400px"
+          backgroundSize: "436px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+          borderRadius: "10px"
         }}
       >
         <Box sx={CalendarStyles().popOverContent}>
@@ -206,16 +217,15 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               </Typography>
               <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                 <span style={CalendarStyles().popOverCustomerIdSpan}>
-                  {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
+                  {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
                 </span>
               </Typography>
             </Box>
           </Box>
           <Box sx={CalendarStyles().textAlignEnd}>
-            <IconButton size="small" sx={{}} aria-label="close">
+            <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
               <CloseIcon
                 sx={CalendarStyles().closeIcon}
-                fontSize="small"
                 onClick={() => {
                   onClose(isCheckInUpdated);
                 }}
@@ -269,7 +279,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                           ),
                           startAdornment: (
                             <InputAdornment position="start">
-                              <img src={CalendarBlueIcon} />
+                              <img src={CalendarBlueIcon} width={20} />
                             </InputAdornment>
                           )
                         }}
@@ -321,27 +331,30 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             </Grid>
           </Grid>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].SERVICES}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
+            <Typography component="div" sx={CalendarStyles().serviceText}>
               {selectedEvent?.services ? selectedEvent?.services?.map((x) => x?.name) : ""}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].ADD_ONS}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services?.map((x) => x?.adons)?.join(", ")}
+            <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
+              {selectedEvent?.services &&
+                _first(selectedEvent?.services)
+                  .addOn?.map((x) => x.name)
+                  .join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].NOTES}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services?.notes}
+            <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
+              {selectedEvent?.appointmentNotes && selectedEvent?.appointmentNotes?.notes}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().footerButtons}>

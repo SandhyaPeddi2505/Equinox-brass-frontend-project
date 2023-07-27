@@ -1,5 +1,15 @@
-import { Box, Checkbox, CircularProgress, Divider, FormControlLabel, Grid, Typography } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  CircularProgress,
+  Divider,
+  FormControlLabel,
+  Grid,
+  IconButton,
+  Typography
+} from "@mui/material";
 import React, { useEffect, useState, useRef } from "react";
+import CloseIcon from "@mui/icons-material/Close";
 import SearchInput from "@pages/appointment/components/searchInput";
 import YourAddOnSelection from "@pages/appointment/components/yourAddonSelections";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -7,8 +17,15 @@ import { locales } from "@translations";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
-
-function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, isFormEditMode }) {
+import Backdrop from "@components/loader";
+function SelectAddons({
+  selectedServicesList,
+  serviceAddOns,
+  handleAddOnChange,
+  isFormEditMode,
+  handleClose,
+  isDisableFormValues
+}) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -61,21 +78,35 @@ function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, 
     }
     return hasAddOnsForSelectedServices;
   };
-  return (
-    <Box sx={AppointmentStyles().leftSpace}>
-      <Typography sx={AppointmentStyles().dialogTitle}>
-        {locales[language].SELECT.concat(" ", locales[language].ADDONS)}
-      </Typography>
-      <Typography sx={AppointmentStyles().dialogTitleDesc}>
-        {locales[language].PLEASE.concat(
-          " ",
-          locales[language].SELECT,
-          " ",
-          locales[language].ADDONS,
-          " ",
-          locales[language].TO_CONTINUE
-        )}
-      </Typography>
+  return isLoading ? (
+    <Backdrop open={isLoading} />
+  ) : (
+    <Box sx={AppointmentStyles().newAppointmentBox}>
+      <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+        <Box>
+          <Typography sx={AppointmentStyles().dialogTitle}>
+            {locales[language].SELECT.concat(" ", locales[language].ADDONS)}
+          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitleDesc}>
+            {locales[language].PLEASE.concat(
+              " ",
+              locales[language].SELECT,
+              " ",
+              locales[language].ADDONS,
+              " ",
+              locales[language].TO_CONTINUE
+            )}
+          </Typography>
+        </Box>
+        <IconButton
+          aria-label="close"
+          color="inherit"
+          onClick={handleClose}
+          sx={AppointmentStyles().appointmentIconButton}
+        >
+          <CloseIcon sx={AppointmentStyles().appointmentClose} />
+        </IconButton>
+      </Box>
       {isLoading ? (
         <CircularProgress color="primary" size={30} sx={{ display: "flex", margin: "auto" }} />
       ) : (
@@ -124,11 +155,15 @@ function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, 
                   })}
                 </Grid>
               </Grid>
-              <Divider orientation="vertical" flexItem></Divider>
+              {!isDisableFormValues && (
+                <>
+                  <Divider orientation="vertical" flexItem></Divider>
 
-              <Grid item lg={4} md={4}>
-                <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
-              </Grid>
+                  <Grid item lg={4} md={4}>
+                    <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
+                  </Grid>
+                </>
+              )}
             </Grid>
           </>
         )) || <Typography>{locales[language].NO_ADDONS_FOUND}</Typography>

@@ -542,6 +542,7 @@ button.rbc-input::-moz-focus-inner {
 }
 
 .rbc-label {
+  text-transform:uppercase;
   padding: 0 5px;
 }
 
@@ -599,7 +600,10 @@ button.rbc-input::-moz-focus-inner {
 .rbc-day-slot .rbc-time-slot {
   border-top: 1px solid #f7f7f7;
 }
-
+.rbc-day-slot .rbc-event {
+    margin: 2px !important;
+  width: 96% !important;
+}
 .rbc-time-view-resources .rbc-time-gutter,
 .rbc-time-view-resources .rbc-time-header-gutter {
   position: sticky;
@@ -644,6 +648,7 @@ button.rbc-input::-moz-focus-inner {
   -webkit-box-flex: 1;
       -ms-flex: 1 0 0px;
           flex: 1 0 0;
+          margin-right: 18px;
 }
 .rbc-time-slot.rbc-now {
   font-weight: bold;
@@ -777,7 +782,7 @@ button.rbc-input::-moz-focus-inner {
 .rbc-time-content > .rbc-time-gutter {
   -webkit-box-flex: 0;
       -ms-flex: none;
-          flex: none;
+          flex: none;      
 }
 .rbc-time-content > * + * > * {
   border-left: 1px solid #ddd;

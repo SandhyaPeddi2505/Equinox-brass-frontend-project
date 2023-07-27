@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Button, Dialog, DialogContent, DialogTitle, Grid, Typography } from "@mui/material";
+import { Box, Button, Dialog, DialogContent, DialogTitle, Divider, Grid, Typography } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -23,6 +23,15 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
         navigate(`/appointment`, { state: { selectedDate } });
       }
     }
+  };
+  const joinEventTypesWithAddons = (services) => {
+    let serviceName = services.eventTypeName;
+    if (services?.addOns?.length) {
+      services?.addOns.forEach((eachAddon) => {
+        serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
+      });
+    }
+    return serviceName;
   };
   return (
     <>
@@ -60,9 +69,9 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                 )}
                 <Grid container sx={{ justifyContent: "center" }}>
                   {successData?.length
-                    ? successData.map((eachResponse) => {
+                    ? successData.map((eachResponse, index) => {
                         return (
-                          <Grid item lg={6} md={6} key={eachResponse.bookigID} sx={{ padding: "0 20px" }}>
+                          <Grid item lg={12} md={12} key={eachResponse.bookigID} sx={{ padding: "0 20px" }}>
                             <>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {moment(eachResponse.startTime).format(DATE_CONFIG.DATE_FORMAT)} |{" "}
@@ -70,13 +79,15 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                                 {moment(eachResponse.endTime).format(TIME_FORMAT.TIME)}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
-                                {eachResponse.eventTypeName}{" "}
-                                {`(${eachResponse.recurringDates ? locales[language].RECURRING_EVENT : ""})`}
+                                {joinEventTypesWithAddons(eachResponse)}{" "}
+                                {eachResponse.recurringDates ? `(${locales[language].RECURRING_EVENT})` : ""}
                               </Typography>
                               <Typography sx={AppointmentStyles().appointmentDataboxTypography}>
                                 {locales[language].PRACTITIONERS} : {eachResponse.practitionerFirstName}{" "}
-                                {eachResponse.practitionerLastName} {`(${eachResponse.eventTypeName})`}
                               </Typography>
+                              {index + 1 < successData?.length && (
+                                <Divider variant="middle" light={false} sx={{ marginBottom: "20px" }} />
+                              )}
                             </>
                           </Grid>
                         );
@@ -84,7 +95,7 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
                     : ""}
                 </Grid>
               </Box>
-              <Button autoFocus onClick={handleClose} sx={AppointmentStyles().appointmentDoneBtn}>
+              <Button onClick={handleClose} sx={AppointmentStyles().appointmentDoneBtn}>
                 {locales[language].DONE}
               </Button>
             </Box>

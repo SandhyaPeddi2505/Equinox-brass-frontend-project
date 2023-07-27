@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import AddNewServiceDialog from "./dialog/addNewService";
 import Backdrop from "@components/loader";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Grid from "@mui/material/Grid";
 import { REDUX_KEYS } from "@config/app-config";
@@ -21,7 +21,6 @@ import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { locales } from "@translations";
 import serviceManagerStyle from "./ServicesStyleConstants";
 import { showSnackBar } from "@redux/slices/global";
-
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
 const Services = (props) => {
@@ -54,6 +53,7 @@ const Services = (props) => {
     dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
+        dispatch(setServicesData(resp.data));
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setIsLoading(false);
       })
@@ -80,13 +80,6 @@ const Services = (props) => {
     setDataForGroupDetails();
   }, [refreshServiceGroup]);
 
-  useEffect(() => {
-    dispatch(getServicesData())
-      .unwrap()
-      .then((resp) => {
-        dispatch(setServicesData(resp.data));
-      });
-  }, []);
 
   useEffect(() => {
     // Update on isOpen Change
@@ -137,8 +130,10 @@ const Services = (props) => {
   };
 
   const handleSelectedService = (e) => {
-    dispatch(getServiceDetailsById(e?.serviceId));
-    setSelectedService(e);
+    if (selectedService.serviceId !== e.serviceId) {
+      dispatch(getServiceDetailsById(e?.serviceId));
+      setSelectedService(e);
+    }
   };
 
   const getSelectedGroupId = (groupId) => {
@@ -261,6 +256,7 @@ const Services = (props) => {
                 servicesListData={listData}
                 subServiceGroupCheckbox={subServiceGroupCheckbox}
                 setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+                setRefreshServiceGroup={setRefreshServiceGroup}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -285,6 +281,7 @@ const Services = (props) => {
         setIsLoading={setIsAddOn}
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}
@@ -293,30 +290,33 @@ const Services = (props) => {
         showCancel={false}
         onSave={() => setRecodeAddedSuccessfully(false)}
         buttonAlign="center"
+        sx={serviceManagerStyle().successDialogServices}
       >
-        <Box component="div" sx={{ mt: 2, p: 2 }}>
-          <Grid container spacing={2}>
+        <Box component="div">
+          <Grid container>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
               <CheckCircleIcon sx={{ color: "#5DCFB3", fontSize: 60 }}></CheckCircleIcon>
             </Grid>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
-              <h2>{locales[language].AWESOME}</h2>
+              <Typography sx={serviceManagerStyle().awesomeText}>{locales[language].AWESOME}</Typography>
             </Grid>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
-              <h3>{locales[language].SERVICE_CREATED}</h3>
+              <Typography sx={serviceManagerStyle().creationServiceText}>
+                {locales[language].SERVICE_CREATED}
+              </Typography>
             </Grid>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
-              <h4>{newRecordDetails?.displayName}</h4>
+              <Typography sx={serviceManagerStyle().newRecordSuccess}>{newRecordDetails?.displayName}</Typography>
             </Grid>
             <Grid item xs={12} sx={serviceManagerStyle().centerAlign}>
-              <h4>
+              <Typography sx={serviceManagerStyle().newRecordDetails}>
                 {newRecordDetails?.addOnEventTypeIds?.length > 0
                   ? ` + ${newRecordDetails?.addOnEventTypeIds?.length + " " + locales[language].ADDONS} `
                   : ""}
                 {newRecordDetails?.complementoryEventTypeIds?.length > 0
                   ? ` + ${newRecordDetails?.complementoryEventTypeIds?.length + " " + locales[language].COMPLIMENTARY}`
                   : ""}
-              </h4>
+              </Typography>
             </Grid>
           </Grid>
         </Box>

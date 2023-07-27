@@ -28,7 +28,7 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
         } ${technicianDetails?.lastName || "--"}`}</Typography>
 
         <Box sx={{ display: "flex" }}>
-          <Typography sx={styleData.profileDataLabel}>{`Employee Id - `}</Typography>
+          <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
           <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
         </Box>
       </Box>
@@ -47,12 +47,14 @@ const profileCommon = (props) => {
         {!isEditOpen && (
           <ListItem sx={{ justifyContent: "end", padding: "0" }}>
             <Button
+              disableRipple
               onClick={props.handleEdit}
               sx={{
                 borderColor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.main,
                 p: 0,
-                justifyContent: "end"
+                justifyContent: "end",
+                "&:hover": { backgroundColor: "transparent" }
               }}
             >
               <img src={EditAction} />

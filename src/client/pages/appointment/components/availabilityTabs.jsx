@@ -5,6 +5,7 @@ import { getGroupIconURL } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
+import { first as _first } from "lodash";
 
 function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedCriteria }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -27,7 +28,10 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
               <>
                 <Tab
                   onClick={() => {
-                    getGroupData(serviceGrp.serviceGroupId, serviceGrp.services?.length && serviceGrp.services[0]?.id);
+                    getGroupData(
+                      serviceGrp.serviceGroupId,
+                      serviceGrp.services?.length && _first(serviceGrp.services)?.id
+                    );
                   }}
                   sx={
                     selectedCriteria.groupId === serviceGrp.serviceGroupId

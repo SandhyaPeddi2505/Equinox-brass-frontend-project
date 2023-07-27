@@ -1,5 +1,5 @@
 // import packages
-import React, { useState, useEffect, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useSyncExternalStore, useMemo } from "react";
 import { rootPath } from "@routes/routePaths";
 import {
   AppBar,
@@ -15,8 +15,8 @@ import {
   Toolbar,
   Typography
 } from "@mui/material";
-import { darkModeAction, languageAction } from "@redux/slices/global";
-
+import { darkModeAction, languageAction, showSnackBar } from "@redux/slices/global";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
@@ -28,12 +28,11 @@ import { emitter } from "@utils/emitter";
 import { getGroupIconURL } from "@utils/appointment";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
 import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
-import { triggerLogout } from "@config/msal-auth";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { useDispatch } from "react-redux";
 import { useTheme } from "@mui/material/styles";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
-
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty, first as _first  } from "lodash";
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -44,10 +43,65 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [time, setTime] = useState(false);
   const [globalLocation, setGlobalLocation] = useState();
   const [userLocationRoles, setUserLocationRoles] = useState([]);
+  const [username, setUsername] = useState("");
+  let selectedSpaLocaion;
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase()
+    setUsername(username);
+    return username;
+  };
+  useEffect(() => {
+    if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+      selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+    } else {
+      getUserName().then((res) => {
+        dispatch(getUserRoles(res))
+          .unwrap()
+          .then((resp) => {
+            setUserLocationRoles(resp?.locationRoles);
+            localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+            setSPALocation(resp?.locationRoles);
+          })
+          .catch((err) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+      });
+    }
+ 
+  }, []);
+
   let userLocations = [];
+  const setSPALocation = async () => {
+    if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+      userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+      selectedSpaLocaion = await userLocations?.filter((data) => {
+        return data.isDefault;
+      });
+    } else {
+      selectedSpaLocaion = await userLocationRoles?.filter((data) => {
+        return data.isDefault;
+      });
+    }
+    if (selectedSpaLocaion?.length > 0) {
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+    } else {
+      selectedSpaLocaion = _first(userLocations);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    }
+  };
 
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
+  }
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
 
   const handleOpenUserMenu = (event) => {
@@ -108,7 +162,8 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     setGlobalLocation(e);
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
-      localStorage.setItem("selectedLocation", JSON.stringify(result));
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
+      window.location.reload();
     }
   };
 
@@ -151,7 +206,6 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
           >
             {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
             <br></br>
-
             <Box sx={{ mt: 1 }}>
               <img
                 src={LocationPin}
@@ -201,25 +255,28 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Select
-                variant="standard"
-                disableUnderline
-                labelId="demo-select-small-label"
-                id="demo-select-small"
-                value={globalLocation}
-                onChange={(e) => handleLocation(e.target.value)}
-                size="small"
-                sx={{ m: 1 }}
-              >
-                {userLocations &&
-                  userLocations?.map((item, key) => {
-                    return (
-                      <MenuItem key={key} value={item.locationId}>
-                        {item.locationName}
-                      </MenuItem>
-                    );
-                  })}
-              </Select>
+              {selectedSpaLocaion && (
+                <Select
+                  variant="standard"
+                  disableUnderline
+                  labelId="demo-select-small-label"
+                  id="demo-select-small"
+                  value={selectedSpaLocaion?.locationId }
+                  onChange={(e) => handleLocation(e.target.value)}
+                  size="small"
+                  defaultValue={selectedSpaLocaion?.locationId}
+                  sx={{ m: 1 }}
+                >
+                  {userLocations &&
+                    userLocations?.map((item, key) => {
+                      return (
+                        <MenuItem key={key} value={item.locationId}>
+                          {item.locationName}
+                        </MenuItem>
+                      );
+                    })}
+                </Select>
+              )}
             </Box>
           </Typography>
         </Box>
@@ -309,26 +366,30 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                 }}
                 PaperProps={CommonStyleConstants().dropdownBackground}
               >
-                {headerBtnAttr.isLoading ? (
-                  <CircularProgress color="inherit" size={20} sx={CommonStyleConstants().headerButtonLoading} />
-                ) : (
-                  headerBtnAttr.options?.map((option) => {
-                    const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
-                    return (
-                      <MenuItem
-                        disableRipple
-                        key={option.id}
-                        onClick={() => {
-                          headerBtnAttr.menuItemClick(option);
-                        }}
-                        sx={CommonStyleConstants().headerMenuItem}
-                      >
-                        <img src={IconURL} alt="servicegroup" style={{ marginRight: "10px" }} width={20} height={20} />{" "}
-                        {option.label}
-                      </MenuItem>
-                    );
-                  })
-                )}
+                {headerBtnAttr?.options?.length
+                  ? headerBtnAttr.options.map((option) => {
+                      const IconURL = getGroupIconURL(option.iconURL ? option.iconURL : "");
+                      return (
+                        <MenuItem
+                          disableRipple
+                          key={option.id}
+                          onClick={() => {
+                            headerBtnAttr.menuItemClick(option);
+                          }}
+                          sx={CommonStyleConstants().headerMenuItem}
+                        >
+                          <img
+                            src={IconURL}
+                            alt="servicegroup"
+                            style={{ marginRight: "10px" }}
+                            width={20}
+                            height={20}
+                          />{" "}
+                          {option.label}
+                        </MenuItem>
+                      );
+                    })
+                  : ""}
               </Menu>
             )}
           </Box>

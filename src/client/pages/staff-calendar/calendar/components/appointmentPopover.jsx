@@ -27,6 +27,7 @@ import CalendarStyles from "../calendarStyleConstants";
 import { getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
+import { first as _first } from "lodash";
 
 export default function AppointmentPopover({ selectedEvent, onClose }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -126,10 +127,11 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         sx={{
           padding: "18px",
           maxWidth: "428px",
-          // backgroundColor: "red",
           backgroundImage: `url(${popoverBgImage})`,
           backgroundRepeat: "no-repeat",
-          backgroundSize: "400px"
+          backgroundSize: "436px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+          borderRadius: "10px"
         }}
       >
         <Box sx={CalendarStyles().popOverContent}>
@@ -220,7 +222,10 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               {locales[language].ADD_ONS}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services.map((x) => x?.adons)?.join(", ")}
+            {selectedEvent?.services &&
+                _first(selectedEvent?.services)
+                  .addOn?.map((x) => x.name)
+                  .join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
@@ -228,7 +233,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               {locales[language].NOTES}
             </Typography>
             <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services?.notes}
+            {selectedEvent?.appointmentNotes && selectedEvent?.appointmentNotes?.notes}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().footerButtons}>
