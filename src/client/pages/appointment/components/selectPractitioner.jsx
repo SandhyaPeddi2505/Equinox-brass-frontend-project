@@ -10,6 +10,7 @@ import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
+import { first as _first } from "lodash";
 
 const SelectPractitioner = ({
   selectedGroupId,
@@ -30,7 +31,8 @@ const SelectPractitioner = ({
   isFormEditMode,
   practitionerId,
   locationId,
-  setSelectedSlots
+  setSelectedSlots,
+  defaultService
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -106,7 +108,7 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
-      setSelectedGroupId(serviceSelectionGrouped[0]?.serviceGroupId);
+      setSelectedGroupId(_first(serviceSelectionGrouped)?.serviceGroupId);
     }
   }, [serviceSelectionGrouped]);
 
@@ -120,18 +122,23 @@ const SelectPractitioner = ({
     setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
   };
+  useEffect(() => {
+    if (defaultService) {
+      getGroupData(defaultService.serviceGroupId, defaultService.id);
+    }
+  }, [defaultService]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
-      const serviceGrp = serviceSelectionGrouped[0];
+      const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
-        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].id,
+            serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           });
-          setServiceId(serviceGrp.services[0].id);
+          setServiceId(_first(serviceGrp.services)?.id);
         }
       }
     }

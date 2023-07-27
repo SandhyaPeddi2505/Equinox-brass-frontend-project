@@ -31,10 +31,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
           </Box>
           <Divider sx={{ marginBottom: "28px" }} />
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DATE}</Typography>
-            <Typography sx={AppointmentStyles().summaryDataLabel}>
-              {getDateTime(bookingSummaryData?.appointmentDate, false)}
-            </Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].CREATION_DATE}</Typography>
+            <Typography sx={AppointmentStyles().summaryDataLabel}>{getDateTime(new Date(), false)}</Typography>
           </Box>
           {recurringDetails?.length ? (
             <Box sx={{ marginBottom: "28px" }}>
@@ -47,8 +45,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                       {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}{" "}
                     </Typography>{" "}
                     <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {getYearMonthDateFormat(item.recurring.start, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
-                      {locales[language].TO} {getYearMonthDateFormat(item.recurring.end, DATE_CONFIG.DATE_FORMAR_SLASH)}{" "}
+                      {getDateTime(item.recurring.start, false)}{" "}
+                      {locales[language].TO} {getDateTime(item.recurring.end, false)}{" "}
                     </Typography>
                     <Typography sx={AppointmentStyles().summarySubTitle}>
                       {locales[language].OCCURS} {locales[language].EVERY}{" "}
@@ -69,7 +67,12 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             ""
           )}
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TIME}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>
+              {locales[language].APPOINTMENT_DATE_AND_TIME}
+            </Typography>
+            <Typography sx={AppointmentStyles().summaryDataLabel}>
+              {getDateTime(bookingSummaryData?.appointmentDate, false)}
+            </Typography>
             {services.length
               ? services.map((item) => {
                   if (item) {
@@ -96,7 +99,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                   if (item) {
                     return (
                       <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                        {get(item, "practitioner.name", "").split(" ")[0]}
+                        {get(item, "selectedPractitioner.name", "").split(" ")[0]}
                       </Typography>
                     );
                   }
@@ -112,7 +115,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                     return (
                       <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                         <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {get(item, "practitioner.name", "").split(" ")[0]}
+                          {get(item, "selectedPractitioner.name", "").split(" ")[0]}
                         </Typography>
                         <Typography sx={AppointmentStyles().summaryDataLabel}>{item?.name}</Typography>
                       </Box>
@@ -127,7 +130,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             {services?.length &&
               services.map((item) => {
                 const remainingCount = "+" + (item?.addOns?.length - 1);
-                if (item && item.addOns?.length) {
+                if (item?.addOns?.length) {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>

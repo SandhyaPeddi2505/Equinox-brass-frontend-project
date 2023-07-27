@@ -87,7 +87,8 @@ module.exports = {
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
-    availabilityUpdated: "Availbility Updated Successfully"
+    availabilityUpdated: "Availbility Updated Successfully",
+    paymentUpdated: "Payment Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -156,6 +157,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     YEAR_FORMAT: "yyyy-MM-DD",
+    DATE_FORMAT_DASH: "MM-DD-YYYY",
     DATE_FORMAT: "MM/DD/YYYY",
     DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
@@ -165,7 +167,8 @@ module.exports = {
     DATE_YEAR_FORMAT: "yy",
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
-    TIME_FORMAT: "h:mm A"
+    TIME_FORMAT: "h:mm A",
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",

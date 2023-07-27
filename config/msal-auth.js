@@ -64,6 +64,7 @@ export const triggerLogout = () => {
     postLogoutRedirectUri: "/"
   };
   instance.logoutRedirect(logoutRequest);
+  localStorage.clear();
 };
 
 export const getCachedUser = () => {

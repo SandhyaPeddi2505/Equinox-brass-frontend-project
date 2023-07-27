@@ -19,7 +19,8 @@ import React, { lazy, useEffect, useState } from "react";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
-import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
+import HomeBlue from "@assets/images/svg/home-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
@@ -131,7 +132,7 @@ const userLocations2 = (props) => {
           });
         }
         setLocation(locationsArray);
-        let modifiedAssignedLoc = [];
+        const modifiedAssignedLoc = [];
         assignedLoc.length > 0 &&
           assignedLoc.map((asLoc) => {
             const locDetails = locationsArray.find((loc) => loc.id === asLoc.id);
@@ -172,7 +173,6 @@ const userLocations2 = (props) => {
   };
 
   const handleLocationChange = (e, newValue) => {
-    console.log(e.target.value, newValue);
     const selctedLoc =
       locations &&
       locations.filter((loc) => {
@@ -198,11 +198,16 @@ const userLocations2 = (props) => {
       <>
         {isHomeLocation && (
           <>
-            <HomeOutlinedIcon sx={UserStyles().flexEnd} />
+            <img
+              src={HomeBlue}
+              style={{
+                justifyContent: "flex-start"
+              }}
+            />
           </>
         )}
         <img
-          style={{ marginLeft: "34px" }}
+          style={{ marginLeft: "75px" }}
           src={DeleteBlueAction}
           onClick={() => {
             setIsDeleteOpen(true);
@@ -336,7 +341,7 @@ const userLocations2 = (props) => {
       validationOnly: true,
       ignoreWarnings: true,
       user: {
-        externalId: userData?.employeeId || 0,
+        externalId: userData?.externalId || userData?.employeeId || 0,
         firstName: userData?.firstName || "",
         lastName: userData?.lastName || "",
         applicationId: 1,
@@ -451,7 +456,6 @@ const userLocations2 = (props) => {
   const getLocationsObj = () => {
     const locs = [];
     locations.map((loc) => {
-      console.log(loc.id);
       locs.push({ label: loc?.name, id: loc?.id });
     });
     return locs;

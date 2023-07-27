@@ -89,7 +89,7 @@ export const convertTime12to24 = (time12h) => {
 };
 export const getName = (userInfo) => {
   if (userInfo) {
-    return `${userInfo.lastName} ${userInfo.firstName}`;
+    return `${userInfo.firstName} ${userInfo.lastName}`;
   }
 };
 
@@ -334,7 +334,7 @@ export const isUniquePractitionerTimeSlot = (practitionerTimeSlot, selectedSlots
           item.timeData.end === practitionerTimeSlot.endTime
         ) {
           isSlotAvailable = false;
-          return;
+          return "";
         }
       });
     }
@@ -351,4 +351,20 @@ export const removeItemFromArray = (items, timeSlot) => {
     items.splice(index, 1);
   }
   return items;
+};
+export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
+  let serviceData;
+  if (allTabsPayload?.length) {
+    allTabsPayload.forEach((group) => {
+      if (group.services?.length) {
+        group.services.forEach((item) => {
+          if (item.id === serviceId) {
+            serviceData = item;
+            return;
+          }
+        });
+      }
+    });
+  }
+  return serviceData;
 };

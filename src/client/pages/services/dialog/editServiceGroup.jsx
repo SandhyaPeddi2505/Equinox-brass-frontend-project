@@ -38,8 +38,8 @@ export default function EditServiceGroupDialog(props) {
   const { open, seteditopen, editdata, setRefreshServiceGroup, setSelectedGroupId } = props;
   const { handleSubmit, control, reset, setValue } = useForm({
     defaultValues: {
-      name: "",
-      description: ""
+      name: editdata?.serviceGroupName,
+      description: editdata?.description
     }
   });
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -201,7 +201,7 @@ export default function EditServiceGroupDialog(props) {
                     variant="outlined"
                     fullWidth
                     sx={{ marginBottom: "12px" }}
-                    pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+                    pattern={{ message: errorMessage.validText }}
                   />
                 </Box>
                 <TextField

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
 import { locales } from "@translations";
@@ -59,8 +59,12 @@ const FilterDialogTabs = ({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     dispatch(getServiceGroups()).then((resp) => {
       if (resp?.payload?.data?.length) {
         setServiceGroups(resp?.payload?.data);

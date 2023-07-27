@@ -112,7 +112,7 @@ const ServiceStyles = () => {
   const serviceGroupDialogButton = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
-    margin: "50px auto 25px auto",
+    margin: "70px auto 25px auto",
     textTransform: "capitalize",
     padding: "8px 28px",
     "&:hover": {
@@ -205,7 +205,8 @@ const ServiceStyles = () => {
     fontWeight: "600",
     fontSize: "14px",
     color: (theme) => theme.palette.info.darkBlue,
-    opacity: "80"
+    opacity: "80",
+    paddingTop: "9px"
   };
 
   const groupServiceDesc = {
@@ -214,8 +215,59 @@ const ServiceStyles = () => {
     color: (theme) => theme.palette.info.greyText,
     opacity: "40"
   };
-  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "1px" };
-
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "2px" };
+  const createServiceHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
+  const createServiceTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    // paddingLeft: "53px",
+    paddingTop: "10px"
+  };
+  const createServiceDivider = { marginTop: "4px", marginBottom: "4px" };
+  const createServiceIconClose = { left: "17px", "&:hover": { backgroundColor: "transparent" } };
+  const createServiceClose = { fontSize: 25, color: (theme) => theme.palette.secondary.main };
+  const selectedGroupText = {
+    paddingLeft: "8px",
+    paddingRight: "8px",
+    color: "#232429",
+    fontWeight: "600",
+    fontSize: "12px",
+    paddingTop: "2px",
+    textTransform: "capitalize"
+  };
+  const unSelectedGroupText = {
+    paddingLeft: "8px",
+    paddingRight: "8px",
+    color: "#84858F",
+    fontWeight: "500",
+    fontSize: "12px",
+    paddingTop: "2px",
+    textTransform: "capitalize"
+  };
+  const selectedGroupEditIcon = { height: "12px", width: "12px", marginTop: "5px" };
+  const awesomeText = { fontWeight: "600", fontSize: "19px", color: (theme) => theme.palette.header.groupText };
+  const creationServiceText = {
+    fontWeight: "600",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "12px",
+    marginBottom: "14px"
+  };
+  const newRecordSuccess = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "60",
+    marginBottom: "2px"
+  };
+  const newRecordDetails = {
+    fontWeight: "300",
+    fontSize: "14px",
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "60"
+  };
+  const successDialogServices = { maxWidth: "400px", minHeight: "300px", margin: "auto" };
   return {
     servicePaper,
     listItemParentBox,
@@ -256,7 +308,20 @@ const ServiceStyles = () => {
     tableHead,
     groupServiceName,
     groupServiceDesc,
-    groupServiceChip
+    groupServiceChip,
+    createServiceHeaderBox,
+    createServiceTitle,
+    createServiceDivider,
+    createServiceClose,
+    createServiceIconClose,
+    selectedGroupText,
+    unSelectedGroupText,
+    selectedGroupEditIcon,
+    awesomeText,
+    creationServiceText,
+    newRecordSuccess,
+    newRecordDetails,
+    successDialogServices
   };
 };
 
