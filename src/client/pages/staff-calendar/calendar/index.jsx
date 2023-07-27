@@ -64,49 +64,10 @@ const CalenderView = () => {
   const selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
 
   useEffect(() => {
-    //   if (calendarView === "day") {
-    //     setIsLoading(true);
-    //     const tempEvents = [];
-    //     const params = {
-    //       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-    //       locationId: selectedLocation?.locationId
-    //     };
-    //     dispatch(getResourcesList(params))
-    //       .unwrap()
-    //       .then((resp) => {
-    //         if (resp?.length) {
-    //           setResourceMap(resp);
-    //           resp?.forEach((resource) => tempEvents?.push(resource?.appointments));
-    //           tempEvents?.flat().forEach((event) => {
-    //             event.resourceId = event?.practitionerId;
-    //             delete event?.practitionerId;
-    //             event.start = new Date(event?.timeSlot?.startTime);
-    //             event.end = new Date(event?.timeSlot?.endTime);
-    //           });
-    //           setMyEvents(flatten(tempEvents));
-    //           const onlyMyAppointments = flatten(tempEvents).filter((eve) => {
-    //             if (eve.resourceId === Number(currentUserId)) return eve;
-    //           });
-    //           setOnlyMyAppointments(onlyMyAppointments);
-    //         }
-    //         setIsLoading(false);
-    //       })
-    //       .catch((err) => {
-    //         dispatch(
-    //           showSnackBar({
-    //             open: true,
-    //             message: err.message,
-    //             type: "error"
-    //           })
-    //         );
-    //         setIsLoading(false);
-    //       });
-    //   }
     fetchDayEvents();
   }, []);
 
   const fetchDayEvents = (date) => {
-    // if (calendarView === "day") {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
@@ -145,14 +106,16 @@ const CalenderView = () => {
         );
         setIsLoading(false);
       });
-    // }
   };
 
   const fetchWeekEvents = (weekStart) => {
     if (calendarView === "week") {
+      const date = weekStart
+        ? moment(weekStart).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT)
+        : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
       setIsLoading(true);
       const data = {};
-      data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      data.endDate = date;
       data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.employeeId = navigations?.data?.employeeId;
       data.locationId = selectedLocation?.locationId;
@@ -183,42 +146,6 @@ const CalenderView = () => {
         });
     }
   };
-
-  // useEffect(() => {
-  //   if (calendarView === "week") {
-  //     setIsLoading(true);
-  //     const data = {};
-  //     data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
-  //     data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-  //     data.employeeId = navigations?.data?.employeeId;
-  //     data.locationId = defaulLocation[0]?.locationId;
-  //     const tempEvents = [];
-  //     dispatch(getWeeklyEventsList(data))
-  //       .then((resp) => {
-  //         if (resp?.payload?.length) {
-  //           resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
-  //           tempEvents?.flat().forEach((event) => {
-  //             event.resourceId = event?.practitionerId;
-  //             delete event?.practitionerId;
-  //             event.start = new Date(event?.timeSlot?.startTime);
-  //             event.end = new Date(event?.timeSlot?.endTime);
-  //           });
-  //           setOnlyMyAppointments(flatten(tempEvents));
-  //         }
-  //         setIsLoading(false);
-  //       })
-  //       .catch((err) => {
-  //         dispatch(
-  //           showSnackBar({
-  //             open: true,
-  //             message: err.message,
-  //             type: "error"
-  //           })
-  //         );
-  //         setIsLoading(false);
-  //       });
-  //   }
-  // }, [weekStartDate, calendarView]);
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {

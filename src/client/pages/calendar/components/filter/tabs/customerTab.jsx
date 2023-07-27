@@ -8,7 +8,8 @@ import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 
 const CustomerTab = (props) => {
-  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer } = props;
+  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer, customerId } = props;
+  console.log(customerId);
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -74,7 +75,7 @@ const CustomerTab = (props) => {
                 onChange={(event, value) => {
                   if (event.target.value) {
                     setSelectedCustomer(value);
-                    setCustomerId(value.clientId);
+                    setCustomerId(value);
                   }
                 }}
                 resetField={() => {

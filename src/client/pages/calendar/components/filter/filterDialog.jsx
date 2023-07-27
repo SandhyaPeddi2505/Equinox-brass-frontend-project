@@ -36,7 +36,7 @@ const FilterDialogTabs = ({
   // gender selection tab
   const [genderPref, setGenderPref] = useState(filters?.gender || []);
   // dateSelector tab
-  const [datePref, setDatePref] = useState(filters?.date || dayjs(new Date()));
+  const [datePref, setDatePref] = useState(dayjs(filters?.date) || dayjs(new Date()));
   // practitioner tab
   const [practitionerId, setPractitionerId] = useState(filters?.practitionerIds || []);
   // customer tab
@@ -138,8 +138,8 @@ const FilterDialogTabs = ({
 
   const reqBody = {
     locationId: defaulLocation[0]?.locationId,
-    date: datePref,
-    customerId,
+    date: dayjs(datePref),
+    customerId: customerId?.clientId,
     service: selectedServices,
     gender: genderPref,
     practitionerIds: practitionerId
