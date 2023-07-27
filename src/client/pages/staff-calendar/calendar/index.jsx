@@ -39,7 +39,7 @@ const AppointmentPopover = lazy(() => import("./components/appointmentPopover"))
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
-
+const FilterDialogTabs = lazy(() => import("@pages/calendar/components/filter/filterDialog"));
 const CalenderView = () => {
   const currentRoute = window.location.pathname;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -273,6 +273,8 @@ const CalenderView = () => {
     );
   };
 
+  const [openFilter, setOpenFilter] = useState(false);
+
   const CustomEvent = ({ event }) => {
     return (
       <>
@@ -418,6 +420,12 @@ const CalenderView = () => {
   };
   return !isLoading ? (
     <>
+      <FilterDialogTabs
+        open={openFilter}
+        onClose={() => setOpenFilter(false)}
+        practitionersData={resourceMap}
+        setOpenFilter={setOpenFilter}
+      />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
           {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}

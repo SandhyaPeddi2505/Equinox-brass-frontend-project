@@ -443,6 +443,7 @@ const CalenderView = () => {
         setFilterApplied={setFilterApplied}
         filters={filters}
         fetchEventsList={fetchEventsList}
+        setFilters={setFilters}
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>

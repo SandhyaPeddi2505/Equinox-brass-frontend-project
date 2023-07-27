@@ -23,7 +23,8 @@ const FilterDialogTabs = ({
   setFilterApplied,
   setOpenFilter,
   filters,
-  fetchEventsList
+  fetchEventsList,
+  setFilters
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -116,6 +117,7 @@ const FilterDialogTabs = ({
   }, [serviceSelection]);
 
   const clearFilters = () => {
+    const date = filters.date;
     setGenderPref([]);
     setPractitionerId([]);
     setServiceSelection([]);
@@ -125,7 +127,9 @@ const FilterDialogTabs = ({
     setCleatCustomer(true);
     setDatePref(dayjs(filters.date));
     setFilterApplied(false);
-    // setOpenFilter(false);
+    setOpenFilter(false);
+    setFilters({})
+    fetchEventsList(date);
   };
 
   const reqBody = {
