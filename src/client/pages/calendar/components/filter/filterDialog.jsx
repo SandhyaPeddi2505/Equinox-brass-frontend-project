@@ -34,14 +34,14 @@ const FilterDialogTabs = ({
 
   const dispatch = useDispatch();
   // gender selection tab
-  const [genderPref, setGenderPref] = useState(filters.gender || []);
+  const [genderPref, setGenderPref] = useState(filters?.gender || []);
   // dateSelector tab
-  const [datePref, setDatePref] = useState(filters.date || dayjs(new Date()));
+  const [datePref, setDatePref] = useState(filters?.date || dayjs(new Date()));
   // practitioner tab
-  const [practitionerId, setPractitionerId] = useState(filters.practitionerIds || []);
+  const [practitionerId, setPractitionerId] = useState(filters?.practitionerIds || []);
   // customer tab
   const [customers, setCustomers] = useState([]);
-  const [customerId, setCustomerId] = useState(filters.customerId || null);
+  const [customerId, setCustomerId] = useState(filters?.customerId || null);
   const [clearCustomer, setCleatCustomer] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
@@ -132,7 +132,7 @@ const FilterDialogTabs = ({
     setDatePref(dayjs(filters.date));
     setFilterApplied(false);
     setOpenFilter(false);
-    setFilters({})
+    setFilters({});
     fetchEventsList(date);
   };
 

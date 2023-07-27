@@ -531,6 +531,7 @@ const CalenderView = () => {
               aria-controls=""
               aria-haspopup="true"
               aria-expanded=""
+              onClick={() => setOpenFilter(!openFilter)}
               sx={CommonStyleConstants().filterButtonCalendar}
             >
               {locales[language].FILTER}
