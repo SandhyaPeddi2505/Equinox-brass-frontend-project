@@ -184,7 +184,6 @@ const GroupwiseCheckbox = ({
     checkBoxDataList?.map((list) => {
       if (list?.services.length) {
         list.services?.map(({ serviceId, eventServiceType, complementoryEventTypeIds, isServiceGroup }) => {
-          console.log(isServiceGroup);
           const parentMapped =
             type === locales[language].REGULAR.toUpperCase() &&
             complementoryEventTypeIds?.length &&
