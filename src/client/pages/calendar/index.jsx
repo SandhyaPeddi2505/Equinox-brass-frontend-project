@@ -28,6 +28,7 @@ import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
+import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
@@ -198,42 +199,6 @@ const CalenderView = () => {
     []
   );
 
-  const getEventServicesFormatted = (services) => {
-    let serviceName = "";
-    if (services?.length > 0) {
-      services?.forEach((item) => {
-        const addOnsLength = item?.addOn?.length;
-        const addonsInfo = addOnsLength > 0 ? `+ ${addOnsLength} ${locales[language].ADDONS}` : "";
-        serviceName = `${item?.name} ${addonsInfo}`;
-
-        return serviceName;
-      });
-    }
-    return serviceName;
-  };
-
-  const getTimeDurationFormatted = (startDate, endDate) => {
-    // Format start time
-    const startTime = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Format end time
-    const endTime = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Calculate duration in minutes
-    const duration = Math.round((endDate - startDate) / 1000 / 60);
-
-    // Construct the final output string
-    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
-  };
-
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
@@ -298,7 +263,6 @@ const CalenderView = () => {
               <Typography
                 component="span"
                 sx={{
-                  marginLeft: "8px",
                   fontWeight: "600",
                   fontSize: "13px",
                   lineHeight: "18px",
@@ -321,7 +285,9 @@ const CalenderView = () => {
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
               {event?.clientType}
             </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event?.services)}</Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {getEventServicesFormatted(event?.services, language)}
+            </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>

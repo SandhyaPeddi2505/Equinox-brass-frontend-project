@@ -403,7 +403,7 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "5px 0px 2px"
+    padding: "8px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
@@ -416,9 +416,10 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "uppercase",
+    textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px"
+    marginRight: "6px",
+    marginLeft: "0px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -426,8 +427,7 @@ const CalendarStyles = () => {
     lineHeight: "18px",
     textIndent: 0, // Adjust this value based on the desired leading
     color: "#737485",
-    marginTop: "8px",
-    marginLeft: "8px"
+    marginTop: "8px"
   };
   const serviceText = {
     fontWeight: "400",

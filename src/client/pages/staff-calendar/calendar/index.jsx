@@ -34,6 +34,7 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -202,36 +203,6 @@ const CalenderView = () => {
     []
   );
 
-  const getEventServicesFormatted = (services) => {
-    return services?.map((item) => {
-      const serviceName = item?.name;
-      const addOnsLength = item?.addOn ? item?.addOn?.length : 0;
-      return `${serviceName} + ${addOnsLength}  ${locales[language].ADDONS}`;
-    });
-  };
-
-  const getTimeDurationFormatted = (startDate, endDate) => {
-    // Format start time
-    const startTime = startDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Format end time
-    const endTime = endDate.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-    // Calculate duration in minutes
-    const duration = Math.round((endDate - startDate) / 1000 / 60);
-
-    // Construct the final output string
-    return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
-  };
-
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
@@ -296,10 +267,10 @@ const CalenderView = () => {
               <Typography
                 component="span"
                 sx={{
-                  marginLeft: "8px",
                   fontWeight: "600",
-                  fontSize: "12px",
+                  fontSize: "13px",
                   lineHeight: "18px",
+                  paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
                   color: getTrainerPrefColors(event?.trainerPref).secondaryColor
                 }}
@@ -318,7 +289,9 @@ const CalenderView = () => {
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
               {event?.clientType}
             </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>{getEventServicesFormatted(event?.services)}</Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {getEventServicesFormatted(event?.services, language)}
+            </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
