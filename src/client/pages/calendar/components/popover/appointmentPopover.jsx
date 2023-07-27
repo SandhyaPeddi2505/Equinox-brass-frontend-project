@@ -31,6 +31,7 @@ import { getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/uni
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+import { first as _first } from "lodash";
 
 export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -342,7 +343,10 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               {locales[language].ADD_ONS}
             </Typography>
             <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
-              {selectedEvent?.services && selectedEvent?.services[0].addOn?.map((x) => x.name).join(", ")}
+              {selectedEvent?.services &&
+                _first(selectedEvent?.services)
+                  .addOn?.map((x) => x.name)
+                  .join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
