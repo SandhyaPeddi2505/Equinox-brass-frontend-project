@@ -35,6 +35,8 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -56,7 +58,11 @@ const CalenderView = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+
   const [calendarView, setView] = useState("day");
+  const [scrollToLeft, setScrollToLeft] = useState(0);
+  const [scrollToRight, setScrollToRight] = useState(true);
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -318,6 +324,9 @@ const CalenderView = () => {
     );
   };
 
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
+  };
   const [selectedEvent, setSelectedEvent] = useState({});
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
@@ -327,6 +336,14 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    if (isCheckInUpdated) {
+      if (calendarView === "week") {
+        fetchWeekEvents();
+      } else {
+        fetchDayEvents();
+      }
+    }
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -415,6 +432,22 @@ const CalenderView = () => {
       fetchDayEvents(date);
     }
     setDateAnchorEl(null);
+  };
+
+  // Scrolling Functionality 
+  const handleScrollLeft = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft -= 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+  const handleScrollRight = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft += 200;
+      setScrollToLeft(element.scrollLeft);
+    }
   };
 
   //filter functionality
@@ -681,33 +714,59 @@ const CalenderView = () => {
           </Select>
         </Box>
       </Box>
+     
       <Box sx={CalendarStyles().calendarContainer}>
-        {!showMyCalendar && (
-          <DragAndDropCalendar
-            defaultDate={defaultDate}
-            defaultView={Views.DAY}
-            onEventDrop={moveEvent}
-            onEventResize={resizeEvent}
-            views={views}
-            events={filterApplied ? filteredData : myEvents}
-            localizer={localizer}
-            resourceIdAccessor={"practitionerId"}
-            resources={filterApplied ? filteredResources : resourceMap}
-            resourceTitleAccessor={resourceTitleAccessor}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            selectable
-            resizable
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent // Override the default Event component
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+      {!showMyCalendar && (
+        <>
+            <Box>
+              {scrollToLeft > 0 && (
+                <Button
+                  className="left"
+                  onClick={handleScrollLeft}
+                  disableRipple
+                  disableElevation
+                  sx={CalendarStyles().leftScrollButton}
+                >
+                  <img src={leftScroll} />
+                </Button>
+              )}
+              {scrollToRight && (
+                <Button
+                  onClick={handleScrollRight}
+                  disableRipple
+                  disableElevation
+                  sx={CalendarStyles().rightScrollButton}
+                >
+                  <img src={rightScroll} />
+                </Button>
+              )}
+            </Box>
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              onEventDrop={moveEvent}
+              onEventResize={resizeEvent}
+              views={views}
+              events={filterApplied ? filteredData : myEvents}
+              localizer={localizer}
+              resourceIdAccessor={"practitionerId"}
+              resources={filterApplied ? filteredResources : resourceMap}
+              resourceTitleAccessor={resourceTitleAccessor}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              selectable
+              resizable
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter} 
+            />
+          </>
         )}
         {showMyCalendar && (
           <DragAndDropCalendar
@@ -754,7 +813,12 @@ const CalenderView = () => {
           }}
           sx={CalendarStyles().popOverMainContainer}
         >
-          <AppointmentPopover sx={{ left: "1000" }} selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            sx={{ left: "1000" }}
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
+          />
         </Popover>
       </Box>
     </>

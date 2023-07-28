@@ -34,7 +34,7 @@ import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first } from "lodash";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
 
-export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated }) {
+export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
@@ -43,7 +43,6 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
-  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [timeSlot, setTimeSlot] = useState(
     `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
@@ -88,7 +87,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
       .unwrap()
       .then((resp) => {
         setIsCheckIn(true);
-        setIsCheckInUpdated(true);
+        isAppointmentCheckedIn();
       })
       .catch((err) => {
         dispatch(
@@ -247,6 +246,29 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               )}
             </Box>
           </Box>
+
+//           <Box sx={CalendarStyles().textAlignEnd}>
+//             <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
+//               <CloseIcon
+//                 sx={CalendarStyles().closeIcon}
+//                 onClick={() => {
+//                   onClose();
+//                 }}
+//               />
+//             </IconButton>
+//             {!isCheckIn ? (
+//               <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
+//                 <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
+//                 {locales[language].CHECK_IN}
+//               </Typography>
+//             ) : (
+//               <Typography sx={CalendarStyles().popOverCheckInText}>
+//                 <img src={CheckedInIcon} />
+//                 {locales[language].CHECKED_IN}
+//               </Typography>
+//             )}
+//           </Box>
+//         </Box>
 
           <Divider sx={CalendarStyles().divider}></Divider>
 
