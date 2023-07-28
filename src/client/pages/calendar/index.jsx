@@ -56,8 +56,10 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  let selectedSPALocation = {};
+  const [scrollToLeft, setScrollToLeft] = useState(0);
+  const [scrollToRight, setScrollToRight] = useState(true);
 
+  let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
@@ -200,43 +202,60 @@ const CalenderView = () => {
     []
   );
 
+  const handleScrollLeft = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft -= 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+  const handleScrollRight = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft += 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
-      <Box sx={CalendarStyles().resourceHeader}>
-        <Badge
-          badgeContent={resource?.appointments?.length}
-          sx={{
-            "& .MuiBadge-badge": {
-              color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
-              lineHeight: 0
-            }
-          }}
-        >
-          <Box
+      <>
+        <Box sx={CalendarStyles().resourceHeader}>
+          <Badge
+            badgeContent={resource?.appointments?.length}
             sx={{
-              width: "35px",
-              height: "35px",
-              background: "#fff",
-              color: getTrainerPrefColors(resource?.gender).secondaryColor,
-              borderRadius: "18px",
-              lineHeight: "34px",
-              marginLeft: "14px",
-              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              "& .MuiBadge-badge": {
+                color: "#fff",
+                backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+                lineHeight: 0
+              }
             }}
           >
-            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
-          </Box>
-        </Badge>
+            <Box
+              sx={{
+                width: "35px",
+                height: "35px",
+                background: "#fff",
+                color: getTrainerPrefColors(resource?.gender).secondaryColor,
+                borderRadius: "18px",
+                lineHeight: "34px",
+                marginLeft: "14px",
+                border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              }}
+            >
+              {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
+            </Box>
+          </Badge>
 
-        <Box sx={{ marginLeft: "14px" }}>
-          <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource?.trainerFirstName}
-          </Typography>
-          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          <Box sx={{ marginLeft: "14px" }}>
+            <Typography component="div" sx={CalendarStyles().resourceTitle}>
+              {resource?.trainerFirstName}
+            </Typography>
+            <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          </Box>
         </Box>
-      </Box>
+      </>
     );
   };
 
@@ -570,6 +589,13 @@ const CalenderView = () => {
         </Box>
       </Box>
       <Box sx={CalendarStyles().calendarContainer}>
+        {scrollToLeft > 0 && (
+          <button className="left" onClick={handleScrollLeft}>
+            Scroll Left
+          </button>
+        )}
+        {scrollToRight && <button onClick={handleScrollRight}>Scroll Right</button>}
+
         <DragAndDropCalendar
           defaultDate={defaultDate}
           defaultView={Views.DAY}
@@ -596,6 +622,7 @@ const CalenderView = () => {
           step={30}
           eventPropGetter={eventStyleGetter}
         />
+
         <Popover
           PaperProps={{
             style: {
