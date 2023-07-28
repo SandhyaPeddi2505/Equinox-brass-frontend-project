@@ -52,6 +52,7 @@ const PractitionerTab = (props) => {
               return (
                 <FormControlLabel
                   key={key}
+                  sx={FilterStyles().checkBoxText}
                   control={
                     <Checkbox
                       sx={FilterStyles().checkBoxStyle}
@@ -76,7 +77,9 @@ const PractitionerTab = (props) => {
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
-              <Typography variant="caption">{locales[language].PROVIDER_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].PROVIDER_CAPTION}
+              </Typography>
             </Box>
             <Box>
               <SearchInput

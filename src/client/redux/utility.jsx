@@ -1,3 +1,5 @@
+import { sortBy } from "lodash";
+
 export const getRoutes = (data) => {
   const allRoutes = [];
   data?.length &&
@@ -42,4 +44,13 @@ export const getAllServicesList = (data) => {
     ag?.services?.length > 0 && allServices.push(...ag.services);
   });
   return allServices;
+};
+
+export const sortMenus = (data) => {
+  let sorted = [];
+  console.log(data);
+  if (data && data.menu && data.menu.length > 0) {
+    sorted = sortBy(data?.menu, "menuOrder");
+  }
+  return { ...data, menu: sorted };
 };
