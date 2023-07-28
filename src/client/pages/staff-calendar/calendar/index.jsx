@@ -348,14 +348,24 @@ const CalenderView = () => {
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
-    fetchDayEvents(lastDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchDayEvents(lastDate);
     setWeekStart(moment(lastDate).startOf("week").format());
   };
 
   const handleNextDay = () => {
     const nextDate = new Date(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
-    fetchDayEvents(nextDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchDayEvents(nextDate);
     setWeekStart(moment(nextDate).startOf("week").format());
   };
 
@@ -426,7 +436,13 @@ const CalenderView = () => {
     const date = new Date(val);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
-    if (view === "week") {
+    if (filterApplied) {
+      if (calendarView === "week") setView("day");
+      const data = filters;
+      data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else if (calendarView === "week") {
       fetchWeekEvents(moment(date).startOf("week").format());
     } else {
       fetchDayEvents(date);
@@ -470,8 +486,8 @@ const CalenderView = () => {
     dispatch(calendarFilter(requset))
       .unwrap()
       .then((resp) => {
+        setFilteredResources(resp);
         if (resp?.length) {
-          setFilteredResources(resp);
           resp?.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
@@ -491,7 +507,7 @@ const CalenderView = () => {
         setFilterApplied(true);
         setIsLoading(false);
         if (showMyCalendar) setShowMyCalendar(false);
-        if (view === "week") setView("day");
+        if (calendarView === "week") setView("day");
       })
       .catch((err) => {
         setOpenFilter(false);
@@ -513,7 +529,8 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied ? filterData?.length : (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
+          {filterApplied && filterData?.length}
+          {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
