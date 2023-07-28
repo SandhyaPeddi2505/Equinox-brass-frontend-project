@@ -70,13 +70,13 @@ function BookingSummaryRightPanel({
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
         <Grid container spacing={1}>
-          <Grid item lg={8}>
+          <Grid item lg={8} md={8}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
           </Grid>
-          <Grid item lg={2}>
+          <Grid item lg={2} md={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
-          <Grid item lg={2}>
+          <Grid item lg={2} md={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
           </Grid>
         </Grid>
@@ -179,8 +179,10 @@ function BookingSummaryRightPanel({
               : ""}
           </Box>
           {!isDisableFormValues && (
-            <Box sx={AppointmentStyles().addMoreLink} onClick={() => handleServiceAddMore()}>
-              <Button sx={AppointmentStyles().addMoreLinkText}>{locales[language].ADD_MORE}</Button>
+            <Box sx={AppointmentStyles().addMoreLink}>
+              <Button onClick={() => handleServiceAddMore()} sx={AppointmentStyles().addMoreLinkText}>
+                {locales[language].ADD_MORE}
+              </Button>
             </Box>
           )}
         </Box>

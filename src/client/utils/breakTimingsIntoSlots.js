@@ -1,4 +1,4 @@
-import { DATE_CONFIG } from "@config/app-config";
+import { DATE_CONFIG, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { renderSlot } from "./appointment";
 import { getMilitaryTime, getYearMonthDateFormat } from "./date";
 import { sortBy as _sortBy } from "lodash";
@@ -58,7 +58,7 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
         dividedTimeSlots.push(slotTimes);
       }
     }
-    slotStartTime = new Date(slotStartTime.getTime() + 30 * 60000); // Increment slot start time by 30 minutes
+    slotStartTime = new Date(slotStartTime.getTime() + APPOINTMENT_CONSTANSTS.TIME_SLOT_INTERVAL * 60000); // Increment slot start time by 30 minutes
   }
   return dividedTimeSlots;
 }
