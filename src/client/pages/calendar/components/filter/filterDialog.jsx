@@ -259,7 +259,6 @@ const FilterDialogTabs = ({
                 serviceSelection={selectedServicesIds()}
                 serviceGroupsData={serviceGroupsData}
                 setServiceSelection={setServiceSelection}
-                // serviceSelection={serviceSelection}
                 selectedGroupId={selectedGroupId}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedServiceGroupData={selectedServiceGroupData}
