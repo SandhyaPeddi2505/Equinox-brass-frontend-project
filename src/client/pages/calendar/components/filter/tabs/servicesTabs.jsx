@@ -25,7 +25,9 @@ const ServicesTab = ({
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
-              <Typography variant="caption">{locales[language].SERVICES_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].SERVICES_CAPTION}
+              </Typography>
             </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <Box sx={FilterStyles().practitionerTabsBox}>
