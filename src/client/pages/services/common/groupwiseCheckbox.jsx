@@ -39,7 +39,6 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
   const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
   const [submitInProgress, setSubmitInProgress] = useState(false);
-
   useEffect(() => {
     if (!servicesData.length) {
       dispatch(getServicesData())
@@ -223,8 +222,15 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
               <FormGroup>
                 <Typography sx={CommonStyleConstants().checkBoxGroupName}>{serviceGroupName}</Typography>
                 {services?.map(
-                  ({ serviceId, serviceName, eventServiceType, addOnEventTypeIds, complementoryEventTypeIds }) => {
-                    if (showGroupServices.includes(`S${serviceId}`)) {
+                  ({
+                    serviceId,
+                    serviceName,
+                    eventServiceType,
+                    addOnEventTypeIds,
+                    complementoryEventTypeIds,
+                    isServiceGroup
+                  }) => {
+                    if (showGroupServices.includes(`S${serviceId}`) && !isServiceGroup) {
                       return (
                         <FormControlLabel
                           key={serviceId}

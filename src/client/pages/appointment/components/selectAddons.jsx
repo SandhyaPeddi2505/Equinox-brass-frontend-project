@@ -18,7 +18,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
-function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, isFormEditMode, handleClose }) {
+function SelectAddons({
+  selectedServicesList,
+  serviceAddOns,
+  handleAddOnChange,
+  isFormEditMode,
+  handleClose,
+  isDisableFormValues
+}) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -148,11 +155,15 @@ function SelectAddons({ selectedServicesList, serviceAddOns, handleAddOnChange, 
                   })}
                 </Grid>
               </Grid>
-              <Divider orientation="vertical" flexItem></Divider>
+              {!isDisableFormValues && (
+                <>
+                  <Divider orientation="vertical" flexItem></Divider>
 
-              <Grid item lg={4} md={4}>
-                <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
-              </Grid>
+                  <Grid item lg={4} md={4}>
+                    <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
+                  </Grid>
+                </>
+              )}
             </Grid>
           </>
         )) || <Typography>{locales[language].NO_ADDONS_FOUND}</Typography>

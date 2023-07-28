@@ -144,7 +144,7 @@ const Notes = (props) => {
         sharingWith: selectedList.sharingWith,
         isActive: true,
         clientId: selectedList.clientId,
-        type: selectedTypeId ? selectedTypeId : selectedList.type,
+        type: selectedTypeId || selectedList.type,
         createdOn: selectedList.createdOn,
         modifiedOn,
         modifiedBy: createdBy || ""
@@ -156,7 +156,7 @@ const Notes = (props) => {
         modifiedBy: createdBy || "",
         note: editNoteTitle || selectedList.note,
         description: editDescreption || selectedList.description,
-        type: selectedTypeId ? selectedTypeId : selectedList.type
+        type: selectedTypeId || selectedList.type
       };
       setSelectedList(updatedArray);
       // setSelectedList(updatedArray);
@@ -169,12 +169,12 @@ const Notes = (props) => {
             modifiedBy: createdBy || "",
             note: editNoteTitle || selectedList.note,
             description: editDescreption || selectedList.description,
-            type: selectedTypeId ? selectedTypeId : selectedList.type
+            type: selectedTypeId || selectedList.type
           };
         }
         return noteDetails;
       });
-      setTypeId(selectedTypeId ? selectedTypeId : selectedList.type);
+      setTypeId(selectedTypeId || selectedList.type);
       setAction("updated");
       setLoading(true);
       editNoteTitle.length && editDescreption.length
@@ -477,7 +477,7 @@ const Notes = (props) => {
                       onClick={() => handleSelectedItem(data)}
                       sx={ClientStyles().listButtonStyle}
                     >
-                      <Box>
+                      <Box sx={{ width: "100%" }}>
                         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                           <Typography
                             sx={ClientStyles().notesListTitle}
@@ -494,24 +494,31 @@ const Notes = (props) => {
                           {data?.modifiedOn ? (
                             <>
                               {locales[language].MODIFIED_DATE}
-                              {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
-                              {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                              <span style={ClientStyles().notesTypoLabel}>
+                                {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
+                                {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                              </span>
                             </>
                           ) : (
                             <>
                               {locales[language].CREATED_DATE} {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                              I {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                              I
+                              <span style={ClientStyles().notesTypoLabel}>
+                                {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                              </span>
                             </>
                           )}
                         </Typography>
                         <Typography sx={ClientStyles().notesTimeDate}>
                           {data?.modifiedBy ? (
                             <>
-                              {locales[language].MODIFIED_BY} : {data?.modifiedBy}
+                              {locales[language].MODIFIED_BY}
+                              <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
                             </>
                           ) : (
                             <>
-                              {locales[language].CREATED_BY} : {data?.createdBy}
+                              {locales[language].CREATED_BY}{" "}
+                              <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
                             </>
                           )}
                         </Typography>
@@ -721,10 +728,7 @@ const Notes = (props) => {
                       <Box sx={ClientStyles().defaultContent}>
                         {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
                       </Box>
-                      <FiberManualRecordRoundedIcon
-                        fontSize="1px"
-                        sx={{ marginLeft: "4px", marginRight: "4px", color: (theme) => theme.palette.secondary.main }}
-                      />
+                      <FiberManualRecordRoundedIcon fontSize="1px" sx={ClientStyles().fiberManualRecordRoundedIcon} />
                       <Box sx={ClientStyles().defaultContent}>
                         {selectedList?.modifiedOn
                           ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)

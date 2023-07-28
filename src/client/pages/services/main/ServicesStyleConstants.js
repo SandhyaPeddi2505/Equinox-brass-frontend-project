@@ -18,7 +18,8 @@ const ServiceStyles = () => {
   const profileContent = {
     fontWeight: "600",
     fontSize: "12px",
-    color: (theme) => theme.palette.header.groupText
+    color: (theme) => theme.palette.header.groupText,
+    marginTop: "2px"
   };
   const parentBoxList = {
     width: "30%",
@@ -93,7 +94,7 @@ const ServiceStyles = () => {
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
-    paddingLeft: "26px",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       color: (theme) => theme.palette.dark.main,
@@ -108,7 +109,7 @@ const ServiceStyles = () => {
     fontSize: "12",
     fontWeight: "500",
     textTransform: "capitalize",
-    paddingLeft: "26px",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -122,8 +123,8 @@ const ServiceStyles = () => {
     fontSize: "14",
     fontWeight: "600",
     textTransform: "capitalize",
-    paddingLeft: "26px",
     justifyContent: "space-between",
+    padding: "14px 26px",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "transparent"
@@ -162,14 +163,16 @@ const ServiceStyles = () => {
     bgcolor,
     color,
     borderWidth: "1px",
-    width: "88%",
+    width: "85%",
     marginBottom: "24px",
     alignSelf: "center",
     padding: (theme) => theme.spacing(1, 2),
-    marginLeft: "24px",
+    marginLeft: "2px",
     marginTop: "100px",
     textTransform: "capitalize"
   };
+  const groupServiceChip = { ml: 1, height: "26px", paddingTop: "2px" };
+
   const addSubServiceButton = {
     borderColor,
     borderRadius: "4px",
@@ -179,8 +182,8 @@ const ServiceStyles = () => {
     borderWidth: "1px",
     marginBottom: "24px",
     alignSelf: "center",
-    padding: "14px 28px",
-    marginTop: "14px",
+    padding: "5px 32px",
+    marginTop: "100px",
     textTransform: "capitalize"
   };
   const switchStyle = {
@@ -250,7 +253,23 @@ const ServiceStyles = () => {
     overflowY: "auto",
     backgroundColor: (theme) => theme.palette.primary.contrastText
   };
-
+  const createServiceHeaderBox = { display: "flex", justifyContent: "space-between", paddingTop: "10px" };
+  const createServiceTitle = {
+    fontWeight: "700",
+    fontSize: "14px",
+    color: "#44455D",
+    // paddingLeft: "53px",
+    paddingTop: "10px"
+  };
+  const createServiceDivider = { marginTop: "4px", marginBottom: "4px" };
+  const createServiceIconClose = { left: "17px", "&:hover": { backgroundColor: "transparent" } };
+  const createServiceClose = { fontSize: 25, color: (theme) => theme.palette.secondary.main };
+  const createServiceSwitchText = {
+    color: "#2C2E48",
+    fontSize: "12px",
+    fontFamily: "Poppins",
+    fontWeight: "400"
+  };
   return {
     servicePaper,
     stepperTitle,
@@ -279,7 +298,14 @@ const ServiceStyles = () => {
     serviceSummaryLabelInfo,
     errorMessage,
     checkBoxStyle,
-    serviceListPaper
+    serviceListPaper,
+    createServiceHeaderBox,
+    createServiceTitle,
+    createServiceDivider,
+    groupServiceChip,
+    createServiceClose,
+    createServiceIconClose,
+    createServiceSwitchText
   };
 };
 

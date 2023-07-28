@@ -3,12 +3,13 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { REDUX_KEYS } from "@config/app-config";
 import { SERVICES } from "@config/api-config";
 import { apiCall } from "@config/http-config";
-
+import { getAllServices, getAllServicesList } from "../utility";
 const initialState = {
   addOnsData: { loading: false, success: "", data: [], error: "" },
   compleData: { loading: false, success: "", data: [], error: "" },
   setData: { loading: false, success: "", data: [], error: "" },
-  serviceCurrentState: { state: "", data: {} }
+  serviceCurrentState: { state: "", data: {} },
+  allServices: { loading: false, success: "", data: [], error: "" }
 };
 
 // SERVICE MANAGEMENT: ADD_ON, COMPLEMENTORY SERVICES
@@ -21,7 +22,8 @@ export const services = createSlice({
       state.serviceCurrentState = action.payload;
     },
     setServicesData: (state, action) => {
-      state.setData.data = action.payload;
+      state.setData.data = getAllServices(action.payload);
+      state.allServices.data = getAllServicesList(action.payload);
     }
   },
 
@@ -95,7 +97,6 @@ export const getServicesDetailsById = createAsyncThunk("getServicesDetailsById",
   return apiCall({ url: SERVICES.getServiceDetailsById(data), method: "GET", data }).then((response) => {
     return response;
   });
-
 });
 
 export const addServicesData = createAsyncThunk("addServicesData", (data) => {

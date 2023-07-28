@@ -603,7 +603,8 @@ scrollbar-width: none;
   min-height: 1em;
 }
 .rbc-day-slot .rbc-time-slot {
-  border-top: 1px solid #f7f7f7;
+  border-top: 0.5px solid #00000026;
+  width: 100%;
 }
 
 .rbc-time-view-resources .rbc-time-gutter,
@@ -812,7 +813,7 @@ scrollbar-width: none;
 }
 
 .rbc-day-slot.rbc-time-column, .rbc-time-header-content {
-  min-width: 13% !important;
+  min-width: 15.2vw !important;
 }
 
 .rbc-event-label {
@@ -830,8 +831,20 @@ scrollbar-width: none;
   justify-content: space-between;
   flex-direction: column
 }
-
+.rbc-day-slot .rbc-event {
+  margin: 1px 2px !important;
+  width: 96% !important; 
+}
+.rbc-day-slot .rbc-event:nth-child(even) {
+  margin-top: 4px !important;
+}
 .rbc-addons-dnd-resizable {
   width: 100% !important
+}
+.rbc-time-column .rbc-timeslot-group {
+  border-right: 0.5px solid #00000026;
+}
+.rbc-row.rbc-row-resource {
+  border-right: 0.5px solid #00000026;
 }
 /*# sourceMappingURL=react-big-calendar.css.map */

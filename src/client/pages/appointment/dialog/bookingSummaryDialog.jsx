@@ -29,8 +29,8 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode,
-  services
+  services,
+  isUpdateAppointment
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -196,7 +196,17 @@ const BookingSummaryDialog = ({
 
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
-      setSuccessData(resp);
+      let updatedResponse = [];
+      if (resp?.length) {
+        resp.forEach((item) => {
+          const getTrimmedText = (name) => name?.toLowerCase()?.trim();
+          const addOns =
+            services?.length &&
+            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
+          updatedResponse.push({ ...item, addOns });
+        });
+      }
+      setSuccessData(updatedResponse);
       handleAppointmentSuccess(true);
     } else {
       showSnackBar({
@@ -210,7 +220,7 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
-    if (isFormEditMode) {
+    if (isUpdateAppointment) {
       const updateAppointmentPayload = {
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
@@ -282,7 +292,7 @@ const BookingSummaryDialog = ({
                 </Button>
               </Box>
               <Grid container spacing={3}>
-                <Grid item lg={6} md={6}>
+                <Grid item lg={7} md={7}>
                   <BookingSummaryRightPanel
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
@@ -307,10 +317,10 @@ const BookingSummaryDialog = ({
                     gratuityPercent={gratuityPercent}
                     setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
-                    isFormEditMode={isFormEditMode}
+                    isUpdateAppointment={isUpdateAppointment}
                   />
                 </Grid>
-                <Grid item lg={6} md={6}>
+                <Grid item lg={5} md={5}>
                   <PaymentDetails grandTotal={calculateGrandTotal()} />
                 </Grid>
                 <Grid item lg={12} md={12}>
@@ -345,7 +355,7 @@ const BookingSummaryDialog = ({
                 {serviceSelection?.length > 0 && (
                   <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
-                    {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
+                    {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
                 )}
               </Box>

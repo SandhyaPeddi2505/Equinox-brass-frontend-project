@@ -165,7 +165,7 @@ function ServicesList({
           </List>
         </Box>
         <Button type="submit" sx={ServiceStyles().addServiceButton} onClick={() => openAddNewService(true)}>
-          {locales[language].ADD_SERVICE}
+          {locales[language].ADD_NEW_SERVICE}
         </Button>
       </Paper>
     </Box>

@@ -87,7 +87,8 @@ module.exports = {
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
-    availabilityUpdated: "Availbility Updated Successfully"
+    availabilityUpdated: "Availbility Updated Successfully",
+    paymentUpdated: "Payment Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -138,6 +139,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -146,6 +148,9 @@ module.exports = {
     edit: "/event-types/edit/",
     details: "/event-types/details/",
     register: "/event-types/register"
+  },
+  clientRoutes: {
+    list: "/client"
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
@@ -156,6 +161,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     YEAR_FORMAT: "yyyy-MM-DD",
+    DATE_FORMAT_DASH: "MM-DD-YYYY",
     DATE_FORMAT: "MM/DD/YYYY",
     DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
@@ -165,7 +171,8 @@ module.exports = {
     DATE_YEAR_FORMAT: "yy",
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
-    TIME_FORMAT: "h:mm A"
+    TIME_FORMAT: "h:mm A",
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -418,7 +425,9 @@ module.exports = {
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -460,6 +469,11 @@ module.exports = {
     { id: "Female", name: "Female" },
     { id: "NA", name: "Non Binary" }
   ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
   RECURRING_TYPES: {
     MONTH: "Month",
     WEEK: "Week",
@@ -483,6 +497,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

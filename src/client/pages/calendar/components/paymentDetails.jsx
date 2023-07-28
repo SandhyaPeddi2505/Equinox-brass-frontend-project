@@ -34,6 +34,7 @@ import { updateMarkAsPaid } from "../../../redux/slices/universalCalendar.slice"
 import { showSnackBar } from "@redux/slices/global";
 import CloseIcon from "@mui/icons-material/Close";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { getDateTime } from "@utils/date.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getFullName } from "@utils/appointment.js";
 import Backdrop from "@components/loader";
@@ -59,8 +60,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const [isValidForm, setIsValidForm] = useState(true);
   /* This is for temporary purpose, once we are good with the data then we are going to change */
 
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  const selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+
   const getAddOnsRate = () => {
     if (serviceDetails?.addOn) {
       return serviceDetails?.addOn?.reduce((sum, x) => sum + parseInt(x?.rate ? x?.rate : 0), 0);
@@ -76,11 +77,11 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
     return subTotal;
   };
   const subTotal = calculateSubTotal();
-  const [gratuity, setGratuity] = useState(gratuityAmount ? getPercentage(gratuityAmount, subTotal) : 15);
-  const isAdminTrue = (defaulLocation) => {
-    if (defaulLocation[0].roles?.find((role) => role?.roleName?.toLowerCase() === "admin")) {
-      return true;
-    } else return false;
+  const [gratuity, setGratuity] = useState(
+    gratuityAmount ? getPriceFormat(getPercentage(gratuityAmount, subTotal)) : 15
+  );
+  const isAdminTrue = () => {
+    return selectedSPALocation?.roles?.find((role) => role?.roleName?.toLowerCase() === "admin");
   };
   useEffect(() => {
     if (gratuity && ![GRATUITY.CUSTOM].includes(gratuity)) {
@@ -106,7 +107,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
   const handleGratuityDelete = () => {
     setGratuityAmount(0);
   };
-  const isAdmin = isAdminTrue(defaulLocation);
+  const isAdmin = isAdminTrue();
   const handleMarkAsDone = () => {
     setIsMarkUpOpen(true);
   };
@@ -173,7 +174,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
         dispatch(
           showSnackBar({
             open: true,
-            message: successMessage.availabilityUpdated,
+            message: successMessage.paymentUpdated,
             type: "success"
           })
         );
@@ -206,7 +207,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
       };
       updateMarkAsPaid1(payload);
     } else {
-      setIsValidForm(false)
+      setIsValidForm(false);
     }
     e.preventDefault();
   };
@@ -272,7 +273,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
 
             <Divider sx={CalendarStyles().divider} />
             <Typography sx={CalendarStyles().dateTimeText}>
-              {locales[language].DATE_TIME} - {serviceDetails?.date_and_time}
+              {locales[language].DATE_TIME} - {getDateTime(serviceDetails?.dateAndTime, true)}
             </Typography>
             <br />
             {isAdmin ? (
@@ -316,6 +317,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     })}
                   </Select>
                 </FormControl>
+                <br />
+                <br />
                 <FormControl fullWidth>
                   <TextField
                     size="small"
@@ -329,9 +332,9 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
               </Box>
             )}
           </Box>
-          {!isValidForm &&
+          {!isValidForm && (
             <Typography sx={CalendarStyles().validationText}>{locales[language].INVOICE_VALIDATION_MESSAGE}</Typography>
-          }
+          )}
         </form>
         <Box sx={{ textAlign: "center", marginTop: "32px" }}>
           <Button onClick={handleUpdateClose} sx={CalendarStyles().updateNoButton}>
@@ -409,7 +412,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                 >
                   <Typography sx={{ ...CalendarStyles().collapseTableBody, ...CalendarStyles().textCaptilize }}>
                     {serviceDetails?.addOn?.map((addOn, key) => {
-                      return <div key={key}>{addOn?.name}</div>
+                      return <div key={key}>{addOn?.name}</div>;
                     })}
                   </Typography>
                 </Grid>
@@ -491,8 +494,8 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
                     ? customGratuityType === GRATUITY.CUSTOM_DOLLAR
                       ? " "
                       : `(${customGratuityValue}${GRATUITY.CUSTOM_PERCENTAGE})`
-                    : `(${getPercentage(gratuityAmount, subTotal)}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
-                  ${gratuityAmount}
+                    : `(${getPriceFormat(getPercentage(gratuityAmount, subTotal))}${GRATUITY.CUSTOM_PERCENTAGE})`}{" "}
+                  ${getPriceFormat(gratuityAmount)}
                 </Typography>
               )}
             </Grid>
