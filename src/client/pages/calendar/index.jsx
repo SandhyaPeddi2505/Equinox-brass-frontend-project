@@ -66,7 +66,7 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationId
+      locationId: selectedSPALocation?.locationIdy
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -249,9 +249,11 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
-          sx={{ position: "relative" }}
         >
-          <Box component="div">
+          <Box
+            component="div"
+            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+          >
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
@@ -295,7 +297,7 @@ const CalenderView = () => {
           </Box>
           {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
-              <img src={shuffleIcon} />
+              <img  style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
           )}
         </Box>
@@ -475,13 +477,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "bottom",
+            vertical: "center",
+            horizontal: "right"
+          }}
+          transformOrigin={{
+            vertical: "center",
             horizontal: "left"
           }}
           sx={{
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
+            transform: "translate(20px, 0)",
             "&.MuiPaper-root": {
               backgroundColor: "#fafafa"
             }
@@ -603,9 +610,14 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
           sx={{
             width: "100%",
             height: "100%",
+            transform: "translate(20px, 0)",
             backgroundColor: "rgba(0,0,0,0.3)",
             ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}

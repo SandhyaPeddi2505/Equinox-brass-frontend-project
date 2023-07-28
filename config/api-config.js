@@ -167,7 +167,7 @@ export const USERS = {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
   },
   userRoles: (data) => {
-    return `${API_BASE_ENDPOINT}user-access-service/v1/users/getRoles/${data}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles/${data}`;
   }
 };
 

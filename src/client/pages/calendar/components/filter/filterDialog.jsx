@@ -1,39 +1,30 @@
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
-import { locales } from "@translations";
-import dayjs from "dayjs";
-import { useSelector, useDispatch } from "react-redux";
-import FilterStyles from "./filterStyleConstant";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import GenderTab from "./tabs/genderTab";
-import DateTab from "./tabs/dateTab";
+import React, { useEffect, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import CustomerTab from "./tabs/customerTab";
-import ServicesTab from "./tabs/servicesTabs";
+import DateTab from "./tabs/dateTab";
+import FilterStyles from "./filterStyleConstant";
+import GenderTab from "./tabs/genderTab";
 import PractitionerTab from "./tabs/practitionerTab";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import PropTypes from "prop-types";
+import ServicesTab from "./tabs/servicesTabs";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
+import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
-const FilterDialogTabs = ({
-  open,
-  onClose,
-  practitionersData,
-  filterData,
-  setFilterApplied,
-  setOpenFilter,
-  filters,
-  fetchEventsList,
-  setFilters
-}) => {
+import { locales } from "@translations";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
+
+const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
-  const userLocationRoles = {};
-  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
-    userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  let defaulLocation = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaulLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
   const dispatch = useDispatch();
   // gender selection tab
@@ -140,8 +131,8 @@ const FilterDialogTabs = ({
   };
 
   const reqBody = {
-    locationId: defaulLocation[0]?.locationId,
-    date: dayjs(datePref),
+    locationId: defaulLocation?.locationId,
+    date: datePref,
     customerId,
     service: selectedServices,
     gender: genderPref,
