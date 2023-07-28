@@ -33,7 +33,7 @@ import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first } from "lodash";
 
-export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated }) {
+export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
@@ -42,7 +42,6 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
   const [availableSlots, setAvailableSlots] = useState([]);
   const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
   const [isDateChanged, setIsDateChanged] = useState(false);
-  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [timeSlot, setTimeSlot] = useState(
     `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
@@ -87,7 +86,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
       .unwrap()
       .then((resp) => {
         setIsCheckIn(true);
-        setIsCheckInUpdated(true);
+        isAppointmentCheckedIn();
       })
       .catch((err) => {
         dispatch(
@@ -227,7 +226,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
               <CloseIcon
                 sx={CalendarStyles().closeIcon}
                 onClick={() => {
-                  onClose(isCheckInUpdated);
+                  onClose();
                 }}
               />
             </IconButton>

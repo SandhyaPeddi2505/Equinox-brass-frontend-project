@@ -56,6 +56,8 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+
   let selectedSPALocation = {};
 
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
@@ -115,12 +117,17 @@ const CalenderView = () => {
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
-  }, [isReschuduled]);
+  }, [isReschuduled, isCheckInUpdated]);
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
     handleClose();
   };
+
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
+    handleClose();
+  }
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
@@ -314,10 +321,7 @@ const CalenderView = () => {
   };
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
-  const handleClose = (isCheckInUpdated) => {
-    if (isCheckInUpdated) {
-      fetchEventsList();
-    }
+  const handleClose = () => {
     setIsPopOver(null);
     setSelectedEvent(null);
   };
@@ -628,6 +632,7 @@ const CalenderView = () => {
             selectedEvent={selectedEvent}
             onClose={handleClose}
             isAppointmentUpdated={isAppointmentUpdated}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}
