@@ -7,11 +7,12 @@ import NewAppointmentButton from "../common/newAppointmentButton";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { get } from "lodash";
 const Appointment = () => {
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-  const roles = get(userLocationRoles, "roles", []);
-  const isPractitioner = roles?.some((role) => {
-    if (role?.roleName?.toLowerCase().includes("practitioner")) return role;
-  });
+  // const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  // const roles = get(userLocationRoles, "roles", []);
+  // const isPractitioner = roles?.some((role) => {
+  //   if (role?.roleName?.toLowerCase().includes("practitioner")) return role;
+  // });
+  const isPractitioner = true;
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
@@ -29,7 +30,7 @@ const Appointment = () => {
         setSuccessData={setSuccessData}
       />
 
-      {!isAppointmentOpen && (isPractitioner ? <StaffCalendar /> : <CalendarView />)}
+      {!isAppointmentOpen && isPractitioner && <CalendarView />}
     </>
   );
 };

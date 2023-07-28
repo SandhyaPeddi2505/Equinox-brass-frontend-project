@@ -29,8 +29,8 @@ const FilterDialogTabs = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  // const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+  // const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
 
   const dispatch = useDispatch();
   // gender selection tab
@@ -137,7 +137,8 @@ const FilterDialogTabs = ({
   };
 
   const reqBody = {
-    locationId: defaulLocation[0]?.locationId,
+    // locationId: defaulLocation[0]?.locationId,
+    locationId: 1143,
     date: dayjs(datePref),
     customerId,
     service: selectedServices,

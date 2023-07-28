@@ -30,7 +30,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-
+import { orderBy } from "lodash";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -58,23 +58,31 @@ const CalenderView = () => {
   const [isReschuduled, setIsReschuduled] = useState(false);
   let selectedSPALocation = {};
 
-  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
-    selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-  }
+  // if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+  //   selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  // }
   const fetchEventsList = () => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationId
+      locationId: 3332
     };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
-          console.log(resp);
-          setResourceMap(resp);
-          resp.forEach((resource) => tempEvents.push(resource?.appointments));
+          const reso = [];
+          resp.forEach((resource) => {
+            reso.push({
+              ...resource,
+              count: resource?.appointments?.length,
+              fName: resource?.trainerFirstName?.toLowerCase(),
+              lName: resource?.trainerLastName?.toLowerCase()
+            });
+            tempEvents.push(resource?.appointments);
+          });
+          setResourceMap(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -116,18 +124,6 @@ const CalenderView = () => {
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
-  const [selectedIds, setSelectedIds] = useState([]);
-
-  const handleCheckboxChange = (event, id) => {
-    const isChecked = event.target.checked;
-    setSelectedIds((prevSelectedIds) => {
-      if (isChecked) {
-        return [...prevSelectedIds, id];
-      } else {
-        return prevSelectedIds.filter((selectedId) => selectedId !== id);
-      }
-    });
-  };
 
   const handleSelectSlot = (event, e) => {
     setSelectedEmptySlot(event);
@@ -405,6 +401,34 @@ const CalenderView = () => {
         setIsLoading(false);
       });
   };
+
+  const [selectedSortId, setSelectedSortId] = useState(null);
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    if (isChecked) {
+      setSelectedSortId(id);
+    } else {
+      setSelectedSortId(null);
+    }
+    setAnchorElMenu(null);
+  };
+  const getSortedData = () => {
+    const data = filterApplied ? filteredResources : resourceMap;
+    let dataSorted = data;
+    if (selectedSortId === 1) {
+      dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
+    } else if (selectedSortId === 2) {
+      dataSorted = data;
+    }
+    if (selectedSortId === 3) {
+      dataSorted = orderBy(data, ["count"], ["desc"]);
+    }
+    return dataSorted;
+  };
+
+  getSortedData();
+
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -511,7 +535,7 @@ const CalenderView = () => {
                       control={
                         <Checkbox
                           sx={CalendarStyles().checkboxStyle}
-                          checked={selectedIds.includes(id)}
+                          checked={id === selectedSortId}
                           onChange={(event) => handleCheckboxChange(event, id)}
                         />
                       }
@@ -546,7 +570,7 @@ const CalenderView = () => {
           events={filterApplied ? filteredData : pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
-          resources={filterApplied ? filteredResources : resourceMap}
+          resources={getSortedData()}
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
           endAccessor="end"
