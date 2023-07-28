@@ -485,5 +485,6 @@
   "AMOUNT": "Amount",
   "QUICK_BOOK": "Quick Book",
   "CREATION_DATE": "Creation Date",
-  "APPOINTMENT_DATE_AND_TIME": "Appointment Date & Time"
+  "APPOINTMENT_DATE_AND_TIME": "Appointment Date & Time",
+  "ADDNOTES":"Add Notes"
 }

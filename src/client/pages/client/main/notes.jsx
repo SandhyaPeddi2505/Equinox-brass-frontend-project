@@ -45,6 +45,7 @@ import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
 import { useMsal, useAccount } from "@azure/msal-react";
 import Backdrop from "@components/loader";
+import { get, first as _first } from "lodash";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
@@ -273,7 +274,8 @@ const Notes = (props) => {
                 }
                 else {
                   notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-                  setSelectedList(resp.data[0]);
+                  const respData = _first(resp?.data)
+                  setSelectedList(respData);
                 }
               })
               .catch((err) => {
@@ -417,12 +419,7 @@ const Notes = (props) => {
   const newFilterVisibleState = Boolean(newAnchor);
   const filteredNoteTypes = ((!manageSoapNotes) || (viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
   const renderEditImg = (note) => {
-    if (note?.type === 1) {
-      return (
-        ''
-      )
-    }
-    else {
+    if (note?.type !== 1) {
       return (
         <img
           style={{ marginRight: "14px", cursor: "pointer" }}
@@ -483,7 +480,7 @@ const Notes = (props) => {
             sx={CommonStyleConstants().saveChangesButton}
             onClick={(e) => handleDialogOpen(e)}
           >
-            + Add Notes
+            + {locales[language].ADDNOTES}
           </Button>
           <Menu
             id="add-notes-menu"
@@ -737,7 +734,7 @@ const Notes = (props) => {
                       ></JoditEditor>
                     </Box>
                     <Typography>
-                      Characters : {characterCount}/{maxCharacters}
+                    {locales[language].CHARACTERS} : {characterCount}/{maxCharacters}
                     </Typography>
                     <Box sx={ClientStyles().errorMessage}>
                       {" "}
@@ -753,11 +750,11 @@ const Notes = (props) => {
                       <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
                         {loading ? (
                           <>
-                            {"Save  "}
+                             {locales[language].CHARACTERS}{' '}
                             <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
                           </>
                         ) : (
-                          "Save"
+                          locales[language].CHARACTERS
                         )}
                       </Button>
                     </Box>
