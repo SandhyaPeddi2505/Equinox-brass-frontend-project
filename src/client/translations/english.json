@@ -468,6 +468,7 @@
   "APPLY": "Apply",
   "ADD_FILTERS": "Add Filters",
   "CLEAR_FILTER": "Clear Filters",
+   "CLEAR_ALL": "Clear All",
   "SLOTS": "The time slot is available",
   "UPDATE_APPOINTMENT": "Update Appointment",
   "SELECT_NEW_PRACTITIONER": "Select New Practitioner",

@@ -443,6 +443,7 @@
   "APPLY": "Appliquer",
   "ADD_FILTERS": "Ajouter des filtres",
   "CLEAR_FILTER": "Effacer les filtres",
+   "CLEAR_ALL": "Tout effacer",
   "SLOTS": "Le créneau horaire est disponible",
   "RESCHEDULE": "Rééchelonner",
   "UPDATE_APPOINTMENT": "Mettre à jour le rendez-vous",

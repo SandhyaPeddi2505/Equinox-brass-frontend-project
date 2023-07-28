@@ -5,7 +5,6 @@ import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { GENDERS } from "@config/app-config";
 
-
 const GenderTab = (props) => {
   const { genderPref, setGenderPref } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -28,7 +27,9 @@ const GenderTab = (props) => {
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].GENDER}</Typography>
-              <Typography variant="caption">{locales[language].GENDER_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].GENDER_CAPTION}
+              </Typography>
             </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <FormGroup>

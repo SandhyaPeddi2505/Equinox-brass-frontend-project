@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box, Typography } from "@mui/material";
+import { Grid, Box, Typography, Button } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import { useSelector, useDispatch } from "react-redux";
 import AutoCompleteSearch from "../../../../appointment/components/autoCompleteSearch";
@@ -66,7 +66,9 @@ const CustomerTab = (props) => {
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
-              <Typography variant="caption">{locales[language].SEARCH_CUSTOMERS_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].SEARCH_CUSTOMERS_CAPTION}
+              </Typography>
             </Box>
             <Box>
               <AutoCompleteSearch
