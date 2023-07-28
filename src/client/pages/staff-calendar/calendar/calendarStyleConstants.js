@@ -188,7 +188,7 @@ const CalendarStyles = () => {
     right: "5px",
     bottom: "0px"
   };
-  const popOverMainContainer = { width: "100%", height: "100%" };
+  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(20px, 0)" };
   const serviceTitles = {
     fontWeight: "400",
     color: (theme) => theme.palette.header.groupText,
@@ -221,13 +221,13 @@ const CalendarStyles = () => {
   const warningConfirmContainer = { ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } };
   const paidButton = {
     background: "white",
-    color: "lightgreen",
-    fontSize: "10px",
+    color: "#16d5a5",
+    fontSize: "12px",
     height: "24px",
     width: "auto",
-    textTransform: "capitalize",
+    textTransform: "uppercase",
     borderRadius: "10px",
-    border: "1px solid green",
+    border: "1px solid #16d5a5",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "white"
@@ -322,7 +322,7 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "8px 0px 2px"
+    padding: "4px 0px 2px"
   };
   const calendarContainer = { width: "100%", backgroundColor: "#fff" };
   const trainerPrefText = {
@@ -337,7 +337,7 @@ const CalendarStyles = () => {
     lineHeight: "12px",
     textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px",
+    marginRight: "0px",
     marginLeft: "0px"
   };
   const clientTypeText = {
@@ -736,7 +736,7 @@ const CalendarStyles = () => {
     fontSize: "10px",
     p: 0.3
   };
-  const paidFlag = { position: "absolute", top: 0, left: "-22px" };
+  const paidFlag = { position: "absolute", top: 0, left: 0 };
   const profileChipNonMember = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.warning.main,
@@ -959,6 +959,13 @@ const CalendarStyles = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const clientDetailsBox = {
+    paddingLeft: "10px"
+  };
+  const paidClientDetailsBox = {
+    paddingLeft: "15px"
+  };
+  const recurringIcon ={paddingRight: "3px",paddingBottom:"5px"}
   return {
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
@@ -1133,7 +1140,10 @@ const CalendarStyles = () => {
     paymentSummaryContainer,
     grandTotalDivider,
     onlyMyCalendarButtonUnselected,
-    paidFlag
+    paidFlag,
+    clientDetailsBox,
+    paidClientDetailsBox,
+    recurringIcon
   };
 };
 

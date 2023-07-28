@@ -425,7 +425,9 @@ module.exports = {
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -490,6 +492,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

@@ -30,7 +30,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-
+import { orderBy } from "lodash";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -66,15 +66,23 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationId
+      locationId: selectedSPALocation?.locationIdy
     };
     dispatch(getResourcesList(params))
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
-          console.log(resp);
-          setResourceMap(resp);
-          resp.forEach((resource) => tempEvents.push(resource?.appointments));
+          const reso = [];
+          resp.forEach((resource) => {
+            reso.push({
+              ...resource,
+              count: resource?.appointments?.length,
+              fName: resource?.trainerFirstName?.toLowerCase(),
+              lName: resource?.trainerLastName?.toLowerCase()
+            });
+            tempEvents.push(resource?.appointments);
+          });
+          setResourceMap(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -116,18 +124,6 @@ const CalenderView = () => {
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
-  const [selectedIds, setSelectedIds] = useState([]);
-
-  const handleCheckboxChange = (event, id) => {
-    const isChecked = event.target.checked;
-    setSelectedIds((prevSelectedIds) => {
-      if (isChecked) {
-        return [...prevSelectedIds, id];
-      } else {
-        return prevSelectedIds.filter((selectedId) => selectedId !== id);
-      }
-    });
-  };
 
   const handleSelectSlot = (event, e) => {
     setSelectedEmptySlot(event);
@@ -253,9 +249,11 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
-          sx={{ position: "relative" }}
         >
-          <Box component="div">
+          <Box
+            component="div"
+            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+          >
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
@@ -299,7 +297,7 @@ const CalenderView = () => {
           </Box>
           {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
-              <img src={shuffleIcon} />
+              <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
           )}
         </Box>
@@ -405,6 +403,34 @@ const CalenderView = () => {
         setIsLoading(false);
       });
   };
+
+  const [selectedSortId, setSelectedSortId] = useState(null);
+
+  const handleCheckboxChange = (event, id) => {
+    const isChecked = event.target.checked;
+    if (isChecked) {
+      setSelectedSortId(id);
+    } else {
+      setSelectedSortId(null);
+    }
+    setAnchorElMenu(null);
+  };
+  const getSortedData = () => {
+    const data = filterApplied ? filteredResources : resourceMap;
+    let dataSorted = data;
+    if (selectedSortId === 1) {
+      dataSorted = orderBy(data, ["fName", "lName"], ["asc", "asc"]);
+    } else if (selectedSortId === 2) {
+      dataSorted = data;
+    }
+    if (selectedSortId === 3) {
+      dataSorted = orderBy(data, ["count"], ["desc"]);
+    }
+    return dataSorted;
+  };
+
+  getSortedData();
+
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -420,7 +446,7 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
+          {filterApplied ? filteredData?.length : pactitionerEvents?.length} {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img
@@ -451,13 +477,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "bottom",
+            vertical: "center",
+            horizontal: "right"
+          }}
+          transformOrigin={{
+            vertical: "center",
             horizontal: "left"
           }}
           sx={{
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
+            transform: "translate(20px, 0)",
             "&.MuiPaper-root": {
               backgroundColor: "#fafafa"
             }
@@ -511,7 +542,7 @@ const CalenderView = () => {
                       control={
                         <Checkbox
                           sx={CalendarStyles().checkboxStyle}
-                          checked={selectedIds.includes(id)}
+                          checked={id === selectedSortId}
                           onChange={(event) => handleCheckboxChange(event, id)}
                         />
                       }
@@ -546,7 +577,7 @@ const CalenderView = () => {
           events={filterApplied ? filteredData : pactitionerEvents}
           localizer={localizer}
           resourceIdAccessor={"practitionerId"}
-          resources={filterApplied ? filteredResources : resourceMap}
+          resources={getSortedData()}
           resourceTitleAccessor={resourceTitleAccessor}
           startAccessor="start"
           endAccessor="end"
@@ -579,9 +610,14 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
           sx={{
             width: "100%",
             height: "100%",
+            transform: "translate(20px, 0)",
             backgroundColor: "rgba(0,0,0,0.3)",
             ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}

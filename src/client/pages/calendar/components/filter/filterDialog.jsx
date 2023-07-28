@@ -10,10 +10,19 @@ import Tab from "@mui/material/Tab";
 import GenderTab from "./tabs/genderTab";
 import DateTab from "./tabs/dateTab";
 import CustomerTab from "./tabs/customerTab";
-import ServicesTab from "./tabs/servicesTabs";
+import DateTab from "./tabs/dateTab";
+import FilterStyles from "./filterStyleConstant";
+import GenderTab from "./tabs/genderTab";
 import PractitionerTab from "./tabs/practitionerTab";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
+import PropTypes from "prop-types";
+import ServicesTab from "./tabs/servicesTabs";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
+import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
+import { isEmpty } from "lodash";
+import { locales } from "@translations";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const FilterDialogTabs = ({
   open,
@@ -29,8 +38,10 @@ const FilterDialogTabs = ({
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
-  const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);
+  let defaulLocation = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    defaulLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
 
   const dispatch = useDispatch();
   // gender selection tab
@@ -137,8 +148,8 @@ const FilterDialogTabs = ({
   };
 
   const reqBody = {
-    locationId: defaulLocation[0]?.locationId,
-    date: dayjs(datePref),
+    locationId: defaulLocation?.locationId,
+    date: datePref,
     customerId,
     service: selectedServices,
     gender: genderPref,
@@ -287,7 +298,6 @@ const FilterDialogTabs = ({
                 serviceSelection={selectedServicesIds()}
                 serviceGroupsData={serviceGroupsData}
                 setServiceSelection={setServiceSelection}
-                // serviceSelection={serviceSelection}
                 selectedGroupId={selectedGroupId}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedServiceGroupData={selectedServiceGroupData}

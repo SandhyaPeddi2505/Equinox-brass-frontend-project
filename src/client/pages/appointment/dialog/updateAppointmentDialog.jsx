@@ -171,6 +171,7 @@ const UpdateAppointmentDialog = ({
     setServicePackageSelection([]);
     setServiceSelectionGrouped([]);
     setPractitionerDetails([]);
+    setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
   };

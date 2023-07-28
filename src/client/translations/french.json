@@ -304,6 +304,7 @@
   "SELECT_OR_ADD_CUSTOMER": "Veuillez sélectionner ou ajouter un client pour continuer",
   "COMPLETED": "Terminé",
   "NO_SHOW": "Pas de présentation",
+  "SCHEDULED": "Programmé",
   "CANECLED": "Annulé",
   "NOTES_ENTER": "Entrez vos notes",
   "NOTES_DELETE": "La note a été supprimée avec succès",
