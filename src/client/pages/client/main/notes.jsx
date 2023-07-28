@@ -663,11 +663,11 @@ const Notes = (props) => {
                     <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
                       {loading ? (
                         <>
-                          {"Save  "}
+                          {locales[language].SAVE}{' '}
                           <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
                         </>
                       ) : (
-                        "Save"
+                        locales[language].SAVE
                       )}
                     </Button>
                   </Box>
@@ -750,11 +750,11 @@ const Notes = (props) => {
                       <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
                         {loading ? (
                           <>
-                             {locales[language].CHARACTERS}{' '}
+                             {locales[language].SAVE}{' '}
                             <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
                           </>
                         ) : (
-                          locales[language].CHARACTERS
+                          locales[language].SAVE
                         )}
                       </Button>
                     </Box>
