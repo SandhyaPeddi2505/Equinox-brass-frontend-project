@@ -189,6 +189,19 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const appointmentsCount = Number(recurringService?.appointmentCount) || 0;
+        const addons = validServices.find((e) => e.id === item.id)?.addOns;
+        let addonsTotalTax = 0;
+        if (addons?.length) {
+          addons.forEach((eachAddon) => {
+            addonsTotalTax += eachAddon.tax;
+          });
+        }
+        if (addonsTotalTax && appointmentsCount) {
+          totalTax += appointmentsCount * Number(addonsTotalTax);
+        } else if (addonsTotalTax) {
+          totalTax += addonsTotalTax;
+        }
         if (recurringService) {
           totalTax += Number(recurringService.tax);
         } else {

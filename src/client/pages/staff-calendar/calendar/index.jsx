@@ -146,7 +146,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 22px",
+      padding: "0px 6px 4px 0px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -299,7 +299,7 @@ const CalenderView = () => {
             </Typography>
           </Box>
           <Box sx={CalendarStyles().shuffelIcon}>
-            <img  style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+            <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
           </Box>
         </Box>
       </>
