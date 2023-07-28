@@ -13,11 +13,21 @@ import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
 
-const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
+const FilterDialogTabs = ({
+  open,
+  onClose,
+  practitionersData,
+  filterData,
+  setFilterApplied,
+  setOpenFilter,
+  filters,
+  fetchEventsList,
+  setFilters
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
@@ -28,14 +38,14 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
 
   const dispatch = useDispatch();
   // gender selection tab
-  const [genderPref, setGenderPref] = useState([]);
+  const [genderPref, setGenderPref] = useState(filters?.gender || []);
   // dateSelector tab
-  const [datePref, setDatePref] = useState(dayjs(new Date()));
+  const [datePref, setDatePref] = useState(dayjs(filters?.date) || dayjs(new Date()));
   // practitioner tab
-  const [practitionerId, setPractitionerId] = useState([]);
+  const [practitionerId, setPractitionerId] = useState(filters?.practitionerIds || []);
   // customer tab
   const [customers, setCustomers] = useState([]);
-  const [customerId, setCustomerId] = useState(null);
+  const [customerId, setCustomerId] = useState(filters?.customerId || null);
   const [clearCustomer, setCleatCustomer] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
@@ -115,6 +125,7 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
   }, [serviceSelection]);
 
   const clearFilters = () => {
+    const date = filters.date;
     setGenderPref([]);
     setPractitionerId([]);
     setServiceSelection([]);
@@ -122,7 +133,11 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
     setCustomerId(null);
     setSelectedCustomer(null);
     setCleatCustomer(true);
-    setDatePref(dayjs(new Date()));
+    setDatePref(dayjs(filters.date));
+    setFilterApplied(false);
+    setOpenFilter(false);
+    setFilters({});
+    fetchEventsList(date);
   };
 
   const reqBody = {
@@ -134,6 +149,23 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
     practitionerIds: practitionerId
   };
 
+  const filterCount = () => {
+    let count = 0;
+    Object.keys(reqBody).map((key) => {
+      if (key !== "locationId") {
+        if (Array.isArray(reqBody[key])) {
+          if (reqBody[key].length > 0) {
+            count = count + 1;
+          }
+        } else {
+          if (reqBody[key]) {
+            count = count + 1;
+          }
+        }
+      }
+    });
+    return count;
+  };
   function TabPanel(props) {
     const { children, value, index, ...other } = props;
 
@@ -166,6 +198,15 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
       "aria-controls": `vertical-tabpanel-${index}`
     };
   }
+  const selectedServicesIds = () => {
+    const services = [];
+    if (filters?.service?.length > 0) {
+      filters?.service?.map((ser) => {
+        services.push({ id: ser });
+      });
+    }
+    return services;
+  };
   return (
     <>
       <Dialog
@@ -188,7 +229,10 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
             >
               <Box sx={{ p: 3 }}>
                 <Typography>{locales[language].ADD_FILTERS}</Typography>
-                <Typography onClick={clearFilters}>{locales[language].CLEAR_FILTER}</Typography>
+                <Button onClick={clearFilters}>{locales[language].CLEAR_FILTER}</Button>
+                <Typography>
+                  {filterCount()} {"Filters Selected"}
+                </Typography>
               </Box>
               <Tab label={locales[language].SEARCH_CUSTOMERS} {...a11yProps(1)} />
               <Tab label={locales[language].DATE} {...a11yProps(2)} />
@@ -212,9 +256,9 @@ const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
             </TabPanel>
             <TabPanel value={value} index={3}>
               <ServicesTab
+                serviceSelection={selectedServicesIds()}
                 serviceGroupsData={serviceGroupsData}
                 setServiceSelection={setServiceSelection}
-                serviceSelection={serviceSelection}
                 selectedGroupId={selectedGroupId}
                 setSelectedGroupId={setSelectedGroupId}
                 selectedServiceGroupData={selectedServiceGroupData}
