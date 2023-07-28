@@ -150,7 +150,9 @@ function BookingSummaryRightPanel({
                                           (AppointmentStyles().microdermabrasionRate,
                                           { fontSize: "12px", marginRight: "7px" })
                                         }
-                                      ></Typography>
+                                      >
+                                        {eachAddOn.tax ? `${eachAddOn.tax}%` : "0%"}
+                                      </Typography>
                                     </Grid>
                                     <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
                                       <Typography

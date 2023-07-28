@@ -113,6 +113,7 @@ const QuickBookAppointment = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
@@ -165,6 +166,7 @@ const QuickBookAppointment = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   const handleCloseDialog = () => {

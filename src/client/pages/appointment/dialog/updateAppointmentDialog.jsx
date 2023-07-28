@@ -174,6 +174,7 @@ const UpdateAppointmentDialog = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
 
   const handleStepOneBackButton = () => {
@@ -227,6 +228,7 @@ const UpdateAppointmentDialog = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   useEffect(() => {
