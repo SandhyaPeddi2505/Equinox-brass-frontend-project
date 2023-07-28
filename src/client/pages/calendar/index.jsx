@@ -66,7 +66,7 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationId
+      locationId: selectedSPALocation?.locationIdy
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -252,9 +252,11 @@ const CalenderView = () => {
             setSelectedEvent(event);
             setIsPopOver(e.target);
           }}
-          sx={{ position: "relative" }}
         >
-          <Box component="div">
+          <Box
+            component="div"
+            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+          >
             {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
             {event?.isFirstAppointment ? (
               <Box sx={CalendarStyles().redFlag}>
@@ -298,7 +300,7 @@ const CalenderView = () => {
           </Box>
           {event?.isRecurring && (
             <Box sx={CalendarStyles().shuffelIcon}>
-              <img src={shuffleIcon} />
+              <img  style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
           )}
         </Box>

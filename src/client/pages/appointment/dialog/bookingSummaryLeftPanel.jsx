@@ -2,11 +2,10 @@ import React from "react";
 import { Avatar, Box, Divider, Grid, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { getDateTime, getYearMonthDateFormat } from "@utils/date";
+import { getDateTime } from "@utils/date";
 import { renderSlot } from "@utils/appointment";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { locales } from "@translations";
-import { DATE_CONFIG } from "@config/app-config";
 import get from "lodash.get";
 
 const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
@@ -45,8 +44,8 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                       {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}{" "}
                     </Typography>{" "}
                     <Typography sx={AppointmentStyles().summaryDataLabel}>
-                      {getDateTime(item.recurring.start, false)}{" "}
-                      {locales[language].TO} {getDateTime(item.recurring.end, false)}{" "}
+                      {getDateTime(item.recurring.start, false)} {locales[language].TO}{" "}
+                      {getDateTime(item.recurring.end, false)}{" "}
                     </Typography>
                     <Typography sx={AppointmentStyles().summarySubTitle}>
                       {locales[language].OCCURS} {locales[language].EVERY}{" "}

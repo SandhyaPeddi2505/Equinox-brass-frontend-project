@@ -17,10 +17,9 @@ import { useSelector } from "react-redux";
 import { getGroupIconURL, getSpecificPractioners } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
-import { first, isEmpty } from "lodash";
+import { first as _first, isEmpty } from "lodash";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
 import Backdrop from "@components/loader";
-import { first as _first } from "lodash";
 
 function PractitionerGroupTabs({
   searchParam,

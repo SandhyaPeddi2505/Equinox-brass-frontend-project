@@ -1,18 +1,20 @@
 import * as React from "react";
-import PropTypes from "prop-types";
+
+import { APPOINTMENT_STATUS, DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
+import ClientStyles from "../../client/ClientStyleConstants";
+import PropTypes from "prop-types";
+import ServiceStyles from "@pages/client/ClientStyleConstants.js";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import ServiceStyles from "@pages/client/ClientStyleConstants.js";
-import ClientStyles from "../../client/ClientStyleConstants";
-import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT, APPOINTMENT_STATUS } from "@config/app-config";
 import { locales } from "@translations";
+import moment from "moment";
 import { useSelector } from "react-redux";
 
 function Row(props) {
@@ -46,6 +48,8 @@ function Row(props) {
             <Chip label={locales[language].COMPLETED} sx={ClientStyles().memberChip}></Chip>
           ) : row.status === APPOINTMENT_STATUS.NO_SHOW ? (
             <Chip label={locales[language].NO_SHOW} sx={ClientStyles().nonMemberChip}></Chip>
+          ) : row.status === APPOINTMENT_STATUS.SCHEDULED ? (
+            <Chip label={locales[language].SCHEDULED} sx={ClientStyles().memberChip}></Chip>
           ) : (
             <Chip label={locales[language].CANECLED} sx={ClientStyles().expiredChip}></Chip>
           )}
