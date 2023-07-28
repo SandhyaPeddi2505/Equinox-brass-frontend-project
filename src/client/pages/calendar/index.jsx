@@ -117,7 +117,7 @@ const CalenderView = () => {
     if (defaultDate || isReschuduled) {
       fetchEventsList();
     }
-  }, [isReschuduled, isCheckInUpdated]);
+  }, [isReschuduled]);
 
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
@@ -126,8 +126,7 @@ const CalenderView = () => {
 
   const isAppointmentCheckedIn = () => {
     setIsCheckInUpdated(true);
-    handleClose();
-  }
+  };
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
   const [openFilter, setOpenFilter] = useState(false);
@@ -322,6 +321,9 @@ const CalenderView = () => {
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
+    if (isCheckInUpdated) {
+      fetchEventsList();
+    }
     setIsPopOver(null);
     setSelectedEvent(null);
   };

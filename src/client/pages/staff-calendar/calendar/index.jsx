@@ -56,6 +56,8 @@ const CalenderView = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+
   const [calendarView, setView] = useState("day");
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
@@ -318,6 +320,9 @@ const CalenderView = () => {
     );
   };
 
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
+  };
   const [selectedEvent, setSelectedEvent] = useState({});
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
@@ -327,6 +332,13 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    if (isCheckInUpdated) {
+      if (calendarView === "week") {
+        fetchWeekEvents();
+      } else {
+        fetchDayEvents();
+      }
+    }
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -754,7 +766,12 @@ const CalenderView = () => {
           }}
           sx={CalendarStyles().popOverMainContainer}
         >
-          <AppointmentPopover sx={{ left: "1000" }} selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            sx={{ left: "1000" }}
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
+          />
         </Popover>
       </Box>
     </>
