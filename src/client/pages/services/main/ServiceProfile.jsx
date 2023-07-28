@@ -96,7 +96,8 @@ const ServiceProfile = ({
       prepTime: Profile?.prepTime,
       cleanupTime: Profile?.cleanupTime,
       instructions: Profile?.instructions,
-      isServiceGroup: serviceGrpCheck
+      isServiceGroup: serviceGrpCheck,
+      showInMemberApp: Profile?.showInMemberApp
     }
   });
 
@@ -119,6 +120,7 @@ const ServiceProfile = ({
     obj.complementoryEventTypeIds = Profile?.complementoryEventTypeIds;
     obj.eventServiceType = eventServiceType;
     obj.parentServiceId = Profile?.parentServiceId || 0;
+    obj.displayName = obj.name;
     const duration = parseInt(obj.duration);
     if (!serviceGrpCheck && duration < 15) {
       dispatch(
