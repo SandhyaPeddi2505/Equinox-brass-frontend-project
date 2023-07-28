@@ -326,6 +326,7 @@ const CalenderView = () => {
     }
     setIsPopOver(null);
     setSelectedEvent(null);
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));

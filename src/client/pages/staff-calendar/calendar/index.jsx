@@ -339,6 +339,7 @@ const CalenderView = () => {
         fetchDayEvents();
       }
     }
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
