@@ -467,7 +467,7 @@ module.exports = {
   GENDERS: [
     { id: "Male", name: "Male" },
     { id: "Female", name: "Female" },
-    { id: "NA", name: "Non Binary" }
+    { id: "Non-Binary", name: "Non Binary" }
   ],
   RECURRING_TYPES: {
     MONTH: "Month",
