@@ -15,7 +15,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import calendarIcon from "@assets/images/svg/calendar-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import  flatten from "lodash.flatten";
+import flatten from "lodash.flatten";
 import { isEmpty } from "lodash";
 import { getResourcesList } from "@redux/slices/universalCalendar.slice";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
@@ -393,13 +393,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "bottom",
+            vertical: "center",
+            horizontal: "right"
+          }}
+          transformOrigin={{
+            vertical: "center",
             horizontal: "left"
           }}
           sx={{
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
+            transform: "translate(20px, 0)",
             "&.MuiPaper-root": {
               backgroundColor: "#fafafa"
             }
@@ -521,9 +526,14 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
           sx={{
             width: "100%",
             height: "100%",
+            transform: "translate(20px, 0)",
             backgroundColor: "rgba(0,0,0,0.3)",
             ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
