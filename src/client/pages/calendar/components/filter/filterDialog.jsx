@@ -10,18 +10,10 @@ import Tab from "@mui/material/Tab";
 import GenderTab from "./tabs/genderTab";
 import DateTab from "./tabs/dateTab";
 import CustomerTab from "./tabs/customerTab";
-import DateTab from "./tabs/dateTab";
-import FilterStyles from "./filterStyleConstant";
-import GenderTab from "./tabs/genderTab";
 import PractitionerTab from "./tabs/practitionerTab";
-import PropTypes from "prop-types";
 import ServicesTab from "./tabs/servicesTabs";
-import Tab from "@mui/material/Tab";
-import Tabs from "@mui/material/Tabs";
-import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
-import { locales } from "@translations";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const FilterDialogTabs = ({
