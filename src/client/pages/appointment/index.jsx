@@ -5,9 +5,13 @@ import CalendarView from "../calendar/index.jsx";
 import StaffCalendar from "../staff-calendar/calendar/index";
 import NewAppointmentButton from "../common/newAppointmentButton";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { get } from "lodash";
+import { get, isEmpty } from "lodash";
 const Appointment = () => {
-  const userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  let userLocationRoles = {};
+
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
   const roles = get(userLocationRoles, "roles", []);
   const isPractitioner = roles?.some((role) => {
     if (role?.roleName?.toLowerCase().includes("practitioner")) return role;
@@ -29,7 +33,7 @@ const Appointment = () => {
         setSuccessData={setSuccessData}
       />
 
-      {!isAppointmentOpen && (isPractitioner ? <StaffCalendar /> : <CalendarView />)}
+      {!isAppointmentOpen && isPractitioner ? <StaffCalendar /> : <CalendarView />}
     </>
   );
 };
