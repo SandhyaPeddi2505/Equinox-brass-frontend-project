@@ -1,6 +1,5 @@
 import "@pages/calendar/react-big-calendar.css";
-import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
 import CustomPickersDay, {
@@ -9,14 +8,16 @@ import CustomPickersDay, {
   HeaderDateWeekView
 } from "./components/customPickersDay";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
+import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
 import { getResourcesList, getWeeklyEventsList } from "@redux/slices/universalCalendar.slice";
+import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import Backdrop from "@components/loader";
 import CalendarStyles from "./calendarStyleConstants";
 import CommonStyleConstants from "@components/CommonStyleConstants";
-
 import { DATE_CONFIG } from "@config/app-config";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -26,6 +27,7 @@ import calendarIconBlue from "@assets/images/svg/calendar-blue-icon.svg";
 import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
+import { isEmpty } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
@@ -34,7 +36,6 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -61,7 +62,10 @@ const CalenderView = () => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
   });
-  const selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  let selectedLocation = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
 
   useEffect(() => {
     if (calendarView === "day") {
@@ -111,7 +115,7 @@ const CalenderView = () => {
       data.endDate = moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
       data.employeeId = navigations?.data?.employeeId;
-      data.locationId = defaulLocation[0]?.locationId;
+      data.locationId = selectedLocation?.locationId;
       const tempEvents = [];
       dispatch(getWeeklyEventsList(data))
         .then((resp) => {
@@ -424,10 +428,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "bottom",
+            vertical: "center",
+            horizontal: "right"
+          }}
+          transformOrigin={{
+            vertical: "center",
             horizontal: "left"
           }}
-          sx={{ backgroundColor: "rgba(0,0,0,0.3)", ".MuiPaper-root": { backgroundColor: "#fafafa" } }}
+          sx={{
+            backgroundColor: "rgba(0,0,0,0.3)",
+            transform: "translate(20px, 0)",
+            ".MuiPaper-root": { backgroundColor: "#fafafa", marginLeft: "20px" }
+          }}
         >
           {calendarView === "day" && (
             <DateCalendar
@@ -651,9 +663,13 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
           sx={CalendarStyles().popOverMainContainer}
         >
-          <AppointmentPopover selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover sx={{ left: "1000" }} selectedEvent={selectedEvent} onClose={handleClose} />
         </Popover>
       </Box>
     </>
