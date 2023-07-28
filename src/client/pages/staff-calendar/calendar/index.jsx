@@ -309,7 +309,7 @@ const CalenderView = () => {
             </Typography>
           </Box>
           <Box sx={CalendarStyles().shuffelIcon}>
-            <img  style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+            <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
           </Box>
         </Box>
       </>
@@ -478,7 +478,8 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {!showMyCalendar ? myEvents?.length : onlyMyAppointments.length} {locales[language].APPOINTMENTS_TODAY}
+          {filterApplied ? filterData?.length : (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
+          {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
           <img

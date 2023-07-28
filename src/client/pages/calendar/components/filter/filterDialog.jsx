@@ -17,7 +17,17 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
-const FilterDialogTabs = ({ open, onClose, practitionersData, filterData }) => {
+const FilterDialogTabs = ({
+  open,
+  onClose,
+  practitionersData,
+  filterData,
+  setFilterApplied,
+  setOpenFilter,
+  filters,
+  fetchEventsList,
+  setFilters
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
