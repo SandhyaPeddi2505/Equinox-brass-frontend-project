@@ -277,4 +277,9 @@ export const getWeeklyEventsList = createAsyncThunk("getWeeklyEventsList", (data
     return response;
   });
 });
+export const calendarFilter = createAsyncThunk("calendarFilter", (data) => {
+  return apiCall({ url: UNIVERSAL_CALENDAR.calendarFilter(data), method: "PUT", data }).then((response) => {
+    return response;
+  });
+});
 export default universalCalendarSlice.reducer;

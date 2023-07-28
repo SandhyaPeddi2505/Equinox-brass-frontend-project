@@ -110,6 +110,7 @@ const QuickBookAppointment = ({
     setServicePackageSelection([]);
     setServiceSelectionGrouped([]);
     setPractitionerDetails([]);
+    setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
   };
