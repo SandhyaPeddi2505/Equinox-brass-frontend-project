@@ -188,7 +188,7 @@ const CalendarStyles = () => {
     right: "5px",
     bottom: "0px"
   };
-  const popOverMainContainer = { width: "100%", height: "100%" };
+  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(20px, 0)" };
   const serviceTitles = {
     fontWeight: "400",
     color: (theme) => theme.palette.header.groupText,
