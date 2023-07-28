@@ -60,11 +60,7 @@ const Notes = (props) => {
   } = useForm();
 
   const dispatch = useDispatch();
-  const { clientId, sharingOptions, noteTypes, hidefilter, viewOnlyGeneralNotes, viewSoapNotes, manageSoapNotes } = props;
-  const filteredNotesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
-  const notesList = viewOnlyGeneralNotes
-    ? filteredNotesList?.filter((note) => note.type === 2)
-    : filteredNotesList;
+  const { clientId, sharingOptions, noteTypes,notesList, hidefilter, viewOnlyGeneralNotes, viewSoapNotes, manageSoapNotes } = props;
   const { accounts } = useMsal();
   const account = useAccount(accounts[0] || {});
   const createdBy = account?.name;
@@ -111,11 +107,6 @@ const Notes = (props) => {
     dispatch(fetchGetNoteType());
     dispatch(fetchAllnotes(clientId));
   }, []);
-
-  useEffect(() => {
-    setAllNotes(notesList);
-    setSelectedList(notesList?.[0]);
-  }, [filteredNotesList]);
 
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");

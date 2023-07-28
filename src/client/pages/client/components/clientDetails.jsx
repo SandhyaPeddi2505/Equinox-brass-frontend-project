@@ -53,7 +53,10 @@ const Client = (props) => {
     });
   });
   const hasManageSOAPNotes = accessNames.includes(Permission?.ManageSOAPnotes);
-
+  const hasViewSOAPnotes = accessNames.includes(Permission?.ViewSOAPnotes);
+  const notesListData = accessNames.length==0
+    ? notesList?.filter((note) => note.type === 2)
+    : notesList;
   useEffect(() => {
     const onClickMethod = () => {
       setIsOpenAppointmentDialog(true);
@@ -92,49 +95,17 @@ const Client = (props) => {
     setIsOpenAppointmentDialog(false);
   };
   const renderNotesAsPermission = () => {
-    if (accessNames?.length) {
-      if (hasManageSOAPNotes) {
-        return (
-          <Notes
-            clientId={clientId}
-            sharingOptions={sharingOptions}
-            noteTypes={noteTypes}
-            notesList={notesList}
-            hidefilter={false}
-            viewOnlyGeneralNotes={false}
-            viewSoapNotes={true}
-            manageSoapNotes={true}
-          />
-        );
-      }
-      else {
-        return (
-          <Notes
-            clientId={clientId}
-            sharingOptions={sharingOptions}
-            noteTypes={noteTypes}
-            notesList={notesList}
-            hidefilter={false}
-            viewOnlyGeneralNotes={false}
-            viewSoapNotes={true}
-            manageSoapNotes={false}
-          />
-        );
-      }
-    }
-    else {
       return (
         <Notes
           clientId={clientId}
           sharingOptions={sharingOptions}
           noteTypes={noteTypes}
-          notesList={notesList}
-          hidefilter={true}
-          viewOnlyGeneralNotes={true}
-          manageSoapNotes={false}
-          viewSoapNotes={false}
+          notesList={notesListData}
+          hidefilter={accessNames?.length==0}
+          viewOnlyGeneralNotes={accessNames?.length==0}
+          manageSoapNotes={hasManageSOAPNotes}
+          viewSoapNotes={hasViewSOAPnotes}
         />);
-    }
   }
   return (
     <>
