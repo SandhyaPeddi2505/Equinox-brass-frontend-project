@@ -243,7 +243,15 @@ const CalenderView = () => {
   const CustomEvent = ({ event }) => {
     return (
       <>
-        <Box>
+        <Box
+        /* For Hover Effect 
+            // component="div"
+            // onMouseOver={(e) => {
+            //   setSelectedEvent(event);
+            //   setIsPopOver(e.target);
+            // }}
+          */
+        >
           <Box
             component="div"
             sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
