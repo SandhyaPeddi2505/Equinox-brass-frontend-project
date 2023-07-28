@@ -395,13 +395,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "bottom",
+            vertical: "center",
+            horizontal: "right"
+          }}
+          transformOrigin={{
+            vertical: "center",
             horizontal: "left"
           }}
           sx={{
             width: "100%",
             height: "100%",
             backgroundColor: "rgba(0,0,0,0.3)",
+            transform: "translate(20px, 0)",
             "&.MuiPaper-root": {
               backgroundColor: "#fafafa"
             }
@@ -523,9 +528,14 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "right"
           }}
+          transformOrigin={{
+            vertical: "center",
+            horizontal: "left"
+          }}
           sx={{
             width: "100%",
             height: "100%",
+            transform: "translate(20px, 0)",
             backgroundColor: "rgba(0,0,0,0.3)",
             ".MuiPaper-root": { backgroundColor: "#fafafa" }
           }}
