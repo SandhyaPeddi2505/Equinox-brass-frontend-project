@@ -451,8 +451,8 @@ const CalenderView = () => {
     dispatch(calendarFilter(requset))
       .unwrap()
       .then((resp) => {
+        setFilteredResources(resp);
         if (resp?.length) {
-          setFilteredResources(resp);
           resp?.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
@@ -494,7 +494,8 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied ? filterData?.length : !showMyCalendar ? myEvents?.length : onlyMyAppointments.length}{" "}
+          {filterApplied && filterData?.length}
+          {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>

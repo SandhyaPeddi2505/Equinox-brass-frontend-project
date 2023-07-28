@@ -382,8 +382,17 @@ const CalenderView = () => {
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
-          setFilteredResources(resp);
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          const reso = [];
+          resp.forEach((resource) => {
+            reso.push({
+              ...resource,
+              count: resource?.appointments?.length,
+              fName: resource?.trainerFirstName?.toLowerCase(),
+              lName: resource?.trainerLastName?.toLowerCase()
+            });
+            tempEvents.push(resource?.appointments);
+          });
+          setFilteredResources(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -392,6 +401,8 @@ const CalenderView = () => {
               event.end = new Date(event?.timeSlot?.endTime);
             });
           }
+        } else {
+          setFilteredResources(resp);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -428,9 +439,6 @@ const CalenderView = () => {
     }
     return dataSorted;
   };
-
-  getSortedData();
-
   return !isLoading ? (
     <>
       <FilterDialogTabs
