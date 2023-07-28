@@ -117,7 +117,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     const payload = {
       appointmentId: selectedEvent?.id,
       clientId: selectedEvent?.customerId,
-      appointmentDate: moment(data?.date).format("YYYY-MM-DD"),
+      appointmentDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       rescheduledBy: getCachedUser()?.username?.toLowerCase(),
       timeSlot: {
         start: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : "",
