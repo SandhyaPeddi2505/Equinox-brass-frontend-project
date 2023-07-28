@@ -35,6 +35,7 @@ const GenderTab = (props) => {
               <FormGroup>
                 {GENDERS?.map(({ id, name }) => (
                   <FormControlLabel
+                    sx={FilterStyles().checkBoxText}
                     key={id}
                     control={
                       <Checkbox

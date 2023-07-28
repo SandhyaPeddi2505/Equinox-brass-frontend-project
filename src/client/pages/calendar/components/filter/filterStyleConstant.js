@@ -1,6 +1,6 @@
 const FilterStyles = () => {
   const boxContentStyle = { width: "100%", height: "inherit", typography: "body1" };
-  const boxContentChildStyle = { display: "block" };
+  const boxContentChildStyle = { display: "block", marginBottom: "20px" };
   const profileTypography = {
     fontWeight: "700",
     fontSize: "16px",
@@ -13,8 +13,8 @@ const FilterStyles = () => {
     marginTop: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const searchBar = { width: "460px", marginTop: "20px", marginBottom: "24px" };
-  const customerIdContainer = { display: "flex", mt: 1 };
+  const searchBar = { width: "400px", marginBottom: "26px" };
+  const customerIdContainer = { display: "flex" };
   const checkBoxStyle = {
     borderRadius: 0,
     color: "#E4E4E4",
@@ -58,23 +58,37 @@ const FilterStyles = () => {
   };
   const applyBtnWrapper = {
     display: "flex",
-    marginTop: "12px"
+    position: "absolute",
+    bottom: "0px",
+    right: "0px",
+    left: "200px",
+    paddingBottom: "20px",
+    "&:hover": {
+      backgroundColor: "transparent"
+    }
   };
   const verticalTab = {
     borderRight: "1px",
     borderColor: "divider",
     backgroundColor: (theme) => theme.palette.primary.contrastText,
-    minHeight: "80vh"
+    minHeight: "80vh",
+    minWidth: "210px"
   };
   const verticalTabZero = {
-    p: 3,
+    p: "13px",
+    paddingLeft: "18px",
+    paddingBottom: "22px",
     borderBottom: "1px solid rgba(208, 209, 214, 0.1)",
     marginRight: "0px !important"
   };
   const addFiltersText = { fontWeight: "600", fontSize: "14px", color: "#1A1A1A", marginTop: "4px" };
 
   const dialogSuccessBoxPaperProps = { sx: { minHeight: "40vh" } };
-  const appointmentDialogContent = { paddingTop: "0px", paddingLeft: "0px", paddingBottom: "0px" };
+  const appointmentDialogContent = {
+    paddingTop: "0px",
+    paddingLeft: "0px",
+    paddingBottom: "0px"
+  };
   const appointmentDoneBtn = {
     bgcolor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.contrastText,
@@ -92,10 +106,19 @@ const FilterStyles = () => {
     marginRight: "0px !important",
     color: "#1A1A1A",
     fontWeight: "600",
-    fontSize: "14px"
+    fontSize: "14px",
+    alignItems: "flex-start",
+    paddingLeft: "24px !important"
   };
-  const clearAllText = { fontWeight: "600", fontSize: "12px", marginLeft: "12px", color: "#8C71DF" };
-  const selectedFilterText = { fontColor: "#48484847", color: "#48484847", fontWeight: "400", fontSize: "12px" };
+  const clearAllText = {
+    fontWeight: "600",
+    fontSize: "12px",
+    marginLeft: "12px",
+    color: "#8C71DF",
+    textTransform: "capitalize",
+    textDecoration: "underline"
+  };
+  const selectedFilterText = { fontColor: "#484848", color: "#484848", fontWeight: "400", fontSize: "12px" };
   const checkBoxText = { fontWeight: "400", fontSize: "14px", color: (theme) => theme.palette.header.groupText };
   return {
     boxContentStyle,

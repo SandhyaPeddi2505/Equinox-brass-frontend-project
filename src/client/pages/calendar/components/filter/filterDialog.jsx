@@ -214,7 +214,7 @@ const FilterDialogTabs = ({
         onClose={onClose}
         fullWidth
         maxWidth="md"
-        sx={{ width: "1030px", margin: "auto" }}
+        sx={{ width: "1200px", margin: "auto" }}
       >
         <DialogContent sx={FilterStyles().appointmentDialogContent}>
           <Box sx={FilterStyles().tabWrapper}>
@@ -232,7 +232,7 @@ const FilterDialogTabs = ({
               <Box sx={FilterStyles().verticalTabZero}>
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Typography sx={FilterStyles().addFiltersText}>{locales[language].ADD_FILTERS}</Typography>
-                  <Button onClick={clearFilters}>
+                  <Button onClick={clearFilters} sx={{ "&:hover": { backgroundColor: "transparent" } }}>
                     <Typography sx={FilterStyles().clearAllText}>{locales[language].CLEAR_ALL}</Typography>
                   </Button>
                 </Box>
