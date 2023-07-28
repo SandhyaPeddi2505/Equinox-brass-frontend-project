@@ -261,7 +261,7 @@ const UpdateAppointmentDialog = ({
     ? practitionerDetails?.map((item) => {
         const namesArray = item?.services
           .map((it) => {
-            if (it.practitioner && it.practitioner.name) {
+            if (it.practitioner?.name) {
               return it.practitioner.name.split(" ")[0];
             }
           })
