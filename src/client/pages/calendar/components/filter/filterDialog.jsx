@@ -14,7 +14,7 @@ import ServicesTab from "./tabs/servicesTabs";
 import PractitionerTab from "./tabs/practitionerTab";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-
+import { isEmpty } from "lodash";
 const FilterDialogTabs = ({
   open,
   onClose,
@@ -30,7 +30,7 @@ const FilterDialogTabs = ({
   const { language } = globalReducer;
   const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const userLocationRoles = {};
-  if (localStorage.getItem("userLocationRoles")) {
+  if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocationRoles = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
   }
   const defaulLocation = userLocationRoles?.filter((location) => location?.isDefault === true);

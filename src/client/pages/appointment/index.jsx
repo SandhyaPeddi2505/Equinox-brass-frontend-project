@@ -5,7 +5,7 @@ import CalendarView from "../calendar/index.jsx";
 import StaffCalendar from "../staff-calendar/calendar/index";
 import NewAppointmentButton from "../common/newAppointmentButton";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { get } from "lodash";
+import { get, isEmpty } from "lodash";
 const Appointment = () => {
   let userLocationRoles = {};
 
