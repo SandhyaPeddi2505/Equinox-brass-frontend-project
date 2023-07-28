@@ -6,7 +6,7 @@ import ServicePackage from "@pages/client/main/servicePackage";
 import Notes from "@pages/client/main/notes";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import Profile from "./profileComponent/index";
-import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes } from "@config/app-config";
+import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes, Permission, constants } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
@@ -42,11 +42,18 @@ const Client = (props) => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
 
-  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-  const roleNames = selectedSpaLocation.roles.map(role => role.roleName);
-  console.log('roleNames',roleNames);
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
 
-  const soapRole = roleNames.some(role => role?.toUpperCase() === ('Spa Manager').toUpperCase() || role?.toUpperCase() === ('Practitioner').toUpperCase() || role?.toUpperCase() === ('Admin').toUpperCase());
+  const accessNames = [];
+  selectedSpaLocation.roles.forEach(role => {
+    role.accessDetails?.forEach(access => {
+      if ([Permission?.ViewSOAPnotes, Permission?.ManageSOAPnotes].some(name => access.accessName === name)) {
+        accessNames.push(access.accessName);
+      }
+    });
+  });
+  const hasManageSOAPNotes = accessNames.includes(Permission?.ManageSOAPnotes);
+
   useEffect(() => {
     const onClickMethod = () => {
       setIsOpenAppointmentDialog(true);
@@ -84,7 +91,51 @@ const Client = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-
+  const renderNotesAsPermission = () => {
+    if (accessNames?.length) {
+      if (hasManageSOAPNotes) {
+        return (
+          <Notes
+            clientId={clientId}
+            sharingOptions={sharingOptions}
+            noteTypes={noteTypes}
+            notesList={notesList}
+            hidefilter={false}
+            viewOnlyGeneralNotes={false}
+            viewSoapNotes={true}
+            manageSoapNotes={true}
+          />
+        );
+      }
+      else {
+        return (
+          <Notes
+            clientId={clientId}
+            sharingOptions={sharingOptions}
+            noteTypes={noteTypes}
+            notesList={notesList}
+            hidefilter={false}
+            viewOnlyGeneralNotes={false}
+            viewSoapNotes={true}
+            manageSoapNotes={false}
+          />
+        );
+      }
+    }
+    else {
+      return (
+        <Notes
+          clientId={clientId}
+          sharingOptions={sharingOptions}
+          noteTypes={noteTypes}
+          notesList={notesList}
+          hidefilter={true}
+          viewOnlyGeneralNotes={true}
+          manageSoapNotes={false}
+          viewSoapNotes={false}
+        />);
+    }
+  }
   return (
     <>
       {!isLoading ? (
@@ -175,12 +226,7 @@ const Client = (props) => {
                   </TabPanel>
                   <TabPanel value="5">Intake Form</TabPanel>
                   <TabPanel value="6">
-                    <Notes
-                      clientId={clientId}
-                      sharingOptions={sharingOptions}
-                      noteTypes={noteTypes}
-                      notesList={notesList}
-                    />
+                    {renderNotesAsPermission()}
                   </TabPanel>
                 </TabContext>
               </Box>

@@ -59,6 +59,7 @@ const Notes = (props) => {
   } = useForm();
 
   const dispatch = useDispatch();
+  const { clientId, sharingOptions, noteTypes, hidefilter, viewOnlyGeneralNotes, viewSoapNotes, manageSoapNotes } = props;
   const filteredNotesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
   const notesList = viewOnlyGeneralNotes
     ? filteredNotesList?.filter((note) => note.type === 2)
@@ -66,25 +67,6 @@ const Notes = (props) => {
   const { accounts } = useMsal();
   const account = useAccount(accounts[0] || {});
   const createdBy = account?.name;
-  const { clientId, sharingOptions, noteTypes, hideEditIconAndfilter, viewOnlyGeneralNotes } = props;
-
-  useEffect(() => {
-    dispatch(fetchSharingOptionsListing())
-      .unwrap()
-      .then((resp) => {
-        setshowLoader(false);
-      })
-      .catch(() => {
-        setshowLoader(false);
-      });
-    dispatch(fetchGetNoteType());
-    dispatch(fetchAllnotes(clientId));
-  }, []);
-  
-  useEffect(() => {
-    setAllNotes(notesList);
-    setSelectedList(notesList?.[0]);
-  }, [filteredNotesList]);
 
   const [allNotes, setAllNotes] = useState(notesList);
   const [selectedList, setSelectedList] = useState(notesList?.[0]);
@@ -115,6 +97,24 @@ const Notes = (props) => {
   const { language } = globalReducer;
   const maxCharacters = 300;
   const FilterDropDownData = FilterAllTypes;
+
+  useEffect(() => {
+    dispatch(fetchSharingOptionsListing())
+      .unwrap()
+      .then((resp) => {
+        setshowLoader(false);
+      })
+      .catch(() => {
+        setshowLoader(false);
+      });
+    dispatch(fetchGetNoteType());
+    dispatch(fetchAllnotes(clientId));
+  }, []);
+
+  useEffect(() => {
+    setAllNotes(notesList);
+    setSelectedList(notesList?.[0]);
+  }, [filteredNotesList]);
 
   const onEditorChange = (e) => {
     const cleanedContent = e.replace(REGEX.CLEANTEXTEDIOR, "");
@@ -197,34 +197,39 @@ const Notes = (props) => {
       setLoading(true);
       editNoteTitle.length && editDescreption.length
         ? dispatch(UpdateNote(updateNotes))
-            .unwrap()
-            .then((resp) => {
-              setDeletePopupSuccessOpen(true);
-              handleClose();
-              setAllNotes(notesArray);
-              setEditClick(false);
-              setAddNoteTitle("");
-              setSelectedType();
-              dispatch(fetchAllnotes(clientId))
-                .unwrap()
-                .then((resp) => {
+          .unwrap()
+          .then((resp) => {
+            setDeletePopupSuccessOpen(true);
+            handleClose();
+            setAllNotes(notesArray);
+            setEditClick(false);
+            setAddNoteTitle("");
+            setSelectedType();
+            dispatch(fetchAllnotes(clientId))
+              .unwrap()
+              .then((resp) => {
+                if (viewOnlyGeneralNotes) {
+                  setAllNotes(resp?.data.filter((note) => note?.type === 2));
+                  setLoading(false);
+                } else {
                   setLoading(false);
                   setAllNotes(resp?.data);
-                })
-                .catch((err) => {
-                  setLoading(false);
-                });
-            })
-            .catch((err) => {
-              setLoading(false);
-              dispatch(
-                closeSnackBar({
-                  open: true,
-                  message: err.message,
-                  type: "error"
-                })
-              );
-            })
+                }
+              })
+              .catch((err) => {
+                setLoading(false);
+              });
+          })
+          .catch((err) => {
+            setLoading(false);
+            dispatch(
+              closeSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          })
         : "";
     }
   };
@@ -263,8 +268,13 @@ const Notes = (props) => {
             dispatch(fetchAllnotes(clientId))
               .unwrap()
               .then((resp) => {
-                notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-                setSelectedList(resp.data[0]);
+                if (viewOnlyGeneralNotes) {
+                  setAllNotes(resp?.data.filter((note) => note?.type === 2));
+                }
+                else {
+                  notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
+                  setSelectedList(resp.data[0]);
+                }
               })
               .catch((err) => {
                 setLoading(false);
@@ -405,266 +415,202 @@ const Notes = (props) => {
   const newhandleClose = () => setNewAnchor(false);
   const filterVisibleState = Boolean(anchor);
   const newFilterVisibleState = Boolean(newAnchor);
+  const filteredNoteTypes = ((!manageSoapNotes) || (viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
+  const renderEditImg = (note) => {
+    if (note?.type === 1) {
+      return (
+        ''
+      )
+    }
+    else {
+      return (
+        <img
+          style={{ marginRight: "14px", cursor: "pointer" }}
+          src={EditAction}
+          onClick={() => onEditHandler(selectedList)}
+        />
+      );
+    }
+  }
   return (
-    <>
-      <Box sx={ClientStyles().noteButtonSection}>
-        <Button
-          mr={1}
-          id="basic-button"
-          size="medium"
-          aria-controls={filterVisibleState ? "basic-menu" : undefined}
-          aria-haspopup="true"
-          aria-expanded={filterVisibleState ? "true" : undefined}
-          sx={ClientStyles().filterButton}
-          onClick={showHideFilter}
-        >
-          <Tune sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
-          <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.KeyboardArrowDown }} />
-        </Button>
-        <Menu
-          id="basic-menu"
-          anchorEl={anchor}
-          open={filterVisibleState}
-          onClose={handleClose}
-          MenuListProps={{
-            "aria-labelledby": "basic-button"
-          }}
-        >
-          {FilterDropDownData &&
-            FilterDropDownData?.map((option) => (
-              <MenuItem
-                key={option.name}
-                value={option.name}
-                sx={ClientStyles().filterListBg}
-                onClick={() => selectedFilterHandler(option)}
-              >
-                <Box sx={ClientStyles().notesBorder}>{option.name}</Box>
-              </MenuItem>
-            ))}
-        </Menu>
+    <>{showLoader ? <Backdrop open={showLoader} /> :
+      <>
+        <Box sx={ClientStyles().noteButtonSection}>
+          {hidefilter ? '' : <>
+            <Button
+              mr={1}
+              id="basic-button"
+              size="medium"
+              aria-controls={filterVisibleState ? "basic-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={filterVisibleState ? "true" : undefined}
+              sx={ClientStyles().filterButton}
+              onClick={showHideFilter}
+            >
+              <Tune sx={{ color: (theme) => theme.palette.button.main }} /> {locales[language].FILTER}
+              <KeyboardArrowDownIcon sx={{ color: (theme) => theme.palette.background.KeyboardArrowDown }} />
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchor}
+              open={filterVisibleState}
+              onClose={handleClose}
+              MenuListProps={{
+                "aria-labelledby": "basic-button"
+              }}
+            >
+              {FilterDropDownData &&
+                FilterDropDownData?.map((option) => (
+                  <MenuItem
+                    key={option.name}
+                    value={option.name}
+                    sx={ClientStyles().filterListBg}
+                    onClick={() => selectedFilterHandler(option)}
+                  >
+                    <Box sx={ClientStyles().notesBorder}>{option.name}</Box>
+                  </MenuItem>
+                ))}
+            </Menu>
+          </>
+          }
 
-        <Button
-          id="add-notes-button"
-          autoFocus
-          aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
-          aria-haspopup="true"
-          aria-expanded={newFilterVisibleState ? "true" : undefined}
-          sx={CommonStyleConstants().saveChangesButton}
-          onClick={(e) => handleDialogOpen(e)}
-        >
-          + Add Notes
-        </Button>
-        <Menu
-          id="add-notes-menu"
-          anchorEl={newAnchor}
-          open={newFilterVisibleState}
-          onClose={newhandleClose}
-          MenuListProps={{
-            "aria-labelledby": "add-notes-button"
-          }}
-          PaperProps={CommonStyleConstants().dropdownBackground}
-        >
-          {noteTypes &&
-            noteTypes?.map((option) => (
-              <MenuItem
-                key={option.noteTypeName}
-                value={option.noteTypeName}
-                sx={ClientStyles().filterListBg}
-                onClick={() => handleSelectedType(option)}
-              >
-                <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
-              </MenuItem>
-            ))}
-        </Menu>
-      </Box>
-      <Grid container spacing={2} sx={{ marginTop: "12px" }}>
-        <Grid item lg={4} md={4}>
-          {notesList?.length ? (
-            <Paper variant="outlined" sx={ClientStyles().notesPaper}>
-              {allNotes?.map((data) => (
-                <List
-                  sx={
-                    String(data.id) === String(selectedList.id)
-                      ? ClientStyles().roleListNewNote
-                      : ClientStyles().rolesList
-                  }
+          <Button
+            id="add-notes-button"
+            autoFocus
+            aria-controls={newFilterVisibleState ? "basic-menu" : undefined}
+            aria-haspopup="true"
+            aria-expanded={newFilterVisibleState ? "true" : undefined}
+            sx={CommonStyleConstants().saveChangesButton}
+            onClick={(e) => handleDialogOpen(e)}
+          >
+            + Add Notes
+          </Button>
+          <Menu
+            id="add-notes-menu"
+            anchorEl={newAnchor}
+            open={newFilterVisibleState}
+            onClose={newhandleClose}
+            MenuListProps={{
+              "aria-labelledby": "add-notes-button"
+            }}
+            PaperProps={CommonStyleConstants().dropdownBackground}
+          >
+            {filteredNoteTypes &&
+              filteredNoteTypes?.map((option) => (
+                <MenuItem
+                  key={option.noteTypeName}
+                  value={option.noteTypeName}
+                  sx={ClientStyles().filterListBg}
+                  onClick={() => handleSelectedType(option)}
                 >
-                  <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
-                    <ListItemButton
-                      disableRipple
-                      onClick={() => handleSelectedItem(data)}
-                      sx={ClientStyles().listButtonStyle}
-                    >
-                      <Box sx={{ width: "100%" }}>
-                        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                          <Typography
-                            sx={ClientStyles().notesListTitle}
-                            dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
-                          />
-                          {data.type == "1" ? (
-                            <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
-                          ) : (
-                            <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
-                          )}
-                        </Box>
-
-                        <Typography sx={ClientStyles().notesTimeDate}>
-                          {data?.modifiedOn ? (
-                            <>
-                              {locales[language].MODIFIED_DATE}
-                              <span style={ClientStyles().notesTypoLabel}>
-                                {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
-                                {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              {locales[language].CREATED_DATE} {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                              I
-                              <span style={ClientStyles().notesTypoLabel}>
-                                {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
-                              </span>
-                            </>
-                          )}
-                        </Typography>
-                        <Typography sx={ClientStyles().notesTimeDate}>
-                          {data?.modifiedBy ? (
-                            <>
-                              {locales[language].MODIFIED_BY}
-                              <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
-                            </>
-                          ) : (
-                            <>
-                              {locales[language].CREATED_BY}{" "}
-                              <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
-                            </>
-                          )}
-                        </Typography>
-                      </Box>
-                    </ListItemButton>
-                  </ListItem>
-                </List>
+                  <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                </MenuItem>
               ))}
-            </Paper>
-          ) : (
-            ""
-          )}
-        </Grid>
-        <Grid item lg={8} md={8}>
-          {addNewClientClick ? (
-            <Box>
-              <form onSubmit={handleSubmit(onSubmit)}>
-                <Grid container spacing={2}>
-                  <Grid item lg={8} md={8} xl={8} className="add-note-type">
-                    <Controller
-                      name="note"
-                      control={control}
-                      rules={{
-                        required: locales[language].NOTE_TITLE
-                      }}
-                      render={({ field: { onChange, value }, fieldState: { error } }) => (
-                        <TextField
-                          label={locales[language].NOTES_TITLE}
-                          variant="outlined"
-                          fullWidth
-                          margin="normal"
-                          error={!!errors.note}
-                          value={value}
-                          helperText={errors.note ? errors.note.message : null}
-                          placeholder={locales[language].NOTE_ENTER}
-                          onChange={(e) => {
-                            onChange(e);
-                            handleAddNoteChanger(e);
-                          }}
-                          sx={ClientStyles().dialogTextField}
-                        />
-                      )}
-                    />
-                  </Grid>
-                  <Grid item lg={4} md={4} xl={4}>
-                    <Box>
-                      <FormControl fullWidth>
-                        <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
-                        <Select
-                          labelId="demo-simple-select-standard-label"
-                          id="demo-simple-select-standard"
-                          onChange={addHandelDropChange}
-                          label={locales[language].NOTE_TYPE}
-                          defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
-                          className="edit-type-note"
-                        >
-                          {noteTypes &&
-                            noteTypes?.map((option) => (
-                              <MenuItem
-                                key={option.noteTypeName}
-                                value={option.noteTypeName}
-                                sx={ClientStyles().filterListBg}
-                                onClick={() => ChangeSelectedType(option)}
-                              >
-                                <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
-                              </MenuItem>
-                            ))}
-                        </Select>
-                      </FormControl>
-                    </Box>
-                  </Grid>
-                </Grid>
-                <Controller
-                  name="editorContent"
-                  control={control}
-                  rules={{
-                    required: locales[language].NOTE_DESC
-                  }}
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <>
-                      <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
-                      <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
-                      <Typography>
-                        {locales[language].CHARACTERS}: {characterCount}/{maxCharacters}
-                      </Typography>
-                      <Box sx={ClientStyles().errorMessage}>
-                        {displayCountError ? locales[language].MAX_CHARACTERS : ""}
-                      </Box>
-                    </>
-                  )}
-                />
-                <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
-                  <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
-                    Cancel
-                  </Button>
-                  <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
-                    {loading ? (
-                      <>
-                        {"Save  "}
-                        <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
-                      </>
-                    ) : (
-                      "Save"
-                    )}
-                  </Button>
-                </Box>
-              </form>
-            </Box>
-          ) : (
-            <Box>
-              {editClick ? (
-                <>
+          </Menu>
+        </Box>
+        <Grid container spacing={2} sx={{ marginTop: "12px" }}>
+          <Grid item lg={4} md={4}>
+            {notesList?.length ? (
+              <Paper variant="outlined" sx={ClientStyles().notesPaper}>
+                {allNotes?.map((data) => (
+                  <List
+                    sx={
+                      String(data.id) === String(selectedList.id)
+                        ? ClientStyles().roleListNewNote
+                        : ClientStyles().rolesList
+                    }
+                  >
+                    <ListItem sx={{ paddingLeft: "0", paddingRight: "0" }} disableGutters>
+                      <ListItemButton
+                        disableRipple
+                        onClick={() => handleSelectedItem(data)}
+                        sx={ClientStyles().listButtonStyle}
+                      >
+                        <Box sx={{ width: "100%" }}>
+                          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                            <Typography
+                              sx={ClientStyles().notesListTitle}
+                              dangerouslySetInnerHTML={{ __html: data.note.replace(/<\/?[^>]+(>|$)/g, "") }}
+                            />
+                            {data.type == "1" ? (
+                              <Chip label={locales[language].SOAP} size="small" sx={ClientStyles().blueChip}></Chip>
+                            ) : (
+                              <Chip label={locales[language].GENERAL} size="small" sx={ClientStyles().orangeChip}></Chip>
+                            )}
+                          </Box>
+
+                          <Typography sx={ClientStyles().notesTimeDate}>
+                            {data?.modifiedOn ? (
+                              <>
+                                {locales[language].MODIFIED_DATE}
+                                <span style={ClientStyles().notesTypoLabel}>
+                                  {moment(data?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)}I{" "}
+                                  {moment(data?.modifiedOn).format(TIME_FORMAT.TIME)}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                {locales[language].CREATED_DATE} {moment(data?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                                I
+                                <span style={ClientStyles().notesTypoLabel}>
+                                  {moment(data?.createdOn).format(TIME_FORMAT.TIME)}
+                                </span>
+                              </>
+                            )}
+                          </Typography>
+                          <Typography sx={ClientStyles().notesTimeDate}>
+                            {data?.modifiedBy ? (
+                              <>
+                                {locales[language].MODIFIED_BY}
+                                <span style={ClientStyles().notesTypoLabel}>{data?.modifiedBy}</span>
+                              </>
+                            ) : (
+                              <>
+                                {locales[language].CREATED_BY}{" "}
+                                <span style={ClientStyles().notesTypoLabel}>{data?.createdBy}</span>
+                              </>
+                            )}
+                          </Typography>
+                        </Box>
+                      </ListItemButton>
+                    </ListItem>
+                  </List>
+                ))}
+              </Paper>
+            ) : (
+              ""
+            )}
+          </Grid>
+          <Grid item lg={8} md={8}>
+            {addNewClientClick ? (
+              <Box>
+                <form onSubmit={handleSubmit(onSubmit)}>
                   <Grid container spacing={2}>
-                    <Grid item lg={8} md={8} xl={8}>
-                      <TextField
-                        id="note"
-                        label={locales[language].NOTES_TITLE}
-                        variant="outlined"
-                        placeholder={locales[language].NOTE_ENTER}
-                        value={editNoteTitle}
-                        sx={ClientStyles().dialogTextField}
-                        onChange={(e) => {
-                          handleNoteChanger(e);
+                    <Grid item lg={8} md={8} xl={8} className="add-note-type">
+                      <Controller
+                        name="note"
+                        control={control}
+                        rules={{
+                          required: locales[language].NOTE_TITLE
                         }}
+                        render={({ field: { onChange, value }, fieldState: { error } }) => (
+                          <TextField
+                            label={locales[language].NOTES_TITLE}
+                            variant="outlined"
+                            fullWidth
+                            margin="normal"
+                            error={!!errors.note}
+                            value={value}
+                            helperText={errors.note ? errors.note.message : null}
+                            placeholder={locales[language].NOTE_ENTER}
+                            onChange={(e) => {
+                              onChange(e);
+                              handleAddNoteChanger(e);
+                            }}
+                            sx={ClientStyles().dialogTextField}
+                          />
+                        )}
                       />
-                      <Box sx={ClientStyles().errorMessage}>
-                        {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
-                      </Box>
                     </Grid>
                     <Grid item lg={4} md={4} xl={4}>
                       <Box>
@@ -675,15 +621,11 @@ const Notes = (props) => {
                             id="demo-simple-select-standard"
                             onChange={addHandelDropChange}
                             label={locales[language].NOTE_TYPE}
-                            defaultValue={
-                              selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName
-                            }
-                            fullWidth
+                            defaultValue={selectedTypeId == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName}
                             className="edit-type-note"
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
                           >
-                            {noteTypes &&
-                              noteTypes?.map((option) => (
+                            {filteredNoteTypes &&
+                              filteredNoteTypes?.map((option) => (
                                 <MenuItem
                                   key={option.noteTypeName}
                                   value={option.noteTypeName}
@@ -698,28 +640,30 @@ const Notes = (props) => {
                       </Box>
                     </Grid>
                   </Grid>
-                  <Box sx={{ marginTop: "16px" }}>
-                    <JoditEditor
-                      value={selectedList.description}
-                      onChange={(e) => onEditorChange(e)}
-                      sx={{ height: "100vh" }}
-                    ></JoditEditor>
-                  </Box>
-                  <Typography>
-                    Characters : {characterCount}/{maxCharacters}
-                  </Typography>
-                  <Box sx={ClientStyles().errorMessage}>
-                    {" "}
-                    {editDescreption?.length ? "" : locales[language].NOTE_DESC}
-                  </Box>
-                  <Box sx={ClientStyles().errorMessage}>
-                    {displayCountError ? locales[language].MAX_CHARACTERS : ""}
-                  </Box>
+                  <Controller
+                    name="editorContent"
+                    control={control}
+                    rules={{
+                      required: locales[language].NOTE_DESC
+                    }}
+                    render={({ field: { onChange, value }, fieldState: { error } }) => (
+                      <>
+                        <JoditEditor onChange={(e) => onEditorDiscriptionChange(e)} value={value} />
+                        <Typography sx={ClientStyles().errorMessage}>{listenEditor ? error?.message : ""}</Typography>
+                        <Typography>
+                          {locales[language].CHARACTERS}: {characterCount}/{maxCharacters}
+                        </Typography>
+                        <Box sx={ClientStyles().errorMessage}>
+                          {displayCountError ? locales[language].MAX_CHARACTERS : ""}
+                        </Box>
+                      </>
+                    )}
+                  />
                   <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
-                    <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
+                    <Button sx={ClientStyles().canceNotesButton} onClick={() => onAddCancleHandler()}>
                       Cancel
                     </Button>
-                    <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
+                    <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onAddHandler()}>
                       {loading ? (
                         <>
                           {"Save  "}
@@ -730,59 +674,144 @@ const Notes = (props) => {
                       )}
                     </Button>
                   </Box>
-                </>
-              ) : notesList?.length ? (
-                <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
-                  <Box sx={{ display: "flex", justifyContent: "end" }}>
-                    <img
-                      style={{ marginRight: "14px", cursor: "pointer" }}
-                      src={EditAction}
-                      onClick={() => onEditHandler(selectedList)}
-                    />
-                  </Box>
-                  <Box sx={ClientStyles().mainContent}>
-                    <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
-                    <Box sx={{ display: "flex" }}>
-                      <Box sx={ClientStyles().defaultContent}>
-                        {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
-                      </Box>
-                      <FiberManualRecordRoundedIcon fontSize="1px" sx={ClientStyles().fiberManualRecordRoundedIcon} />
-                      <Box sx={ClientStyles().defaultContent}>
-                        {selectedList?.modifiedOn
-                          ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
-                          : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
-                        |
-                        {selectedList?.modifiedOn
-                          ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
-                          : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                </form>
+              </Box>
+            ) : (
+              <Box>
+                {editClick ? (
+                  <>
+                    <Grid container spacing={2}>
+                      <Grid item lg={8} md={8} xl={8}>
+                        <TextField
+                          id="note"
+                          label={locales[language].NOTES_TITLE}
+                          variant="outlined"
+                          placeholder={locales[language].NOTE_ENTER}
+                          value={editNoteTitle}
+                          sx={ClientStyles().dialogTextField}
+                          onChange={(e) => {
+                            handleNoteChanger(e);
+                          }}
+                        />
+                        <Box sx={ClientStyles().errorMessage}>
+                          {editNoteTitle.length ? "" : locales[language].NOTE_TITLE}
+                        </Box>
+                      </Grid>
+                      <Grid item lg={4} md={4} xl={4}>
+                        <Box>
+                          <FormControl fullWidth>
+                            <InputLabel id="demo-simple-select-standard-label"> {locales[language].NOTE_TYPE}</InputLabel>
+                            <Select
+                              labelId="demo-simple-select-standard-label"
+                              id="demo-simple-select-standard"
+                              onChange={addHandelDropChange}
+                              label={locales[language].NOTE_TYPE}
+                              defaultValue={
+                                selectedList.type == 1 ? noteTypes[0]?.noteTypeName : noteTypes[1]?.noteTypeName
+                              }
+                              fullWidth
+                              className="edit-type-note"
+                              MenuProps={CommonStyleConstants().selectDropDownBG}
+                            >
+                              {filteredNoteTypes &&
+                                filteredNoteTypes?.map((option) => (
+                                  <MenuItem
+                                    key={option.noteTypeName}
+                                    value={option.noteTypeName}
+                                    sx={ClientStyles().filterListBg}
+                                    onClick={() => ChangeSelectedType(option)}
+                                  >
+                                    <Box sx={ClientStyles().notesBorder}>{option.noteTypeName}</Box>
+                                  </MenuItem>
+                                ))}
+                            </Select>
+                          </FormControl>
+                        </Box>
+                      </Grid>
+                    </Grid>
+                    <Box sx={{ marginTop: "16px" }}>
+                      <JoditEditor
+                        value={selectedList.description}
+                        onChange={(e) => onEditorChange(e)}
+                        sx={{ height: "100vh" }}
+                      ></JoditEditor>
+                    </Box>
+                    <Typography>
+                      Characters : {characterCount}/{maxCharacters}
+                    </Typography>
+                    <Box sx={ClientStyles().errorMessage}>
+                      {" "}
+                      {editDescreption?.length ? "" : locales[language].NOTE_DESC}
+                    </Box>
+                    <Box sx={ClientStyles().errorMessage}>
+                      {displayCountError ? locales[language].MAX_CHARACTERS : ""}
+                    </Box>
+                    <Box sx={{ display: "flex", justifyContent: "end", marginTop: "16px" }}>
+                      <Button sx={ClientStyles().canceNotesButton} onClick={() => onEditCancleHandler()}>
+                        Cancel
+                      </Button>
+                      <Button sx={ClientStyles().addNotesButton} type="submit" onClick={() => onEditSaveHandler()}>
+                        {loading ? (
+                          <>
+                            {"Save  "}
+                            <CircularProgress sx={{ marginLeft: "10px" }} color="inherit" size={16} />
+                          </>
+                        ) : (
+                          "Save"
+                        )}
+                      </Button>
+                    </Box>
+                  </>
+                ) : notesList?.length ? (
+                  <Paper variant="outlined" sx={ClientStyles().notesPaperDetails}>
+                    <Box sx={{ display: "flex", justifyContent: "end" }}>
+                      {renderEditImg(selectedList)}
+                    </Box>
+                    <Box sx={ClientStyles().mainContent}>
+                      <Typography sx={ClientStyles().notesListTitle}>{selectedList?.note}</Typography>
+                      <Box sx={{ display: "flex" }}>
+                        <Box sx={ClientStyles().defaultContent}>
+                          {selectedList?.modifiedBy ? selectedList?.modifiedBy : selectedList?.createdBy}
+                        </Box>
+                        <FiberManualRecordRoundedIcon fontSize="1px" sx={ClientStyles().fiberManualRecordRoundedIcon} />
+                        <Box sx={ClientStyles().defaultContent}>
+                          {selectedList?.modifiedOn
+                            ? moment(selectedList?.modifiedOn).format(DATE_CONFIG.DATE_FORMAT)
+                            : moment(selectedList?.createdOn).format(DATE_CONFIG.DATE_FORMAT)}{" "}
+                          |
+                          {selectedList?.modifiedOn
+                            ? moment(selectedList?.modifiedOn).format(TIME_FORMAT.TIME)
+                            : moment(selectedList?.createdOn).format(TIME_FORMAT.TIME)}
+                        </Box>
                       </Box>
                     </Box>
-                  </Box>
 
-                  <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
-                </Paper>
-              ) : (
-                locales[language].NOTE_DATA
-              )}
-            </Box>
-          )}
+                    <Typography dangerouslySetInnerHTML={{ __html: selectedList?.description }} />
+                  </Paper>
+                ) : (
+                  locales[language].NOTE_DATA
+                )}
+              </Box>
+            )}
+          </Grid>
         </Grid>
-      </Grid>
 
-      <DeleteNotes
-        deletePopupOpen={deletePopupOpen}
-        closeDeleteDialog={closeDeleteDialog}
-        selectedList={selectedList}
-        onDeleteDialogYesClick={onDeleteDialogYesClick}
-      />
-      <DeleteSuccess
-        deletePopupSuccessOpen={deletePopupSuccessOpen}
-        selectedList={selectedList}
-        closeDeleteSuccessDialog={closeDeleteSuccessDialog}
-        action={action}
-        typeId={typeId}
-      />
-    </>
+        <DeleteNotes
+          deletePopupOpen={deletePopupOpen}
+          closeDeleteDialog={closeDeleteDialog}
+          selectedList={selectedList}
+          onDeleteDialogYesClick={onDeleteDialogYesClick}
+        />
+        <DeleteSuccess
+          deletePopupSuccessOpen={deletePopupSuccessOpen}
+          selectedList={selectedList}
+          closeDeleteSuccessDialog={closeDeleteSuccessDialog}
+          action={action}
+          typeId={typeId}
+        />
+      </>
+    }</>
+
   );
 };
 

@@ -221,6 +221,7 @@ module.exports = {
     female: "Female"
   },
   constants: {
+    selectedSpaLocation:"selectedSpaLocation",
     memberId: "Member ID",
     barcode: "Barcode",
     email: "Email",
@@ -236,6 +237,10 @@ module.exports = {
     ONTHE: "OnThe",
     WEEK: "Week",
     DAY: "Day"
+  },
+  Permission:{
+    ViewSOAPnotes:"ViewSOAPnotes",
+    ManageSOAPnotes:"ManageSOAPnotes"
   },
   bookingReportConstants: {
     all: "All",
