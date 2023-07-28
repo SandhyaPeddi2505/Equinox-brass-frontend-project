@@ -31,6 +31,8 @@ import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { orderBy } from "lodash";
+import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -263,7 +265,7 @@ const CalenderView = () => {
     return (
       <>
         <Box
-        /* For Hover Effect 
+        /* For Hover Effect
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
@@ -590,11 +592,21 @@ const CalenderView = () => {
       </Box>
       <Box sx={CalendarStyles().calendarContainer}>
         {scrollToLeft > 0 && (
-          <button className="left" onClick={handleScrollLeft}>
-            Scroll Left
-          </button>
+          <Button
+            className="left"
+            onClick={handleScrollLeft}
+            disableRipple
+            disableElevation
+            sx={CalendarStyles().leftScrollButton}
+          >
+            <img src={leftScroll} />
+          </Button>
         )}
-        {scrollToRight && <button onClick={handleScrollRight}>Scroll Right</button>}
+        {scrollToRight && (
+          <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
+            <img src={rightScroll} />
+          </Button>
+        )}
 
         <DragAndDropCalendar
           defaultDate={defaultDate}
