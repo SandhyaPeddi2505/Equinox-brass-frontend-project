@@ -1,8 +1,7 @@
 import { Box, InputAdornment, Radio, RadioGroup, Tab, Tabs, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { find as _find, findIndex as _findIndex } from "lodash";
-import { useSelector } from "react-redux";
-
+import { useSelector, useDispatch } from "react-redux";
 import Checkbox from "@mui/material/Checkbox";
 import ClientStyles from "../ClientStyleConstants";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -11,21 +10,30 @@ import Icons from "@assets/images/icons";
 import SearchIcon from "@mui/icons-material/Search";
 import { locales } from "@translations";
 import { tabsClasses } from "@mui/material/Tabs";
+import { getPrefFormData } from "@redux/slices/client/preferences.slice";
+
 
 const SelectPractitionerPreference = ({
-  groupwisePractitioners,
   setFormSelected,
   handleClose,
   setLoading,
   formEditMode,
-  preferredData
+  preferredData,
+  formSelected
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [selectedPractitioner, setSelectedPractitioner] = useState([]);
+  const [groupwisePractitioners, setGroupwisePractitioners] = useState([]);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (formEditMode && preferredData) setSelectedPractitioner(preferredData);
+    dispatch(getPrefFormData(formSelected?.locationID))
+      .unwrap()
+      .then((resp) => {
+        setGroupwisePractitioners(resp.data);
+      });
   }, []);
 
   // RETURNS GROUPWISE BUTTONS
