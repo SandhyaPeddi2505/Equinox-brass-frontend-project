@@ -474,6 +474,11 @@ module.exports = {
     { id: "Female", name: "Female" },
     { id: "NA", name: "Non Binary" }
   ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
   RECURRING_TYPES: {
     MONTH: "Month",
     WEEK: "Week",

@@ -66,7 +66,7 @@ const CalenderView = () => {
     const tempEvents = [];
     const params = {
       date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedSPALocation?.locationIdy
+      locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -244,11 +244,13 @@ const CalenderView = () => {
     return (
       <>
         <Box
-          component="div"
-          onMouseOver={(e) => {
-            setSelectedEvent(event);
-            setIsPopOver(e.target);
-          }}
+        /* For Hover Effect 
+            // component="div"
+            // onMouseOver={(e) => {
+            //   setSelectedEvent(event);
+            //   setIsPopOver(e.target);
+            // }}
+          */
         >
           <Box
             component="div"

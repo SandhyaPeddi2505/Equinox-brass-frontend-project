@@ -257,11 +257,13 @@ const CalenderView = () => {
     return (
       <>
         <Box
-          component="div"
-          onMouseOver={(e) => {
-            setSelectedEvent(event);
-            setIsPopOver(e.target);
-          }}
+        /* For Hover Effect 
+            // component="div"
+            // onMouseOver={(e) => {
+            //   setSelectedEvent(event);
+            //   setIsPopOver(e.target);
+            // }}
+          */
         >
           <Box
             component="div"
