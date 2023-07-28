@@ -324,7 +324,7 @@ const CalendarStyles = () => {
     justifyContent: "space-between",
     padding: "4px 0px 2px"
   };
-  const calendarContainer = { width: "100%", backgroundColor: "#fff" };
+  const calendarContainer = { width: "100%", backgroundColor: "#fff", position: "relative" };
   const trainerPrefText = {
     padding: "4px 9px",
     background: "rgba(255, 255, 255, 0.5)",
@@ -831,6 +831,20 @@ const CalendarStyles = () => {
     bgcolor: (theme) => theme.palette.button.active
   };
 
+  const leftScrollButton = {
+    "&:hover": { backgroundColor: "transparent" },
+    position: "absolute",
+    left: "0px",
+    top: "14px",
+    zIndex: "9999"
+  };
+
+  const rightScrollButton = {
+    "&:hover": { backgroundColor: "transparent" },
+    position: "absolute",
+    right: "-50px",
+    top: "14px"
+  };
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
@@ -1143,7 +1157,9 @@ const CalendarStyles = () => {
     paidFlag,
     clientDetailsBox,
     paidClientDetailsBox,
-    recurringIcon
+    recurringIcon,
+    leftScrollButton,
+    rightScrollButton
   };
 };
 
