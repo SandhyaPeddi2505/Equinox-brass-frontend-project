@@ -247,29 +247,6 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
             </Box>
           </Box>
 
-//           <Box sx={CalendarStyles().textAlignEnd}>
-//             <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
-//               <CloseIcon
-//                 sx={CalendarStyles().closeIcon}
-//                 onClick={() => {
-//                   onClose();
-//                 }}
-//               />
-//             </IconButton>
-//             {!isCheckIn ? (
-//               <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
-//                 <img src={CheckInIcon} style={CalendarStyles().loginIcon} />
-//                 {locales[language].CHECK_IN}
-//               </Typography>
-//             ) : (
-//               <Typography sx={CalendarStyles().popOverCheckInText}>
-//                 <img src={CheckedInIcon} />
-//                 {locales[language].CHECKED_IN}
-//               </Typography>
-//             )}
-//           </Box>
-//         </Box>
-
           <Divider sx={CalendarStyles().divider}></Divider>
 
           <form onSubmit={handleSubmit(onSubmit, onError)}>
