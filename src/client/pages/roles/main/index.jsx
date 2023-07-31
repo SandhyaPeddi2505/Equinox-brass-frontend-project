@@ -15,7 +15,7 @@ import {
 import { REGEX, errorMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { deleteUserRole, getUserRolesData, updateUserRolesData } from "@redux/slices/userRoleData";
-import { has, isUndefined } from "lodash";
+import { has, isUndefined, first as _first } from "lodash";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddNewRoleDialog from "@pages/roles/dialog/addNewRole";
@@ -49,8 +49,8 @@ const Roles = () => {
       roleDescription: ""
     },
     values: {
-      roleName: selectRole ? selectRole.roleName : rolesData?.[0]?.roleName,
-      roleDescription: selectRole ? selectRole?.roleDescription : rolesData?.[0]?.roleDescription
+      roleName: selectRole ? selectRole.roleName : _first(rolesData)?.roleName,
+      roleDescription: selectRole ? selectRole?.roleDescription : _first(rolesData)?.roleDescription
     }
   });
 
@@ -86,7 +86,7 @@ const Roles = () => {
     if (newRole) {
       setRole(newRole?.role);
     } else {
-      setRole(rolesData[0]);
+      setRole(_first(rolesData));
     }
     setCount(rolesData.length);
   }, [rolesData]);
@@ -165,7 +165,7 @@ const Roles = () => {
 
   const onSubmit = (data) => {
     const userId = getCachedUser().username;
-    const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : rolesData[0].roleId;
+    const selRoleID = has(selectRole, "roleId") ? selectRole.roleId : _first(rolesData)?.roleId;
     setLoading(true);
 
     if (selectedPermissions.length === 0) {
@@ -359,12 +359,12 @@ const Roles = () => {
               >
                 <Box sx={{ display: "flex", justifyContent: "space-between", mb: 1 }}>
                   <Typography sx={RolesStyles().subTitle}>
-                    {isUndefined(selectRole) ? rolesData[0]?.roleName : selectRole.roleName}
+                    {isUndefined(selectRole) ? _first(rolesData)?.roleName : selectRole.roleName}
                   </Typography>
                   <img src={EditFormIcon} onClick={() => setFormInputState(true)} />
                 </Box>
                 <Typography sx={RolesStyles().subTitleDesc}>
-                  {isUndefined(selectRole) ? rolesData[0]?.roleDescription : selectRole.roleDescription}
+                  {isUndefined(selectRole) ? _first(rolesData)?.roleDescription : selectRole.roleDescription}
                 </Typography>
               </Box>
             )}
