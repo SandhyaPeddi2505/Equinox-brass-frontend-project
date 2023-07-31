@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import AttachMoneyIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { getAllTechnicians } from "@redux/slices/technicianSlice";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { locales } from "@translations";
 import { practitioner } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
@@ -22,6 +23,8 @@ const index = () => {
   const [filteredList, setFilteredList] = useState(technicianList);
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  const selectedSpaLocationId=selectedSpaLocation?.locationId;
   const dispatch = useDispatch();
   useEffect(() => {
     setIsLoading(true);
@@ -30,7 +33,7 @@ const index = () => {
       isVisible: false
     };
     emitter.setHeaderButtonAttr(btnAttr);
-    dispatch(getAllTechnicians())
+    dispatch(getAllTechnicians(selectedSpaLocationId))
       .unwrap()
       .then((response) => {
         setTechnicianList(response.data);
