@@ -20,6 +20,7 @@ import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
+import { client as CLIENTPATH } from "@routes/routePaths";
 
 const Client = (props) => {
   const navigate = useNavigate();
@@ -100,7 +101,7 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          <Button onClick={() => navigate(clientRoutes.list)} disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             {locales[language].BACK}
           </Button>

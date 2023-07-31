@@ -149,9 +149,6 @@ module.exports = {
     details: "/event-types/details/",
     register: "/event-types/register"
   },
-  clientRoutes: {
-    list: "/client"
-  },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
     UNAVAILABLE: "UNAVAILABLE",
