@@ -408,7 +408,7 @@ const Notes = (props) => {
   const newhandleClose = () => setNewAnchor(false);
   const filterVisibleState = Boolean(anchor);
   const newFilterVisibleState = Boolean(newAnchor);
-  const filteredNoteTypes = ((!manageSoapNotes) || (viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
+  const filteredNoteTypes = ((!manageSoapNotes) || (!viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
   const renderEditImg = (note) => {
     if (note?.type !== 1) {
       return (
@@ -424,7 +424,7 @@ const Notes = (props) => {
     <>{showLoader ? <Backdrop open={showLoader} /> :
       <>
         <Box sx={ClientStyles().noteButtonSection}>
-          {hidefilter ? '' : <>
+          {!hidefilter ? '' : <>
             <Button
               mr={1}
               id="basic-button"

@@ -43,20 +43,18 @@ const Client = (props) => {
   const [successData, setSuccessData] = useState(null);
 
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
+  const hasManageSOAPNotes = selectedSpaLocation.roles.some(role => 
+  role.accessDetails?.some(access => access.accessName === Permission?.ManageSOAPnotes)
+);
 
-  const accessNames = [];
-  selectedSpaLocation.roles.forEach(role => {
-    role.accessDetails?.forEach(access => {
-      if ([Permission?.ViewSOAPnotes, Permission?.ManageSOAPnotes].some(name => access.accessName === name)) {
-        accessNames.push(access.accessName);
-      }
-    });
-  });
-  const hasManageSOAPNotes = accessNames.includes(Permission?.ManageSOAPnotes);
-  const hasViewSOAPnotes = accessNames.includes(Permission?.ViewSOAPnotes);
-  const notesListData = accessNames.length==0
-    ? notesList?.filter((note) => note.type === 2)
-    : notesList;
+const hasViewSOAPnotes = selectedSpaLocation.roles.some(role => 
+  role.accessDetails?.some(access => access.accessName === Permission?.ViewSOAPnotes)
+);
+let notesListData = notesList?.filter(note => note.type === 2);
+if(hasManageSOAPNotes || hasViewSOAPnotes){
+  notesListData =  notesList;
+}
+
   useEffect(() => {
     const onClickMethod = () => {
       setIsOpenAppointmentDialog(true);
@@ -101,8 +99,8 @@ const Client = (props) => {
           sharingOptions={sharingOptions}
           noteTypes={noteTypes}
           notesList={notesListData}
-          hidefilter={accessNames?.length==0}
-          viewOnlyGeneralNotes={accessNames?.length==0}
+          hidefilter={(hasManageSOAPNotes || hasViewSOAPnotes)}
+          viewOnlyGeneralNotes={hasManageSOAPNotes || hasViewSOAPnotes}
           manageSoapNotes={hasManageSOAPNotes}
           viewSoapNotes={hasViewSOAPnotes}
         />);

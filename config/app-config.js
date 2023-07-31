@@ -239,8 +239,8 @@ module.exports = {
     DAY: "Day"
   },
   Permission:{
-    ViewSOAPnotes:"ViewSOAPnotes",
-    ManageSOAPnotes:"ManageSOAPnotes"
+    ViewSOAPnotes:"ViewSOAPNotes",
+    ManageSOAPnotes:"ManageSOAPNotes"
   },
   bookingReportConstants: {
     all: "All",
