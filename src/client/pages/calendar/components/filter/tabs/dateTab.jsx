@@ -24,7 +24,9 @@ const DateTab = (props) => {
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].DATE}</Typography>
-              <Typography variant="caption">{locales[language].DATE_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].DATE_CAPTION}
+              </Typography>
             </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <LocalizationProvider dateAdapter={AdapterDayjs}>

@@ -174,6 +174,7 @@ const UpdateAppointmentDialog = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
 
   const handleStepOneBackButton = () => {
@@ -227,6 +228,7 @@ const UpdateAppointmentDialog = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   useEffect(() => {
@@ -248,6 +250,36 @@ const UpdateAppointmentDialog = ({
   }, [practitionerDetails]);
 
   const remainingServiceCount = "+" + (serviceSelectionGrouped?.length - 1);
+
+  const allServicesData = getAllValidServices(allTabsPayload, serviceAddOns, []);
+
+  const selectedPractitionerInTimeSlot =
+    allServicesData?.length > 0 &&
+    allServicesData?.map((item) => get(item, "selectedPractitioner.name", "").split(" ")[0]);
+
+  const selectedPractitionerInTab = practitionerDetails?.length
+    ? practitionerDetails?.map((item) => {
+        const namesArray = item?.services
+          .map((it) => {
+            if (it.practitioner?.name) {
+              return it.practitioner.name.split(" ")[0];
+            }
+          })
+          .filter((name) => name !== null && typeof name !== "undefined");
+        if (namesArray.length === 0) {
+          return "";
+        }
+
+        const response = namesArray?.slice(0, 2).join(", ");
+        const additionalCount = Math.max(namesArray.length - 2, 0);
+
+        if (additionalCount > 0) {
+          return `${response}, + ${additionalCount}`;
+        } else {
+          return response;
+        }
+      })
+    : locales[language].STEPPER_REQUIRED_TEXT;
   const stepDefinations = [
     {
       stepCount: 0,
@@ -356,29 +388,7 @@ const UpdateAppointmentDialog = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_NEW_PRACTITIONER,
-      subCaption: practitionerDetails?.length
-        ? practitionerDetails?.map((item) => {
-            const namesArray = item?.services
-              .map((it) => {
-                if (it.practitioner?.name) {
-                  return it.practitioner.name.split(" ")[0];
-                }
-              })
-              .filter((name) => name !== null && typeof name !== "undefined");
-            if (namesArray.length === 0) {
-              return "";
-            }
-
-            const response = namesArray?.slice(0, 2).join(", ");
-            const additionalCount = Math.max(namesArray.length - 2, 0);
-
-            if (additionalCount > 0) {
-              return `${response}, + ${additionalCount}`;
-            } else {
-              return response;
-            }
-          })
-        : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: currentStep === 4 ? selectedPractitionerInTab : selectedPractitionerInTimeSlot,
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}

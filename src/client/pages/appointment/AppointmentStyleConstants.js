@@ -99,7 +99,7 @@ const AppointmentStyles = () => {
       color: "#8C71DF"
     },
 
-    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "500" }
+    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "400" }
   };
   const disabledCheckBoxStyle = {
     color: "#E4E4E4",

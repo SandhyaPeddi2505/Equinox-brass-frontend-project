@@ -1,20 +1,19 @@
-import { Box, Button, Dialog, DialogContent, Typography } from "@mui/material";
-import React, { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
-import CustomerTab from "./tabs/customerTab";
-import DateTab from "./tabs/dateTab";
-import FilterStyles from "./filterStyleConstant";
-import GenderTab from "./tabs/genderTab";
-import PractitionerTab from "./tabs/practitionerTab";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import PropTypes from "prop-types";
-import ServicesTab from "./tabs/servicesTabs";
-import Tab from "@mui/material/Tab";
-import Tabs from "@mui/material/Tabs";
+import { Box, Button, Dialog, DialogContent, Divider, Typography } from "@mui/material";
+import { locales } from "@translations";
 import dayjs from "dayjs";
+import { useSelector, useDispatch } from "react-redux";
+import FilterStyles from "./filterStyleConstant";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import GenderTab from "./tabs/genderTab";
+import DateTab from "./tabs/dateTab";
+import CustomerTab from "./tabs/customerTab";
+import PractitionerTab from "./tabs/practitionerTab";
+import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
-import { locales } from "@translations";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const FilterDialogTabs = ({
@@ -209,81 +208,126 @@ const FilterDialogTabs = ({
   };
   return (
     <>
-      <Dialog
-        disableEscapeKeyDown
-        open={open}
-        onClose={onClose}
-        fullWidth
-        maxWidth="md"
-        PaperProps={FilterStyles().dialogSuccessBoxPaperProps}
-      >
-        <DialogContent sx={FilterStyles().appointmentDialogContent}>
-          <Box sx={FilterStyles().tabWrapper}>
-            <Tabs
-              orientation="vertical"
-              variant=""
-              value={value}
-              onChange={handleChange}
-              aria-label="Vertical tabs example"
-              sx={FilterStyles().verticalTab}
-            >
-              <Box sx={{ p: 3 }}>
-                <Typography>{locales[language].ADD_FILTERS}</Typography>
-                <Button onClick={clearFilters}>{locales[language].CLEAR_FILTER}</Button>
-                <Typography>
-                  {filterCount()} {"Filters Selected"}
-                </Typography>
-              </Box>
-              <Tab label={locales[language].SEARCH_CUSTOMERS} {...a11yProps(1)} />
-              <Tab label={locales[language].DATE} {...a11yProps(2)} />
-              <Tab label={locales[language].SERVICE} {...a11yProps(3)} />
-              <Tab label={locales[language].GENDER} {...a11yProps(4)} />
-              <Tab label={locales[language].PRACTITIONER} {...a11yProps(5)} />
-            </Tabs>
-            <TabPanel value={value} index={1}>
-              <CustomerTab
-                customers={customers}
-                setCustomers={setCustomers}
-                clearCustomer={clearCustomer}
-                customerId={customerId}
-                setCustomerId={setCustomerId}
-                selectedCustomer={selectedCustomer}
-                setSelectedCustomer={setSelectedCustomer}
-              />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              <DateTab datePref={datePref} setDatePref={setDatePref} />
-            </TabPanel>
-            <TabPanel value={value} index={3}>
-              <ServicesTab
-                serviceSelection={selectedServicesIds()}
-                serviceGroupsData={serviceGroupsData}
-                setServiceSelection={setServiceSelection}
-                selectedGroupId={selectedGroupId}
-                setSelectedGroupId={setSelectedGroupId}
-                selectedServiceGroupData={selectedServiceGroupData}
-                setSelectedServiceGroupData={setSelectedServiceGroupData}
-                handleServiceGroup={handleServiceGroup}
-              />
-            </TabPanel>
-            <TabPanel value={value} index={4}>
-              <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} />
-            </TabPanel>
-            <TabPanel value={value} index={5}>
-              <PractitionerTab
-                practitioner={practitionersData}
-                practitionerId={practitionerId}
-                setPractitionerId={setPractitionerId}
-              />
-            </TabPanel>
-          </Box>
-          <Box sx={FilterStyles().applyBtnWrapper}>
-            <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
-              {locales[language].APPLY}
-            </Button>
-          </Box>
-        </DialogContent>
-      </Dialog>
+      <Suspense fallback={<SuspenseLoader />}>
+        {" "}
+        <Dialog
+          disableEscapeKeyDown
+          open={open}
+          onClose={onClose}
+          fullWidth
+          maxWidth="md"
+          sx={{ width: "1200px", margin: "auto" }}
+        >
+          <DialogContent sx={FilterStyles().appointmentDialogContent}>
+            <Box sx={FilterStyles().tabWrapper}>
+              <Tabs
+                orientation="vertical"
+                variant=""
+                value={value}
+                disableRipple
+                textColor="transparent"
+                indicatorColor="primary"
+                onChange={handleChange}
+                aria-label="Vertical tabs example"
+                sx={FilterStyles().verticalTab}
+              >
+                <Box sx={FilterStyles().verticalTabZero}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+                    <Typography sx={FilterStyles().addFiltersText}>{locales[language].ADD_FILTERS}</Typography>
+                    <Button onClick={clearFilters} sx={{ "&:hover": { backgroundColor: "transparent" } }}>
+                      <Typography sx={FilterStyles().clearAllText}>{locales[language].CLEAR_ALL}</Typography>
+                    </Button>
+                  </Box>
+                  <Typography sx={FilterStyles().selectedFilterText}>
+                    {filterCount()} {"Filters Selected"}
+                  </Typography>
+                </Box>
+
+                <Tab
+                  disableRipple
+                  label={locales[language].SEARCH_CUSTOMERS}
+                  {...a11yProps(1)}
+                  sx={FilterStyles().tabsTitle}
+                />
+
+                <Tab disableRipple label={locales[language].DATE} {...a11yProps(2)} sx={FilterStyles().tabsTitle} />
+
+                <Tab disableRipple label={locales[language].SERVICE} {...a11yProps(3)} sx={FilterStyles().tabsTitle} />
+
+                <Tab disableRipple label={locales[language].GENDER} {...a11yProps(4)} sx={FilterStyles().tabsTitle} />
+
+                <Tab
+                  disableRipple
+                  label={locales[language].PRACTITIONER}
+                  {...a11yProps(5)}
+                  sx={FilterStyles().tabsTitle}
+                />
+              </Tabs>
+              <TabPanel value={value} index={1}>
+                <CustomerTab
+                  customers={customers}
+                  setCustomers={setCustomers}
+                  clearCustomer={clearCustomer}
+                  customerId={customerId}
+                  setCustomerId={setCustomerId}
+                  selectedCustomer={selectedCustomer}
+                  setSelectedCustomer={setSelectedCustomer}
+                />
+                <Box sx={FilterStyles().applyBtnWrapper}>
+                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
+                    {locales[language].APPLY}
+                  </Button>
+                </Box>
+              </TabPanel>
+              <TabPanel value={value} index={2}>
+                <DateTab datePref={datePref} setDatePref={setDatePref} />
+                <Box sx={FilterStyles().applyBtnWrapper}>
+                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
+                    {locales[language].APPLY}
+                  </Button>
+                </Box>
+              </TabPanel>
+              <TabPanel value={value} index={3}>
+                <ServicesTab
+                  serviceSelection={selectedServicesIds()}
+                  serviceGroupsData={serviceGroupsData}
+                  setServiceSelection={setServiceSelection}
+                  selectedGroupId={selectedGroupId}
+                  setSelectedGroupId={setSelectedGroupId}
+                  selectedServiceGroupData={selectedServiceGroupData}
+                  setSelectedServiceGroupData={setSelectedServiceGroupData}
+                  handleServiceGroup={handleServiceGroup}
+                />
+                <Box sx={FilterStyles().applyBtnWrapper}>
+                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
+                    {locales[language].APPLY}
+                  </Button>
+                </Box>
+              </TabPanel>
+              <TabPanel value={value} index={4}>
+                <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} />
+                <Box sx={FilterStyles().applyBtnWrapper}>
+                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
+                    {locales[language].APPLY}
+                  </Button>
+                </Box>
+              </TabPanel>
+              <TabPanel value={value} index={5}>
+                <PractitionerTab
+                  practitioner={practitionersData}
+                  practitionerId={practitionerId}
+                  setPractitionerId={setPractitionerId}
+                />
+                <Box sx={FilterStyles().applyBtnWrapper}>
+                  <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
+                    {locales[language].APPLY}
+                  </Button>
+                </Box>
+              </TabPanel>
+            </Box>
+          </DialogContent>
+        </Dialog>
+      </Suspense>
     </>
   );
 };

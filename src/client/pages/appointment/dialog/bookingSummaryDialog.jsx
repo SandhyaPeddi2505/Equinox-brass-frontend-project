@@ -73,7 +73,8 @@ const BookingSummaryDialog = ({
   //calculating total recurring charges for services
   useEffect(() => {
     if (servicesWithRecurring?.length) {
-      const allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
+      let allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
+      allRecurringCharges += servicesWithRecurring.reduce((acc, curr) => acc + curr.addOnRecurringTotalAmount, 0);
       setRecurringCharges(getPriceFormat(allRecurringCharges));
     } else {
       setRecurringCharges(0);
@@ -89,16 +90,24 @@ const BookingSummaryDialog = ({
       taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring);
     }
     setServicesTotalAmount(getPriceFormat(totalServicesAmount));
-    setTax(getPriceFormat(totalServicesAmount * (Number(taxByAllServices) / 100)));
+    setTax(getPriceFormat(taxByAllServices));
   }, [servicesWithRecurring, services, serviceSelection]);
 
   useEffect(() => {
-    if (recurringDetails?.length && serviceSelection?.length) {
+    if (recurringDetails?.length && serviceSelection?.length && services.length) {
       let serviceAppointments = [];
       recurringDetails.forEach((item) => {
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
-          const totalAppointmentsForEachService = getNumberOfAppointments(item.recurring);
+          const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
+          const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
+          let addOnRecurringTotalAmount = 0;
+          let addOnRecurringTotalTax = 0;
+          addOns.forEach((eachAddon) => {
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * totalAppointmentsForEachService;
+            addOnRecurringTotalTax +=
+              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax || 0)) / 100) * totalAppointmentsForEachService;
+          });
           serviceAppointments.push({
             serviceId: item.serviceId,
             appointmentCount: totalAppointmentsForEachService,
@@ -106,13 +115,18 @@ const BookingSummaryDialog = ({
             recurringCharges: service?.basePrice
               ? Number(totalAppointmentsForEachService * Number(service.basePrice))
               : 0,
-            tax: service?.taxdetails?.tax ? Number(service?.taxdetails?.tax) * totalAppointmentsForEachService : 0
+            addOnRecurringTotalAmount,
+            recurringTax: service?.basePrice
+              ? ((Number(service?.basePrice) * Number(service?.taxdetails?.tax || 0)) / 100) *
+                  totalAppointmentsForEachService +
+                Number(addOnRecurringTotalTax)
+              : 0
           });
         }
       });
       setServicesWithRecurring(serviceAppointments);
     }
-  }, [recurringDetails, serviceSelection]);
+  }, [recurringDetails, serviceSelection, services]);
 
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));

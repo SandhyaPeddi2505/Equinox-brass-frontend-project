@@ -111,6 +111,7 @@ const NewAppointmentDialog = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
@@ -163,6 +164,7 @@ const NewAppointmentDialog = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   const handleCloseDialog = () => {
@@ -189,6 +191,37 @@ const NewAppointmentDialog = ({
   }, [practitionerDetails]);
 
   const remainingServiceCount = "+" + (serviceSelectionGrouped?.length - 1);
+
+  const allServicesData = getAllValidServices(allTabsPayload, serviceAddOns, []);
+
+  const selectedPractitionerInTimeSlot =
+    allServicesData?.length > 0 &&
+    allServicesData?.map((item) => get(item, "selectedPractitioner.name", "").split(" ")[0]);
+
+  const selectedPractitionerInTab = practitionerDetails?.length
+    ? practitionerDetails?.map((item) => {
+        const namesArray = item?.services
+          .map((it) => {
+            if (it.practitioner && it.practitioner.name) {
+              return it.practitioner.name.split(" ")[0];
+            }
+          })
+          .filter((name) => name !== null && typeof name !== "undefined");
+        if (namesArray.length === 0) {
+          return "";
+        }
+
+        const response = namesArray?.slice(0, 2).join(", ");
+        const additionalCount = Math.max(namesArray.length - 2, 0);
+
+        if (additionalCount > 0) {
+          return `${response}, + ${additionalCount}`;
+        } else {
+          return response;
+        }
+      })
+    : locales[language].STEPPER_REQUIRED_TEXT;
+
   const stepDefinations = [
     {
       stepCount: 0,
@@ -290,29 +323,7 @@ const NewAppointmentDialog = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_PRACTITIONER,
-      subCaption: practitionerDetails?.length
-        ? practitionerDetails?.map((item) => {
-            const namesArray = item?.services
-              .map((it) => {
-                if (it.practitioner && it.practitioner.name) {
-                  return it.practitioner.name.split(" ")[0];
-                }
-              })
-              .filter((name) => name !== null && typeof name !== "undefined");
-            if (namesArray.length === 0) {
-              return "";
-            }
-
-            const response = namesArray?.slice(0, 2).join(", ");
-            const additionalCount = Math.max(namesArray.length - 2, 0);
-
-            if (additionalCount > 0) {
-              return `${response}, + ${additionalCount}`;
-            } else {
-              return response;
-            }
-          })
-        : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: currentStep === 4 ? selectedPractitionerInTab : selectedPractitionerInTimeSlot,
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}

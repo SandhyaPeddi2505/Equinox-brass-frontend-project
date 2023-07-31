@@ -1,6 +1,6 @@
 import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, GENDERS, successMessage } from "@config/app-config";
+import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -250,8 +250,8 @@ const details = (props) => {
                   helperText={errors.gender ? errors.gender.message : null}
                   SelectProps={styleData.dropdownBackground}
                 >
-                  {GENDERS &&
-                    GENDERS.map((option) => (
+                  {PRACTITIONER_GENDER &&
+                    PRACTITIONER_GENDER.map((option) => (
                       <MenuItem
                         key={option.id}
                         value={option.id}
