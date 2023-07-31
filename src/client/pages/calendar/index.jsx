@@ -58,6 +58,7 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
   const [scrollToLeft, setScrollToLeft] = useState(0);
   const [scrollToRight, setScrollToRight] = useState(true);
 
@@ -124,6 +125,10 @@ const CalenderView = () => {
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
     handleClose();
+  };
+
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
   };
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
@@ -335,12 +340,13 @@ const CalenderView = () => {
   };
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
-  const handleClose = (isCheckInUpdated) => {
+  const handleClose = () => {
     if (isCheckInUpdated) {
       fetchEventsList();
     }
     setIsPopOver(null);
     setSelectedEvent(null);
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -405,8 +411,17 @@ const CalenderView = () => {
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
-          setFilteredResources(resp);
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          const reso = [];
+          resp.forEach((resource) => {
+            reso.push({
+              ...resource,
+              count: resource?.appointments?.length,
+              fName: resource?.trainerFirstName?.toLowerCase(),
+              lName: resource?.trainerLastName?.toLowerCase()
+            });
+            tempEvents.push(resource?.appointments);
+          });
+          setFilteredResources(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -415,6 +430,8 @@ const CalenderView = () => {
               event.end = new Date(event?.timeSlot?.endTime);
             });
           }
+        } else {
+          setFilteredResources(resp);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -451,9 +468,6 @@ const CalenderView = () => {
     }
     return dataSorted;
   };
-
-  getSortedData();
-
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -667,6 +681,7 @@ const CalenderView = () => {
             selectedEvent={selectedEvent}
             onClose={handleClose}
             isAppointmentUpdated={isAppointmentUpdated}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}

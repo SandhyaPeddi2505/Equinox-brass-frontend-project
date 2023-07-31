@@ -111,6 +111,7 @@ const NewAppointmentDialog = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
@@ -163,6 +164,7 @@ const NewAppointmentDialog = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   const handleCloseDialog = () => {

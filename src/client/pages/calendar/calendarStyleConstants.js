@@ -1129,6 +1129,7 @@ const CalendarStyles = () => {
     paddingLeft: "10px"
   };
   const paidClientDetailsBox = {
+    paddingTop: "2px",
     paddingLeft: "15px"
   };
   const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
