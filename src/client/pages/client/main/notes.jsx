@@ -262,11 +262,11 @@ const Notes = (props) => {
               .then((resp) => {
                 if (viewOnlyGeneralNotes) {
                   setAllNotes(resp?.data.filter((note) => note?.type === 2));
+                  setSelectedList(_first(resp?.data));
                 }
                 else {
                   notesList?.length ? setAllNotes(resp.data) : setAllNotes(resp.data);
-                  const respData = _first(resp?.data)
-                  setSelectedList(respData);
+                  setSelectedList(_first(resp?.data));
                 }
               })
               .catch((err) => {
@@ -408,7 +408,7 @@ const Notes = (props) => {
   const newhandleClose = () => setNewAnchor(false);
   const filterVisibleState = Boolean(anchor);
   const newFilterVisibleState = Boolean(newAnchor);
-  const filteredNoteTypes = ((!manageSoapNotes) || (!viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
+  const filteredNoteTypes = ((!manageSoapNotes) || (viewOnlyGeneralNotes)) ? noteTypes?.filter((option) => option.noteTypeName === "General Notes") : noteTypes;
   const renderEditImg = (note) => {
     if (note?.type !== 1) {
       return (

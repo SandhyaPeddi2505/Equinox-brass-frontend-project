@@ -100,7 +100,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
           noteTypes={noteTypes}
           notesList={notesListData}
           hidefilter={(hasManageSOAPNotes || hasViewSOAPnotes)}
-          viewOnlyGeneralNotes={hasManageSOAPNotes || hasViewSOAPnotes}
+          viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
           manageSoapNotes={hasManageSOAPNotes}
           viewSoapNotes={hasViewSOAPnotes}
         />);
