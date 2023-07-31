@@ -24,7 +24,6 @@ const index = () => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
-  const selectedSpaLocationId=selectedSpaLocation?.locationId;
   const dispatch = useDispatch();
   useEffect(() => {
     setIsLoading(true);
@@ -33,7 +32,7 @@ const index = () => {
       isVisible: false
     };
     emitter.setHeaderButtonAttr(btnAttr);
-    dispatch(getAllTechnicians(selectedSpaLocationId))
+    dispatch(getAllTechnicians(selectedSpaLocation?.locationId))
       .unwrap()
       .then((response) => {
         setTechnicianList(response.data);
