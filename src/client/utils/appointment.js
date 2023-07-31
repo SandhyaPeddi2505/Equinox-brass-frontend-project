@@ -160,23 +160,19 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const appointmentsCount = Number(recurringService?.appointmentCount) || 0;
         const addons = validServices.find((e) => e.id === item.id)?.addOns;
-        let addonsTotalAmount = 0;
-        if (addons?.length) {
-          addons.forEach((eachAddon) => {
-            addonsTotalAmount += eachAddon.rate;
-          });
-        }
-        if (addonsTotalAmount && appointmentsCount) {
-          total += appointmentsCount * Number(addonsTotalAmount);
-        } else if (addonsTotalAmount) {
-          total += addonsTotalAmount;
-        }
         if (recurringService) {
+          //recurring service price
           total += recurringService.recurringCharges;
+          //recurring addons price
+          total += Number(recurringService.addOnRecurringTotalAmount);
         } else {
-          total += item.basePrice;
+          if (addons?.length) {
+            // All addons price
+            total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
+          }
+          // service price
+          total += Number(item.basePrice || 0);
         }
       }
     });
@@ -189,10 +185,19 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const addons = validServices.find((e) => e.id === item.id)?.addOns;
         if (recurringService) {
-          totalTax += Number(recurringService.tax);
+          //recurring service tax
+          totalTax += Number(recurringService.recurringTax || 0);
         } else {
-          totalTax += Number(item?.taxdetails?.tax);
+          // All addons tax
+          if (addons?.length) {
+            totalTax += addons.reduce((acc, eachAddon) => {
+              return acc + (Number(eachAddon.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+            }, 0);
+          }
+          // Service tax
+          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
         }
       }
     });
@@ -286,7 +291,8 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
                 return {
                   id: item.id,
                   name: item.name,
-                  rate: item.rate
+                  rate: item.rate,
+                  tax: item.tax
                 };
               });
             }
@@ -360,7 +366,7 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
         group.services.forEach((item) => {
           if (item.id === serviceId) {
             serviceData = item;
-            return;
+            return "";
           }
         });
       }
