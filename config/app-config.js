@@ -139,6 +139,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -147,6 +148,9 @@ module.exports = {
     edit: "/event-types/edit/",
     details: "/event-types/details/",
     register: "/event-types/register"
+  },
+  clientRoutes: {
+    list: "/client"
   },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
@@ -421,7 +425,9 @@ module.exports = {
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -463,6 +469,11 @@ module.exports = {
     { id: "Female", name: "Female" },
     { id: "NA", name: "Non Binary" }
   ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
   RECURRING_TYPES: {
     MONTH: "Month",
     WEEK: "Week",
@@ -486,6 +497,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

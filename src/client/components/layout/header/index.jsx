@@ -32,8 +32,7 @@ import { triggerLogout, getCachedUser } from "@config/msal-auth";
 import { useDispatch } from "react-redux";
 import { useTheme } from "@mui/material/styles";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
-
+import { isEmpty, first as _first  } from "lodash";
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -52,34 +51,49 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     return username;
   };
   useEffect(() => {
-    getUserName().then((res) => {
-      dispatch(getUserRoles(res))
-        .unwrap()
-        .then((resp) => {
-          setUserLocationRoles(resp?.locationRoles);
-          localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
-          setSPALocation(resp?.locationRoles);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    });
-
+    if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+      selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+    } else {
+      getUserName().then((res) => {
+        dispatch(getUserRoles(res))
+          .unwrap()
+          .then((resp) => {
+            setUserLocationRoles(resp?.locationRoles);
+            localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+            setSPALocation(resp?.locationRoles);
+          })
+          .catch((err) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+      });
+    }
+ 
   }, []);
 
   let userLocations = [];
-  const setSPALocation = async (locations) => {
-    selectedSpaLocaion = await locations?.filter((data) => {
-      return data.isDefault;
-    });
-
-    localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+  const setSPALocation = async () => {
+    if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+      userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+      selectedSpaLocaion = await userLocations?.filter((data) => {
+        return data.isDefault;
+      });
+    } else {
+      selectedSpaLocaion = await userLocationRoles?.filter((data) => {
+        return data.isDefault;
+      });
+    }
+    if (selectedSpaLocaion?.length > 0) {
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+    } else {
+      selectedSpaLocaion = _first(userLocations);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    }
   };
 
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
@@ -149,6 +163,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
       localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
+      window.location.reload();
     }
   };
 
@@ -246,10 +261,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   disableUnderline
                   labelId="demo-select-small-label"
                   id="demo-select-small"
-                  value={selectedSpaLocaion.locationId}
+                  value={selectedSpaLocaion?.locationId }
                   onChange={(e) => handleLocation(e.target.value)}
                   size="small"
-                  defaultValue={selectedSpaLocaion.locationId || 0}
+                  defaultValue={selectedSpaLocaion?.locationId}
                   sx={{ m: 1 }}
                 >
                   {userLocations &&
@@ -261,7 +276,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                       );
                     })}
                 </Select>
-                )}
+              )}
             </Box>
           </Typography>
         </Box>

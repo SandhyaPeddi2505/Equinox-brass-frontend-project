@@ -167,7 +167,7 @@ export const USERS = {
     return `${API_BASE_ENDPOINT}user-access-service/v1/users/user/${userId}?applicationId=1`;
   },
   userRoles: (data) => {
-    return `${API_BASE_ENDPOINT}user-access-service/v1/users/getRoles/${data}`;
+    return `${API_BASE_ENDPOINT}user-access-service/v1/users/roles/${data}`;
   }
 };
 
@@ -233,6 +233,9 @@ export const UNIVERSAL_CALENDAR = {
   },
   weekAppointments: (locationId, start, end, practitionerId) => {
     return `${API_BASE_ENDPOINT}event-manager-service/events/${locationId}/${start}/${end}/${practitionerId}`;
+  },
+  calendarFilter:()=>{
+    return `${API_BASE_ENDPOINT}event-manager-service/events/eventDetails`
   }
 };
 export const PERMISSIONS = {

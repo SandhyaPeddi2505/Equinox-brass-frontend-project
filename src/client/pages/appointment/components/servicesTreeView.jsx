@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
 import { getAllChild } from "@utils/appointment";
+import { SERVICE_TYPES } from "@config/app-config";
 
 function ServicesTreeView({
   expanded,
@@ -25,10 +26,13 @@ function ServicesTreeView({
 
   // searching if service is available in nested services or not
   const isNodeAvailable = (searchParam, node) => {
-    if (searchParam) {
-      return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
+    if (node.eventServiceType === SERVICE_TYPES.REGULAR) {
+      if (searchParam) {
+        return node.name.includes(searchParam) || getAllChild([node], searchParam)?.length;
+      }
+      return !searchParam && node.eventGroupId === selectedGroupId;
     }
-    return !searchParam && node.eventGroupId === selectedGroupId;
+    return false;
   };
   const handleExpandClick = (serviceId) => {
     if (expanded.includes(serviceId)) {
@@ -39,6 +43,9 @@ function ServicesTreeView({
   };
 
   const renderTree = (nodes) => {
+    const isServiceGroup =
+      nodes.isServiceGroup ||
+      (serviceSelection?.length && Boolean(serviceSelection?.find((e) => e.id === nodes.id)?.id));
     return (
       <TreeItem
         key={nodes.id}
@@ -49,13 +56,7 @@ function ServicesTreeView({
             <Checkbox
               disabled={nodes.isServiceGroup ? true : isDisableFormValues}
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
-              checked={
-                nodes.isServiceGroup
-                  ? true
-                  : serviceSelection?.length
-                  ? Boolean(serviceSelection.find((e) => e.id === nodes.id)?.id)
-                  : false
-              }
+              checked={isServiceGroup}
               tabIndex={-1}
               disableRipple
               onClick={(event) => {
@@ -97,6 +98,7 @@ function ServicesTreeView({
       defaultExpandIcon={<ChevronRight />}
       selected={serviceSelection}
       expanded={expanded}
+      sx={{ maxHeight: "240px", overflow: "auto" }}
     >
       {treeData.map((node) => {
         if (isNodeAvailable(searchParam, node)) {
