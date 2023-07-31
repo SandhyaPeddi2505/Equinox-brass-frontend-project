@@ -33,7 +33,7 @@ const Appointment = () => {
         setSuccessData={setSuccessData}
       />
 
-      {!isAppointmentOpen && isPractitioner ? <StaffCalendar /> : <CalendarView />}
+      {!isAppointmentOpen && (isPractitioner ? <StaffCalendar /> : <CalendarView />)}
     </>
   );
 };
