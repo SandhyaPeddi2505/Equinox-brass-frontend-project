@@ -38,11 +38,10 @@ import { useForm } from "react-hook-form";
 const Roles = () => {
   const dispatch = useDispatch();
   const rolesData = useSelector((state) => state.userRoleData.data);
-
   const userPermissions = useSelector((state) => state.userPermissions.data);
-
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+  const [selectRole, setRole] = useState();
 
   const { handleSubmit, control, setValue } = useForm({
     defaultValues: {
@@ -50,8 +49,8 @@ const Roles = () => {
       roleDescription: ""
     },
     values: {
-      roleName: rolesData?.[0]?.roleName,
-      roleDescription: rolesData?.[0]?.roleDescription
+      roleName: selectRole ? selectRole.roleName : rolesData?.[0]?.roleName,
+      roleDescription: selectRole ? selectRole?.roleDescription : rolesData?.[0]?.roleDescription
     }
   });
 
@@ -102,7 +101,6 @@ const Roles = () => {
     });
   }, [language]);
 
-  const [selectRole, setRole] = useState();
 
   const getRole = (e) => {
     rolesData?.map((item, index) => {
