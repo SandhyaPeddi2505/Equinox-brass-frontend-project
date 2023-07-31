@@ -198,15 +198,6 @@ const FilterDialogTabs = ({
       "aria-controls": `vertical-tabpanel-${index}`
     };
   }
-  const selectedServicesIds = () => {
-    const services = [];
-    if (filters?.service?.length > 0) {
-      filters?.service?.map((ser) => {
-        services.push({ id: ser });
-      });
-    }
-    return services;
-  };
   return (
     <>
       <Suspense fallback={<SuspenseLoader />}>
@@ -290,7 +281,7 @@ const FilterDialogTabs = ({
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ServicesTab
-                  serviceSelection={selectedServicesIds()}
+                  serviceSelection={serviceSelection}
                   serviceGroupsData={serviceGroupsData}
                   setServiceSelection={setServiceSelection}
                   selectedGroupId={selectedGroupId}
