@@ -166,14 +166,15 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
           total += recurringService.recurringCharges;
           //recurring addons price
           total += Number(recurringService.addOnRecurringTotalAmount);
-        } else if (addons?.length) {
-          // all addons price
-          addons.forEach((eachAddon) => {
-            total += eachAddon.rate;
-          });
-
+        } else {
+          if (addons?.length) {
+            // all addons price
+            addons.forEach((eachAddon) => {
+              total += eachAddon.rate;
+            });
+          }
           // service price
-          total += item.basePrice;
+          total += Number(item.basePrice || 0);
         }
       }
     });
@@ -190,13 +191,15 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
         if (recurringService) {
           //recurring service tax
           totalTax += Number(recurringService.recurringTax || 0);
-        } else if (addons?.length) {
-          //all addons tax
-          addons.forEach((eachAddon) => {
-            if (eachAddon.tax) {
-              totalTax += (Number(eachAddon.tax || 0) * Number(eachAddon.rate || 0)) / 100;
-            }
-          });
+        } else {
+          if (addons?.length) {
+            //all addons tax
+            addons.forEach((eachAddon) => {
+              if (eachAddon.tax) {
+                totalTax += (Number(eachAddon.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+              }
+            });
+          }
           // service tax
           if (item?.basePrice) {
             totalTax += (Number(item?.basePrice) * Number(item?.taxdetails?.tax || 0)) / 100;
@@ -369,7 +372,7 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
         group.services.forEach((item) => {
           if (item.id === serviceId) {
             serviceData = item;
-            return;
+            return "";
           }
         });
       }
