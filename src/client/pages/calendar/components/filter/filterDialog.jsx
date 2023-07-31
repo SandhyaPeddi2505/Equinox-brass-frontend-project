@@ -15,6 +15,7 @@ import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
+import SuspenseLoader from "@components/loaders/SuspenseLoader";
 
 const FilterDialogTabs = ({
   open,
