@@ -23,6 +23,7 @@ import QuickBookAppointment from "./quickBookAppointment";
 import { get } from "lodash";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 
+import { client as CLIENTPATH } from "@routes/routePaths";
 
 const Client = (props) => {
   const navigate = useNavigate();
@@ -128,7 +129,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
               successData={successData}
             />
           )}
-          <Button onClick={() => navigate(clientRoutes.list)} disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             {locales[language].BACK}
           </Button>

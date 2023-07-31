@@ -15,6 +15,7 @@ import ServicesTab from "./tabs/servicesTabs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
+import SuspenseLoader from "@components/loaders/SuspenseLoader";
 
 const FilterDialogTabs = ({
   open,
@@ -197,15 +198,6 @@ const FilterDialogTabs = ({
       "aria-controls": `vertical-tabpanel-${index}`
     };
   }
-  const selectedServicesIds = () => {
-    const services = [];
-    if (filters?.service?.length > 0) {
-      filters?.service?.map((ser) => {
-        services.push({ id: ser });
-      });
-    }
-    return services;
-  };
   return (
     <>
       <Suspense fallback={<SuspenseLoader />}>
@@ -289,7 +281,7 @@ const FilterDialogTabs = ({
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ServicesTab
-                  serviceSelection={selectedServicesIds()}
+                  serviceSelection={serviceSelection}
                   serviceGroupsData={serviceGroupsData}
                   setServiceSelection={setServiceSelection}
                   selectedGroupId={selectedGroupId}
