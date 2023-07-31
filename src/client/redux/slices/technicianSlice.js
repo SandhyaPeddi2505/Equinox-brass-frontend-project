@@ -140,7 +140,7 @@ export const technicians = createSlice({
 });
 
 export const getAllTechnicians = createAsyncThunk("getAllTechnicians", (data) => {
-  return apiCall({ url: TECHNICIANS.getTechniciansData(), method: "GET", data }).then((response) => response);
+  return apiCall({ url: TECHNICIANS.getTechniciansData(data), method: "GET", data }).then((response) => response);
 });
 
 export const getTechnicianDetails = createAsyncThunk("getTechnicianDetails", (id) => {
