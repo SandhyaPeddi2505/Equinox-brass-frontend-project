@@ -461,5 +461,6 @@
   "AMOUNT": "Montant",
   "QUICK_BOOK": "Réservation rapide",
   "CREATION_DATE": "Date de création",
-  "APPOINTMENT_DATE_AND_TIME": "Date et heure du rendez-vous"
+  "APPOINTMENT_DATE_AND_TIME": "Date et heure du rendez-vous",
+  "WELCOME_BACK": "Content de te revoir"
 }
