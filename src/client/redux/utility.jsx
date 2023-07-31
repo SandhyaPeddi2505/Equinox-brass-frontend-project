@@ -2,7 +2,7 @@ import { sortBy } from "lodash";
 
 export const getRoutes = (data) => {
   const allRoutes = [];
-  data &&
+  data?.length &&
     data.map((dt) => {
       allRoutes.push(dt.route);
       if (dt?.submenu?.length > 0) {

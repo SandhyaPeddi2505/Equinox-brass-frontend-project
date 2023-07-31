@@ -35,6 +35,8 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
+import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 
 const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
@@ -56,7 +58,11 @@ const CalenderView = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showMyCalendar, setShowMyCalendar] = useState(true);
   const [onlyMyAppointments, setOnlyMyAppointments] = useState([]);
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+
   const [calendarView, setView] = useState("day");
+  const [scrollToLeft, setScrollToLeft] = useState(0);
+  const [scrollToRight, setScrollToRight] = useState(true);
   const [weekStartDate, setWeekStart] = useState(() => {
     const initialState = new Date();
     return moment(initialState).startOf("week").format();
@@ -156,7 +162,7 @@ const CalenderView = () => {
       borderRadius: "4px",
       border: "none",
       margin: "3px",
-      padding: "0px 6px 4px 22px",
+      padding: "0px 6px 4px 0px",
       borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
     };
 
@@ -318,6 +324,9 @@ const CalenderView = () => {
     );
   };
 
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
+  };
   const [selectedEvent, setSelectedEvent] = useState({});
   const handleSelectedEvent = (event, e) => {
     setSelectedEvent(event);
@@ -327,18 +336,36 @@ const CalenderView = () => {
   const popOverId = open ? "simple-popover" : undefined;
   const handleClose = () => {
     setIsPopOver(null);
+    if (isCheckInUpdated) {
+      if (calendarView === "week") {
+        fetchWeekEvents();
+      } else {
+        fetchDayEvents();
+      }
+    }
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
     setDefaultDate(lastDate);
-    fetchDayEvents(lastDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(lastDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchDayEvents(lastDate);
     setWeekStart(moment(lastDate).startOf("week").format());
   };
 
   const handleNextDay = () => {
     const nextDate = new Date(moment(defaultDate).add(1, "days"));
     setDefaultDate(nextDate);
-    fetchDayEvents(nextDate);
+    if (filterApplied) {
+      const data = filters;
+      data.date = moment(nextDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else fetchDayEvents(nextDate);
     setWeekStart(moment(nextDate).startOf("week").format());
   };
 
@@ -409,12 +436,34 @@ const CalenderView = () => {
     const date = new Date(val);
     setDefaultDate(date);
     setWeekStart(moment(date).startOf("week").format());
-    if (view === "week") {
+    if (filterApplied) {
+      if (calendarView === "week") setView("day");
+      const data = filters;
+      data.date = moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      setFilters(data);
+      fetchFilteredEvents(data);
+    } else if (calendarView === "week") {
       fetchWeekEvents(moment(date).startOf("week").format());
     } else {
       fetchDayEvents(date);
     }
     setDateAnchorEl(null);
+  };
+
+  // Scrolling Functionality 
+  const handleScrollLeft = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft -= 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+  const handleScrollRight = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft += 200;
+      setScrollToLeft(element.scrollLeft);
+    }
   };
 
   //filter functionality
@@ -437,8 +486,8 @@ const CalenderView = () => {
     dispatch(calendarFilter(requset))
       .unwrap()
       .then((resp) => {
+        setFilteredResources(resp);
         if (resp?.length) {
-          setFilteredResources(resp);
           resp?.forEach((resource) => tempEvents.push(resource?.appointments));
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
@@ -458,7 +507,7 @@ const CalenderView = () => {
         setFilterApplied(true);
         setIsLoading(false);
         if (showMyCalendar) setShowMyCalendar(false);
-        if (view === "week") setView("day");
+        if (calendarView === "week") setView("day");
       })
       .catch((err) => {
         setOpenFilter(false);
@@ -480,7 +529,8 @@ const CalenderView = () => {
       />
       <Box sx={CalendarStyles().calendarHeaderContainer}>
         <Typography sx={CalendarStyles().totalAppointmentsText}>
-          {filterApplied ? filterData?.length : (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
+          {filterApplied && filterData?.length}
+          {!filterApplied && (!showMyCalendar ? myEvents?.length : onlyMyAppointments.length)}{" "}
           {locales[language].APPOINTMENTS_TODAY}
         </Typography>
         <Box sx={CalendarStyles().calendarDateContainer}>
@@ -681,33 +731,59 @@ const CalenderView = () => {
           </Select>
         </Box>
       </Box>
+     
       <Box sx={CalendarStyles().calendarContainer}>
-        {!showMyCalendar && (
-          <DragAndDropCalendar
-            defaultDate={defaultDate}
-            defaultView={Views.DAY}
-            onEventDrop={moveEvent}
-            onEventResize={resizeEvent}
-            views={views}
-            events={filterApplied ? filteredData : myEvents}
-            localizer={localizer}
-            resourceIdAccessor={"practitionerId"}
-            resources={filterApplied ? filteredResources : resourceMap}
-            resourceTitleAccessor={resourceTitleAccessor}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            selectable
-            resizable
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent // Override the default Event component
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+      {!showMyCalendar && (
+        <>
+            <Box>
+              {scrollToLeft > 0 && (
+                <Button
+                  className="left"
+                  onClick={handleScrollLeft}
+                  disableRipple
+                  disableElevation
+                  sx={CalendarStyles().leftScrollButton}
+                >
+                  <img src={leftScroll} />
+                </Button>
+              )}
+              {scrollToRight && (
+                <Button
+                  onClick={handleScrollRight}
+                  disableRipple
+                  disableElevation
+                  sx={CalendarStyles().rightScrollButton}
+                >
+                  <img src={rightScroll} />
+                </Button>
+              )}
+            </Box>
+            <DragAndDropCalendar
+              defaultDate={defaultDate}
+              defaultView={Views.DAY}
+              onEventDrop={moveEvent}
+              onEventResize={resizeEvent}
+              views={views}
+              events={filterApplied ? filteredData : myEvents}
+              localizer={localizer}
+              resourceIdAccessor={"practitionerId"}
+              resources={filterApplied ? filteredResources : resourceMap}
+              resourceTitleAccessor={resourceTitleAccessor}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              selectable
+              resizable
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent // Override the default Event component
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter} 
+            />
+          </>
         )}
         {showMyCalendar && (
           <DragAndDropCalendar
@@ -754,7 +830,12 @@ const CalenderView = () => {
           }}
           sx={CalendarStyles().popOverMainContainer}
         >
-          <AppointmentPopover sx={{ left: "1000" }} selectedEvent={selectedEvent} onClose={handleClose} />
+          <AppointmentPopover
+            sx={{ left: "1000" }}
+            selectedEvent={selectedEvent}
+            onClose={handleClose}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
+          />
         </Popover>
       </Box>
     </>

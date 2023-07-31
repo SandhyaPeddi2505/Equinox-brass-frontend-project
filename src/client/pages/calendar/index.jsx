@@ -17,12 +17,11 @@ import dayjs from "dayjs";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import flatten from "lodash.flatten";
 import { getResourcesList, calendarFilter } from "@redux/slices/universalCalendar.slice";
-import { isEmpty } from "lodash";
+import { isEmpty, orderBy } from "lodash";
 import leftArrowPurple from "@assets/images/svg/left-arrow-purple.svg";
 import { locales } from "@translations";
 import moment from "moment";
 import paidFlag from "@assets/images/svg/flag-icon-green.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
@@ -30,7 +29,8 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-import { orderBy } from "lodash";
+import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
+import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
 const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
@@ -56,8 +56,11 @@ const CalenderView = () => {
   const [popOverPosition, setPopOverPosition] = useState({});
   const [selectedEmptySlot, setSelectedEmptySlot] = useState({});
   const [isReschuduled, setIsReschuduled] = useState(false);
-  let selectedSPALocation = {};
+  const [isCheckInUpdated, setIsCheckInUpdated] = useState(false);
+  const [scrollToLeft, setScrollToLeft] = useState(0);
+  const [scrollToRight, setScrollToRight] = useState(true);
 
+  let selectedSPALocation = {};
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
@@ -120,6 +123,10 @@ const CalenderView = () => {
   const isAppointmentUpdated = () => {
     setIsReschuduled(true);
     handleClose();
+  };
+
+  const isAppointmentCheckedIn = () => {
+    setIsCheckInUpdated(true);
   };
   // filter changes
   const [anchorElMenu, setAnchorElMenu] = useState(null);
@@ -200,43 +207,60 @@ const CalenderView = () => {
     []
   );
 
+  const handleScrollLeft = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft -= 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+  const handleScrollRight = () => {
+    const element = document.querySelector(".rbc-time-content");
+    if (element) {
+      element.scrollLeft += 200;
+      setScrollToLeft(element.scrollLeft);
+    }
+  };
+
   const resourceTitleAccessor = (resource) => {
     // Return a JSX element with the custom resource title component
     return (
-      <Box sx={CalendarStyles().resourceHeader}>
-        <Badge
-          badgeContent={resource?.appointments?.length}
-          sx={{
-            "& .MuiBadge-badge": {
-              color: "#fff",
-              backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
-              lineHeight: 0
-            }
-          }}
-        >
-          <Box
+      <>
+        <Box sx={CalendarStyles().resourceHeader}>
+          <Badge
+            badgeContent={resource?.appointments?.length}
             sx={{
-              width: "35px",
-              height: "35px",
-              background: "#fff",
-              color: getTrainerPrefColors(resource?.gender).secondaryColor,
-              borderRadius: "18px",
-              lineHeight: "34px",
-              marginLeft: "14px",
-              border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              "& .MuiBadge-badge": {
+                color: "#fff",
+                backgroundColor: getTrainerPrefColors(resource?.gender).secondaryColor,
+                lineHeight: 0
+              }
             }}
           >
-            {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
-          </Box>
-        </Badge>
+            <Box
+              sx={{
+                width: "35px",
+                height: "35px",
+                background: "#fff",
+                color: getTrainerPrefColors(resource?.gender).secondaryColor,
+                borderRadius: "18px",
+                lineHeight: "34px",
+                marginLeft: "14px",
+                border: `1px solid ${getTrainerPrefColors(resource?.gender).secondaryColor}`
+              }}
+            >
+              {getInitials(`${resource?.trainerFirstName} ${resource?.trainerLastName}`)}
+            </Box>
+          </Badge>
 
-        <Box sx={{ marginLeft: "14px" }}>
-          <Typography component="div" sx={CalendarStyles().resourceTitle}>
-            {resource?.trainerFirstName}
-          </Typography>
-          <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          <Box sx={{ marginLeft: "14px" }}>
+            <Typography component="div" sx={CalendarStyles().resourceTitle}>
+              {resource?.trainerFirstName}
+            </Typography>
+            <Typography sx={CalendarStyles().resourceSkills}>{resource?.resourceSkill}</Typography>
+          </Box>
         </Box>
-      </Box>
+      </>
     );
   };
 
@@ -244,7 +268,7 @@ const CalenderView = () => {
     return (
       <>
         <Box
-        /* For Hover Effect 
+        /* For Hover Effect
             // component="div"
             // onMouseOver={(e) => {
             //   setSelectedEvent(event);
@@ -314,12 +338,13 @@ const CalenderView = () => {
   };
   const open = Boolean(isPopOver);
   const popOverId = open ? "simple-popover" : undefined;
-  const handleClose = (isCheckInUpdated) => {
+  const handleClose = () => {
     if (isCheckInUpdated) {
       fetchEventsList();
     }
     setIsPopOver(null);
     setSelectedEvent(null);
+    setIsCheckInUpdated(null);
   };
   const handleBeforeDay = () => {
     const lastDate = new Date(moment(defaultDate).add(-1, "days"));
@@ -384,8 +409,17 @@ const CalenderView = () => {
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
-          setFilteredResources(resp);
-          resp?.forEach((resource) => tempEvents.push(resource?.appointments));
+          const reso = [];
+          resp.forEach((resource) => {
+            reso.push({
+              ...resource,
+              count: resource?.appointments?.length,
+              fName: resource?.trainerFirstName?.toLowerCase(),
+              lName: resource?.trainerLastName?.toLowerCase()
+            });
+            tempEvents.push(resource?.appointments);
+          });
+          setFilteredResources(reso);
           if (tempEvents?.length > 0) {
             tempEvents?.flat().forEach((event) => {
               event.resourceId = event?.practitionerId;
@@ -394,6 +428,8 @@ const CalenderView = () => {
               event.end = new Date(event?.timeSlot?.endTime);
             });
           }
+        } else {
+          setFilteredResources(resp);
         }
         setOpenFilter(false);
         setFilteredData(flatten(tempEvents));
@@ -430,9 +466,6 @@ const CalenderView = () => {
     }
     return dataSorted;
   };
-
-  getSortedData();
-
   return !isLoading ? (
     <>
       <FilterDialogTabs
@@ -570,6 +603,23 @@ const CalenderView = () => {
         </Box>
       </Box>
       <Box sx={CalendarStyles().calendarContainer}>
+        {scrollToLeft > 0 && (
+          <Button
+            className="left"
+            onClick={handleScrollLeft}
+            disableRipple
+            disableElevation
+            sx={CalendarStyles().leftScrollButton}
+          >
+            <img src={leftScroll} />
+          </Button>
+        )}
+        {scrollToRight && (
+          <Button onClick={handleScrollRight} disableRipple disableElevation sx={CalendarStyles().rightScrollButton}>
+            <img src={rightScroll} />
+          </Button>
+        )}
+
         <DragAndDropCalendar
           defaultDate={defaultDate}
           defaultView={Views.DAY}
@@ -596,6 +646,7 @@ const CalenderView = () => {
           step={30}
           eventPropGetter={eventStyleGetter}
         />
+
         <Popover
           PaperProps={{
             style: {
@@ -628,6 +679,7 @@ const CalenderView = () => {
             selectedEvent={selectedEvent}
             onClose={handleClose}
             isAppointmentUpdated={isAppointmentUpdated}
+            isAppointmentCheckedIn={isAppointmentCheckedIn}
           />
         </Popover>
         {/* For Showing ADD Event and Other */}

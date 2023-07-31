@@ -9,15 +9,20 @@ import SelectPractitioner from "@pages/appointment/components/selectPractitioner
 import SelectServices from "@pages/appointment/components/selectServices";
 import Stepper from "@pages/appointment/stepper";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
-import get from "lodash.get";
 import { useForm } from "react-hook-form";
 import { locales } from "@translations";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
-import { first as _first, isEmpty } from "lodash";
-
+import { first as _first, get, isEmpty } from "lodash";
+import {
+  getAddonNames,
+  getCustomerName,
+  getLocationName,
+  getPractionerNames,
+  getServicesNames
+} from "@utils/appointmentTabs";
 const QuickBookAppointment = ({
   isOpen,
   onClose,
@@ -113,6 +118,7 @@ const QuickBookAppointment = ({
     setAnyPractitioner([]);
     setSelectedSlots([]);
     setServiceAddOns([]);
+    setSelectedDate(new Date());
   };
   const handleStepOneBackButton = () => {
     setIsShowAddAppointmentLine(false);
@@ -165,6 +171,7 @@ const QuickBookAppointment = ({
       const updateArr = anyPractitioner.filter((item) => item !== service.id);
       setAnyPractitioner(updateArr);
       setServiceSelection(allServices);
+      setSelectedDate(new Date());
     }
   };
   const handleCloseDialog = () => {
@@ -190,14 +197,20 @@ const QuickBookAppointment = ({
     }
   }, [practitionerDetails]);
 
-  const remainingServiceCount = "+" + (serviceSelectionGrouped?.length - 1);
+  const allServicesData = getAllValidServices(allTabsPayload, serviceAddOns, []);
+
+  const selectedPractitionerInTimeSlot =
+    allServicesData?.length > 0 &&
+    allServicesData?.map((item) => get(item, "selectedPractitioner.name", "").split(" ")[0]);
+
+  const selectedPractitionerInTab = practitionerDetails?.length
+    ? getPractionerNames(practitionerDetails)
+    : locales[language].STEPPER_REQUIRED_TEXT;
   const stepDefinations = [
     {
       stepCount: 0,
       caption: locales[language].SEARCH_CUSTOMER_HEADER,
-      subCaption: get(selectedCustomer, "firstName")
-        ? get(selectedCustomer, "firstName") + " " + get(selectedCustomer, "lastName")
-        : hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: getCustomerName(selectedCustomer) || hookFormName || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <NewAppointment
           isDisableFormValues={true}
@@ -227,11 +240,7 @@ const QuickBookAppointment = ({
     {
       stepCount: 1,
       caption: locales[language].SELECT_LOCATION,
-      subCaption: get(selectedStates, "location")
-        ? get(selectedStates, "location.name")
-          ? get(selectedStates, "location.name")
-          : get(selectedStates, "location.locationName")
-        : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: getLocationName(selectedStates) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectLocation
           selectedCustomer={selectedCustomer}
@@ -251,12 +260,7 @@ const QuickBookAppointment = ({
     {
       stepCount: 2,
       caption: locales[language].SELECT_SERVICES,
-      subCaption:
-        serviceSelectionGrouped?.length > 0
-          ? `${_first(serviceSelectionGrouped)?.serviceGroupName} ${
-              (serviceSelectionGrouped?.length > 1 && remainingServiceCount) || ""
-            }`
-          : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: getServicesNames(serviceSelectionGrouped) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectServices
           locationId={selectedStates?.location?.id}
@@ -279,10 +283,7 @@ const QuickBookAppointment = ({
     {
       stepCount: 3,
       caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
-      subCaption:
-        (serviceAddOns.length &&
-          _first(serviceAddOns)?.name + " " + (serviceAddOns.length > 1 ? `+${serviceAddOns.length - 1}` : "")) ||
-        locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: getAddonNames(serviceAddOns) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
           selectedServicesList={getAllValidServices(allTabsPayload, serviceAddOns, [], true)}
@@ -295,29 +296,7 @@ const QuickBookAppointment = ({
     {
       stepCount: 4,
       caption: locales[language].SELECT_PRACTITIONER,
-      subCaption: practitionerDetails?.length
-        ? practitionerDetails?.map((item) => {
-            const namesArray = item?.services
-              .map((it) => {
-                if (it.practitioner && it.practitioner.name) {
-                  return it.practitioner.name.split(" ")[0];
-                }
-              })
-              .filter((name) => name !== null && typeof name !== "undefined");
-            if (namesArray.length === 0) {
-              return "";
-            }
-
-            const response = namesArray?.slice(0, 2).join(", ");
-            const additionalCount = Math.max(namesArray.length - 2, 0);
-
-            if (additionalCount > 0) {
-              return `${response}, + ${additionalCount}`;
-            } else {
-              return response;
-            }
-          })
-        : locales[language].STEPPER_REQUIRED_TEXT,
+      subCaption: currentStep === 4 ? selectedPractitionerInTab : selectedPractitionerInTimeSlot,
       renderComponent: (
         <SelectPractitioner
           selectedGroupId={selectedGroupId}
