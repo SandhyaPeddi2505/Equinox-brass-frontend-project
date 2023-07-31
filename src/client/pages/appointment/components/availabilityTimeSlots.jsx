@@ -362,7 +362,6 @@ function AvailabilityTimeSlots({
                       })
                     : getNoSlotsMessage()}
                   <Grid lg={12} md={12}>
-                    {console.log(renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots))}
                     {renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots) &&
                       renderRecurringCriteria()}
                   </Grid>
