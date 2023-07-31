@@ -22,7 +22,7 @@ import {
   getLocationName,
   getPractionerNames,
   getServicesNames
-} from "../../../utils/appointmentTabs";
+} from "@utils/appointmentTabs";
 const QuickBookAppointment = ({
   isOpen,
   onClose,
