@@ -66,7 +66,6 @@ function PractitionerGroupTabs({
     }
   };
   const updatePractitionerId = (serviceId, any, pId, defaultData) => {
-    console.log({ any, pId });
     const updatedServiceSelectionGrouped = serviceSelectionGrouped.map((group) => {
       if (group.services?.length) {
         const updatedServices = group.services.map((service) => {

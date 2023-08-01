@@ -90,12 +90,11 @@ const SelectDateTime = ({
       servicesWithPractitioners.forEach((serviceGrp) => {
         if (serviceGrp?.serviceGroupId === selectedCriteria.groupId) {
           serviceGrp.services.forEach((service) => {
-            console.log(service.selectedAnyIds);
             if (service?.id === selectedCriteria.serviceId) {
               if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
               } else if (service.selectedAnyIds?.length) {
-                apiPayload.anyGenderSpecific = true;
+                apiPayload.anyGenderSpecific = service.practitioner.trainerPref;
                 service.selectedAnyIds.forEach((item) => {
                   apiPayload.selectedIds.push(item.id);
                 });

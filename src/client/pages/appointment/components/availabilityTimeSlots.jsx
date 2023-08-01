@@ -9,8 +9,7 @@ import {
   isSlotSelected,
   isUniquePractitionerTimeSlot,
   removeItemFromArray,
-  getServiceBasedOnId,
-  getFilterPractitinores
+  getServiceBasedOnId
 } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -22,6 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
 import { breakTimingsIntoSlots, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
+import { customFilterForPractitioners } from "@utils/filterPractitioners";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -38,7 +38,8 @@ function AvailabilityTimeSlots({
   const [uniqueSlotsData, setUniqueSlotsData] = useState({
     selectedIdTimeSlots: {},
     unSelectedIdTimeSlots: {},
-    any: false
+    any: false,
+    anyGenderSpecific: false
   });
   const dispatch = useDispatch();
   const [isRecurring, setIsRecurring] = useState(false);
@@ -186,7 +187,7 @@ function AvailabilityTimeSlots({
       if (element?.values?.length) {
         element.values.forEach((item) => {
           item.avalabilities.forEach((availabilityData) => {
-            availabilityData.timeSlots.forEach((eachSlot) => {
+            sortTimeSlots(availabilityData.timeSlots).forEach((eachSlot) => {
               const selectedDay = getDayNameFromDate(selectedDate).toUpperCase();
               const startDate = new Date(availabilityData.activeFromDate);
               const endDate = new Date(availabilityData.activeEndDate);
@@ -224,7 +225,7 @@ function AvailabilityTimeSlots({
                       serviceId: selectedServiceId
                     };
                     /*pushing into the stack only if it is selectedslot for that service or
-                     slot which is not matching with selected slot with same practitioner*/
+                     slot which is not overlapping with selected slot with same practitioner*/
                     if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
                       element.newSlotsList.push(slot);
                     }
@@ -349,24 +350,26 @@ function AvailabilityTimeSlots({
   console.log(uniqueSlotsData);
   return (
     <>
-      {!isEmpty(getFilterPractitinores(uniqueSlotsData?.selectedIdTimeSlots)) ? (
+      {!isEmpty(uniqueSlotsData?.selectedIdTimeSlots) ? (
         <>
-          {Object.keys(uniqueSlotsData.selectedIdTimeSlots).map((item) => {
+          {customFilterForPractitioners(
+            uniqueSlotsData.selectedIdTimeSlots,
+            uniqueSlotsData.any || uniqueSlotsData.anyGenderSpecific
+          ).map((item) => {
             return (
               <>
                 <Typography sx={AppointmentStyles().dateTimeText}>
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR} {locales[language].YOUR}{" "}
-                  {locales[language].SELECTED_PRACTITIONERS} - {item}{" "}
+                  {locales[language].SELECTED_PRACTITIONERS} - {item?.name}{" "}
                 </Typography>
                 <Grid container spacing={2} mb={2}>
-                  {uniqueSlotsData.selectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot, index) => {
+                  {item.timeSlots?.length
+                    ? item.timeSlots.map((timeSlot, index) => {
                         return renderTimeSlotButtons(timeSlot, index);
                       })
                     : getNoSlotsMessage()}
                   <Grid lg={12} md={12}>
-                    {renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots) &&
-                      renderRecurringCriteria()}
+                    {renderRecurringComponent(item.timeSlots, selectedSlots) && renderRecurringCriteria()}
                   </Grid>
                 </Grid>
               </>
@@ -384,23 +387,25 @@ function AvailabilityTimeSlots({
       {/* practitioner recommendations */}
       {!isEmpty(uniqueSlotsData?.unSelectedIdTimeSlots) ? (
         <>
-          {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots).map((item) => {
+          {customFilterForPractitioners(
+            uniqueSlotsData.unSelectedIdTimeSlots,
+            uniqueSlotsData.any || uniqueSlotsData.anyGenderSpecific
+          ).map((item) => {
             return (
               <>
                 <Typography sx={AppointmentStyles().dateTimeText}>
                   {locales[language].AVAILABLE_TIME_SLOTS_FOR}{" "}
                   {uniqueSlotsData.any ? `${locales[language].YOUR} ${locales[language].SELECTED_PRACTITIONERS} ` : ""}{" "}
-                  - {item}{" "}
+                  - {item.name}{" "}
                 </Typography>
                 <Grid container spacing={2} mb={2}>
-                  {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot, index) => {
+                  {item.timeSlots?.length
+                    ? item.timeSlots.map((timeSlot, index) => {
                         return renderTimeSlotButtons(timeSlot, index);
                       })
                     : ""}
                   <Grid lg={12} md={12}>
-                    {renderRecurringComponent(uniqueSlotsData.unSelectedIdTimeSlots[item], selectedSlots) &&
-                      renderRecurringCriteria()}
+                    {renderRecurringComponent(item.timeSlots, selectedSlots) && renderRecurringCriteria()}
                   </Grid>
                 </Grid>
               </>

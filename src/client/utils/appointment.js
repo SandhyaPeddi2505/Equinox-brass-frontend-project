@@ -6,10 +6,6 @@ export const getGroupIconURL = (groupIconName = "na") => {
   const icn = _find(Icons, { name: groupIconName.toLowerCase() });
   return icn ? icn.url : "";
 };
-export const getFilterPractitinores = (filterPractitinores) => {
-  console.log('filterPractitinores',filterPractitinores);
-  return filterPractitinores;
-};
 // BFS algorithm to find node by his ID
 export const bfsSearch = (graph, targetId) => {
   const queue = [...graph];
