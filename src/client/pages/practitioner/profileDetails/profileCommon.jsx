@@ -29,7 +29,7 @@ const nameAndImageComponent = (technicianDetails, setProfileImage, profileImage,
 
         <Box sx={{ display: "flex" }}>
           <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-          <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
+          <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeExternalId}`}</Typography>
         </Box>
       </Box>
     </ListItem>
