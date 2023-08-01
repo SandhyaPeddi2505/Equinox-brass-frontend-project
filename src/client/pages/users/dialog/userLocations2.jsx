@@ -455,6 +455,7 @@ const userLocations2 = (props) => {
     return locs;
   };
   const locationsListData = getLocationsObj();
+
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -517,7 +518,7 @@ const userLocations2 = (props) => {
                       handleLocationChange(event, newValue);
                     }}
                     renderOption={(props, option) => (
-                      <li sx={UserStyles().selectionLocationItem} {...props}>
+                      <li style={UserStyles().selectionLocationItem} {...props}>
                         {option.label}
                       </li>
                     )}

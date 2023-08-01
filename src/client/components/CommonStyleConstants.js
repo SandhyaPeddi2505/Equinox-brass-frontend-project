@@ -166,7 +166,9 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
-  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh" } };
+  const dropdownBackground = {
+    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", maxWidth: "183px", overflow: "auto" }
+  };
   const selectDropDownBG = {
     PaperProps: {
       style: {
@@ -178,8 +180,8 @@ const CommonStyleConstants = () => {
   };
 
   const headerMenuItem = {
-    fontWeight: "600",
-    fontSize: "12px",
+    fontWeight: "500",
+    fontSize: "13px",
     color: (theme) => theme.palette.header.groupText,
     borderBottom: "0.6px solid #EDEDED",
     paddingLeft: "0px",
@@ -188,12 +190,14 @@ const CommonStyleConstants = () => {
     paddingBottom: "14px",
     marginRight: "12px",
     "&:hover": {
-      backgroundColor: "transparent"
+      backgroundColor: "transparent",
+      fontWeight: "600",
+      fontSize: "14px"
     }
   };
   const selectListItem = {
-    fontWeight: "600",
-    fontSize: "12px",
+    fontWeight: "500",
+    fontSize: "13px",
     color: (theme) => theme.palette.header.groupText,
     borderBottom: "0.6px solid #EDEDED",
     paddingLeft: "0px",
@@ -201,7 +205,12 @@ const CommonStyleConstants = () => {
     paddingTop: "14px",
     paddingBottom: "14px",
     marginRight: "12px",
-    backgroundColor: "transparent"
+    backgroundColor: "transparent !important",
+    "&:hover": {
+      backgroundColor: "transparent !important",
+      fontWeight: "600",
+      fontSize: "14px"
+    }
   };
   const selectListItemAppointment = {
     fontWeight: "600",
