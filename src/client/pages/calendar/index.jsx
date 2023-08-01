@@ -512,18 +512,18 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "center",
-            horizontal: "right"
+            vertical: "bottom",
+            horizontal: "left"
           }}
           transformOrigin={{
-            vertical: "center",
+            vertical: "top",
             horizontal: "left"
           }}
           sx={{
             width: "100%",
             height: "100%",
-            backgroundColor: "rgba(0,0,0,0.3)",
-            transform: "translate(20px, 0)",
+            backgroundColor: "rgba(0,0,0,0.2)",
+            transform: "translate(0px, 0)",
             "&.MuiPaper-root": {
               backgroundColor: "#fafafa"
             }
@@ -670,9 +670,8 @@ const CalenderView = () => {
           sx={{
             width: "100%",
             height: "100%",
-            transform: "translate(20px, 0)",
-            backgroundColor: "rgba(0,0,0,0.3)",
-            ".MuiPaper-root": { backgroundColor: "#fafafa" }
+            transform: "translate(0px, 0)",
+            backgroundColor: "rgba(0,0,0,0.3)"
           }}
         >
           <AppointmentPopover

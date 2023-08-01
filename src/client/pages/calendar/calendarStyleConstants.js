@@ -256,7 +256,7 @@ const CalendarStyles = () => {
     right: "5px",
     bottom: "0px"
   };
-  const popOverMainContainer = { width: "100%", height: "100%" };
+  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(0px, 0)" };
   const serviceTitles = {
     fontWeight: "400",
     color: (theme) => theme.palette.secondary.grey,
@@ -367,7 +367,8 @@ const CalendarStyles = () => {
     color: "#39383B",
     display: "flex",
     width: "216px",
-    lineHeight: "20px"
+    lineHeight: "20px",
+    minWidth: "250px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
@@ -537,8 +538,11 @@ const CalendarStyles = () => {
   const rightScrollButton = {
     "&:hover": { backgroundColor: "transparent" },
     position: "absolute",
-    right: "-50px",
-    top: "14px"
+    right: "0px",
+    top: "14px",
+    minWidth: "12px",
+    paddingLeft: "0",
+    paddingRight: "0"
   };
   const serviceList = {
     justifyContent: "space-around",
