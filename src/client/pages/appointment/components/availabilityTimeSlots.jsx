@@ -9,7 +9,8 @@ import {
   isSlotSelected,
   isUniquePractitionerTimeSlot,
   removeItemFromArray,
-  getServiceBasedOnId
+  getServiceBasedOnId,
+  getFilterPractitinores
 } from "@utils/appointment";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
@@ -348,7 +349,7 @@ function AvailabilityTimeSlots({
   console.log(uniqueSlotsData);
   return (
     <>
-      {!isEmpty(uniqueSlotsData?.selectedIdTimeSlots) ? (
+      {!isEmpty(getFilterPractitinores(uniqueSlotsData?.selectedIdTimeSlots)) ? (
         <>
           {Object.keys(uniqueSlotsData.selectedIdTimeSlots).map((item) => {
             return (
