@@ -374,3 +374,16 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
   }
   return serviceData;
 };
+export const getAllParentServiceNames = (services, id, list = []) => {
+  const parentServiceIdList = getAllFathers(id, services, []);
+  if (services?.length) {
+    services.forEach((item) => {
+      if (parentServiceIdList.includes(item.id)) {
+        list.push(item.name);
+
+        return getServices(item.services, parentServiceIdList, list);
+      }
+    });
+  }
+  return list;
+};
