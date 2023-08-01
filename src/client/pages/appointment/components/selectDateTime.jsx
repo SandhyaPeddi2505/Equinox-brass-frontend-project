@@ -94,6 +94,7 @@ const SelectDateTime = ({
               if (service.practitioner?.id > 0) {
                 apiPayload.selectedIds.push(service.practitioner.id);
               } else if (service.selectedAnyIds?.length) {
+                apiPayload.anyGenderSpecific = true;
                 service.selectedAnyIds.forEach((item) => {
                   apiPayload.selectedIds.push(item.id);
                 });
@@ -113,12 +114,16 @@ const SelectDateTime = ({
   }, [locationId, selectedCriteria]);
 
   const fetchAvailabilities = (payload) => {
+    const apiPayload = JSON.parse(JSON.stringify(payload));
     setIsLoading(true);
-    dispatch(getPractitionersAvailabilities(payload))
+    if (apiPayload.anyGenderSpecific) {
+      delete apiPayload.anyGenderSpecific;
+    }
+    dispatch(getPractitionersAvailabilities(apiPayload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        setAvailabilities(resp);
+        setAvailabilities({ ...resp, anyGenderSpecific: payload.anyGenderSpecific });
       })
       .catch((err) => {
         setIsLoading(false);

@@ -239,6 +239,7 @@ function AvailabilityTimeSlots({
       setUniqueSlotsData((prev) => ({
         ...prev,
         any: availabilities.any,
+        anyGenderSpecific: availabilities.anyGenderSpecific,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
             ? sortTimeSlots(getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
@@ -344,6 +345,7 @@ function AvailabilityTimeSlots({
       </Typography>
     );
   };
+  console.log(uniqueSlotsData);
   return (
     <>
       {!isEmpty(uniqueSlotsData?.selectedIdTimeSlots) ? (
