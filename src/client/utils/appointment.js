@@ -12,7 +12,7 @@ export const bfsSearch = (graph, targetId) => {
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceId === targetId) {
+    if (currNode.serviceId === targetId || currNode.id === targetId) {
       return currNode;
     }
     if (currNode.services) {
@@ -30,7 +30,6 @@ export const getAllFathers = (id, data, list = []) => {
 
     return getAllFathers(node.parentServiceId, data, list);
   }
-
   return list;
 };
 // Get IDs of specific node
@@ -59,8 +58,8 @@ export const getInitials = (fullName) => {
   const names = fullName.split(" ");
   let initials = "";
 
-  for (let i = 0; i < names.length; i++) {
-    const name = names[i];
+  for (const element of names) {
+    const name = element;
     if (name.length > 0) {
       initials += name[0].toUpperCase();
     }
@@ -73,7 +72,13 @@ export const renderSlot = (slot) => {
   if (slot) {
     const hour = Number(slot.substring(0, 2));
     const minutes = Number(slot.substring(3, 5));
-    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
+    if (hour === 12) {
+      return `${slot} PM`;
+    } else if (hour >= 12) {
+      return `${hour - 12}:${minutes.toString().padStart(2, "0")} PM`;
+    } else {
+      return `${slot} AM`;
+    }
   }
 };
 export const convertTime12to24 = (time12h) => {
@@ -374,14 +379,13 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
   }
   return serviceData;
 };
-export const getAllParentServiceNames = (services, id, list = []) => {
-  const parentServiceIdList = getAllFathers(id, services, []);
+export const getAllParentServiceNames = (services, id, parentServiceIdList, list = []) => {
   if (services?.length) {
     services.forEach((item) => {
       if (parentServiceIdList.includes(item.id)) {
         list.push(item.name);
 
-        return getServices(item.services, parentServiceIdList, list);
+        return getAllParentServiceNames(item.services, id, parentServiceIdList, list);
       }
     });
   }

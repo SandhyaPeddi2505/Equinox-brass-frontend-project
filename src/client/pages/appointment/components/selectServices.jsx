@@ -100,7 +100,12 @@ const SelectServices = ({
       if (service.services) {
         delete service.services;
       }
-      const parentServicesName = getAllParentServiceNames(selectedServiceGroupData.services, service.id);
+      const parentServiceIdList = getAllFathers(service.id, selectedServiceGroupData.services, []);
+      const parentServicesName = getAllParentServiceNames(
+        selectedServiceGroupData.services,
+        service.id,
+        parentServiceIdList
+      );
       const modifiedService = {
         ...service,
         parentServicesName: parentServicesName?.length ? _uniq(parentServicesName).join(" + ") : ""
