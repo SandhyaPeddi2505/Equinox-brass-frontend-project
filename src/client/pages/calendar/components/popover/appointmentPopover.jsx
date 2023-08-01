@@ -237,7 +237,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                 <CloseIcon
                   sx={CalendarStyles().closeIcon}
                   onClick={() => {
-                    onClose(isCheckInUpdated);
+                    onClose();
                   }}
                 />
               </IconButton>

@@ -210,14 +210,17 @@ const BookingSummaryDialog = ({
 
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
-      let updatedResponse = [];
+      const updatedResponse = [];
       if (resp?.length) {
         resp.forEach((item) => {
           const getTrimmedText = (name) => name?.toLowerCase()?.trim();
-          const addOns =
-            services?.length &&
-            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
-          updatedResponse.push({ ...item, addOns });
+          const appointmentService =
+            services?.length && services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName));
+          if (appointmentService) {
+            updatedResponse.push({ ...item, ...appointmentService });
+          } else {
+            updatedResponse.push({ ...item });
+          }
         });
       }
       setSuccessData(updatedResponse);
