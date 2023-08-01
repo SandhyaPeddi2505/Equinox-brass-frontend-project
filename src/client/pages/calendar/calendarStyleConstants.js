@@ -10,6 +10,40 @@ const CalendarStyles = () => {
     fontWeight: "600",
     fontSize: "15px"
   };
+  const popOverMainBox = {
+    position: "relative",
+    mt: "10px",
+    boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+    borderRadius: "10px",
+    padding: "9px 15px 15px 27px",
+    backgroundColor: "#FAFAFA",
+    "&::before": {
+      backgroundColor: "white",
+      content: '""',
+      display: "block",
+      position: "absolute",
+      width: 12,
+      height: 12,
+      top: "50%",
+      transform: "translate(-50%, -50%) rotate(45deg)",
+      left: "calc(1% - 6px)"
+    }
+  };
+  const datePickerPopoverBox = {
+    width: "100%",
+    height: "100%",
+    backgroundColor: "rgba(0,0,0,0.2)",
+    transform: "translate(0px, 0)",
+    "&.MuiPaper-root": {
+      backgroundColor: "#fafafa"
+    }
+  };
+  const appointmentPopoverBox = {
+    width: "100%",
+    height: "100%",
+    transform: "translate(0px, 0)",
+    backgroundColor: "rgba(0,0,0,0.3)"
+  };
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -1254,6 +1288,9 @@ const CalendarStyles = () => {
     notesBorder,
     filterListBg,
     popOverCheckInText,
+    popOverMainBox,
+    datePickerPopoverBox,
+    appointmentPopoverBox,
     closeIcon,
     loginIcon,
     divider,

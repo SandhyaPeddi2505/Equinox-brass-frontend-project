@@ -519,15 +519,7 @@ const CalenderView = () => {
             vertical: "top",
             horizontal: "left"
           }}
-          sx={{
-            width: "100%",
-            height: "100%",
-            backgroundColor: "rgba(0,0,0,0.2)",
-            transform: "translate(0px, 0)",
-            "&.MuiPaper-root": {
-              backgroundColor: "#fafafa"
-            }
-          }}
+          sx={CalendarStyles().datePickerPopoverBox}
         >
           <DateCalendar
             value={dayjs(defaultDate)}
@@ -667,12 +659,7 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "left"
           }}
-          sx={{
-            width: "100%",
-            height: "100%",
-            transform: "translate(0px, 0)",
-            backgroundColor: "rgba(0,0,0,0.3)"
-          }}
+          sx={CalendarStyles().appointmentPopoverBox}
         >
           <AppointmentPopover
             selectedEvent={selectedEvent}
