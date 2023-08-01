@@ -28,10 +28,10 @@ const CommonStyleConstants = () => {
     paddingBottom: "2px",
     paddingTop: "2px",
     position: "fixed",
-    right: { xxxl: "529px", xxl: "243px", xl: "550px", lg: "12px", md: "12px", sm: "113px" },
-    bottom: { xxxl: "275px", xxl: "209px", xl: "550px", lg: "36px", md: "36px", sm: "113px" },
+    right: { xxxl: "729px", xxl: "243px", xl: "550px", lg: "12px", md: "12px", sm: "113px" },
+    bottom: { xxxl: "298px", xxl: "209px", xl: "550px", lg: "36px", md: "36px", sm: "113px" },
     backgroundColor: "#fafafa",
-    width: { xxxl: "", xxl: "42%", xl: "50%", lg: "68%", md: "68%", sm: "113px" }
+    width: { xxxl: "50%", xxl: "42%", xl: "50%", lg: "68%", md: "68%", sm: "113px" }
   };
   const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
   const confirmNoButton = {
