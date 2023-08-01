@@ -12,6 +12,18 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
   const { location, services, customerDetails } = bookingSummaryData;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
+
+  // sorting timeSlots in asc order
+  const sortedServices = [...services];
+
+  sortedServices.sort((a, b) => {
+    const startTimeA = a.timeSlots.start;
+    const startTimeB = b.timeSlots.start;
+    if (startTimeA < startTimeB) return -1;
+    if (startTimeA > startTimeB) return 1;
+    return 0;
+  });
+
   return (
     <>
       <Grid item lg={3} md={3} spacing={4}>
@@ -72,12 +84,13 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             <Typography sx={AppointmentStyles().summaryDataLabel}>
               {getDateTime(bookingSummaryData?.appointmentDate, false)}
             </Typography>
-            {services.length
-              ? services.map((item) => {
+            {sortedServices.length
+              ? sortedServices.map((item) => {
                   if (item) {
                     return (
                       <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
                         {renderSlot(item?.timeSlots?.start)} - {renderSlot(item?.timeSlots?.end)}
+                        {sortedServices.length > 1 ? "-" + item?.name : " "}
                       </Typography>
                     );
                   }
@@ -92,22 +105,11 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
             </Typography>
           </Box>
           <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].PRACTITIONER}</Typography>
-            {services?.length
-              ? services.map((item) => {
-                  if (item) {
-                    return (
-                      <Typography key={item.id} sx={AppointmentStyles().summaryDataLabel}>
-                        {get(item, "selectedPractitioner.name", "").split(" ")[0]}
-                      </Typography>
-                    );
-                  }
-                  return null;
-                })
-              : ""}
-          </Box>
-          <Box sx={{ marginBottom: "28px" }}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].SERVICES}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>
+              {services?.length > 1
+                ? locales[language].PRACTITIONERS_AND_SERVICES
+                : locales[language].PRACTITIONER_AND_SERVICE}{" "}
+            </Typography>
             {services?.length
               ? services.map((item) => {
                   if (item) {
@@ -133,7 +135,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                   return (
                     <Box sx={{ display: "flex", gap: "6px" }} key={item.id}>
                       <Typography sx={AppointmentStyles().summaryDataLabel}>
-                        {item?.addOns[0].name} {item?.addOns?.length > 1 ? remainingCount : ""}
+                        {get(item, "addOns[0].name", "")} {item?.addOns?.length > 1 ? remainingCount : ""}
                       </Typography>
                     </Box>
                   );

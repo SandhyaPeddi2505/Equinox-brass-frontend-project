@@ -462,6 +462,8 @@
   "QUICK_BOOK": "Réservation rapide",
   "CREATION_DATE": "Date de création",
   "APPOINTMENT_DATE_AND_TIME": "Date et heure du rendez-vous",
-  "ADDNOTES":"Ajouter des remarques",
-  "WELCOME_BACK": "Content de te revoir"
+  "WELCOME_BACK": "Content de te revoir",
+  "PRACTITIONERS_AND_SERVICES":"Praticiens et Services",
+  "PRACTITIONER_AND_SERVICE":"Praticien et service",
+  "ADDNOTES":"Ajouter des remarques"
 }
