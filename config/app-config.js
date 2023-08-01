@@ -416,7 +416,7 @@ module.exports = {
     NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "NA",
+    NA: "Non-Binary",
     ANY: "any",
     REQUEST: "request"
   },
@@ -448,7 +448,7 @@ module.exports = {
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
-    { name: "NA", id: "-3" }
+    { name: "Non-Binary", id: "-3" }
   ],
   API_RESPONSE_TYPE: {
     USER_DETAILS_REJECTED: "userDetails/rejected",
