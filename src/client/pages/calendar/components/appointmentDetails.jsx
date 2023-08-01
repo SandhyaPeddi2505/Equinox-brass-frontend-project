@@ -2,10 +2,9 @@ import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE, PERMISSIONS } from "@config/app-config";
-import { Box, Button, Chip, Divider, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Button, Chip, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import Backdrop from "@components/loader";
 import CalendarStyles from "../calendarStyleConstants";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
@@ -26,9 +25,10 @@ import { showSnackBar } from "@redux/slices/global";
 import UpdateAppointmentDialog from "@pages/appointment/dialog/updateAppointmentDialog";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import { emitter } from "@utils/emitter";
-import stepperStyle from "@components/CommonStyleConstants";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
+import { styleData } from "@pages/practitioner/practitionerStyles";
+import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -184,12 +184,10 @@ const AppointmentDetails = () => {
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
-        <Typography>
-          <ArrowBackIosNewIcon sx={CalendarStyles().smallFont} />
-        </Typography>
-        <Typography onClick={handleBackButton} sx={CalendarStyles().smallFont}>
+        <Button onClick={handleBackButton} disableRipple sx={styleData.backButton}>
+          <img src={leftBackArrow} style={{ marginRight: "8px" }} />
           {locales[language].BACK}
-        </Typography>
+        </Button>
       </Box>
       <br />
       <br />
@@ -252,7 +250,7 @@ const AppointmentDetails = () => {
                   <ProfileDetails profileDetails={customerData?.profileDetails} />
                 </TabPanel>
                 <TabPanel value="3">
-                  <Notes notes={customerData?.clientNotes} />
+                  <Notes notes={customerData?.appointmentNotes} />
                 </TabPanel>
               </TabContext>
             </Box>

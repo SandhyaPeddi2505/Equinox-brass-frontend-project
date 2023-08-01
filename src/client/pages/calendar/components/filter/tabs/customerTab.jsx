@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box, Typography } from "@mui/material";
+import { Grid, Box, Typography, Button } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import { useSelector, useDispatch } from "react-redux";
 import AutoCompleteSearch from "../../../../appointment/components/autoCompleteSearch";
@@ -8,7 +8,8 @@ import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 
 const CustomerTab = (props) => {
-  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer } = props;
+  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer, customerId } = props;
+  console.log(customerId);
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -65,7 +66,9 @@ const CustomerTab = (props) => {
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
               <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
-              <Typography variant="caption">{locales[language].SEARCH_CUSTOMERS_CAPTION}</Typography>
+              <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                {locales[language].SEARCH_CUSTOMERS_CAPTION}
+              </Typography>
             </Box>
             <Box>
               <AutoCompleteSearch
@@ -74,7 +77,7 @@ const CustomerTab = (props) => {
                 onChange={(event, value) => {
                   if (event.target.value) {
                     setSelectedCustomer(value);
-                    setCustomerId(value.clientId);
+                    setCustomerId(value);
                   }
                 }}
                 resetField={() => {

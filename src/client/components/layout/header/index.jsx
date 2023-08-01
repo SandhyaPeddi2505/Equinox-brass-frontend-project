@@ -1,12 +1,11 @@
 // import packages
-import React, { useState, useEffect, useSyncExternalStore, useMemo } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { rootPath } from "@routes/routePaths";
 import {
   AppBar,
   Autocomplete,
   Box,
   Button,
-  CircularProgress,
   IconButton,
   Menu,
   MenuItem,
@@ -19,9 +18,7 @@ import { darkModeAction, languageAction, showSnackBar } from "@redux/slices/glob
 import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 import CommonStyleConstants from "../../CommonStyleConstants";
 import HeaderStyleConstants from "./headerStyleConstant";
-import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import LocationPin from "@assets/images/svg/location-pin.svg";
-import { MenuRounded } from "@mui/icons-material";
 import TranslateIcon from "@mui/icons-material/Translate";
 import dtResponsiveLogo from "@assets/images/dt-responsive-logo.png";
 import { emitter } from "@utils/emitter";
@@ -29,12 +26,15 @@ import { getGroupIconURL } from "@utils/appointment";
 import searchIconBlue from "@assets/images/svg/search-icon-blue.svg";
 import toolbarMenuIcon from "@assets/images/svg/toolbar-menu-icon.svg";
 import { triggerLogout, getCachedUser } from "@config/msal-auth";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useTheme } from "@mui/material/styles";
 import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
-import { isEmpty } from "lodash";
-
+import { getUserData } from "@redux/slices/navigationMenuSlice";
+import { isEmpty, first as _first } from "lodash";
+import { locales } from "@translations";
 const Header = ({ user, handleDrawerToggle, IsHidden }) => {
+  const globalReducer = useSelector((state) => state.globalReducer);
+  const { language } = globalReducer;
   const theme = useTheme();
   const dispatch = useDispatch();
   const { name } = user;
@@ -45,41 +45,70 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
   const [globalLocation, setGlobalLocation] = useState();
   const [userLocationRoles, setUserLocationRoles] = useState([]);
   const [username, setUsername] = useState("");
+  const [headerDisplayName, setHeaderDisplayName] = useState("");
   let selectedSpaLocaion;
   const getUserName = async () => {
-    const username = await getCachedUser()?.username?.toLowerCase()
+    const username = await getCachedUser()?.username?.toLowerCase();
     setUsername(username);
     return username;
   };
   useEffect(() => {
-    getUserName().then((res) => {
-      dispatch(getUserRoles(res))
-        .unwrap()
-        .then((resp) => {
-          setUserLocationRoles(resp?.locationRoles);
-          localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
-          setSPALocation(resp?.locationRoles);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    });
-
+    if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+      selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+    } else {
+      getUserName().then((res) => {
+        dispatch(getUserRoles(res))
+          .unwrap()
+          .then((resp) => {
+            setUserLocationRoles(resp?.locationRoles);
+            localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+            setSPALocation(resp?.locationRoles);
+          })
+          .catch((err) => {
+            dispatch(
+              showSnackBar({
+                open: true,
+                message: err.message,
+                type: "error"
+              })
+            );
+          });
+      });
+    }
+    dispatch(getUserData())
+      .unwrap()
+      .then((payload) => {
+        setHeaderDisplayName(payload?.displayName || payload?.givenName || "");
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   }, []);
 
   let userLocations = [];
-  const setSPALocation = async (locations) => {
-    selectedSpaLocaion = await locations?.filter((data) => {
-      return data.isDefault;
-    });
-
-    localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+  const setSPALocation = async () => {
+    if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
+      userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles"));
+      selectedSpaLocaion = await userLocations?.filter((data) => {
+        return data.isDefault;
+      });
+    } else {
+      selectedSpaLocaion = await userLocationRoles?.filter((data) => {
+        return data.isDefault;
+      });
+    }
+    if (selectedSpaLocaion?.length > 0) {
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(Object.assign({}, ...selectedSpaLocaion)));
+    } else {
+      selectedSpaLocaion = _first(userLocations);
+      localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(selectedSpaLocaion));
+    }
   };
 
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
@@ -149,6 +178,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
     if (userLocations) {
       const result = userLocations && userLocations?.find((item) => item.locationId === e);
       localStorage.setItem("selectedSpaLocation", encryptJSONArrayToBase64(result));
+      window.location.reload();
     }
   };
 
@@ -189,7 +219,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               color: (theme) => theme.palette.header.contrastText
             }}
           >
-            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            {headerBtnAttr?.pageHeader
+              ? headerBtnAttr?.pageHeader
+              : locales[language].WELCOME_BACK + ", " + headerDisplayName}
             <br></br>
             <Box sx={{ mt: 1 }}>
               <img
@@ -201,19 +233,28 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   verticalAlign: "middle"
                 }}
               />
-              <Typography
-                sx={{
-                  color: (theme) => theme.palette.secondary.main,
-                  fontWeight: "400",
-                  fontSize: { sm: "6px", md: "15px", lg: "15px" }
-                }}
-                component={"span"}
-              >
-                Dallas Market Place
-              </Typography>
-              <IconButton edge="start" sx={{ marginLeft: { sm: "3px", md: "3px", lg: "4px" }, p: 0, color: "#ACACAC" }}>
-                <KeyboardArrowDownOutlinedIcon />
-              </IconButton>
+              {selectedSpaLocaion && (
+                <Select
+                  variant="standard"
+                  disableUnderline
+                  labelId="demo-select-small-label"
+                  id="demo-select-small"
+                  value={selectedSpaLocaion?.locationId}
+                  onChange={(e) => handleLocation(e.target.value)}
+                  size="small"
+                  defaultValue={selectedSpaLocaion?.locationId}
+                  sx={{ m: 1 }}
+                >
+                  {userLocations &&
+                    userLocations?.map((item, key) => {
+                      return (
+                        <MenuItem key={key} value={item.locationId}>
+                          {item.locationName}
+                        </MenuItem>
+                      );
+                    })}
+                </Select>
+              )}
             </Box>
           </Typography>
         </Box>
@@ -227,7 +268,9 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
               color: (theme) => theme.palette.header.contrastText
             }}
           >
-            {headerBtnAttr?.pageHeader ? headerBtnAttr?.pageHeader : "Welcome back, Jimmy Doe"}
+            {headerBtnAttr?.pageHeader
+              ? headerBtnAttr?.pageHeader
+              : locales[language].WELCOME_BACK + ", " + headerDisplayName}
             <br></br>
 
             <Box sx={{ mt: 1 }}>
@@ -246,10 +289,10 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                   disableUnderline
                   labelId="demo-select-small-label"
                   id="demo-select-small"
-                  value={selectedSpaLocaion.locationId}
+                  value={selectedSpaLocaion?.locationId}
                   onChange={(e) => handleLocation(e.target.value)}
                   size="small"
-                  defaultValue={selectedSpaLocaion.locationId || 0}
+                  defaultValue={selectedSpaLocaion?.locationId}
                   sx={{ m: 1 }}
                 >
                   {userLocations &&
@@ -261,7 +304,7 @@ const Header = ({ user, handleDrawerToggle, IsHidden }) => {
                       );
                     })}
                 </Select>
-                )}
+              )}
             </Box>
           </Typography>
         </Box>

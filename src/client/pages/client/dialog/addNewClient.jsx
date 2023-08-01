@@ -9,7 +9,9 @@ import {
   Grid,
   MenuItem,
   TextField,
-  Typography
+  Typography,
+  Autocomplete,
+  ListItem
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, genders } from "@config/app-config";
@@ -134,7 +136,7 @@ const AddNewClient = (props) => {
     setPhone(event.target.value);
   };
   const handleLocationChange = (event) => {
-    setLocation(event.target.value);
+    setLocation(event.target.innerText);
   };
   const onOkayHandler = () => {
     setOpenSuccessDialog(false);
@@ -159,6 +161,7 @@ const AddNewClient = (props) => {
 
   const items = JSON.parse(localStorage.getItem("app_meta"));
   const locations = JSON.parse(localStorage.getItem("app_meta_location"));
+
   const onSubmit = (data) => {
     setaddClicked(true);
     const createdBy = getCachedUser().username;
@@ -210,6 +213,16 @@ const AddNewClient = (props) => {
       setYear(true);
     }
   };
+
+  locations.sort(function (a, b) {
+    if (a.name.toLowerCase() < b.name.toLowerCase()) {
+      return -1;
+    }
+    if (a.name.toLowerCase() > b.name.toLowerCase()) {
+      return 1;
+    }
+    return 0;
+  });
 
   return (
     <>
@@ -282,28 +295,26 @@ const AddNewClient = (props) => {
                       <Controller
                         name="default_location"
                         control={control}
-                        render={({ field: { onChange, value }, fieldState: { errors } }) => (
-                          <TextField
-                            id="outlined-select-currency"
+                        render={({ field }) => (
+                          <Autocomplete
+                            {...field}
+                            id="default location"
+                            clearIcon={""}
+                            options={locations || []}
                             sx={ClientStyles().dropdownInputStyle}
+                            getOptionLabel={(option) => option?.name}
+                            renderInput={(params) => (
+                              <TextField {...params} label={locales[language].DEFAULT_LOCATION} />
+                            )}
                             onChange={(value) => {
                               handleLocationChange(value);
                             }}
-                            select
-                            label={locales[language].DEFAULT_LOCATION}
-                            SelectProps={ClientStyles().selectList}
-                          >
-                            {locations &&
-                              locations?.map((option) => (
-                                <MenuItem
-                                  key={option.key}
-                                  value={option.name}
-                                  sx={CommonStyleConstants().selectListItem}
-                                >
-                                  {option.name}
-                                </MenuItem>
-                              ))}
-                          </TextField>
+                            renderOption={(props, option) => (
+                              <ListItem {...props} key={option?.id}>
+                                {option?.name}
+                              </ListItem>
+                            )}
+                          />
                         )}
                       />
                       <Box sx={ClientStyles().errorMessage}>

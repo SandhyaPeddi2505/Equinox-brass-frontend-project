@@ -10,7 +10,7 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-    ZIP_CODE: /^[A-Za-z0-9]{5,10}$/,
+    ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
       /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
@@ -87,7 +87,8 @@ module.exports = {
     genericDelete: "Deleted Successfully!",
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
-    availabilityUpdated: "Availbility Updated Successfully"
+    availabilityUpdated: "Availbility Updated Successfully",
+    paymentUpdated: "Payment Updated Successfully"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -138,6 +139,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -156,6 +158,7 @@ module.exports = {
   DATE_CONFIG: {
     FORMAT: "MM/DD/yyyy",
     YEAR_FORMAT: "yyyy-MM-DD",
+    DATE_FORMAT_DASH: "MM-DD-YYYY",
     DATE_FORMAT: "MM/DD/YYYY",
     DATE_FORMAR_SLASH: "DD/MM/YYYY",
     YEAR_DATE_FORMAT: "YYYY-MM-DD",
@@ -419,7 +422,9 @@ module.exports = {
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -461,6 +466,11 @@ module.exports = {
     { id: "Female", name: "Female" },
     { id: "NA", name: "Non Binary" }
   ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
   RECURRING_TYPES: {
     MONTH: "Month",
     WEEK: "Week",
@@ -484,6 +494,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

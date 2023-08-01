@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel, Box } from "@mui/material";
 import { locales } from "@translations";
 import {
   getName,
@@ -19,8 +19,8 @@ import moment from "moment";
 import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/appointmentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
-import { get } from "lodash";
-import { breakTimingsIntoSlots } from "@utils/breakTimingsIntoSlots";
+import { get, isEmpty } from "lodash";
+import { breakTimingsIntoSlots, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -81,6 +81,78 @@ function AvailabilityTimeSlots({
 
   const getSelectedPractionerData = () => {
     return getSelectedKeyValue(allTabsPayload, "", selectedCriteria.serviceId);
+  };
+
+  const renderRecurringComponent = (timeSlots, selectedSlots) => {
+    let isSelectedTimeSlot = false;
+    if (timeSlots?.length) {
+      timeSlots.forEach((slot) => {
+        if (isSlotSelected(slot, selectedSlots)) {
+          isSelectedTimeSlot = true;
+          return "";
+        }
+      });
+    }
+    return isSelectedTimeSlot;
+  };
+  const renderRecurringCriteria = () => {
+    return (
+      <>
+        {timeslotClicked && (
+          <FormGroup>
+            <FormControlLabel
+              sx={{
+                paddingLeft: "13px",
+                "&.MuiFormControlLabel-label": {
+                  fontSize: "14px",
+                  fontWeight: "500"
+                }
+              }}
+              control={
+                <Checkbox
+                  label
+                  sx={{
+                    color: "#E4E4E4",
+                    "&.Mui-checked": {
+                      color: "#8C71DF"
+                    }
+                  }}
+                  checked={isRecurring}
+                  onChange={handleCheckboxChange}
+                />
+              }
+              label={locales[language].SET_RECURRING}
+            />
+          </FormGroup>
+        )}
+        {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
+          <RecurringAppointment
+            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+            selectedSlotDate={selectedSlotDate}
+            timesSlot={timesSlot}
+            selectedDate={selectedDate}
+            selectedStates={selectedStates}
+            selecteSerId={selectedCriteria?.serviceId}
+            selectedSlots={selectedSlots}
+            selectedSlotEmpID={selectedSlotEmpID}
+          />
+        ) : (
+          isRecurring &&
+          timeslotClicked && (
+            <RecurringAppointment
+              filteredMultiRecurringPayload={filteredMultiRecurringPayload}
+              selectedSlotDate={selectedSlotDate}
+              timesSlot={timesSlot}
+              selectedDate={selectedDate}
+              selectedStates={selectedStates}
+              selecteSerId={selectedCriteria?.serviceId}
+              selectedSlots={selectedSlots}
+              selectedSlotEmpID={selectedSlotEmpID}
+            />
+          )
+        )}
+      </>
+    );
   };
 
   useEffect(() => {
@@ -169,13 +241,13 @@ function AvailabilityTimeSlots({
         any: availabilities.any,
         selectedIdTimeSlots: _.groupBy(
           allSelectedSlots.length > 1
-            ? getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
+            ? sortTimeSlots(getUniqueObjects(allSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
             : allSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         ),
         unSelectedIdTimeSlots: _.groupBy(
           allUnSelectedSlots.length > 1
-            ? getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA)
+            ? sortTimeSlots(getUniqueObjects(allUnSelectedSlots, APPOINTMENT_CONSTANSTS.SLOT_COMPARISION_DATA))
             : allUnSelectedSlots,
           APPOINTMENT_CONSTANSTS.EMPLOYEE_NAME
         )
@@ -246,10 +318,10 @@ function AvailabilityTimeSlots({
     }
     setSelectedSlots(modifiedSlots);
   }
-  const renderTimeSlotButtons = (timeSlot) => {
+  const renderTimeSlotButtons = (timeSlot, index) => {
     if (timeSlot.startTime && timeSlot.endTime) {
       return (
-        <Grid item lg={4} key={timeSlot.employeeId}>
+        <Grid item lg={4} key={`${timeSlot.employeeId}-${index}`}>
           <Button
             sx={
               isSlotSelected(timeSlot, selectedSlots)
@@ -274,7 +346,7 @@ function AvailabilityTimeSlots({
   };
   return (
     <>
-      {Object.keys(uniqueSlotsData?.selectedIdTimeSlots)?.length ? (
+      {!isEmpty(uniqueSlotsData?.selectedIdTimeSlots) ? (
         <>
           {Object.keys(uniqueSlotsData.selectedIdTimeSlots).map((item) => {
             return (
@@ -285,10 +357,14 @@ function AvailabilityTimeSlots({
                 </Typography>
                 <Grid container spacing={2} mb={2}>
                   {uniqueSlotsData.selectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot) => {
-                        return renderTimeSlotButtons(timeSlot);
+                    ? uniqueSlotsData.selectedIdTimeSlots[item].map((timeSlot, index) => {
+                        return renderTimeSlotButtons(timeSlot, index);
                       })
                     : getNoSlotsMessage()}
+                  <Grid lg={12} md={12}>
+                    {renderRecurringComponent(uniqueSlotsData.selectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
@@ -297,26 +373,32 @@ function AvailabilityTimeSlots({
       ) : (
         !uniqueSlotsData.any && getNoSlotsMessage()
       )}{" "}
-      {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots)?.length && !uniqueSlotsData.any ? (
+      {!isEmpty(uniqueSlotsData.unSelectedIdTimeSlots) && !uniqueSlotsData.any ? (
         <Divider sx={AppointmentStyles().dividerText}>{locales[language].NEED_OTHER_PRACTITIONERS}</Divider>
       ) : (
         ""
       )}
       {/* practitioner recommendations */}
-      {Object.keys(uniqueSlotsData?.unSelectedIdTimeSlots)?.length ? (
+      {!isEmpty(uniqueSlotsData?.unSelectedIdTimeSlots) ? (
         <>
           {Object.keys(uniqueSlotsData.unSelectedIdTimeSlots).map((item) => {
             return (
               <>
                 <Typography sx={AppointmentStyles().dateTimeText}>
-                  {locales[language].AVAILABLE_TIME_SLOTS_FOR} - {item}{" "}
+                  {locales[language].AVAILABLE_TIME_SLOTS_FOR}{" "}
+                  {uniqueSlotsData.any ? `${locales[language].YOUR} ${locales[language].SELECTED_PRACTITIONERS} ` : ""}{" "}
+                  - {item}{" "}
                 </Typography>
                 <Grid container spacing={2} mb={2}>
                   {uniqueSlotsData.unSelectedIdTimeSlots[item]?.length
-                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot) => {
-                        return renderTimeSlotButtons(timeSlot);
+                    ? uniqueSlotsData.unSelectedIdTimeSlots[item].map((timeSlot, index) => {
+                        return renderTimeSlotButtons(timeSlot, index);
                       })
                     : ""}
+                  <Grid lg={12} md={12}>
+                    {renderRecurringComponent(uniqueSlotsData.unSelectedIdTimeSlots[item], selectedSlots) &&
+                      renderRecurringCriteria()}
+                  </Grid>
                 </Grid>
               </>
             );
@@ -324,51 +406,6 @@ function AvailabilityTimeSlots({
         </>
       ) : (
         uniqueSlotsData.any && getNoSlotsMessage()
-      )}
-      {timeslotClicked && (
-        <FormGroup>
-          <FormControlLabel
-            control={
-              <Checkbox
-                sx={{
-                  color: "#E4E4E4",
-                  "&.Mui-checked": {
-                    color: "#8C71DF"
-                  }
-                }}
-                checked={isRecurring}
-                onChange={handleCheckboxChange}
-              />
-            }
-            label={locales[language].SET_RECURRING}
-          />
-        </FormGroup>
-      )}
-      {isRecurring && timeslotClicked && filteredMultiRecurringPayload?.length > 0 ? (
-        <RecurringAppointment
-          filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-          selectedSlotDate={selectedSlotDate}
-          timesSlot={timesSlot}
-          selectedDate={selectedDate}
-          selectedStates={selectedStates}
-          selecteSerId={selectedCriteria?.serviceId}
-          selectedSlots={selectedSlots}
-          selectedSlotEmpID={selectedSlotEmpID}
-        />
-      ) : (
-        isRecurring &&
-        timeslotClicked && (
-          <RecurringAppointment
-            filteredMultiRecurringPayload={filteredMultiRecurringPayload}
-            selectedSlotDate={selectedSlotDate}
-            timesSlot={timesSlot}
-            selectedDate={selectedDate}
-            selectedStates={selectedStates}
-            selecteSerId={selectedCriteria?.serviceId}
-            selectedSlots={selectedSlots}
-            selectedSlotEmpID={selectedSlotEmpID}
-          />
-        )
       )}
     </>
   );
