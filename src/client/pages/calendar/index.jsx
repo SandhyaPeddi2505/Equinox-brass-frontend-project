@@ -64,11 +64,13 @@ const CalenderView = () => {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-  const fetchEventsList = () => {
+  const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
-      date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: date
+        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -519,15 +521,7 @@ const CalenderView = () => {
             vertical: "top",
             horizontal: "left"
           }}
-          sx={{
-            width: "100%",
-            height: "100%",
-            backgroundColor: "rgba(0,0,0,0.2)",
-            transform: "translate(0px, 0)",
-            "&.MuiPaper-root": {
-              backgroundColor: "#fafafa"
-            }
-          }}
+          sx={CalendarStyles().datePickerPopoverBox}
         >
           <DateCalendar
             value={dayjs(defaultDate)}
@@ -667,12 +661,7 @@ const CalenderView = () => {
             vertical: "center",
             horizontal: "left"
           }}
-          sx={{
-            width: "100%",
-            height: "100%",
-            transform: "translate(0px, 0)",
-            backgroundColor: "rgba(0,0,0,0.3)"
-          }}
+          sx={CalendarStyles().appointmentPopoverBox}
         >
           <AppointmentPopover
             selectedEvent={selectedEvent}
