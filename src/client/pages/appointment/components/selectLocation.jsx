@@ -171,7 +171,15 @@ const SelectLocation = ({
                   >
                     {!isEmpty(locationData) ? (
                       locationData.map((item) => (
-                        <Box sx={{ display: "flex", justifyContent: "space-between", height: "66px" }} key={item.id}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            height: "66px",
+                            borderBottom: "0.50px solid rgba(116, 138, 161, 0.2)"
+                          }}
+                          key={item.id}
+                        >
                           <FormControlLabel
                             value={item.id}
                             name="location"

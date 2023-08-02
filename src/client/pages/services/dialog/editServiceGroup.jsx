@@ -241,16 +241,24 @@ export default function EditServiceGroupDialog(props) {
                   </Typography>
                   <Divider sx={{ ml: 4, mr: 4 }} />
                   <MenuItem
+                    disableRipple
                     sx={{
                       padding: "8px 26px",
                       backgroundColor: "#fff",
                       "&:hover": {
                         backgroundColor: "#fff",
                         cursor: "pointer"
+                      },
+                      "&.MuiMenuItem-root.Mui-selected": {
+                        backgroundColor: "#fff",
+                        "&:hover": {
+                          backgroundColor: "#fff"
+                        }
                       }
                     }}
                   >
                     <List
+                      disableRipple
                       component="div"
                       disablePadding
                       sx={{
@@ -264,6 +272,7 @@ export default function EditServiceGroupDialog(props) {
                       }}
                     >
                       <ListItemButton
+                        disableRipple
                         sx={{
                           padding: "0",
                           "&:hover": {
