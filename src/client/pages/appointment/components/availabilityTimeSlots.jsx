@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel, Box } from "@mui/material";
+import { Button, Divider, Grid, Typography, Checkbox, FormGroup, FormControlLabel } from "@mui/material";
 import { locales } from "@translations";
 import {
   getName,

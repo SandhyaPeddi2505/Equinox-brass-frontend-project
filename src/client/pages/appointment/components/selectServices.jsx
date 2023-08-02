@@ -9,12 +9,17 @@ import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
-import { findServiceElementId, getAllFathers, checkPractitionerData } from "@utils/appointment";
+import {
+  checkPractitionerData,
+  findServiceElementId,
+  getAllFathers,
+  getAllParentServiceNames
+} from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
-import { first as _first, isEmpty } from "lodash";
+import { first as _first, isEmpty, uniq as _uniq } from "lodash";
 
 const SelectServices = ({
   clientId,
@@ -112,13 +117,22 @@ const SelectServices = ({
           }
         });
         services.push(service);
-
         return services;
+      };
+      const parentServiceIdList = getAllFathers(service.id, selectedServiceGroupData.services, []);
+      const parentServicesName = getAllParentServiceNames(
+        selectedServiceGroupData.services,
+        service.id,
+        parentServiceIdList
+      );
+      const modifiedService = {
+        ...service,
+        parentServicesName: parentServicesName?.length ? _uniq(parentServicesName).join(" + ") : ""
       };
       setServiceSelection((prevSelectedNodes) =>
         serviceSelectionGrouped?.length
-          ? [...getPrevData(prevSelectedNodes, service)]
-          : [...prevSelectedNodes].concat([service])
+          ? [...getPrevData(prevSelectedNodes, modifiedService)]
+          : [...prevSelectedNodes].concat([modifiedService])
       );
     }
   };

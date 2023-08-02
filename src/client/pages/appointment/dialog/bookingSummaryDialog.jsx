@@ -15,7 +15,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import Backdrop from "@components/loader";
 
