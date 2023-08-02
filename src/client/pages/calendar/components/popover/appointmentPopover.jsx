@@ -194,7 +194,27 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     <>
       <Suspense fallback={<SuspenseLoader />}>
         {" "}
-        <Box sx={CalendarStyles().appointmentPopoverBox}>
+        <Box
+          sx={{
+            position: "relative",
+            mt: "10px",
+            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
+            borderRadius: "10px",
+            padding: "9px 15px 15px 27px",
+            backgroundColor: "#FAFAFA",
+            "&::before": {
+              backgroundColor: "white",
+              content: '""',
+              display: "block",
+              position: "absolute",
+              width: 12,
+              height: 12,
+              top: "50%",
+              transform: "translate(-50%, -50%) rotate(45deg)",
+              left: "calc(1% - 6px)"
+            }
+          }}
+        >
           <Box sx={CalendarStyles().popOverContent}>
             <Box sx={CalendarStyles().popOverHeader}>
               <Box sx={CalendarStyles().popOverInitials}>

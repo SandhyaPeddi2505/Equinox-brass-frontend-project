@@ -42,8 +42,16 @@ const CalendarStyles = () => {
     width: "100%",
     height: "100%",
     transform: "translate(0px, 0)",
-    backgroundColor: "rgba(0,0,0,0.3)"
+    backgroundColor: "rgba(0,0,0,0.3)",
+    "&.MuiPaper-root": {
+      backgroundColor: "transparent",
+      boxShadow: "none"
+    },
+    "&.MuiPopover-root": {
+      backgroundColor: "rgba(0,0,0,0.3)"
+    }
   };
+
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
