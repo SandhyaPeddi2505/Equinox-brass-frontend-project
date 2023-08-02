@@ -25,7 +25,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { useParams } from "react-router-dom";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
-const MembershipData = lazy(() => import("./membershipData"));
+const EngagementInfo = lazy(() => import("./engagementInfo"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
 const createdBy = getCachedUser().username;
@@ -36,7 +36,124 @@ export default function profile() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const detailsData = useSelector((state) => state.clientDetails.data);
+  const profileData={
+
+    "status": "Success",
+
+    "data": {
+
+        "clientId": "2110041479",
+
+        "prefix": "Mr",
+
+        "firstName": "Garvit",
+
+        "lastName": "Chandna",
+
+        "middleName": null,
+
+        "email": "shruti@gmail.com",
+
+        "gender": "Male",
+
+        "createdBy": null,
+
+        "createdOn": null,
+
+        "modifiedBy": null,
+
+        "modifiedOn": null,
+
+        "isActive": null,
+
+        "lastVisited": null,
+
+        "profileImage": "https://stag-member-photo.equinox.com/photos/2110041479/2110041479.png?Expires=1691100458&Signature=CbQlLkP9elOeHcld0~2ZXkzk8AFWUh-9C3WeWf-D55GpplGo8VzU4yH66cSalhtpRWQg~wf1XVefzLbTha11z8Ov16wldzmfLkbp8E5AzJqYI73EzHCAXOxEJTvyqDgyNzTkdSwGApQiBCgYITVP7sUaQ-1mLo4qbsIt77z-q-qxKlroaO49xtu9qhInnTDGieYAZzMWWCD2BYs0LNdd3saC5icmVR7TdKjq0wEa~mxFVGxbWoERukZLZ3c6Ys7--ZA7xBuXWbHNEc~0J-vBpa1zMfHjkvSdBs0y8fdTwsEPLVTbMaap~kQyf2piELdL0qFM3UQjen1se8RzTHgxKg__&Key-Pair-Id=APKAIW2TFE5EAMKGIDSA",
+
+        "alternateEmail": "shrutiLatthe@gmail.comull",
+
+        "alternatePhone": "(800) 999-5555",
+
+        "phoneNo": "(800) 555-5555",
+
+        "phoneNumberType": 3,
+
+        "status": null,
+
+        "defaultLocation": "Equinox Corporate",
+
+        "birthDate": "1987-06-18",
+
+        "membershipData": {
+
+            "id": null,
+
+            "clientId": 2110041479,
+
+            "agreement": null,
+
+            "startDate": null,
+
+            "endDate": null,
+
+            "accesses": null
+
+        },
+
+        "cardOnFile": [
+
+            {
+
+                "cardId": 11342268,
+
+                "clientId": 2110041479,
+
+                "cardType": "Visa",
+
+                "cardNumber": "VC90202453370311111111"
+
+            }
+
+        ],
+
+        "addressLine1": "4602 Patterson Street",
+
+        "cityId": null,
+
+        "stateId": 42,
+
+        "countryId": 14,
+
+        "zip": "08807",
+
+        "isGuest": null,
+
+        "membershipStatus": "MEMBER",
+
+        "source": null,
+
+        "engagement": {
+
+            "checkinEngagement": "Occasional",
+
+            "groupFitnessEngagement": "Non-user",
+
+            "personalTrainingEngagement": "Inactive",
+
+            "pilatesEngagement": "Not Activated",
+
+            "totalAncillarySpendInDollars": "0.00"
+
+        }
+
+    },
+
+    "count": 1
+
+}
+  const detailsData = profileData?.data;
+  // const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+  console.log('detailsData',detailsData);
   const [enableEdit, setEnableEdit] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editProfileImage, setEditProfile] = useState(false);
@@ -44,9 +161,9 @@ export default function profile() {
   const [updatedProfileImage, setProfileImage] = useState(null);
   const [locations, setLocations] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const personalDetails = detailsData.data || {};
-  const membershipData = detailsData.membershipData || {};
-  const cardOnFileData = detailsData.cardOnFile || [];
+  const personalDetails = detailsData || {};
+  const engagementData = detailsData?.engagement || {};
+  const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
   useEffect(() => {
@@ -143,7 +260,7 @@ export default function profile() {
       zip: dataZip
     };
     payload.personalDetails = data;
-    payload.membershipData = detailsData.membershipData;
+    payload.engagement = detailsData.engagement;
     payload.cardOnFile = detailsData.cardOnFile;
     payload.id = detailsData.id;
     dispatch(updateClientDetails(updatePayload))
@@ -189,7 +306,7 @@ export default function profile() {
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
@@ -468,7 +585,7 @@ export default function profile() {
             </Grid>
           </Grid>
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>

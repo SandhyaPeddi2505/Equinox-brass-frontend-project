@@ -32,7 +32,125 @@ const Client = (props) => {
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
-  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+
+  const profileData={
+
+    "status": "Success",
+
+    "data": {
+
+        "clientId": "2110041479",
+
+        "prefix": "Mr",
+
+        "firstName": "Garvit",
+
+        "lastName": "Chandna",
+
+        "middleName": null,
+
+        "email": null,
+
+        "gender": "Male",
+
+        "createdBy": null,
+
+        "createdOn": null,
+
+        "modifiedBy": null,
+
+        "modifiedOn": null,
+
+        "isActive": null,
+
+        "lastVisited": null,
+
+        "profileImage": "https://stag-member-photo.equinox.com/photos/2110041479/2110041479.png?Expires=1691100458&Signature=CbQlLkP9elOeHcld0~2ZXkzk8AFWUh-9C3WeWf-D55GpplGo8VzU4yH66cSalhtpRWQg~wf1XVefzLbTha11z8Ov16wldzmfLkbp8E5AzJqYI73EzHCAXOxEJTvyqDgyNzTkdSwGApQiBCgYITVP7sUaQ-1mLo4qbsIt77z-q-qxKlroaO49xtu9qhInnTDGieYAZzMWWCD2BYs0LNdd3saC5icmVR7TdKjq0wEa~mxFVGxbWoERukZLZ3c6Ys7--ZA7xBuXWbHNEc~0J-vBpa1zMfHjkvSdBs0y8fdTwsEPLVTbMaap~kQyf2piELdL0qFM3UQjen1se8RzTHgxKg__&Key-Pair-Id=APKAIW2TFE5EAMKGIDSA",
+
+        "alternateEmail": null,
+
+        "alternatePhone": null,
+
+        "phoneNo": "(800) 555-5555",
+
+        "phoneNumberType": 3,
+
+        "status": null,
+
+        "defaultLocation": "Equinox Corporate",
+
+        "birthDate": "1987-06-18",
+
+        "membershipData": {
+
+            "id": null,
+
+            "clientId": 2110041479,
+
+            "agreement": null,
+
+            "startDate": null,
+
+            "endDate": null,
+
+            "accesses": null
+
+        },
+
+        "cardOnFile": [
+
+            {
+
+                "cardId": 11342268,
+
+                "clientId": 2110041479,
+
+                "cardType": "Visa",
+
+                "cardNumber": "VC90202453370311111111"
+
+            }
+
+        ],
+
+        "addressLine1": "4602 Patterson Street",
+
+        "cityId": null,
+
+        "stateId": 42,
+
+        "countryId": 14,
+
+        "zip": "08807",
+
+        "isGuest": null,
+
+        "membershipStatus": "MEMBER",
+
+        "source": null,
+
+        "engagement": {
+
+            "checkinEngagement": "Occasional",
+
+            "groupFitnessEngagement": "Non-user",
+
+            "personalTrainingEngagement": "Inactive",
+
+            "pilatesEngagement": "Not Activated",
+
+            "totalAncillarySpendInDollars": "0.00"
+
+        }
+
+    },
+
+    "count": 1
+
+}
+  const detailsData = profileData?.data;
+  // const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
@@ -137,7 +255,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
                   <Typography sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />

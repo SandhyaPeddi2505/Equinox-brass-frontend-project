@@ -5,10 +5,10 @@ import { DATE_CONFIG } from "@config/app-config";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
-function membershipData(props) {
+function engagementInfo(props) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { membershipData } = props;
+  const { engagementData } = props;
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
@@ -18,47 +18,50 @@ function membershipData(props) {
         <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].MEMBERSHIP_AGREEMENT}
+              {locales[language].CHECKIN}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData.agreement || "--"}
+              {engagementData.checkinEngagement || "--"}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={2} md={2}>
+          <Box sx={{ marginTop: "32px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].GROUPFIT}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {engagementData?.groupFitnessEngagement || "--"}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={2} md={2}>
+          <Box sx={{ marginTop: "32px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PERSONALTRAINING}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {engagementData?.personalTrainingEngagement || "--"}
+            </Typography>
+          </Box>
+        </Grid>
+        <Grid item lg={2} md={2}>
+          <Box sx={{ marginTop: "32px" }}>
+            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
+              {locales[language].PILATES}
+            </Typography>
+            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
+              {engagementData?.pilatesEngagement}
             </Typography>
           </Box>
         </Grid>
         <Grid item lg={3} md={3}>
           <Box sx={{ marginTop: "32px" }}>
             <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].START_DATE}
+              {locales[language].ANCILLARY}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData?.startDate ? moment(membershipData?.startDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
-            </Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3} md={3}>
-          <Box sx={{ marginTop: "32px" }}>
-            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].END_DATE}
-            </Typography>
-            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData?.endDate ? moment(membershipData?.endDate).format(DATE_CONFIG.DATE_FORMAT) : "--"}
-            </Typography>
-          </Box>
-        </Grid>
-        <Grid item lg={3} md={3}>
-          <Box sx={{ marginTop: "32px" }}>
-            <Typography variant="subtitle2" sx={ClientStyles().profileDataLabel}>
-              {locales[language].ACCESS}
-            </Typography>
-            <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {membershipData?.accesses?.map((access, index) => {
-                return (
-                  <>
-                    <span>{access}</span>
-                    {index < membershipData?.accesses?.length - 1 && <span>{", "}</span>}
-                  </>
-                );
-              })}
+              { `$ ${engagementData?.totalAncillarySpendInDollars}`}
             </Typography>
           </Box>
         </Grid>
@@ -67,4 +70,4 @@ function membershipData(props) {
   );
 }
 
-export default membershipData;
+export default engagementInfo;

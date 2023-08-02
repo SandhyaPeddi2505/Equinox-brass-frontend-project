@@ -12,10 +12,10 @@ import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import discoverIcon from "@assets/images/svg/Discover.svg";
 const cardIcon = (type) => {
-  if (type === CARD_TYPES.VISA) return <img src={visaIcon} />;
-  else if (type === CARD_TYPES.MASTER) return <img src={masterIcon} />;
-  else if (type === CARD_TYPES.DISCOVER) return <img src={discoverIcon} />;
-  else if (type === CARD_TYPES.AMEX) return <img src={amexIcon} />;
+  if (type?.toUpperCase() === CARD_TYPES.VISA) return <img src={visaIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.MASTER) return <img src={masterIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.DISCOVER) return <img src={discoverIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.AMEX) return <img src={amexIcon} />;
 };
 
 function cardonFile(props) {
@@ -131,7 +131,7 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber}
+                      {card.cardNumber?.slice(-4)}
                     </Typography>
                   </Box>
                   {cardIcon(card.cardType)}
