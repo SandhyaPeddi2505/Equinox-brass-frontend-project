@@ -252,11 +252,7 @@ const details = (props) => {
                 >
                   {PRACTITIONER_GENDER &&
                     PRACTITIONER_GENDER.map((option) => (
-                      <MenuItem
-                        key={option.id}
-                        value={option.id}
-                        sx={(CommonStyleConstants().selectListItem, { minWidth: "100%" })}
-                      >
+                      <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                         {option.name}
                       </MenuItem>
                     ))}
