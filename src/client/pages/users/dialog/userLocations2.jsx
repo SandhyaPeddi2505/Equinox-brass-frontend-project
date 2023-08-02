@@ -524,13 +524,14 @@ const userLocations2 = (props) => {
                       handleLocationChange(event, newValue);
                     }}
                     renderOption={(props, option) => (
-                      <li style={UserStyles().selectionLocationItem} {...props}>
+                      <ListItem sx={UserStyles().selectionLocationItem} {...props}>
                         {option.label}
-                      </li>
+                      </ListItem>
                     )}
                     options={locationsListData}
                     renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
-                  ></Autocomplete>
+                  />
+
                   {newlySelctedLocation && (
                     <>
                       <Box sx={{ display: "flex" }}>

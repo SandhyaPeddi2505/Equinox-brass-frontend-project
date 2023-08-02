@@ -301,12 +301,17 @@ const UserStyles = () => {
     fontSize: "13px",
     color: (theme) => theme.palette.header.groupText,
     borderBottom: "0.6px solid #EDEDED",
-    paddingLeft: "0px",
-    marginLeft: "15px",
-    paddingTop: "13px",
-    paddingBottom: "13px",
-    marginRight: "12px",
-    backgroundColor: "transparent"
+    paddingLeft: "0px !important",
+    marginLeft: "15px !important",
+    paddingTop: "14px !important",
+    paddingBottom: "14px !important",
+    marginRight: "12px !important",
+    backgroundColor: "transparent !important",
+    "&:hover": {
+      backgroundColor: "transparent !important",
+      fontWeight: "600",
+      fontSize: "14px"
+    }
   };
 
   return {
