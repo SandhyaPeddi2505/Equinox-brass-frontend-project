@@ -218,7 +218,7 @@ module.exports = {
     female: "Female"
   },
   constants: {
-    selectedSpaLocation:"selectedSpaLocation",
+    selectedSpaLocation: "selectedSpaLocation",
     memberId: "Member ID",
     barcode: "Barcode",
     email: "Email",
@@ -235,9 +235,9 @@ module.exports = {
     WEEK: "Week",
     DAY: "Day"
   },
-  Permission:{
-    ViewSOAPnotes:"ViewSOAPNotes",
-    ManageSOAPnotes:"ManageSOAPNotes"
+  Permission: {
+    ViewSOAPnotes: "ViewSOAPNotes",
+    ManageSOAPnotes: "ManageSOAPNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -421,7 +421,7 @@ module.exports = {
     NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "Non-Binary",
+    NA: "NA",
     ANY: "any",
     REQUEST: "request"
   },
@@ -453,7 +453,7 @@ module.exports = {
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
-    { name: "Non-Binary", id: "-3" }
+    { name: "NA", id: "-3" }
   ],
   API_RESPONSE_TYPE: {
     USER_DETAILS_REJECTED: "userDetails/rejected",
@@ -474,7 +474,7 @@ module.exports = {
   PRACTITIONER_GENDER: [
     { id: "Male", name: "Male" },
     { id: "Female", name: "Female" },
-    { id: "Non-Binary", name: "Non Binary" }
+    { id: "NA", name: "Non Binary" }
   ],
   RECURRING_TYPES: {
     MONTH: "Month",
