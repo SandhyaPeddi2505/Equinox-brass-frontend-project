@@ -378,7 +378,7 @@ export const SERVICEDETAILS = {
 
 export const TECHNICIANS = {
   getTechniciansData: (data) => {
-    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practitioners`;
+    return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/practitioners?locationId=${data}`;
   },
   getTechniciansDetails: (id) => {
     return `${API_BASE_ENDPOINT}staff-manager-service/v1/staff-manager/employee/${id}`;

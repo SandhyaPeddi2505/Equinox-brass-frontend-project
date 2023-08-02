@@ -36,7 +36,7 @@ export const filterTechnicianList = (event, setsearchedValue, setFilteredList, t
 export const columnsData = (locales, language) => {
   return [
     {
-      field: "employeeId",
+      field: "employeeExternalId",
       headerName: locales[language].EMPLOYEE_ID,
       headerAlign: "left",
       minWidth: 150,

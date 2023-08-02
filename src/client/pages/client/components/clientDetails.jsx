@@ -6,7 +6,7 @@ import ServicePackage from "@pages/client/main/servicePackage";
 import Notes from "@pages/client/main/notes";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import Profile from "./profileComponent/index";
-import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes } from "@config/app-config";
+import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes, Permission, constants } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
@@ -20,6 +20,10 @@ import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
+import { get } from "lodash";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+
+import { client as CLIENTPATH } from "@routes/routePaths";
 
 const Client = (props) => {
   const navigate = useNavigate();
@@ -38,6 +42,19 @@ const Client = (props) => {
   const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
+
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
+  const hasManageSOAPNotes = selectedSpaLocation.roles.some(role => 
+  role.accessDetails?.some(access => access.accessName === Permission?.ManageSOAPnotes)
+);
+
+const hasViewSOAPnotes = selectedSpaLocation.roles.some(role => 
+  role.accessDetails?.some(access => access.accessName === Permission?.ViewSOAPnotes)
+);
+let notesListData = notesList?.filter(note => note.type === 2);
+if(hasManageSOAPNotes || hasViewSOAPnotes){
+  notesListData =  notesList;
+}
 
   useEffect(() => {
     const onClickMethod = () => {
@@ -76,7 +93,19 @@ const Client = (props) => {
     setIsOpenSuccessPopup(true);
     setIsOpenAppointmentDialog(false);
   };
-
+  const renderNotesAsPermission = () => {
+      return (
+        <Notes
+          clientId={clientId}
+          sharingOptions={sharingOptions}
+          noteTypes={noteTypes}
+          notesList={notesListData}
+          hidefilter={(hasManageSOAPNotes || hasViewSOAPnotes)}
+          viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
+          manageSoapNotes={hasManageSOAPNotes}
+          viewSoapNotes={hasViewSOAPnotes}
+        />);
+  }
   return (
     <>
       {!isLoading ? (
@@ -100,7 +129,7 @@ const Client = (props) => {
               successData={successData}
             />
           )}
-          <Button onClick={() => navigate(clientRoutes.list)} disableRipple sx={ClientStyles().backButton}>
+          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
             {locales[language].BACK}
           </Button>
@@ -167,12 +196,7 @@ const Client = (props) => {
                   </TabPanel>
                   <TabPanel value="5">Intake Form</TabPanel>
                   <TabPanel value="6">
-                    <Notes
-                      clientId={clientId}
-                      sharingOptions={sharingOptions}
-                      noteTypes={noteTypes}
-                      notesList={notesList}
-                    />
+                    {renderNotesAsPermission()}
                   </TabPanel>
                 </TabContext>
               </Box>

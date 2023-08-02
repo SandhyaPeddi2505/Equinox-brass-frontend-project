@@ -15,7 +15,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import popoverBgImage from "@assets/images/svg/appointment-details-popup.svg";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -196,15 +196,23 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
         {" "}
         <Box
           sx={{
-            padding: "15px",
-            paddingLeft: "27px",
-            paddingTop: "9px",
-            maxWidth: "428px",
-            backgroundImage: `url(${popoverBgImage})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "436px",
+            position: "relative",
+            mt: "10px",
             boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
-            borderRadius: "10px"
+            borderRadius: "10px",
+            padding: "9px 15px 15px 27px",
+            backgroundColor: "#FAFAFA",
+            "&::before": {
+              backgroundColor: "white",
+              content: '""',
+              display: "block",
+              position: "absolute",
+              width: 12,
+              height: 12,
+              top: "50%",
+              transform: "translate(-50%, -50%) rotate(45deg)",
+              left: "calc(1% - 6px)"
+            }
           }}
         >
           <Box sx={CalendarStyles().popOverContent}>
@@ -229,7 +237,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                 <CloseIcon
                   sx={CalendarStyles().closeIcon}
                   onClick={() => {
-                    onClose(isCheckInUpdated);
+                    onClose();
                   }}
                 />
               </IconButton>

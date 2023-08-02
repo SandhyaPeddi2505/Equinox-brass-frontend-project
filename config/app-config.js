@@ -10,7 +10,7 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-    ZIP_CODE: /^[A-Za-z0-9]{5,10}$/,
+    ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
       /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
@@ -149,9 +149,6 @@ module.exports = {
     details: "/event-types/details/",
     register: "/event-types/register"
   },
-  clientRoutes: {
-    list: "/client"
-  },
   locationDefault: {
     AVAILABLE: "AVAILABLE",
     UNAVAILABLE: "UNAVAILABLE",
@@ -221,6 +218,7 @@ module.exports = {
     female: "Female"
   },
   constants: {
+    selectedSpaLocation:"selectedSpaLocation",
     memberId: "Member ID",
     barcode: "Barcode",
     email: "Email",
@@ -236,6 +234,10 @@ module.exports = {
     ONTHE: "OnThe",
     WEEK: "Week",
     DAY: "Day"
+  },
+  Permission:{
+    ViewSOAPnotes:"ViewSOAPNotes",
+    ManageSOAPnotes:"ManageSOAPNotes"
   },
   bookingReportConstants: {
     all: "All",

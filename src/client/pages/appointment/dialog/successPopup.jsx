@@ -9,6 +9,8 @@ import moment from "moment";
 import { TIME_FORMAT, DATE_CONFIG } from "@config/app-config";
 import { useNavigate } from "react-router-dom";
 import { getYearMonthDateFormat } from "@utils/date";
+import { first as _first } from "lodash";
+import { appointment as APPOINTMENT_PATH } from "@routes/routePaths";
 
 const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -18,16 +20,18 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
   const handleClose = () => {
     onClose();
     if (isRescheduling && successData?.length) {
-      const selectedDate = getYearMonthDateFormat(successData[0]?.startTime);
+      const selectedDate = getYearMonthDateFormat(_first(successData)?.startTime);
       if (selectedDate) {
-        navigate(`/appointment`, { state: { selectedDate } });
+        navigate(APPOINTMENT_PATH, { state: { selectedDate } });
       }
     }
   };
-  const joinEventTypesWithAddons = (services) => {
-    let serviceName = services.eventTypeName;
-    if (services?.addOns?.length) {
-      services?.addOns.forEach((eachAddon) => {
+  const joinEventTypesWithAddons = (service) => {
+    let serviceName = service.parentServicesName
+      ? `${service.parentServicesName} + ${service.eventTypeName}`
+      : `${service.eventTypeName}`;
+    if (service?.addOns?.length) {
+      service.addOns.forEach((eachAddon) => {
         serviceName = serviceName + ` + ${locales[language].ADD_ON} ${eachAddon.name}`;
       });
     }

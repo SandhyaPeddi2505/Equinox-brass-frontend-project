@@ -15,7 +15,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import Backdrop from "@components/loader";
 
@@ -210,14 +210,17 @@ const BookingSummaryDialog = ({
 
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
-      let updatedResponse = [];
+      const updatedResponse = [];
       if (resp?.length) {
         resp.forEach((item) => {
           const getTrimmedText = (name) => name?.toLowerCase()?.trim();
-          const addOns =
-            services?.length &&
-            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
-          updatedResponse.push({ ...item, addOns });
+          const appointmentService =
+            services?.length && services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName));
+          if (appointmentService) {
+            updatedResponse.push({ ...item, ...appointmentService });
+          } else {
+            updatedResponse.push({ ...item });
+          }
         });
       }
       setSuccessData(updatedResponse);
