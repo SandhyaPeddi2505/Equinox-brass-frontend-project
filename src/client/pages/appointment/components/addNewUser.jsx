@@ -65,7 +65,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
       <Box sx={AppointmentStyles().addNewCustomerWrapper}>
         <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
         <Typography sx={AppointmentStyles().addNewCustomerSubtext}>{locales[language].MENDETORY_FIELDS}</Typography>
-        <Grid container spacing={3}>
+        <Grid container spacing={3} mt={4}>
           <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired

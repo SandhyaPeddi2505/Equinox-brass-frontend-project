@@ -563,7 +563,12 @@ const CalenderView = () => {
                 "aria-labelledby": "basic-button"
               }}
             >
-              <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
+              <MenuItem
+                sx={
+                  (CalendarStyles().filterListBg,
+                  { display: "flex-root", "&.MuiMenuItem-root": { "&:hover": { backgroundColor: "#fff" } } })
+                }
+              >
                 <FormGroup>
                   {APPOINTMENT_SORTING?.map(({ id, name }) => (
                     <FormControlLabel
