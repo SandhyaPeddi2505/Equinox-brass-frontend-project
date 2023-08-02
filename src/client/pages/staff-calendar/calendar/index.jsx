@@ -450,7 +450,7 @@ const CalenderView = () => {
     setDateAnchorEl(null);
   };
 
-  // Scrolling Functionality 
+  // Scrolling Functionality
   const handleScrollLeft = () => {
     const element = document.querySelector(".rbc-time-content");
     if (element) {
@@ -466,7 +466,7 @@ const CalenderView = () => {
     }
   };
 
-  //filter functionality
+  // filter functionality
   const [openFilter, setOpenFilter] = useState(false);
   const [filteredData, setFilteredData] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
@@ -562,17 +562,15 @@ const CalenderView = () => {
           anchorEl={dateAnchorEl}
           onClose={handleCloseDatePicker}
           anchorOrigin={{
-            vertical: "center",
-            horizontal: "right"
+            vertical: "bottom",
+            horizontal: "left"
           }}
           transformOrigin={{
-            vertical: "center",
+            vertical: "top",
             horizontal: "left"
           }}
           sx={{
-            backgroundColor: "rgba(0,0,0,0.3)",
-            transform: "translate(20px, 0)",
-            ".MuiPaper-root": { backgroundColor: "#fafafa", marginLeft: "20px" }
+            backgroundColor: "rgba(0,0,0,0.2)"
           }}
         >
           {calendarView === "day" && (
@@ -731,10 +729,10 @@ const CalenderView = () => {
           </Select>
         </Box>
       </Box>
-     
+
       <Box sx={CalendarStyles().calendarContainer}>
-      {!showMyCalendar && (
-        <>
+        {!showMyCalendar && (
+          <>
             <Box>
               {scrollToLeft > 0 && (
                 <Button
@@ -781,7 +779,7 @@ const CalenderView = () => {
                 event: CustomEvent // Override the default Event component
               }}
               step={30}
-              eventPropGetter={eventStyleGetter} 
+              eventPropGetter={eventStyleGetter}
             />
           </>
         )}
