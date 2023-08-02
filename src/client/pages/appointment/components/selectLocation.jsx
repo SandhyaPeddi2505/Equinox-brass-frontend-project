@@ -148,7 +148,7 @@ const SelectLocation = ({
             />
           )}
         />
-        {preferredLocationName?.notes && (
+        {!isEmpty(preferredLocationName) && (
           <Typography
             sx={AppointmentStyles().selectLocDescNote}
             dangerouslySetInnerHTML={{
