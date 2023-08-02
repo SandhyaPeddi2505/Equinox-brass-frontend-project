@@ -15,7 +15,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
-import popoverBgImage from "@assets/images/appointment-details-popup.png";
+import popoverBgImage from "@assets/images/svg/appointment-details-popup.svg";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -194,19 +194,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     <>
       <Suspense fallback={<SuspenseLoader />}>
         {" "}
-        <Box
-          sx={{
-            padding: "15px",
-            paddingLeft: "27px",
-            paddingTop: "9px",
-            maxWidth: "428px",
-            backgroundImage: `url(${popoverBgImage})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "436px",
-            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
-            borderRadius: "10px"
-          }}
-        >
+        <Box sx={CalendarStyles().appointmentPopoverBox}>
           <Box sx={CalendarStyles().popOverContent}>
             <Box sx={CalendarStyles().popOverHeader}>
               <Box sx={CalendarStyles().popOverInitials}>

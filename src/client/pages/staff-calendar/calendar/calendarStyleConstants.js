@@ -188,7 +188,7 @@ const CalendarStyles = () => {
     right: "5px",
     bottom: "0px"
   };
-  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(20px, 0)" };
+  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(0px, 0)" };
   const serviceTitles = {
     fontWeight: "400",
     color: (theme) => theme.palette.header.groupText,
@@ -286,7 +286,8 @@ const CalendarStyles = () => {
     color: "#39383B",
     display: "flex",
     width: "216px",
-    lineHeight: "20px"
+    lineHeight: "20px",
+    minWidth: "250px"
   };
 
   const leftArrowImg = { marginRight: "8px", height: "20px" };
