@@ -9,7 +9,7 @@ import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
-import { findServiceElementId, getAllFathers } from "@utils/appointment";
+import { findServiceElementId, getAllFathers, checkPractitionerData } from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
@@ -26,13 +26,13 @@ const SelectServices = ({
   serviceSelection,
   setServiceSelection,
   serviceSelectionGrouped,
-  setServiceSelectionGrouped,
   setServicePackageSelection,
   servicePackageSelection,
   locationId,
   isFormEditMode,
   isDisableFormValues,
-  handleRemoveService
+  handleRemoveService,
+  allTabsPayload
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -100,7 +100,26 @@ const SelectServices = ({
       if (service.services) {
         delete service.services;
       }
-      setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
+      const getPrevData = (prevSelectedNodes, service) => {
+        let services = [];
+        prevSelectedNodes.forEach((eachService) => {
+          const serviceData = checkPractitionerData(serviceSelectionGrouped, eachService.id);
+          const serviceWithPractitioner = checkPractitionerData(allTabsPayload, eachService.id);
+          if (serviceWithPractitioner) {
+            services.push(serviceWithPractitioner);
+          } else {
+            services.push(serviceData);
+          }
+        });
+        services.push(service);
+
+        return services;
+      };
+      setServiceSelection((prevSelectedNodes) =>
+        serviceSelectionGrouped?.length
+          ? [...getPrevData(prevSelectedNodes, service)]
+          : [...prevSelectedNodes].concat([service])
+      );
     }
   };
   const handleServicePackage = (checked, packageData) => {
