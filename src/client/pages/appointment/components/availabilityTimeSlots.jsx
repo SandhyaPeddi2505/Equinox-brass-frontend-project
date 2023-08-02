@@ -347,7 +347,6 @@ function AvailabilityTimeSlots({
       </Typography>
     );
   };
-  console.log(uniqueSlotsData);
   return (
     <>
       {!isEmpty(uniqueSlotsData?.selectedIdTimeSlots) ? (
