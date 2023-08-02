@@ -7,7 +7,6 @@ import { emitter } from "@utils/emitter";
 import { locales } from "@translations";
 import { styleData } from "../practitionerStyles";
 import { useSelector } from "react-redux";
-import { PRACTITIONER_GENDER } from "@config/app-config";
 
 const EditForm = lazy(() => import("./editForm"));
 const CommonProfile = lazy(() => import("./profileCommon"));
@@ -71,9 +70,7 @@ const ProfileDetails = (props) => {
             </Grid>
             <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].GENDER}</Typography>
-              <Typography sx={styleData.profileData}>
-                {PRACTITIONER_GENDER.find((e) => e.id === technicianDetails?.gender)?.name || "--"}
-              </Typography>
+              <Typography sx={styleData.profileData}>{technicianDetails?.gender || "--"}</Typography>
             </Grid>
             <Grid item lg={4} md={4}>
               <Typography sx={styleData.profileDataLabel}>{locales[language].EMAIL}</Typography>
