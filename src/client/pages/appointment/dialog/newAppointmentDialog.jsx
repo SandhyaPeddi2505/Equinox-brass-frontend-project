@@ -277,6 +277,7 @@ const NewAppointmentDialog = ({
           setServicePackageSelection={setServicePackageSelection}
           servicePackageSelection={servicePackageSelection}
           handleRemoveService={handleRemoveService}
+          allTabsPayload={allTabsPayload}
         />
       )
     },

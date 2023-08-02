@@ -277,6 +277,7 @@ const QuickBookAppointment = ({
           setServicePackageSelection={setServicePackageSelection}
           servicePackageSelection={servicePackageSelection}
           handleRemoveService={handleRemoveService}
+          allTabsPayload={allTabsPayload}
         />
       )
     },
