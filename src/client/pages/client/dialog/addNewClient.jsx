@@ -302,7 +302,15 @@ const AddNewClient = (props) => {
                             clearIcon={""}
                             options={locations || []}
                             sx={ClientStyles().dropdownInputStyle}
-                            ListboxProps={ClientStyles().listBoxProps}
+                            ListboxProps={{
+                              style: {
+                                backgroundColor: "#fff",
+                                paddingTop: "12px",
+                                "&:hover": {
+                                  backgroundColor: "transparent"
+                                }
+                              }
+                            }}
                             getOptionLabel={(option) => option?.name}
                             renderInput={(params) => (
                               <TextField {...params} label={locales[language].DEFAULT_LOCATION} />
