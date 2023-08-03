@@ -53,7 +53,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
           dispatch(
             showSnackBar({
               open: true,
-              message: err.message,
+              message: err?.message,
               type: "error"
             })
           );
@@ -153,7 +153,7 @@ const AddLocation = ({ isOpen, onClose, setIsLoading }) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
