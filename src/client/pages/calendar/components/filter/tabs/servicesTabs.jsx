@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { Grid, Box, Typography, Tab, Tabs } from "@mui/material";
+import { Grid, Box, Typography, Tab, Tabs, IconButton } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
 import ServiceStyles from "../../../../services/ServicesStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { getGroupIconURL } from "@utils/appointment";
 import ServicesTreeView from "../../../../appointment/components/servicesTreeView";
+import { Close } from "@mui/icons-material";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
 const ServicesTab = ({
   selectedGroupId,
@@ -13,7 +15,8 @@ const ServicesTab = ({
   serviceSelection,
   serviceGroupsData,
   selectedServiceGroupData,
-  handleServiceGroup
+  handleServiceGroup,
+  handleClose
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [expanded, setExpanded] = useState([]);
@@ -24,10 +27,22 @@ const ServicesTab = ({
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
-              <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
-              <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                {locales[language].SERVICES_CAPTION}
-              </Typography>
+              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+                <Box>
+                  <Typography sx={FilterStyles().profileTypography}>{locales[language].SERVICES}</Typography>
+                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                    {locales[language].SERVICES_CAPTION}
+                  </Typography>
+                </Box>
+                <IconButton
+                  aria-label="close"
+                  color="inherit"
+                  onClick={handleClose}
+                  sx={FilterStyles().servicesIconClose}
+                >
+                  <Close sx={AppointmentStyles().appointmentClose} />
+                </IconButton>
+              </Box>
             </Box>
             <Box sx={FilterStyles().customerIdContainer}>
               <Box sx={FilterStyles().practitionerTabsBox}>
