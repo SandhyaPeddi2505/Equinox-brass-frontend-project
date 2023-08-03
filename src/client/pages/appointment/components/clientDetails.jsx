@@ -53,21 +53,25 @@ const ClientDetails = ({ detailsData }) => {
       </Box>
       <Divider sx={AppointmentStyles().dividerStyle} />
       <Grid container spacing={2} mb={3}>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].PHONE}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.phoneNo}</Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].EMAIL}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.email}</Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].BIRTHDAY}</Typography>
           <Typography sx={AppointmentStyles().userHeaderSubContent}>
             {detailsData?.birthDate ? moment(detailsData?.birthDate).format(DATE_CONFIG.DATE_FORMAT) : ""}{" "}
           </Typography>
         </Grid>
-        <Grid item lg={3} md={3}>
+        <Grid item lg={2} md={2}>
+          <Typography sx={AppointmentStyles().userHeaderContent}>Last practitioner</Typography>
+          <Typography sx={AppointmentStyles().userHeaderSubContent}>Leena, Mary</Typography>
+        </Grid>
+        <Grid item lg={4} md={4}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
             <Typography sx={AppointmentStyles().userHeaderSubContent}>

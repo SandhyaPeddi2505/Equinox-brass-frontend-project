@@ -9,6 +9,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
 import { getAllChild } from "@utils/appointment";
 import { SERVICE_TYPES } from "@config/app-config";
+import "../index.scss";
 
 function ServicesTreeView({
   expanded,

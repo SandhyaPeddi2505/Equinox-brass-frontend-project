@@ -706,6 +706,15 @@ const ClientStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
+  const listBoxProps = {
+    style: {
+      backgroundColor: "#fff",
+      paddingTop: "12px",
+      "&:hover": {
+        backgroundColor: "transparent"
+      }
+    }
+  };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
@@ -824,6 +833,7 @@ const ClientStyles = () => {
     homeIcon,
     errorMessage,
     product,
+    listBoxProps,
     service,
     servicePackage,
     userHeaderBoxContentEdit,

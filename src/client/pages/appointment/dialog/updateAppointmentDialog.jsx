@@ -340,6 +340,7 @@ const UpdateAppointmentDialog = ({
           isFormEditMode={isFormEditMode}
           handleRemoveService={handleRemoveService}
           handleClose={handleCloseDialog}
+          allTabsPayload={allTabsPayload}
         />
       )
     },

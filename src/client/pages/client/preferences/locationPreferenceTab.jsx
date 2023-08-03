@@ -1,10 +1,11 @@
-import { Autocomplete, Box, TextField, Typography } from "@mui/material";
+import { Autocomplete, Box, ListItem, TextField, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
 import ClientStyles from "../ClientStyleConstants";
 import { find as _find } from "lodash";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
+import CommonStyleConstants from "@components/CommonStyleConstants";
 
 const AddLocationPreference = ({
   locations,
@@ -38,6 +39,7 @@ const AddLocationPreference = ({
           value={{ name: preferredLocationName }}
           options={locations}
           sx={{ width: 540, marginRight: "12px" }}
+          ListboxProps={ClientStyles().listBoxProps}
           getOptionLabel={(option) => option.name}
           onChange={(e, v) => {
             if (v) {
@@ -50,9 +52,9 @@ const AddLocationPreference = ({
             }
           }}
           renderOption={(props, option) => (
-            <li {...props} key={option.id} style={{ backgroundColor: "#FFF" }}>
+            <ListItem {...props} key={option.id} sx={CommonStyleConstants().selectListItem}>
               {option.name}
-            </li>
+            </ListItem>
           )}
           renderInput={(params) => (
             <TextField

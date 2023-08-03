@@ -40,6 +40,14 @@ export const styleData = {
     borderRadius: "10px",
     width: "100%"
   },
+  popOverButton: {
+    p: 2,
+    textTransform: "capitalize",
+    fontWeight: "600",
+    fontSize: "11px",
+    color: (theme) => theme.palette.header.groupText,
+    "&:hover": { backgroundColor: "transparent" }
+  },
   availabilityStyles: {
     display: "flex",
     justifyContent: "space-between",
