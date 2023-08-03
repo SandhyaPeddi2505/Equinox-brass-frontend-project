@@ -11,7 +11,7 @@ function engagementInfo(props) {
   const { engagementData } = props;
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "32px" }}>
+      <Box sx={ClientStyles().engagementDataInfo}>
         <Typography sx={ClientStyles().profileDataTitle}>{locales[language].ENGAGEMENT_INFO}</Typography>
       </Box>
       <Grid container spacing={2} sx={{ marginBottom: "32px" }}>

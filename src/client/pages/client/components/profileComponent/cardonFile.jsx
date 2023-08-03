@@ -83,7 +83,7 @@ function cardonFile(props) {
                 >
                   <Box>
                     <Typography
-                      sx={{paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
+                     sx={ClientStyles().cardType}
                       gutterBottom
                     >
                       {card.cardType}
@@ -177,10 +177,10 @@ function cardonFile(props) {
                     minWidth: "300px"
                   }}
                 >
-                  <FormControlLabel sx={{"&.MuiFormControlLabel-root":{marginLeft:"0px",marginRight:"0px"} }} value={card?.cardNumber} control={<Radio />} />
+                  <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.cardNumber} control={<Radio />} />
                   <Box>
                     <Typography
-                      sx={{paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
+                      sx={ClientStyles().cardType}
                       gutterBottom
                     >
                       {card.cardType}
