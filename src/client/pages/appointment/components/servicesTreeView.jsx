@@ -99,7 +99,7 @@ function ServicesTreeView({
       defaultExpandIcon={<ChevronRight />}
       selected={serviceSelection}
       expanded={expanded}
-      sx={{ maxHeight: "240px", overflow: "auto" }}
+      sx={{ maxHeight: "270px", overflow: "auto" }}
     >
       {treeData.map((node) => {
         if (isNodeAvailable(searchParam, node)) {
