@@ -74,7 +74,7 @@ const AddNewClient = (props) => {
           dispatch(
             closeSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
           );
