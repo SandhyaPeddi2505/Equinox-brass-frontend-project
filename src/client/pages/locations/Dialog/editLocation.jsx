@@ -156,7 +156,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );

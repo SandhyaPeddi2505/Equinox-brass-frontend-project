@@ -849,7 +849,8 @@ const CalendarStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",

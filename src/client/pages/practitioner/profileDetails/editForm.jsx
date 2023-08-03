@@ -1,7 +1,7 @@
-import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage } from "@config/app-config";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -99,7 +99,7 @@ const details = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -252,11 +252,7 @@ const details = (props) => {
                 >
                   {PRACTITIONER_GENDER &&
                     PRACTITIONER_GENDER.map((option) => (
-                      <MenuItem
-                        key={option.id}
-                        value={option.id}
-                        sx={(CommonStyleConstants().selectListItem, { minWidth: "100%" })}
-                      >
+                      <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                         {option.name}
                       </MenuItem>
                     ))}

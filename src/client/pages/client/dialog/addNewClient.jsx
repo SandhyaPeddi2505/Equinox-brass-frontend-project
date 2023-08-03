@@ -74,7 +74,7 @@ const AddNewClient = (props) => {
           dispatch(
             closeSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
           );
@@ -302,6 +302,15 @@ const AddNewClient = (props) => {
                             clearIcon={""}
                             options={locations || []}
                             sx={ClientStyles().dropdownInputStyle}
+                            ListboxProps={{
+                              style: {
+                                backgroundColor: "#fff",
+                                paddingTop: "12px",
+                                "&:hover": {
+                                  backgroundColor: "transparent"
+                                }
+                              }
+                            }}
                             getOptionLabel={(option) => option?.name}
                             renderInput={(params) => (
                               <TextField {...params} label={locales[language].DEFAULT_LOCATION} />
@@ -310,7 +319,7 @@ const AddNewClient = (props) => {
                               handleLocationChange(value);
                             }}
                             renderOption={(props, option) => (
-                              <ListItem {...props} key={option?.id}>
+                              <ListItem {...props} key={option?.id} sx={CommonStyleConstants().selectListItem}>
                                 {option?.name}
                               </ListItem>
                             )}

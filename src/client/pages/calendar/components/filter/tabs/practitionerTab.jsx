@@ -1,15 +1,16 @@
 import React, { useState } from "react";
-import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup } from "@mui/material";
+import { Grid, Box, Typography, Checkbox, FormControlLabel, FormGroup, IconButton } from "@mui/material";
 import FilterStyles from "../filterStyleConstant";
-import AppointmentStyles from "../../../../appointment/AppointmentStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import { Controller, useForm } from "react-hook-form";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
+import { Close } from "@mui/icons-material";
 
 const PractitionerTab = (props) => {
-  const { practitionerId, setPractitionerId, practitioner } = props;
+  const { practitionerId, setPractitionerId, practitioner, handleClose } = props;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -76,15 +77,27 @@ const PractitionerTab = (props) => {
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
-              <Typography sx={FilterStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
-              <Typography variant="caption" sx={FilterStyles().profileDesc}>
-                {locales[language].PROVIDER_CAPTION}
-              </Typography>
+              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+                <Box>
+                  <Typography sx={FilterStyles().profileTypography}>{locales[language].PROVIDER}</Typography>
+                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                    {locales[language].PROVIDER_CAPTION}
+                  </Typography>
+                </Box>
+                <IconButton
+                  aria-label="close"
+                  color="inherit"
+                  onClick={handleClose}
+                  sx={FilterStyles().practitionerIconClose}
+                >
+                  <Close sx={AppointmentStyles().appointmentClose} />
+                </IconButton>
+              </Box>
             </Box>
             <Box>
               <SearchInput
-                placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-                label={locales[language].SEARCH}
+                placeholder={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
+                label={locales[language].SEARCH.concat(" ", locales[language].PROVIDER)}
                 onChange={(e) => setSearchParam(e.target.value)}
                 sx={FilterStyles().searchBar}
               />

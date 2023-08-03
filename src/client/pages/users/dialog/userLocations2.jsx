@@ -184,6 +184,7 @@ const userLocations2 = (props) => {
         if (allRoles.id === selctedLoc) return as;
       });
     const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
+    setSelectedRoles([]);
     setNewLocation(selctedLoc[0]);
   };
   const renameKeys = (obj, newKeys) => {
@@ -233,7 +234,6 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
-    saveUser();
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -303,7 +303,6 @@ const userLocations2 = (props) => {
     if (formChipsState) setFormChipsState(false);
   };
   const saveUser = () => {
-    setIsLoading(true);
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
 
@@ -352,6 +351,25 @@ const userLocations2 = (props) => {
       },
       asyncRequest: true
     };
+
+    let count = 0;
+    payload.user.userLocationRoles.map((obj) => {
+      if (obj.roles.length === 0) {
+        count = count + 1;
+      }
+    });
+
+    if (count !== 0) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: successMessage.roleAssignMessage,
+          type: "error"
+        })
+      );
+      return;
+    }
+    setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;
@@ -461,6 +479,7 @@ const userLocations2 = (props) => {
     return locs;
   };
   const locationsListData = getLocationsObj();
+
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -523,13 +542,14 @@ const userLocations2 = (props) => {
                       handleLocationChange(event, newValue);
                     }}
                     renderOption={(props, option) => (
-                      <li sx={UserStyles().selectionLocationItem} {...props}>
+                      <ListItem sx={UserStyles().selectionLocationItem} {...props}>
                         {option.label}
-                      </li>
+                      </ListItem>
                     )}
                     options={locationsListData}
                     renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
-                  ></Autocomplete>
+                  />
+
                   {newlySelctedLocation && (
                     <>
                       <Box sx={{ display: "flex" }}>

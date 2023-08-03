@@ -9,6 +9,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import CustomTooltip from "./tootlTip";
 import { getAllChild } from "@utils/appointment";
 import { SERVICE_TYPES } from "@config/app-config";
+import "../index.scss";
 
 function ServicesTreeView({
   expanded,
@@ -98,7 +99,7 @@ function ServicesTreeView({
       defaultExpandIcon={<ChevronRight />}
       selected={serviceSelection}
       expanded={expanded}
-      sx={{ maxHeight: "240px", overflow: "auto" }}
+      sx={{ maxHeight: "270px", overflow: "auto" }}
     >
       {treeData.map((node) => {
         if (isNodeAvailable(searchParam, node)) {
