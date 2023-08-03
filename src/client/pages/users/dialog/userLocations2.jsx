@@ -298,7 +298,6 @@ const userLocations2 = (props) => {
       setAssignedLoc(allLocations);
     }
     if (newlySelctedLocation) {
-      console.log("fhfhdfh");
       setupNewLocation(!isSetupNewLocation);
       setNewLocation(null);
     }
