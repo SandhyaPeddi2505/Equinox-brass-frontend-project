@@ -76,9 +76,9 @@ function SearchField({
           {...props}
           value={option?.[optionId]}
           key={option?.[optionId]}
-          style={CommonStyleConstants().selectListItemAppointment}
+          sx={CommonStyleConstants().selectListItem}
         >
-          {` ${option?.[optionLabel]} 
+          {` ${option?.[optionLabel]}
           ( ${option.email} )`}
         </ListItem>
       )}

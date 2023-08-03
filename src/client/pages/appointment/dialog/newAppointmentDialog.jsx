@@ -277,12 +277,13 @@ const NewAppointmentDialog = ({
           setServicePackageSelection={setServicePackageSelection}
           servicePackageSelection={servicePackageSelection}
           handleRemoveService={handleRemoveService}
+          allTabsPayload={allTabsPayload}
         />
       )
     },
     {
       stepCount: 3,
-      caption: locales[language].SELECT_ADD_ONS.concat(locales[language].OPTIONAL),
+      caption: locales[language].SELECT_ADD_ONS.concat(" ", locales[language].OPTIONAL),
       subCaption: getAddonNames(serviceAddOns) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
