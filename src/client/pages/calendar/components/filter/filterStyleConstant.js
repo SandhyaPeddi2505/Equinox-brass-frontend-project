@@ -36,7 +36,7 @@ const FilterStyles = () => {
       color: "#fff",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "12px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
