@@ -51,7 +51,7 @@ function engagementInfo(props) {
               {locales[language].PILATES}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              {engagementData?.pilatesEngagement}
+              {engagementData?.pilatesEngagement || "--"}
             </Typography>
           </Box>
         </Grid>
@@ -61,7 +61,7 @@ function engagementInfo(props) {
               {locales[language].ANCILLARY}
             </Typography>
             <Typography variant="subtitle2" sx={ClientStyles().profileData}>
-              { `$ ${engagementData?.totalAncillarySpendInDollars}`}
+              { `$ ${engagementData?.totalAncillarySpendInDollars || "--"}`}
             </Typography>
           </Box>
         </Grid>

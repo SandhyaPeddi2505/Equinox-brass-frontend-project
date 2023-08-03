@@ -6,16 +6,20 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CARD_TYPES } from "@config/app-config";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
+import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import { withCookies, Cookies } from "react-cookie";
 import visaIcon from "@assets/images/svg/visa.svg";
 import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import discoverIcon from "@assets/images/svg/Discover.svg";
 const cardIcon = (type) => {
-  if (type?.toUpperCase() === CARD_TYPES.VISA) return <img src={visaIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.MASTER) return <img src={masterIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.DISCOVER) return <img src={discoverIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.AMEX) return <img src={amexIcon} />;
+  if (type?.toUpperCase() === CARD_TYPES.VISA?.toUpperCase()) return <img src={visaIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.MASTER?.toUpperCase()) return <img src={masterIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.DISCOVER?.toUpperCase()) return <img src={discoverIcon} />;
+  else if (type?.toUpperCase() === CARD_TYPES.AMEX?.toUpperCase()) return <img src={amexIcon} />;
+  else{
+    return  <Box><CreditCardOutlinedIcon/></Box> ;
+  }
 };
 
 function cardonFile(props) {
