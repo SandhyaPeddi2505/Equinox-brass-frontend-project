@@ -18,7 +18,7 @@ const cardIcon = (type) => {
   else if (type?.toUpperCase() === CARD_TYPES.DISCOVER?.toUpperCase()) return <img src={discoverIcon} />;
   else if (type?.toUpperCase() === CARD_TYPES.AMEX?.toUpperCase()) return <img src={amexIcon} />;
   else{
-    return  <Box><CreditCardOutlinedIcon/></Box> ;
+    return  <Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box> ;
   }
 };
 
@@ -77,7 +77,7 @@ function cardonFile(props) {
                 >
                   <Box>
                     <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
+                      sx={{paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
                       gutterBottom
                     >
                       {card.cardType}
@@ -170,10 +170,10 @@ function cardonFile(props) {
                     minWidth: "300px"
                   }}
                 >
-                  <FormControlLabel value={card?.cardNumber} control={<Radio />} />
+                  <FormControlLabel sx={{"&.MuiFormControlLabel-root":{marginLeft:"0px",marginRight:"0px"} }} value={card?.cardNumber} control={<Radio />} />
                   <Box>
                     <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
+                      sx={{paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
                       gutterBottom
                     >
                       {card.cardType}
