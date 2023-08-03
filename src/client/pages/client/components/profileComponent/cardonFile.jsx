@@ -170,7 +170,7 @@ function cardonFile(props) {
                     minWidth: "300px"
                   }}
                 >
-                  <FormControlLabel value={card.cardNumber} control={<Radio />} />
+                  <FormControlLabel value={card?.cardNumber} control={<Radio />} />
                   <Box>
                     <Typography
                       sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
@@ -230,7 +230,7 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber}
+                      {card.cardNumber?.slice(-4)}
                     </Typography>
                   </Box>
                   {cardIcon(card.cardType)}
