@@ -12,13 +12,19 @@ import visaIcon from "@assets/images/svg/visa.svg";
 import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import discoverIcon from "@assets/images/svg/Discover.svg";
+
 const cardIcon = (type) => {
-  if (type?.toUpperCase() === CARD_TYPES.VISA?.toUpperCase()) return <img src={visaIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.MASTER?.toUpperCase()) return <img src={masterIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.DISCOVER?.toUpperCase()) return <img src={discoverIcon} />;
-  else if (type?.toUpperCase() === CARD_TYPES.AMEX?.toUpperCase()) return <img src={amexIcon} />;
-  else{
-    return  <Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box> ;
+  const cardType = type?.toUpperCase();
+
+  switch (cardType) {
+    case CARD_TYPES.VISA?.toUpperCase():
+      return visaIcon;
+    case CARD_TYPES.MASTER?.toUpperCase():
+      return masterIcon;
+    case CARD_TYPES.DISCOVER?.toUpperCase():
+      return discoverIcon ;
+    case CARD_TYPES.AMEX?.toUpperCase():
+      return amexIcon;
   }
 };
 
@@ -135,10 +141,10 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber?.slice(-4)}
                     </Typography>
-                  </Box>
-                  {cardIcon(card.cardType)}
+                  </Box>{
+                    cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
+                  }                  
                 </Box>
               </Grid>
             ))}
@@ -230,10 +236,11 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber?.slice(-4)}
                     </Typography>
                   </Box>
-                  {cardIcon(card.cardType)}
+                  {
+                    cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
+                  }
                 </Box>
               ))}
           </RadioGroup>
