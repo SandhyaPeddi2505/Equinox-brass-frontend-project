@@ -117,7 +117,7 @@ export default function AddNewUserDialog(props) {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
