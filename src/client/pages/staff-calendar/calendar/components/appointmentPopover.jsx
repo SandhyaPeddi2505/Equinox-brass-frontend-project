@@ -33,7 +33,6 @@ import { first as _first } from "lodash";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
 
-
 export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
@@ -194,15 +193,21 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
     <>
       <Box
         sx={{
-          padding: "15px",
-          paddingLeft: "27px",
-          paddingTop: "9px",
-          maxWidth: "428px",
-          backgroundImage: `url(${popoverBgImage})`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "436px",
+          position: "relative",
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
-          borderRadius: "10px"
+          borderRadius: "10px",
+          padding: "9px 15px 15px 27px",
+          "&::before": {
+            backgroundColor: "white",
+            content: '""',
+            display: "block",
+            position: "absolute",
+            width: 12,
+            height: 12,
+            top: "50%",
+            transform: "translate(-50%, -50%) rotate(45deg)",
+            left: "calc(1% - 6px)"
+          }
         }}
       >
         <Box sx={CalendarStyles().popOverContent}>

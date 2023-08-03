@@ -64,11 +64,13 @@ const CalenderView = () => {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-  const fetchEventsList = () => {
+  const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
     const params = {
-      date: moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: date
+        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -561,7 +563,12 @@ const CalenderView = () => {
                 "aria-labelledby": "basic-button"
               }}
             >
-              <MenuItem sx={(CalendarStyles().filterListBg, { display: "flex-root" })}>
+              <MenuItem
+                sx={
+                  (CalendarStyles().filterListBg,
+                  { display: "flex-root", "&.MuiMenuItem-root": { "&:hover": { backgroundColor: "#fff" } } })
+                }
+              >
                 <FormGroup>
                   {APPOINTMENT_SORTING?.map(({ id, name }) => (
                     <FormControlLabel
