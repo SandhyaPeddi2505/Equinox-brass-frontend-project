@@ -141,7 +141,8 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
-                    </Typography>
+                       {card.cardNumber?.slice(-4)}
+                    </Typography>               
                   </Box>{
                     cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
                   }                  
@@ -236,7 +237,8 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
                       />
-                    </Typography>
+                      {card.cardNumber?.slice(-4)}
+                    </Typography>                
                   </Box>
                   {
                     cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
