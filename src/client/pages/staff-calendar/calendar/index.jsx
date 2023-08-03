@@ -124,7 +124,9 @@ const CalenderView = () => {
     setIsLoading(true);
     const data = {};
     data.endDate = date;
-    data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.startDate = weekStart
+      ? moment(weekStart).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     data.employeeId = navigations?.data?.employeeId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
