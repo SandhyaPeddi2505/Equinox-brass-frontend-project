@@ -113,7 +113,7 @@ export const preferences = createSlice({
 // NOTE: can remove this and use locations api directly later.
 // GET: locations, groupwise practitioners
 export const getPrefFormData = createAsyncThunk("getPrefFormData", (data) => {
-  return apiCall({ url: CLIENT.groupwisePractitioners(), method: "GET", data }).then((re) => re);
+  return apiCall({ url: CLIENT.groupwisePractitioners(data), method: "GET", data }).then((re) => re);
 });
 
 export const getPreferences = createAsyncThunk("getPreferences", (clientID) => {
