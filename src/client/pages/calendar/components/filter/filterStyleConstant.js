@@ -78,7 +78,7 @@ const FilterStyles = () => {
     p: "13px",
     paddingLeft: "18px",
     paddingBottom: "22px",
-    borderBottom: "1px solid rgba(208, 209, 214, 0.1)",
+    borderBottom: "0.50px #D0D1D6 solid",
     marginRight: "0px !important"
   };
   const addFiltersText = { fontWeight: "600", fontSize: "14px", color: "#1A1A1A", marginTop: "4px" };
@@ -104,21 +104,32 @@ const FilterStyles = () => {
   const tabsTitle = {
     borderBottom: "1px solid rgba(208, 209, 214, 0.1)",
     marginRight: "0px !important",
+    opacity: 0.6,
     color: "#1A1A1A",
-    fontWeight: "600",
     fontSize: "14px",
+    fontWeight: "600",
     alignItems: "flex-start",
-    paddingLeft: "24px !important"
+    paddingLeft: "24px !important",
+    "&.MuiTab-root": {
+      height: "70px"
+    },
+    "&.Mui-selected": {
+      color: "#1A1A1A",
+      fontWeight: "600",
+      fontSize: "14px",
+      opacity: "1"
+    }
   };
   const clearAllText = {
+    color: "#8C71DF",
+    opacity: 0.5,
     fontWeight: "600",
     fontSize: "12px",
     marginLeft: "12px",
-    color: "#8C71DF",
     textTransform: "capitalize",
     textDecoration: "underline"
   };
-  const selectedFilterText = { fontColor: "#484848", color: "#484848", fontWeight: "400", fontSize: "12px" };
+  const selectedFilterText = { color: "rgba(72, 72, 72, 0.28)", fontWeight: "400", fontSize: "12px" };
   const checkBoxText = { fontWeight: "400", fontSize: "14px", color: (theme) => theme.palette.header.groupText };
   const customerIconClose = {
     left: "185px",
