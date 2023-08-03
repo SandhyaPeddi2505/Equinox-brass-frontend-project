@@ -4,7 +4,6 @@ const FilterStyles = () => {
   const profileTypography = {
     fontWeight: "700",
     fontSize: "16px",
-    marginTop: "12px",
     color: (theme) => theme.palette.header.groupText
   };
   const profileDesc = {
@@ -13,11 +12,12 @@ const FilterStyles = () => {
     marginTop: "12px",
     color: (theme) => theme.palette.secondary.grey
   };
-  const searchBar = { width: "400px", marginBottom: "26px" };
-  const customerIdContainer = { display: "flex" };
+  const searchBar = { width: "500px", marginBottom: "26px" };
+  const customerIdContainer = { display: "flex", marginTop: "4px" };
   const checkBoxStyle = {
     borderRadius: 0,
     color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
     "&.Mui-checked": { color: "#8C71DF" }
   };
   const dateCalender = {
@@ -29,7 +29,7 @@ const FilterStyles = () => {
   const appointmentTabs = {
     flexGrow: 1,
     backgroundColor: "transparent",
-    maxWidth: { xs: 700, sm: 700, lg: 450 },
+    maxWidth: { xs: 700, sm: 700, lg: 620 },
     paddingTop: "0",
     paddingBottom: "0",
     [`& .MuiTabs-scrollButtons`]: {
@@ -120,6 +120,31 @@ const FilterStyles = () => {
   };
   const selectedFilterText = { fontColor: "#484848", color: "#484848", fontWeight: "400", fontSize: "12px" };
   const checkBoxText = { fontWeight: "400", fontSize: "14px", color: (theme) => theme.palette.header.groupText };
+  const customerIconClose = {
+    left: "185px",
+    bottom: "6px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const dateIconClose = {
+    left: "409px",
+    bottom: "6px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const genderIconClose = {
+    left: "412px",
+    bottom: "6px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const practitionerIconClose = {
+    left: "185px",
+    bottom: "6px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
+  const servicesIconClose = {
+    left: "65px",
+    bottom: "6px",
+    "&:hover": { backgroundColor: "transparent" }
+  };
   return {
     boxContentStyle,
     boxContentChildStyle,
@@ -144,7 +169,12 @@ const FilterStyles = () => {
     addFiltersText,
     clearAllText,
     selectedFilterText,
-    checkBoxText
+    checkBoxText,
+    customerIconClose,
+    dateIconClose,
+    genderIconClose,
+    practitionerIconClose,
+    servicesIconClose
   };
 };
 

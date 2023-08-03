@@ -463,6 +463,7 @@
   "OTHER": "Other",
   "SEARCH_CUSTOMERS": "Search Customers",
   "SEARCH_CUSTOMERS_CAPTION": "Please select customer by name, member Id, email",
+  "SEARCH_MEMBER_ID_NAME":"Search member ID, Name",
   "DATE_CAPTION": "Please select date to filter scheduler",
   "GENDER_CAPTION": "Please select gender to filter scheduler",
   "PROVIDER": "Provider",

@@ -451,7 +451,8 @@ const AppointmentStyles = () => {
   };
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const profileDetailsImageStyle = {
     width: "16px",

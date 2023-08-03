@@ -207,8 +207,8 @@ const FilterDialogTabs = ({
           open={open}
           onClose={onClose}
           fullWidth
-          maxWidth="md"
-          sx={{ width: "1200px", margin: "auto" }}
+          maxWidth="lg"
+          sx={{ width: "1000px", margin: "auto" }}
         >
           <DialogContent sx={FilterStyles().appointmentDialogContent}>
             <Box sx={FilterStyles().tabWrapper}>
@@ -258,6 +258,7 @@ const FilterDialogTabs = ({
               <TabPanel value={value} index={1}>
                 <CustomerTab
                   customers={customers}
+                  handleClose={onClose}
                   setCustomers={setCustomers}
                   clearCustomer={clearCustomer}
                   customerId={customerId}
@@ -272,7 +273,7 @@ const FilterDialogTabs = ({
                 </Box>
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <DateTab datePref={datePref} setDatePref={setDatePref} />
+                <DateTab datePref={datePref} setDatePref={setDatePref} handleClose={onClose} />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
                     {locales[language].APPLY}
@@ -282,6 +283,7 @@ const FilterDialogTabs = ({
               <TabPanel value={value} index={3}>
                 <ServicesTab
                   serviceSelection={serviceSelection}
+                  handleClose={onClose}
                   serviceGroupsData={serviceGroupsData}
                   setServiceSelection={setServiceSelection}
                   selectedGroupId={selectedGroupId}
@@ -297,7 +299,7 @@ const FilterDialogTabs = ({
                 </Box>
               </TabPanel>
               <TabPanel value={value} index={4}>
-                <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} />
+                <GenderTab genderPref={genderPref} setGenderPref={setGenderPref} handleClose={onClose} />
                 <Box sx={FilterStyles().applyBtnWrapper}>
                   <Button autoFocus sx={FilterStyles().appointmentDoneBtn} onClick={() => filterData(reqBody)}>
                     {locales[language].APPLY}
@@ -307,6 +309,7 @@ const FilterDialogTabs = ({
               <TabPanel value={value} index={5}>
                 <PractitionerTab
                   practitioner={practitionersData}
+                  handleClose={onClose}
                   practitionerId={practitionerId}
                   setPractitionerId={setPractitionerId}
                 />
