@@ -316,9 +316,11 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          <Box sx={CalendarStyles().shuffelIcon}>
-            <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
-          </Box>
+          {event?.isRecurring && (
+            <Box sx={CalendarStyles().shuffelIcon}>
+              <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+            </Box>
+          )}
         </Box>
       </>
     );
