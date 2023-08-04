@@ -11,6 +11,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { locales } from "@translations";
 import { tabsClasses } from "@mui/material/Tabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
+import { PRACTITIONER_TYPES } from "@config/app-config";
 
 
 const SelectPractitionerPreference = ({
@@ -243,12 +244,12 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData.practitioners?.map((pract) => {
                 return (
-                  pract.gender.toLowerCase() === "male" && (
+                  pract?.gender?.toLowerCase() === PRACTITIONER_TYPES.MALE?.toLowerCase() && (
                     <FormControlLabel
-                      key={pract.id}
-                      value={pract.id}
+                      key={pract?.id}
+                      value={pract?.id}
                       control={<Radio sx={ClientStyles().radioButtonStyle} />}
-                      label={`${pract.firstName} ${pract.lastName}`}
+                      label={`${pract?.firstName} ${pract?.lastName}`}
                     />
                   )
                 );
@@ -274,12 +275,12 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender.toLowerCase() === "female" && (
+                  pract?.gender?.toLowerCase() === PRACTITIONER_TYPES.FEMALE?.toLowerCase() && (
                     <FormControlLabel
-                      key={pract.id}
-                      value={pract.id}
+                      key={pract?.id}
+                      value={pract?.id}
                       control={<Radio sx={ClientStyles().radioButtonStyle} />}
-                      label={`${pract.firstName} ${pract.lastName}`}
+                      label={`${pract?.firstName} ${pract?.lastName}`}
                     />
                   )
                 );
@@ -305,12 +306,12 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender.toLowerCase() === "non binary" && (
+                  pract?.gender?.toLowerCase() === PRACTITIONER_TYPES.NA.toLowerCase() && (
                     <FormControlLabel
-                      key={pract.id}
-                      value={pract.id}
+                      key={pract?.id}
+                      value={pract?.id}
                       control={<Radio sx={ClientStyles().radioButtonStyle} />}
-                      label={`${pract.firstName} ${pract.lastName}`}
+                      label={`${pract?.firstName} ${pract?.lastName}`}
                     />
                   )
                 );
