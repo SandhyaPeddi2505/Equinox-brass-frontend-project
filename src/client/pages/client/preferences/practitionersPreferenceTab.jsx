@@ -305,7 +305,7 @@ const SelectPractitionerPreference = ({
             {currentGroupData &&
               currentGroupData?.practitioners?.map((pract) => {
                 return (
-                  pract.gender.toLowerCase() === "non binary" && (
+                  pract.gender.toLowerCase() === "non-binary" && (
                     <FormControlLabel
                       key={pract.id}
                       value={pract.id}
