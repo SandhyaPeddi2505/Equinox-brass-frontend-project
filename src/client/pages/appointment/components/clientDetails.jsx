@@ -11,7 +11,7 @@ import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
 import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
-import { first as _first } from "lodash";
+import { first as _first, takeRight as _takeRight } from "lodash";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 
 const ClientDetails = ({ detailsData }) => {
@@ -93,7 +93,7 @@ const ClientDetails = ({ detailsData }) => {
                   alt="card-icon"
                 />
               )}
-              XXXX XXXX XXXX {_first(detailsData.cardOnFile)?.cardNumber}
+              XXXX XXXX XXXX {_takeRight(_first(detailsData.cardOnFile)?.cardNumber?.replace(/\s/g, ""), 4).join("")}
               {detailsData.cardOnFile.length - 1 > 0 ? (
                 <Link sx={AppointmentStyles().linkStyle}>
                   <CardsMenu

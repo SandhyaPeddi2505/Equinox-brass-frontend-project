@@ -6,7 +6,7 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CARD_TYPES } from "@config/app-config";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
-import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import { withCookies, Cookies } from "react-cookie";
 import visaIcon from "@assets/images/svg/visa.svg";
 import amexIcon from "@assets/images/svg/AmericanExpress.svg";
@@ -22,7 +22,7 @@ const cardIcon = (type) => {
     case CARD_TYPES.MASTER?.toUpperCase():
       return masterIcon;
     case CARD_TYPES.DISCOVER?.toUpperCase():
-      return discoverIcon ;
+      return discoverIcon;
     case CARD_TYPES.AMEX?.toUpperCase():
       return amexIcon;
   }
@@ -68,7 +68,7 @@ function cardonFile(props) {
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
-              <Grid item lg={4} md={4}>
+              <Grid item lg={4} md={4} key={card.cardType}>
                 <Box
                   sx={{
                     display: "flex",
@@ -82,10 +82,7 @@ function cardonFile(props) {
                   }}
                 >
                   <Box>
-                    <Typography
-                     sx={ClientStyles().cardType}
-                      gutterBottom
-                    >
+                    <Typography sx={ClientStyles().cardType} gutterBottom>
                       {card.cardType}
                     </Typography>
                     <Typography
@@ -141,11 +138,16 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
-                       {card.cardNumber?.slice(-4)}
-                    </Typography>               
-                  </Box>{
-                    cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
-                  }                  
+                      {card.cardNumber?.slice(-4)}
+                    </Typography>
+                  </Box>
+                  {cardIcon(card.cardType) ? (
+                    <img src={cardIcon(card.cardType)} />
+                  ) : (
+                    <Box sx={{ marginTop: "12px" }}>
+                      <CreditCardOutlinedIcon />
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             ))}
@@ -165,6 +167,7 @@ function cardonFile(props) {
               cardOnFileData.length > 0 &&
               cardOnFileData.map((card, index) => (
                 <Box
+                  key={card.cardType}
                   sx={{
                     display: "flex",
                     pr: 1,
@@ -179,10 +182,7 @@ function cardonFile(props) {
                 >
                   <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.cardNumber} control={<Radio />} />
                   <Box>
-                    <Typography
-                      sx={ClientStyles().cardType}
-                      gutterBottom
-                    >
+                    <Typography sx={ClientStyles().cardType} gutterBottom>
                       {card.cardType}
                     </Typography>
                     <Typography
@@ -238,11 +238,15 @@ function cardonFile(props) {
                         sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
                       />
                       {card.cardNumber?.slice(-4)}
-                    </Typography>                
+                    </Typography>
                   </Box>
-                  {
-                    cardIcon(card.cardType)?<img src={cardIcon(card.cardType)} />:<Box sx={{marginTop:"12px"}}><CreditCardOutlinedIcon/></Box>
-                  }
+                  {cardIcon(card.cardType) ? (
+                    <img src={cardIcon(card.cardType)} />
+                  ) : (
+                    <Box sx={{ marginTop: "12px" }}>
+                      <CreditCardOutlinedIcon />
+                    </Box>
+                  )}
                 </Box>
               ))}
           </RadioGroup>
