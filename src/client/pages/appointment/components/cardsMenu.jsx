@@ -1,6 +1,7 @@
 import { Button, Menu, MenuItem } from "@mui/material";
 import React, { useState } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
+import { takeRight as _takeRight } from "lodash";
 
 const HoverMenu = (props) => {
   const { anchor, buttonLabel, cardImages, handleAction, options } = props;
@@ -55,7 +56,7 @@ const HoverMenu = (props) => {
                     {cardImages[option.cardType] && (
                       <img src={cardImages[option.cardType]} style={AppointmentStyles().visaIconStyle} />
                     )}{" "}
-                    XXXX XXXX XXXX {option.cardNumber}
+                    XXXX XXXX XXXX {_takeRight(option.cardNumber?.replace(/\s/g, ""), 4)?.join("")}
                   </MenuItem>
                 );
               })

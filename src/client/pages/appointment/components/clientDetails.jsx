@@ -1,18 +1,18 @@
 import React from "react";
-import { Typography, Box, Grid, Divider, Link } from "@mui/material";
+import { Typography, Box, Grid, Divider, Link, Chip } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
-import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import VISA from "@assets/images/svg/visa.svg";
 import MASTER from "@assets/images/svg/Mastercard.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
-import { first as _first } from "lodash";
+import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
+import { first as _first, takeRight as _takeRight } from "lodash";
+import ClientStyles from "@pages/client/ClientStyleConstants";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -43,9 +43,20 @@ const ClientDetails = ({ detailsData }) => {
                 <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].CLIENT_TYPE} -{" "}
-                <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.status}</span>
+                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member && (
+                  <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
+                )}
+                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.nonMember && (
+                  <Chip
+                    label={locales[language].NON_MEMBER}
+                    size="small"
+                    sx={ClientStyles().profileChipNonMember}
+                  ></Chip>
+                )}
+                {(detailsData?.membershipStatus === MEMBERSHIP_TYPE.expired ||
+                  detailsData?.membershipStatus === null) && (
+                  <Chip label={locales[language].EXPIRED} size="small" sx={ClientStyles().profileChipExpired}></Chip>
+                )}
               </Typography>
             </Box>
           </Typography>
@@ -82,7 +93,7 @@ const ClientDetails = ({ detailsData }) => {
                   alt="card-icon"
                 />
               )}
-              XXXX XXXX XXXX {_first(detailsData.cardOnFile)?.cardNumber}
+              XXXX XXXX XXXX {_takeRight(_first(detailsData.cardOnFile)?.cardNumber?.replace(/\s/g, ""), 4).join("")}
               {detailsData.cardOnFile.length - 1 > 0 ? (
                 <Link sx={AppointmentStyles().linkStyle}>
                   <CardsMenu

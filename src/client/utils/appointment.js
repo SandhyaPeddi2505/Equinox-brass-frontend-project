@@ -382,8 +382,12 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
 export const getAllParentServiceNames = (services, id, parentServiceIdList, list = []) => {
   if (services?.length) {
     services.forEach((item) => {
-      if (parentServiceIdList.includes(item.id)) {
-        list.push(item.name);
+      if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
+        if (item.name) {
+          list.push(item.name);
+        } else {
+          list.push(item.serviceName);
+        }
 
         return getAllParentServiceNames(item.services, id, parentServiceIdList, list);
       }
