@@ -6,7 +6,7 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 import { useDispatch, useSelector } from "react-redux";
 import { locales } from "@translations";
 import moment from "moment";
-import { REGEX,REDUX_KEYS, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
+import { REGEX, REDUX_KEYS, constants, DATE_CONFIG, days, week, months, calenderInverval } from "@config/app-config";
 import Caution from "@assets/images/svg/caution.svg";
 import {
   fetcCheckAvailiblityServices,
@@ -36,7 +36,7 @@ import {
 } from "@mui/material";
 import { showSnackBar } from "@redux/slices/global";
 import { daysCheckBoxes } from "@utils/recurringAppointment";
-import {get} from "lodash";
+import { get, isEmpty } from "lodash";
 
 const RecurringAppointment = ({
   selectedSlots,
@@ -59,8 +59,16 @@ const RecurringAppointment = ({
   nextDate?.setDate(startDate?.getDate() + 1);
   const [endDate, setEndDate] = useState(new Date(nextDate));
   const [radioValue, setRadioValue] = useState(constants.ONDAY);
-  const [dayChange, SetDayChange] = useState(filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.day ? filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.day : 1);
-  const [weekChange, SetWeekChange] = useState(filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.week ? filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.week : 1);
+  const [dayChange, SetDayChange] = useState(
+    filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.day
+      ? filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.day
+      : 1
+  );
+  const [weekChange, SetWeekChange] = useState(
+    filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.week
+      ? filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.day_of_month?.week
+      : 1
+  );
   const [selectedWeekChange, SetselectedWeekChange] = useState("First");
   const [selectedDayChange, SetselectedDayChange] = useState("Monday");
   const [disableOnDay, setDisableOnDay] = useState(false);
@@ -126,13 +134,13 @@ const RecurringAppointment = ({
   ]);
   useEffect(() => {
     if (filteredMultiRecurringPayload?.length) {
-      const dateOnDayInput=filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.date_of_month;
+      const dateOnDayInput =
+        filteredMultiRecurringPayload[0]?.recurring?.recurring_type_selections?.month?.date_of_month;
       serviceSelectedData();
-      setOnDayInput(dateOnDayInput)
-    }
-    else{
+      setOnDayInput(dateOnDayInput);
+    } else {
       setDaysCheckBoxesData([...daysCheckBoxesData]);
-    }   
+    }
   }, [filteredMultiRecurringPayload]);
 
   const serviceSelectedData = () => {
@@ -278,8 +286,7 @@ const RecurringAppointment = ({
     if (!date) {
       setEndDateError(true);
       setIsAvailablity(true);
-    }
-    else {
+    } else {
       if (date >= nextDate) {
         setEndDateError(false);
         setIsAvailablity(false);
@@ -294,10 +301,11 @@ const RecurringAppointment = ({
   const checkAvailabilityCall = (payload) => {
     setIsLoading(true);
     setDaysCheckBoxesData([...daysCheckBoxesData]);
-      dispatch(fetcCheckAvailiblityServices(payload))
+    dispatch(fetcCheckAvailiblityServices(payload))
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
+        console.log(resp);
         if (resp?.availability) {
           setIsLoading(false);
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
@@ -313,8 +321,9 @@ const RecurringAppointment = ({
           setErrorString(null);
         } else {
           dispatch(setEventRecurringState({ state: true, data: true }));
-         
-          setErrorString(get(resp?.messages[0],"errorMessage",null));
+          if (!isEmpty(resp?.messages)) {
+            setErrorString(get(resp?.messages[0], "errorMessage", null));
+          }
           setIsLoading(false);
         }
       })
@@ -624,21 +633,21 @@ const RecurringAppointment = ({
     if (!date) {
       setDatePickerError(true);
       setIsAvailablity(true);
-    } 
-    else {
-      const today = new Date();today.setHours(0, 0, 0, 0);
+    } else {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
       if (date >= today) {
         setDatePickerError(false);
         setIsAvailablity(false);
-        setStartValidError(false)
+        setStartValidError(false);
       } else {
         setDatePickerError(true);
         setIsAvailablity(true);
-        setStartValidError(true)
+        setStartValidError(true);
       }
     }
     setStartDate(date);
-    setEndDate(handelNextDate);     
+    setEndDate(handelNextDate);
   };
   return (
     <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
@@ -661,7 +670,9 @@ const RecurringAppointment = ({
             </LocalizationProvider>
 
             {datePickerError && (
-              <Box sx={{ color: (theme) => theme.palette.error.main }}>{startValidError?locales[language].STARTVALID:locales[language].STARTREQUIRED}</Box>
+              <Box sx={{ color: (theme) => theme.palette.error.main }}>
+                {startValidError ? locales[language].STARTVALID : locales[language].STARTREQUIRED}
+              </Box>
             )}
           </Box>
         </Grid>
@@ -729,7 +740,9 @@ const RecurringAppointment = ({
               </LocalizationProvider>
             </Box>
             {endDateError && (
-              <Box sx={{ color: (theme) => theme.palette.error.main }}>{endValidError?locales[language].STARTVALID:locales[language].ENDREQUIRED}</Box>
+              <Box sx={{ color: (theme) => theme.palette.error.main }}>
+                {endValidError ? locales[language].STARTVALID : locales[language].ENDREQUIRED}
+              </Box>
             )}
           </Box>
         </Grid>

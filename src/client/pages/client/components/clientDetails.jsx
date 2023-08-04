@@ -33,6 +33,7 @@ const Client = (props) => {
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
@@ -137,7 +138,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
                   <Typography sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />
