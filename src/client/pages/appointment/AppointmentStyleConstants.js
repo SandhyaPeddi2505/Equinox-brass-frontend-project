@@ -259,6 +259,13 @@ const AppointmentStyles = () => {
     boxShadow: "none"
   };
   const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const summarySubTitleDescription = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    paddingBottom: "12px",
+    borderBottom: "0.35px #BABAC0 solid"
+  };
   const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
   const summaryDataLabel = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
   const bookingSummaryTitle = {
@@ -846,6 +853,7 @@ const AppointmentStyles = () => {
     notesDescription,
     summaryBackButton,
     summarySelectButton,
+    summarySubTitleDescription,
     locationRadioInfo,
     dividerText,
     userDialogContainerWidth,

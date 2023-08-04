@@ -1,4 +1,4 @@
-import "@pages/calendar/react-big-calendar.css";
+import "@pages/staff-calendar/react-big-staff-calendar.css";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
