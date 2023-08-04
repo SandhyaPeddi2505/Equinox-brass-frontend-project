@@ -12,20 +12,9 @@ const Client = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [clientDialogopen, setClientDialogopen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true); // loading of data
+  const [isLoading, setIsLoading] = useState(false); // loading of data
 
   const dispatch = useDispatch();
-  useEffect(() => {
-    setIsLoading(true);
-    dispatch(fetchClientList())
-      .unwrap()
-      .then((response) => {
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
-  }, []);
 
   const dialogHandleClose = () => {
     setIsLoading(true);

@@ -12,7 +12,7 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import FormControl from "@mui/material/FormControl";
 import Alert from "@mui/material/Alert";
 import moment from "moment";
-import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
+import { DATE_CONFIG, TIME_FORMAT, errorMessage } from "@config/app-config";
 import _ from "lodash";
 import { getCachedUser } from "@config/msal-auth";
 
@@ -49,7 +49,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
       eventInstanceId: customerData?.id,
       clientId: customerData?.customerId,
       cancelledBy: eventCancelledBy?.username?.toLowerCase(),
-      cancellationReason: reason,
+      cancellationReason: data.reason,
       isRecurring
     };
 
@@ -59,6 +59,7 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
       .then((resp) => {
         setResponse(resp);
         setAppointmentSuccess(true);
+        onClose();
       });
   };
   return (
@@ -129,23 +130,38 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 ) : (
                   " "
                 )}
-                <TextField
-                  sx={DialogStyles().commentTextBox}
-                  maxRows={5}
-                  multiline
-                  fullWidth
-                  id="outlined-basic"
-                  label="Comments"
-                  variant="outlined"
+                <Controller
+                  name="reason"
+                  control={control}
+                  rules={{
+                    required: errorMessage.Required
+                  }}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder={locales[language].CANCELLATION_REASON}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <TextField
+                        multiline
+                        maxRows={5}
+                        sx={DialogStyles().commentTextBox}
+                        id="reason"
+                        name="reason"
+                        label={locales[language].COMMENTS}
+                        variant="outlined"
+                        placeholder={locales[language].CANCELLATION_REASON}
+                        fullWidth
+                        {...field}
+                        error={error}
+                        helperText={error ? error.message : null}
+                        onChange={(e) => {
+                          field.onChange(e);
+                        }}
+                      />
+                    </>
+                  )}
                 />
                 <Button
                   type="submit"
                   autoFocus
-                  onClick={() => {
-                    onClose();
-                  }}
                   sx={DialogStyles().appointmentCancelBtn}
                 >
                   {locales[language].CANCEL_APPOINTMENT}
