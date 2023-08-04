@@ -272,7 +272,7 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {customerData?.customerId ? (
+        {!isEmpty(customerData) ? (
           <>
             {" "}
             {hasAccess(PERMISSIONS.CancelBooking) && (
