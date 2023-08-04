@@ -45,7 +45,6 @@ const ClientDetails = ({ detailsData }) => {
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
-                {locales[language].CLIENT_TYPE} -{" "}
                 {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member && (
                   <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                 )}
