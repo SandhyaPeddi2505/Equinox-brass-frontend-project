@@ -43,17 +43,17 @@ const ClientDetails = ({ detailsData }) => {
                 <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member && (
+                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member.toUpperCase() && (
                   <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                 )}
-                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.nonMember && (
+                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.nonMember.toUpperCase() && (
                   <Chip
                     label={locales[language].NON_MEMBER}
                     size="small"
                     sx={ClientStyles().profileChipNonMember}
                   ></Chip>
                 )}
-                {(detailsData?.membershipStatus === MEMBERSHIP_TYPE.expired ||
+                {(detailsData?.membershipStatus === MEMBERSHIP_TYPE.expired.toUpperCase() ||
                   detailsData?.membershipStatus === null) && (
                   <Chip label={locales[language].EXPIRED} size="small" sx={ClientStyles().profileChipExpired}></Chip>
                 )}

@@ -118,7 +118,9 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
                         <Typography sx={AppointmentStyles().summarySubTitle}>
                           {get(item, "selectedPractitioner.name", "").split(" ")[0]}
                         </Typography>
-                        <Typography sx={AppointmentStyles().summaryDataLabel}>{item.parentServicesName} {"-"} {item?.name}</Typography>
+                        <Typography sx={AppointmentStyles().summaryDataLabel}>
+                          {item.masterServicesName} {"-"} {item?.name}
+                        </Typography>
                       </Box>
                     );
                   }

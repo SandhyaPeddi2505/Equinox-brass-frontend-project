@@ -68,7 +68,7 @@ export default function ProfileDetails({ profileDetails }) {
               {locales[language].BIRTHDATE_SMALL}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {moment(profileDetails?.dob).format(DATE_CONFIG.FORMAT)}
+              {profileDetails?.dob ? moment(profileDetails?.dob).format(DATE_CONFIG.FORMAT) : ""}
             </Typography>
           </Box>
         </Grid>
