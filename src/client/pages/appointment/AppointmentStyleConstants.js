@@ -26,7 +26,7 @@ const AppointmentStyles = () => {
       }
     }
   };
-  const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
+  const addNewCustomerWrapper = { margin: "32px 55px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
@@ -52,7 +52,7 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
-    width: "75%",
+    width: "74%",
     color: "#55565E"
   };
   const tabsButton = {
