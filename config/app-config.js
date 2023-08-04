@@ -88,7 +88,8 @@ module.exports = {
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
     availabilityUpdated: "Availbility Updated Successfully",
-    paymentUpdated: "Payment Updated Successfully"
+    paymentUpdated: "Payment Updated Successfully",
+    roleAssignMessage: "Please Assign The Roles For Locations"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -394,7 +395,7 @@ module.exports = {
     VISA: "VISA",
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
-    AMEX: "AMEX"
+    AMEX: "AmericanExpress"
   },
   ERROR_STATUS_CODE: {
     CODE_400: 400,

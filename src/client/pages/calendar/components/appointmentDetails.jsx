@@ -272,19 +272,26 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {hasAccess(PERMISSIONS.CancelBooking) && (
-          <Button
-            type="submit"
-            onClick={() => setAppointmentCancel(true)}
-            sx={DialogStyles().appointmentCancelBtnBorder}
-          >
-            {locales[language].CANCEL_APPOINTMENT}
-          </Button>
-        )}
-        {hasAccess(PERMISSIONS.RescheduleBooking) && (
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
-            {locales[language].RESCHEDULE}
-          </Button>
+        {customerData?.customerId ? (
+          <>
+            {" "}
+            {hasAccess(PERMISSIONS.CancelBooking) && (
+              <Button
+                type="submit"
+                onClick={() => setAppointmentCancel(true)}
+                sx={DialogStyles().appointmentCancelBtnBorder}
+              >
+                {locales[language].CANCEL_APPOINTMENT}
+              </Button>
+            )}
+            {hasAccess(PERMISSIONS.RescheduleBooking) && (
+              <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+                {locales[language].RESCHEDULE}
+              </Button>
+            )}
+          </>
+        ) : (
+          ""
         )}
       </Box>
     </>

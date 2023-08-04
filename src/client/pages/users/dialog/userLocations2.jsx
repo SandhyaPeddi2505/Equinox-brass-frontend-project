@@ -184,6 +184,7 @@ const userLocations2 = (props) => {
         if (allRoles.id === selctedLoc) return as;
       });
     const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
+    setSelectedRoles([]);
     setNewLocation(selctedLoc[0]);
   };
   const renameKeys = (obj, newKeys) => {
@@ -233,7 +234,7 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
-    saveUser();
+    setShowSaveCancel(true);
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -303,7 +304,6 @@ const userLocations2 = (props) => {
     if (formChipsState) setFormChipsState(false);
   };
   const saveUser = () => {
-    setIsLoading(true);
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
 
@@ -352,6 +352,25 @@ const userLocations2 = (props) => {
       },
       asyncRequest: true
     };
+
+    let count = 0;
+    payload.user.userLocationRoles.map((obj) => {
+      if (obj.roles.length === 0) {
+        count = count + 1;
+      }
+    });
+
+    if (count !== 0) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: successMessage.roleAssignMessage,
+          type: "error"
+        })
+      );
+      return;
+    }
+    setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;

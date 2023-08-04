@@ -144,7 +144,7 @@ const PractitionerServices = (props) => {
       const grpServiceIds = [];
       dt?.services?.length > 0 &&
         dt.services.map((s) => {
-          if (selectedIds.some((sel) => sel.id === s.id)) grpServiceIds.push(s.id);
+          if (selectedIds.some((sel) => sel?.id === s?.id)) grpServiceIds.push(s?.id);
           s?.services?.length > 0 &&
             s.services.map((ss) => {
               if (selectedIds.some((sel) => sel.id === ss.id)) grpServiceIds.push(ss.id);

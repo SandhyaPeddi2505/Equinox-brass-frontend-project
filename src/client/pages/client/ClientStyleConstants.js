@@ -21,6 +21,7 @@ const ClientStyles = () => {
       backgroundColor: "transparent"
     }
   };
+const  cardOnRadio={"&.MuiFormControlLabel-root":{marginLeft:"0px",marginRight:"0px"} }
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -351,7 +352,8 @@ const ClientStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
@@ -767,6 +769,8 @@ const ClientStyles = () => {
   };
   const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
   const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
+  const engagementDataInfo = { display: "flex", justifyContent: "space-between", marginTop: "32px" };
+  const cardType = {paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText };
   return {
     clientPaper,
     listItemParentBox,
@@ -887,7 +891,10 @@ const ClientStyles = () => {
     appointmentHistoryTableHead,
     selectList,
     notesTypoLabel,
-    fiberManualRecordRoundedIcon
+    fiberManualRecordRoundedIcon,
+    engagementDataInfo,
+    cardType,
+    cardOnRadio
   };
 };
 

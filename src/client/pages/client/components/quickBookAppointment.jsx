@@ -416,9 +416,17 @@ const QuickBookAppointment = ({
       setServiceSelectionGrouped(modifiedData);
     }
   }, [serviceSelection, servicePackageSelection]);
+
+  useEffect(() => {
+    if (currentStep > 0) {
+      setIsShowBackButton(true);
+    } else {
+      setIsShowBackButton(false);
+    }
+  }, [currentStep]);
+
   useEffect(() => {
     if (clientDetails && !isEmpty(clientDetails)) {
-      setIsShowBackButton(true);
       setIsShowAddAppointmentLine(true);
       setCustomerId(clientDetails.clientId);
       setSelectedCustomer({

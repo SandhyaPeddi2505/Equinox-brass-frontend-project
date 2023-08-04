@@ -13,7 +13,12 @@ const CommonStyleConstants = () => {
     backgroundColor: "#fff !important"
   };
 
-  const stepperStepsColumn = { minWidth: "md", maxWidth: "lg", height: "518px", overflowY: "auto" };
+  const stepperStepsColumn = {
+    minWidth: "md",
+    maxWidth: "lg",
+    height: { xxxl: "1000px", xxl: "729px", xl: "550px", lg: "518px", md: "518px", sm: "113px" },
+    overflowY: "auto"
+  };
 
   const stepperCloseButtonsRight = {
     display: "flex",
@@ -28,9 +33,9 @@ const CommonStyleConstants = () => {
     paddingBottom: "2px",
     paddingTop: "2px",
     position: "fixed",
-    right: { xxxl: "729px", xxl: "243px", xl: "550px", lg: "12px", md: "12px", sm: "113px" },
-    bottom: { xxxl: "298px", xxl: "209px", xl: "550px", lg: "36px", md: "36px", sm: "113px" },
-    width: { xxxl: "50%", xxl: "42%", xl: "50%", lg: "68%", md: "68%", sm: "113px" },
+    right: { xxxl: "729px", xxl: "243px", xl: "550px", doublelg: "36px", lg: "12px", md: "12px", sm: "113px" },
+    bottom: { xxxl: "298px", xxl: "209px", xl: "550px", doublelg: "56px", lg: "36px", md: "36px", sm: "113px" },
+    width: { xxxl: "50%", xxl: "42%", xl: "50%", doublelg: "68%", lg: "68%", md: "68%", sm: "113px" },
     backgroundColor: "#fafafa"
   };
   const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
