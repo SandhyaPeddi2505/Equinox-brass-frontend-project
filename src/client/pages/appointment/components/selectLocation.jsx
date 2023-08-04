@@ -152,7 +152,7 @@ const SelectLocation = ({
           <Typography
             sx={AppointmentStyles().selectLocDescNote}
             dangerouslySetInnerHTML={{
-              __html: `Note: ${preferredLocationName.notes}`
+              __html: `Note: ${preferredLocationName.notes || ""}`
             }}
           />
         )}
