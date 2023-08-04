@@ -4,7 +4,6 @@ import AppointmentStyles from "../AppointmentStyleConstants";
 
 import dialogUserImg from "@assets/images/user-img.png";
 import memberIdIcon from "@assets/images/svg/member-id-icon.svg";
-import clientTypeIcon from "@assets/images/svg/client-type-icon.svg";
 import VISA from "@assets/images/svg/visa.svg";
 import MASTER from "@assets/images/svg/Mastercard.svg";
 import { locales } from "@translations";
@@ -44,7 +43,6 @@ const ClientDetails = ({ detailsData }) => {
                 <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                <img src={clientTypeIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
                 {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member && (
                   <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
                 )}
