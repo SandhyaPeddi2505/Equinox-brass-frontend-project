@@ -27,8 +27,8 @@ const SuccessPopUp = ({ open, onClose, successData, isRescheduling }) => {
     }
   };
   const joinEventTypesWithAddons = (service) => {
-    let serviceName = service.parentServicesName
-      ? `${service.parentServicesName} + ${service.eventTypeName}`
+    let serviceName = service.masterServicesName
+      ? `${service.masterServicesName} + ${service.eventTypeName}`
       : `${service.eventTypeName}`;
     if (service?.addOns?.length) {
       service.addOns.forEach((eachAddon) => {
