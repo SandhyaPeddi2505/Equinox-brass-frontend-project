@@ -368,7 +368,8 @@ const Sidebar = ({ toggleSidebar, handleDrawerToggle, drawerWidth, IsHidden }) =
               justifyContent: "center",
               color: "#E56D8D",
               fontWeight: "600",
-              fontSize: "15px"
+              fontSize: "15px",
+              cursor: "pointer"
             }}
           >
             Logout

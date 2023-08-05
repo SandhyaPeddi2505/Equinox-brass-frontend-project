@@ -32,10 +32,13 @@ const CalendarStyles = () => {
   const datePickerPopoverBox = {
     width: "100%",
     height: "100%",
-    backgroundColor: "rgba(0,0,0,0.2)",
+    backgroundColor: "rgba(0,0,0,0.2) !important",
     transform: "translate(0px, 0)",
     "&.MuiPaper-root": {
       backgroundColor: "#fafafa"
+    },
+    "&.MuiPopover-root": {
+      backgroundColor: "rgba(0,0,0,0.3)"
     }
   };
   const appointmentPopoverBox = {
@@ -413,8 +416,8 @@ const CalendarStyles = () => {
     minWidth: "250px"
   };
 
-  const leftArrowImg = { marginRight: "8px", height: "20px" };
-  const RightArrowImg = { marginLeft: "8px", height: "20px" };
+  const leftArrowImg = { marginRight: "8px", height: "20px", cursor: "pointer" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px", cursor: "pointer" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };

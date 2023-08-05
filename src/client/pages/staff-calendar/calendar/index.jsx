@@ -1,4 +1,4 @@
-import "@pages/calendar/react-big-calendar.css";
+import "@pages/staff-calendar/react-big-staff-calendar.css";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -544,7 +544,7 @@ const CalenderView = () => {
             }}
             style={CalendarStyles().leftArrowImg}
           />
-          <Box onClick={handleClick}>
+          <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === "week"
               ? HeaderDateWeekView(weekStartDate, endOfWeek)
               : HeaderDateDayView(defaultDate)}

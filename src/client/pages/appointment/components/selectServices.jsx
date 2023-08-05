@@ -119,15 +119,10 @@ const SelectServices = ({
         services.push(service);
         return services;
       };
-      const parentServiceIdList = getAllFathers(service.id, selectedServiceGroupData.services, []);
-      const parentServicesName = getAllParentServiceNames(
-        selectedServiceGroupData.services,
-        service.id,
-        parentServiceIdList
-      );
+      const parentServiceName = getAllParentServiceNames(selectedServiceGroupData.services, [service.parentServiceId]);
       const modifiedService = {
         ...service,
-        parentServicesName: parentServicesName?.length ? _uniq(parentServicesName).join(" + ") : ""
+        parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
       };
       setServiceSelection((prevSelectedNodes) =>
         serviceSelectionGrouped?.length
@@ -250,9 +245,10 @@ const SelectServices = ({
       </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         disabled={isServiceGroupsLoading}
         onChange={(e) => handleSearch(e.target.value)}
+        style={{ width: "32%" }}
       />
       <Button
         sx={

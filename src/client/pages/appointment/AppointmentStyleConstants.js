@@ -26,7 +26,7 @@ const AppointmentStyles = () => {
       }
     }
   };
-  const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
+  const addNewCustomerWrapper = { margin: "32px 55px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
@@ -52,7 +52,7 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
-    width: "75%",
+    width: "74%",
     color: "#55565E"
   };
   const tabsButton = {
@@ -79,7 +79,7 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.secondary.grey
   };
   const servicePackageButton = {
-    marginLeft: "30px",
+    marginLeft: "22px",
     backgroundColor: (theme) => theme.palette.button.active,
     color: (theme) => theme.palette.dark.main,
     height: "80%",
@@ -259,6 +259,13 @@ const AppointmentStyles = () => {
     boxShadow: "none"
   };
   const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const summarySubTitleDescription = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    paddingBottom: "12px",
+    borderBottom: "0.35px #BABAC0 solid"
+  };
   const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
   const summaryDataLabel = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
   const bookingSummaryTitle = {
@@ -456,7 +463,7 @@ const AppointmentStyles = () => {
   };
   const profileDetailsImageStyle = {
     width: "16px",
-    marginRight: "6px",
+    marginRight: "3px",
     verticalAlign: "middle"
   };
   const visaIconStyle = {
@@ -486,7 +493,7 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: "#8C71DF"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const userDialogContainerWidth = {
     maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
     backgroundColor: "#fff"
@@ -512,7 +519,7 @@ const AppointmentStyles = () => {
     "&.MuiChip-root": { height: "24px" }
   };
   const activeServicePackageButton = {
-    marginLeft: "30px",
+    marginLeft: "22px",
     backgroundColor: (theme) => theme.palette.button.active,
     color: (theme) => theme.palette.dark.main,
     height: "80%",
@@ -846,6 +853,7 @@ const AppointmentStyles = () => {
     notesDescription,
     summaryBackButton,
     summarySelectButton,
+    summarySubTitleDescription,
     locationRadioInfo,
     dividerText,
     userDialogContainerWidth,
