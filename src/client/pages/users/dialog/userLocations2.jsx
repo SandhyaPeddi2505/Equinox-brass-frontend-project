@@ -1,6 +1,7 @@
 import "./detailsDialog.scss";
 
 import {
+  Autocomplete,
   Box,
   Button,
   Checkbox,
@@ -11,25 +12,25 @@ import {
   ListItemButton,
   ListItemIcon,
   Paper,
-  Typography,
-  Autocomplete,
-  TextField
+  TextField,
+  Typography
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
+import { uniqBy as _uniqBy, isEmpty } from "lodash";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
 import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
-import HomeBlue from "@assets/images/svg/home-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import HomeBlue from "@assets/images/svg/home-icon-user.svg";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import { uniqBy as _uniqBy } from "lodash";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
@@ -59,6 +60,10 @@ const userLocations2 = (props) => {
   const [phoneNo, setPhoneNo] = useState(props?.phoneNo);
   const [email, setEmail] = useState(props?.email);
   const [active, setActive] = useState(props?.activeSwitch);
+  let selectedSpaLocaion = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
 
   const [assignedLoc, setAssignedLoc] = useState(() => {
     const initialState = [];
@@ -126,7 +131,7 @@ const userLocations2 = (props) => {
             const location = {};
             location.id = loc.id;
             location.name = loc.name;
-            location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ''}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
@@ -146,7 +151,7 @@ const userLocations2 = (props) => {
           setCurrentLocation({ ...modifiedAssignedLoc[0], roles: rolesArray });
           setAssignedLoc(modifiedAssignedLoc);
         } else {
-          const defaultLoc = locationsArray[0];
+          const defaultLoc = locationsArray.find((loc) => loc.id === selectedSpaLocaion.locationId);
           defaultLoc.isDefault = true;
           setAssignedLoc([defaultLoc]);
           const rolesArray = asssignedRolesArray(defaultLoc);
