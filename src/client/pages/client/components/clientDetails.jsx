@@ -44,11 +44,11 @@ const Client = (props) => {
   const [successData, setSuccessData] = useState(null);
 
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
-  const hasManageSOAPNotes = selectedSpaLocation.roles.some((role) =>
+  const hasManageSOAPNotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ManageSOAPnotes)
   );
 
-  const hasViewSOAPnotes = selectedSpaLocation.roles.some((role) =>
+  const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
     role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
   );
   let notesListData = notesList?.filter((note) => note.type === 2);

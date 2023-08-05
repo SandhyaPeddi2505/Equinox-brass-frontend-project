@@ -147,7 +147,7 @@ const UpdateAppointmentDialog = ({
             dispatch(getServiceGroups(service?.serviceGroupId))
               .unwrap()
               .then((resp) => {
-                if (resp?.data) {
+                if (resp?.data?.services) {
                   const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
                   const parentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
                   const updatedService = {
