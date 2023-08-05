@@ -379,19 +379,22 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
   }
   return serviceData;
 };
-export const getAllParentServiceNames = (services, id, parentServiceIdList, list = []) => {
+export const getAllParentServiceNames = (services, parentServiceIdList, list = []) => {
   if (services?.length) {
     services.forEach((item) => {
       if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
-        if (item.name) {
-          list.push(item.name);
-        } else {
+        if (item.displayName) {
+          list.push(item.displayName);
+        } else if (item.serviceName) {
           list.push(item.serviceName);
         }
-
-        return getAllParentServiceNames(item.services, id, parentServiceIdList, list);
       }
+      return getAllParentServiceNames(item.services, parentServiceIdList, list);
     });
   }
   return list;
+};
+
+export const getFullServiceName = (service) => {
+  return service && (service.parentServiceName ? service.parentServiceName + " - " + service.name : "" + service.name);
 };

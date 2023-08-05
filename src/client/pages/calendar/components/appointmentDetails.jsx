@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE, PERMISSIONS } from "@config/app-config";
-import { Box, Button, Chip, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { PERMISSIONS } from "@config/app-config";
+import { Box, Button, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import Backdrop from "@components/loader";
@@ -29,6 +29,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+import { renderMemberStatus } from "@utils/calender";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -114,13 +115,6 @@ const AppointmentDetails = () => {
     setActiveTab(newValue);
   };
 
-  const renderMemberStatus = (status) => {
-    if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChipMini}></Chip>;
-    if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChipMini}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChipMini}></Chip>;
-  };
   const handleCheckIn = () => {
     const body = {
       params: {
