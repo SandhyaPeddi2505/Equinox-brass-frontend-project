@@ -17,12 +17,13 @@ import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-confi
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
-import { getPriceFormat } from "@utils/appointment";
+import { getPriceFormat, getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CommonStyleConstants from "@components/CommonStyleConstants";
 import { renderRecurringText } from "@utils/recurringAppointment";
 import { getYearMonthDateFormat } from "@utils/date";
+import { find as _find } from "lodash";
 
 function BookingSummaryRightPanel({
   recurringCharges,
@@ -48,7 +49,8 @@ function BookingSummaryRightPanel({
   setGratuityType,
   recurringDetails,
   servicesWithRecurring,
-  isDisableFormValues
+  isDisableFormValues,
+  isUpdateAppointment
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -69,15 +71,12 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Typography mb={2} sx={AppointmentStyles().summarySubTitleDescription}>
-          {locales[language].DESCRIPTION}
-        </Typography>
-        <Grid container spacing={1} sx={{ marginTop: "12px" }}>
+        <Grid container spacing={1}>
           <Grid item lg={8} md={8}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].NAME}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}(%)</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
@@ -85,7 +84,7 @@ function BookingSummaryRightPanel({
         </Grid>
         <Box
           sx={{
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+            borderBottom: isUpdateAppointment ? "" : "1px solid rgba(0, 0, 0, 0.12)",
             paddingTop: "12px"
           }}
         >
@@ -114,19 +113,19 @@ function BookingSummaryRightPanel({
                               </Typography>
                             </Grid>
 
-                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
                               </Typography>
                             </Grid>
-                            <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                            <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
                                 ${getPriceFormat(item.basePrice)}
                               </Typography>
                             </Grid>
                           </Grid>
                           <Box sx={{ display: "flex", gap: 1 }}>
-                            {!isDisableFormValues && (
+                            {!isUpdateAppointment && (
                               <Close
                                 sx={AppointmentStyles().rateCloseButton}
                                 onClick={() => handleRemoveService(item)}
@@ -163,7 +162,7 @@ function BookingSummaryRightPanel({
                                     </Grid>
                                   </Grid>
                                   <Box sx={{ display: "flex", gap: 1 }}>
-                                    {!isDisableFormValues && (
+                                    {!isUpdateAppointment && (
                                       <Close
                                         sx={AppointmentStyles().rateCloseButton}
                                         onClick={() => handleAddOnChange(eachAddOn)}
@@ -180,7 +179,7 @@ function BookingSummaryRightPanel({
                 })
               : ""}
           </Box>
-          {!isDisableFormValues && (
+          {!isUpdateAppointment && (
             <Box sx={AppointmentStyles().addMoreLink}>
               <Button onClick={() => handleServiceAddMore()} sx={AppointmentStyles().addMoreLinkText}>
                 {locales[language].ADD_MORE}
@@ -218,12 +217,11 @@ function BookingSummaryRightPanel({
                 </Typography>
                 {recurringDetails.map((item) => {
                   const selections = item?.recurring?.recurring_type_selections;
+                  const service = _find(services, (service) => service?.id === item.serviceId);
                   return (
                     <>
                       <Box sx={{ marginTop: "20px" }}>
-                        <Typography sx={AppointmentStyles().summarySubTitle}>
-                          {services?.length ? services.find((e) => e.id === item.serviceId)?.name : ""}
-                        </Typography>
+                        <Typography sx={AppointmentStyles().summarySubTitle}>{getFullServiceName(service)}</Typography>
                         <Box sx={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
                           <Typography sx={AppointmentStyles().recurringCollapseText}>
                             {locales[language].DURATION}

@@ -20,7 +20,7 @@ import {
   getAllFathers,
   getAllParentServiceNames
 } from "@utils/appointment";
-import { first as _first, get, uniq as _uniq } from "lodash";
+import { first as _first, get, uniq as _uniq, last as _last } from "lodash";
 import {
   getAddonNames,
   getCustomerName,
@@ -147,15 +147,11 @@ const UpdateAppointmentDialog = ({
             dispatch(getServiceGroups(service?.serviceGroupId))
               .unwrap()
               .then((resp) => {
-                if (resp?.data) {
+                if (resp?.data?.services) {
                   const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
-                  const parentServicesName = getAllParentServiceNames(
-                    resp.data.services,
-                    service.id,
-                    parentServiceIdList
-                  );
+                  const parentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
                   const updatedService = {
-                    parentServicesName: parentServicesName?.length ? _uniq(parentServicesName).join(" + ") : "",
+                    parentServiceName: parentServiceName?.length ? _last(_uniq(parentServiceName)) : "",
                     ...service,
                     basePrice: service?.rate,
                     eventGroupId: service?.serviceGroupId

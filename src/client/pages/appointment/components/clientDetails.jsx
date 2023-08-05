@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography, Box, Grid, Divider, Link, Chip } from "@mui/material";
+import { Typography, Box, Grid, Divider, Link } from "@mui/material";
 import AppointmentStyles from "../AppointmentStyleConstants";
 
 import dialogUserImg from "@assets/images/user-img.png";
@@ -10,9 +10,9 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import CardsMenu from "./cardsMenu";
 import moment from "moment";
-import { DATE_CONFIG, MEMBERSHIP_TYPE } from "@config/app-config";
+import { DATE_CONFIG } from "@config/app-config";
 import { first as _first, takeRight as _takeRight } from "lodash";
-import ClientStyles from "@pages/client/ClientStyleConstants";
+import { renderMemberStatus } from "@utils/calender";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -43,20 +43,7 @@ const ClientDetails = ({ detailsData }) => {
                 <span style={AppointmentStyles().userHeaderSubContent}>{detailsData?.clientId}</span>
               </Typography>
               <Typography sx={AppointmentStyles().userHeaderContent}>
-                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.member.toUpperCase() && (
-                  <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
-                )}
-                {detailsData?.membershipStatus === MEMBERSHIP_TYPE.nonMember.toUpperCase() && (
-                  <Chip
-                    label={locales[language].NON_MEMBER}
-                    size="small"
-                    sx={ClientStyles().profileChipNonMember}
-                  ></Chip>
-                )}
-                {(detailsData?.membershipStatus === MEMBERSHIP_TYPE.expired.toUpperCase() ||
-                  detailsData?.membershipStatus === null) && (
-                  <Chip label={locales[language].EXPIRED} size="small" sx={ClientStyles().profileChipExpired}></Chip>
-                )}
+                {renderMemberStatus(detailsData?.membershipStatus)}
               </Typography>
             </Box>
           </Typography>

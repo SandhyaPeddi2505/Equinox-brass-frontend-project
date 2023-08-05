@@ -544,7 +544,7 @@ const CalenderView = () => {
             }}
             style={CalendarStyles().leftArrowImg}
           />
-          <Box onClick={handleClick}>
+          <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === "week"
               ? HeaderDateWeekView(weekStartDate, endOfWeek)
               : HeaderDateDayView(defaultDate)}

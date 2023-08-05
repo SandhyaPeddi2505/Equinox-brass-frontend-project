@@ -416,8 +416,8 @@ const CalendarStyles = () => {
     minWidth: "250px"
   };
 
-  const leftArrowImg = { marginRight: "8px", height: "20px" };
-  const RightArrowImg = { marginLeft: "8px", height: "20px" };
+  const leftArrowImg = { marginRight: "8px", height: "20px", cursor: "pointer" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px", cursor: "pointer" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };
