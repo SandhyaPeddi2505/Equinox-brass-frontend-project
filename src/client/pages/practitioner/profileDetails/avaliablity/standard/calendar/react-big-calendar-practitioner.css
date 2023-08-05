@@ -545,7 +545,10 @@ button.rbc-input::-moz-focus-inner {
   text-transform:uppercase;
   padding: 0 5px;
 }
-
+.rbc-day-slot.rbc-time-column,
+.rbc-time-header-content {
+  min-width: auto;
+}
 .rbc-day-slot {
   position: relative;
 }
