@@ -71,15 +71,12 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Typography mb={2} sx={AppointmentStyles().summarySubTitleDescription}>
-          {locales[language].DESCRIPTION}
-        </Typography>
-        <Grid container spacing={1} sx={{ marginTop: "12px" }}>
+        <Grid container spacing={1}>
           <Grid item lg={8} md={8}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].NAME}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}(%)</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
@@ -87,7 +84,7 @@ function BookingSummaryRightPanel({
         </Grid>
         <Box
           sx={{
-            borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+            borderBottom: isUpdateAppointment ? "" : "1px solid rgba(0, 0, 0, 0.12)",
             paddingTop: "12px"
           }}
         >
@@ -118,12 +115,11 @@ function BookingSummaryRightPanel({
 
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : " 0 %"}
+                                {item.taxdetails?.tax ? `${Number(item.taxdetails?.tax)} %` : "0 %"}
                               </Typography>
                             </Grid>
                             <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                               <Typography sx={AppointmentStyles().microdermabrasionRate}>
-                                {" "}
                                 ${getPriceFormat(item.basePrice)}
                               </Typography>
                             </Grid>

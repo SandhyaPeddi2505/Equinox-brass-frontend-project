@@ -383,8 +383,8 @@ export const getAllParentServiceNames = (services, parentServiceIdList, list = [
   if (services?.length) {
     services.forEach((item) => {
       if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
-        if (item.displayName) {
-          list.push(item.displayName);
+        if (item.name) {
+          list.push(item.name);
         } else if (item.serviceName) {
           list.push(item.serviceName);
         }
