@@ -250,9 +250,10 @@ const SelectServices = ({
       </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         disabled={isServiceGroupsLoading}
         onChange={(e) => handleSearch(e.target.value)}
+        style={{ width: "32%" }}
       />
       <Button
         sx={

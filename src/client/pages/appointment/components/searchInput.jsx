@@ -2,13 +2,13 @@ import React from "react";
 import { InputAdornment, TextField } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 
-function SearchInput({ label, placeholder, onChange, disabled, ...rest }) {
+function SearchInput({ label, style, placeholder, onChange, disabled, ...rest }) {
   return (
     <TextField
       size="small"
       fullWidth
       placeholder={placeholder}
-      sx={{ justifyContent: "end", width: "32%" }}
+      sx={style}
       label={label}
       onChange={(e) => onChange(e)}
       disabled={disabled}

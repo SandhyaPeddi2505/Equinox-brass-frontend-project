@@ -79,7 +79,7 @@ const AppointmentStyles = () => {
     color: (theme) => theme.palette.secondary.grey
   };
   const servicePackageButton = {
-    marginLeft: "30px",
+    marginLeft: "22px",
     backgroundColor: (theme) => theme.palette.button.active,
     color: (theme) => theme.palette.dark.main,
     height: "80%",
@@ -463,7 +463,7 @@ const AppointmentStyles = () => {
   };
   const profileDetailsImageStyle = {
     width: "16px",
-    marginRight: "6px",
+    marginRight: "3px",
     verticalAlign: "middle"
   };
   const visaIconStyle = {
@@ -493,7 +493,7 @@ const AppointmentStyles = () => {
     fontSize: "12px",
     color: "#8C71DF"
   };
-  const profileTypography = { fontWeight: "700", fontSize: "14px" };
+  const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const userDialogContainerWidth = {
     maxWidth: { xl: "1214px", lg: "1214px", md: "1214px", sm: "500px" },
     backgroundColor: "#fff"
@@ -519,7 +519,7 @@ const AppointmentStyles = () => {
     "&.MuiChip-root": { height: "24px" }
   };
   const activeServicePackageButton = {
-    marginLeft: "30px",
+    marginLeft: "22px",
     backgroundColor: (theme) => theme.palette.button.active,
     color: (theme) => theme.palette.dark.main,
     height: "80%",

@@ -169,14 +169,14 @@ const SelectPractitioner = ({
       <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
           <Typography sx={AppointmentStyles().dialogTitle}>
-            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
+            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER)}
           </Typography>
           <Typography sx={AppointmentStyles().dialogTitleDesc}>
             {locales[language].PLEASE.concat(
               " ",
               locales[language].SELECT,
               " ",
-              locales[language].PRACTITIONER,
+              locales[language].PROVIDER,
               " ",
               locales[language].TO_CONTINUE
             )}
@@ -193,8 +193,9 @@ const SelectPractitioner = ({
       </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         onChange={(e) => setSearchParam(e.target.value)}
+        style={{ width: "60%" }}
       />
       <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>
