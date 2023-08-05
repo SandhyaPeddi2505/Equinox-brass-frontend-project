@@ -32,10 +32,13 @@ const CalendarStyles = () => {
   const datePickerPopoverBox = {
     width: "100%",
     height: "100%",
-    backgroundColor: "rgba(0,0,0,0.2)",
+    backgroundColor: "rgba(0,0,0,0.2) !important",
     transform: "translate(0px, 0)",
     "&.MuiPaper-root": {
       backgroundColor: "#fafafa"
+    },
+    "&.MuiPopover-root": {
+      backgroundColor: "rgba(0,0,0,0.3)"
     }
   };
   const appointmentPopoverBox = {

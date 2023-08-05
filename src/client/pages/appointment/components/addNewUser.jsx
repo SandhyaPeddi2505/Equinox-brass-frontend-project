@@ -104,7 +104,7 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
                   <TextField
                     id="email"
                     name="email"
-                    label={locales[language].EMAIL}
+                    label={locales[language].EMAIL_ID}
                     variant="outlined"
                     fullWidth
                     {...field}

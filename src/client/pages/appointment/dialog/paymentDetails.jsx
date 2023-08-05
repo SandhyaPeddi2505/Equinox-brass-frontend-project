@@ -60,7 +60,6 @@ function PaymentDetails({ grandTotal }) {
         </Box>
 
         <Box sx={AppointmentStyles().addNewGiftCard}>{locales[language].ADD_NEW_CARD} </Box>
-        <Box sx={AppointmentStyles().addNewGiftCard}>{locales[language].ADD_GIFT_CARD}</Box>
       </Box>
     </Paper>
   );

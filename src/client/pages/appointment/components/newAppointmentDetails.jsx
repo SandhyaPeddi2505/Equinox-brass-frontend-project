@@ -65,14 +65,14 @@ const NewAppointmentDetails = ({ customerId }) => {
                   <Tab label={locales[language].SERVICE_PACKAGES} value="2" />
                 </Tabs>
               </Box>
-              <TabPanel value="1">
+              <TabPanel value="1" sx={{ padding: "0" }}>
                 {" "}
                 <AppointmentHistoryTable
                   cell={AppointmentHistoryTableCells}
                   appointmentHistoryData={appointmentHistoryData}
                 />
               </TabPanel>
-              <TabPanel value="2">
+              <TabPanel value="2" sx={{ padding: "0" }}>
                 <ServicePackagesTable servicePackagesData={servicePackagesData} />
               </TabPanel>
             </TabContext>

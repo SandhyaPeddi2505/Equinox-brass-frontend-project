@@ -26,7 +26,7 @@ const BookingSummaryLeftPanel = ({ bookingSummaryData, recurringDetails }) => {
 
   return (
     <>
-      <Grid item lg={3} md={3} spacing={4}>
+      <Grid item lg={3} md={3} spacing={4} sx={{ borderRight: "0.50px #8C71DF solid" }}>
         <Box sx={AppointmentStyles().profileSummaryBox}>
           <Box sx={{ display: "flex", marginBottom: "24px" }}>
             <Avatar />
