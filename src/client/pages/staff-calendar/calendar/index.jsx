@@ -48,7 +48,7 @@ const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
-  const currentUserId = navigations?.data?.employeeId;
+  const currentUserId = navigations?.data?.practitionerId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
