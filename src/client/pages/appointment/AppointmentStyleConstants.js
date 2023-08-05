@@ -26,7 +26,7 @@ const AppointmentStyles = () => {
       }
     }
   };
-  const addNewCustomerWrapper = { margin: "60px", height: "400px", overflowY: "auto" };
+  const addNewCustomerWrapper = { margin: "32px 55px", height: "400px", overflowY: "auto" };
   const addNewCustomer = { marginBottom: "4px", color: "#232429", fontSize: "16px", fontWeight: "600" };
   const addNewCustomerSubtext = { marginBottom: "16px", color: "#84858F", fontSize: "12px", fontWeight: "400" };
   const selectLocDesc = {
@@ -52,7 +52,7 @@ const AppointmentStyles = () => {
   const customerServiceContent = {
     fontWeight: "500",
     fontSize: "16px",
-    width: "75%",
+    width: "74%",
     color: "#55565E"
   };
   const tabsButton = {
@@ -259,6 +259,13 @@ const AppointmentStyles = () => {
     boxShadow: "none"
   };
   const profileName = { fontWeight: "600", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
+  const summarySubTitleDescription = {
+    fontWeight: "400",
+    fontSize: "12px",
+    color: (theme) => theme.palette.secondary.grey,
+    paddingBottom: "12px",
+    borderBottom: "0.35px #BABAC0 solid"
+  };
   const summarySubTitle = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.secondary.grey };
   const summaryDataLabel = { fontWeight: "500", fontSize: "13px", color: (theme) => theme.palette.header.groupText };
   const bookingSummaryTitle = {
@@ -846,6 +853,7 @@ const AppointmentStyles = () => {
     notesDescription,
     summaryBackButton,
     summarySelectButton,
+    summarySubTitleDescription,
     locationRadioInfo,
     dividerText,
     userDialogContainerWidth,

@@ -1,10 +1,10 @@
-import { Box, Chip, IconButton, Paper, Switch, Tab, Typography, CircularProgress } from "@mui/material";
+import { Box, Chip, CircularProgress, IconButton, Paper, Switch, Tab, Typography } from "@mui/material";
 import { REDUX_KEYS, SERVICE_TYPES } from "@config/app-config";
 import React, { useEffect, useRef, useState } from "react";
 import { addServicesData, setServiceCurrentState } from "@redux/slices/services.slice";
 import { deleteServiceDetails, getServiceDetailsById, updateServiceDetails } from "@redux/slices/serviceDetails";
 import { useDispatch, useSelector } from "react-redux";
-import stepperStyle from "../../../components/CommonStyleConstants";
+
 import CloseIcon from "@mui/icons-material/Close";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import DeleteAction from "@assets/images/svg/deleteAction.svg";
@@ -23,6 +23,7 @@ import { fetchLocationDetails } from "@redux/slices/locationDefultSlice";
 import { getCachedUser } from "@config/msal-auth";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
+import stepperStyle from "../../../components/CommonStyleConstants";
 
 const ServiceMeta = ({
   selectedService,
@@ -451,7 +452,7 @@ const ServiceMeta = ({
                     <TabPanel value={4}>
                       <GroupwiseCheckBoxes
                         saveCheckBoxData={saveCompleData}
-                        type={SERVICE_TYPES.REGULAR}
+                        type={SERVICE_TYPES.ADDONS}
                         currentDataID={selectedService?.serviceId}
                         selectedDataIDs={
                           updatedComplementryServiceIds?.length

@@ -813,12 +813,9 @@ scrollbar-width: none;
 }
 
 .rbc-day-slot.rbc-time-column, .rbc-time-header-content {
-  min-width: 15.2vw !important;
+  min-width: 15.2vw;
 }
-.rbc-time-header-content {
-  max-width: 1000px;
-  overflow: scroll;
-}
+
 .rbc-event-label {
   display: none;
 }

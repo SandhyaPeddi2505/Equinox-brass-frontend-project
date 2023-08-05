@@ -71,12 +71,15 @@ function BookingSummaryRightPanel({
   return (
     <Paper elevation={0} sx={AppointmentStyles().descriptionPaper}>
       <Box sx={{ margin: "24px" }}>
-        <Grid container spacing={1}>
+        <Typography mb={2} sx={AppointmentStyles().summarySubTitleDescription}>
+          {locales[language].DESCRIPTION}
+        </Typography>
+        <Grid container spacing={1} sx={{ marginTop: "12px" }}>
           <Grid item lg={8} md={8}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].DESCRIPTION}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].NAME}</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
-            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}</Typography>
+            <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].TAX}(%)</Typography>
           </Grid>
           <Grid item lg={2} md={2}>
             <Typography sx={AppointmentStyles().summarySubTitle}>{locales[language].RATE}</Typography>
