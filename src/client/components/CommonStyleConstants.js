@@ -182,7 +182,7 @@ const CommonStyleConstants = () => {
     textTransform: "capitalize"
   };
   const dropdownBackground = {
-    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", maxWidth: "183px", overflow: "auto" }
+    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", width: "20.5ch", overflow: "auto" }
   };
   const selectDropDownBG = {
     PaperProps: {

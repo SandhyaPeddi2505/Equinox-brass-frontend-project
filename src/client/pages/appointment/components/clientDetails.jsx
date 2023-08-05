@@ -36,7 +36,7 @@ const ClientDetails = ({ detailsData }) => {
           <Typography sx={AppointmentStyles().profileTypography}>
             {detailsData?.firstName} {detailsData?.lastName}
             <br />
-            <Box sx={{ display: "flex", mt: 1 }}>
+            <Box sx={{ display: "flex", mt: 0.5 }}>
               <Typography sx={AppointmentStyles().userHeaderContent}>
                 <img src={memberIdIcon} alt="logo-icon" style={AppointmentStyles().profileDetailsImageStyle} />{" "}
                 {locales[language].MEMBER_ID} -{" "}

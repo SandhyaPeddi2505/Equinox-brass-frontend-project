@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Typography, Box, Grid, TextField } from "@mui/material";
+import { Typography, Box, Grid, TextField, IconButton } from "@mui/material";
 import TextFieldInput from "@components/textField";
 import { get as _get, isEmpty } from "lodash";
 import { locales } from "@translations";
@@ -9,8 +9,18 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Controller } from "react-hook-form";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import Backdrop from "@components/loader";
+import { Close } from "@mui/icons-material";
 
-const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, getValues, watch, setHookFormName }) => {
+const AddNewUser = ({
+  control,
+  errors,
+  register,
+  setIsShowAddAppointmentLine,
+  getValues,
+  watch,
+  setHookFormName,
+  handleClose
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const { firstName, lastName, email, phone } = getValues();
@@ -62,10 +72,22 @@ const AddNewUser = ({ control, errors, register, setIsShowAddAppointmentLine, ge
     <Backdrop open={isLoading} />
   ) : (
     <form>
-      <Box sx={AppointmentStyles().addNewCustomerWrapper}>
-        <Typography sx={AppointmentStyles().addNewCustomer}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
-        <Typography sx={AppointmentStyles().addNewCustomerSubtext}>{locales[language].MENDETORY_FIELDS}</Typography>
-        <Grid container spacing={3} mt={4}>
+      <Box sx={AppointmentStyles().newAppointmentBox}>
+        <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+          <Box>
+            <Typography sx={AppointmentStyles().dialogTitle}>{locales[language].ADD_NEW_CUSTOMER}</Typography>
+            <Typography sx={AppointmentStyles().dialogTitleDesc}>{locales[language].MENDETORY_FIELDS}</Typography>
+          </Box>
+          <IconButton
+            aria-label="close"
+            color="inherit"
+            onClick={handleClose}
+            sx={AppointmentStyles().appointmentIconButton}
+          >
+            <Close sx={AppointmentStyles().appointmentClose} />
+          </IconButton>
+        </Box>
+        <Grid container spacing={3} mt={1}>
           <Grid item lg={6} md={6}>
             <TextFieldInput
               isRequired
