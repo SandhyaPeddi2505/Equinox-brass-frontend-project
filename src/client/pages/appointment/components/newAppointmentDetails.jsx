@@ -72,7 +72,15 @@ const NewAppointmentDetails = ({ customerId }) => {
                   appointmentHistoryData={appointmentHistoryData}
                 />
               </TabPanel>
-              <TabPanel value="2" sx={{ padding: "0" }}>
+              <TabPanel
+                value="2"
+                sx={{
+                  padding: "0",
+                  ".MuiTableContainer-root": {
+                    width: "100% !important"
+                  }
+                }}
+              >
                 <ServicePackagesTable servicePackagesData={servicePackagesData} />
               </TabPanel>
             </TabContext>
