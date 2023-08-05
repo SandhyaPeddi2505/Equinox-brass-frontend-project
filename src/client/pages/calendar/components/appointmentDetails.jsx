@@ -210,7 +210,7 @@ const AppointmentDetails = () => {
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        {renderMemberStatus(customerData?.clientType)}
+                        {!isEmpty(customerData) && renderMemberStatus(customerData?.clientType)}
                       </Typography>
                     </Box>
                   </Typography>
