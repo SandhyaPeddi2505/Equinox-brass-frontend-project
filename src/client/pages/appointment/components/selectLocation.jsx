@@ -71,7 +71,7 @@ const SelectLocation = ({
       isSkipSecondRun.current = false;
       return;
     }
-    if (locationData && Object.keys(locationData)?.length && !selectedStates?.location) {
+    if (locationData && !isEmpty(locationData) && !selectedStates?.location) {
       const data = locationData.find((item) => item.type === constants.locationType);
       const defaultLocation = data || null;
       if (defaultLocation && !selectedStates?.location?.id) {
@@ -140,7 +140,7 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <ListItem {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
+                <ListItem {...props} key={option?.id} sx={CommonStyleConstants().selectListItem}>
                   {option?.name}
                 </ListItem>
               )}
@@ -148,11 +148,11 @@ const SelectLocation = ({
             />
           )}
         />
-        {preferredLocationName?.notes && (
+        {!isEmpty(preferredLocationName) && (
           <Typography
             sx={AppointmentStyles().selectLocDescNote}
             dangerouslySetInnerHTML={{
-              __html: `Note: ${preferredLocationName.notes}`
+              __html: `Note: ${preferredLocationName.notes || ""}`
             }}
           />
         )}
@@ -171,7 +171,15 @@ const SelectLocation = ({
                   >
                     {!isEmpty(locationData) ? (
                       locationData.map((item) => (
-                        <Box sx={{ display: "flex", justifyContent: "space-between", height: "66px" }} key={item.id}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            height: "66px",
+                            borderBottom: "0.50px solid rgba(116, 138, 161, 0.2)"
+                          }}
+                          key={item.id}
+                        >
                           <FormControlLabel
                             value={item.id}
                             name="location"

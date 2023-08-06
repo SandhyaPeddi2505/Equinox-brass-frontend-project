@@ -10,6 +10,7 @@ import { getPractitionerByServiceId } from "@redux/slices/technicianSlice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { showSnackBar } from "@redux/slices/global";
+import { first as _first } from "lodash";
 
 const SelectPractitioner = ({
   selectedGroupId,
@@ -30,7 +31,8 @@ const SelectPractitioner = ({
   isFormEditMode,
   practitionerId,
   locationId,
-  setSelectedSlots
+  setSelectedSlots,
+  defaultService
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -106,7 +108,7 @@ const SelectPractitioner = ({
 
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
-      setSelectedGroupId(serviceSelectionGrouped[0]?.serviceGroupId);
+      setSelectedGroupId(_first(serviceSelectionGrouped)?.serviceGroupId);
     }
   }, [serviceSelectionGrouped]);
 
@@ -120,18 +122,23 @@ const SelectPractitioner = ({
     setServiceId(serviceId);
     setSelectedCriteria({ groupId, serviceId });
   };
+  useEffect(() => {
+    if (defaultService) {
+      getGroupData(defaultService.serviceGroupId, defaultService.id);
+    }
+  }, [defaultService]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {
     if (serviceSelectionGrouped?.length) {
-      const serviceGrp = serviceSelectionGrouped[0];
+      const serviceGrp = _first(serviceSelectionGrouped);
       if (serviceGrp.serviceGroupId) {
-        if (serviceGrp.services?.length && serviceGrp.services[0]) {
+        if (serviceGrp.services?.length && _first(serviceGrp.services)) {
           setSelectedCriteria({
-            serviceId: serviceGrp.services[0].id,
+            serviceId: _first(serviceGrp.services)?.id,
             groupId: serviceGrp.serviceGroupId
           });
-          setServiceId(serviceGrp.services[0].id);
+          setServiceId(_first(serviceGrp.services)?.id);
         }
       }
     }
@@ -162,14 +169,14 @@ const SelectPractitioner = ({
       <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
           <Typography sx={AppointmentStyles().dialogTitle}>
-            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER, " ", locales[language].PREFERENCE)}
+            {locales[language].SELECT.concat(" ", locales[language].PRACTITIONER)}
           </Typography>
           <Typography sx={AppointmentStyles().dialogTitleDesc}>
             {locales[language].PLEASE.concat(
               " ",
               locales[language].SELECT,
               " ",
-              locales[language].PRACTITIONER,
+              locales[language].PROVIDER,
               " ",
               locales[language].TO_CONTINUE
             )}
@@ -186,8 +193,9 @@ const SelectPractitioner = ({
       </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         onChange={(e) => setSearchParam(e.target.value)}
+        style={{ width: "60%" }}
       />
       <Grid container spacing={2} sx={{ marginTop: "40px" }}>
         <>

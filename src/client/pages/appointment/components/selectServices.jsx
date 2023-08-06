@@ -9,11 +9,17 @@ import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
 import YourServiceSelection from "@pages/appointment/components/yourServiceSelections";
 import { getServicePackagesByLocationAndClientIds } from "@redux/slices/servicePackage.slice";
 import ServicePackages from "@pages/appointment/table/servicePackages";
-import { findServiceElementId, getAllFathers } from "@utils/appointment";
+import {
+  checkPractitionerData,
+  findServiceElementId,
+  getAllFathers,
+  getAllParentServiceNames
+} from "@utils/appointment";
 import { USER_APPROACH } from "@config/app-config";
 import SearchInput from "@pages/appointment/components/searchInput";
 import { fetchServicesByLocationId } from "@redux/slices/appointmentSlice";
 import Backdrop from "@components/loader";
+import { first as _first, isEmpty, uniq as _uniq } from "lodash";
 
 const SelectServices = ({
   clientId,
@@ -25,13 +31,13 @@ const SelectServices = ({
   serviceSelection,
   setServiceSelection,
   serviceSelectionGrouped,
-  setServiceSelectionGrouped,
   setServicePackageSelection,
   servicePackageSelection,
   locationId,
   isFormEditMode,
   isDisableFormValues,
-  handleRemoveService
+  handleRemoveService,
+  allTabsPayload
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -80,8 +86,10 @@ const SelectServices = ({
       if (servicesByLocation.find((e) => e.serviceGroupId === defaultServiceGroup?.serviceGroupId)) {
         setSelectedGroupId(defaultServiceGroup?.serviceGroupId);
       } else {
-        setSelectedGroupId(servicesByLocation[0]?.serviceGroupId);
+        setSelectedGroupId(_first(servicesByLocation)?.serviceGroupId);
       }
+    } else if (servicesByLocation?.length) {
+      setSelectedGroupId(_first(servicesByLocation)?.serviceGroupId);
     } else {
       setSelectedGroupId(null);
     }
@@ -97,7 +105,30 @@ const SelectServices = ({
       if (service.services) {
         delete service.services;
       }
-      setServiceSelection((prevSelectedNodes) => [...prevSelectedNodes].concat([service]));
+      const getPrevData = (prevSelectedNodes, service) => {
+        let services = [];
+        prevSelectedNodes.forEach((eachService) => {
+          const serviceData = checkPractitionerData(serviceSelectionGrouped, eachService.id);
+          const serviceWithPractitioner = checkPractitionerData(allTabsPayload, eachService.id);
+          if (serviceWithPractitioner) {
+            services.push(serviceWithPractitioner);
+          } else {
+            services.push(serviceData);
+          }
+        });
+        services.push(service);
+        return services;
+      };
+      const parentServiceName = getAllParentServiceNames(selectedServiceGroupData.services, [service.parentServiceId]);
+      const modifiedService = {
+        ...service,
+        parentServiceName: parentServiceName?.length ? _first(_uniq(parentServiceName)) : ""
+      };
+      setServiceSelection((prevSelectedNodes) =>
+        serviceSelectionGrouped?.length
+          ? [...getPrevData(prevSelectedNodes, modifiedService)]
+          : [...prevSelectedNodes].concat([modifiedService])
+      );
     }
   };
   const handleServicePackage = (checked, packageData) => {
@@ -123,11 +154,11 @@ const SelectServices = ({
 
   const handleSearch = (value) => {
     let nodeIds = [];
-    if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
+    if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
       const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
       // Collecting all parent ID's to expand the tree
       nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
-      getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
+      getAllFathers(_first(nodeIds), selectedServiceGroupData.services, nodeIds);
     }
 
     setExpanded(nodeIds);
@@ -171,19 +202,14 @@ const SelectServices = ({
   };
 
   useEffect(() => {
-    if (
-      isFormEditMode &&
-      selectedServiceGroupData &&
-      Object.keys(selectedServiceGroupData)?.length &&
-      serviceSelection?.length
-    ) {
+    if (isFormEditMode && selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && serviceSelection?.length) {
       let nodeIds = [];
-      const value = serviceSelection[0].name.substring(0, 2);
-      if (value && selectedServiceGroupData && Object.keys(selectedServiceGroupData)?.length) {
+      const value = _first(serviceSelection).name.substring(0, 2);
+      if (value && selectedServiceGroupData && !isEmpty(selectedServiceGroupData)) {
         const listOfIds = findServiceElementId(value, selectedServiceGroupData.services);
         // Collecting all parent ID's to expand the tree
         nodeIds = nodeIds.concat(listOfIds.map((item) => item.parentServiceId));
-        getAllFathers(nodeIds[0], selectedServiceGroupData.services, nodeIds);
+        getAllFathers(_first(nodeIds), selectedServiceGroupData.services, nodeIds);
       }
       setExpanded(nodeIds);
     }
@@ -219,9 +245,10 @@ const SelectServices = ({
       </Box>
       <SearchInput
         placeholder={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
-        label={locales[language].SEARCH}
+        label={locales[language].SEARCH.concat(" ", locales[language].SERVICES)}
         disabled={isServiceGroupsLoading}
         onChange={(e) => handleSearch(e.target.value)}
+        style={{ width: "32%" }}
       />
       <Button
         sx={

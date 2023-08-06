@@ -168,11 +168,12 @@ const CalendarStyles = () => {
   };
   const paymentSummaryContainer = { display: "flex", justifyContent: "space-between", marginBottom: "12px" };
   const grandTotalText = { color: "#232429", fontSize: "12px", fontWeight: "600" };
-  const serviceContainer = { marginTop: "24px" };
+  const serviceContainer = { marginTop: "19px" };
   const eventServiceText = {
     fontSize: "12px",
-    color: (theme) => theme.palette.secondary.grey,
-    fontWeight: "400"
+    color: "#000",
+    fontWeight: "400",
+    paddingTop: "4px"
   };
   const eventDurationText = {
     fontWeight: "400",
@@ -187,23 +188,42 @@ const CalendarStyles = () => {
     right: "5px",
     bottom: "0px"
   };
-  const popOverMainContainer = { width: "100%", height: "100%" };
+  const popOverMainContainer = { width: "100%", height: "100%", transform: "translate(0px, 0)" };
   const serviceTitles = {
     fontWeight: "400",
-    color: (theme) => theme.palette.header.groupText,
+    color: (theme) => theme.palette.secondary.grey,
     fontSize: "12px"
   };
   const footerButtons = {
     display: "flex",
+    gap: "8px",
     justifyContent: "right",
-    marginTop: "8px"
+    marginTop: "13px"
   };
   const viewDetails = {
     borderColor: (theme) => theme.palette.button.main,
     color: (theme) => theme.palette.button.main,
     border: 1,
     textTransform: "capitalize",
-    marginRight: "8px"
+    marginRight: "7px",
+    paddingRight: "20px",
+    paddingLeft: "20px"
+  };
+  const disabledButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: "#d0d1d6",
+    border: 1,
+    textTransform: "capitalize"
+  };
+  const saveButton = {
+    borderColor: (theme) => theme.palette.button.main,
+    color: "#ffff",
+    backgroundColor: (theme) => theme.palette.button.main,
+    border: 1,
+    textTransform: "capitalize",
+    paddingRight: "14px",
+    paddingLeft: "14px"
   };
   const markAsPaidButton = {
     background: "#8c71df",
@@ -220,13 +240,13 @@ const CalendarStyles = () => {
   const warningConfirmContainer = { ".MuiDialog-container": { ".MuiPaper-root": { padding: "24px" } } };
   const paidButton = {
     background: "white",
-    color: "lightgreen",
-    fontSize: "10px",
+    color: "#16d5a5",
+    fontSize: "12px",
     height: "24px",
     width: "auto",
-    textTransform: "capitalize",
+    textTransform: "uppercase",
     borderRadius: "10px",
-    border: "1px solid green",
+    border: "1px solid #16d5a5",
     "&:hover": {
       cursor: "pointer",
       backgroundColor: "white"
@@ -263,7 +283,7 @@ const CalendarStyles = () => {
     fontSize: "12px",
     color: "gray"
   };
-  const loginIcon = { color: "rgb(140 113 223)" };
+  const loginIcon = { color: "rgb(140 113 223)", marginRight: "5px", width: "15px" };
 
   const calendarHeaderContainer = {
     display: "flex",
@@ -285,11 +305,12 @@ const CalendarStyles = () => {
     color: "#39383B",
     display: "flex",
     width: "216px",
-    lineHeight: "20px"
+    lineHeight: "20px",
+    minWidth: "250px",cursor:"pointer"
   };
 
-  const leftArrowImg = { marginRight: "8px", height: "20px" };
-  const RightArrowImg = { marginLeft: "8px", height: "20px" };
+  const leftArrowImg = { marginRight: "8px", height: "20px",cursor:"pointer" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px",cursor:"pointer" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };
@@ -321,9 +342,9 @@ const CalendarStyles = () => {
   const clientNameText = {
     display: "flex",
     justifyContent: "space-between",
-    padding: "5px 0px"
+    padding: "4px 0px 2px"
   };
-  const calendarContainer = { width: "100%", backgroundColor: "#fff" };
+  const calendarContainer = { width: "100%", backgroundColor: "#fff", position: "relative" };
   const trainerPrefText = {
     padding: "4px 9px",
     background: "rgba(255, 255, 255, 0.5)",
@@ -334,9 +355,10 @@ const CalendarStyles = () => {
     fontSize: "10px",
     fontWeight: "600",
     lineHeight: "12px",
-    textTransform: "uppercase",
+    textTransform: "capitalize",
     marginTop: "3px",
-    marginRight: "6px"
+    marginRight: "0px",
+    marginLeft: "0px"
   };
   const clientTypeText = {
     fontWeight: "400",
@@ -351,9 +373,11 @@ const CalendarStyles = () => {
     fontSize: "12px",
     lineHeight: "16px",
     textIndent: 0, // Adjust this value based on the desired leading
-    color: "#84858F",
-    marginTop: "8px"
+    color: (theme) => theme.palette.header.titleColor,
+    opacity: "80",
+    marginTop: "2px"
   };
+
   const clientPaper = {
     backgroundColor,
     height: "100%",
@@ -672,7 +696,8 @@ const CalendarStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
@@ -706,11 +731,14 @@ const CalendarStyles = () => {
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "12px" };
   const checkInText = {
+    display: "flex",
+    gap: "8px",
+    marginRight: "10px",
     fontWeight: "500",
     fontSize: "14px",
     color: "#8C71DF",
-    marginTop: "24px",
-    cursor: "pointer"
+    cursor: "pointer",
+    lineHeight: "1"
   };
   const checkedInText = {
     fontWeight: "500",
@@ -826,6 +854,20 @@ const CalendarStyles = () => {
     bgcolor: (theme) => theme.palette.button.active
   };
 
+  const leftScrollButton = {
+    "&:hover": { backgroundColor: "transparent" },
+    position: "absolute",
+    left: "0px",
+    top: "14px",
+    zIndex: "9999"
+  };
+
+  const rightScrollButton = {
+    "&:hover": { backgroundColor: "transparent" },
+    position: "absolute",
+    right: "-50px",
+    top: "14px"
+  };
   const deactiveServiceGroup = {
     minWidth: "40px",
     border: 1,
@@ -925,14 +967,7 @@ const CalendarStyles = () => {
     borderBottom: "1px solid #EDEDED",
     width: "100%"
   };
-
-  const saveButton = {
-    borderColor: (theme) => theme.palette.button.main,
-    color: (theme) => theme.palette.button.main,
-    backgroundColor: "#D0D1D6",
-    border: 1,
-    textTransform: "capitalize"
-  };
+  const serviceTextNotes = { fontWeight: "400", fontSize: "12px", color: (theme) => theme.palette.header.groupText };
   const changeTrainerCalendarViewText = {
     color: "#84858F",
     fontSize: "15px",
@@ -954,6 +989,14 @@ const CalendarStyles = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
+  const clientDetailsBox = {
+    paddingLeft: "10px"
+  };
+  const paidClientDetailsBox = {
+    paddingTop: "2px",
+    paddingLeft: "15px"
+  };
+  const recurringIcon = { paddingRight: "3px", paddingBottom: "5px" };
   return {
     changeTrainerCalendarViewText,
     changeTrainerCalendarViewSubText,
@@ -1105,6 +1148,8 @@ const CalendarStyles = () => {
     warningTitle,
     warningIconContainer,
     confirmDialog,
+    disabledButton,
+    serviceTextNotes,
     warningText,
     gridAlignStart,
     gridAlignEnd,
@@ -1128,7 +1173,12 @@ const CalendarStyles = () => {
     paymentSummaryContainer,
     grandTotalDivider,
     onlyMyCalendarButtonUnselected,
-    paidFlag
+    paidFlag,
+    clientDetailsBox,
+    paidClientDetailsBox,
+    recurringIcon,
+    leftScrollButton,
+    rightScrollButton
   };
 };
 

@@ -13,7 +13,12 @@ const CommonStyleConstants = () => {
     backgroundColor: "#fff !important"
   };
 
-  const stepperStepsColumn = { minWidth: "md", maxWidth: "lg", height: "518px", overflowY: "auto" };
+  const stepperStepsColumn = {
+    minWidth: "md",
+    maxWidth: "lg",
+    height: { xxxl: "1000px", xxl: "729px", xl: "550px", lg: "518px", md: "518px", sm: "113px" },
+    overflowY: "auto"
+  };
 
   const stepperCloseButtonsRight = {
     display: "flex",
@@ -28,10 +33,10 @@ const CommonStyleConstants = () => {
     paddingBottom: "2px",
     paddingTop: "2px",
     position: "fixed",
-    bottom: "36px",
-    right: "12px",
-    backgroundColor: "#fafafa",
-    width: "68%"
+    right: { xxxl: "729px", xxl: "162px", xl: "550px", doublelg: "36px", lg: "24px", md: "12px", sm: "113px" },
+    bottom: { xxxl: "298px", xxl: "209px", xl: "550px", doublelg: "56px", lg: "36px", md: "36px", sm: "113px" },
+    width: { xxxl: "50%", xxl: "42%", xl: "50%", doublelg: "68%", lg: "68%", md: "68%", sm: "113px" },
+    backgroundColor: "#fafafa"
   };
   const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
   const confirmNoButton = {
@@ -74,6 +79,16 @@ const CommonStyleConstants = () => {
     },
     textTransform: "capitalize",
     ml: 1
+  };
+  const proceedButtonsAppointmentNew = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 2
   };
   const backButtons = {
     color: (theme) => theme.palette.button.main,
@@ -166,7 +181,9 @@ const CommonStyleConstants = () => {
     alignItems: "center",
     textTransform: "capitalize"
   };
-  const dropdownBackground = { sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh" } };
+  const dropdownBackground = {
+    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", width: "20.5ch", overflow: "auto" }
+  };
   const selectDropDownBG = {
     PaperProps: {
       style: {
@@ -178,8 +195,8 @@ const CommonStyleConstants = () => {
   };
 
   const headerMenuItem = {
-    fontWeight: "600",
-    fontSize: "12px",
+    fontWeight: "500",
+    fontSize: "13px",
     color: (theme) => theme.palette.header.groupText,
     borderBottom: "0.6px solid #EDEDED",
     paddingLeft: "0px",
@@ -188,20 +205,27 @@ const CommonStyleConstants = () => {
     paddingBottom: "14px",
     marginRight: "12px",
     "&:hover": {
-      backgroundColor: "transparent"
+      backgroundColor: "transparent",
+      fontWeight: "600",
+      fontSize: "14px"
     }
   };
   const selectListItem = {
-    fontWeight: "600",
-    fontSize: "12px",
+    fontWeight: "500",
+    fontSize: "13px",
     color: (theme) => theme.palette.header.groupText,
     borderBottom: "0.6px solid #EDEDED",
-    paddingLeft: "0px",
-    marginLeft: "15px",
-    paddingTop: "14px",
-    paddingBottom: "14px",
-    marginRight: "12px",
-    backgroundColor: "transparent"
+    paddingLeft: "0px !important",
+    marginLeft: "15px !important",
+    paddingTop: "14px !important",
+    paddingBottom: "14px !important",
+    marginRight: "12px !important",
+    backgroundColor: "transparent !important",
+    "&:hover": {
+      backgroundColor: "transparent !important",
+      fontWeight: "600",
+      fontSize: "14px"
+    }
   };
   const selectListItemAppointment = {
     fontWeight: "600",
@@ -360,6 +384,7 @@ const CommonStyleConstants = () => {
     borderBlueButtons,
     proceedButtons,
     proceedButtonsAppointment,
+    proceedButtonsAppointmentNew,
     assignedText,
     confirmNoButton,
     EditDeleteHover,

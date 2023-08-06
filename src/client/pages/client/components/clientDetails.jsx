@@ -1,4 +1,4 @@
-import { Box, Chip, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
+import { Box, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ClientHistory from "@pages/client/main/history";
@@ -6,38 +6,66 @@ import ServicePackage from "@pages/client/main/servicePackage";
 import Notes from "@pages/client/main/notes";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import Profile from "./profileComponent/index";
-import { MEMBERSHIP_TYPE, REDUX_KEYS } from "@config/app-config";
+import { REDUX_KEYS, Permission, constants } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
-import { addServicesData } from "@redux/slices/services.slice";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
-import dialogUserImg from "@assets/images/user-img.png";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import ClientPreferences from "@pages/client/preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
+import SuccessPopUp from "@pages/appointment/dialog/successPopup";
+import QuickBookAppointment from "./quickBookAppointment";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
+
+import { client as CLIENTPATH } from "@routes/routePaths";
+import { renderMemberStatus } from "@utils/calender";
+
 const Client = (props) => {
+  const navigate = useNavigate();
   const { clientId } = useParams();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
   const noteTypes = useSelector((state) => state.notesReducer.NoteTypeListing.data.data);
   const notesList = useSelector((state) => state.notesReducer.NotesListing.data.data);
 
+  const [isOpenAppointmentDialog, setIsOpenAppointmentDialog] = useState(false);
+  const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
+  const [successData, setSuccessData] = useState(null);
+
+  const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
+  const hasManageSOAPNotes = selectedSpaLocation?.roles.some((role) =>
+    role.accessDetails?.some((access) => access.accessName === Permission?.ManageSOAPnotes)
+  );
+
+  const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
+    role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
+  );
+  let notesListData = notesList?.filter((note) => note.type === 2);
+  if (hasManageSOAPNotes || hasViewSOAPnotes) {
+    notesListData = notesList;
+  }
+
   useEffect(() => {
-    const onClickMethod = () => {};
+    const onClickMethod = () => {
+      setIsOpenAppointmentDialog(true);
+    };
     const btnAttr = {
       pageHeader: "Client",
+      title: locales[language].QUICK_BOOK,
       onClickMethod,
-      isVisible: false
+      disabled: !detailsData,
+      isVisible: true
     };
 
     emitter.setHeaderButtonAttr(btnAttr);
@@ -61,19 +89,56 @@ const Client = (props) => {
 
   const personalDetails = detailsData;
 
+  const handleAppointmentSuccess = () => {
+    setIsOpenSuccessPopup(true);
+    setIsOpenAppointmentDialog(false);
+  };
+  const renderNotesAsPermission = () => {
+    return (
+      <Notes
+        clientId={clientId}
+        sharingOptions={sharingOptions}
+        noteTypes={noteTypes}
+        notesList={notesListData}
+        hidefilter={hasManageSOAPNotes || hasViewSOAPnotes}
+        viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
+        manageSoapNotes={hasManageSOAPNotes}
+        viewSoapNotes={hasViewSOAPnotes}
+      />
+    );
+  };
   return (
     <>
       {!isLoading ? (
         <>
-          <Button disableRipple sx={ClientStyles().backButton}>
+          {isOpenSuccessPopup && (
+            <SuccessPopUp
+              open={isOpenSuccessPopup}
+              onClose={() => setIsOpenSuccessPopup(false)}
+              successData={successData}
+            />
+          )}
+          {isOpenAppointmentDialog && (
+            <QuickBookAppointment
+              clientDetails={detailsData}
+              isOpen={isOpenAppointmentDialog}
+              onClose={() => setIsOpenAppointmentDialog(false)}
+              handleAppointmentSuccess={handleAppointmentSuccess}
+              setSuccessData={(data) => setSuccessData(data)}
+              isOpenSuccessPopup={isOpenSuccessPopup}
+              setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+              successData={successData}
+            />
+          )}
+          <Button onClick={() => navigate(CLIENTPATH)} disableRipple sx={ClientStyles().backButton}>
             <img src={leftBackArrow} style={{ marginRight: "8px" }} />
-            Back
+            {locales[language].BACK}
           </Button>
           <Box sx={ClientStyles().tabPanelPaper}>
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
                   <Typography sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />
@@ -86,23 +151,7 @@ const Client = (props) => {
                       </Typography>
 
                       <Typography sx={ClientStyles().userHeaderContent}>
-                        {personalDetails?.status === MEMBERSHIP_TYPE.member && (
-                          <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
-                        )}
-                        {personalDetails?.status === MEMBERSHIP_TYPE.nonMember && (
-                          <Chip
-                            label={locales[language].NON_MEMBER}
-                            size="small"
-                            sx={ClientStyles().profileChipNonMember}
-                          ></Chip>
-                        )}
-                        {(personalDetails?.status === MEMBERSHIP_TYPE.expired || personalDetails?.status === null) && (
-                          <Chip
-                            label={locales[language].EXPIRED}
-                            size="small"
-                            sx={ClientStyles().profileChipExpired}
-                          ></Chip>
-                        )}
+                        {renderMemberStatus(personalDetails?.membershipStatus)}
                       </Typography>
                     </Box>
                   </Typography>
@@ -131,14 +180,7 @@ const Client = (props) => {
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="5">Intake Form</TabPanel>
-                  <TabPanel value="6">
-                    <Notes
-                      clientId={clientId}
-                      sharingOptions={sharingOptions}
-                      noteTypes={noteTypes}
-                      notesList={notesList}
-                    />
-                  </TabPanel>
+                  <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>
               </Box>
             </Paper>

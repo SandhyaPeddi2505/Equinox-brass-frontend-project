@@ -1,7 +1,7 @@
-import { Box, Button, Container, DialogActions, DialogContent, Grid, TextField, Typography } from "@mui/material";
+import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { REGEX, errorMessage, GENDERS, successMessage } from "@config/app-config";
-import React, { useEffect, useState } from "react";
+import { REGEX, errorMessage, PRACTITIONER_GENDER, successMessage } from "@config/app-config";
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
@@ -27,7 +27,7 @@ const details = (props) => {
     email: technicianDetails?.email || "",
     alternatePhoneNo: technicianDetails?.phoneList[0]?.alternatePhoneNo || "",
     alternateEmail: technicianDetails?.alternateEmail || "",
-    gender: "",
+    gender: technicianDetails?.gender || "",
     joiningDate: technicianDetails?.joiningDate || "",
     license: technicianDetails?.license || "",
     manager: technicianDetails?.manager || ""
@@ -77,27 +77,8 @@ const details = (props) => {
       createdBy: technicianDetails?.createdBy,
       modifiedBy: getCachedUser().username,
       locationId: technicianDetails?.locationId,
-      locations: technicianDetails?.locations?.map((item) => item.id),
-      addressList: technicianDetails?.addressList?.map((item) => {
-        return {
-          addressId: item.addressId,
-          addressLine1: item.addressLine1,
-          addressLine2: item.addressLine2,
-          addressType: item.addressType,
-          asyncRequest: item.asyncRequest,
-          city: item.city,
-          country: item.country,
-          createdBy: item.createdBy,
-          createdOn: item.createdOn,
-          employeeId: item.employeeId,
-          ignoreWarnings: item.ignoreWarnings,
-          modifiedBy: item.modifiedBy,
-          modifiedOn: item.modifiedOn,
-          state: item.state,
-          validationOnly: item.validationOnly,
-          zip: item.zip
-        };
-      })
+      locationList: technicianDetails?.locations?.map((item) => item.id),
+      addressList: technicianDetails?.addressList
     };
 
     dispatch(updateTechnicianDetailsData(payload))
@@ -118,7 +99,7 @@ const details = (props) => {
         dispatch(
           showSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -269,13 +250,9 @@ const details = (props) => {
                   helperText={errors.gender ? errors.gender.message : null}
                   SelectProps={styleData.dropdownBackground}
                 >
-                  {GENDERS &&
-                    GENDERS.map((option) => (
-                      <MenuItem
-                        key={option.id}
-                        value={option.id}
-                        sx={(CommonStyleConstants().selectListItem, { minWidth: "100%" })}
-                      >
+                  {PRACTITIONER_GENDER &&
+                    PRACTITIONER_GENDER.map((option) => (
+                      <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
                         {option.name}
                       </MenuItem>
                     ))}

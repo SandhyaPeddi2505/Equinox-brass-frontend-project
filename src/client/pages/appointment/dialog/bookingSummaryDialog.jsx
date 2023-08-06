@@ -15,7 +15,7 @@ import PaymentDetails from "./paymentDetails";
 import { getCachedUser } from "@config/msal-auth";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat, getTimeStampFormat, convertTimeToUTC, convertDateToUTC } from "@utils/date";
+import { getYearMonthDateFormat } from "@utils/date";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import Backdrop from "@components/loader";
 
@@ -29,8 +29,8 @@ const BookingSummaryDialog = ({
   setSuccessData,
   handleAppointmentSuccess,
   handleAddOnChange,
-  isFormEditMode,
-  services
+  services,
+  isUpdateAppointment
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -73,7 +73,8 @@ const BookingSummaryDialog = ({
   //calculating total recurring charges for services
   useEffect(() => {
     if (servicesWithRecurring?.length) {
-      const allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
+      let allRecurringCharges = servicesWithRecurring.reduce((acc, curr) => acc + curr.recurringCharges, 0);
+      allRecurringCharges += servicesWithRecurring.reduce((acc, curr) => acc + curr.addOnRecurringTotalAmount, 0);
       setRecurringCharges(getPriceFormat(allRecurringCharges));
     } else {
       setRecurringCharges(0);
@@ -89,16 +90,24 @@ const BookingSummaryDialog = ({
       taxByAllServices = getServicesTotalTax(serviceSelection, services, servicesWithRecurring);
     }
     setServicesTotalAmount(getPriceFormat(totalServicesAmount));
-    setTax(getPriceFormat(totalServicesAmount * (Number(taxByAllServices) / 100)));
+    setTax(getPriceFormat(taxByAllServices));
   }, [servicesWithRecurring, services, serviceSelection]);
 
   useEffect(() => {
-    if (recurringDetails?.length && serviceSelection?.length) {
+    if (recurringDetails?.length && serviceSelection?.length && services.length) {
       let serviceAppointments = [];
       recurringDetails.forEach((item) => {
         const service = serviceSelection.find((e) => e.id === item.serviceId);
         if (service) {
-          const totalAppointmentsForEachService = getNumberOfAppointments(item.recurring);
+          const totalAppointmentsForEachService = Number(getNumberOfAppointments(item.recurring));
+          const addOns = services.length ? services.find((e) => e.id === item.serviceId)?.addOns : [];
+          let addOnRecurringTotalAmount = 0;
+          let addOnRecurringTotalTax = 0;
+          addOns.forEach((eachAddon) => {
+            addOnRecurringTotalAmount += Number(eachAddon.rate || 0) * totalAppointmentsForEachService;
+            addOnRecurringTotalTax +=
+              ((Number(eachAddon.rate || 0) * Number(eachAddon.tax || 0)) / 100) * totalAppointmentsForEachService;
+          });
           serviceAppointments.push({
             serviceId: item.serviceId,
             appointmentCount: totalAppointmentsForEachService,
@@ -106,13 +115,18 @@ const BookingSummaryDialog = ({
             recurringCharges: service?.basePrice
               ? Number(totalAppointmentsForEachService * Number(service.basePrice))
               : 0,
-            tax: service?.taxdetails?.tax ? Number(service?.taxdetails?.tax) * totalAppointmentsForEachService : 0
+            addOnRecurringTotalAmount,
+            recurringTax: service?.basePrice
+              ? ((Number(service?.basePrice) * Number(service?.taxdetails?.tax || 0)) / 100) *
+                  totalAppointmentsForEachService +
+                Number(addOnRecurringTotalTax)
+              : 0
           });
         }
       });
       setServicesWithRecurring(serviceAppointments);
     }
-  }, [recurringDetails, serviceSelection]);
+  }, [recurringDetails, serviceSelection, services]);
 
   const calculateGrandTotal = () => {
     return getPriceFormat(Number(servicesTotalAmount) + Number(tax) + Number(gratuityAmount));
@@ -196,14 +210,17 @@ const BookingSummaryDialog = ({
 
   const handleApiResponse = (resp, isUpdate) => {
     if (resp) {
-      let updatedResponse = [];
+      const updatedResponse = [];
       if (resp?.length) {
         resp.forEach((item) => {
           const getTrimmedText = (name) => name?.toLowerCase()?.trim();
-          const addOns =
-            services?.length &&
-            services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName))?.addOns;
-          updatedResponse.push({ ...item, addOns });
+          const appointmentService =
+            services?.length && services.find((e) => getTrimmedText(e.name) === getTrimmedText(item.eventTypeName));
+          if (appointmentService) {
+            updatedResponse.push({ ...item, ...appointmentService });
+          } else {
+            updatedResponse.push({ ...item });
+          }
         });
       }
       setSuccessData(updatedResponse);
@@ -220,7 +237,7 @@ const BookingSummaryDialog = ({
   };
   const handleSubmit = () => {
     setIsLoading(true);
-    if (isFormEditMode) {
+    if (isUpdateAppointment) {
       const updateAppointmentPayload = {
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
@@ -292,7 +309,7 @@ const BookingSummaryDialog = ({
                 </Button>
               </Box>
               <Grid container spacing={3}>
-                <Grid item lg={6} md={6}>
+                <Grid item lg={7} md={7}>
                   <BookingSummaryRightPanel
                     gratuityType={gratuityType}
                     setGratuityType={setGratuityType}
@@ -317,10 +334,10 @@ const BookingSummaryDialog = ({
                     gratuityPercent={gratuityPercent}
                     setGratuityPercent={setGratuityPercent}
                     servicesWithRecurring={servicesWithRecurring}
-                    isFormEditMode={isFormEditMode}
+                    isUpdateAppointment={isUpdateAppointment}
                   />
                 </Grid>
-                <Grid item lg={6} md={6}>
+                <Grid item lg={5} md={5}>
                   <PaymentDetails grandTotal={calculateGrandTotal()} />
                 </Grid>
                 <Grid item lg={12} md={12}>
@@ -355,7 +372,7 @@ const BookingSummaryDialog = ({
                 {serviceSelection?.length > 0 && (
                   <Button disabled={isLoading} sx={AppointmentStyles().summarySelectButton} onClick={handleSubmit}>
                     {" "}
-                    {isFormEditMode ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
+                    {isUpdateAppointment ? locales[language].RESCHEDULE : locales[language].CREATE_APPOINTMENT}
                   </Button>
                 )}
               </Box>

@@ -13,8 +13,9 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import find from "lodash.find";
 import flatten from "lodash.flatten";
-import "./react-big-calendar.css";
+import "./react-big-calendar-practitioner.css";
 import { locales } from "@translations";
+import { styleData } from "../../../../practitionerStyles";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
 import DeleteAction from "@assets/images/svg/delete-icon-black.svg";
 import EditAction from "@assets/images/svg/editAction.svg";
@@ -96,7 +97,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         })[0];
       });
       return tempData;
-   }
+    }
   };
 
   const getScheduleSlotsAllLocations = (standardAvaliabilityRecords) => {
@@ -331,18 +332,18 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleClose}
         anchorOrigin={{
           vertical: "center",
-          horizontal: "right"
+          horizontal: "center"
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left"
         }}
         sx={{ width: "125px", height: "auto" }}
       >
         <Button
-          sx={{
-            p: 2,
-            textTransform: "capitalize",
-            fontWeight: "600",
-            fontSize: "11px",
-            color: (theme) => theme.palette.header.groupText
-          }}
+          disableRipple
+          disableElevation
+          sx={styleData.popOverButton}
           onClick={() => {
             handleDialogUpdateOpen();
           }}
@@ -351,16 +352,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
           {locales[language].EDIT}
         </Button>
         <Divider sx={{ ml: 2, mr: 2 }}></Divider>
-        <Button
-          sx={{
-            p: 2,
-            textTransform: "capitalize",
-            fontWeight: "600",
-            fontSize: "11px",
-            color: (theme) => theme.palette.header.groupText
-          }}
-          onClick={() => handleDialogDeleteOpen()}
-        >
+        <Button disableRipple disableElevation sx={styleData.popOverButton} onClick={() => handleDialogDeleteOpen()}>
           <img src={DeleteAction} style={{ marginRight: "8px" }} />
           {locales[language].DELETE}
         </Button>

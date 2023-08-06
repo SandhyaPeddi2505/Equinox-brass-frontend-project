@@ -142,13 +142,13 @@ const PractitionerServices = (props) => {
     const ids = [];
     data?.map((dt) => {
       const grpServiceIds = [];
-      dt.services.length > 0 &&
+      dt?.services?.length > 0 &&
         dt.services.map((s) => {
-          if (selectedIds.some((sel) => sel.id === s.id)) grpServiceIds.push(s.id);
-          s.services.length > 0 &&
+          if (selectedIds.some((sel) => sel?.id === s?.id)) grpServiceIds.push(s?.id);
+          s?.services?.length > 0 &&
             s.services.map((ss) => {
               if (selectedIds.some((sel) => sel.id === ss.id)) grpServiceIds.push(ss.id);
-              ss.services.length > 0 &&
+              ss?.services?.length > 0 &&
                 ss.services.map((sss) => {
                   if (selectedIds.some((sel) => sel.id === sss.id)) grpServiceIds.push(sss.id);
                 });

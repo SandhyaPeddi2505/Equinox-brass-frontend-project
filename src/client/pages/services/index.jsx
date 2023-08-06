@@ -1,7 +1,7 @@
 import "./index.scss";
 
-import React, { lazy, useEffect, useState } from "react";
-import { getServicesData, setServicesData } from "@redux/slices/services.slice";
+import React, { lazy, useEffect, useState, useRef } from "react";
+import { setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddNewServiceDialog from "./dialog/addNewService";
@@ -53,6 +53,7 @@ const Services = (props) => {
     dispatch(getServiceGroups(groupID))
       .unwrap()
       .then((resp) => {
+        dispatch(setServicesData(resp.data));
         setServiceGroup(groupID ? { data: [resp.data] } : resp);
         setIsLoading(false);
       })
@@ -74,18 +75,15 @@ const Services = (props) => {
     };
     emitter.setHeaderButtonAttr(btnAttr);
   }, []);
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     // Component Load fetch data
     setDataForGroupDetails();
   }, [refreshServiceGroup]);
-
-  useEffect(() => {
-    dispatch(getServicesData())
-      .unwrap()
-      .then((resp) => {
-        dispatch(setServicesData(resp.data));
-      });
-  }, []);
 
   useEffect(() => {
     // Update on isOpen Change
@@ -262,6 +260,7 @@ const Services = (props) => {
                 servicesListData={listData}
                 subServiceGroupCheckbox={subServiceGroupCheckbox}
                 setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+                setRefreshServiceGroup={setRefreshServiceGroup}
               ></ServiceMeta>
             </Box>
           ) : null}
@@ -286,6 +285,7 @@ const Services = (props) => {
         setIsLoading={setIsAddOn}
         subServiceGroupCheckbox={subServiceGroupCheckbox}
         setSubServiceGroupCheckbox={setSubServiceGroupCheckbox}
+        setRefreshServiceGroup={setRefreshServiceGroup}
       ></AddNewServiceDialog>
       <ConfirmDialog
         open={recodeAddedSuccessfully}

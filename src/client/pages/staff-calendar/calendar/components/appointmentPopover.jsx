@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 import {
   Box,
@@ -9,7 +9,8 @@ import {
   Divider,
   TextField,
   Autocomplete,
-  InputAdornment
+  InputAdornment,
+  Dialog
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckedInIcon from "@assets/images/svg/checked-in-icon.svg";
@@ -17,48 +18,58 @@ import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import popoverBgImage from "@assets/images/appointment-details-popup.png";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
-import { getTimeSlots, getInitials, getFullName } from "@utils/appointment";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import { getTimeSlots, getInitials, getFullName, convertTime12to24 } from "@utils/appointment";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import moment from "moment";
 import CalendarStyles from "../calendarStyleConstants";
-import { getAvailableSlots, updateCheckIn } from "@redux/slices/universalCalendar.slice";
+import { getAvailableSlots, updateCheckIn, updateEvent } from "@redux/slices/universalCalendar.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { getCachedUser } from "@config/msal-auth";
+import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
+import { first as _first } from "lodash";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import CalendarBlueIcon from "@assets/images/svg/calendar-blue-icon.svg";
 
-export default function AppointmentPopover({ selectedEvent, onClose }) {
+export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const [isCheckIn, setIsCheckIn] = useState(selectedEvent?.isCheckedIn);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
+  const [selectedDate, setSelectedDate] = useState(moment(selectedEvent?.date).format(DATE_CONFIG.DATE_FORMAT));
   const [availableSlots, setAvailableSlots] = useState([]);
+  const [isTimeSlotChanged, setIsTimeSlotChanged] = useState(false);
+  const [isDateChanged, setIsDateChanged] = useState(false);
+  const [openWarningDialog, setOpenWarningDialog] = useState(false);
   const [timeSlot, setTimeSlot] = useState(
-    `${moment(new Date(selectedEvent.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
-      new Date(selectedEvent.end)
+    `${moment(new Date(selectedEvent?.start)).format(DATE_CONFIG.TIME_FORMAT)}- ${moment(
+      new Date(selectedEvent?.end)
     ).format(DATE_CONFIG.TIME_FORMAT)}`
   );
+  const isSkip = useRef(true);
   useEffect(() => {
-    return () => {
-      dispatch(getAvailableSlots(selectedEvent?.resourceId))
-        .unwrap()
-        .then((resp) => {
-          if (resp[0]) {
-            setAvailableSlots(resp[0].availableSlots);
-          }
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-        });
-    };
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    dispatch(getAvailableSlots(selectedEvent?.resourceId))
+      .unwrap()
+      .then((resp) => {
+        if (resp[0]) {
+          setAvailableSlots(resp[0].availableSlots);
+        }
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+      });
   }, []);
 
   const handleCheckIn = () => {
@@ -75,6 +86,7 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       .unwrap()
       .then((resp) => {
         setIsCheckIn(true);
+        isAppointmentCheckedIn();
       })
       .catch((err) => {
         dispatch(
@@ -87,8 +99,8 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
       });
   };
   const formValues = {
-    date: new Date(selectedEvent.start),
-    time: selectedEvent.start + selectedEvent.end
+    date: new Date(selectedEvent?.start),
+    timeSlot: selectedEvent?.start + selectedEvent?.end
   };
   const {
     handleSubmit,
@@ -100,37 +112,102 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
     values: formValues
   });
 
-  const onSubmit = (data) => {};
+  const onSubmit = (data) => {
+    const payload = {
+      appointmentId: selectedEvent?.id,
+      clientId: selectedEvent?.customerId,
+      appointmentDate: moment(data?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      rescheduledBy: getCachedUser()?.username?.toLowerCase(),
+      timeSlot: {
+        start: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[0]?.trim()) : "",
+        end: data?.timeSlot ? convertTime12to24(data?.timeSlot?.split("-")[1]?.trim()) : ""
+      }
+    };
+    rescheduleEvent(payload);
+  };
+
+  const rescheduleEvent = (payload) => {
+    dispatch(updateEvent(payload))
+      .unwrap()
+      .then((resp) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: `${locales[language].UPDATED} ${locales[language].SUCCESSFULLY}`,
+            type: "success"
+          })
+        );
+        isAppointmentUpdated();
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        onClose();
+      });
+  };
 
   const onError = (data) => {};
   const navigate = useNavigate();
 
   const handleNavigateViewDetails = () => {
-    onClose();
-    navigate("/appointment-details", { state: { selectedEvent } });
+    if (isDateChanged || isTimeSlotChanged) {
+      setOpenWarningDialog(true);
+    } else {
+      onClose();
+      navigate("/appointment-details", { state: { selectedEvent } });
+    }
   };
 
   const getAvailableDateSlots = (slots) => {
-    const dateSlots = slots?.map((x) => moment(x.date).format(DATE_CONFIG.DATE_FORMAR_SLASH));
+    const maxDate = moment(new Date()).add("2", "weeks").format(DATE_CONFIG.DATE_FORMAT);
+
+    const dateSlots = slots?.map((x) => {
+      if (moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) < maxDate) {
+        return moment(x.date).format(DATE_CONFIG.DATE_FORMAT);
+      }
+    });
     return [...new Set(dateSlots)];
   };
+
   const getTimeSlotsByDate = (date) => {
     const timeSlots = availableSlots?.find((x) => {
-      return moment(x?.date).format(DATE_CONFIG.YEAR_DATE_FORMAT) === moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      return moment(x?.date).format(DATE_CONFIG.DATE_FORMAT) === moment(date).format(DATE_CONFIG.DATE_FORMAT);
     });
-    return getTimeSlots(timeSlots);
+    return getTimeSlots(timeSlots?.timeSlots);
   };
+
+  const handleClose = () => {
+    setOpenWarningDialog(null);
+  };
+
+  const handleYesButton = () => {
+    navigate("/appointment-details", { state: { selectedEvent } });
+  };
+
   return (
     <>
       <Box
         sx={{
-          padding: "18px",
-          maxWidth: "428px",
-          backgroundImage: `url(${popoverBgImage})`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "436px",
+          position: "relative",
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.10)",
-          borderRadius: "10px"
+          borderRadius: "10px",
+          padding: "9px 15px 15px 27px",
+          "&::before": {
+            backgroundColor: "white",
+            content: '""',
+            display: "block",
+            position: "absolute",
+            width: 12,
+            height: 12,
+            top: "50%",
+            transform: "translate(-50%, -50%) rotate(45deg)",
+            left: "calc(1% - 6px)"
+          }
         }}
       >
         <Box sx={CalendarStyles().popOverContent}>
@@ -145,14 +222,19 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
               </Typography>
               <Typography component="div" sx={CalendarStyles().popOverCustomerIdText}>
                 <span style={CalendarStyles().popOverCustomerIdSpan}>
-                  {locales[language].CUSTOMER_ID} ({selectedEvent?.customerId})
+                  {locales[language].CUSTOMER_ID} {selectedEvent?.customerId}
                 </span>
               </Typography>
             </Box>
           </Box>
           <Box sx={CalendarStyles().textAlignEnd}>
-            <IconButton size="small" sx={{}} aria-label="close">
-              <CloseIcon sx={CalendarStyles().closeIcon} fontSize="small" onClick={onClose} />
+            <IconButton size="small" sx={CalendarStyles().popOverCloseIcon} aria-label="close">
+              <CloseIcon
+                sx={CalendarStyles().closeIcon}
+                onClick={() => {
+                  onClose();
+                }}
+              />
             </IconButton>
             {!isCheckIn ? (
               <Typography sx={CalendarStyles().checkInText} onClick={handleCheckIn}>
@@ -173,74 +255,151 @@ export default function AppointmentPopover({ selectedEvent, onClose }) {
         <form onSubmit={handleSubmit(onSubmit, onError)}>
           <Grid container spacing={2}>
             <Grid item lg={6}>
-              <Autocomplete
-                freeSolo
-                options={getAvailableDateSlots(availableSlots)}
-                sx={{}}
-                value={selectedDate}
-                onChange={(event, value) => {
-                  value ? setSelectedDate(value) : setSelectedDate("");
-                }}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={locales[language].DATE}
-                    variant="outlined"
-                    sx={CalendarStyles().autoCompleteText}
+              <Controller
+                control={control}
+                name={"date"}
+                render={({ field: { onChange, value } }) => (
+                  <Autocomplete
+                    freeSolo
+                    options={getAvailableDateSlots(availableSlots)}
+                    sx={{}}
+                    value={selectedDate}
+                    onChange={(event, value) => {
+                      onChange(value);
+                      setIsDateChanged(true);
+                      value ? setSelectedDate(value) : setSelectedDate("");
+                    }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label={locales[language].DATE}
+                        variant="outlined"
+                        sx={CalendarStyles().autoCompleteText}
+                        InputProps={{
+                          ...params.InputProps,
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <KeyboardArrowDownIcon />
+                            </InputAdornment>
+                          ),
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <img src={CalendarBlueIcon} width={20} />
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    )}
                   />
                 )}
               />
             </Grid>
             <Grid item lg={6}>
-              <Autocomplete
-                freeSolo
-                options={getTimeSlotsByDate(selectedDate)}
-                sx={{}}
-                value={timeSlot}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label={locales[language].TIME_SLOTS}
-                    variant="outlined"
-                    sx={CalendarStyles().autoCompleteText}
+              <Controller
+                control={control}
+                name={"timeSlot"}
+                render={({ field: { onChange, value } }) => (
+                  <Autocomplete
+                    freeSolo
+                    options={getTimeSlotsByDate(selectedDate)}
+                    sx={CalendarStyles().autoCompleteTextFeild}
+                    value={timeSlot}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label={locales[language].TIME_SLOTS}
+                        variant="outlined"
+                        sx={CalendarStyles().autoCompleteText}
+                        InputProps={{
+                          ...params.InputProps,
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <KeyboardArrowDownIcon />
+                            </InputAdornment>
+                          ),
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <AccessTimeIcon sx={CalendarStyles().timeIcon} />
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    )}
+                    onChange={(event, value) => {
+                      onChange(value);
+                      setIsTimeSlotChanged(true);
+                      value ? setTimeSlot(value) : setTimeSlot("");
+                    }}
                   />
                 )}
               />
             </Grid>
           </Grid>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].SERVICES}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services ? selectedEvent?.services.map((x) => x?.name) : ""}
+            <Typography component="div" sx={CalendarStyles().serviceText}>
+              {selectedEvent?.services ? selectedEvent?.services?.map((x) => x?.name) : ""}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].ADD_ONS}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services.map((x) => x?.adons)?.join(", ")}
+            <Typography component="div" sx={{ ...CalendarStyles().serviceText, ...CalendarStyles().textCaptilize }}>
+              {selectedEvent?.services &&
+                _first(selectedEvent?.services)
+                  .addOn?.map((x) => x.name)
+                  .join(", ")}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().serviceContainer}>
-            <Typography component="div" sx={CalendarStyles().serviceText}>
+            <Typography component="div" sx={CalendarStyles().serviceTitles}>
               {locales[language].NOTES}
             </Typography>
-            <Typography component="div" sx={CalendarStyles().serviceTitles}>
-              {selectedEvent?.services?.notes}
+            <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
+              {selectedEvent?.appointmentNotes && selectedEvent?.appointmentNotes?.notes}
             </Typography>
           </Box>
           <Box sx={CalendarStyles().footerButtons}>
             <Button onClick={handleNavigateViewDetails} sx={CalendarStyles().viewDetails}>
               {locales[language].VIEW_DETAILS}
             </Button>
-            <Button disabled="true" autoFocus onClick={{}} sx={CalendarStyles().saveButton}>
+            <Button
+              disabled={!(isDateChanged && isTimeSlotChanged)}
+              autoFocus
+              onClick={handleSubmit(onSubmit)}
+              sx={!(isDateChanged && isTimeSlotChanged) ? CalendarStyles().disabledButton : CalendarStyles().saveButton}
+            >
               {locales[language].SAVE}
             </Button>
           </Box>
         </form>
+        {/* Confirm Dialog */}
+        <Dialog open={openWarningDialog} onClose={handleClose} sx={CalendarStyles().warningConfirmContainer}>
+          <Box sx={CalendarStyles().textAlignEnd}>
+            <CloseIcon onClick={handleClose} sx={CalendarStyles().closeIcon}></CloseIcon>
+          </Box>
+          <Box component="div" sx={CalendarStyles().confirmDialog}>
+            <img src={warningIcon} />
+            <Box component="div" sx={CalendarStyles().warningTitle}>
+              {locales[language].ARE_YOU_SURE}
+            </Box>
+
+            <Box component="div" sx={CalendarStyles().warningTextViewDetails}>
+              {locales[language].VIEWDETAILS_WARNING}
+            </Box>
+          </Box>
+          <Box sx={{ textAlign: "center", marginTop: "32px" }}>
+            <Button onClick={handleClose} sx={CalendarStyles().noButton}>
+              {locales[language].NO}
+            </Button>
+            <Button onClick={() => handleYesButton()} sx={CalendarStyles().yesButton}>
+              {locales[language].YES}
+            </Button>
+          </Box>
+        </Dialog>
       </Box>
     </>
   );

@@ -35,7 +35,8 @@ import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../practitionerStyles";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { practitioner } from "@config/app-config";
 
 const ProfileDetails = lazy(() => import("./profileDetails"));
 const PractitionerServices = lazy(() => import("./services"));
@@ -214,9 +215,10 @@ const PractitionerEdit = () => {
   };
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
+  const navigate = useNavigate();
   return !isLoading ? (
     <>
-      <Button disableRipple sx={styleData.backButton}>
+      <Button onClick={() => navigate(practitioner.list)} disableRipple sx={styleData.backButton}>
         <img src={leftBackArrow} style={{ marginRight: "8px" }} />
         Back
       </Button>
@@ -252,7 +254,7 @@ const PractitionerEdit = () => {
 
                     <Box sx={{ display: "flex" }}>
                       <Typography sx={styleData.profileDataLabel}>{`${locales[language].EMPLOYEE_ID} - `}</Typography>
-                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeId}`}</Typography>
+                      <Typography sx={styleData.profileData}>{` ${technicianDetails?.employeeExternalId}`}</Typography>
                     </Box>
                   </Box>
                 </ListItem>

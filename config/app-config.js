@@ -10,10 +10,10 @@ module.exports = {
     ALL_SLASHES: /\//g,
     EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
     EMAILVALID: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-    ZIP_CODE: /^[A-Za-z0-9]{5,10}$/,
+    ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
+      /^(?!0)(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})|\+?1\s?\(\d{3}\)\s?\d{3}[-]\d{4}$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
     CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
@@ -88,7 +88,8 @@ module.exports = {
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
     availabilityUpdated: "Availbility Updated Successfully",
-    paymentUpdated: "Payment Updated Successfully"
+    paymentUpdated: "Payment Updated Successfully",
+    roleAssignMessage: "Please Assign The Roles For Locations"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -139,6 +140,7 @@ module.exports = {
     REPEAT_DAILY: "repeat_daily"
   },
   practitioner: {
+    list: "/practitioner",
     details: "/practitioner/details"
   },
   eventTypesRoutes: {
@@ -217,6 +219,7 @@ module.exports = {
     female: "Female"
   },
   constants: {
+    selectedSpaLocation: "selectedSpaLocation",
     memberId: "Member ID",
     barcode: "Barcode",
     email: "Email",
@@ -232,6 +235,10 @@ module.exports = {
     ONTHE: "OnThe",
     WEEK: "Week",
     DAY: "Day"
+  },
+  Permission: {
+    ViewSOAPnotes: "ViewSOAPNotes",
+    ManageSOAPnotes: "ManageSOAPNotes"
   },
   bookingReportConstants: {
     all: "All",
@@ -388,7 +395,7 @@ module.exports = {
     VISA: "VISA",
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
-    AMEX: "AMEX"
+    AMEX: "AmericanExpress"
   },
   ERROR_STATUS_CODE: {
     CODE_400: 400,
@@ -415,13 +422,15 @@ module.exports = {
     NON_BINARY_LABEL: "non_binary",
     MALE: "Male",
     FEMALE: "Female",
-    NA: "NA",
+    NA: "Non-Binary",
     ANY: "any",
     REQUEST: "request"
   },
   APPOINTMENT_STATUS: {
     COMPLETED: "Completed",
-    NO_SHOW: "No Show"
+    NO_SHOW: "No Show",
+    SCHEDULED: "Scheduled",
+    CANCELED: "Canceled"
   },
   USER_APPROACH: {
     NEW: "NEW",
@@ -445,7 +454,7 @@ module.exports = {
   ANY_PRACTITIONER_IDS: [
     { name: "Female", id: "-1" },
     { name: "Male", id: "-2" },
-    { name: "NA", id: "-3" }
+    { name: "Non-Binary", id: "-3" }
   ],
   API_RESPONSE_TYPE: {
     USER_DETAILS_REJECTED: "userDetails/rejected",
@@ -461,7 +470,12 @@ module.exports = {
   GENDERS: [
     { id: "Male", name: "Male" },
     { id: "Female", name: "Female" },
-    { id: "NA", name: "Non Binary" }
+    { id: "Non-Binary", name: "Non Binary" }
+  ],
+  PRACTITIONER_GENDER: [
+    { id: "Male", name: "Male" },
+    { id: "Female", name: "Female" },
+    { id: "Non-Binary", name: "Non Binary" }
   ],
   RECURRING_TYPES: {
     MONTH: "Month",
@@ -486,6 +500,7 @@ module.exports = {
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
     EMPLOYEE_NAME: "employeeName",
-    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"]
+    SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
+    TIME_SLOT_INTERVAL: 15
   }
 };

@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { Grid, Box, Typography } from "@mui/material";
+import { Grid, Box, Typography, Button, IconButton } from "@mui/material";
+import { Close } from "@mui/icons-material";
 import FilterStyles from "../filterStyleConstant";
 import { useSelector, useDispatch } from "react-redux";
 import AutoCompleteSearch from "../../../../appointment/components/autoCompleteSearch";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 
 const CustomerTab = (props) => {
-  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer } = props;
+  const { setCustomerId, selectedCustomer, setSelectedCustomer, clearCustomer, customerId, handleClose } = props;
+  console.log(customerId);
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -64,8 +67,22 @@ const CustomerTab = (props) => {
         <Grid item lg={12} md={12}>
           <Box sx={FilterStyles().boxContentStyle}>
             <Box sx={FilterStyles().boxContentChildStyle}>
-              <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
-              <Typography variant="caption">{locales[language].SEARCH_CUSTOMERS_CAPTION}</Typography>
+              <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
+                <Box>
+                  <Typography sx={FilterStyles().profileTypography}>{locales[language].SEARCH_CUSTOMERS}</Typography>
+                  <Typography variant="caption" sx={FilterStyles().profileDesc}>
+                    {locales[language].SEARCH_CUSTOMERS_CAPTION}
+                  </Typography>
+                </Box>
+                <IconButton
+                  aria-label="close"
+                  color="inherit"
+                  onClick={handleClose}
+                  sx={FilterStyles().customerIconClose}
+                >
+                  <Close sx={AppointmentStyles().appointmentClose} />
+                </IconButton>
+              </Box>
             </Box>
             <Box>
               <AutoCompleteSearch
@@ -74,7 +91,7 @@ const CustomerTab = (props) => {
                 onChange={(event, value) => {
                   if (event.target.value) {
                     setSelectedCustomer(value);
-                    setCustomerId(value.clientId);
+                    setCustomerId(value);
                   }
                 }}
                 resetField={() => {

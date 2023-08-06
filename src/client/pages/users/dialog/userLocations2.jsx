@@ -1,6 +1,7 @@
 import "./detailsDialog.scss";
 
 import {
+  Autocomplete,
   Box,
   Button,
   Checkbox,
@@ -11,24 +12,25 @@ import {
   ListItemButton,
   ListItemIcon,
   Paper,
-  Typography,
-  Autocomplete,
-  TextField
+  TextField,
+  Typography
 } from "@mui/material";
 import React, { lazy, useEffect, useState } from "react";
+import { uniqBy as _uniqBy, isEmpty } from "lodash";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
 
-import DeleteBlueAction from "@assets/images/svg/delete-icon-blue.svg";
+import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import HomeBlue from "@assets/images/svg/home-icon-user.svg";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import { uniqBy as _uniqBy } from "lodash";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { getCachedUser } from "@config/msal-auth";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
@@ -58,6 +60,10 @@ const userLocations2 = (props) => {
   const [phoneNo, setPhoneNo] = useState(props?.phoneNo);
   const [email, setEmail] = useState(props?.email);
   const [active, setActive] = useState(props?.activeSwitch);
+  let selectedSpaLocaion = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
 
   const [assignedLoc, setAssignedLoc] = useState(() => {
     const initialState = [];
@@ -125,13 +131,13 @@ const userLocations2 = (props) => {
             const location = {};
             location.id = loc.id;
             location.name = loc.name;
-            location.address = `${loc.addressLine1}, ${loc.addressLine2}`;
+            location.address = `${loc.addressLine1}${loc.addressLine2 ? `, ${loc.addressLine2}` : ''}`;
             location.isDefault = loc.isDefault;
             locationsArray.push(location);
           });
         }
         setLocation(locationsArray);
-        let modifiedAssignedLoc = [];
+        const modifiedAssignedLoc = [];
         assignedLoc.length > 0 &&
           assignedLoc.map((asLoc) => {
             const locDetails = locationsArray.find((loc) => loc.id === asLoc.id);
@@ -145,7 +151,7 @@ const userLocations2 = (props) => {
           setCurrentLocation({ ...modifiedAssignedLoc[0], roles: rolesArray });
           setAssignedLoc(modifiedAssignedLoc);
         } else {
-          const defaultLoc = locationsArray[0];
+          const defaultLoc = locationsArray.find((loc) => loc.id === selectedSpaLocaion.locationId);
           defaultLoc.isDefault = true;
           setAssignedLoc([defaultLoc]);
           const rolesArray = asssignedRolesArray(defaultLoc);
@@ -183,6 +189,7 @@ const userLocations2 = (props) => {
         if (allRoles.id === selctedLoc) return as;
       });
     const loc = { ...selctedLoc[0], roles: asLoc[0]?.roles || {} };
+    setSelectedRoles([]);
     setNewLocation(selctedLoc[0]);
   };
   const renameKeys = (obj, newKeys) => {
@@ -197,11 +204,16 @@ const userLocations2 = (props) => {
       <>
         {isHomeLocation && (
           <>
-            <HomeOutlinedIcon sx={UserStyles().flexEnd} />
+            <img
+              src={HomeBlue}
+              style={{
+                justifyContent: "flex-start"
+              }}
+            />
           </>
         )}
         <img
-          style={{ marginLeft: "34px" }}
+          style={{ marginLeft: "75px" }}
           src={DeleteBlueAction}
           onClick={() => {
             setIsDeleteOpen(true);
@@ -227,7 +239,7 @@ const userLocations2 = (props) => {
     setAssignedLoc(assignedLoc);
     setIsDeleteOpen(false);
     setDeleteID(0);
-    saveUser();
+    setShowSaveCancel(true);
   };
   const rolesArray = (data) => {
     const newRole = [];
@@ -297,7 +309,6 @@ const userLocations2 = (props) => {
     if (formChipsState) setFormChipsState(false);
   };
   const saveUser = () => {
-    setIsLoading(true);
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
 
@@ -346,6 +357,25 @@ const userLocations2 = (props) => {
       },
       asyncRequest: true
     };
+
+    let count = 0;
+    payload.user.userLocationRoles.map((obj) => {
+      if (obj.roles.length === 0) {
+        count = count + 1;
+      }
+    });
+
+    if (count !== 0) {
+      dispatch(
+        showSnackBar({
+          open: true,
+          message: successMessage.roleAssignMessage,
+          type: "error"
+        })
+      );
+      return;
+    }
+    setIsLoading(true);
     if (props.module === "editUser" || props.module === "details") {
       payload.user.userId = userVals.userId;
       payload.user.accessLocked = props?.activeSwitch;
@@ -455,6 +485,7 @@ const userLocations2 = (props) => {
     return locs;
   };
   const locationsListData = getLocationsObj();
+
   return (
     <DialogContent sx={UserStyles().backGroundColorTheme}>
       <Grid container spacing={3}>
@@ -517,13 +548,14 @@ const userLocations2 = (props) => {
                       handleLocationChange(event, newValue);
                     }}
                     renderOption={(props, option) => (
-                      <li sx={UserStyles().selectionLocationItem} {...props}>
+                      <ListItem sx={UserStyles().selectionLocationItem} {...props}>
                         {option.label}
-                      </li>
+                      </ListItem>
                     )}
                     options={locationsListData}
                     renderInput={(params) => <TextField label={locales[language].SELECT_LOCATION} {...params} />}
-                  ></Autocomplete>
+                  />
+
                   {newlySelctedLocation && (
                     <>
                       <Box sx={{ display: "flex" }}>

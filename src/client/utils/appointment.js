@@ -12,7 +12,7 @@ export const bfsSearch = (graph, targetId) => {
 
   while (queue.length > 0) {
     const currNode = queue.shift();
-    if (currNode.serviceId === targetId) {
+    if (currNode.serviceId === targetId || currNode.id === targetId) {
       return currNode;
     }
     if (currNode.services) {
@@ -30,7 +30,6 @@ export const getAllFathers = (id, data, list = []) => {
 
     return getAllFathers(node.parentServiceId, data, list);
   }
-
   return list;
 };
 // Get IDs of specific node
@@ -59,8 +58,8 @@ export const getInitials = (fullName) => {
   const names = fullName.split(" ");
   let initials = "";
 
-  for (let i = 0; i < names.length; i++) {
-    const name = names[i];
+  for (const element of names) {
+    const name = element;
     if (name.length > 0) {
       initials += name[0].toUpperCase();
     }
@@ -73,7 +72,13 @@ export const renderSlot = (slot) => {
   if (slot) {
     const hour = Number(slot.substring(0, 2));
     const minutes = Number(slot.substring(3, 5));
-    return hour === 12 ? `${slot} PM` : hour >= 12 ? `${hour - 12}:${minutes > 0 ? minutes : "00"} PM` : `${slot} AM`;
+    if (hour === 12) {
+      return `${slot} PM`;
+    } else if (hour >= 12) {
+      return `${hour - 12}:${minutes.toString().padStart(2, "0")} PM`;
+    } else {
+      return `${slot} AM`;
+    }
   }
 };
 export const convertTime12to24 = (time12h) => {
@@ -160,23 +165,19 @@ export function getServicesTotalAmount(services, validServices, servicesWithRecu
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
-        const appointmentsCount = Number(recurringService?.appointmentCount) || 0;
         const addons = validServices.find((e) => e.id === item.id)?.addOns;
-        let addonsTotalAmount = 0;
-        if (addons?.length) {
-          addons.forEach((eachAddon) => {
-            addonsTotalAmount += eachAddon.rate;
-          });
-        }
-        if (addonsTotalAmount && appointmentsCount) {
-          total += appointmentsCount * Number(addonsTotalAmount);
-        } else if (addonsTotalAmount) {
-          total += addonsTotalAmount;
-        }
         if (recurringService) {
+          //recurring service price
           total += recurringService.recurringCharges;
+          //recurring addons price
+          total += Number(recurringService.addOnRecurringTotalAmount);
         } else {
-          total += item.basePrice;
+          if (addons?.length) {
+            // All addons price
+            total += addons?.reduce((acc, eachAddon) => acc + eachAddon.rate, 0);
+          }
+          // service price
+          total += Number(item.basePrice || 0);
         }
       }
     });
@@ -189,10 +190,19 @@ export function getServicesTotalTax(services, validServices, servicesWithRecurri
     services.forEach((item) => {
       if (services.length && validServices.find((e) => e.id === item.id)) {
         const recurringService = servicesWithRecurring.find((e) => e.serviceId === item.id);
+        const addons = validServices.find((e) => e.id === item.id)?.addOns;
         if (recurringService) {
-          totalTax += Number(recurringService.tax);
+          //recurring service tax
+          totalTax += Number(recurringService.recurringTax || 0);
         } else {
-          totalTax += Number(item?.taxdetails?.tax);
+          // All addons tax
+          if (addons?.length) {
+            totalTax += addons.reduce((acc, eachAddon) => {
+              return acc + (Number(eachAddon.tax || 0) * Number(eachAddon.rate || 0)) / 100;
+            }, 0);
+          }
+          // Service tax
+          totalTax += (Number(item?.basePrice || 0) * Number(item?.taxdetails?.tax || 0)) / 100;
         }
       }
     });
@@ -286,7 +296,8 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
                 return {
                   id: item.id,
                   name: item.name,
-                  rate: item.rate
+                  rate: item.rate,
+                  tax: item.tax
                 };
               });
             }
@@ -360,11 +371,32 @@ export const getServiceBasedOnId = (allTabsPayload, serviceId) => {
         group.services.forEach((item) => {
           if (item.id === serviceId) {
             serviceData = item;
-            return;
+            return "";
           }
         });
       }
     });
   }
   return serviceData;
+};
+export const getAllParentServiceNames = (services, parentServiceIdList, list = []) => {
+  if (services?.length) {
+    services.forEach((item) => {
+      if (parentServiceIdList.includes(item.id) || parentServiceIdList.includes(item.serviceId)) {
+        if (item.name) {
+          list.push(item.name);
+        } else if (item.serviceName) {
+          list.push(item.serviceName);
+        }
+      }
+      return getAllParentServiceNames(item.services, parentServiceIdList, list);
+    });
+  }
+  return list;
+};
+
+export const getFullServiceName = (service) => {
+  return (
+    service && (service?.parentServiceName ? service?.parentServiceName + " - " + service?.name : "" + service?.name)
+  );
 };

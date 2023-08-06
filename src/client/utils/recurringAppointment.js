@@ -77,7 +77,22 @@ export const renderRecurringText = (selections, recurringType, recurringFrequenc
     case constants.DAY:
       return <>{selections.day > 1 ? `${selections.day} ${locales[language].DAYS}` : locales[language].DAY}</>;
     case constants.MONTH:
-      return <>{recurringFrequency > 1 ? `${recurringFrequency} ${locales[language].MONTHS} ` : ""}</>;
+      let criteria = "";
+      if (selections.month?.day_of_month) {
+        const daysDetails = selections.month?.day_of_month;
+        const weekDayString = daysCheckBoxes.find((e) => e.id === daysDetails.day)?.name;
+        const order = week.find((e) => e.value === daysDetails.week)?.label;
+        criteria = `${locales[language].ONTHE} ${order} ${weekDayString}`;
+      } else {
+        criteria = `${locales[language].ONDAY} ${selections.month?.date_of_month}`;
+      }
+      return (
+        <>
+          {recurringFrequency > 1
+            ? `${recurringFrequency} ${locales[language].MONTHS} `
+            : `${locales[language].MONTH} ${criteria}`}
+        </>
+      );
     case constants.WEEK:
       const selectedDays = daysCheckBoxes.filter((dayCheckBox) => selections.week.includes(dayCheckBox.id));
 

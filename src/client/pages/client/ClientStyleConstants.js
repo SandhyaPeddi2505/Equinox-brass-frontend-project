@@ -21,6 +21,7 @@ const ClientStyles = () => {
       backgroundColor: "transparent"
     }
   };
+const  cardOnRadio={"&.MuiFormControlLabel-root":{marginLeft:"0px",marginRight:"0px"} }
   const collapseTableBody = {
     color: (theme) => theme.palette.info.greyText,
     fontWeight: "400",
@@ -147,8 +148,6 @@ const ClientStyles = () => {
     borderBottom: "0.7px solid rgba(0, 0, 0, 0.2)"
   };
   const listButtonStyle = {
-    display: "flex",
-    justifyContent: "space-between",
     padding: "0 16px 0 28px",
     "&:hover": {
       cursor: "pointer",
@@ -353,7 +352,8 @@ const ClientStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
@@ -708,6 +708,15 @@ const ClientStyles = () => {
     fontSize: "12px",
     color: "#84858F"
   };
+  const listBoxProps = {
+    style: {
+      backgroundColor: "#fff",
+      paddingTop: "12px",
+      "&:hover": {
+        backgroundColor: "transparent"
+      }
+    }
+  };
   const mainContent = { display: "flex", justifyContent: "space-between", marginTop: "18px", marginBottom: "26px" };
   const servicePackagePaymentInfo = {
     height: "100%",
@@ -749,9 +758,19 @@ const ClientStyles = () => {
       }
     }
   };
-
+  const notesTypoLabel = { color: "#44455D", fontSize: "12px", fontWeight: "500", marginLeft: "8px" };
+  const fiberManualRecordRoundedIcon = {
+    marginLeft: "4px",
+    marginRight: "4px",
+    color: "#D9D9D9",
+    height: "8px",
+    width: "8px",
+    marginTop: "5px"
+  };
   const appointmentHistoryTableHead = { borderBottom: "1px solid rgba(224, 224, 224, 1)" };
   const appointmentHistoryTable = { minWidth: 500, marginLeft: "0px", marginRight: "0px", backgroundColor: "#fafafa" };
+  const engagementDataInfo = { display: "flex", justifyContent: "space-between", marginTop: "32px" };
+  const cardType = {paddingTop:"4px", fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText };
   return {
     clientPaper,
     listItemParentBox,
@@ -818,6 +837,7 @@ const ClientStyles = () => {
     homeIcon,
     errorMessage,
     product,
+    listBoxProps,
     service,
     servicePackage,
     userHeaderBoxContentEdit,
@@ -869,7 +889,12 @@ const ClientStyles = () => {
     dropdownBackground,
     appointmentHistoryTable,
     appointmentHistoryTableHead,
-    selectList
+    selectList,
+    notesTypoLabel,
+    fiberManualRecordRoundedIcon,
+    engagementDataInfo,
+    cardType,
+    cardOnRadio
   };
 };
 

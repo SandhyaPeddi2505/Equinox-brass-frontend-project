@@ -1,0 +1,52 @@
+import React from "react";
+import { Chip } from "@mui/material";
+import { locales } from "@translations";
+import ClientStyles from "@pages/client/ClientStyleConstants";
+import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
+import { MEMBERSHIP_TYPE } from "@config/app-config";
+
+export const getEventServicesFormatted = (services, language) => {
+  let serviceName = "";
+  if (services?.length > 0) {
+    services?.forEach((item) => {
+      const addOnsLength = item?.addOn?.length;
+      const addonsInfo = addOnsLength > 0 ? `+ ${addOnsLength} ${locales[language].ADDONS}` : "";
+      serviceName = `${item?.name} ${addonsInfo}`;
+
+      return serviceName;
+    });
+  }
+  return serviceName;
+};
+export const getTimeDurationFormatted = (startDate, endDate) => {
+  // Format start time
+  const startTime = startDate.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  });
+
+  // Format end time
+  const endTime = endDate.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  });
+
+  // Calculate duration in minutes
+  const duration = Math.round((endDate - startDate) / 1000 / 60);
+
+  // Construct the final output string
+  return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+};
+
+export const renderMemberStatus = (status) => {
+  const lowerCaseText = (string) => {
+    return _toLower(_trim(string));
+  };
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.member))
+    return <Chip label={_toUpper(status)} sx={ClientStyles().memberChip}></Chip>;
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.nonMember))
+    return <Chip label={_toUpper(status)} sx={ClientStyles().nonMemberChip}></Chip>;
+  else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={ClientStyles().expiredChip}></Chip>;
+};

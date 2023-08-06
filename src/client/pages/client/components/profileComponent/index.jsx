@@ -25,7 +25,7 @@ import { showSnackBar } from "@redux/slices/global";
 import { useParams } from "react-router-dom";
 
 const PersonalDetails = lazy(() => import("./personalDetails"));
-const MembershipData = lazy(() => import("./membershipData"));
+const EngagementInfo = lazy(() => import("./engagementInfo"));
 const CardOnFile = lazy(() => import("./cardonFile"));
 const CountryAndState = lazy(() => import("./countryAndState"));
 const createdBy = getCachedUser().username;
@@ -36,7 +36,7 @@ export default function profile() {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
-  const detailsData = useSelector((state) => state.clientDetails.data);
+  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const [enableEdit, setEnableEdit] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editProfileImage, setEditProfile] = useState(false);
@@ -44,9 +44,9 @@ export default function profile() {
   const [updatedProfileImage, setProfileImage] = useState(null);
   const [locations, setLocations] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const personalDetails = detailsData.data || {};
-  const membershipData = detailsData.membershipData || {};
-  const cardOnFileData = detailsData.cardOnFile || [];
+  const personalDetails = detailsData || {};
+  const engagementData = detailsData?.engagement || {};
+  const cardOnFileData = detailsData?.cardOnFile || [];
   const [dataZip, setData] = useState("");
 
   useEffect(() => {
@@ -143,7 +143,7 @@ export default function profile() {
       zip: dataZip
     };
     payload.personalDetails = data;
-    payload.membershipData = detailsData.membershipData;
+    payload.engagement = detailsData.engagement;
     payload.cardOnFile = detailsData.cardOnFile;
     payload.id = detailsData.id;
     dispatch(updateClientDetails(updatePayload))
@@ -189,7 +189,7 @@ export default function profile() {
           </Box>
           <PersonalDetails personalDetails={personalDetails} />
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
         </>
@@ -468,7 +468,7 @@ export default function profile() {
             </Grid>
           </Grid>
           <Divider></Divider>
-          <MembershipData membershipData={membershipData} />
+          <EngagementInfo engagementData={engagementData} />
           <Divider></Divider>
           <CardOnFile cardOnFileData={cardOnFileData} enableEdit={enableEdit} />
           <Box sx={{ display: "flex", justifyContent: "end", marginTop: "32px" }}>

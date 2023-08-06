@@ -84,18 +84,9 @@ function SelectAddons({
     <Box sx={AppointmentStyles().newAppointmentBox}>
       <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
         <Box>
-          <Typography sx={AppointmentStyles().dialogTitle}>
-            {locales[language].SELECT.concat(" ", locales[language].ADDONS)}
-          </Typography>
+          <Typography sx={AppointmentStyles().dialogTitle}>{locales[language].SELECT_ADD_ONS}</Typography>
           <Typography sx={AppointmentStyles().dialogTitleDesc}>
-            {locales[language].PLEASE.concat(
-              " ",
-              locales[language].SELECT,
-              " ",
-              locales[language].ADDONS,
-              " ",
-              locales[language].TO_CONTINUE
-            )}
+            {locales[language].PLEASE.concat(" ", locales[language].SELECT_ADD_ONS, " ", locales[language].TO_CONTINUE)}
           </Typography>
         </Box>
         <IconButton
@@ -113,9 +104,10 @@ function SelectAddons({
         (hasAddOns(addonsByServices) && (
           <>
             <SearchInput
-              placeholder={locales[language].SEARCH.concat(" ", locales[language].ADDONS)}
-              label={locales[language].SEARCH}
+              placeholder={locales[language].SEARCH.concat(" ", locales[language].ADD_ONS)}
+              label={locales[language].SEARCH.concat(" ", locales[language].ADD_ONS)}
               onChange={(e) => handleSearch(e.target.value)}
+              style={{ width: "43%" }}
             />
             <Grid container sx={{ marginTop: "40px" }}>
               <Grid item lg={7} md={7}>
