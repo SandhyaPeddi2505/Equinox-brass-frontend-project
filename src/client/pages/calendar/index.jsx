@@ -1,4 +1,4 @@
-import "./react-big-calendar.css";
+import "./react-big-calendar.scss";
 import React, { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Badge, Box, Button, Checkbox, FormControlLabel, FormGroup, Menu, MenuItem, Typography } from "@mui/material";
@@ -618,34 +618,34 @@ const CalenderView = () => {
             <img src={rightScroll} />
           </Button>
         )}
-
-        <DragAndDropCalendar
-          defaultDate={defaultDate}
-          defaultView={Views.DAY}
-          onEventDrop={moveEvent}
-          onEventResize={resizeEvent}
-          views={views}
-          events={filterApplied ? filteredData : pactitionerEvents}
-          localizer={localizer}
-          resourceIdAccessor={"practitionerId"}
-          resources={getSortedData()}
-          resourceTitleAccessor={resourceTitleAccessor}
-          startAccessor="start"
-          endAccessor="end"
-          toolbar={false}
-          formats={formats}
-          scrollToTime={new Date()}
-          selectable
-          resizable
-          onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-          onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-          components={{
-            event: CustomEvent // Override the default Event component
-          }}
-          step={30}
-          eventPropGetter={eventStyleGetter}
-        />
-
+        <div className="universalCalendar">
+          <DragAndDropCalendar
+            defaultDate={defaultDate}
+            defaultView={Views.DAY}
+            onEventDrop={moveEvent}
+            onEventResize={resizeEvent}
+            views={views}
+            events={filterApplied ? filteredData : pactitionerEvents}
+            localizer={localizer}
+            resourceIdAccessor={"practitionerId"}
+            resources={getSortedData()}
+            resourceTitleAccessor={resourceTitleAccessor}
+            startAccessor="start"
+            endAccessor="end"
+            toolbar={false}
+            formats={formats}
+            scrollToTime={new Date()}
+            selectable
+            resizable
+            onSelectSlot={(event, e) => handleSelectSlot(event, e)}
+            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+            components={{
+              event: CustomEvent // Override the default Event component
+            }}
+            step={30}
+            eventPropGetter={eventStyleGetter}
+          />
+        </div>
         <Popover
           PaperProps={{
             style: {
