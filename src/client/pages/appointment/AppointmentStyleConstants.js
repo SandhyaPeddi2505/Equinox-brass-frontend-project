@@ -3,7 +3,16 @@ const AppointmentStyles = () => {
   const dialogBoxPaperProps = { sx: { minHeight: "80vh" } };
   const dialogBoxPaperPropsAppointment = {
     sx: {
-      minHeight: "92vh",
+      minHeight: {
+        xxxl: "52vh",
+        xxl: "67vh",
+        xl: "67vh",
+        tripplelg: "66vh",
+        doublelg: "65vh",
+        lg: "91vh",
+        md: "67vh",
+        sm: "67vh"
+      },
       overflowY: "scroll",
       msOverflowStyle: "move",
       "&::-webkit-scrollbar": {
