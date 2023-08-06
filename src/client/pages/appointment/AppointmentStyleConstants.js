@@ -95,6 +95,7 @@ const AppointmentStyles = () => {
   };
   const checkBoxStyle = {
     color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
     "&.Mui-checked": {
       color: "#8C71DF"
     },
@@ -112,6 +113,15 @@ const AppointmentStyles = () => {
   const otherAppointmentDialog = {
     width: "600px",
     margin: "auto"
+  };
+  const recurringCheckBox = {
+    color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    },
+
+    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "400" }
   };
   const otherAppointmentDialogPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText
@@ -771,8 +781,10 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
-    marginTop: "15px"
+    marginTop: "15px",
+    marginLeft: "21px"
   };
+  const optionalText = { fontWeight: "500", fontSize: "14px", color: "#84858F" };
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
     fontWeight: "600",
@@ -829,6 +841,8 @@ const AppointmentStyles = () => {
     microdermabrasionBox,
     microdermabrasionRate,
     addOnOxygen,
+    recurringCheckBox,
+    optionalText,
     rateCloseButton,
     addMoreLink,
     descriptionLabel,
