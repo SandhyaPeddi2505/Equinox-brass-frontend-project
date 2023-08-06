@@ -1,7 +1,7 @@
 import React from "react";
 import { Chip } from "@mui/material";
 import { locales } from "@translations";
-import ClientStyles from "@pages/client/ClientStyleConstants";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
 import { MEMBERSHIP_TYPE } from "@config/app-config";
 
@@ -45,8 +45,8 @@ export const renderMemberStatus = (status) => {
     return _toLower(_trim(string));
   };
   if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.member))
-    return <Chip label={_toUpper(status)} sx={ClientStyles().memberChip}></Chip>;
+    return <Chip label={_toUpper(status)} sx={AppointmentStyles().memberChip}></Chip>;
   if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.nonMember))
-    return <Chip label={_toUpper(status)} sx={ClientStyles().nonMemberChip}></Chip>;
-  else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={ClientStyles().expiredChip}></Chip>;
+    return <Chip label={_toUpper(status)} sx={AppointmentStyles().nonMemberChip}></Chip>;
+  else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={AppointmentStyles().expiredChip}></Chip>;
 };

@@ -786,7 +786,7 @@ const AppointmentStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: (theme) => theme.palette.dark.main,
-    marginLeft: "4px"
+    marginLeft: "20px"
   };
   const recurringTimeText = {
     fontWeight: "400",
@@ -816,6 +816,46 @@ const AppointmentStyles = () => {
   };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
   const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
+  const memberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+
+  const nonMemberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const expiredChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -883,6 +923,9 @@ const AppointmentStyles = () => {
     addNewGiftCard,
     notesSummaryPaper,
     notesTitle,
+    memberChip,
+    nonMemberChip,
+    expiredChip,
     notesDescription,
     summaryBackButton,
     summarySelectButton,
