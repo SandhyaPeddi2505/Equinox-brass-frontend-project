@@ -20,11 +20,14 @@ import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
 import moment from "moment";
-import { DATE_CONFIG } from "@config/app-config";
+import { addOtherAppointment } from "@redux/slices/universalCalendar.slice";
+import { useDispatch } from "react-redux";
+import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
 import { get } from "lodash";
+import { showSnackBar } from "@redux/slices/global";
 export default function AddOtherDialog(props) {
+  const dispatch = useDispatch();
   const { event } = props;
-  console.log(event.end);
   const [endTime, setEndTime] = useState(() => {
     const initialState = get(event, "end");
     return initialState;
@@ -35,17 +38,16 @@ export default function AddOtherDialog(props) {
   });
   const [selectedMeetingType, setMeetingType] = useState(null);
   const [showError, setShowError] = useState(false);
-  const durations = {
-    0: { duration: 24, unit: "hr" },
-    1: { duration: 30, unit: "min" },
-    2: { duration: 60, unit: "min" }
-  };
+  const [appointmentId, setAppointmentId] = useState();
+  const [selectedDurationId, setDurationId] = useState(1);
 
   const setDuration = (id) => {
+    setDurationId(id);
     if (id === 1 || id === 2) {
-      const durationToAdd = durations[id].duration;
-      console.log(durationToAdd, "durationToAdd");
+      const durationToAdd = DURATIONS[id].duration;
+      const start = get(event, "start");
       const time = moment(startTime).add(durationToAdd, "minutes");
+      setStartTime(start);
       setEndTime(time);
     } else {
       const start = moment(startTime).startOf("day");
@@ -54,28 +56,45 @@ export default function AddOtherDialog(props) {
       setEndTime(end);
     }
   };
-  const otherMeetings = [
-    { id: 1, name: "Meal Break" },
-    { id: 2, name: "Team Meetings" },
-    { id: 3, name: "Personal Engagements" }
-  ];
   const handleChangeSelect = (event) => {
-    console.log(event.target.value);
-    setShowError(!showError);
-    setMeetingType(event.target.value);
+    const selected = event.target.value;
+    setShowError(false);
+    const selectedMeeting = OTHER_MEETINGS.find((m) => {
+      if (m.id === selected) {
+        return m;
+      }
+    });
+    setMeetingType(selectedMeeting?.name);
+    setAppointmentId(selected);
   };
 
   const submitDetails = () => {
     if (!selectedMeetingType) setShowError(!showError);
-    const payload = {
-      date: moment(startTime).format("YYYY-MM-DD"),
-      startTime: moment(startTime).format("YYYY-MM-DD hh:mm:ss"),
-      endTime: moment(endTime).format("YYYY-MM-DD hh:mm:ss"),
-      trainerId: event?.resourceId || props?.trainerId,
-      otherAppointentType: selectedMeetingType
-      // otherAppointmentId: "2"
-    };
-    console.log(payload);
+    else {
+      const payload = {
+        date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+        startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
+        endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
+        trainerId: event?.resourceId || props?.trainerId,
+        otherAppointentType: selectedMeetingType,
+        otherAppointmentId: appointmentId,
+        locationId: props?.selectedLocation
+      };
+      dispatch(addOtherAppointment(payload))
+        .then(() => {
+          props.handleOtherClose();
+          props.fetchEvents();
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+        });
+    }
   };
 
   return (
@@ -105,25 +124,29 @@ export default function AddOtherDialog(props) {
                 <Box sx={AppointmentStyles().otherAppointmentDialogContent}>
                   <Typography sx={AppointmentStyles().otherAppointmentDate}>
                     <img src={CalendarIcon} style={{ marginRight: "16px" }} />
-                    {/* Mon, 10 April 2023 */}
-                    {startTime ? moment(startTime).format("ddd, DD MMMM YYYY") : ""}
+                    {startTime ? moment(startTime).format(DATE_CONFIG.DAY_DATE_FORMAT) : ""}
                   </Typography>
                   <Typography sx={AppointmentStyles().otherAppointmentDate}>
                     <img src={ClockIcon} style={{ marginRight: "16px" }} />
-                    {startTime ? moment(startTime).format("hh:mm A") : ""} {"- "}
-                    {endTime ? moment(endTime).format("hh:mm A") : ""}
+                    {startTime ? moment(startTime).format(DATE_CONFIG.TIME_FORMAT_AM_PM) : ""} {"- "}
+                    {endTime ? moment(endTime).format(DATE_CONFIG.TIME_FORMAT_AM_PM) : ""}
                   </Typography>
                 </Box>
                 <Box sx={AppointmentStyles().otherAppointmentTabSection}>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButton} onClick={() => setDuration(0)}>
-                    All Day
-                  </Button>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButton} onClick={() => setDuration(1)}>
-                    30 Min
-                  </Button>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButtonActive} onClick={() => setDuration(2)}>
-                    1Hr
-                  </Button>
+                  {Object.values(DURATIONS).map((d, index) => {
+                    return (
+                      <Button
+                        sx={
+                          d.id === selectedDurationId
+                            ? AppointmentStyles().otherAppointmentTabButtonActive
+                            : AppointmentStyles().otherAppointmentTabButton
+                        }
+                        onClick={() => setDuration(d.id)}
+                      >
+                        {d.displayText}
+                      </Button>
+                    );
+                  })}
                 </Box>
                 <Box sx={{ marginBottom: "15px" }}>
                   <FormControl fullWidth>
@@ -134,15 +157,15 @@ export default function AddOtherDialog(props) {
                       onChange={handleChangeSelect}
                       label="Select Reason"
                     >
-                      {otherMeetings.map((m) => {
+                      {OTHER_MEETINGS.map((m) => {
                         return (
-                          <MenuItem selected={m.name === selectedMeetingType} value={m.name}>
+                          <MenuItem selected={m.id === appointmentId} value={m.id}>
                             {m.name}
                           </MenuItem>
                         );
                       })}
                     </Select>
-                    {showError&&<Typography>Please Select the reason.</Typography>}
+                    {showError && <Typography>{errorMessage.selectReason}</Typography>}
                   </FormControl>
                 </Box>
               </DialogContent>

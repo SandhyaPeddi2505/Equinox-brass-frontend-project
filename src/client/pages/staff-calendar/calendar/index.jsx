@@ -797,6 +797,7 @@ const CalenderView = () => {
               scrollToTime={new Date()}
               selectable
               resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent // Override the default Event component
@@ -825,6 +826,7 @@ const CalenderView = () => {
               scrollToTime={new Date()}
               selectable
               resizable
+              onSelectSlot={(event, e) => handleSelectSlot(event, e)}
               onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
               components={{
                 event: CustomEvent, // Override the default Event component

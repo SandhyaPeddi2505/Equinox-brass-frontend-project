@@ -6,8 +6,7 @@ import { useSelector } from "react-redux";
 import { locales } from "@translations";
 import AddIcon from "@mui/icons-material/Add";
 import AddOtherDialog from "../../../appointment/dialog/otherAppointmentDialog";
-export default function ShowAddEventPopover({ event, onClose, trainerId }) {
-  console.log(event, trainerId);
+export default function ShowAddEventPopover({ event, onClose, trainerId, handleCloseShowAddEvent, fetchEvents,selectedLocation }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [showOtherAppointment, setShowOther] = useState(false);
@@ -17,12 +16,21 @@ export default function ShowAddEventPopover({ event, onClose, trainerId }) {
   };
   const handleOtherClose = () => {
     setShowOther(false);
+    handleCloseShowAddEvent()
   };
 
   return (
     <>
       {showOtherAppointment && (
-        <AddOtherDialog trainerId={trainerId} open={showOtherAppointment} close={handleOtherClose} event={event} />
+        <AddOtherDialog
+          trainerId={trainerId}
+          open={showOtherAppointment}
+          close={handleOtherClose}
+          event={event}
+          handleOtherClose={handleOtherClose}
+          fetchEvents={fetchEvents}
+          selectedLocation={selectedLocation}
+        />
       )}
       <Box>
         <Button onClick={handleAddAppointment} sx={CalendarStyles().buttonAppointment}>
