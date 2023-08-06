@@ -1,4 +1,4 @@
-import "@pages/calendar/react-big-calendar.css";
+import "@pages/staff-calendar/react-big-staff-calendar.css";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -49,7 +49,7 @@ const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
-  const currentUserId = navigations?.data?.employeeId;
+  const currentUserId = navigations?.data?.practitionerId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -555,7 +555,7 @@ const CalenderView = () => {
             }}
             style={CalendarStyles().leftArrowImg}
           />
-          <Box onClick={handleClick}>
+          <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === "week"
               ? HeaderDateWeekView(weekStartDate, endOfWeek)
               : HeaderDateDayView(defaultDate)}

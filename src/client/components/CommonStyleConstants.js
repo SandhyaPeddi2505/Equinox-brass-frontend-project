@@ -33,9 +33,27 @@ const CommonStyleConstants = () => {
     paddingBottom: "2px",
     paddingTop: "2px",
     position: "fixed",
-    right: { xxxl: "729px", xxl: "243px", xl: "550px", doublelg: "36px", lg: "12px", md: "12px", sm: "113px" },
-    bottom: { xxxl: "298px", xxl: "209px", xl: "550px", doublelg: "56px", lg: "36px", md: "36px", sm: "113px" },
-    width: { xxxl: "50%", xxl: "42%", xl: "50%", doublelg: "68%", lg: "68%", md: "68%", sm: "113px" },
+    right: {
+      xxxl: "729px",
+      xxl: "162px",
+      xl: "550px",
+      tripplelg: "50px",
+      doublelg: "36px",
+      lg: "24px",
+      md: "12px",
+      sm: "113px"
+    },
+    bottom: {
+      xxxl: "462px",
+      xxl: "175px",
+      xl: "550px",
+      tripplelg: "145px",
+      doublelg: "64px",
+      lg: "36px",
+      md: "36px",
+      sm: "113px"
+    },
+    width: { xxxl: "40%", xxl: "61%", xl: "50%", tripplelg: "68%", doublelg: "68%", lg: "68%", md: "68%", sm: "113px" },
     backgroundColor: "#fafafa"
   };
   const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
@@ -79,6 +97,16 @@ const CommonStyleConstants = () => {
     },
     textTransform: "capitalize",
     ml: 1
+  };
+  const proceedButtonsAppointmentNew = {
+    bgcolor: (theme) => theme.palette.button.main,
+    color: (theme) => theme.palette.button.contrastText,
+    padding: "8px 28px",
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
+    textTransform: "capitalize",
+    ml: 2
   };
   const backButtons = {
     color: (theme) => theme.palette.button.main,
@@ -172,7 +200,7 @@ const CommonStyleConstants = () => {
     textTransform: "capitalize"
   };
   const dropdownBackground = {
-    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", maxWidth: "183px", overflow: "auto" }
+    sx: { background: "#fff", paddingTop: "12px", maxHeight: "50vh", width: "20.5ch", overflow: "auto" }
   };
   const selectDropDownBG = {
     PaperProps: {
@@ -374,6 +402,7 @@ const CommonStyleConstants = () => {
     borderBlueButtons,
     proceedButtons,
     proceedButtonsAppointment,
+    proceedButtonsAppointmentNew,
     assignedText,
     confirmNoButton,
     EditDeleteHover,

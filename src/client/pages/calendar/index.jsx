@@ -503,8 +503,8 @@ const CalenderView = () => {
             }}
             style={CalendarStyles().leftArrowImg}
           />
-          <Box onClick={handleClick}>
-            <Box sx={{ display: "flex" }}>
+          <Box onClick={(e) => handleClick(e)}>
+            <Box sx={{ display: "flex", cursor: "pointer" }}>
               <img src={calendarIcon} style={CalendarStyles().leftArrowImg} />
               {moment(defaultDate).format(DATE_CONFIG.DATE_AND_MONTH_FORMAT)}{" "}
               <span style={CalendarStyles().yearText}>{moment(defaultDate).format(DATE_CONFIG.DATE_YEAR_FORMAT)}</span>
