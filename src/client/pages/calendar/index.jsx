@@ -575,6 +575,8 @@ const CalenderView = () => {
                       key={id}
                       control={
                         <Checkbox
+                          disableRipple
+                          disableElevation
                           sx={CalendarStyles().checkboxStyle}
                           checked={id === selectedSortId}
                           onChange={(event) => handleCheckboxChange(event, id)}
