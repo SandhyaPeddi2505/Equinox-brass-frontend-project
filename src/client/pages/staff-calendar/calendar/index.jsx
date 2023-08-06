@@ -885,6 +885,9 @@ const CalenderView = () => {
             event={selectedEmptySlot}
             onClose={handleCloseShowAddEvent}
             trainerId={navigations?.data?.employeeId}
+            handleCloseShowAddEvent={handleCloseShowAddEvent}
+            fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
+            selectedLocation={selectedLocation?.locationId}
           />
         </Popover>
       </Box>

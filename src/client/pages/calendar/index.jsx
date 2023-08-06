@@ -691,7 +691,13 @@ const CalenderView = () => {
             horizontal: popOverPosition?.x
           }}
         >
-          <ShowAddEventPopover event={selectedEmptySlot} onClose={handleCloseShowAddEvent} />
+          <ShowAddEventPopover
+            event={selectedEmptySlot}
+            onClose={handleCloseShowAddEvent}
+            handleCloseShowAddEvent={handleCloseShowAddEvent}
+            fetchEvents={fetchEventsList}
+            selectedLocation={selectedSPALocation?.locationId}
+          />
         </Popover>
       </Box>
     </>
