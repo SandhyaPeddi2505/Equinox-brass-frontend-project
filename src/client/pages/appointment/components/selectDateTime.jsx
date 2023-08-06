@@ -205,7 +205,7 @@ const SelectDateTime = ({
                 }
               ></Chip>
             </Divider>
-            <div style={{ marginTop: "20px" }}>
+            <div style={{ marginTop: "20px", maxHeight: { xxl: "336px" }, overflow: "auto" }}>
               <AvailabilityTabs
                 serviceSelectionGroupedList={servicesWithPractitioners}
                 selectedCriteria={selectedCriteria}
