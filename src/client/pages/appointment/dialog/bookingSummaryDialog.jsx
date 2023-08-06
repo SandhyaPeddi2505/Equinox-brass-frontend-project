@@ -292,7 +292,7 @@ const BookingSummaryDialog = ({
       maxWidth="xl"
       PaperProps={AppointmentStyles().dialogBoxPaperProps}
     >
-      <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px" }}>
+      <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
         <Box>
           <Grid container>
             <BookingSummaryLeftPanel

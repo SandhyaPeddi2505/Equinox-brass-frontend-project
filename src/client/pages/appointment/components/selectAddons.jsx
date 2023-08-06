@@ -128,7 +128,9 @@ function SelectAddons({
                                     key={item.id}
                                     disabled={isFormEditMode}
                                     sx={AppointmentStyles().anyPractitioner}
-                                    control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                                    control={
+                                      <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
+                                    }
                                     label={item.name}
                                     checked={
                                       serviceAddOns?.length &&
@@ -151,7 +153,7 @@ function SelectAddons({
                 <>
                   <Divider orientation="vertical" flexItem></Divider>
 
-                  <Grid item lg={4} md={4}>
+                  <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
                     <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
                   </Grid>
                 </>

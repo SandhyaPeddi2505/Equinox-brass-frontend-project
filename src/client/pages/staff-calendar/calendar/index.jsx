@@ -1,4 +1,4 @@
-import "@pages/staff-calendar/react-big-staff-calendar.css";
+import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -784,34 +784,36 @@ const CalenderView = () => {
           </>
         )}
         {showMyCalendar && (
-          <DragAndDropCalendar
-            defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
-            date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
-            defaultView={Views.DAY}
-            view={calendarView}
-            onEventDrop={moveEvent}
-            onEventResize={resizeEvent}
-            views={views}
-            events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
-            localizer={localizer}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            selectable
-            resizable
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent, // Override the default Event component
+          <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
+            <DragAndDropCalendar
+              defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+              date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+              defaultView={Views.DAY}
+              view={calendarView}
+              onEventDrop={moveEvent}
+              onEventResize={resizeEvent}
+              views={views}
+              events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
+              localizer={localizer}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              selectable
+              resizable
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent, // Override the default Event component
 
-              week: {
-                header: CustomHeaderWeek
-              }
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+                week: {
+                  header: CustomHeaderWeek
+                }
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          </div>
         )}
         <Popover
           id={popOverId}

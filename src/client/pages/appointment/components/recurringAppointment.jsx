@@ -439,12 +439,15 @@ const RecurringAppointment = ({
               return (
                 <>
                   <Checkbox
+                    disableRipple
+                    disableElevation
                     icon={<img src={dayCheckBox.icon} />}
                     checkedIcon={<img src={dayCheckBox.iconChecked} />}
                     checked={dayCheckBox.isChecked}
                     onChange={() => handleDayCheck(dayCheckBox.name)}
                     disabled={dayCheckBox.readOnly}
                     error={checkboxError}
+                    sx={AppointmentStyles().checkBoxStyle}
                   />
                 </>
               );
@@ -463,7 +466,11 @@ const RecurringAppointment = ({
           <FormLabel component="legend"></FormLabel>
           <RadioGroup value={radioValue} onChange={handleRadioChange} sx={{ paddingLeft: "70px" }}>
             <Box sx={{ display: "flex", gap: "57px" }}>
-              <FormControlLabel value={constants.ONDAY} control={<Radio />} label={locales[language].ON} />
+              <FormControlLabel
+                value={constants.ONDAY}
+                control={<Radio disableRipple disableElevation />}
+                label={locales[language].ON}
+              />
               <Input
                 type="tel"
                 value={onDayInput}
@@ -480,7 +487,7 @@ const RecurringAppointment = ({
               <FormControlLabel
                 disabled={ontheDisabled}
                 value={constants.ONTHE}
-                control={<Radio />}
+                control={<Radio disableRipple disableElevation />}
                 label={locales[language].ONTHE}
               />
               <FormControl variant="standard">
@@ -650,7 +657,7 @@ const RecurringAppointment = ({
     setEndDate(handelNextDate);
   };
   return (
-    <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px" }}>
+    <Paper variant="outlined" sx={{ backgroundColor: "#fff", borderRadius: "10px", padding: "16px", marginTop: "6px" }}>
       <Typography sx={AppointmentStyles().repeatTypography}>{locales[language].REPEAT}</Typography>
       <Grid container spacing={1}>
         <Grid item lg={3}>

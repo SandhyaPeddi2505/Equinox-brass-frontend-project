@@ -183,7 +183,7 @@ const SelectLocation = ({
                           <FormControlLabel
                             value={item.id}
                             name="location"
-                            control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                            control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
                             checked={item.id === selectedStates?.location?.id}
                             onChange={() => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { TreeItem, TreeView } from "@mui/lab";
 import { ChevronRight, ExpandMore } from "@mui/icons-material";
-import { Checkbox } from "@mui/material";
+import { Checkbox, Box } from "@mui/material";
 import ServiceToolTipIcon from "@assets/images/svg/serviceToolTipIcon.svg";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
@@ -53,8 +53,19 @@ function ServicesTreeView({
         nodeId={nodes.id}
         onClick={() => handleExpandClick(nodes.id)}
         label={
-          <>
+          <Box
+            onClick={(event) => {
+              if (!nodes.isServiceGroup) {
+                handleServiceGroup(event, {
+                  ...nodes,
+                  serviceGroupName
+                });
+              }
+            }}
+          >
             <Checkbox
+              disableRipple
+              disableElevation
               disabled={nodes.isServiceGroup ? true : isDisableFormValues}
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
               checked={isServiceGroup}
@@ -79,7 +90,7 @@ function ServicesTreeView({
                 <img src={ServiceToolTipIcon} style={AppointmentStyles().serviceToolTipIcon} />
               </CustomTooltip>
             )}
-          </>
+          </Box>
         }
       >
         {Array.isArray(nodes.services)
