@@ -284,13 +284,15 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].SUB_TOTAL}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>{locales[language].SUB_TOTAL}</Typography>
 
-            <Typography>${getPriceFormat(servicesTotalAmount) || 0}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>
+              ${getPriceFormat(servicesTotalAmount) || 0}
+            </Typography>
           </Box>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography sx={AppointmentStyles().recurringEventDetails}> {locales[language].TAX}</Typography>
-            <Typography>${tax}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}> {locales[language].TAX}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>${tax}</Typography>
           </Box>
           <Box
             sx={{
@@ -350,7 +352,7 @@ function BookingSummaryRightPanel({
                   placeholder={locales[language].CUSTOM}
                   onChange={handleCustomGratuityChange}
                   InputProps={{
-                    sx: { padding: "0px", height: "33px" },
+                    sx: { padding: "0px", height: "33px", maxWidth: "180px" },
                     min: "0",
                     step: "0.01",
                     endAdornment: (

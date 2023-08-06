@@ -294,7 +294,11 @@ const AppointmentStyles = () => {
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
-  const summaryClose = { paddingLeft: "80px", "&:hover": { backgroundColor: "transparent" } };
+  const summaryClose = {
+    left: "37px",
+    color: (theme) => theme.palette.secondary.main,
+    "&:hover": { backgroundColor: "transparent" }
+  };
   const descriptionPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
@@ -375,6 +379,11 @@ const AppointmentStyles = () => {
   const recurringEventDetails = {
     fontWeight: "600",
     fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const subTotalTaxText = {
+    fontWeight: "400",
+    fontSize: "12px",
     color: (theme) => theme.palette.header.groupText
   };
   const recurringCollapseText = {
@@ -851,6 +860,7 @@ const AppointmentStyles = () => {
     microdermabrasionRate,
     addOnOxygen,
     recurringCheckBox,
+    subTotalTaxText,
     optionalText,
     rateCloseButton,
     addMoreLink,

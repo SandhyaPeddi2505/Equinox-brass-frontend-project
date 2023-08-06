@@ -153,7 +153,7 @@ function SelectAddons({
                 <>
                   <Divider orientation="vertical" flexItem></Divider>
 
-                  <Grid item lg={4} md={4} sx={{ paddingLeft: "7px" }}>
+                  <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
                     <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
                   </Grid>
                 </>
