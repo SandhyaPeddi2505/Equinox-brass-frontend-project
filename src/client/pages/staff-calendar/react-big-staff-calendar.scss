@@ -905,13 +905,9 @@ button.rbc-input::-moz-focus-inner {
 	pointer-events: none;
 }
 
-.rbc-day-slot.rbc-time-column, .rbc-time-header-content {
+.staffDayView .rbc-day-slot.rbc-time-column, .staffDayView .rbc-time-header-content {
   min-width: 15.2vw;
 }
-/* .rbc-time-header-content {
-  max-width: 1000px;
-  overflow: scroll;
-} */
 .rbc-event-label {
 	display: none;
 }
@@ -950,4 +946,4 @@ button.rbc-input::-moz-focus-inner {
 	border-right: none;
 }
 
-/*# sourceMappingURL=react-big-calendar.css.map */
+/*# sourceMappingURL=react-big-calendar.scss.map */
