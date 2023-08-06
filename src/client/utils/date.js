@@ -62,26 +62,80 @@ export const getTimeStampFormat = (date) => {
   return givenDate.toISOString().slice(0, 19).replace("T", " ") + ".000";
 };
 
+// Function to convert local date and time to UTC using moment.js
+export function convertDateToUTC(localDateTime) {
+  const utcDateTime = moment.utc(localDateTime).format();
+  return utcDateTime;
+}
+
+// Converting to local date time with and without given timezone
+export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
+  const options = {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  };
+  // Parse the UTC datetime string and get the UTC timestamp
+  const utcTimestamp = Date.parse(utcDateTime);
+  // If a specific timezone is provided, convert to that timezone
+  if (timezone) {
+    options.timeZone = timezone;
+  }
+  // Create a new Date object with the UTC timestamp and the specified options
+  const localDateTime = new Date(utcTimestamp).toLocaleString(undefined, options);
+  if (inputFormat && localDateTime) {
+    return moment(new Date(localDateTime)).format(inputFormat);
+  } else {
+    return moment(new Date(localDateTime)).format(DATE_CONFIG.GLOBAL_FORMAT);
+  }
+}
+
+// Converting to UTC
 export function convertTimeToUTC(inputTime) {
   const [hours, minutes] = inputTime.split(":");
   // Create a Date object with the time components
   const dateObject = new Date(2000, 0, 1, parseInt(hours), parseInt(minutes));
   // Format the time in a readable format (you can customize the output format as needed)
-  const formattedUTCTime = dateObject.toISOString().split("T")[1].slice(0, 8) + "Z";
+  const formattedUTCTime = dateObject.toISOString().split("T")[1].slice(0, 8);
   return formattedUTCTime;
 }
 
-export function convertDateToUTC(inputDate) {
-  const dateObject = new Date(inputDate);
-  const utcTimestamp = Date.UTC(
-    dateObject.getUTCFullYear(),
-    dateObject.getUTCMonth(),
-    dateObject.getUTCDate(),
-    dateObject.getUTCHours(),
-    dateObject.getUTCMinutes(),
-    dateObject.getUTCSeconds()
-  );
-  const utcDateObject = new Date(utcTimestamp);
-  const formattedUTCDate = utcDateObject.toUTCString();
-  return formattedUTCDate;
+// Converting to local time with and without given timezone
+export function timeToLocal(utcTime, timeZone) {
+  const [hours, minutes, seconds = 0] = utcTime.split(":").map(Number);
+  const dateObject = new Date(Date.UTC(2000, 0, 1, hours, minutes, seconds));
+
+  // If a timezone is provided, convert the date to that timezone
+  if (timeZone) {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      hour12: false
+    });
+
+    const parts = formatter.formatToParts(dateObject);
+    const localHours = parseInt(parts.find((part) => part.type === "hour").value);
+    const localMinutes = parseInt(parts.find((part) => part.type === "minute").value);
+    const formattedTimeWithTimeZone = `${localHours.toString().padStart(2, "0")}:${localMinutes
+      .toString()
+      .padStart(2, "0")}`;
+    // Format the local time in the desired format (you can customize the output format as needed)
+    return moment(formattedTimeWithTimeZone, "HH:mm:ss").format("HH:mm");
+  }
+
+  // If no timezone is provided, use the local timezone
+  const localHours = dateObject.getHours();
+  const localMinutes = dateObject.getMinutes();
+  const localSeconds = dateObject.getSeconds();
+  const formattedLocalTime = `${localHours.toString().padStart(2, "0")}:${localMinutes
+    .toString()
+    .padStart(2, "0")}:${localSeconds.toString().padStart(2, "0")}`;
+  // Format the local time in the desired format (you can customize the output format as needed)
+  return moment(formattedLocalTime, "HH:mm:ss").format("HH:mm");
 }

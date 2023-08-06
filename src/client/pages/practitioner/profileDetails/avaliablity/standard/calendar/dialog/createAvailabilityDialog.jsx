@@ -20,6 +20,7 @@ import moment from "moment";
 import find from "lodash.find";
 import map from "lodash.map";
 import filter from "lodash.filter";
+import { convertTimeToUTC } from "@utils/date";
 // Import components
 const DialogPopup = lazy(() => import("@components/dialog"));
 
@@ -141,8 +142,8 @@ const CreateAvailabilityDialog = ({ isOpen, onClose, locationId, employeeId, sel
     }
     const timeSlots = map(inputList, (timeSlot) => {
       return {
-        startTime: timeSlot.startTime,
-        endTime: timeSlot.endTime
+        startTime: convertTimeToUTC(timeSlot.startTime),
+        endTime: convertTimeToUTC(timeSlot.endTime)
       };
     });
     let avalabilities = map(daysCheckBoxesData, (daysData) => {

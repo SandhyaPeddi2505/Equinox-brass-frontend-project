@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertTime, formatDateDDMMMYYYY, getDateTime, getDurationBetweenTime } from "@utils/date";
+import { convertTime, formatDateDDMMMYYYY, getDateTime, getDurationBetweenTime, convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -103,11 +103,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           workinghoursId: customUpdateView.data.id,
           employeeId,
           locationId,
-          effectiveStartDate: moment(data.fromDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
-          effectiveEndDate: moment(data.toDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
+          effectiveStartDate: getYearMonthDateFormat(convertDateToUTC(data.fromDate)),
+          effectiveEndDate: getYearMonthDateFormat(convertDateToUTC(data.toDate)),
           isDayOff: data.isDayOff,
-          startTime: timeSlots.start,
-          endTime: timeSlots.end,
+          startTime: convertTimeToUTC(timeSlots.start),
+          endTime: convertTimeToUTC(timeSlots.end),
           note: data.note
         }
       ]

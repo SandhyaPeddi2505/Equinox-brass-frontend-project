@@ -11,6 +11,7 @@ import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
+import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
 import { getResourcesList, getWeeklyEventsList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -79,10 +80,11 @@ const CalenderView = () => {
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
+    const dates = date
+      ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const params = {
-      date: date
-        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates))),
       locationId: selectedLocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -123,10 +125,10 @@ const CalenderView = () => {
       : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
     setIsLoading(true);
     const data = {};
-    data.endDate = date;
+    data.endDate = getYearMonthDateFormat(convertDateToUTC(date));
     data.startDate = weekStart
-      ? moment(weekStart).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-      : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+      ? getYearMonthDateFormat(convertDateToUTC(weekStart))
+      : getYearMonthDateFormat(convertDateToUTC(weekStartDate));
     data.employeeId = navigations?.data?.employeeId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
@@ -482,10 +484,19 @@ const CalenderView = () => {
     fetchFilteredEvents(req);
   };
 
-  const fetchFilteredEvents = (requset) => {
+  const fetchFilteredEvents = (request) => {
+    // utc
+    const reqParam = {
+      customerId: request.customerId,
+      date: getYearMonthDateFormat(convertDateToUTC(request.date)),
+      gender: request.gender,
+      locationId: request.locationId,
+      practitionerIds: request.practitionerIds,
+      service: request.service
+    };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(requset))
+    dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
         setFilteredResources(resp);

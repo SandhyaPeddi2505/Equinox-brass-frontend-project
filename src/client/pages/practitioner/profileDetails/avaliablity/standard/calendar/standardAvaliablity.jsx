@@ -8,7 +8,7 @@ import Popover from "@mui/material/Popover";
 import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { standardAvailabilityList } from "@redux/slices/standardAvailability.slice.js";
-import { getDayNameFromDate, getMilitaryTime, getDateTime } from "@utils/date";
+import { getDayNameFromDate, getMilitaryTime, getDateTime, convertTimeToUTC } from "@utils/date";
 import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import find from "lodash.find";
@@ -204,8 +204,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         slotDate: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT)
       },
       body: {
-        startTime,
-        endTime
+        startTime: convertTimeToUTC(startTime),
+        endTime: convertTimeToUTC(endTime)
       }
     };
     dispatch(deleteAvailability(data))

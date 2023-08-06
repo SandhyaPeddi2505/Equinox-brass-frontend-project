@@ -29,6 +29,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
+import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
@@ -67,10 +68,11 @@ const CalenderView = () => {
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
+    const dates = date
+      ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const params = {
-      date: date
-        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates)), DATE_CONFIG.GLOBAL_FORMAT),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -404,10 +406,18 @@ const CalenderView = () => {
     fetchFilteredEvents(req);
   };
 
-  const fetchFilteredEvents = (requset) => {
+  const fetchFilteredEvents = (request) => {
+    const reqParam = {
+      customerId: request.customerId,
+      date: getYearMonthDateFormat(convertDateToUTC(request.date), DATE_CONFIG.GLOBAL_FORMAT),
+      gender: request.gender,
+      locationId: request.locationId,
+      practitionerIds: request.practitionerIds,
+      service: request.service
+    };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(requset))
+    dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
