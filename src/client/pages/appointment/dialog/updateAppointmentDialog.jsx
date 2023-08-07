@@ -195,7 +195,8 @@ const UpdateAppointmentDialog = ({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         appointmentDate: selectedDate,
-        appointmentDetails
+        appointmentDetails,
+        clientCardsList: appointmentDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }

@@ -28,32 +28,11 @@ const CommonStyleConstants = () => {
   };
 
   const stepperButtonsRightAppointment = {
-    textAlign: "right",
-    marginRight: "30px",
-    paddingBottom: "2px",
-    paddingTop: "2px",
-    position: "fixed",
-    right: {
-      xxxl: "729px",
-      xxl: "162px",
-      xl: "550px",
-      tripplelg: "50px",
-      doublelg: "36px",
-      lg: "24px",
-      md: "12px",
-      sm: "113px"
-    },
-    bottom: {
-      xxxl: "462px",
-      xxl: "175px",
-      xl: "550px",
-      tripplelg: "145px",
-      doublelg: "64px",
-      lg: "36px",
-      md: "36px",
-      sm: "113px"
-    },
-    width: { xxxl: "40%", xxl: "61%", xl: "50%", tripplelg: "68%", doublelg: "68%", lg: "68%", md: "68%", sm: "113px" },
+    position: "absolute",
+    right: "0px",
+    bottom: "0px",
+    marginRight: "35px",
+    marginBottom: "15px",
     backgroundColor: "#fafafa"
   };
   const stepperButtonsRight = { textAlign: "right", marginRight: "30px", marginBottom: "24px" };
@@ -120,7 +99,7 @@ const CommonStyleConstants = () => {
     color: (theme) => theme.palette.button.main,
     backgroundColor: "transparent",
     border: 1,
-    padding: "8px 28px",
+    padding: "7px 28px",
     borderColor: (theme) => theme.palette.button.main,
     textTransform: "capitalize"
   };

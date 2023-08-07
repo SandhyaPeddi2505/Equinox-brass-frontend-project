@@ -35,7 +35,7 @@ const BookingSummaryDialog = ({
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
-  const { appointmentDate, customerDetails, location, appointmentDetails } = bookingSummaryData;
+  const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
   const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
@@ -338,7 +338,7 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={5} md={5}>
-                  <PaymentDetails grandTotal={calculateGrandTotal()} />
+                  <PaymentDetails grandTotal={calculateGrandTotal()} clientCardsList={clientCardsList} />
                 </Grid>
                 <Grid item lg={12} md={12}>
                   <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>

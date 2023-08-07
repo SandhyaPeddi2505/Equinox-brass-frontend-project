@@ -30,6 +30,7 @@ import { isEmpty } from "lodash";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { renderMemberStatus } from "@utils/calender";
+import { hasAccess } from "@utils/client";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -55,14 +56,6 @@ const AppointmentDetails = () => {
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
-  const hasAccess = (accessId) => {
-    if (userLocations.length === 0) {
-      return false;
-    }
-    return userLocations.some((item) =>
-      item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
-    );
-  };
 
   const fetchEventDetails = () => {
     setLoading(true);
@@ -272,7 +265,7 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking) && (
+            {hasAccess(PERMISSIONS.CancelBooking, userLocations) && (
               <Button
                 type="submit"
                 onClick={() => setAppointmentCancel(true)}
@@ -281,7 +274,7 @@ const AppointmentDetails = () => {
                 {locales[language].CANCEL_APPOINTMENT}
               </Button>
             )}
-            {hasAccess(PERMISSIONS.RescheduleBooking) && (
+            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
               <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
                 {locales[language].RESCHEDULE}
               </Button>

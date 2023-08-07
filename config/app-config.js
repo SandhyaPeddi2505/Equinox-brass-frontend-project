@@ -496,7 +496,8 @@ module.exports = {
     ManageServices: 3,
     ManageLocations: 6,
     ManageBookings: 4,
-    ViewSOAPnotes: 5
+    ViewSOAPnotes: 5,
+    ManageSKULocations: 14
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
