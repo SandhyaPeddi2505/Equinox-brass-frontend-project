@@ -171,7 +171,8 @@ module.exports = {
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
     TIME_FORMAT: "h:mm A",
     YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
-    HOUR_MINUTE: "HH:mm"
+    HOUR_MINUTE: "HH:mm",
+    HOUR_MINUTE_SECOND: "HH:mm:ss"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -496,8 +497,7 @@ module.exports = {
     ManageServices: 3,
     ManageLocations: 6,
     ManageBookings: 4,
-    ViewSOAPnotes: 5,
-    ManageSKULocations: 14
+    ViewSOAPnotes: 5
   },
   APPOINTMENT_CONSTANSTS: {
     SERVICEGROUP_NAME: "serviceGroupName",
