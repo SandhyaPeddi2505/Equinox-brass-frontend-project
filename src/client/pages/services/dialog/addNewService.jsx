@@ -175,7 +175,7 @@ const AddNewServiceDialog = ({
     if (
       !subServiceGroupCheckbox &&
       parseFloat(payLoad.duration) < 15 &&
-      payLoad.eventServiceType === SERVICE_TYPES.REGULAR
+      payLoad?.eventServiceType === SERVICE_TYPES.REGULAR
     ) {
       dispatch(
         showSnackBar({
