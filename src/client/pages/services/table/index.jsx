@@ -244,9 +244,8 @@ const LocationGridTable = (props) => {
   const handleTaxChange = (event) => {
     setSelectedTaxes(event.target.value);
   };
-  console.log(userLocations);
   const columnsData =
-    isDefault && hasAccess(PERMISSIONS.ManageSKULocations, userLocations)
+    isDefault || hasAccess(PERMISSIONS.ManageSKULocations, userLocations)
       ? [
           {
             field: "locationName",

@@ -48,8 +48,7 @@ export const getAllServicesList = (data) => {
 
 export const sortMenus = (data) => {
   let sorted = [];
-  console.log(data);
-  if (data && data.menu && data.menu.length > 0) {
+  if (data?.menu?.length > 0) {
     sorted = sortBy(data?.menu, "menuOrder");
   }
   return { ...data, menu: sorted };
