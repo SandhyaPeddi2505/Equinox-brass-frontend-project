@@ -17,6 +17,7 @@ import _ from "lodash";
 import { getCachedUser } from "@config/msal-auth";
 
 import { cancelEvent } from "@redux/slices/universalCalendar.slice";
+import { getCancelReasons } from "../../../../redux/slices/universalCalendar.slice";
 
 const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSuccess }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -41,8 +42,19 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
     return isWithin24Hours;
   };
 
-  const isDateCrossed = isWithin24Hours(targetDate);
+  // Get Cancellation Reasons
 
+  useEffect(() => {
+    dispatch(getCancelReasons())
+      .unwrap()
+      .then((res) => {
+        console.log("Cancellation Reasons----", res);
+      })
+      .catch(() => {});
+  }, []);
+
+  const isDateCrossed = isWithin24Hours(targetDate);
+  console.log(isDateCrossed, "IsDate Crossed ");
   const onSubmit = (data) => {
     const isRecurring = data.appointment === "recurring";
     const requestPaylaod = {
@@ -87,10 +99,11 @@ const AppointmentCancelDialog = ({ open, onClose, customerData, setAppointmentSu
                 <Typography sx={DialogStyles().appointmentnameTypography}>
                   {customerData?.clientFirstName} {customerData?.clientLastName}
                 </Typography>
-                <Typography sx={DialogStyles().appointmentClientName}>
+                {/* Need to check it after appointments are available */}
+                <Typography sx={DialogStyles().appointmentClientName}> 
                   {moment(customerData?.date).format(`${DATE_CONFIG.DATE_FORMAT} `)} |{" "}
-                  {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}-
-                  {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)}
+                  {moment(customerData?.timeSlot?.startTime).format(TIME_FORMAT.TIME)}- 
+                  {moment(customerData?.timeSlot?.endTime).format(TIME_FORMAT.TIME)} 
                 </Typography>
                 <Typography sx={DialogStyles().appointmentDataboxTypography}>
                   {_.get(customerData, "services[0].name")} {_.get(customerData, "services[0].serviceType")}{" "}
