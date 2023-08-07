@@ -122,7 +122,7 @@ function Stepper({
           <Grid item md={3} sx={{ borderRight: "1px solid rgba(0, 0, 0, 0.04)", backgroundColor: "#fff !important" }}>
             {stepManager(completedStep, currentStep)}
           </Grid>
-          <Grid item md={9}>
+          <Grid item md={9} sx={{ position: "relative" }}>
             <Box sx={stepperStyle().stepperStepsColumn}>
               {isFunction && (
                 <Box sx={stepperStyle().stepperCloseButtonsRight}>
