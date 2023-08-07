@@ -148,13 +148,13 @@ function Stepper({
                     <CircularProgress color="inherit" size={22} />
                   </Button>
                 ) : currentStep === stepDefinations?.length - 1 && isShowNextButton ? (
-                  <Button sx={stepperStyle().proceedButtonsAppointment} onClick={() => submitButtonCallBack()}>
+                  <Button sx={stepperStyle().proceedButtonsAppointmentNew} onClick={() => submitButtonCallBack()}>
                     {submitButtonText}
                   </Button>
                 ) : (
                   isShowNextButton && (
                     <Button
-                      sx={stepperStyle().proceedButtonsAppointment}
+                      sx={stepperStyle().proceedButtonsAppointmentNew}
                       onClick={() => submitButtonCallBack(proceed)} // proceed
                       disabled={currentStep >= stepDefinations.length - 1}
                     >

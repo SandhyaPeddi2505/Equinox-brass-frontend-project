@@ -6,16 +6,26 @@ import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { CARD_TYPES } from "@config/app-config";
 import FiberManualRecordRoundedIcon from "@mui/icons-material/FiberManualRecordRounded";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import { withCookies, Cookies } from "react-cookie";
 import visaIcon from "@assets/images/svg/visa.svg";
 import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import discoverIcon from "@assets/images/svg/Discover.svg";
+
 const cardIcon = (type) => {
-  if (type === CARD_TYPES.VISA) return <img src={visaIcon} />;
-  else if (type === CARD_TYPES.MASTER) return <img src={masterIcon} />;
-  else if (type === CARD_TYPES.DISCOVER) return <img src={discoverIcon} />;
-  else if (type === CARD_TYPES.AMEX) return <img src={amexIcon} />;
+  const cardType = type?.toUpperCase();
+
+  switch (cardType) {
+    case CARD_TYPES.VISA?.toUpperCase():
+      return visaIcon;
+    case CARD_TYPES.MASTER?.toUpperCase():
+      return masterIcon;
+    case CARD_TYPES.DISCOVER?.toUpperCase():
+      return discoverIcon;
+    case CARD_TYPES.AMEX?.toUpperCase():
+      return amexIcon;
+  }
 };
 
 function cardonFile(props) {
@@ -58,7 +68,7 @@ function cardonFile(props) {
           {cardOnFileData &&
             cardOnFileData.length > 0 &&
             cardOnFileData.map((card, index) => (
-              <Grid item lg={4} md={4}>
+              <Grid item lg={4} md={4} key={card.cardType}>
                 <Box
                   sx={{
                     display: "flex",
@@ -72,10 +82,7 @@ function cardonFile(props) {
                   }}
                 >
                   <Box>
-                    <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
-                      gutterBottom
-                    >
+                    <Typography sx={ClientStyles().cardType} gutterBottom>
                       {card.cardType}
                     </Typography>
                     <Typography
@@ -131,10 +138,16 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 2, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber}
+                      {card.cardNumber?.slice(-4)}
                     </Typography>
                   </Box>
-                  {cardIcon(card.cardType)}
+                  {cardIcon(card.cardType) ? (
+                    <img src={cardIcon(card.cardType)} />
+                  ) : (
+                    <Box sx={{ marginTop: "12px" }}>
+                      <CreditCardOutlinedIcon />
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             ))}
@@ -154,6 +167,7 @@ function cardonFile(props) {
               cardOnFileData.length > 0 &&
               cardOnFileData.map((card, index) => (
                 <Box
+                  key={card.cardType}
                   sx={{
                     display: "flex",
                     pr: 1,
@@ -166,12 +180,9 @@ function cardonFile(props) {
                     minWidth: "300px"
                   }}
                 >
-                  <FormControlLabel value={card.cardNumber} control={<Radio />} />
+                  <FormControlLabel sx={ClientStyles().cardOnRadio} value={card?.cardNumber} control={<Radio />} />
                   <Box>
-                    <Typography
-                      sx={{ fontSize: "12px", fontWeight: "400", color: (theme) => theme.palette.header.groupText }}
-                      gutterBottom
-                    >
+                    <Typography sx={ClientStyles().cardType} gutterBottom>
                       {card.cardType}
                     </Typography>
                     <Typography
@@ -226,10 +237,16 @@ function cardonFile(props) {
                         fontSize="3px"
                         sx={{ mr: 1, color: (theme) => theme.palette.secondary.main }}
                       />
-                      {card.cardNumber}
+                      {card.cardNumber?.slice(-4)}
                     </Typography>
                   </Box>
-                  {cardIcon(card.cardType)}
+                  {cardIcon(card.cardType) ? (
+                    <img src={cardIcon(card.cardType)} />
+                  ) : (
+                    <Box sx={{ marginTop: "12px" }}>
+                      <CreditCardOutlinedIcon />
+                    </Box>
+                  )}
                 </Box>
               ))}
           </RadioGroup>

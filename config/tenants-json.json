@@ -1,6 +1,6 @@
 {
   "LIGHT": {
-    "breakpoints": { "values": { "xs": 0, "sm": 640, "md": 744, "lg": 1250, "xl": 1600, "xxl": 1856, "xxxl": 3072 } },
+    "breakpoints": { "values": { "xs": 0, "sm": 640, "md": 744, "lg": 1250,"doublelg": 1366, "tripplelg": 1440, "xl": 1600, "xxl": 1856, "xxxl": 3072 } },
     "typography": { "fontFamily": "Poppins, sans-serif" },
     "translationSupport": false,
     "logo": { "url": "https://www.mouritech.com/wp-content/uploads/2021/10/Logo-Edit-Final-Oct-12.png" },

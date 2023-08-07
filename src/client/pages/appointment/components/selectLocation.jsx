@@ -140,7 +140,7 @@ const SelectLocation = ({
                 }
               }}
               renderOption={(props, option) => (
-                <ListItem {...props} key={option?.id} style={CommonStyleConstants().selectListItemAppointment}>
+                <ListItem {...props} key={option?.id} sx={CommonStyleConstants().selectListItem}>
                   {option?.name}
                 </ListItem>
               )}
@@ -152,7 +152,7 @@ const SelectLocation = ({
           <Typography
             sx={AppointmentStyles().selectLocDescNote}
             dangerouslySetInnerHTML={{
-              __html: `Note: ${preferredLocationName.notes}`
+              __html: `Note: ${preferredLocationName.notes || ""}`
             }}
           />
         )}
@@ -183,7 +183,7 @@ const SelectLocation = ({
                           <FormControlLabel
                             value={item.id}
                             name="location"
-                            control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                            control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                             label={item.locationName}
                             checked={item.id === selectedStates?.location?.id}
                             onChange={() => {

@@ -3,6 +3,8 @@ import { renderSlot } from "./appointment";
 import { getMilitaryTime, getYearMonthDateFormat } from "./date";
 import { sortBy as _sortBy } from "lodash";
 
+export const TIMESLOT_DATE = getYearMonthDateFormat(new Date(), DATE_CONFIG.YEAR_DATE_FORMAT_SLASH);
+
 export function sortTimeSlots(timeSlots) {
   const timeToMinutes = (timeString) => {
     const [hours, minutes] = timeString.split(":").map(Number);
@@ -18,7 +20,6 @@ export function checkOverlap(slotStartTime, slotEndTime, existingStartTime, exis
   );
 }
 export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employeeId) {
-  const TIMESLOT_DATE = getYearMonthDateFormat(new Date(), DATE_CONFIG.YEAR_DATE_FORMAT_SLASH);
   const { startTime, endTime } = timeSlot;
   const dividedTimeSlots = [];
   const givenTimeSlots = selectedSlots?.length

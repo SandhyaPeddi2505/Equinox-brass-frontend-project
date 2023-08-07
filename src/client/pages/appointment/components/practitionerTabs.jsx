@@ -175,7 +175,7 @@ function PractitionerGroupTabs({
                           disabled={anyPractitioner.includes(serviceId)}
                           key={item.id}
                           value={item.id}
-                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName + " " + item.lastName}
                         />
                       ) : (
@@ -183,7 +183,7 @@ function PractitionerGroupTabs({
                           disabled={anyPractitioner.includes(serviceId)}
                           key={item.id}
                           value={item.id}
-                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName + " " + item.lastName}
                           checked={item.id === selectedPractitionerId}
                         />
@@ -287,7 +287,7 @@ function PractitionerGroupTabs({
                         <FormGroup sx={AppointmentStyles().radioGroups}>
                           <FormControlLabel
                             sx={AppointmentStyles().anyPractitioner}
-                            control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                            control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                             value=""
                             label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
                             checked={anyPractitioner.includes(serviceId)}

@@ -10,12 +10,17 @@ import Stepper from "@pages/appointment/stepper";
 import dialogStyle from "@pages/appointment/AppointmentStyleConstants";
 import { useForm } from "react-hook-form";
 import { locales } from "@translations";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
-import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
-import { first as _first, get } from "lodash";
+import {
+  checkPractitionerData,
+  getAllValidServices,
+  getAllFathers,
+  getAllParentServiceNames
+} from "@utils/appointment";
+import { first as _first, get, uniq as _uniq, last as _last } from "lodash";
 import {
   getAddonNames,
   getCustomerName,
@@ -23,6 +28,7 @@ import {
   getPractionerNames,
   getServicesNames
 } from "@utils/appointmentTabs";
+import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const UpdateAppointmentDialog = ({
   appointmentDetails,
@@ -33,6 +39,8 @@ const UpdateAppointmentDialog = ({
   setSuccessData
 }) => {
   const formRef = useRef();
+  const dispatch = useDispatch();
+  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(4);
@@ -99,7 +107,12 @@ const UpdateAppointmentDialog = ({
     }
   }, [currentStep, isFormEditMode]);
 
+  const isSkipFirstRun = useRef(true);
   useEffect(() => {
+    if (isSkipFirstRun.current) {
+      isSkipFirstRun.current = false;
+      return;
+    }
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
       setIsFormEditMode(true);
       setIsShowAddAppointmentLine(true);
@@ -130,15 +143,33 @@ const UpdateAppointmentDialog = ({
               })
             : [];
           setServiceAddOns(addons);
-          const updatedService = { ...service, basePrice: service?.rate, eventGroupId: service?.serviceGroupId };
-          setServiceSelectionGrouped([
-            {
-              serviceGroupName: service?.serviceGroupName,
-              serviceGroupId: service?.serviceGroupId,
-              services: [updatedService]
-            }
-          ]);
-          setServiceSelection([updatedService]);
+          if (service?.serviceGroupId) {
+            dispatch(getServiceGroups(service?.serviceGroupId))
+              .unwrap()
+              .then((resp) => {
+                if (resp?.data?.services) {
+                  const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
+                  const parentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
+                  const updatedService = {
+                    parentServiceName: parentServiceName?.length ? _last(_uniq(parentServiceName)) : "",
+                    ...service,
+                    basePrice: service?.rate,
+                    eventGroupId: service?.serviceGroupId
+                  };
+                  setServiceSelectionGrouped([
+                    {
+                      serviceGroupName: service?.serviceGroupName,
+                      serviceGroupId: service?.serviceGroupId,
+                      services: [updatedService]
+                    }
+                  ]);
+                  setServiceSelection([updatedService]);
+                }
+              })
+              .catch((err) => {
+                console.log(err);
+              });
+          }
         }
       }
     }

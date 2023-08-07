@@ -1,4 +1,9 @@
+import React from "react";
+import { Chip } from "@mui/material";
 import { locales } from "@translations";
+import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
+import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
+import { MEMBERSHIP_TYPE } from "@config/app-config";
 
 export const getEventServicesFormatted = (services, language) => {
   let serviceName = "";
@@ -33,4 +38,15 @@ export const getTimeDurationFormatted = (startDate, endDate) => {
 
   // Construct the final output string
   return `${startTime.toUpperCase()} - ${endTime.toUpperCase()} | ${duration} Min`;
+};
+
+export const renderMemberStatus = (status) => {
+  const lowerCaseText = (string) => {
+    return _toLower(_trim(string));
+  };
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.member))
+    return <Chip label={_toUpper(status)} sx={AppointmentStyles().memberChip}></Chip>;
+  if (lowerCaseText(status) === lowerCaseText(MEMBERSHIP_TYPE.nonMember))
+    return <Chip label={_toUpper(status)} sx={AppointmentStyles().nonMemberChip}></Chip>;
+  else return <Chip label={_toUpper(MEMBERSHIP_TYPE.expired)} sx={AppointmentStyles().expiredChip}></Chip>;
 };

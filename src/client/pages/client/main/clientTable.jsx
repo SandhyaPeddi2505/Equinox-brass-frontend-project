@@ -1,7 +1,6 @@
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE } from "@config/app-config";
 import { Box, Chip, InputAdornment, TextField, Typography, TablePagination } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { closeSnackBar } from "@redux/slices/global";
 import { fetchSearchClientList } from "@redux/slices/addNewClient";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,6 +11,8 @@ import { locales } from "@translations";
 import { useNavigate } from "react-router-dom";
 
 import "../index.scss";
+import { renderMemberStatus } from "@utils/calender";
+
 const defaultProps = {
   columns: [],
   rows: [],
@@ -33,13 +34,6 @@ const ClientTable = (props) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
-  const renderMemberStatus = (status) => {
-    if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={ClientStyles().memberChip}></Chip>;
-    if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={ClientStyles().nonMemberChip}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={ClientStyles().expiredChip}></Chip>;
-  };
   const columnsData = [
     {
       field: "clientId",
@@ -112,9 +106,16 @@ const ClientTable = (props) => {
   const [searchedValue, setsearchedValue] = useState("");
   const [isLoading, setIsLoading] = useState(props.isLoading); // loading of data
   const dispatch = useDispatch();
+  const isSkip = useRef(true);
   useEffect(() => {
-    fetchData();
-  }, [controller, searchedValue]);
+    if (isSkip.current) {
+      isSkip.current = false;
+      return;
+    }
+    if (searchedValue) {
+      fetchData();
+    }
+  }, [controller]);
 
   const fetchData = () => {
     setIsLoading(true);
@@ -135,7 +136,7 @@ const ClientTable = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: err,
+            message: err?.message,
             type: "error"
           })
         );

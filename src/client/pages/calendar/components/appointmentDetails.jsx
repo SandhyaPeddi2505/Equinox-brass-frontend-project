@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { ADD_CLIENT_TYPE_VALIDATION, MEMBERSHIP_TYPE, PERMISSIONS } from "@config/app-config";
-import { Box, Button, Chip, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
+import { PERMISSIONS } from "@config/app-config";
+import { Box, Button, Grid, Paper, Tab, Tabs, Typography } from "@mui/material";
 import AppointmentCancelDialog from "@pages/calendar/components/dialog/appointmentCancelDialog.jsx";
 import AppointmentSuccessDialog from "@pages/calendar/components/dialog/appointmentSuccessDialog.jsx";
 import Backdrop from "@components/loader";
@@ -29,6 +29,7 @@ import { decryptBase64ToJSONArray } from "@utils/common.js";
 import { isEmpty } from "lodash";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
+import { renderMemberStatus } from "@utils/calender";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -46,6 +47,7 @@ const AppointmentDetails = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const [isPaid, setIsPaid] = useState(false);
   const navigate = useNavigate();
 
   let userLocations = [];
@@ -75,6 +77,7 @@ const AppointmentDetails = () => {
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
+          setIsPaid(resp.customer?.isPaid);
         }
         setLoading(false);
       })
@@ -114,13 +117,6 @@ const AppointmentDetails = () => {
     setActiveTab(newValue);
   };
 
-  const renderMemberStatus = (status) => {
-    if (status === MEMBERSHIP_TYPE.member)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.membered} sx={CalendarStyles().memberChipMini}></Chip>;
-    if (status === MEMBERSHIP_TYPE.nonMember)
-      return <Chip label={ADD_CLIENT_TYPE_VALIDATION.non_membered} sx={CalendarStyles().nonMemberChipMini}></Chip>;
-    else return <Chip label={ADD_CLIENT_TYPE_VALIDATION.expeired} sx={CalendarStyles().expiredChipMini}></Chip>;
-  };
   const handleCheckIn = () => {
     const body = {
       params: {
@@ -216,7 +212,7 @@ const AppointmentDetails = () => {
                       </Typography>
 
                       <Typography sx={CalendarStyles().userHeaderContent}>
-                        {renderMemberStatus(customerData?.clientType)}
+                        {!isEmpty(customerData) && renderMemberStatus(customerData?.clientType)}
                       </Typography>
                     </Box>
                   </Typography>
@@ -263,6 +259,7 @@ const AppointmentDetails = () => {
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
+            setIsPaid={setIsPaid}
           />
         </Grid>
       </Grid>
@@ -272,19 +269,26 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {hasAccess(PERMISSIONS.CancelBooking) && (
-          <Button
-            type="submit"
-            onClick={() => setAppointmentCancel(true)}
-            sx={DialogStyles().appointmentCancelBtnBorder}
-          >
-            {locales[language].CANCEL_APPOINTMENT}
-          </Button>
-        )}
-        {hasAccess(PERMISSIONS.RescheduleBooking) && (
-          <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
-            {locales[language].RESCHEDULE}
-          </Button>
+        {!isEmpty(customerData) && !isPaid ? (
+          <>
+            {" "}
+            {hasAccess(PERMISSIONS.CancelBooking) && (
+              <Button
+                type="submit"
+                onClick={() => setAppointmentCancel(true)}
+                sx={DialogStyles().appointmentCancelBtnBorder}
+              >
+                {locales[language].CANCEL_APPOINTMENT}
+              </Button>
+            )}
+            {hasAccess(PERMISSIONS.RescheduleBooking) && (
+              <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+                {locales[language].RESCHEDULE}
+              </Button>
+            )}
+          </>
+        ) : (
+          ""
         )}
       </Box>
     </>

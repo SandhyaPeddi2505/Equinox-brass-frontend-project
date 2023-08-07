@@ -32,10 +32,13 @@ const CalendarStyles = () => {
   const datePickerPopoverBox = {
     width: "100%",
     height: "100%",
-    backgroundColor: "rgba(0,0,0,0.2)",
+    backgroundColor: "rgba(0,0,0,0.2) !important",
     transform: "translate(0px, 0)",
     "&.MuiPaper-root": {
       backgroundColor: "#fafafa"
+    },
+    "&.MuiPopover-root": {
+      backgroundColor: "rgba(0,0,0,0.3)"
     }
   };
   const appointmentPopoverBox = {
@@ -413,8 +416,8 @@ const CalendarStyles = () => {
     minWidth: "250px"
   };
 
-  const leftArrowImg = { marginRight: "8px", height: "20px" };
-  const RightArrowImg = { marginLeft: "8px", height: "20px" };
+  const leftArrowImg = { marginRight: "8px", height: "20px", cursor: "pointer" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px", cursor: "pointer" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };
@@ -849,7 +852,8 @@ const CalendarStyles = () => {
 
   const profileImageStyle = {
     width: "65px",
-    marginRight: "12px"
+    marginRight: "12px",
+    borderRadius: "50%"
   };
   const userHeaderContent = {
     color: "rgba(132, 133, 143, 1)",
@@ -1070,6 +1074,7 @@ const CalendarStyles = () => {
   };
   const checkBoxStyle = {
     color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
     "&.Mui-checked": {
       color: "#8C71DF"
     }

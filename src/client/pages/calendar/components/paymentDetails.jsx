@@ -41,7 +41,13 @@ import Backdrop from "@components/loader";
 import { getPriceFormat, getPercentage } from "@utils/appointment";
 import CommonStyleConstants from "../../../components/CommonStyleConstants";
 
-export default function PaymentDetails({ servicePaymentDetails, serviceDetails, customerDetails, selectedEvent }) {
+export default function PaymentDetails({
+  servicePaymentDetails,
+  serviceDetails,
+  customerDetails,
+  selectedEvent,
+  setIsPaid
+}) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [isMarkPopUpOpen, setIsMarkUpOpen] = useState(false);
@@ -170,6 +176,7 @@ export default function PaymentDetails({ servicePaymentDetails, serviceDetails, 
       .then((resp) => {
         if (resp?.data) {
           setIsMarkAsPaid(!isMarkAsPaid);
+          setIsPaid(!isMarkAsPaid);
         }
         dispatch(
           showSnackBar({

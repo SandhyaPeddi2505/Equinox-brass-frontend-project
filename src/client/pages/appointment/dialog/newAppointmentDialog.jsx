@@ -16,7 +16,7 @@ import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import { getAllValidServices, checkPractitionerData } from "@utils/appointment";
 import { useSelector } from "react-redux";
-import { first as _first } from "lodash";
+import { first as _first, isEmpty } from "lodash";
 import {
   getAddonNames,
   getCustomerName,
@@ -24,6 +24,7 @@ import {
   getPractionerNames,
   getServicesNames
 } from "@utils/appointmentTabs";
+import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
   isOpen,
   onClose,
@@ -33,6 +34,7 @@ const NewAppointmentDialog = ({
   setSuccessData
 }) => {
   const formRef = useRef();
+  const detailsData = useSelector((state) => state.clientDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(0);
@@ -45,6 +47,7 @@ const NewAppointmentDialog = ({
   const [customers, setCustomers] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [hookFormName, setHookFormName] = useState("");
+  const [isClientDetails, setIsClientDetails] = useState(null);
   /* -----location tab utils----- */
   const [preferredLocationName, setPreferredLocationName] = useState(null);
 
@@ -87,6 +90,13 @@ const NewAppointmentDialog = ({
       customerName: ""
     }
   });
+  useEffect(() => {
+    if (!isEmpty(detailsData) && detailsData?.clientId) {
+      setIsClientDetails(true);
+    } else {
+      setIsClientDetails(false);
+    }
+  }, [detailsData]);
 
   useEffect(() => {
     setAllTabsPayload(serviceSelectionGrouped);
@@ -121,6 +131,7 @@ const NewAppointmentDialog = ({
     setSelectedDate(new Date());
   };
   const handleStepOneBackButton = () => {
+    setIsClientDetails(false);
     setIsShowAddAppointmentLine(false);
     setCustomerId(null);
     setSelectedCustomer(null);
@@ -283,7 +294,13 @@ const NewAppointmentDialog = ({
     },
     {
       stepCount: 3,
-      caption: locales[language].SELECT_ADD_ONS.concat(" ", locales[language].OPTIONAL),
+      caption: (
+        <>
+          <span>{locales[language].SELECT_ADD_ONS}</span>
+          <span style={AppointmentStyles().optionalText}> {locales[language].OPTIONAL}</span>
+        </>
+      ),
+
       subCaption: getAddonNames(serviceAddOns) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
@@ -375,7 +392,9 @@ const NewAppointmentDialog = ({
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
-        return isShowAddAppointmentLine;
+        return selectUserApproach === USER_APPROACH.EXISTING
+          ? isClientDetails && isShowAddAppointmentLine
+          : isShowAddAppointmentLine;
       case 1:
         return Boolean(selectedStates?.location?.id);
       case 2:

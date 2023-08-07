@@ -1,4 +1,4 @@
-import "@pages/calendar/react-big-calendar.css";
+import "@pages/staff-calendar/react-big-staff-calendar.scss";
 
 import { Badge, Box, Button, Checkbox, Menu, MenuItem, Select, Typography } from "@mui/material";
 import { Calendar, Views, momentLocalizer } from "react-big-calendar";
@@ -48,7 +48,7 @@ const CalenderView = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const navigations = useSelector((state) => state.navigationMenus);
-  const currentUserId = navigations?.data?.employeeId;
+  const currentUserId = navigations?.data?.practitionerId;
   const [myEvents, setMyEvents] = useState([]);
   const [copyEvent, setCopyEvent] = useState(true);
   const [resourceMap, setResourceMap] = useState([]);
@@ -118,42 +118,42 @@ const CalenderView = () => {
   };
 
   const fetchWeekEvents = (weekStart) => {
-    if (calendarView === "week") {
-      const date = weekStart
-        ? moment(weekStart).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
-      setIsLoading(true);
-      const data = {};
-      data.endDate = date;
-      data.startDate = moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-      data.employeeId = navigations?.data?.employeeId;
-      data.locationId = selectedLocation?.locationId;
-      const tempEvents = [];
-      dispatch(getWeeklyEventsList(data))
-        .then((resp) => {
-          if (resp?.payload?.length) {
-            resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
-            tempEvents?.flat().forEach((event) => {
-              event.resourceId = event?.practitionerId;
-              delete event?.practitionerId;
-              event.start = new Date(event?.timeSlot?.startTime);
-              event.end = new Date(event?.timeSlot?.endTime);
-            });
-            setOnlyMyAppointments(flatten(tempEvents));
-          }
-          setIsLoading(false);
-        })
-        .catch((err) => {
-          dispatch(
-            showSnackBar({
-              open: true,
-              message: err.message,
-              type: "error"
-            })
-          );
-          setIsLoading(false);
-        });
-    }
+    const date = weekStart
+      ? moment(weekStart).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    setIsLoading(true);
+    const data = {};
+    data.endDate = date;
+    data.startDate = weekStart
+      ? moment(weekStart).format(DATE_CONFIG.YEAR_DATE_FORMAT)
+      : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.employeeId = navigations?.data?.employeeId;
+    data.locationId = selectedLocation?.locationId;
+    const tempEvents = [];
+    dispatch(getWeeklyEventsList(data))
+      .then((resp) => {
+        if (resp?.payload?.length) {
+          resp?.payload?.forEach((resource) => tempEvents?.push(resource?.appointments));
+          tempEvents?.flat().forEach((event) => {
+            event.resourceId = event?.practitionerId;
+            delete event?.practitionerId;
+            event.start = new Date(event?.timeSlot?.startTime);
+            event.end = new Date(event?.timeSlot?.endTime);
+          });
+          setOnlyMyAppointments(flatten(tempEvents));
+        }
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        dispatch(
+          showSnackBar({
+            open: true,
+            message: err.message,
+            type: "error"
+          })
+        );
+        setIsLoading(false);
+      });
   };
 
   const eventStyleGetter = (event, start, end, isSelected) => {
@@ -316,9 +316,11 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          <Box sx={CalendarStyles().shuffelIcon}>
-            <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
-          </Box>
+          {event?.isRecurring && (
+            <Box sx={CalendarStyles().shuffelIcon}>
+              <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
+            </Box>
+          )}
         </Box>
       </>
     );
@@ -378,7 +380,7 @@ const CalenderView = () => {
   };
   const changeCalendarView = (e) => {
     setView(e.target.value.toString());
-    if (e.target.value.toString().includes("week")) {
+    if (e.target.value === "week") {
       fetchWeekEvents();
     } else {
       fetchDayEvents();
@@ -542,7 +544,7 @@ const CalenderView = () => {
             }}
             style={CalendarStyles().leftArrowImg}
           />
-          <Box onClick={handleClick}>
+          <Box onClick={(e) => handleClick(e)}>
             {showMyCalendar && calendarView === "week"
               ? HeaderDateWeekView(weekStartDate, endOfWeek)
               : HeaderDateDayView(defaultDate)}
@@ -782,34 +784,36 @@ const CalenderView = () => {
           </>
         )}
         {showMyCalendar && (
-          <DragAndDropCalendar
-            defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
-            date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
-            defaultView={Views.DAY}
-            view={calendarView}
-            onEventDrop={moveEvent}
-            onEventResize={resizeEvent}
-            views={views}
-            events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
-            localizer={localizer}
-            startAccessor="start"
-            endAccessor="end"
-            toolbar={false}
-            formats={formats}
-            scrollToTime={new Date()}
-            selectable
-            resizable
-            onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
-            components={{
-              event: CustomEvent, // Override the default Event component
+          <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
+            <DragAndDropCalendar
+              defaultDate={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+              date={calendarView === "day" ? defaultDate : new Date(weekStartDate)}
+              defaultView={Views.DAY}
+              view={calendarView}
+              onEventDrop={moveEvent}
+              onEventResize={resizeEvent}
+              views={views}
+              events={filterApplied ? onlyMyFilterdEvents : onlyMyAppointments}
+              localizer={localizer}
+              startAccessor="start"
+              endAccessor="end"
+              toolbar={false}
+              formats={formats}
+              scrollToTime={new Date()}
+              selectable
+              resizable
+              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              components={{
+                event: CustomEvent, // Override the default Event component
 
-              week: {
-                header: CustomHeaderWeek
-              }
-            }}
-            step={30}
-            eventPropGetter={eventStyleGetter}
-          />
+                week: {
+                  header: CustomHeaderWeek
+                }
+              }}
+              step={30}
+              eventPropGetter={eventStyleGetter}
+            />
+          </div>
         )}
         <Popover
           id={popOverId}

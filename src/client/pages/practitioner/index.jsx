@@ -16,7 +16,7 @@ import "./index.scss";
 
 const Table = lazy(() => import("@pages/practitioner/table"));
 
-const index = () => {
+const Practitioners = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [technicianList, setTechnicianList] = useState([]);
@@ -86,4 +86,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Practitioners;

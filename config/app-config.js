@@ -13,7 +13,7 @@ module.exports = {
     ZIP_CODE: /^[A-Za-z0-9 ]{5,10}$/,
     NAME: /[a-zA-Z]+([\s][a-zA-Z]+)*/,
     PHONE_NUMBER:
-      /^(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})$/,
+      /^(?!0)(?=.{10,16}$)(?:\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\+?\d{0,2}\s?\d{2}\s?\d{4}[-.\s]?\d{3,4}|\d{2}\s?\d{3,4}\s?\d{3,4}|\d{3}\.\d{3}\.\d{3,4}|\(\d{3}\)\s?\d{3}[-.\s]?\d{3,4}|\d{3}[-.\s]?\d{3}[-.\s]?\d{3,4}|[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4}|\+?\d{0,2}\s?\d{3}[-.\s]?\d{3,4}[-.\s]?\d{3,4}|\+\d{0,2}\s?\d{2}\s?\d{3,4}[-]\d{3,4}|\+?\d{0,2}\s?\d{3}[-]\d{3}[-]\d{3,4})|^(?:\+?[1-9]{1}[0-9]{2}[0-9]{3}[0-9]{3,4})|\+?1\s?\(\d{3}\)\s?\d{3}[-]\d{4}$/,
     CLEANTEXTEDIOR: /<\/?[^>]+(>|$)/g,
     CUSTOM_GRATUITY: /^\d*\.?\d{0,2}$/,
     ONETOTHIRTYONE: /^(?:[1-9]|1\d|2[0-9]|3[0-1])$/,
@@ -88,7 +88,8 @@ module.exports = {
     employeeDetailsUpdate: "Employee Details Updated Successfully!",
     avaliablityCreated: "Availbility Created Successfully",
     availabilityUpdated: "Availbility Updated Successfully",
-    paymentUpdated: "Payment Updated Successfully"
+    paymentUpdated: "Payment Updated Successfully",
+    roleAssignMessage: "Please Assign The Roles For Locations"
   },
   sampleCrudMssage: {
     memberSuccess: "Member Details Updated Successfully"
@@ -394,7 +395,7 @@ module.exports = {
     VISA: "VISA",
     MASTER: "MASTER",
     DISCOVER: "DISCOVER",
-    AMEX: "AMEX"
+    AMEX: "AmericanExpress"
   },
   ERROR_STATUS_CODE: {
     CODE_400: 400,

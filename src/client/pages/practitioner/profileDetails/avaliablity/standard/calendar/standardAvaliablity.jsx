@@ -13,7 +13,7 @@ import ConfirmDialog from "@components/dialog/confirmDialog";
 import map from "lodash.map";
 import find from "lodash.find";
 import flatten from "lodash.flatten";
-import "./react-big-calendar.css";
+import "./react-big-calendar-practitioner.scss";
 import { locales } from "@translations";
 import { styleData } from "../../../../practitionerStyles";
 import { deleteAvailability } from "@redux/slices/standardAvailability.slice";
@@ -259,7 +259,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
   };
 
   return !isLoading ? (
-    <>
+    <div className="standardAvailability">
       <Box
         sx={{
           display: "flex",
@@ -387,7 +387,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
           {locales[language].DELETE_RECORD}
         </Box>
       </ConfirmDialog>
-    </>
+    </div>
   ) : (
     <Backdrop open={isLoading} />
   );

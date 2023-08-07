@@ -1,4 +1,4 @@
-import { Box, Chip, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
+import { Box, Paper, Tab, Typography, Tabs, Button } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ClientHistory from "@pages/client/main/history";
@@ -6,12 +6,11 @@ import ServicePackage from "@pages/client/main/servicePackage";
 import Notes from "@pages/client/main/notes";
 import ClientStyles from "@pages/client/ClientStyleConstants";
 import Profile from "./profileComponent/index";
-import { MEMBERSHIP_TYPE, REDUX_KEYS, clientRoutes, Permission, constants } from "@config/app-config";
+import { REDUX_KEYS, Permission, constants } from "@config/app-config";
 import TabContext from "@mui/lab/TabContext";
 import { locales } from "@translations";
 import TabPanel from "@mui/lab/TabPanel";
 import { fetchSharingOptionsListing, fetchGetNoteType, fetchAllnotes } from "@redux/slices/notesSlice";
-import dialogUserImg from "@assets/images/user-img.png";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import ClientPreferences from "@pages/client/preferences";
 import { getClientDetails } from "@redux/slices/client/details.slice";
@@ -20,10 +19,10 @@ import { emitter } from "@utils/emitter";
 import Backdrop from "@components/loader";
 import SuccessPopUp from "@pages/appointment/dialog/successPopup";
 import QuickBookAppointment from "./quickBookAppointment";
-import { get } from "lodash";
 import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 import { client as CLIENTPATH } from "@routes/routePaths";
+import { renderMemberStatus } from "@utils/calender";
 
 const Client = (props) => {
   const navigate = useNavigate();
@@ -33,6 +32,7 @@ const Client = (props) => {
   const [activeTab, setActiveTab] = useState("1");
   const [isLoading, setIsLoading] = useState(false);
   const detailsData = useSelector((state) => state.clientDetails?.data?.data);
+
   const dispatch = useDispatch();
   const serviceDetails = useSelector((state) => state[REDUX_KEYS.SERVICE_DETAILS].data);
   const sharingOptions = useSelector((state) => state.notesReducer.SharingOptionsListing.data.data);
@@ -44,17 +44,17 @@ const Client = (props) => {
   const [successData, setSuccessData] = useState(null);
 
   const selectedSpaLocation = decryptBase64ToJSONArray(localStorage.getItem(constants?.selectedSpaLocation));
-  const hasManageSOAPNotes = selectedSpaLocation.roles.some(role => 
-  role.accessDetails?.some(access => access.accessName === Permission?.ManageSOAPnotes)
-);
+  const hasManageSOAPNotes = selectedSpaLocation?.roles.some((role) =>
+    role.accessDetails?.some((access) => access.accessName === Permission?.ManageSOAPnotes)
+  );
 
-const hasViewSOAPnotes = selectedSpaLocation.roles.some(role => 
-  role.accessDetails?.some(access => access.accessName === Permission?.ViewSOAPnotes)
-);
-let notesListData = notesList?.filter(note => note.type === 2);
-if(hasManageSOAPNotes || hasViewSOAPnotes){
-  notesListData =  notesList;
-}
+  const hasViewSOAPnotes = selectedSpaLocation?.roles.some((role) =>
+    role.accessDetails?.some((access) => access.accessName === Permission?.ViewSOAPnotes)
+  );
+  let notesListData = notesList?.filter((note) => note.type === 2);
+  if (hasManageSOAPNotes || hasViewSOAPnotes) {
+    notesListData = notesList;
+  }
 
   useEffect(() => {
     const onClickMethod = () => {
@@ -94,18 +94,19 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
     setIsOpenAppointmentDialog(false);
   };
   const renderNotesAsPermission = () => {
-      return (
-        <Notes
-          clientId={clientId}
-          sharingOptions={sharingOptions}
-          noteTypes={noteTypes}
-          notesList={notesListData}
-          hidefilter={(hasManageSOAPNotes || hasViewSOAPnotes)}
-          viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
-          manageSoapNotes={hasManageSOAPNotes}
-          viewSoapNotes={hasViewSOAPnotes}
-        />);
-  }
+    return (
+      <Notes
+        clientId={clientId}
+        sharingOptions={sharingOptions}
+        noteTypes={noteTypes}
+        notesList={notesListData}
+        hidefilter={hasManageSOAPNotes || hasViewSOAPnotes}
+        viewOnlyGeneralNotes={!(hasManageSOAPNotes || hasViewSOAPnotes)}
+        manageSoapNotes={hasManageSOAPNotes}
+        viewSoapNotes={hasViewSOAPnotes}
+      />
+    );
+  };
   return (
     <>
       {!isLoading ? (
@@ -137,7 +138,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
             <Paper variant="outlined" sx={ClientStyles().clientPaper}>
               <Box sx={{ width: "100%", height: "inherit", typography: "body1" }}>
                 <Box sx={ClientStyles().userHeaderBoxContent}>
-                  <img src={dialogUserImg} alt="logo-icon" style={ClientStyles().profileImageStyle} />
+                  <img src={personalDetails?.profileImage} alt="logo-icon" style={ClientStyles().profileImageStyle} />
                   <Typography sx={ClientStyles().profileTypography}>
                     {`${personalDetails?.firstName} ${personalDetails?.lastName}`}
                     <br />
@@ -150,23 +151,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
                       </Typography>
 
                       <Typography sx={ClientStyles().userHeaderContent}>
-                        {personalDetails?.status === MEMBERSHIP_TYPE.member && (
-                          <Chip label={locales[language].MEMBER} size="small" sx={ClientStyles().profileChip}></Chip>
-                        )}
-                        {personalDetails?.status === MEMBERSHIP_TYPE.nonMember && (
-                          <Chip
-                            label={locales[language].NON_MEMBER}
-                            size="small"
-                            sx={ClientStyles().profileChipNonMember}
-                          ></Chip>
-                        )}
-                        {(personalDetails?.status === MEMBERSHIP_TYPE.expired || personalDetails?.status === null) && (
-                          <Chip
-                            label={locales[language].EXPIRED}
-                            size="small"
-                            sx={ClientStyles().profileChipExpired}
-                          ></Chip>
-                        )}
+                        {renderMemberStatus(personalDetails?.membershipStatus)}
                       </Typography>
                     </Box>
                   </Typography>
@@ -195,9 +180,7 @@ if(hasManageSOAPNotes || hasViewSOAPnotes){
                     <ServicePackage setIsLoading={setIsLoading} />
                   </TabPanel>
                   <TabPanel value="5">Intake Form</TabPanel>
-                  <TabPanel value="6">
-                    {renderNotesAsPermission()}
-                  </TabPanel>
+                  <TabPanel value="6">{renderNotesAsPermission()}</TabPanel>
                 </TabContext>
               </Box>
             </Paper>

@@ -107,6 +107,7 @@ function SelectAddons({
               placeholder={locales[language].SEARCH.concat(" ", locales[language].ADD_ONS)}
               label={locales[language].SEARCH.concat(" ", locales[language].ADD_ONS)}
               onChange={(e) => handleSearch(e.target.value)}
+              style={{ width: "43%" }}
             />
             <Grid container sx={{ marginTop: "40px" }}>
               <Grid item lg={7} md={7}>
@@ -127,7 +128,9 @@ function SelectAddons({
                                     key={item.id}
                                     disabled={isFormEditMode}
                                     sx={AppointmentStyles().anyPractitioner}
-                                    control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                                    control={
+                                      <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
+                                    }
                                     label={item.name}
                                     checked={
                                       serviceAddOns?.length &&
@@ -150,7 +153,7 @@ function SelectAddons({
                 <>
                   <Divider orientation="vertical" flexItem></Divider>
 
-                  <Grid item lg={4} md={4}>
+                  <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
                     <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
                   </Grid>
                 </>

@@ -1,7 +1,7 @@
 import "./index.scss";
 
 import React, { lazy, useEffect, useState, useRef } from "react";
-import { getServicesData, setServicesData } from "@redux/slices/services.slice";
+import { setServicesData } from "@redux/slices/services.slice";
 import { useDispatch, useSelector } from "react-redux";
 
 import AddNewServiceDialog from "./dialog/addNewService";

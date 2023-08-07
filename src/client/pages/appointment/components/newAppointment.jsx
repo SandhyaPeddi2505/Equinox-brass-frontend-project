@@ -150,6 +150,7 @@ const NewAppointment = ({
         selectUserApproach === USER_APPROACH.NEW && (
           <AddNewUser
             control={control}
+            handleClose={handleClose}
             watch={watch}
             errors={errors}
             register={register}
