@@ -38,7 +38,16 @@ const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 
-const CalenderView = () => {
+const CalenderView = ({
+  isAppointmentOpen,
+  setAppointmentOpen,
+  isOpenSuccessPopup,
+  setIsOpenSuccessPopup,
+  selectedService,
+  setSelectedService,
+  successData,
+  setSuccessData
+}) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
 
@@ -697,6 +706,14 @@ const CalenderView = () => {
             handleCloseShowAddEvent={handleCloseShowAddEvent}
             fetchEvents={fetchEventsList}
             selectedLocation={selectedSPALocation?.locationId}
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
           />
         </Popover>
       </Box>

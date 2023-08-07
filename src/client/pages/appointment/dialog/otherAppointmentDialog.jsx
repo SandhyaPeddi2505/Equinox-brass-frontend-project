@@ -11,7 +11,8 @@ import {
   FormControl,
   InputLabel,
   MenuItem,
-  Select
+  Select,
+  CircularProgress
 } from "@mui/material";
 import React, { useState } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
@@ -40,7 +41,7 @@ export default function AddOtherDialog(props) {
   const [showError, setShowError] = useState(false);
   const [appointmentId, setAppointmentId] = useState();
   const [selectedDurationId, setDurationId] = useState(1);
-
+  const [isLoading, setIsLoading] = useState(false);
   const setDuration = (id) => {
     setDurationId(id);
     if (id === 1 || id === 2) {
@@ -71,6 +72,7 @@ export default function AddOtherDialog(props) {
   const submitDetails = () => {
     if (!selectedMeetingType) setShowError(!showError);
     else {
+      setIsLoading(true);
       const payload = {
         date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
         startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
@@ -79,11 +81,12 @@ export default function AddOtherDialog(props) {
         otherAppointentType: selectedMeetingType,
         otherAppointmentId: appointmentId,
         locationId: props?.selectedLocation,
-        createdBy : getCachedUser().username
+        createdBy: getCachedUser().username
       };
       dispatch(addOtherAppointment(payload))
         .then(() => {
           props.handleOtherClose();
+          setIsLoading(false);
           props.fetchEvents();
         })
         .catch((err) => {
@@ -94,6 +97,7 @@ export default function AddOtherDialog(props) {
               type: "error"
             })
           );
+          setIsLoading(false);
         });
     }
   };
@@ -172,7 +176,7 @@ export default function AddOtherDialog(props) {
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
                 <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>
-                  Submit
+                  {isLoading ? <CircularProgress color="inherit" size={16} /> : "Submit"}
                 </Button>
               </DialogActions>
             </Box>

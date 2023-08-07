@@ -44,7 +44,16 @@ const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirs
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
 const FilterDialogTabs = lazy(() => import("@pages/calendar/components/filter/filterDialog"));
-const CalenderView = () => {
+const CalenderView = ({
+  isAppointmentOpen,
+  setAppointmentOpen,
+  isOpenSuccessPopup,
+  setIsOpenSuccessPopup,
+  selectedService,
+  setSelectedService,
+  successData,
+  setSuccessData
+}) => {
   const currentRoute = window.location.pathname;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -891,6 +900,14 @@ const CalenderView = () => {
             handleCloseShowAddEvent={handleCloseShowAddEvent}
             fetchEvents={calendarView === "week" ? fetchWeekEvents : fetchDayEvents}
             selectedLocation={selectedLocation?.locationId}
+            isAppointmentOpen={isAppointmentOpen}
+            setAppointmentOpen={setAppointmentOpen}
+            isOpenSuccessPopup={isOpenSuccessPopup}
+            setIsOpenSuccessPopup={setIsOpenSuccessPopup}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+            successData={successData}
+            setSuccessData={setSuccessData}
           />
         </Popover>
       </Box>
