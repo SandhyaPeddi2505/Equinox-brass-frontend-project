@@ -18,3 +18,11 @@ export const renderCardIcon = (type) => {
       return amexIcon;
   }
 };
+export const hasAccess = (accessId, userLocations) => {
+  if (userLocations.length === 0) {
+    return false;
+  }
+  return userLocations.some((item) =>
+    item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
+  );
+};
