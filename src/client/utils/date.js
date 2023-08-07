@@ -1,5 +1,8 @@
 import map from "lodash.map";
 import { DATE_CONFIG } from "@config/app-config";
+import { isEmpty } from "lodash";
+
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const moment = require("moment");
 require("moment-timezone");
@@ -7,7 +10,8 @@ export const getTime = (time) => moment(time).format("hh:mm A");
 export const convertTime = (time) => moment(time, ["HH:mm"]).format("hh:mm A");
 export const formatDateDDMMMYYYY = (date) => moment(date).format("DD MMM YYYY");
 export const getMilitaryTime = (time) => moment(time).format("HH:mm");
-const selectedSpaLocation = localStorage.getItem("selectedSpaLocation");
+let selectedSpaLocaion;
+
 export const getDateTime = (dateTime, showTime = true) => {
   const dateFormat = showTime ? "MM/DD/YYYY hh:mm A" : "MM/DD/YYYY";
   return moment(dateTime).format(dateFormat);
@@ -65,7 +69,10 @@ export const getTimeStampFormat = (date) => {
 
 // Function to convert local date and time to UTC using moment.js
 export function convertDateToUTC(localDateTime) {
-  return moment.tz(localDateTime, "YYYY-MM-DD", "America/New_York").utc().format("YYYY-MM-DD");
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+  }
+  return moment.tz(localDateTime, "YYYY-MM-DD", selectedSpaLocaion?.timezone).utc().format("YYYY-MM-DD");
 }
 
 // Converting to local date time with and without given timezone
@@ -96,8 +103,10 @@ export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
 
 // Converting to UTC
 export function convertTimeToUTC(inputTime) {
-  // const selectedSpaLocation = localStorage.getItem("selectedSpaLocation");
-  return moment.tz(inputTime, "HH:mm:ss", "America/New_York").utc().format("HH:mm:ss");
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
+  }
+  return moment.tz(inputTime, "HH:mm:ss", selectedSpaLocaion?.timezone).utc().format("HH:mm:ss");
 }
 
 // Converting to local time with and without given timezone
@@ -134,4 +143,10 @@ export function timeToLocal(utcTime, timeZone) {
     .padStart(2, "0")}:${localSeconds.toString().padStart(2, "0")}`;
   // Format the local time in the desired format (you can customize the output format as needed)
   return moment(formattedLocalTime, "HH:mm:ss").format("HH:mm");
+}
+
+// Get timezone abbreviation values
+export function getTimeZoneAbbreviation(timeZoneName) {
+  const momentTime = moment.tz(new Date(), timeZoneName);
+  return momentTime.zoneAbbr();
 }

@@ -29,7 +29,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
+import { convertDateToUTC, getYearMonthDateFormat, getTimeZoneAbbreviation } from "@utils/date";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
@@ -323,6 +323,9 @@ const CalenderView = () => {
             </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
           {event?.isRecurring && (

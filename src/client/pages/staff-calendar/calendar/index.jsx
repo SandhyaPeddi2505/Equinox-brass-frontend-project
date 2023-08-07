@@ -11,7 +11,7 @@ import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
-import { convertDateToUTC, getYearMonthDateFormat } from "@utils/date";
+import { convertDateToUTC, getYearMonthDateFormat, getTimeZoneAbbreviation } from "@utils/date";
 import { getResourcesList, getWeeklyEventsList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -85,7 +85,7 @@ const CalenderView = () => {
       : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const params = {
       date: getYearMonthDateFormat(convertDateToUTC(new Date(dates))),
-      locationId: selectedLocation?.locationId
+      locationId: selectedLocation?.locationId // need to remove after backend changes done
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -306,6 +306,7 @@ const CalenderView = () => {
               ) : (
                 ""
               )}
+              {/* {getTimeZoneAbbreviation("America/New_York")} */}
             </Box>
 
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
@@ -316,6 +317,10 @@ const CalenderView = () => {
             </Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
+            </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {/* dynaminc value need to add */}
+              {getTimeZoneAbbreviation("America/New_York")} 
             </Typography>
           </Box>
           {event?.isRecurring && (
