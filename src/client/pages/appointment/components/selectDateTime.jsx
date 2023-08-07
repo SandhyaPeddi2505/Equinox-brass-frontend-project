@@ -29,7 +29,8 @@ const SelectDateTime = ({
   selectedDate,
   setSelectedDate,
   servicesWithPractitioners,
-  setServicesWithPractitioners
+  setServicesWithPractitioners,
+  serviceAddOns
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -48,7 +49,8 @@ const SelectDateTime = ({
         if (serviceGrp.services?.length) {
           serviceGrp.services.forEach((element) => {
             if (element.trainerPref) {
-              services.push(element);
+              const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === element.id) : [];
+              services.push({ ...element, addOns });
             }
           });
         }
@@ -61,7 +63,7 @@ const SelectDateTime = ({
       });
     }
     setServicesWithPractitioners(serviceGroups);
-  }, [serviceSelectionGrouped]);
+  }, [serviceSelectionGrouped, serviceAddOns]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {
