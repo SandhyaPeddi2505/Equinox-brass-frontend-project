@@ -81,6 +81,8 @@ function Row(props) {
                               <FormControlLabel
                                 control={
                                   <Checkbox
+                                    disableRipple
+                                    disableElevation
                                     id={service.serviceGroupId}
                                     name={service.serviceName}
                                     checked={

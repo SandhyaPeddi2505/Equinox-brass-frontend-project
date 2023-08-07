@@ -105,6 +105,7 @@ function AvailabilityTimeSlots({
             <FormControlLabel
               sx={{
                 paddingLeft: "13px",
+                marginTop: "14px",
                 "&.MuiFormControlLabel-label": {
                   fontSize: "14px",
                   fontWeight: "500"
@@ -112,13 +113,10 @@ function AvailabilityTimeSlots({
               }}
               control={
                 <Checkbox
+                  disableRipple
+                  disableElevation
                   label
-                  sx={{
-                    color: "#E4E4E4",
-                    "&.Mui-checked": {
-                      color: "#8C71DF"
-                    }
-                  }}
+                  sx={AppointmentStyles().recurringCheckBox}
                   checked={isRecurring}
                   onChange={handleCheckboxChange}
                 />
