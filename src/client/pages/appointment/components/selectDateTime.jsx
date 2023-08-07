@@ -49,8 +49,7 @@ const SelectDateTime = ({
         if (serviceGrp.services?.length) {
           serviceGrp.services.forEach((element) => {
             if (element.trainerPref) {
-              const addOns = serviceAddOns?.length ? serviceAddOns.filter((e) => e.serviceId === element.id) : [];
-              services.push({ ...element, addOns });
+              services.push(element);
             }
           });
         }
@@ -63,7 +62,7 @@ const SelectDateTime = ({
       });
     }
     setServicesWithPractitioners(serviceGroups);
-  }, [serviceSelectionGrouped, serviceAddOns]);
+  }, [serviceSelectionGrouped]);
 
   // for default selection of tabs while naviagting
   useEffect(() => {
@@ -224,6 +223,7 @@ const SelectDateTime = ({
                 setSelectedSlots={setSelectedSlots}
                 setAllTabsPayload={setAllTabsPayload}
                 allTabsPayload={allTabsPayload}
+                serviceAddOns={serviceAddOns}
               />
             </div>
           </Grid>

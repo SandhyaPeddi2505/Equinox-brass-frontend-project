@@ -305,7 +305,6 @@ const RecurringAppointment = ({
       .unwrap()
       .then((resp) => {
         setIsLoading(false);
-        console.log(resp);
         if (resp?.availability) {
           setIsLoading(false);
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
