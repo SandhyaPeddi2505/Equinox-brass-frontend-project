@@ -306,7 +306,6 @@ const CalenderView = () => {
               ) : (
                 ""
               )}
-              {/* {getTimeZoneAbbreviation("America/New_York")} */}
             </Box>
 
             <Typography component="span" sx={CalendarStyles().clientTypeText}>
@@ -319,8 +318,7 @@ const CalenderView = () => {
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
             <Typography sx={CalendarStyles().eventServiceText}>
-              {/* dynaminc value need to add */}
-              {getTimeZoneAbbreviation("America/New_York")} 
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
             </Typography>
           </Box>
           {event?.isRecurring && (

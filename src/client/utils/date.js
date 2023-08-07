@@ -72,7 +72,7 @@ export function convertDateToUTC(localDateTime) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment.tz(localDateTime, "YYYY-MM-DD", selectedSpaLocaion?.timezone).utc().format("YYYY-MM-DD");
+  return moment.tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.YEAR_DATE_FORMAT);
 }
 
 // Converting to local date time with and without given timezone
@@ -106,7 +106,7 @@ export function convertTimeToUTC(inputTime) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment.tz(inputTime, "HH:mm:ss", selectedSpaLocaion?.timezone).utc().format("HH:mm:ss");
+  return moment.tz(inputTime, DATE_CONFIG.DATE_CONFIG.HOUR_MINUTE, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Converting to local time with and without given timezone
@@ -131,7 +131,7 @@ export function timeToLocal(utcTime, timeZone) {
       .toString()
       .padStart(2, "0")}`;
     // Format the local time in the desired format (you can customize the output format as needed)
-    return moment(formattedTimeWithTimeZone, "HH:mm:ss").format("HH:mm");
+    return moment(formattedTimeWithTimeZone, DATE_CONFIG.HOUR_MINUTE_SECOND).format(DATE_CONFIG.HOUR_MINUTE);
   }
 
   // If no timezone is provided, use the local timezone
@@ -142,7 +142,7 @@ export function timeToLocal(utcTime, timeZone) {
     .toString()
     .padStart(2, "0")}:${localSeconds.toString().padStart(2, "0")}`;
   // Format the local time in the desired format (you can customize the output format as needed)
-  return moment(formattedLocalTime, "HH:mm:ss").format("HH:mm");
+  return moment(formattedLocalTime, DATE_CONFIG.HOUR_MINUTE_SECOND).format(DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Get timezone abbreviation values
