@@ -28,7 +28,7 @@ const DragAndDropCalendar = withDragAndDrop(Calendar);
 const CreateAvailabilityDialog = lazy(() => import("./dialog/createAvailabilityDialog"));
 const UpdateAvailabilityDialog = lazy(() => import("./dialog/updateAvailabilityDialog"));
 
-const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => {
+const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [eventDetails, setevent] = useState([]);
@@ -204,8 +204,8 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         slotDate: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT)
       },
       body: {
-        startTime: convertTimeToUTC(startTime),
-        endTime: convertTimeToUTC(endTime)
+        startTimeUtc: convertTimeToUTC(startTime, timezone),
+        endTimeUtc: convertTimeToUTC(endTime, timezone)
       }
     };
     dispatch(deleteAvailability(data))
@@ -359,6 +359,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
       </Popover>
       <CreateAvailabilityDialog
         isOpen={isOpen}
+        timezone={timezone}
         onClose={handleDialogCreateOpen}
         locationId={selectedLocationId}
         employeeId={employeeId}
@@ -369,6 +370,7 @@ const StandardAvaliablity = ({ locationId: selectedLocationId, employeeId }) => 
         onClose={handleDialogUpdateOpen}
         locationId={selectedLocationId}
         locationName={locationName}
+        timezone={timezone}
         workingHoursId={workingHoursId}
         employeeId={employeeId}
         slotStartTime={startTime}

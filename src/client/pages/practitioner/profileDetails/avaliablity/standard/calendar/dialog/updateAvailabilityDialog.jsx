@@ -23,7 +23,8 @@ const UpdateAvailabilityDialog = ({
   slotStartTime,
   slotEndTime,
   slotDate,
-  workingHoursId
+  workingHoursId,
+  timezone
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -68,19 +69,19 @@ const UpdateAvailabilityDialog = ({
     const payload = {
       empWorkingHours: [
         {
-          workingHoursId: workingHoursId,
-          employeeId: employeeId,
-          locationId: locationId,
+          workingHoursId,
+          employeeId,
+          locationId,
           avalabilities: [
             {
               dayOfWeek: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT),
               currentSlot: {
-                startTime: convertTimeToUTC(slotStartTime),
-                endTime: convertTimeToUTC(slotEndTime)
+                startTime: convertTimeToUTC(slotStartTime, timezone),
+                endTime: convertTimeToUTC(slotEndTime, timezone)
               },
               updatedSlot: {
-                startTime: convertTimeToUTC(startTime),
-                endTime: convertTimeToUTC(endTime)
+                startTime: convertTimeToUTC(startTime, timezone),
+                endTime: convertTimeToUTC(endTime, timezone)
               }
             }
           ]

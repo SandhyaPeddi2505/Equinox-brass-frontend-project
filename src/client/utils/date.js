@@ -68,11 +68,14 @@ export const getTimeStampFormat = (date) => {
 };
 
 // Function to convert local date and time to UTC using moment.js
-export function convertDateToUTC(localDateTime) {
+export function convertDateToUTC(localDateTime, timeZone = null) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment.tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.YEAR_DATE_FORMAT);
+  return moment
+    .tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, timeZone || selectedSpaLocaion?.timezone)
+    .utc()
+    .format(DATE_CONFIG.YEAR_DATE_FORMAT);
 }
 
 // Converting to local date time with and without given timezone
@@ -102,11 +105,15 @@ export function convertToLocalTime(utcDateTime, inputFormat, timezone) {
 }
 
 // Converting to UTC
-export function convertTimeToUTC(inputTime) {
+export function convertTimeToUTC(inputTime, timeZone = null) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment.tz(inputTime, DATE_CONFIG.HOUR_MINUTE, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.HOUR_MINUTE);
+
+  return moment
+    .tz(inputTime, DATE_CONFIG.HOUR_MINUTE, timeZone || selectedSpaLocaion?.timezone)
+    .utc()
+    .format(DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Converting to local time with and without given timezone

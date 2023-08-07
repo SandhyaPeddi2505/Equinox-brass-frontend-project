@@ -15,7 +15,7 @@ import {
   setMultiRecurringPayload,
   popMultiRecurringPayload
 } from "@redux/slices/appointmentSlice";
-
+import { convertTimeToUTC } from "@utils/date";
 import {
   Box,
   Checkbox,
@@ -344,8 +344,8 @@ const RecurringAppointment = ({
       employeeId: timesSlot?.employeeId?.length ? timesSlot?.employeeId : selectedSlotEmpID,
       locationId: selectedStates.location.id,
       timeSlot: {
-        start: timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start,
-        end: timesSlot?.length ? timesSlot?.endTime : dataDisplay[0]?.timeData.end
+        start: convertTimeToUTC(timesSlot?.length ? timesSlot?.startTime : dataDisplay[0]?.timeData.start),
+        end: convertTimeToUTC(timesSlot?.length ? timesSlot?.endTime : dataDisplay[0]?.timeData.end)
       },
       recurring: {
         start: moment(startDate).format(DATE_CONFIG.YEAR_FORMAT),
