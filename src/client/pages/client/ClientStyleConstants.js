@@ -777,6 +777,21 @@ const ClientStyles = () => {
     fontWeight: "400",
     color: (theme) => theme.palette.header.groupText
   };
+  const paymentCardBox = {
+    display: "flex",
+    pr: 1,
+    pl: 1,
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mr: 2
+  };
+  const dottedGreyCircle = {
+    color: (theme) => theme.palette.secondary.main,
+    width: "0.9em",
+    height: "0.9em"
+  };
   return {
     clientPaper,
     listItemParentBox,
@@ -900,7 +915,9 @@ const ClientStyles = () => {
     fiberManualRecordRoundedIcon,
     engagementDataInfo,
     cardType,
-    cardOnRadio
+    cardOnRadio,
+    paymentCardBox,
+    dottedGreyCircle
   };
 };
 

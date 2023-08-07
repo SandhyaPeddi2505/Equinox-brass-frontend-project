@@ -507,7 +507,9 @@ const LocationGridTable = (props) => {
                     </FormControl>
                   </Box>
                 ) : (
-                  <Box>{locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name}</Box>
+                  <Box>
+                    {locationTaxData?.find((e) => e?.id == params?.row.taxGroupId)?.name || params?.row.taxGroupId}
+                  </Box>
                 )}
               </>
             );

@@ -115,11 +115,13 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
   };
+  console.log({ allTabsPayload, serviceAddOns });
   const handleLocationChange = () => {
     setServiceSelection([]);
     setServicePackageSelection([]);
@@ -354,6 +356,7 @@ const NewAppointmentDialog = ({
           setSelectedDate={setSelectedDate}
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
+          serviceAddOns={serviceAddOns}
         />
       )
     }

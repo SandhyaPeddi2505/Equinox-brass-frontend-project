@@ -513,13 +513,16 @@ const AppointmentStyles = () => {
     color: "rgba(35, 36, 41, 1)",
     paddingRight: "8px",
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    display: "flex",
+    paddingTop: "5px"
   };
   const linkStyle = {
     textDecoration: "none",
     fontWeight: "600",
     fontSize: "12px",
-    color: "#8C71DF"
+    color: "#8C71DF",
+    marginTop: "-10px"
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const userDialogContainerWidth = {
@@ -856,6 +859,22 @@ const AppointmentStyles = () => {
     fontWeight: "500",
     fontSize: "12px"
   };
+  const cardOptionDropdownStyle = {
+    fontSize: "14px"
+  };
+  const cardMenuLabelStyle = {
+    fontSize: "13px",
+    fontWeight: "500"
+  };
+  const paymentCardBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mt: 2,
+    pr: 1
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -1010,7 +1029,10 @@ const AppointmentStyles = () => {
     otherAppointmentTabSection,
     otherAppointmentTabButtonActive,
     otherAppointmentTabButton,
-    otherAppointmentSubmitButton
+    otherAppointmentSubmitButton,
+    cardOptionDropdownStyle,
+    cardMenuLabelStyle,
+    paymentCardBox
   };
 };
 export default AppointmentStyles;
