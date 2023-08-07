@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
+import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime, convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -88,11 +88,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
           workinghoursId: 0,
           employeeId,
           locationId,
-          effectiveStartDate: data.fromDate,
-          effectiveEndDate: data.toDate,
+          effectiveStartDate: getYearMonthDateFormat(convertDateToUTC(data.fromDate)),
+          effectiveEndDate: getYearMonthDateFormat(convertDateToUTC(data.toDate)),
           isDayOff,
-          startTime: data.startTime,
-          endTime: data.endTime,
+          startTime: convertTimeToUTC(data.startTime),
+          endTime: convertTimeToUTC(data.endTime),
           note: data.note
         }
       ]

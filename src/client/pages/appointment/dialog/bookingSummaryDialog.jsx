@@ -1,23 +1,23 @@
 import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
+import React, { useEffect, useState } from "react";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
+import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
+import { useDispatch, useSelector } from "react-redux";
 
 import AppointmentStyles from "../AppointmentStyleConstants";
-import NotesIcon from "@assets/images/svg/notesIcon.svg";
-import React, { useEffect, useState } from "react";
-import { locales } from "@translations";
-import { useSelector, useDispatch } from "react-redux";
-import { getServicesTotalAmount, getPriceFormat, getServicesTotalTax } from "@utils/appointment";
-import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
+import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
-import { createAppointment } from "@redux/slices/appointmentSlice";
 import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
+import { Close } from "@mui/icons-material";
+import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
+import { createAppointment } from "@redux/slices/appointmentSlice";
 import { getCachedUser } from "@config/msal-auth";
+import { getNumberOfAppointments } from "@utils/recurringAppointment";
+import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAppointment } from "../../../redux/slices/appointmentSlice";
-import { getYearMonthDateFormat } from "@utils/date";
-import { getNumberOfAppointments } from "@utils/recurringAppointment";
-import Backdrop from "@components/loader";
 
 const BookingSummaryDialog = ({
   open,
@@ -134,7 +134,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getYearMonthDateFormat(appointmentDate),
+    appointmentDate: getYearMonthDateFormat(convertDateToUTC(appointmentDate)),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -162,13 +162,13 @@ const BookingSummaryDialog = ({
                 trainerPref: service.trainerPref,
                 timeSlots: [
                   {
-                    start: service.timeSlots?.start,
-                    end: service.timeSlots?.end,
+                    start: convertTimeToUTC(service.timeSlots?.start),
+                    end: convertTimeToUTC(service.timeSlots?.end),
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
-                          start: getYearMonthDateFormat(recurringData.start),
-                          end: getYearMonthDateFormat(recurringData.end),
+                          start: getYearMonthDateFormat(convertDateToUTC(recurringData.start)),
+                          end: getYearMonthDateFormat(convertDateToUTC(recurringData.end)),
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
@@ -204,8 +204,7 @@ const BookingSummaryDialog = ({
       }
     },
     notes,
-    createdBy,
-    modifiedBy: createdBy
+    createdBy
   };
 
   const handleApiResponse = (resp, isUpdate) => {
@@ -242,7 +241,8 @@ const BookingSummaryDialog = ({
         ...appointmentPayload,
         appointmentId: appointmentDetails.appointmentId,
         appointmentSeriesId: appointmentDetails.appointmentSeriesId,
-        appointmentStateId: appointmentDetails.appointmentStateId
+        appointmentStateId: appointmentDetails.appointmentStateId,
+        modifiedBy: createdBy
       };
 
       dispatch(updateAppointment(updateAppointmentPayload))
