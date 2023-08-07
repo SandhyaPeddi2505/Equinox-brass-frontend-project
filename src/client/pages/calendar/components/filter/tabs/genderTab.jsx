@@ -53,6 +53,8 @@ const GenderTab = (props) => {
                     key={id}
                     control={
                       <Checkbox
+                        disableRipple
+                        disableElevation
                         sx={FilterStyles().checkBoxStyle}
                         checked={genderPref.includes(id)}
                         onChange={(event) => handleCheckboxChange(event, id)}
