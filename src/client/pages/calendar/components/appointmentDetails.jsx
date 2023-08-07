@@ -47,6 +47,7 @@ const AppointmentDetails = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const [isPaid, setIsPaid] = useState(false);
   const navigate = useNavigate();
 
   let userLocations = [];
@@ -76,6 +77,7 @@ const AppointmentDetails = () => {
           setAppointmentDetails(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
+          setIsPaid(resp.customer?.isPaid);
         }
         setLoading(false);
       })
@@ -257,6 +259,7 @@ const AppointmentDetails = () => {
             servicePaymentDetails={customerData?.servicePaymentDetails}
             productPaymentDetails={customerData?.productPaymentDetails}
             selectedEvent={selectedEvent}
+            setIsPaid={setIsPaid}
           />
         </Grid>
       </Grid>
@@ -266,7 +269,7 @@ const AppointmentDetails = () => {
           justifyContent: "end"
         }}
       >
-        {!isEmpty(customerData) ? (
+        {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
             {hasAccess(PERMISSIONS.CancelBooking) && (

@@ -24,6 +24,7 @@ import {
   getPractionerNames,
   getServicesNames
 } from "@utils/appointmentTabs";
+import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
   isOpen,
   onClose,
@@ -293,7 +294,13 @@ const NewAppointmentDialog = ({
     },
     {
       stepCount: 3,
-      caption: locales[language].SELECT_ADD_ONS.concat(" ", locales[language].OPTIONAL),
+      caption: (
+        <>
+          <span>{locales[language].SELECT_ADD_ONS}</span>
+          <span style={AppointmentStyles().optionalText}> {locales[language].OPTIONAL}</span>
+        </>
+      ),
+
       subCaption: getAddonNames(serviceAddOns) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons

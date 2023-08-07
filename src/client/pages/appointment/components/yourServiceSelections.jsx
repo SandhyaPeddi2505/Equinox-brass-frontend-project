@@ -39,7 +39,7 @@ function ServiceSelection({
     return newData;
   };
   return (
-    <Grid item lg={4} md={4}>
+    <Grid item lg={4} md={4} sx={{ paddingLeft: "3px" }}>
       <Typography sx={AppointmentStyles().yourSelection}>{locales[language].YOUR_SELECTION}</Typography>
       <Typography sx={AppointmentStyles().yourSelectionDesc}>{locales[language].SELECT_TO_CONTINUE}</Typography>
 
