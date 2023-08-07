@@ -31,7 +31,8 @@ function AvailabilityTimeSlots({
   setAllTabsPayload,
   selectedCriteria,
   setSelectedSlots,
-  selectedStates
+  selectedStates,
+  serviceAddOns
 }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -202,6 +203,12 @@ function AvailabilityTimeSlots({
                   item.employeeId,
                   selectedCriteria.serviceId
                 );
+                const selectedServiceAddOns = serviceAddOns?.length
+                  ? serviceAddOns.filter((e) => e.serviceId === selectedServiceId)
+                  : [];
+                const selectedServiceAddOnsDuration = selectedServiceAddOns?.length
+                  ? selectedServiceAddOns.reduce((sum, addOn) => sum + Number(addOn.duration), 0)
+                  : 0;
                 const serviceDuration = getServiceBasedOnId(allTabsPayload, selectedServiceId)?.duration;
                 //filtering selected employee slots to hide overlapped slots with other practitioners in different services
                 const employeeSlots = selectedSlots?.length
@@ -209,7 +216,7 @@ function AvailabilityTimeSlots({
                   : [];
                 const timeSpans = breakTimingsIntoSlots(
                   eachSlot,
-                  serviceDuration || 30,
+                  Number(serviceDuration + selectedServiceAddOnsDuration) || 30,
                   employeeSlots,
                   item.employeeId
                 );
@@ -254,7 +261,7 @@ function AvailabilityTimeSlots({
         )
       }));
     }
-  }, [selectedSlots, availabilities, selectedDate, selectedCriteria, allTabsPayload]);
+  }, [selectedSlots, availabilities, selectedDate, selectedCriteria, allTabsPayload, serviceAddOns]);
 
   function handleSlotSelection(timeSlot, clickValue) {
     setTimeslotClicked(!clickValue);

@@ -70,7 +70,6 @@ function ServicesTreeView({
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}
               checked={isServiceGroup}
               tabIndex={-1}
-              disableRipple
               onClick={(event) => {
                 handleServiceGroup(event, {
                   ...nodes,
