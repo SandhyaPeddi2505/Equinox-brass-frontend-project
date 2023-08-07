@@ -20,7 +20,7 @@ import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import { breakTimingsIntoSlots, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
+import { breakTimingsIntoSlots, isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
 
 function AvailabilityTimeSlots({
@@ -231,7 +231,10 @@ function AvailabilityTimeSlots({
                     };
                     /*pushing into the stack only if it is selectedslot for that service or
                      slot which is not overlapping with selected slot with same practitioner*/
-                    if (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) {
+                    if (
+                      (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) &&
+                      isTimeGreaterThanOrEqual(selectedDate, slot?.startTime)
+                    ) {
                       element.newSlotsList.push(slot);
                     }
                   });
