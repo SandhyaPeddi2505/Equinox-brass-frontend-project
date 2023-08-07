@@ -417,7 +417,7 @@ const userLocations2 = (props) => {
         .then((response) => {
           setIsLoading(false);
           getUserName().then((res) => {
-            response&&locationDropUpdate(res); 
+            response && locationDropUpdate(res); 
           });
           props.handleClose();
           dispatch(getUsers());
@@ -449,7 +449,7 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           getUserName().then((res) => {
-              response&&locationDropUpdate(res);
+              response && locationDropUpdate(res);
           });
           setIsLoading(false);
           props.handleClose();
