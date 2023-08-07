@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import React, { useState } from "react";
 import AppointmentStyles from "../AppointmentStyleConstants";
-
+import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
@@ -78,7 +78,8 @@ export default function AddOtherDialog(props) {
         trainerId: event?.resourceId || props?.trainerId,
         otherAppointentType: selectedMeetingType,
         otherAppointmentId: appointmentId,
-        locationId: props?.selectedLocation
+        locationId: props?.selectedLocation,
+        createdBy : getCachedUser().username
       };
       dispatch(addOtherAppointment(payload))
         .then(() => {
