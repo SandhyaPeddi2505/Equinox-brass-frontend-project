@@ -106,7 +106,7 @@ export function convertTimeToUTC(inputTime) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment.tz(inputTime, DATE_CONFIG.DATE_CONFIG.HOUR_MINUTE, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.DATE_CONFIG.HOUR_MINUTE);
+  return moment.tz(inputTime, DATE_CONFIG.HOUR_MINUTE, selectedSpaLocaion?.timezone).utc().format(DATE_CONFIG.HOUR_MINUTE);
 }
 
 // Converting to local time with and without given timezone
