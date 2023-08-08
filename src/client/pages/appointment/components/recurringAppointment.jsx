@@ -310,6 +310,7 @@ const RecurringAppointment = ({
           dispatch(settRecurringPayload({ state: "Success", data: payload }));
           dispatch(setMultiRecurringPayload({ state: "Success", data: payload }));
           dispatch(setEventRecurringState({ state: true, data: false }));
+          setDaysCheckBoxesData([...daysCheckBoxesData]);
           dispatch(
             showSnackBar({
               open: true,
