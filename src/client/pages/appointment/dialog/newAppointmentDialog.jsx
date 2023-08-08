@@ -121,7 +121,6 @@ const NewAppointmentDialog = ({
       setIsShowBookingSummary(true);
     }
   };
-  console.log({ allTabsPayload, serviceAddOns });
   const handleLocationChange = () => {
     setServiceSelection([]);
     setServicePackageSelection([]);
@@ -367,7 +366,7 @@ const NewAppointmentDialog = ({
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName", "email"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
