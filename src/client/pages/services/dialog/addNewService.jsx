@@ -239,6 +239,7 @@ const AddNewServiceDialog = ({
     renderComponent: (
       <Box sx={{ margin: "0 32px 0 56px", minHeight: "65vh" }}>
         <AddNewServiceForm
+          selectedGroupId={selectedGroupId}
           serviceGroup={serviceGroup}
           handleClose={handleClose}
           setLoading={setLoading}
