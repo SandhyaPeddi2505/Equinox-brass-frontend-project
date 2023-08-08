@@ -63,3 +63,13 @@ export function breakTimingsIntoSlots(timeSlot, duration, selectedSlots, employe
   }
   return dividedTimeSlots;
 }
+export function isTimeGreaterThanOrEqual(dateString, timeString) {
+  const currentTime = new Date();
+  const [hours, minutes] = timeString?.split(":").map(Number);
+
+  const givenTime = new Date(dateString);
+  givenTime.setHours(hours);
+  givenTime.setMinutes(minutes);
+
+  return givenTime >= currentTime;
+}
