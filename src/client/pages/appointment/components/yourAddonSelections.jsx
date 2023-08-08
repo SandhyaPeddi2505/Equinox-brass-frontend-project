@@ -4,6 +4,8 @@ import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import { first as _first, groupBy as _groupBy } from "lodash";
+import { getFullServiceName } from "@utils/appointment";
+
 function YourAddOnSelection({ selectedAddons, handleAddOnChange }) {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -24,10 +26,14 @@ function YourAddOnSelection({ selectedAddons, handleAddOnChange }) {
       {selectedAddons?.length && groupedAddOns && Object.keys(groupedAddOns)?.length
         ? Object.keys(groupedAddOns).map((item) => {
             const itemData = groupedAddOns[item];
+            const service = {
+              parentServiceName: _first(groupedAddOns[item])?.parentServiceName,
+              name: _first(groupedAddOns[item])?.serviceName
+            };
             return (
               <>
                 <Typography key={item} variant="body2" sx={AppointmentStyles().selectedServiceHeader}>
-                  {_first(groupedAddOns[item])?.serviceName}
+                  {getFullServiceName(service)}
                 </Typography>
                 {itemData?.length
                   ? itemData.map((addOn) => {

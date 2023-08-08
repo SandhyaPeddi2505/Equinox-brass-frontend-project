@@ -14,7 +14,7 @@ import {
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getGroupIconURL, getSpecificPractioners } from "@utils/appointment";
+import { getGroupIconURL, getSpecificPractioners, getFullServiceName } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
@@ -259,7 +259,7 @@ function PractitionerGroupTabs({
                     icon={
                       <Box sx={AppointmentStyles().subTabsButton}>
                         <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.name}
+                          {getFullServiceName(eachService)}
                         </Typography>
                       </Box>
                     }

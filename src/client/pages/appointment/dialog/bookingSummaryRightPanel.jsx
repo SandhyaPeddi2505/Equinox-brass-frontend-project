@@ -146,14 +146,14 @@ function BookingSummaryRightPanel({
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
                                     </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         {eachAddOn.tax ? `${eachAddOn.tax} %` : "0 %"}
                                       </Typography>
                                     </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
