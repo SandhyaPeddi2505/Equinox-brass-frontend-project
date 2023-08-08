@@ -186,14 +186,14 @@ const UpdateAppointmentDialog = ({
 
   const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
-      delete appointmentDetails.customer;
-
+      const copiedAppointmentDetails = JSON.parse(JSON.stringify(appointmentDetails));
+      delete copiedAppointmentDetails.customer;
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         appointmentDate: selectedDate,
-        appointmentDetails,
-        clientCardsList: appointmentDetails?.cardOnFile
+        copiedAppointmentDetails,
+        clientCardsList: copiedAppointmentDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
