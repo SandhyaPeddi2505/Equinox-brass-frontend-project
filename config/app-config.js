@@ -74,7 +74,8 @@ module.exports = {
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
     notAvailable: "not available",
-    emailExist: "Entered email is already exist."
+    emailExist: "Entered email is already exist.",
+    phoneNumberLength: "Phone number should have exactly 10 digits"
   },
   successMessage: {
     userCreated: "User Created Successfully!",

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Typography, Box, Button, IconButton } from "@mui/material";
@@ -35,7 +35,8 @@ const NewAppointment = ({
   isDisableFormValues,
   setSelectedStates,
   setPreferredLocationName,
-  setHookFormName
+  setHookFormName,
+  isUpdateAppointment
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -86,7 +87,7 @@ const NewAppointment = ({
           <Box sx={AppointmentStyles().titleCloseBoxAppointment}>
             <Box>
               <Typography sx={AppointmentStyles().preferenceDialogTitle}>
-                {locales[language].NEW_APPOINTMENT}
+                {isUpdateAppointment ? locales[language].RESCHEDULE_APPOINTMENT : locales[language].NEW_APPOINTMENT}
               </Typography>
               <Typography sx={AppointmentStyles().selectLocDesc}>{locales[language].SELECT_OR_ADD_CUSTOMER}</Typography>
             </Box>
