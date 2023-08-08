@@ -323,6 +323,7 @@ const UpdateAppointmentDialog = ({
           setHookFormName={setHookFormName}
           setSelectedStates={setSelectedStates}
           handleClose={handleCloseDialog}
+          isUpdateAppointment={true}
         />
       )
     },
