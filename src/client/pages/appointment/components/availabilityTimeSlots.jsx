@@ -73,11 +73,10 @@ function AvailabilityTimeSlots({
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(false);
-        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
+        setIsRecurring(true);
       }
     } else {
-      setIsRecurring(false);
+      setIsRecurring(true);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
   };
