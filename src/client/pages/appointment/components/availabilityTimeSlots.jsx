@@ -79,8 +79,8 @@ function AvailabilityTimeSlots({
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(true);
-      }
+        setIsRecurring(false);
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));}
     } else {
       setIsRecurring(true);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
