@@ -292,6 +292,7 @@ const QuickBookAppointment = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -457,6 +458,7 @@ const QuickBookAppointment = ({
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           appointmentDetails={clientDetails}
+          handleCloseDialog={handleCloseDialog}
         />
       ) : (
         <Dialog

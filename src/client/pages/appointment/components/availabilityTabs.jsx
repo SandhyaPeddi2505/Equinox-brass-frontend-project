@@ -1,7 +1,7 @@
 import React from "react";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { Box, Tabs, Tab, Typography } from "@mui/material";
-import { getGroupIconURL } from "@utils/appointment";
+import { getGroupIconURL, getFullServiceName } from "@utils/appointment";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
 import ServiceStyles from "@pages/services/ServicesStyleConstants";
@@ -71,7 +71,7 @@ function AvailabilityTabs({ getGroupData, serviceSelectionGroupedList, selectedC
                       icon={
                         <Box sx={AppointmentStyles().subTabsButton}>
                           <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                            {eachService.name}
+                            {getFullServiceName(eachService)}
                           </Typography>
                         </Box>
                       }
