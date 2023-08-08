@@ -85,7 +85,6 @@ const CalenderView = () => {
       : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const params = {
       date: getYearMonthDateFormat(convertDateToUTC(new Date(dates))),
-      locationId: selectedLocation?.locationId // need to remove after backend changes done
     };
     dispatch(getResourcesList(params))
       .unwrap()
