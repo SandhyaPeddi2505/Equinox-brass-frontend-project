@@ -78,6 +78,7 @@ function SelectAddons({
     }
     return hasAddOnsForSelectedServices;
   };
+
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -134,10 +135,17 @@ function SelectAddons({
                                     label={item.name}
                                     checked={
                                       serviceAddOns?.length &&
-                                      Boolean(serviceAddOns.find((e) => e.id === item.id)) &&
-                                      Boolean(serviceAddOns.find((e) => e.serviceId === service.serviceId))
+                                      serviceAddOns.findIndex(
+                                        (e) => e.id === item.id && e.serviceId === service.serviceId
+                                      ) !== -1
                                     }
-                                    onChange={() => handleAddOnChange({ ...item, serviceId: service.serviceId })}
+                                    onChange={() =>
+                                      handleAddOnChange({
+                                        ...item,
+                                        serviceName: service.serviceName,
+                                        serviceId: service.serviceId
+                                      })
+                                    }
                                   />
                                 </Grid>
                               );

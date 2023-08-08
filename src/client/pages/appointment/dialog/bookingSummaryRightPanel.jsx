@@ -108,7 +108,7 @@ function BookingSummaryRightPanel({
                           <Grid container spacing={1}>
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
-                                {item.name}
+                                {getFullServiceName(item)}
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                             </Grid>

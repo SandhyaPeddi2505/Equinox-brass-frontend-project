@@ -107,12 +107,7 @@ const UpdateAppointmentDialog = ({
     }
   }, [currentStep, isFormEditMode]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
       setIsFormEditMode(true);
       setIsShowAddAppointmentLine(true);
@@ -139,7 +134,7 @@ const UpdateAppointmentDialog = ({
         if (service) {
           const addons = service?.addOn?.length
             ? service?.addOn.map((item) => {
-                return { ...item, serviceId: service?.id };
+                return { ...item, serviceId: service?.id, serviceName: service?.name };
               })
             : [];
           setServiceAddOns(addons);
@@ -530,6 +525,7 @@ const UpdateAppointmentDialog = ({
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           isUpdateAppointment={true}
+          handleCloseDialog={handleCloseDialog}
         />
       ) : (
         <Dialog
