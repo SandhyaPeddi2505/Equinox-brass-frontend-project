@@ -115,11 +115,13 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
   };
+  console.log({ allTabsPayload, serviceAddOns });
   const handleLocationChange = () => {
     setServiceSelection([]);
     setServicePackageSelection([]);
@@ -142,8 +144,10 @@ const NewAppointmentDialog = ({
     reset();
   };
   const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    if (serviceAddOns?.length && index !== -1) {
+      serviceAddOns.splice(index, 1);
+      setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
@@ -308,6 +312,7 @@ const NewAppointmentDialog = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -354,6 +359,7 @@ const NewAppointmentDialog = ({
           setSelectedDate={setSelectedDate}
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
@@ -440,8 +446,8 @@ const NewAppointmentDialog = ({
       {isShowBookingSummary ? (
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
+          handleCloseDialog={handleCloseDialog}
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
           bookingSummaryData={bookingSummaryData}
@@ -454,12 +460,7 @@ const NewAppointmentDialog = ({
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
         />
       ) : (
-        <Dialog
-          maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
-          fullWidth
-          open={isOpen}
-        >
+        <Dialog maxWidth={dialogStyle().dialogBoxMaxWidth} fullWidth open={isOpen}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}

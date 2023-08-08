@@ -172,7 +172,11 @@ const AddNewServiceDialog = ({
       isServiceGroup: subServiceGroupCheckbox
     };
 
-    if (!subServiceGroupCheckbox && parseFloat(payLoad.duration) < 15) {
+    if (
+      !subServiceGroupCheckbox &&
+      parseFloat(payLoad.duration) < 15 &&
+      payLoad?.eventServiceType === SERVICE_TYPES.REGULAR
+    ) {
       dispatch(
         showSnackBar({
           open: true,
@@ -187,7 +191,6 @@ const AddNewServiceDialog = ({
     setIsLoading(true);
     dispatch(createServiceDetails(payLoad))
       .unwrap()
-
       .then((resp) => {
         setNewlyAddedServiceId(resp?.data?.id || 0);
         setNewRecordDetails(resp?.data);

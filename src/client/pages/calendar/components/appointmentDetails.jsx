@@ -30,6 +30,7 @@ import { isEmpty } from "lodash";
 import { styleData } from "@pages/practitioner/practitionerStyles";
 import leftBackArrow from "@assets/images/svg/left-back-arrow.svg";
 import { renderMemberStatus } from "@utils/calender";
+import { hasAccess } from "@utils/client";
 
 const AppointmentDetails = () => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -47,6 +48,7 @@ const AppointmentDetails = () => {
   const [isOpenSuccessPopup, setIsOpenSuccessPopup] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [appointmentDetails, setAppointmentDetails] = useState(null);
+  const [updateAppointmentData, setUpdateAppointmentData] = useState(null);
   const [isPaid, setIsPaid] = useState(false);
   const navigate = useNavigate();
 
@@ -55,14 +57,6 @@ const AppointmentDetails = () => {
   if (!isEmpty(localStorage.getItem("userLocationRoles"))) {
     userLocations = decryptBase64ToJSONArray(localStorage.getItem("userLocationRoles")) || [];
   }
-  const hasAccess = (accessId) => {
-    if (userLocations.length === 0) {
-      return false;
-    }
-    return userLocations.some((item) =>
-      item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
-    );
-  };
 
   const fetchEventDetails = () => {
     setLoading(true);
@@ -74,7 +68,7 @@ const AppointmentDetails = () => {
       .unwrap()
       .then((resp) => {
         if (resp) {
-          setAppointmentDetails(resp);
+          setUpdateAppointmentData(resp);
           setCusomerData(resp.customer);
           setIsCheckIn(resp.customer?.isCheckedIn);
           setIsPaid(resp.customer?.isPaid);
@@ -157,6 +151,9 @@ const AppointmentDetails = () => {
     emitter.setHeaderButtonAttr({});
   }, []);
 
+  const handleParentClose = () => {
+    setAppointmentDetails(null);
+  };
   return !isLoading ? (
     <>
       {isOpenSuccessPopup && (
@@ -177,6 +174,7 @@ const AppointmentDetails = () => {
           isOpenSuccessPopup={isOpenSuccessPopup}
           setIsOpenSuccessPopup={setIsOpenSuccessPopup}
           successData={successData}
+          handleParentClose={handleParentClose}
         />
       )}
       <Box sx={CalendarStyles().backButtonContainer}>
@@ -272,7 +270,7 @@ const AppointmentDetails = () => {
         {!isEmpty(customerData) && !isPaid ? (
           <>
             {" "}
-            {hasAccess(PERMISSIONS.CancelBooking) && (
+            {hasAccess(PERMISSIONS.CancelBooking, userLocations) && (
               <Button
                 type="submit"
                 onClick={() => setAppointmentCancel(true)}
@@ -281,8 +279,14 @@ const AppointmentDetails = () => {
                 {locales[language].CANCEL_APPOINTMENT}
               </Button>
             )}
-            {hasAccess(PERMISSIONS.RescheduleBooking) && (
-              <Button onClick={() => setIsOpenAppointmentDialog(true)} sx={DialogStyles().proceedButtons}>
+            {hasAccess(PERMISSIONS.RescheduleBooking, userLocations) && (
+              <Button
+                onClick={() => {
+                  setIsOpenAppointmentDialog(true);
+                  setAppointmentDetails(updateAppointmentData);
+                }}
+                sx={DialogStyles().proceedButtons}
+              >
                 {locales[language].RESCHEDULE}
               </Button>
             )}

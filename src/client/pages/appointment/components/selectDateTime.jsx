@@ -29,7 +29,8 @@ const SelectDateTime = ({
   selectedDate,
   setSelectedDate,
   servicesWithPractitioners,
-  setServicesWithPractitioners
+  setServicesWithPractitioners,
+  serviceAddOns
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -222,6 +223,7 @@ const SelectDateTime = ({
                 setSelectedSlots={setSelectedSlots}
                 setAllTabsPayload={setAllTabsPayload}
                 allTabsPayload={allTabsPayload}
+                serviceAddOns={serviceAddOns}
               />
             </div>
           </Grid>

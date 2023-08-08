@@ -158,10 +158,10 @@ export default function PaymentDetails({
   };
 
   const calculateGrandTotal = () => {
-    return (
+    return getPriceFormat(
       subTotal +
-      (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
-      parseFloat(gratuityAmount)
+        (parseFloat(servicePaymentDetails?.tax) ? parseFloat(servicePaymentDetails?.tax) : 0) +
+        parseFloat(gratuityAmount)
     );
   };
 

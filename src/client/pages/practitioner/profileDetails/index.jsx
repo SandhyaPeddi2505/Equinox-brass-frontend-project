@@ -86,6 +86,7 @@ const PractitionerEdit = () => {
 
   const [tab, setTab] = React.useState(0);
   const [selectedLocation, setSelectedLocation] = useState(null);
+  const [selectedLocationTZ, setSelectedLocationTZ] = useState(null);
   const [employeeDetails, setEmployeeDetails] = useState(false);
   const dispatch = useDispatch();
   const [technicianDetails, setTechnicianDetails] = useState({});
@@ -139,6 +140,7 @@ const PractitionerEdit = () => {
           setCustomCreateView={setCustomCreateView}
           locationId={selectedLocation}
           employeeId={employeeId}
+          timezone={selectedLocationTZ}
         />
       );
     } else if (customUpdateView.viewState) {
@@ -148,6 +150,7 @@ const PractitionerEdit = () => {
           customUpdateView={customUpdateView}
           locationId={selectedLocation}
           employeeId={employeeId}
+          timezone={selectedLocationTZ}
         />
       );
     } else {
@@ -189,6 +192,7 @@ const PractitionerEdit = () => {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
+    setSelectedLocationTZ(e.target.timezone);
     setIsLoading(true);
     dispatch(getServicesByLocationId(e.target.id))
       .unwrap()
@@ -316,6 +320,7 @@ const PractitionerEdit = () => {
                       disableRipple
                       disableFocusRipple
                       id={loc.id}
+                      timezone={loc.timezone}
                       sx={{
                         paddingLeft: "11px",
                         "&:hover": {
@@ -380,7 +385,12 @@ const PractitionerEdit = () => {
                     />
                   </TabPanel>
                   <TabPanel value={tab} index={1}>
-                    <StandardAvaliablity sx={{ padding: "0" }} locationId={selectedLocation} employeeId={employeeId} />
+                    <StandardAvaliablity
+                      sx={{ padding: "0" }}
+                      timezone={selectedLocationTZ}
+                      locationId={selectedLocation}
+                      employeeId={employeeId}
+                    />
                   </TabPanel>
                   <TabPanel value={tab} index={2}>
                     {renderOperationalView()}

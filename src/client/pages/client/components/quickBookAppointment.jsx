@@ -105,7 +105,8 @@ const QuickBookAppointment = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        clientCardsList: clientDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
@@ -291,6 +292,7 @@ const QuickBookAppointment = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -456,6 +458,7 @@ const QuickBookAppointment = ({
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           appointmentDetails={clientDetails}
+          handleCloseDialog={handleCloseDialog}
         />
       ) : (
         <Dialog
