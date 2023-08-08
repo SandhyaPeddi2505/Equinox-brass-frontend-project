@@ -14,7 +14,15 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertTime, formatDateDDMMMYYYY, getDateTime, getDurationBetweenTime } from "@utils/date";
+import {
+  convertTime,
+  formatDateDDMMMYYYY,
+  getDateTime,
+  getDurationBetweenTime,
+  convertDateToUTC,
+  convertTimeToUTC,
+  getYearMonthDateFormat
+} from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
@@ -25,14 +33,15 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import TextFieldInput from "@components/textField";
 import { errorMessage } from "@config/app-config";
 import { locales } from "@translations";
-import moment from "moment";
 import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
 import { updateAvaiablity } from "@redux/slices/customAvaiablity.slice";
+import moment from "moment";
+require("moment-timezone");
 
-const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId, employeeId }) => {
+const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locationId, employeeId, timezone }) => {
   const { data } = customUpdateView;
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -103,11 +112,15 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           workinghoursId: customUpdateView.data.id,
           employeeId,
           locationId,
-          effectiveStartDate: moment(data.fromDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
-          effectiveEndDate: moment(data.toDate).format("YYYY-MM-DDTHH:mm:ss.sss[Z]"),
+          effectiveStartDate: getYearMonthDateFormat(
+            convertDateToUTC(moment(data.fromDate).format("YYYY-MM-DD"), timezone)
+          ),
+          effectiveEndDate: getYearMonthDateFormat(
+            convertDateToUTC(moment(data.toDate).format("YYYY-MM-DD"), timezone)
+          ),
           isDayOff: data.isDayOff,
-          startTime: timeSlots.start,
-          endTime: timeSlots.end,
+          startTime: convertTimeToUTC(timeSlots.start, timezone),
+          endTime: convertTimeToUTC(timeSlots.end, timezone),
           note: data.note
         }
       ]

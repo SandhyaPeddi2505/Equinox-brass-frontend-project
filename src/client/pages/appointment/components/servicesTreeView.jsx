@@ -64,7 +64,6 @@ function ServicesTreeView({
             }}
           >
             <Checkbox
-              disableRipple
               disableElevation
               disabled={nodes.isServiceGroup ? true : isDisableFormValues}
               sx={nodes.isServiceGroup ? AppointmentStyles().disabledCheckBoxStyle : AppointmentStyles().checkBoxStyle}

@@ -74,7 +74,8 @@ module.exports = {
     validLastName: "Please enter valid name.",
     selectGender: "Please select the gender.",
     notAvailable: "not available",
-    emailExist: "Entered email is already exist."
+    emailExist: "Entered email is already exist.",
+    phoneNumberLength: "Phone number should have exactly 10 digits"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -170,7 +171,9 @@ module.exports = {
     DATE_AND_MONTH_FORMAT: "DD MMM",
     DATE_MONTH_YEAR_FORMAT: "D MMMM YYYY",
     TIME_FORMAT: "h:mm A",
-    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD"
+    YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
+    HOUR_MINUTE: "HH:mm",
+    HOUR_MINUTE_SECOND: "HH:mm:ss"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
