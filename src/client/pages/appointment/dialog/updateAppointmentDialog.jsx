@@ -26,7 +26,8 @@ import {
   getCustomerName,
   getLocationName,
   getPractionerNames,
-  getServicesNames
+  getServicesNames,
+  hasPractitionerData
 } from "@utils/appointmentTabs";
 import { getServiceGroups } from "@redux/slices/serviceGroup";
 
@@ -41,7 +42,6 @@ const UpdateAppointmentDialog = ({
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
-  const serviceGroupsData = useSelector((state) => state.serviceGroupDetails?.data?.data);
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const [currentStep, setCurrentStep] = useState(4);
@@ -464,16 +464,6 @@ const UpdateAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const hasPractitionerData =
-    serviceSelectionGrouped?.length &&
-    serviceSelectionGrouped.some((group) => {
-      if (group.services?.length) {
-        return group.services?.some((service) => {
-          return service.practitioner;
-        });
-      }
-    });
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -483,7 +473,9 @@ const UpdateAppointmentDialog = ({
       case 2:
         return serviceSelectionGrouped?.length > 0;
       case 4:
-        return Boolean(anyPractitioner.length > 0 || hasPractitionerData);
+        return Boolean(
+          anyPractitioner.length + hasPractitionerData(serviceSelectionGrouped)?.length === serviceSelection?.length
+        );
       case 5:
         return (
           !recurringCheckState?.data &&
