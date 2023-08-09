@@ -45,16 +45,17 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
           })
         );
       });
-
   }, []);
-
+  const [data, setData] = useState();
   useEffect(() => {
     if (formEditMode) {
       const locationObj = _find(allLocations, { id: clientPrefData?.locationID });
       setFormSelected({
         location: locationObj ? locationObj.name : "",
-        practitioners: clientPrefData.practitioners
+        practitioners: clientPrefData.practitioners,
+        locationID: clientPrefData?.locationID
       });
+      setData(clientPrefData?.locationID);
     }
   }, [allLocations, formEditMode]);
 
@@ -146,7 +147,7 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
           formSelected={formSelected}
           setLoading={setLoading}
           formEditMode={formEditMode}
-          preferredLocationID={clientPrefData?.locationID}
+          preferredLocationID={data}
         />
       )
     },

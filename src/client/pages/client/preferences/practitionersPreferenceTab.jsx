@@ -13,7 +13,6 @@ import { tabsClasses } from "@mui/material/Tabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 
-
 const SelectPractitionerPreference = ({
   setFormSelected,
   handleClose,
@@ -92,10 +91,9 @@ const SelectPractitionerPreference = ({
 
   useEffect(() => {
     return () => {
-      setCurrentGroupData(null)
-    }
-  }, [])
-  
+      setCurrentGroupData(null);
+    };
+  }, []);
 
   const handleSetCurrentGroupData = (groupID) => {
     const cgd = _find(groupwisePractitioners, { id: groupID });
@@ -162,6 +160,7 @@ const SelectPractitionerPreference = ({
 
   const getCurrentSelectedPract = () => {
     const dataIndex = _findIndex(selectedPractitioner, { groupID: currentGroupID });
+    const a = dataIndex > -1 ? selectedPractitioner[dataIndex].practitionerID : null;
     return dataIndex > -1 ? selectedPractitioner[dataIndex].practitionerID : null;
   };
 
