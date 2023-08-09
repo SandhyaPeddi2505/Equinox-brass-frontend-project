@@ -290,14 +290,7 @@ const BookingSummaryDialog = ({
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
-    <Dialog
-      disableEscapeKeyDown
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="xl"
-      PaperProps={AppointmentStyles().dialogBoxPaperProps}
-    >
+    <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
         <Box>
           <Grid container>
