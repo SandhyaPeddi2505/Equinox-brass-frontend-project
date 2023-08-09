@@ -19,16 +19,16 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import PropTypes from "prop-types";
 import moment from "moment";
 import { DATE_CONFIG, TIME_FORMAT } from "@config/app-config";
-
+import { getCurrencyByCountryCode } from "@utils/common";
 function Row(props) {
   const { row } = props;
   const [open, setOpen] = React.useState(false);
 
   return (
     <React.Fragment>
-      <TableRow key={row.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+      <TableRow key={row?.servicePackageName} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row" sx={ClientStyles().tableBody}>
-          {row.servicePackageName}
+          {row?.servicePackageName}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.startDate ? <>{moment(row.startDate).format(DATE_CONFIG.DATE_FORMAT)}</> : "--"}
@@ -40,7 +40,8 @@ function Row(props) {
           {row.location}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
-          ${row.totalAmount}
+          {getCurrencyByCountryCode(row?.countryCode)}
+          {row.totalAmount}
         </TableCell>
         <TableCell align="left" sx={ClientStyles().tableBody}>
           {row.quantity}
