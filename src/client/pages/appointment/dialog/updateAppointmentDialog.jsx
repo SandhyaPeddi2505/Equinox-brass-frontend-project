@@ -130,7 +130,7 @@ const UpdateAppointmentDialog = ({
         });
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
-        const service = appointmentDetails.customer?.serviceDetail;
+        const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
         delete service.practitioner;
         if (service) {
           if (service?.serviceGroupId) {
@@ -438,6 +438,7 @@ const UpdateAppointmentDialog = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           handleClose={handleCloseDialog}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
