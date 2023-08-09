@@ -74,7 +74,7 @@ function ServiceGroupTabs({
         </Tabs>
       </Box>
       {selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && (
-        <Box sx={{ height: "208px", overflowY: "scroll" }}>
+        <Box>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}

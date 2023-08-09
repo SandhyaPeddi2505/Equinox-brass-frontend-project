@@ -505,5 +505,18 @@ module.exports = {
     EMPLOYEE_NAME: "employeeName",
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
+  },
+  TIME_UNITS: {
+    MIN: "min",
+    M: "m",
+    SEC: "sec"
+  },
+  CALCULATION_UNITS: {
+    PERCENT: "%"
+  },
+  COUNTRY_CODES: {
+    UK: "GBP",
+    IN: "INR",
+    US: "USD"
   }
 };

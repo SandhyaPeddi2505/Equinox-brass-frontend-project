@@ -253,6 +253,7 @@
   "MEMBER": "MEMBER",
   "NON_MEMBER": "NON MEMBER",
   "EXPIRED": "EXPIRED",
+  "EXPIRATION_DATE":"Expiration Date",
   "NO_CHANGE_IN_TIME": "No Change In Start and End Time",
   "EDIT_AVAILABILITY": "Edit Availability",
   "ALL_LOCATIONS": "All Locations",

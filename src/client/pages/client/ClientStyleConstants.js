@@ -792,6 +792,11 @@ const ClientStyles = () => {
     width: "0.9em",
     height: "0.9em"
   };
+
+  const noPractitionerText = {
+    padding: "10px"
+  };
+
   return {
     clientPaper,
     listItemParentBox,
@@ -917,7 +922,8 @@ const ClientStyles = () => {
     cardType,
     cardOnRadio,
     paymentCardBox,
-    dottedGreyCircle
+    dottedGreyCircle,
+    noPractitionerText
   };
 };
 
