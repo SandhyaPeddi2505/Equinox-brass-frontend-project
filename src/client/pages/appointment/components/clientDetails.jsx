@@ -67,8 +67,8 @@ const ClientDetails = ({ detailsData }) => {
           </Typography>
         </Grid>
         <Grid item lg={2} md={2}>
-          <Typography sx={AppointmentStyles().userHeaderContent}>Last practitioner</Typography>
-          <Typography sx={AppointmentStyles().userHeaderSubContent}>Leena, Mary</Typography>
+          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].LAST_PRACTITIONER} </Typography>
+          <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
         </Grid>
         <Grid item lg={4} md={4}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
