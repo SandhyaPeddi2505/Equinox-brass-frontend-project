@@ -505,5 +505,7 @@ module.exports = {
     EMPLOYEE_NAME: "employeeName",
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
-  }
+  },
+  GRATUITY_PERCENTAGES: [15, 18, 20],
+  DEFAULT_GRATUITY_PERCENTAGE: 20
 };

@@ -79,11 +79,10 @@ export const getTotalServiceDuration = (selectedService, serviceAddOns) => {
     : [];
   const selectedServiceAddOnsDuration = selectedServiceAddOns?.length
     ? selectedServiceAddOns.reduce(
-        (sum, addOn) => sum + Number(addOn.duration || 0) + Number(addOn.cleanupTime || 0),
+        (sum, addOn) => sum + Number(addOn.duration || 0),
+
         0
       )
     : 0;
-  return (
-    Number(selectedService?.duration || 0) + Number(selectedService?.cleanupTime || 0) + selectedServiceAddOnsDuration
-  );
+  return Number(selectedService?.duration || 0) + selectedServiceAddOnsDuration;
 };

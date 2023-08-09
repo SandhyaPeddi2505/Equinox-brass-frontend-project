@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
-import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
@@ -38,14 +38,13 @@ const BookingSummaryDialog = ({
   const { language } = globalReducer;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
-  const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
   const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
-  const [gratuityPercent, setGratuityPercent] = useState(15);
+  const [gratuityPercent, setGratuityPercent] = useState(DEFAULT_GRATUITY_PERCENTAGE);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
@@ -331,7 +330,6 @@ const BookingSummaryDialog = ({
                     tax={tax}
                     isOpenGratuity={isOpenGratuity}
                     setIsOpenGratuity={setIsOpenGratuity}
-                    gratuityPercentages={gratuityPercentages}
                     services={services}
                     setCustomGratuityValue={setCustomGratuityValue}
                     customGratuityValue={customGratuityValue}

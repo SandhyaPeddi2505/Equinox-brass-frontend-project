@@ -22,6 +22,7 @@ import { isEmpty } from "lodash";
 import { locales } from "@translations";
 import { Controller } from "react-hook-form";
 import Backdrop from "@components/loader";
+import { decryptBase64ToJSONArray } from "@utils/common.js";
 
 const SelectLocation = ({
   selectedCustomer,
@@ -39,10 +40,36 @@ const SelectLocation = ({
   const { language } = globalReducer;
   const dispatch = useDispatch();
   const [locationData, setLocationData] = useState(null);
-  const [allLocation, setAllLocation] = useState(null);
+  const [allMasterLocations, setAllMasterLocations] = useState(null);
   const [showUserLocation, setShowUserLocation] = useState(true);
   const clientID = !isEmpty(selectedCustomer) ? selectedCustomer?.clientId : null;
   const [isLoading, setIsLoading] = useState(false);
+
+  let selectedSPALocation = {};
+  if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
+    selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
+  }
+  console.log({ allMasterLocations, preferredLocationName, selectedStates });
+  const isSkipRun = useRef(true);
+  useEffect(() => {
+    if (isSkipRun.current) {
+      isSkipRun.current = false;
+      return;
+    }
+    if (
+      !isDisableFormValues &&
+      !isEmpty(allMasterLocations) &&
+      !isEmpty(selectedSPALocation) &&
+      isEmpty(preferredLocationName)
+    ) {
+      const userLocation = {
+        id: selectedSPALocation?.locationId,
+        name: selectedSPALocation?.locationName
+      };
+      setSelectedStates({ location: { ...selectedSPALocation, ...userLocation } });
+      setPreferredLocationName(userLocation);
+    }
+  }, [isDisableFormValues, preferredLocationName, selectedSPALocation, allMasterLocations]);
 
   const isSkipFirstRun = useRef(true);
   useEffect(() => {
@@ -83,9 +110,10 @@ const SelectLocation = ({
       }
     }
   }, [locationData, selectedStates]);
+
   useEffect(() => {
     dispatch(masterAllLocations()).then((resp) => {
-      setAllLocation(resp?.payload?.data);
+      setAllMasterLocations(resp?.payload?.data);
     });
   }, []);
 
@@ -121,7 +149,7 @@ const SelectLocation = ({
               clearIcon={""}
               noOptionsText={locales[language].NO_LOCATION}
               disabled={isDisableFormValues || isLoading}
-              options={allLocation || []}
+              options={allMasterLocations || []}
               getOptionLabel={(option) => option?.name}
               ListboxProps={AppointmentStyles().dropdownItem}
               sx={{ width: 540, marginRight: "12px" }}

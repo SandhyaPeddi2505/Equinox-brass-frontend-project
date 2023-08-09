@@ -145,7 +145,8 @@ const UpdateAppointmentDialog = ({
                     ...service,
                     parentServiceName,
                     basePrice: service?.rate,
-                    eventGroupId: service?.serviceGroupId
+                    eventGroupId: service?.serviceGroupId,
+                    duration: service?.totalDuration
                   };
                   const addons = service?.addons?.length
                     ? service?.addons.map((item) => {
