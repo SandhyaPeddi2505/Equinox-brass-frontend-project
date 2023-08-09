@@ -73,8 +73,6 @@ export function convertDateToUTC(localDateTime, timeZone) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
   // return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
-  console.log(timeZone, "from source");
-  console.log(selectedSpaLocaion?.timezone, "from local");
   return moment
     .tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, timeZone || selectedSpaLocaion?.timezone)
     .utc()
