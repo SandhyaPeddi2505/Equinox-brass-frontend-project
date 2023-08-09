@@ -97,6 +97,7 @@ const PractitionerEdit = () => {
   const { employeeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [searchInputValue, setSearchInputValue] = useState("");
 
   const getTechniciansData = (loading) => {
     if (!loading) setIsLoading(true);
@@ -208,14 +209,27 @@ const PractitionerEdit = () => {
     setEmployeeDetails(!employeeDetails);
   };
   const searchValue = (event) => {
+    const searchVal = event.target.value;
+    setSearchInputValue(event.target.value);
+    if (searchVal === "") {
+      setFilteredList(technicianDetails?.locations);
+      return;
+    }
+    const filterBySearch = technicianDetails?.locations?.filter((item) => {
+      if (item?.name.toLowerCase().includes(searchVal.toLowerCase())) {
+        return item;
+      }
+    });
+    setFilteredList(filterBySearch);
     searchLocation(event, technicianDetails, setSearchedValue, setFilteredList);
   };
+
   const locationsList = () => {
     if (filteredList?.length > 0) {
       return filteredList;
-    } else if (searchedValue !== "" && filteredList?.length < 1) {
+    } else if (searchInputValue !== "" && filteredList?.length < 1) {
       return [];
-    } else return technicianDetails?.locations || [];
+    } else return technicianDetails?.locations;
   };
   const locations = locationsList() || [];
   const locationData = getDataBasedOnLocations(technicianDetails, selectedLocation);
