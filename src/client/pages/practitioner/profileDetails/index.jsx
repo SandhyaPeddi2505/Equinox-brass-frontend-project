@@ -105,6 +105,7 @@ const PractitionerEdit = () => {
       .then((response) => {
         setTechnicianDetails(response.data);
         setSelectedLocation(response?.data?.locations[0]?.id);
+        setSelectedLocationTZ(response?.data?.locations[0]?.timezone);
         dispatch(getServicesByLocationId(response?.data?.locations[0]?.id))
           .unwrap()
           .then((resp) => {
@@ -181,18 +182,19 @@ const PractitionerEdit = () => {
             setCustomUpdateView={setCustomUpdateView}
             locationId={selectedLocation}
             employeeId={employeeId}
+            timezone={selectedLocationTZ}
           />
         </>
       );
     }
   }
 
-  const getLocation = (e) => {
+  const getLocation = (e, timeZone) => {
     if (employeeDetails === true) {
       setEmployeeDetails(!employeeDetails);
     }
     setSelectedLocation(e.target.id);
-    setSelectedLocationTZ(e.target.timezone);
+    setSelectedLocationTZ(timeZone);
     setIsLoading(true);
     dispatch(getServicesByLocationId(e.target.id))
       .unwrap()
@@ -315,12 +317,11 @@ const PractitionerEdit = () => {
                     }
                   >
                     <ListItemButton
-                      onClick={getLocation}
+                      onClick={(e) => getLocation(e, loc.timezone)}
                       disablePadding
                       disableRipple
                       disableFocusRipple
                       id={loc.id}
-                      timezone={loc.timezone}
                       sx={{
                         paddingLeft: "11px",
                         "&:hover": {

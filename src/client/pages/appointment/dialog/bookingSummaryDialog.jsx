@@ -140,7 +140,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getYearMonthDateFormat(convertDateToUTC(appointmentDate)),
+    appointmentDate: convertDateToUTC(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -173,8 +173,8 @@ const BookingSummaryDialog = ({
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
-                          start: getYearMonthDateFormat(convertDateToUTC(recurringData.start)),
-                          end: getYearMonthDateFormat(convertDateToUTC(recurringData.end)),
+                          start: convertDateToUTC(recurringData.start),
+                          end: convertDateToUTC(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
