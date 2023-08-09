@@ -121,7 +121,6 @@ const NewAppointmentDialog = ({
       setIsShowBookingSummary(true);
     }
   };
-  console.log({ allTabsPayload, serviceAddOns });
   const handleLocationChange = () => {
     setServiceSelection([]);
     setServicePackageSelection([]);
@@ -144,8 +143,10 @@ const NewAppointmentDialog = ({
     reset();
   };
   const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    if (serviceAddOns?.length && index !== -1) {
+      serviceAddOns.splice(index, 1);
+      setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
@@ -310,6 +311,7 @@ const NewAppointmentDialog = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -364,7 +366,7 @@ const NewAppointmentDialog = ({
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName", "email"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
@@ -444,6 +446,7 @@ const NewAppointmentDialog = ({
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
           fullWidth
+          handleCloseDialog={handleCloseDialog}
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
           bookingSummaryData={bookingSummaryData}

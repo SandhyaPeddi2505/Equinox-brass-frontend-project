@@ -464,7 +464,7 @@
   "OTHER": "Other",
   "SEARCH_CUSTOMERS": "Search Customers",
   "SEARCH_CUSTOMERS_CAPTION": "Please select customer by name, member Id, email",
-  "SEARCH_MEMBER_ID_NAME":"Search member ID, Name",
+  "SEARCH_MEMBER_ID_NAME": "Search member ID, Name",
   "DATE_CAPTION": "Please select date to filter scheduler",
   "GENDER_CAPTION": "Please select gender to filter scheduler",
   "PROVIDER": "Provider",
@@ -476,7 +476,7 @@
   "APPLY": "Apply",
   "ADD_FILTERS": "Add Filters",
   "CLEAR_FILTER": "Clear Filters",
-   "CLEAR_ALL": "Clear All",
+  "CLEAR_ALL": "Clear All",
   "SLOTS": "The time slot is available",
   "UPDATE_APPOINTMENT": "Update Appointment",
   "SELECT_NEW_PRACTITIONER": "Select New Practitioner",
@@ -494,8 +494,9 @@
   "CREATION_DATE": "Creation Date",
   "APPOINTMENT_DATE_AND_TIME": "Appointment Date & Time",
   "WELCOME_BACK": "Welcome Back",
-  "PRACTITIONERS_AND_SERVICES":"Practitioners and Services",
-  "PRACTITIONER_AND_SERVICE":"Practitioner and Service",
-  "ADDNOTES":"Add Notes",
-  "COMMENTS":"Comments"
+  "PRACTITIONERS_AND_SERVICES": "Practitioners and Services",
+  "PRACTITIONER_AND_SERVICE": "Practitioner and Service",
+  "ADDNOTES": "Add Notes",
+  "COMMENTS": "Comments",
+  "RESCHEDULE_APPOINTMENT": "Reschedule Appointment"
 }

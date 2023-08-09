@@ -30,7 +30,8 @@ const BookingSummaryDialog = ({
   handleAppointmentSuccess,
   handleAddOnChange,
   services,
-  isUpdateAppointment
+  isUpdateAppointment,
+  handleCloseDialog
 }) => {
   const dispatch = useDispatch();
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -51,6 +52,11 @@ const BookingSummaryDialog = ({
   const [customGratuityValue, setCustomGratuityValue] = useState(0);
   const [servicesWithRecurring, setServicesWithRecurring] = useState([]);
   const multiRecurringPayload = useSelector((state) => state[REDUX_KEYS.APPOINTMENT].multiRecurringPayload);
+  const [cardSelected, setCardSelected] = useState(null);
+  const handleCardChange = (event) => {
+    if (event?.target?.value) setCardSelected(event.target.value);
+    else setCardSelected(null);
+  };
 
   const recurringDetails = multiRecurringPayload?.data;
   //calculating gratuity
@@ -297,7 +303,7 @@ const BookingSummaryDialog = ({
                 <Typography sx={AppointmentStyles().bookingSummaryTitle}>
                   {locales[language].BOOKING_SUMMARY}
                 </Typography>
-                <Button onClick={onClose} sx={AppointmentStyles().summaryClose}>
+                <Button onClick={() => handleCloseDialog()} sx={AppointmentStyles().summaryClose}>
                   <Close />
                 </Button>
               </Box>
@@ -331,7 +337,12 @@ const BookingSummaryDialog = ({
                   />
                 </Grid>
                 <Grid item lg={5} md={5}>
-                  <PaymentDetails grandTotal={calculateGrandTotal()} clientCardsList={clientCardsList} />
+                  <PaymentDetails
+                    grandTotal={calculateGrandTotal()}
+                    clientCardsList={clientCardsList}
+                    handleCardChange={handleCardChange}
+                    cardSelected={cardSelected}
+                  />
                 </Grid>
                 <Grid item lg={12} md={12}>
                   <Paper elevation={0} sx={AppointmentStyles().notesSummaryPaper}>

@@ -72,10 +72,7 @@ export function convertDateToUTC(localDateTime, timeZone = null) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  return moment
-    .tz(localDateTime, DATE_CONFIG.YEAR_DATE_FORMAT, timeZone || selectedSpaLocaion?.timezone)
-    .utc()
-    .format(DATE_CONFIG.YEAR_DATE_FORMAT);
+  return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 }
 
 // Converting to local date time with and without given timezone

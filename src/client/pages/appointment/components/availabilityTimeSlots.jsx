@@ -20,8 +20,14 @@ import { setEventRecurringState, popMultiRecurringPayload } from "@redux/slices/
 import { useDispatch, useSelector } from "react-redux";
 import { APPOINTMENT_CONSTANSTS, REDUX_KEYS } from "@config/app-config";
 import { get, isEmpty } from "lodash";
-import { breakTimingsIntoSlots, isTimeGreaterThanOrEqual, sortTimeSlots } from "@utils/breakTimingsIntoSlots";
+import {
+  breakTimingsIntoSlots,
+  getTotalServiceDuration,
+  isTimeGreaterThanOrEqual,
+  sortTimeSlots
+} from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
+import { convertTimeToUTC } from "@utils/date";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -66,18 +72,17 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
-          get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
-        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
-          get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
+        (get(filteredMultiRecurringPayload[0].timeSlot, "start", null)) &&
+        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
+        (get(filteredMultiRecurringPayload[0].timeSlot, "end", null))
       ) {
         setIsRecurring(true);
       } else {
         setIsRecurring(false);
-        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
-      }
+        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));}
     } else {
-      setIsRecurring(false);
+      setIsRecurring(true);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
     }
   };
@@ -203,23 +208,14 @@ function AvailabilityTimeSlots({
                   item.employeeId,
                   selectedCriteria.serviceId
                 );
-                const selectedServiceAddOns = serviceAddOns?.length
-                  ? serviceAddOns.filter((e) => e.serviceId === selectedServiceId)
-                  : [];
-                const selectedServiceAddOnsDuration = selectedServiceAddOns?.length
-                  ? selectedServiceAddOns.reduce((sum, addOn) => sum + Number(addOn.duration), 0)
-                  : 0;
-                const serviceDuration = getServiceBasedOnId(allTabsPayload, selectedServiceId)?.duration;
+                const selectedService = getServiceBasedOnId(allTabsPayload, selectedServiceId);
+                const totalDuration = getTotalServiceDuration(selectedService, serviceAddOns);
+
                 //filtering selected employee slots to hide overlapped slots with other practitioners in different services
                 const employeeSlots = selectedSlots?.length
                   ? selectedSlots.filter((e) => e.serviceId !== selectedCriteria.serviceId)
                   : [];
-                const timeSpans = breakTimingsIntoSlots(
-                  eachSlot,
-                  Number(serviceDuration + selectedServiceAddOnsDuration) || 30,
-                  employeeSlots,
-                  item.employeeId
-                );
+                const timeSpans = breakTimingsIntoSlots(eachSlot, totalDuration, employeeSlots, item.employeeId);
                 if (timeSpans?.length) {
                   timeSpans.forEach((eachItem) => {
                     const slot = {
