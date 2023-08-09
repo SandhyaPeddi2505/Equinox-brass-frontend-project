@@ -498,5 +498,6 @@
   "PRACTITIONER_AND_SERVICE": "Practitioner and Service",
   "ADDNOTES": "Add Notes",
   "COMMENTS": "Comments",
-  "RESCHEDULE_APPOINTMENT": "Reschedule Appointment"
+  "RESCHEDULE_APPOINTMENT": "Reschedule Appointment",
+  "LAST_PRACTITIONER": "Last practitioner"
 }

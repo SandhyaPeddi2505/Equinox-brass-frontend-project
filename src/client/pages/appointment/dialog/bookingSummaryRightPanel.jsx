@@ -13,7 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-config";
+import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -38,7 +38,6 @@ function BookingSummaryRightPanel({
   serviceSelection,
   isOpenGratuity,
   setIsOpenGratuity,
-  gratuityPercentages,
   services,
   setCustomGratuityValue,
   customGratuityValue,
@@ -309,7 +308,7 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityAmount && GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   ${gratuityAmount}
@@ -327,7 +326,7 @@ function BookingSummaryRightPanel({
             </Box>
             <Collapse in={isOpenGratuity} timeout="auto" unmountOnExit>
               <Box sx={{ display: "flex", gap: "12px" }}>
-                {gratuityPercentages.map((item) => {
+                {GRATUITY_PERCENTAGES.map((item) => {
                   return (
                     <Box
                       sx={
