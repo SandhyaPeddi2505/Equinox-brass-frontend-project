@@ -49,7 +49,7 @@ const SelectLocation = ({
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSPALocation = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-  console.log({ allMasterLocations, preferredLocationName, selectedStates });
+
   const isSkipRun = useRef(true);
   useEffect(() => {
     if (isSkipRun.current) {

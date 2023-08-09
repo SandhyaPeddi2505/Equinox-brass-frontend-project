@@ -172,10 +172,10 @@ export default function ServicePackages({
         <TableHead>
           <TableRow>
             <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].SERVICE_PACKAGE_NAME}
+              {locales[language].SERVICE_PACKAGE}
             </TableCell>
             <TableCell align="left" sx={ServiceStyles().tableHead}>
-              {locales[language].VALID_TILL}
+              {locales[language].EXPIRATION_DATE}
             </TableCell>
             {!isServicesTab && (
               <>

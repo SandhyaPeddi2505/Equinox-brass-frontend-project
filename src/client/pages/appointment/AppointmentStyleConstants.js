@@ -129,7 +129,6 @@ const AppointmentStyles = () => {
     "&.Mui-checked": {
       color: "#8C71DF"
     },
-
     "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "400" }
   };
   const otherAppointmentDialogPaper = {
@@ -647,7 +646,7 @@ const AppointmentStyles = () => {
       color: "#fff",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
@@ -670,7 +669,7 @@ const AppointmentStyles = () => {
       color: "#FFF",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }

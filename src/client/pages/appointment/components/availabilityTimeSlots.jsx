@@ -27,7 +27,6 @@ import {
   sortTimeSlots
 } from "@utils/breakTimingsIntoSlots";
 import { customFilterForPractitioners } from "@utils/filterPractitioners";
-import { convertTimeToUTC } from "@utils/date";
 
 function AvailabilityTimeSlots({
   availabilities,
@@ -72,15 +71,15 @@ function AvailabilityTimeSlots({
   const matchSlot = () => {
     if (get(filteredMultiRecurringPayload[0], "employeeId", null) === selectedSlotEmpID) {
       if (
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start) ===
-        (get(filteredMultiRecurringPayload[0].timeSlot, "start", null)) &&
-        convertTimeToUTC(selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end) ===
-        (get(filteredMultiRecurringPayload[0].timeSlot, "end", null))
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.start ===
+          get(filteredMultiRecurringPayload[0].timeSlot, "start", null) &&
+        selectedSlots.find((e) => e.serviceId === selectedCriteria.serviceId)?.timeData?.end ===
+          get(filteredMultiRecurringPayload[0].timeSlot, "end", null)
       ) {
         setIsRecurring(true);
       } else {
-        setIsRecurring(false);
-        dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));}
+        setIsRecurring(true);
+      }
     } else {
       setIsRecurring(true);
       dispatch(popMultiRecurringPayload(selectedCriteria?.serviceId));
@@ -112,9 +111,13 @@ function AvailabilityTimeSlots({
               sx={{
                 paddingLeft: "13px",
                 marginTop: "14px",
-                "&.MuiFormControlLabel-label": {
-                  fontSize: "14px",
-                  fontWeight: "500"
+                marginLeft: "0",
+                backgroundColor: "#F5F6FA",
+                width: "41%",
+                ".MuiFormControlLabel-label": {
+                  color: "#232429",
+                  fontSize: "13px",
+                  fontWeight: "600"
                 }
               }}
               control={
@@ -211,7 +214,7 @@ function AvailabilityTimeSlots({
                 const selectedService = getServiceBasedOnId(allTabsPayload, selectedServiceId);
                 const totalDuration = getTotalServiceDuration(selectedService, serviceAddOns);
 
-                //filtering selected employee slots to hide overlapped slots with other practitioners in different services
+                // filtering selected employee slots to hide overlapped slots with other practitioners in different services
                 const employeeSlots = selectedSlots?.length
                   ? selectedSlots.filter((e) => e.serviceId !== selectedCriteria.serviceId)
                   : [];
@@ -225,8 +228,8 @@ function AvailabilityTimeSlots({
                       employeeId: item.employeeId,
                       serviceId: selectedServiceId
                     };
-                    /*pushing into the stack only if it is selectedslot for that service or
-                     slot which is not overlapping with selected slot with same practitioner*/
+                    /* pushing into the stack only if it is selectedslot for that service or
+                     slot which is not overlapping with selected slot with same practitioner */
                     if (
                       (isSlotSelected(slot, selectedSlots) || isUniquePractitionerTimeSlot(slot, selectedSlots)) &&
                       isTimeGreaterThanOrEqual(selectedDate, slot?.startTime)

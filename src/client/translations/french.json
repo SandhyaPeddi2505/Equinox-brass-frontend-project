@@ -418,6 +418,7 @@
   "SET_RECURRING": "Définissez cet événement sur Récurrent",
   "DAY_REQUIRED": "jour est requis",
   "REPEAT": "Répéter",
+  "EXPIRATION_DATE":"Date d'expiration",
   "REPEAT_EVERY": "Répéter chaque",
   "SEARCH_MEMBER_ID_NAME": "Rechercher l'identifiant du membre, le nom",
   "CHECK_AVAILABILITY": "Voir les disponibilités",
