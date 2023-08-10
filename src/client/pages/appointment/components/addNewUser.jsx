@@ -44,6 +44,12 @@ const AddNewUser = ({
     }
   }, [firstName, lastName, email, phone]);
 
+  const validatePhone = async (phone) => {
+    if (phone && phone?.length !== 10) {
+      return errorMessage.phoneNumberLength;
+    }
+    return true;
+  };
   const validateEmailExists = async (email) => {
     if (!REGEX.EMAILVALID.test(email)) {
       return errorMessage.validEmail;
@@ -142,15 +148,30 @@ const AddNewUser = ({
             />
           </Grid>
           <Grid item lg={6} md={6}>
-            <TextFieldInput
+            <Controller
+              name="phone"
               control={control}
-              isRequired
-              id="phone"
-              label={locales[language].PHONE_NUMBER}
-              variant="outlined"
-              fullWidth
-              sx={{ mb: 2 }}
-              pattern={{ value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber }}
+              rules={{
+                required: errorMessage.Required,
+                pattern: { value: REGEX.PHONE_NUMBER, message: errorMessage.validPhoneNumber },
+                validate: validatePhone
+              }}
+              render={({ field, fieldState: { error } }) => (
+                <TextField
+                  id="phone"
+                  name="phone"
+                  label={locales[language].PHONE_NUMBER}
+                  variant="outlined"
+                  fullWidth
+                  {...field}
+                  sx={{ mb: 2 }}
+                  error={error}
+                  helperText={error ? error.message : null}
+                  onChange={(e) => {
+                    field.onChange(e);
+                  }}
+                />
+              )}
             />
           </Grid>
         </Grid>

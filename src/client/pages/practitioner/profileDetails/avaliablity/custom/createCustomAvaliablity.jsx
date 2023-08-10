@@ -14,9 +14,15 @@ import {
 } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import React, { useEffect, useState } from "react";
-import { convertTime, formatDateDDMMMYYYY, getDurationBetweenTime } from "@utils/date";
+import {
+  convertTime,
+  formatDateDDMMMYYYY,
+  getDurationBetweenTime,
+  convertDateToUTC,
+  convertTimeToUTC
+} from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
-
+import moment from "moment";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import CommonStyleConstants from "../../../../../components/CommonStyleConstants";
 import DateCalendarNotes from "./dateCalendarNotes";
@@ -30,8 +36,8 @@ import { showSnackBar } from "@redux/slices/global";
 import { styleData } from "../../../practitionerStyles";
 import successDialogIcon from "@assets/images/svg/suceess-dialog.svg";
 import { timeSlots } from "@utils/countDownTimer";
-
-const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }) => {
+require("moment-timezone");
+const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, timezone }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const dispatch = useDispatch();
@@ -88,11 +94,11 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId }
           workinghoursId: 0,
           employeeId,
           locationId,
-          effectiveStartDate: data.fromDate,
-          effectiveEndDate: data.toDate,
+          effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
+          effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff,
-          startTime: data.startTime,
-          endTime: data.endTime,
+          startTime: convertTimeToUTC(data.startTime, timezone),
+          endTime: convertTimeToUTC(data.endTime, timezone),
           note: data.note
         }
       ]

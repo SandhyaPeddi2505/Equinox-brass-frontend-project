@@ -7,7 +7,7 @@ import { locales } from "@translations";
 import { timeSlots } from "@utils/countDownTimer";
 import { showSnackBar } from "@redux/slices/global";
 import { updateAvailability } from "@redux/slices/standardAvailability.slice.js";
-import { getDurationBetweenTime } from "@utils/date";
+import { getDurationBetweenTime, convertTimeToUTC } from "@utils/date";
 import moment from "moment";
 
 // Import components
@@ -23,7 +23,8 @@ const UpdateAvailabilityDialog = ({
   slotStartTime,
   slotEndTime,
   slotDate,
-  workingHoursId
+  workingHoursId,
+  timezone
 }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
@@ -68,19 +69,19 @@ const UpdateAvailabilityDialog = ({
     const payload = {
       empWorkingHours: [
         {
-          workingHoursId: workingHoursId,
-          employeeId: employeeId,
-          locationId: locationId,
+          workingHoursId,
+          employeeId,
+          locationId,
           avalabilities: [
             {
               dayOfWeek: moment(slotDate).format(DATE_CONFIG.DATE_DAY_FORMAT),
               currentSlot: {
-                startTime: slotStartTime,
-                endTime: slotEndTime
+                startTime: convertTimeToUTC(slotStartTime, timezone),
+                endTime: convertTimeToUTC(slotEndTime, timezone)
               },
               updatedSlot: {
-                startTime: startTime,
-                endTime: endTime
+                startTime: convertTimeToUTC(startTime, timezone),
+                endTime: convertTimeToUTC(endTime, timezone)
               }
             }
           ]

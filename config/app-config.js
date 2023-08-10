@@ -75,7 +75,8 @@ module.exports = {
     selectGender: "Please select the gender.",
     notAvailable: "not available",
     emailExist: "Entered email is already exist.",
-    selectReason: "Please Select the reason."
+    selectReason: "Please Select the reason.",
+    phoneNumberLength: "Phone number should have exactly 10 digits"
   },
   successMessage: {
     userCreated: "User Created Successfully!",
@@ -174,7 +175,9 @@ module.exports = {
     YEAR_DATE_FORMAT_SLASH: "YYYY/MM/DD",
     DAY_DATE_FORMAT: "ddd, DD MMMM YYYY",
     TIME_FORMAT_AM_PM: "hh:mm A",
-    TIME_24_HRS: "HH:mm"
+    TIME_24_HRS: "HH:mm",
+    HOUR_MINUTE: "HH:mm",
+    HOUR_MINUTE_SECOND: "HH:mm:ss"
   },
   REDUX_KEYS: {
     REDUX_AUTH: "eqx-aux",
@@ -516,5 +519,20 @@ module.exports = {
     { id: 1, name: "Meal Break" },
     { id: 2, name: "Team Meetings" },
     { id: 3, name: "Personal Engagements" }
-  ]
+  ],
+  GRATUITY_PERCENTAGES: [15, 18, 20],
+  DEFAULT_GRATUITY_PERCENTAGE: 20,
+  TIME_UNITS: {
+    MIN: "min",
+    M: "m",
+    SEC: "sec"
+  },
+  CALCULATION_UNITS: {
+    PERCENT: "%"
+  },
+  COUNTRY_CODES: {
+    UK: "GBP",
+    IN: "INR",
+    US: "USD"
+  }
 };

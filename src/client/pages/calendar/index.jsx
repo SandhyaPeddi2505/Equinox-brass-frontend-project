@@ -29,6 +29,7 @@ import sortIconBlue from "@assets/images/svg/sort-icon-blue.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import { useLocation } from "react-router-dom";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
+import { convertDateToUTC, getYearMonthDateFormat, getTimeZoneAbbreviation } from "@utils/date";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 import AppointmentPopover from "./components/popover/appointmentPopover";
@@ -76,10 +77,9 @@ const CalenderView = ({
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
+    const dates = date ? date : defaultDate;
     const params = {
-      date: date
-        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
+      date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -348,6 +348,9 @@ const CalenderView = ({
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
+            </Typography>
           </Box>
           {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
@@ -430,10 +433,18 @@ const CalenderView = ({
     fetchFilteredEvents(req);
   };
 
-  const fetchFilteredEvents = (requset) => {
+  const fetchFilteredEvents = (request) => {
+    const reqParam = {
+      customerId: request.customerId,
+      date: convertDateToUTC(request.date),
+      gender: request.gender,
+      locationId: request.locationId,
+      practitionerIds: request.practitionerIds,
+      service: request.service
+    };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(requset))
+    dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
         if (resp?.length) {
@@ -601,6 +612,8 @@ const CalenderView = ({
                       key={id}
                       control={
                         <Checkbox
+                          disableRipple
+                          disableElevation
                           sx={CalendarStyles().checkboxStyle}
                           checked={id === selectedSortId}
                           onChange={(event) => handleCheckboxChange(event, id)}

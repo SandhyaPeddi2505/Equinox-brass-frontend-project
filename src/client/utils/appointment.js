@@ -289,7 +289,7 @@ export function getSpecificPractioners(practitionerData, idList) {
 }
 
 export const getSumOfDuration = (addOns) => {
-  return `${addOns?.reduce((sum, x) => sum + parseInt(x?.duration), 0)}`;
+  return `${addOns?.reduce((sum, x) => sum + Number(x?.duration || 0) + Number(x?.cleanupTime || 0), 0)}`;
 };
 
 export const getCapitalizedText = (text) => {

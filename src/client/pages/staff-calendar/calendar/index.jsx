@@ -88,11 +88,9 @@ const CalenderView = ({
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
+    const dates = date ? date : defaultDate;
     const params = {
-      date: date
-        ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-        : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-      locationId: selectedLocation?.locationId
+      date: convertDateToUTC(dates)
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -132,10 +130,8 @@ const CalenderView = ({
       : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
     setIsLoading(true);
     const data = {};
-    data.endDate = date;
-    data.startDate = weekStart
-      ? moment(weekStart).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-      : moment(weekStartDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    data.endDate = convertDateToUTC(date);
+    data.startDate = weekStart ? convertDateToUTC(weekStart) : convertDateToUTC(weekStartDate);
     data.employeeId = navigations?.data?.employeeId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];
@@ -336,6 +332,9 @@ const CalenderView = ({
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>
+              {event?.timezone ? getTimeZoneAbbreviation(event?.timezone) : ""}
+            </Typography>
           </Box>
           {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
@@ -525,10 +524,19 @@ const CalenderView = ({
     fetchFilteredEvents(req);
   };
 
-  const fetchFilteredEvents = (requset) => {
+  const fetchFilteredEvents = (request) => {
+    // utc
+    const reqParam = {
+      customerId: request.customerId,
+      date: getYearMonthDateFormat(convertDateToUTC(request.date)),
+      gender: request.gender,
+      locationId: request.locationId,
+      practitionerIds: request.practitionerIds,
+      service: request.service
+    };
     setIsLoading(true);
     const tempEvents = [];
-    dispatch(calendarFilter(requset))
+    dispatch(calendarFilter(reqParam))
       .unwrap()
       .then((resp) => {
         setFilteredResources(resp);

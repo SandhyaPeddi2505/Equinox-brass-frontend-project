@@ -104,6 +104,7 @@ const AppointmentStyles = () => {
   };
   const checkBoxStyle = {
     color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
     "&.Mui-checked": {
       color: "#8C71DF"
     },
@@ -121,6 +122,14 @@ const AppointmentStyles = () => {
   const otherAppointmentDialog = {
     width: "600px",
     margin: "auto"
+  };
+  const recurringCheckBox = {
+    color: "#E4E4E4",
+    "&:hover": { backgroundColor: "transparent" },
+    "&.Mui-checked": {
+      color: "#8C71DF"
+    },
+    "&.MuiTreeItem-label": { color: "#232429", fontSize: "12px", fontWeight: "400" }
   };
   const otherAppointmentDialogPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText
@@ -288,7 +297,11 @@ const AppointmentStyles = () => {
     fontSize: "16px",
     color: (theme) => theme.palette.header.groupText
   };
-  const summaryClose = { paddingLeft: "80px", "&:hover": { backgroundColor: "transparent" } };
+  const summaryClose = {
+    left: "37px",
+    color: (theme) => theme.palette.secondary.main,
+    "&:hover": { backgroundColor: "transparent" }
+  };
   const descriptionPaper = {
     backgroundColor: (theme) => theme.palette.primary.contrastText,
     height: "100%",
@@ -369,6 +382,11 @@ const AppointmentStyles = () => {
   const recurringEventDetails = {
     fontWeight: "600",
     fontSize: "14px",
+    color: (theme) => theme.palette.header.groupText
+  };
+  const subTotalTaxText = {
+    fontWeight: "400",
+    fontSize: "12px",
     color: (theme) => theme.palette.header.groupText
   };
   const recurringCollapseText = {
@@ -498,13 +516,16 @@ const AppointmentStyles = () => {
     color: "rgba(35, 36, 41, 1)",
     paddingRight: "8px",
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    display: "flex",
+    paddingTop: "5px"
   };
   const linkStyle = {
     textDecoration: "none",
     fontWeight: "600",
     fontSize: "12px",
-    color: "#8C71DF"
+    color: "#8C71DF",
+    marginTop: "-10px"
   };
   const profileTypography = { fontWeight: "700", fontSize: "14px", marginTop: "9px" };
   const userDialogContainerWidth = {
@@ -629,7 +650,7 @@ const AppointmentStyles = () => {
       color: "#fff",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
@@ -652,7 +673,7 @@ const AppointmentStyles = () => {
       color: "#FFF",
       width: "20px",
       height: "20px",
-      marginBottom: "13px",
+      marginTop: "13px",
       borderRadius: "50%",
       backgroundColor: "#8C71DF",
       "&.Mui-disabled": { opacity: 0 }
@@ -771,7 +792,7 @@ const AppointmentStyles = () => {
     fontWeight: "500",
     fontSize: "14px",
     color: (theme) => theme.palette.dark.main,
-    marginLeft: "4px"
+    marginLeft: "20px"
   };
   const recurringTimeText = {
     fontWeight: "400",
@@ -784,8 +805,10 @@ const AppointmentStyles = () => {
     fontWeight: "400",
     fontSize: "12px",
     color: (theme) => theme.palette.info.greyText,
-    marginTop: "15px"
+    marginTop: "15px",
+    marginLeft: "21px"
   };
+  const optionalText = { fontWeight: "500", fontSize: "14px", color: "#84858F" };
   const addonTitle = {
     color: (theme) => theme.palette.secondary.main,
     fontWeight: "600",
@@ -799,6 +822,62 @@ const AppointmentStyles = () => {
   };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
   const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
+  const memberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.success.vividCyan,
+    border: 1,
+    borderColor: (theme) => theme.palette.success.vividCyan,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+
+  const nonMemberChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.warning.orangeDelight,
+    border: 1,
+    borderColor: (theme) => theme.palette.warning.orangeDelight,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const expiredChip = {
+    backgroundColor: (theme) => theme.palette.error.contrastText,
+    color: (theme) => theme.palette.error.lightRed,
+    border: 1,
+    borderColor: (theme) => theme.palette.error.lightRed,
+    height: "20px",
+    pt: 0.3,
+    pb: 0.3,
+    Pl: 1.2,
+    pr: 0,
+    fontWeight: "500",
+    fontSize: "12px"
+  };
+  const cardOptionDropdownStyle = {
+    fontSize: "14px"
+  };
+  const cardMenuLabelStyle = {
+    fontSize: "13px",
+    fontWeight: "500"
+  };
+  const paymentCardBox = {
+    display: "flex",
+    justifyContent: "space-between",
+    border: 1,
+    borderColor: "#EBEBED",
+    borderRadius: "4px",
+    mt: 2,
+    pr: 1
+  };
   return {
     dialogBoxMaxWidth,
     dialogBoxPaperProps,
@@ -842,6 +921,9 @@ const AppointmentStyles = () => {
     microdermabrasionBox,
     microdermabrasionRate,
     addOnOxygen,
+    recurringCheckBox,
+    subTotalTaxText,
+    optionalText,
     rateCloseButton,
     addMoreLink,
     descriptionLabel,
@@ -863,6 +945,9 @@ const AppointmentStyles = () => {
     addNewGiftCard,
     notesSummaryPaper,
     notesTitle,
+    memberChip,
+    nonMemberChip,
+    expiredChip,
     notesDescription,
     summaryBackButton,
     summarySelectButton,
@@ -947,7 +1032,10 @@ const AppointmentStyles = () => {
     otherAppointmentTabSection,
     otherAppointmentTabButtonActive,
     otherAppointmentTabButton,
-    otherAppointmentSubmitButton
+    otherAppointmentSubmitButton,
+    cardOptionDropdownStyle,
+    cardMenuLabelStyle,
+    paymentCardBox
   };
 };
 export default AppointmentStyles;

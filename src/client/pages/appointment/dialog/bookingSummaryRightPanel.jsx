@@ -13,7 +13,7 @@ import {
   Button
 } from "@mui/material";
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, REGEX } from "@config/app-config";
+import { CUSTOM_GRATUITY, DATE_CONFIG, GRATUITY, GRATUITY_PERCENTAGES, REGEX } from "@config/app-config";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import React from "react";
 import ServicePackagesIcon from "@assets/images/svg/servicePackagesIcon.svg";
@@ -38,7 +38,6 @@ function BookingSummaryRightPanel({
   serviceSelection,
   isOpenGratuity,
   setIsOpenGratuity,
-  gratuityPercentages,
   services,
   setCustomGratuityValue,
   customGratuityValue,
@@ -108,7 +107,7 @@ function BookingSummaryRightPanel({
                           <Grid container spacing={1}>
                             <Grid item lg={8} md={8} sx={{ paddingLeft: "0px" }}>
                               <Typography sx={AppointmentStyles().descriptionTitle}>
-                                {item.name}
+                                {getFullServiceName(item)}
                                 {item.isPackage && <img src={ServicePackagesIcon} />}
                               </Typography>
                             </Grid>
@@ -146,14 +145,14 @@ function BookingSummaryRightPanel({
                                         {locales[language].ADD_ON} {eachAddOn.name}
                                       </Typography>
                                     </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
                                         {eachAddOn.tax ? `${eachAddOn.tax} %` : "0 %"}
                                       </Typography>
                                     </Grid>
-                                    <Grid item lg={2} md={2} sx={{ textAlign: isDisableFormValues ? "" : "right" }}>
+                                    <Grid item lg={2} md={2} sx={{ textAlign: isUpdateAppointment ? "" : "right" }}>
                                       <Typography
                                         sx={(AppointmentStyles().microdermabrasionRate, { fontSize: "12px" })}
                                       >
@@ -284,13 +283,15 @@ function BookingSummaryRightPanel({
           }}
         >
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].SUB_TOTAL}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>{locales[language].SUB_TOTAL}</Typography>
 
-            <Typography>${getPriceFormat(servicesTotalAmount) || 0}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>
+              ${getPriceFormat(servicesTotalAmount) || 0}
+            </Typography>
           </Box>
           <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-            <Typography sx={AppointmentStyles().recurringEventDetails}> {locales[language].TAX}</Typography>
-            <Typography>${tax}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}> {locales[language].TAX}</Typography>
+            <Typography sx={AppointmentStyles().subTotalTaxText}>${tax}</Typography>
           </Box>
           <Box
             sx={{
@@ -307,7 +308,7 @@ function BookingSummaryRightPanel({
               <Typography sx={AppointmentStyles().recurringEventDetails}>{locales[language].GRATUITY}</Typography>
               <Box sx={{ display: "flex", gap: "12px" }}>
                 <Typography>
-                  {gratuityAmount && gratuityPercentages.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
+                  {gratuityAmount && GRATUITY_PERCENTAGES.includes(gratuityPercent) && gratuityType !== GRATUITY.CUSTOM
                     ? `(${gratuityPercent}%)`
                     : ""}{" "}
                   ${gratuityAmount}
@@ -325,7 +326,7 @@ function BookingSummaryRightPanel({
             </Box>
             <Collapse in={isOpenGratuity} timeout="auto" unmountOnExit>
               <Box sx={{ display: "flex", gap: "12px" }}>
-                {gratuityPercentages.map((item) => {
+                {GRATUITY_PERCENTAGES.map((item) => {
                   return (
                     <Box
                       sx={
@@ -350,7 +351,7 @@ function BookingSummaryRightPanel({
                   placeholder={locales[language].CUSTOM}
                   onChange={handleCustomGratuityChange}
                   InputProps={{
-                    sx: { padding: "0px", height: "33px" },
+                    sx: { padding: "0px", height: "33px", maxWidth: "180px" },
                     min: "0",
                     step: "0.01",
                     endAdornment: (

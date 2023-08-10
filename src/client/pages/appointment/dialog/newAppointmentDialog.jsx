@@ -24,6 +24,7 @@ import {
   getPractionerNames,
   getServicesNames
 } from "@utils/appointmentTabs";
+import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
   isOpen,
   onClose,
@@ -114,7 +115,8 @@ const NewAppointmentDialog = ({
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectUserApproach === USER_APPROACH.NEW ? data : selectedCustomer,
-        appointmentDate: selectedDate
+        appointmentDate: selectedDate,
+        clientCardsList: selectUserApproach === USER_APPROACH.NEW ? [] : detailsData?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
@@ -141,8 +143,10 @@ const NewAppointmentDialog = ({
     reset();
   };
   const handleAddOnChange = (addon) => {
-    if (serviceAddOns?.length && serviceAddOns.find((e) => e.id === addon.id)) {
-      setServiceAddOns((prev) => prev.filter((node) => ![addon.id].includes(node.id)));
+    const index = serviceAddOns.findIndex((item) => item.id === addon.id && item.serviceId === addon.serviceId);
+    if (serviceAddOns?.length && index !== -1) {
+      serviceAddOns.splice(index, 1);
+      setServiceAddOns([...serviceAddOns]);
     } else {
       setServiceAddOns((prev) => [...prev].concat(addon));
     }
@@ -293,7 +297,13 @@ const NewAppointmentDialog = ({
     },
     {
       stepCount: 3,
-      caption: locales[language].SELECT_ADD_ONS.concat(" ", locales[language].OPTIONAL),
+      caption: (
+        <>
+          <span>{locales[language].SELECT_ADD_ONS}</span>
+          <span style={AppointmentStyles().optionalText}> {locales[language].OPTIONAL}</span>
+        </>
+      ),
+
       subCaption: getAddonNames(serviceAddOns) || locales[language].STEPPER_REQUIRED_TEXT,
       renderComponent: (
         <SelectAddons
@@ -301,6 +311,7 @@ const NewAppointmentDialog = ({
           handleClose={handleCloseDialog}
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -347,6 +358,7 @@ const NewAppointmentDialog = ({
           setSelectedDate={setSelectedDate}
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
@@ -354,7 +366,7 @@ const NewAppointmentDialog = ({
   const maxStepsCount = stepDefinations && stepDefinations?.length - 1;
 
   async function validateFields(proceed) {
-    const fieldsToBeValidated = ["firstName", "lastName", "email"];
+    const fieldsToBeValidated = ["firstName", "lastName", "email", "phone"];
     const result = await trigger(fieldsToBeValidated);
     if (result) {
       if (currentStep < maxStepsCount) {
@@ -433,8 +445,8 @@ const NewAppointmentDialog = ({
       {isShowBookingSummary ? (
         <BookingSummaryDialog
           maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
           fullWidth
+          handleCloseDialog={handleCloseDialog}
           open={isShowBookingSummary}
           onClose={() => setIsShowBookingSummary(false)}
           bookingSummaryData={bookingSummaryData}
@@ -447,12 +459,7 @@ const NewAppointmentDialog = ({
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
         />
       ) : (
-        <Dialog
-          maxWidth={dialogStyle().dialogBoxMaxWidth}
-          PaperProps={dialogStyle().dialogBoxPaperPropsAppointment}
-          fullWidth
-          open={isOpen}
-        >
+        <Dialog maxWidth={dialogStyle().dialogBoxMaxWidth} fullWidth open={isOpen}>
           <form onSubmit={handleSubmit(onSubmit)} ref={formRef}>
             <Stepper
               stepDefinations={stepDefinations}

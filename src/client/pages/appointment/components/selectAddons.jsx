@@ -18,13 +18,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAddonsByServices } from "@redux/slices/appointmentSlice";
 import { showSnackBar } from "@redux/slices/global";
 import Backdrop from "@components/loader";
+import { getFullServiceName } from "../../../utils/appointment";
 function SelectAddons({
   selectedServicesList,
   serviceAddOns,
   handleAddOnChange,
   isFormEditMode,
   handleClose,
-  isDisableFormValues
+  isDisableFormValues,
+  serviceSelection
 }) {
   const [searchParam, setSearchParam] = useState("");
   const [addonsByServices, setAddonsByServices] = useState([]);
@@ -78,6 +80,7 @@ function SelectAddons({
     }
     return hasAddOnsForSelectedServices;
   };
+
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
@@ -113,11 +116,12 @@ function SelectAddons({
               <Grid item lg={7} md={7}>
                 <Grid container>
                   {addonsByServices.map((service) => {
+                    const serviceDetails = serviceSelection.find((e) => e.id === service.serviceId);
                     if (service.addons?.length) {
                       return (
                         <Grid item lg={6} md={6} key={service.serviceId}>
                           <Typography sx={AppointmentStyles().dialogTitle} key={service.serviceId}>
-                            {service.serviceName}{" "}
+                            {getFullServiceName(serviceDetails)}{" "}
                           </Typography>
 
                           {service.addons.map((item) => {
@@ -128,14 +132,24 @@ function SelectAddons({
                                     key={item.id}
                                     disabled={isFormEditMode}
                                     sx={AppointmentStyles().anyPractitioner}
-                                    control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                                    control={
+                                      <Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />
+                                    }
                                     label={item.name}
                                     checked={
                                       serviceAddOns?.length &&
-                                      Boolean(serviceAddOns.find((e) => e.id === item.id)) &&
-                                      Boolean(serviceAddOns.find((e) => e.serviceId === service.serviceId))
+                                      serviceAddOns.findIndex(
+                                        (e) => e.id === item.id && e.serviceId === service.serviceId
+                                      ) !== -1
                                     }
-                                    onChange={() => handleAddOnChange({ ...item, serviceId: service.serviceId })}
+                                    onChange={() =>
+                                      handleAddOnChange({
+                                        ...item,
+                                        serviceName: service.serviceName,
+                                        parentServiceName: serviceDetails?.parentServiceName,
+                                        serviceId: service.serviceId
+                                      })
+                                    }
                                   />
                                 </Grid>
                               );
@@ -151,7 +165,7 @@ function SelectAddons({
                 <>
                   <Divider orientation="vertical" flexItem></Divider>
 
-                  <Grid item lg={4} md={4}>
+                  <Grid item lg={4} md={4} sx={{ paddingLeft: "2px" }}>
                     <YourAddOnSelection selectedAddons={serviceAddOns} handleAddOnChange={handleAddOnChange} />
                   </Grid>
                 </>

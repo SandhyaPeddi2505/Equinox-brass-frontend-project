@@ -13,6 +13,7 @@ import moment from "moment";
 import { DATE_CONFIG } from "@config/app-config";
 import { first as _first, takeRight as _takeRight } from "lodash";
 import { renderMemberStatus } from "@utils/calender";
+import { renderCardIcon } from "@utils/client";
 
 const ClientDetails = ({ detailsData }) => {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -66,16 +67,16 @@ const ClientDetails = ({ detailsData }) => {
           </Typography>
         </Grid>
         <Grid item lg={2} md={2}>
-          <Typography sx={AppointmentStyles().userHeaderContent}>Last practitioner</Typography>
-          <Typography sx={AppointmentStyles().userHeaderSubContent}>Leena, Mary</Typography>
+          <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].LAST_PRACTITIONER} </Typography>
+          <Typography sx={AppointmentStyles().userHeaderSubContent}>{detailsData?.lastPractitioner}</Typography>
         </Grid>
         <Grid item lg={4} md={4}>
           <Typography sx={AppointmentStyles().userHeaderContent}>{locales[language].CARD_DETAILS}</Typography>
           {detailsData?.cardOnFile?.length ? (
-            <Typography sx={AppointmentStyles().userHeaderSubContent}>
-              {cardImages[_first(detailsData.cardOnFile)?.cardType] && (
+            <Typography sx={{ ...AppointmentStyles().userHeaderSubContent, ...AppointmentStyles().cardMenuLabelStyle }}>
+              {renderCardIcon(_first(detailsData.cardOnFile)?.cardType) && (
                 <img
-                  src={cardImages[_first(detailsData.cardOnFile)?.cardType]}
+                  src={renderCardIcon(_first(detailsData.cardOnFile)?.cardType)}
                   style={AppointmentStyles().visaIconStyle}
                   alt="card-icon"
                 />

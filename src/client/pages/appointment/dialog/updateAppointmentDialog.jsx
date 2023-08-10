@@ -36,7 +36,8 @@ const UpdateAppointmentDialog = ({
   onClose,
   handleClose,
   handleAppointmentSuccess,
-  setSuccessData
+  setSuccessData,
+  handleParentClose
 }) => {
   const formRef = useRef();
   const dispatch = useDispatch();
@@ -107,12 +108,7 @@ const UpdateAppointmentDialog = ({
     }
   }, [currentStep, isFormEditMode]);
 
-  const isSkipFirstRun = useRef(true);
   useEffect(() => {
-    if (isSkipFirstRun.current) {
-      isSkipFirstRun.current = false;
-      return;
-    }
     if (appointmentDetails && Object.keys(appointmentDetails)?.length) {
       setIsFormEditMode(true);
       setIsShowAddAppointmentLine(true);
@@ -134,28 +130,30 @@ const UpdateAppointmentDialog = ({
         });
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
-        const service = appointmentDetails.customer?.serviceDetail;
+        const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
         delete service.practitioner;
         if (service) {
-          const addons = service?.addOn?.length
-            ? service?.addOn.map((item) => {
-                return { ...item, serviceId: service?.id };
-              })
-            : [];
-          setServiceAddOns(addons);
           if (service?.serviceGroupId) {
             dispatch(getServiceGroups(service?.serviceGroupId))
               .unwrap()
               .then((resp) => {
                 if (resp?.data?.services) {
                   const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
-                  const parentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
+                  const allParentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
+                  const parentServiceName = allParentServiceName?.length ? _last(_uniq(allParentServiceName)) : "";
                   const updatedService = {
-                    parentServiceName: parentServiceName?.length ? _last(_uniq(parentServiceName)) : "",
                     ...service,
+                    parentServiceName,
                     basePrice: service?.rate,
-                    eventGroupId: service?.serviceGroupId
+                    eventGroupId: service?.serviceGroupId,
+                    duration: service?.totalDuration
                   };
+                  const addons = service?.addons?.length
+                    ? service?.addons.map((item) => {
+                        return { ...item, serviceId: service?.id, parentServiceName, serviceName: service?.name };
+                      })
+                    : [];
+                  setServiceAddOns(addons);
                   setServiceSelectionGrouped([
                     {
                       serviceGroupName: service?.serviceGroupName,
@@ -189,18 +187,20 @@ const UpdateAppointmentDialog = ({
 
   const onSubmit = () => {
     if (currentStep === 5 && isShowNextButton(currentStep)) {
-      delete appointmentDetails.customer;
-
+      const copiedAppointmentDetails = JSON.parse(JSON.stringify(appointmentDetails));
+      delete copiedAppointmentDetails.customer;
       setBookingSummaryData({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         appointmentDate: selectedDate,
-        appointmentDetails
+        copiedAppointmentDetails,
+        clientCardsList: copiedAppointmentDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
     }
   };
   const handleCloseDialog = () => {
+    handleParentClose();
     onClose();
   };
   const handleLocationChange = () => {
@@ -324,6 +324,7 @@ const UpdateAppointmentDialog = ({
           setHookFormName={setHookFormName}
           setSelectedStates={setSelectedStates}
           handleClose={handleCloseDialog}
+          isUpdateAppointment={true}
         />
       )
     },
@@ -387,6 +388,7 @@ const UpdateAppointmentDialog = ({
           serviceAddOns={serviceAddOns}
           handleAddOnChange={handleAddOnChange}
           handleClose={handleCloseDialog}
+          serviceSelection={serviceSelection}
         />
       )
     },
@@ -436,6 +438,7 @@ const UpdateAppointmentDialog = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           handleClose={handleCloseDialog}
+          serviceAddOns={serviceAddOns}
         />
       )
     }
@@ -529,6 +532,7 @@ const UpdateAppointmentDialog = ({
           handleAddOnChange={handleAddOnChange}
           services={getAllValidServices(allTabsPayload, serviceAddOns, [])}
           isUpdateAppointment={true}
+          handleCloseDialog={handleCloseDialog}
         />
       ) : (
         <Dialog

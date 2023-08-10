@@ -56,6 +56,8 @@ const PractitionerTab = (props) => {
                   sx={FilterStyles().checkBoxText}
                   control={
                     <Checkbox
+                      disableRipple
+                      disableElevation
                       sx={FilterStyles().checkBoxStyle}
                       checked={practitionerId.includes(item.practitionerId)}
                       onChange={(event) => handleCheckboxChange(event, item.practitionerId)}

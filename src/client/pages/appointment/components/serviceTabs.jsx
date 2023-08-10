@@ -27,8 +27,10 @@ function ServiceGroupTabs({
   const { language } = globalReducer;
 
   const getGroupData = (id) => {
-    setSelectedGroupId(id);
-    setSelectedServiceGroupData(null);
+    if (id !== selectedGroupId) {
+      setSelectedGroupId(id);
+      setSelectedServiceGroupData(null);
+    }
   };
   return (
     <>
@@ -74,7 +76,7 @@ function ServiceGroupTabs({
         </Tabs>
       </Box>
       {selectedServiceGroupData && !isEmpty(selectedServiceGroupData) && (
-        <Box sx={{ height: "208px", overflowY: "scroll" }}>
+        <Box>
           <ServicesTreeView
             serviceSelection={serviceSelection}
             handleServiceGroup={handleServiceGroup}

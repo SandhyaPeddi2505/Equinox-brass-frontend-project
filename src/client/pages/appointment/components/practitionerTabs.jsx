@@ -14,7 +14,7 @@ import {
 import AppointmentStyles from "../AppointmentStyleConstants";
 import { locales } from "@translations";
 import { useSelector } from "react-redux";
-import { getGroupIconURL, getSpecificPractioners } from "@utils/appointment";
+import { getGroupIconURL, getSpecificPractioners, getFullServiceName } from "@utils/appointment";
 import { Controller } from "react-hook-form";
 import { PRACTITIONER_TYPES, ANY_PRACTITIONER_IDS } from "@config/app-config";
 import { first as _first, isEmpty } from "lodash";
@@ -175,7 +175,7 @@ function PractitionerGroupTabs({
                           disabled={anyPractitioner.includes(serviceId)}
                           key={item.id}
                           value={item.id}
-                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName + " " + item.lastName}
                         />
                       ) : (
@@ -183,7 +183,7 @@ function PractitionerGroupTabs({
                           disabled={anyPractitioner.includes(serviceId)}
                           key={item.id}
                           value={item.id}
-                          control={<Radio sx={AppointmentStyles().checkBoxStyle} />}
+                          control={<Radio disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                           label={item.firstName + " " + item.lastName}
                           checked={item.id === selectedPractitionerId}
                         />
@@ -259,7 +259,7 @@ function PractitionerGroupTabs({
                     icon={
                       <Box sx={AppointmentStyles().subTabsButton}>
                         <Typography variant="body2" sx={AppointmentStyles().tabsTypography}>
-                          {eachService.name}
+                          {getFullServiceName(eachService)}
                         </Typography>
                       </Box>
                     }
@@ -287,7 +287,7 @@ function PractitionerGroupTabs({
                         <FormGroup sx={AppointmentStyles().radioGroups}>
                           <FormControlLabel
                             sx={AppointmentStyles().anyPractitioner}
-                            control={<Checkbox sx={AppointmentStyles().checkBoxStyle} />}
+                            control={<Checkbox disableRipple disableElevation sx={AppointmentStyles().checkBoxStyle} />}
                             value=""
                             label={locales[language].ANY.concat(" ", locales[language].PRACTITIONER)}
                             checked={anyPractitioner.includes(serviceId)}
