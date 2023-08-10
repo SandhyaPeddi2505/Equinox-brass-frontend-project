@@ -11,6 +11,7 @@ import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
 import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat, getTimeZoneAbbreviation } from "@utils/date";
 import { getResourcesList, getWeeklyEventsList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
