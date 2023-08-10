@@ -130,7 +130,7 @@ const UpdateAppointmentDialog = ({
         });
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
-        const service = appointmentDetails.customer?.serviceDetail;
+        const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
         delete service.practitioner;
         if (service) {
           if (service?.serviceGroupId) {
@@ -145,7 +145,8 @@ const UpdateAppointmentDialog = ({
                     ...service,
                     parentServiceName,
                     basePrice: service?.rate,
-                    eventGroupId: service?.serviceGroupId
+                    eventGroupId: service?.serviceGroupId,
+                    duration: service?.totalDuration
                   };
                   const addons = service?.addons?.length
                     ? service?.addons.map((item) => {
@@ -437,6 +438,7 @@ const UpdateAppointmentDialog = ({
           servicesWithPractitioners={servicesWithPractitioners}
           setServicesWithPractitioners={setServicesWithPractitioners}
           handleClose={handleCloseDialog}
+          serviceAddOns={serviceAddOns}
         />
       )
     }

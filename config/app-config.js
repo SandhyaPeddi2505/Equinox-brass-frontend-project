@@ -506,6 +506,8 @@ module.exports = {
     SLOT_COMPARISION_DATA: ["startTime", "endTime", "employeeId"],
     TIME_SLOT_INTERVAL: 15
   },
+  GRATUITY_PERCENTAGES: [15, 18, 20],
+  DEFAULT_GRATUITY_PERCENTAGE: 20,
   TIME_UNITS: {
     MIN: "min",
     M: "m",

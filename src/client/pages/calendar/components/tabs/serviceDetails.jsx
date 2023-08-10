@@ -30,7 +30,9 @@ export default function ServiceDetails({ service, selectedEvent }) {
               {locales[language].TOTAL_DURATION}
             </Typography>
             <Typography variant="subtitle2" sx={CalendarStyles().profileData}>
-              {`${service?.totalDuration ? service?.totalDuration : 0} ${TIME_FORMAT.MIN}`}
+              {`${
+                service?.totalDuration ? Number(service?.totalDuration || 0) + Number(service?.cleanupTime || 0) : 0
+              } ${TIME_FORMAT.MIN}`}
             </Typography>
           </Box>
         </Grid>

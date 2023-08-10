@@ -474,5 +474,6 @@
   "PRACTITIONER_AND_SERVICE": "Praticien et service",
   "ADDNOTES": "Ajouter des remarques",
   "COMMENTS": "commentaires",
-  "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous"
+  "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
+  "LAST_PRACTITIONER": "Dernier praticien"
 }

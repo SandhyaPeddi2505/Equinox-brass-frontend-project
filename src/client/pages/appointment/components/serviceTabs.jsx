@@ -27,8 +27,10 @@ function ServiceGroupTabs({
   const { language } = globalReducer;
 
   const getGroupData = (id) => {
-    setSelectedGroupId(id);
-    setSelectedServiceGroupData(null);
+    if (id !== selectedGroupId) {
+      setSelectedGroupId(id);
+      setSelectedServiceGroupData(null);
+    }
   };
   return (
     <>
