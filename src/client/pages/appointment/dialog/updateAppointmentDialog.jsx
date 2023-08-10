@@ -14,12 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import BookingSummaryDialog from "@pages/appointment/dialog/bookingSummaryDialog";
 import { USER_APPROACH, REDUX_KEYS, APPOINTMENT_CONSTANSTS } from "@config/app-config";
 import SelectAddons from "@pages/appointment/components/selectAddons";
-import {
-  checkPractitionerData,
-  getAllValidServices,
-  getAllFathers,
-  getAllParentServiceNames
-} from "@utils/appointment";
+import { checkPractitionerData, getAllValidServices } from "@utils/appointment";
 import { first as _first, get, uniq as _uniq, last as _last } from "lodash";
 import {
   getAddonNames,
@@ -29,7 +24,6 @@ import {
   getServicesNames,
   hasPractitionerData
 } from "@utils/appointmentTabs";
-import { getServiceGroups } from "@redux/slices/serviceGroup";
 
 const UpdateAppointmentDialog = ({
   appointmentDetails,
@@ -133,41 +127,28 @@ const UpdateAppointmentDialog = ({
         const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
         delete service.practitioner;
         if (service) {
-          if (service?.serviceGroupId) {
-            dispatch(getServiceGroups(service?.serviceGroupId))
-              .unwrap()
-              .then((resp) => {
-                if (resp?.data?.services) {
-                  const parentServiceIdList = getAllFathers(service.id, resp.data.services, []);
-                  const allParentServiceName = getAllParentServiceNames(resp.data.services, parentServiceIdList);
-                  const parentServiceName = allParentServiceName?.length ? _last(_uniq(allParentServiceName)) : "";
-                  const updatedService = {
-                    ...service,
-                    parentServiceName,
-                    basePrice: service?.rate,
-                    eventGroupId: service?.serviceGroupId,
-                    duration: service?.totalDuration
-                  };
-                  const addons = service?.addons?.length
-                    ? service?.addons.map((item) => {
-                        return { ...item, serviceId: service?.id, parentServiceName, serviceName: service?.name };
-                      })
-                    : [];
-                  setServiceAddOns(addons);
-                  setServiceSelectionGrouped([
-                    {
-                      serviceGroupName: service?.serviceGroupName,
-                      serviceGroupId: service?.serviceGroupId,
-                      services: [updatedService]
-                    }
-                  ]);
-                  setServiceSelection([updatedService]);
-                }
+          const parentServiceName = appointmentDetails?.parentServiceName;
+          const updatedService = {
+            ...service,
+            parentServiceName,
+            basePrice: service?.rate,
+            eventGroupId: service?.serviceGroupId,
+            duration: service?.totalDuration
+          };
+          const addons = service?.addons?.length
+            ? service?.addons.map((item) => {
+                return { ...item, serviceId: service?.id, parentServiceName, serviceName: service?.name };
               })
-              .catch((err) => {
-                console.log(err);
-              });
-          }
+            : [];
+          setServiceAddOns(addons);
+          setServiceSelectionGrouped([
+            {
+              serviceGroupName: service?.serviceGroupName,
+              serviceGroupId: service?.serviceGroupId,
+              services: [updatedService]
+            }
+          ]);
+          setServiceSelection([updatedService]);
         }
       }
     }

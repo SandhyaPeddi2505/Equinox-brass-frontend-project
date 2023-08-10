@@ -23,16 +23,13 @@ import Backdrop from "@components/loader";
 
 function PractitionerGroupTabs({
   searchParam,
-  serviceGroups,
   selectedGroupId,
   control,
   setSelectedGender,
   selectedGender,
   serviceSelectionGrouped,
-  setServiceSelectionGrouped,
   practitionerData,
   serviceId,
-  practitionerDetails,
   setPractitionerDetails,
   selectedCriteria,
   getGroupData,
@@ -134,7 +131,7 @@ function PractitionerGroupTabs({
 
   const selectedServiceGroup = serviceSelectionGrouped.find((e) => e.serviceGroupId === selectedCriteria.groupId);
 
-  const getRadioOptions = (data, label, field) => {
+  const getRadioOptions = (data, label) => {
     return data?.length ? (
       <Box sx={{ marginRight: "50px" }}>
         <Typography sx={AppointmentStyles().checkBoxTitle}>
@@ -280,7 +277,7 @@ function PractitionerGroupTabs({
           <>
             {serviceSelectionGrouped.map((group) => {
               if (group.services) {
-                return group.services.map((service, key) => {
+                return group.services.map((service) => {
                   if (service.id === serviceId) {
                     return (
                       <React.Fragment key={service.id}>
