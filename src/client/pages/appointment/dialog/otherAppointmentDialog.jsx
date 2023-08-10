@@ -170,7 +170,17 @@ export default function AddOtherDialog(props) {
                         );
                       })}
                     </Select>
-                    {showError && <Typography>{errorMessage.selectReason}</Typography>}
+                    {showError && (
+                      <Typography
+                        sx={{
+                          color: (theme) => theme.palette.error.main,
+                          fontWight: "400",
+                          fontSize: "0.75rem"
+                        }}
+                      >
+                        {errorMessage.selectReason}
+                      </Typography>
+                    )}
                   </FormControl>
                 </Box>
               </DialogContent>

@@ -916,6 +916,9 @@ const CalenderView = ({
             vertical: popOverPosition?.y,
             horizontal: popOverPosition?.x
           }}
+          sx={{
+            ".MuiPaper-root": { borderRadius: "4px", boxShadow: "none" }
+          }}
         >
           <ShowAddEventPopover
             event={selectedEmptySlot}

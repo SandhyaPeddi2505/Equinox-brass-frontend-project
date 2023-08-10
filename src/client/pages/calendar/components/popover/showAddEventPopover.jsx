@@ -85,7 +85,7 @@ export default function ShowAddEventPopover({
         </Button>
       </Box>
       <Box>
-        <Button onClick={handleOther} sx={CalendarStyles().buttonAppointment}>
+        <Button onClick={handleOther} sx={CalendarStyles().buttonAppointmentOther}>
           <AddIcon sx={{}} />
           {locales[language].OTHER}
         </Button>

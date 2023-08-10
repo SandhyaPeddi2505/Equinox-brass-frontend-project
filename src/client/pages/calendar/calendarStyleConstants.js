@@ -325,7 +325,24 @@ const CalendarStyles = () => {
   const buttonAppointment = {
     textTransform: "capitalize",
     marginRight: "8px",
-    color: "black"
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "600",
+    width: "100%",
+    justifyContent: "left",
+    "&:hover": { backgroundColor: "transparent" },
+    padding: "12px 18px"
+  };
+  const buttonAppointmentOther = {
+    textTransform: "capitalize",
+    marginRight: "8px",
+    color: "#232429",
+    fontSize: "12px",
+    fontWeight: "600",
+    width: "100%",
+    justifyContent: "left",
+    "&:hover": { backgroundColor: "transparent" },
+    padding: "0 18px 12px 18px"
   };
   const markAsPaidButton = {
     background: "#8c71df",
@@ -1371,6 +1388,7 @@ const CalendarStyles = () => {
     backButtonContainer,
     smallFont,
     buttonAppointment,
+    buttonAppointmentOther,
     warningTextViewDetails,
     boxContentStyle,
     boxContentChildStyle,
