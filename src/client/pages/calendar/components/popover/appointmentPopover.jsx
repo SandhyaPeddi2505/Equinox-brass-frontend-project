@@ -21,7 +21,7 @@ import CheckInIcon from "@assets/images/svg/checkInIcon.svg";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { locales } from "@translations";
 import { DATE_CONFIG } from "@config/app-config";
-import { getTimeSlots, getInitials, getFullName, convertTime12to24 } from "@utils/appointment";
+import { getTimeSlots, getInitials, getFullName, convertTime12to24, getFullServiceName } from "@utils/appointment";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
@@ -346,7 +346,11 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                 {locales[language].SERVICES}
               </Typography>
               <Typography component="div" sx={CalendarStyles().serviceText}>
-                {selectedEvent?.services ? selectedEvent?.services?.map((x) => x?.name) : ""}
+                {selectedEvent?.services
+                  ? selectedEvent?.services?.map((x) =>
+                      getFullServiceName({ parentServiceName: selectedEvent?.parentServiceName, name: x?.name })
+                    )
+                  : ""}
               </Typography>
             </Box>
             <Box sx={CalendarStyles().serviceContainer}>
