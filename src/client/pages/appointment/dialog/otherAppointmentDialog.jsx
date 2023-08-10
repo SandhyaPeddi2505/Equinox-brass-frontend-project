@@ -24,6 +24,7 @@ import moment from "moment";
 import { addOtherAppointment } from "@redux/slices/universalCalendar.slice";
 import { useDispatch } from "react-redux";
 import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { get } from "lodash";
 import { showSnackBar } from "@redux/slices/global";
 export default function AddOtherDialog(props) {
@@ -74,9 +75,9 @@ export default function AddOtherDialog(props) {
     else {
       setIsLoading(true);
       const payload = {
-        date: moment(startTime).format(DATE_CONFIG.YEAR_DATE_FORMAT),
-        startTime: moment(startTime).format(DATE_CONFIG.TIME_24_HRS),
-        endTime: moment(endTime).format(DATE_CONFIG.TIME_24_HRS),
+        date: convertDateToUTC(startTime),
+        startTime: convertTimeToUTC(startTime),
+        endTime: convertTimeToUTC(endTime),
         trainerId: event?.resourceId || props?.trainerId,
         otherAppointentType: selectedMeetingType,
         otherAppointmentId: appointmentId,
