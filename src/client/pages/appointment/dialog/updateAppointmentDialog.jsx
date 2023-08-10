@@ -125,7 +125,6 @@ const UpdateAppointmentDialog = ({
 
         setSelectUserApproach(USER_APPROACH.EXISTING);
         const service = JSON.parse(JSON.stringify(appointmentDetails.customer?.serviceDetail));
-        delete service.practitioner;
         if (service) {
           const parentServiceName = appointmentDetails?.parentServiceName;
           const updatedService = {
@@ -141,6 +140,7 @@ const UpdateAppointmentDialog = ({
               })
             : [];
           setServiceAddOns(addons);
+          delete updatedService.practitioner;
           setServiceSelectionGrouped([
             {
               serviceGroupName: service?.serviceGroupName,
@@ -174,7 +174,7 @@ const UpdateAppointmentDialog = ({
         location: selectedStates?.location,
         customerDetails: selectedCustomer,
         appointmentDate: selectedDate,
-        copiedAppointmentDetails,
+        appointmentDetails: copiedAppointmentDetails,
         clientCardsList: copiedAppointmentDetails?.cardOnFile
       });
       setIsShowBookingSummary(true);
@@ -394,7 +394,6 @@ const UpdateAppointmentDialog = ({
           setSelectedPractitionerId={setSelectedPractitionerId}
           currentStep={currentStep}
           isFormEditMode={isFormEditMode}
-          practitionerId={appointmentDetails?.customer?.serviceDetail?.practitioner}
           locationId={selectedStates?.location?.id}
           setSelectedSlots={setSelectedSlots}
           defaultService={serviceSelection?.length && _first(serviceSelection)}
