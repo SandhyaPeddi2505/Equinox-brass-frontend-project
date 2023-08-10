@@ -43,24 +43,12 @@ import _ from "lodash";
 import { useMsal, useAccount } from "@azure/msal-react";
 import Backdrop from "@components/loader";
 import { first as _first } from "lodash";
-import { decryptData, encryptData } from "../../../utils/common";
+import { encryptData } from "@utils/common";
+import { modifyNotesList } from "@utils/client";
 
 const AddNotes = lazy(() => import("../dialog/addNotes"));
 const DeleteSuccess = lazy(() => import("../dialog/deleteSuccess"));
 const DeleteNotes = lazy(() => import("../dialog/deleteNote"));
-
-export const modifyNotesList = (notesList) => {
-  if (notesList?.length) {
-    const updatedNotes = notesList.map((item) => {
-      return {
-        ...item,
-        description: item.description ? decryptData(item.description) : ""
-      };
-    });
-    return updatedNotes;
-  }
-  return [];
-};
 
 const Notes = (props) => {
   const {

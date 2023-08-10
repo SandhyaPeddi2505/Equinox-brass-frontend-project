@@ -133,26 +133,15 @@ function countryAndState(props) {
         <Controller
           name="city"
           control={control}
-          render={({ field: { onChange, value } }) => (
+          defaultValue=""
+          render={({ field }) => (
             <TextField
-              id="outlined-select-currency"
-              sx={{ minWidth: "100%", mt: 2 }}
-              select
-              onChange={(value) => {
-                onChange(value);
-              }}
-              value={value}
+              {...field}
               label={locales[language].CITY}
-              SelectProps={ClientStyles().dropdownBackground}
-            >
-              {stateData &&
-                stateData.cities &&
-                Object.values(stateData.cities).map((option) => (
-                  <MenuItem key={option.id} value={option.id} sx={CommonStyleConstants().selectListItem}>
-                    {option.name}
-                  </MenuItem>
-                ))}
-            </TextField>
+              variant="outlined"
+              fullWidth
+              sx={ClientStyles().dropdownBackground}
+            />
           )}
         />
       </Grid>

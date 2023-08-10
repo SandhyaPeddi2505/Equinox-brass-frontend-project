@@ -50,7 +50,7 @@ const AddNewClient = (props) => {
   const [listCities, setListCities] = useState("");
   const [countryId, setCountryId] = useState("");
   const [stateId, setStateId] = useState("");
-  const [cityId, setcitiesId] = useState("");
+  const [city, setcitiesId] = useState("");
   const [location, setLocation] = useState();
   const [alterEmail, setAlterEmail] = useState("");
   const [email, setEmail] = useState("");
@@ -90,7 +90,7 @@ const AddNewClient = (props) => {
           dispatch(
             closeSnackBar({
               open: true,
-              message: err,
+              message: err?.message,
               type: "error"
             })
           );
@@ -177,7 +177,7 @@ const AddNewClient = (props) => {
       defaultLocation: location,
       birthDate: data.birthDate,
       addressLine1: data.Address,
-      cityId,
+      city:data.city,
       countryId,
       stateId,
       zip: data.Zip,
@@ -194,7 +194,7 @@ const AddNewClient = (props) => {
         dispatch(
           closeSnackBar({
             open: true,
-            message: err.message,
+            message: err?.message,
             type: "error"
           })
         );
@@ -214,7 +214,7 @@ const AddNewClient = (props) => {
     }
   };
 
-  locations.sort(function (a, b) {
+  locations?.sort(function (a, b) {
     if (a.name.toLowerCase() < b.name.toLowerCase()) {
       return -1;
     }
@@ -464,25 +464,15 @@ const AddNewClient = (props) => {
                       <Controller
                         name="city"
                         control={control}
-                        sx={ClientStyles().dialogTextField}
+                        defaultValue=""
                         render={({ field }) => (
                           <TextField
                             {...field}
-                            id="outlined-select-currency"
-                            sx={ClientStyles().dropdownInputStyle}
-                            select
                             label={locales[language].CITY}
-                            onChange={(value) => {
-                              handleCityChange(value);
-                            }}
-                            SelectProps={ClientStyles().selectList}
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id} sx={CommonStyleConstants().selectListItem}>
-                                {city.name}
-                              </MenuItem>
-                            ))}
-                          </TextField>
+                            variant="outlined"
+                            fullWidth
+                            sx={ClientStyles().dialogTextField}
+                          />
                         )}
                       />
                     </Grid>

@@ -31,11 +31,11 @@ export const getCurrencyByCountryCode = (countryCode) => {
 };
 
 export const encryptData = (data) => {
-  const randomPassphrase = process.env.CRYPTO_KEY;
+  const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
   return CryptoJS.AES.encrypt(data, randomPassphrase).toString();
 };
 export const decryptData = (data) => {
-  const randomPassphrase = process.env.CRYPTO_KEY;
+  const randomPassphrase = process.env.CRYPTO_SECRET_KEY;
   var bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
   return bytes.toString(CryptoJS.enc.Utf8);
 };
