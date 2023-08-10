@@ -410,12 +410,12 @@ const CalenderView = () => {
 
   const fetchFilteredEvents = (request) => {
     const reqParam = {
-      customerId: request.customerId,
+      customerId: request?.customerId?.clientId,
       date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,
-      service: request.service
+      service: [...new Set(request.service)]
     };
     setIsLoading(true);
     const tempEvents = [];
