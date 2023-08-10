@@ -45,7 +45,6 @@ const AddNewPreference = ({ open, handleClose, formEditMode, currentClientId, cl
           })
         );
       });
-
   }, []);
 
   useEffect(() => {

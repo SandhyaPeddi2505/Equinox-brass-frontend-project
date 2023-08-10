@@ -13,7 +13,6 @@ import { tabsClasses } from "@mui/material/Tabs";
 import { getPrefFormData } from "@redux/slices/client/preferences.slice";
 import { PRACTITIONER_TYPES } from "@config/app-config";
 
-
 const SelectPractitionerPreference = ({
   setFormSelected,
   handleClose,
@@ -92,12 +91,19 @@ const SelectPractitionerPreference = ({
 
   useEffect(() => {
     return () => {
-      setCurrentGroupData(null)
-    }
-  }, [])
+      setCurrentGroupData(null);
+    };
+  }, []);
 
+  const [searchValue, setSerachValue] = useState("");
+  const [grpId, setGrpId] = useState();
+
+  useEffect(() => {
+    setSerachValue("");
+  }, [grpId]);
 
   const handleSetCurrentGroupData = (groupID) => {
+    setGrpId(groupID);
     const cgd = _find(groupwisePractitioners, { id: groupID });
     setCurrentGroupData(cgd);
     setCurrentGroupID(groupID);
@@ -166,6 +172,7 @@ const SelectPractitionerPreference = ({
   };
 
   const searchPractitoner = (e) => {
+    setSerachValue(e.target.value);
     if (e) {
       const searchVal = e.target.value.toLowerCase();
       const currGrpPracts = currentGroupData.practitioners;
@@ -201,6 +208,7 @@ const SelectPractitionerPreference = ({
       <TextField
         size="small"
         fullWidth
+        value={searchValue}
         placeholder={locales[language].SEARCH.concat(" ", locales[language].PRACTITIONER)}
         sx={{ justifyContent: "end", width: "75%" }}
         label={locales[language].SEARCH}
