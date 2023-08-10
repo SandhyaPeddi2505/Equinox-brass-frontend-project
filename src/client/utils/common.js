@@ -1,4 +1,6 @@
 import { COUNTRY_CODES } from "@config/app-config";
+import CryptoJS from "crypto-js";
+
 export const decryptBase64ToJSONArray = (base64EncodedString) => {
   // Decode the base64 encoded string.
   const decodedString = atob(base64EncodedString);
@@ -26,4 +28,14 @@ export const getCurrencyByCountryCode = (countryCode) => {
   const code = countryCodeMap[inputCountryCode];
   const currencySymbol = new Intl.NumberFormat("en", { style: "currency", currency: code }).formatToParts(1)[0].value;
   return currencySymbol;
+};
+
+export const encryptData = (data) => {
+  const randomPassphrase = process.env.CRYPTO_KEY;
+  return CryptoJS.AES.encrypt(data, randomPassphrase).toString();
+};
+export const decryptData = (data) => {
+  const randomPassphrase = process.env.CRYPTO_KEY;
+  var bytes = CryptoJS.AES.decrypt(data, randomPassphrase);
+  return bytes.toString(CryptoJS.enc.Utf8);
 };

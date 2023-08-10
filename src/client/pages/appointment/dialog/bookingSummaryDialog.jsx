@@ -12,12 +12,12 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment } from "@redux/slices/appointmentSlice";
+import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
 import { getCachedUser } from "@config/msal-auth";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateAppointment } from "../../../redux/slices/appointmentSlice";
+import { encryptData } from "@utils/common";
 
 const BookingSummaryDialog = ({
   open,
@@ -208,7 +208,7 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes,
+    notes: encryptData(notes),
     createdBy
   };
 
