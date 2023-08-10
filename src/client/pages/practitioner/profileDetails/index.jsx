@@ -165,7 +165,8 @@ const PractitionerEdit = () => {
             <Button
               sx={{
                 textTransform: "capitalize !important",
-                padding: "8px 28px",
+                padding: { lg: "8px 28px", md: "1px 0px" },
+                minWidth: { lg: "64px", md: "88px" },
                 bgcolor: (theme) => theme.palette.button.main,
                 color: (theme) => theme.palette.button.contrastText,
                 "&:hover": {
@@ -255,7 +256,7 @@ const PractitionerEdit = () => {
               }}
             >
               <List sx={{ pt: "0px" }}>
-                <ListItem sx={{ paddingLeft: "0px" }}>
+                <ListItem sx={{ paddingLeft: "0px", paddingRight: { lg: "16px", md: "0" } }}>
                   <ListItemAvatar>
                     {!technicianDetails.profileImage ? (
                       <Avatar sx={styleData.avatarStyle}></Avatar>

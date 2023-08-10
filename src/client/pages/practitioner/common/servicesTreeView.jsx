@@ -88,6 +88,13 @@ function ServicesTreeView({
       defaultExpandIcon={<ChevronRight />}
       selected={serviceSelection}
       expanded={expanded}
+      sx={{
+        ".MuiTreeItem-root": {
+          ".MuiTreeItem-content": {
+            padding: "0px"
+          }
+        }
+      }}
     >
       {treeData.map((node) => {
         if (isNodeAvailable(searchParam, node)) {

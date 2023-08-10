@@ -84,7 +84,7 @@ const CalenderView = () => {
       ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
       : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
     const params = {
-      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates))),
+      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates)))
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -688,7 +688,7 @@ const CalenderView = () => {
           <Select
             sx={{
               backgroundColor: "#F5F6FA",
-              width: "145px",
+              width: { xl: "145px", lg: "145px", md: "79px", sm: "65px" },
               height: "38px",
               justifyContent: "space-between",
               alignItems: "center",

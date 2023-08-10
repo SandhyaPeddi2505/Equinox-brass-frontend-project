@@ -152,7 +152,7 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
   return (
     <>
       <Grid container spacing={2}>
-        <Grid item xl={6} lg={6} md={6}>
+        <Grid item xl={6} lg={6} md={12}>
           <form onSubmit={handleSubmit(onSubmit)} style={{ marginRight: "18px" }}>
             <Typography sx={styleData.customAvaiablityTitles}>{locales[language].START_DATE}</Typography>
             <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: "24px" }}>
@@ -323,13 +323,18 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
             </Box>
           </form>
         </Grid>
-        <Grid item xl={6} lg={6} md={6}>
+        <Grid item xl={6} lg={6} md={12}>
           <Paper variant="outlined" sx={styleData.paperForDateCalender}>
             <DateCalendarNotes locationId={locationId} employeeId={employeeId} />
           </Paper>
         </Grid>
       </Grid>
-      <Dialog open={openSuccessDialog} maxWidth="sm" fullWidth sx={{ padding: "20px" }}>
+      <Dialog
+        open={openSuccessDialog}
+        maxWidth="sm"
+        fullWidth
+        sx={{ padding: "20px", ".MuiPaper-root": { maxWidth: "465px" } }}
+      >
         <DialogContent>
           <DialogContentText id="alert-dialog-description" sx={{ textAlign: "center" }}>
             <img src={successDialogIcon} height="150" />
