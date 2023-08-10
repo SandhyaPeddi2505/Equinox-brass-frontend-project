@@ -35,7 +35,7 @@ import rightArrowPurple from "@assets/images/svg/right-arrow-purple.svg";
 import { showSnackBar } from "@redux/slices/global";
 import shuffleIcon from "@assets/images/svg/shuffle-icon.svg";
 import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
-const ShowAddEventPopover = lazy(() => import("@pages/calendar/components/popover/showAddEventPopover"));
+import ShowAddEventPopover from "@pages/calendar/components/popover/showAddEventPopover";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 

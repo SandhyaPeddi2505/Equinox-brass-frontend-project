@@ -32,7 +32,7 @@ import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/cale
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
 const AppointmentPopover = lazy(() => import("./components/popover/appointmentPopover"));
-const ShowAddEventPopover = lazy(() => import("./components/popover/showAddEventPopover"));
+import ShowAddEventPopover from "./components/popover/showAddEventPopover";
 const FilterDialogTabs = lazy(() => import("./components/filter/filterDialog"));
 const CustomFirstFlag = lazy(() => import("./components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
