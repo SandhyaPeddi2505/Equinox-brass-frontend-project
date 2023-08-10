@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-
+import { calculateServiceDuration } from "@utils/calender";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
@@ -168,7 +168,7 @@ const BookingSummaryDialog = ({
                 timeSlots: [
                   {
                     start: convertTimeToUTC(service.timeSlots?.start),
-                    end: convertTimeToUTC(service.timeSlots?.end),
+                    end: convertTimeToUTC(calculateServiceDuration(service)),
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
