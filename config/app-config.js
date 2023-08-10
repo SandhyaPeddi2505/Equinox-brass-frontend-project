@@ -4,6 +4,7 @@ module.exports = {
   MOCK_RESPONSE_DELAY: 1, // (ms) // 1000
   REGEX: {
     ALPHABATES: /^[A-Za-z\s]*$/,
+    LASTNAME: /^[A-Za-z\s'-]*$/,
     NUMERIC: /\/([0-9]+)/,
     NUMERICVALUE: /^\d+(\.\d{0,2})?$/,
     LEADING_SLASH: /^\/+/,

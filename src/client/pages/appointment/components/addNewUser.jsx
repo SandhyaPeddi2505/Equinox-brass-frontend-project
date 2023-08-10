@@ -115,7 +115,7 @@ const AddNewUser = ({
               fullWidth
               sx={{ mb: 3 }}
               control={control}
-              pattern={{ value: REGEX.ALPHABATES, message: errorMessage.validText }}
+              pattern={{ value: REGEX.LASTNAME, message: errorMessage.validText }}
             />
           </Grid>
           <Grid item lg={6} md={6}>
