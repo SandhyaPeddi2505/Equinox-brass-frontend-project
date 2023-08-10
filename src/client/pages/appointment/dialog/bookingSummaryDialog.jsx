@@ -1,5 +1,5 @@
 import { Box, Button, Dialog, DialogContent, Grid, Paper, TextareaAutosize, Typography } from "@mui/material";
-import { GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
+import { DEFAULT_GRATUITY_PERCENTAGE, GRATUITY, RECURRING_TYPES, REDUX_KEYS } from "@config/app-config";
 import React, { useEffect, useState } from "react";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
@@ -12,12 +12,12 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment } from "@redux/slices/appointmentSlice";
+import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
 import { getCachedUser } from "@config/msal-auth";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateAppointment } from "../../../redux/slices/appointmentSlice";
+import { encryptData } from "@utils/common";
 
 const BookingSummaryDialog = ({
   open,
@@ -38,14 +38,13 @@ const BookingSummaryDialog = ({
   const { language } = globalReducer;
   const { appointmentDate, customerDetails, location, appointmentDetails, clientCardsList } = bookingSummaryData;
   const createdBy = getCachedUser()?.username;
-  const gratuityPercentages = [15, 18, 20];
   const [isLoading, setIsLoading] = useState(false);
   const [tax, setTax] = useState(0);
   const [notes, setNotes] = useState("");
   const [recurringCharges, setRecurringCharges] = useState(0);
   const [isShowRecurringCharges, setIsShowRecurringCharges] = useState(false);
   const [gratuityType, setGratuityType] = useState(GRATUITY.PERCENT);
-  const [gratuityPercent, setGratuityPercent] = useState(15);
+  const [gratuityPercent, setGratuityPercent] = useState(DEFAULT_GRATUITY_PERCENTAGE);
   const [isOpenGratuity, setIsOpenGratuity] = useState(false);
   const [gratuityAmount, setGratuityAmount] = useState(0);
   const [servicesTotalAmount, setServicesTotalAmount] = useState(0);
@@ -140,7 +139,7 @@ const BookingSummaryDialog = ({
 
   const appointmentPayload = {
     locationId: location?.id,
-    appointmentDate: getYearMonthDateFormat(convertDateToUTC(appointmentDate)),
+    appointmentDate: convertDateToUTC(appointmentDate),
     customer: {
       firstname: customerDetails.firstName,
       lastname: customerDetails.lastName,
@@ -173,8 +172,8 @@ const BookingSummaryDialog = ({
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
-                          start: getYearMonthDateFormat(convertDateToUTC(recurringData.start)),
-                          end: getYearMonthDateFormat(convertDateToUTC(recurringData.end)),
+                          start: convertDateToUTC(recurringData.start),
+                          end: convertDateToUTC(recurringData.end),
                           recurring_frequency: recurringData.recurring_frequency,
                           recurring_type: recurringData.recurring_type,
                           recurring_type_selections: {
@@ -209,7 +208,7 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes,
+    notes: encryptData(notes),
     createdBy
   };
 
@@ -290,14 +289,7 @@ const BookingSummaryDialog = ({
   return isLoading ? (
     <Backdrop open={isLoading} />
   ) : (
-    <Dialog
-      disableEscapeKeyDown
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="xl"
-      PaperProps={AppointmentStyles().dialogBoxPaperProps}
-    >
+    <Dialog disableEscapeKeyDown open={open} onClose={onClose} fullWidth maxWidth="xl">
       <DialogContent sx={{ paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px" }}>
         <Box>
           <Grid container>
@@ -331,7 +323,6 @@ const BookingSummaryDialog = ({
                     tax={tax}
                     isOpenGratuity={isOpenGratuity}
                     setIsOpenGratuity={setIsOpenGratuity}
-                    gratuityPercentages={gratuityPercentages}
                     services={services}
                     setCustomGratuityValue={setCustomGratuityValue}
                     customGratuityValue={customGratuityValue}

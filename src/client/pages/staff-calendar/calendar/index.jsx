@@ -80,11 +80,9 @@ const CalenderView = () => {
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date
-      ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-      : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    const dates = date ? date : defaultDate;
     const params = {
-      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates))),
+      date: convertDateToUTC(dates)
     };
     dispatch(getResourcesList(params))
       .unwrap()
@@ -124,10 +122,8 @@ const CalenderView = () => {
       : moment(weekStartDate).endOf("week").format(DATE_CONFIG.YEAR_DATE_FORMAT);
     setIsLoading(true);
     const data = {};
-    data.endDate = getYearMonthDateFormat(convertDateToUTC(date));
-    data.startDate = weekStart
-      ? getYearMonthDateFormat(convertDateToUTC(weekStart))
-      : getYearMonthDateFormat(convertDateToUTC(weekStartDate));
+    data.endDate = convertDateToUTC(date);
+    data.startDate = weekStart ? convertDateToUTC(weekStart) : convertDateToUTC(weekStartDate);
     data.employeeId = navigations?.data?.employeeId;
     data.locationId = selectedLocation?.locationId;
     const tempEvents = [];

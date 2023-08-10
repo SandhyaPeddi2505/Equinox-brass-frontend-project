@@ -418,6 +418,7 @@
   "SET_RECURRING": "Définissez cet événement sur Récurrent",
   "DAY_REQUIRED": "jour est requis",
   "REPEAT": "Répéter",
+  "EXPIRATION_DATE":"Date d'expiration",
   "REPEAT_EVERY": "Répéter chaque",
   "SEARCH_MEMBER_ID_NAME": "Rechercher l'identifiant du membre, le nom",
   "CHECK_AVAILABILITY": "Voir les disponibilités",
@@ -473,5 +474,6 @@
   "PRACTITIONER_AND_SERVICE": "Praticien et service",
   "ADDNOTES": "Ajouter des remarques",
   "COMMENTS": "commentaires",
-  "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous"
+  "RESCHEDULE_APPOINTMENT": "Reporter un rendez-vous",
+  "LAST_PRACTITIONER": "Dernier praticien"
 }

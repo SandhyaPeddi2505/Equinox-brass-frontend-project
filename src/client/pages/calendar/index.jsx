@@ -68,11 +68,9 @@ const CalenderView = () => {
   const fetchEventsList = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date
-      ? moment(date).format(DATE_CONFIG.YEAR_DATE_FORMAT)
-      : moment(defaultDate).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+    const dates = date ? date : defaultDate;
     const params = {
-      date: getYearMonthDateFormat(convertDateToUTC(new Date(dates)), DATE_CONFIG.GLOBAL_FORMAT),
+      date: convertDateToUTC(dates),
       locationId: selectedSPALocation?.locationId
     };
     dispatch(getResourcesList(params))
@@ -412,7 +410,7 @@ const CalenderView = () => {
   const fetchFilteredEvents = (request) => {
     const reqParam = {
       customerId: request.customerId,
-      date: getYearMonthDateFormat(convertDateToUTC(request.date), DATE_CONFIG.GLOBAL_FORMAT),
+      date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,

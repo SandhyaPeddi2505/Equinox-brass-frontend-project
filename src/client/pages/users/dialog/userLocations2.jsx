@@ -19,6 +19,7 @@ import React, { lazy, useEffect, useState } from "react";
 import { uniqBy as _uniqBy, isEmpty } from "lodash";
 import { createUser, deleteUser, getUsers, updateUser } from "@redux/slices/users";
 import { useDispatch, useSelector } from "react-redux";
+import { encryptJSONArrayToBase64, decryptBase64ToJSONArray } from "@utils/common.js";
 
 import DeleteBlueAction from "@assets/images/svg/delete-icon-user.svg";
 import FormControl from "@mui/material/FormControl";
@@ -30,13 +31,13 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import SelectUnselectChips from "../commonComponents/selectUnselectChips";
 import UserStyles from "./userStyleConstants";
-import { decryptBase64ToJSONArray } from "@utils/common.js";
-import { getCachedUser } from "@config/msal-auth";
 import { getUserRolesData } from "@redux/slices/userRoleData";
 import { locales } from "@translations";
 import { locationsList } from "@redux/slices/locations.slice";
 import { showSnackBar } from "@redux/slices/global";
 import { successMessage } from "@config/app-config";
+import { triggerLogout, getCachedUser } from "@config/msal-auth";
+import { getUserRoles } from "@redux/slices/usersRoles.slice.js";
 
 const ConfirmDialog = lazy(() => import("@components/dialog/confirmDialog"));
 
@@ -64,7 +65,10 @@ const userLocations2 = (props) => {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation"));
   }
-
+  const getUserName = async () => {
+    const username = await getCachedUser()?.username?.toLowerCase();
+    return username;
+  };
   const [assignedLoc, setAssignedLoc] = useState(() => {
     const initialState = [];
     props?.assignedLocations?.userLocationRoles?.map((d) => {
@@ -308,10 +312,27 @@ const userLocations2 = (props) => {
     }
     if (formChipsState) setFormChipsState(false);
   };
+  const locationDropUpdate=(res)=>{
+              dispatch(getUserRoles(res))
+              .unwrap()
+              .then((resp) => {
+                  resp&&localStorage.setItem("userLocationRoles", encryptJSONArrayToBase64(resp?.locationRoles));
+              })
+              .catch((err) => {
+                dispatch(
+                  showSnackBar({
+                    open: true,
+                    message: err.message,
+                    type: "error"
+                  })
+                );
+              });
+  }
   const saveUser = () => {
     const { userData, getUsersList, userVals } = props;
     const userRolesLocations = [];
-
+    
+    localStorage.removeItem("userLocationRoles");
     if (props.validPhone) {
       setIsLoading(false);
       return;
@@ -395,6 +416,9 @@ const userLocations2 = (props) => {
         .unwrap()
         .then((response) => {
           setIsLoading(false);
+          getUserName().then((res) => {
+            response && locationDropUpdate(res); 
+          });
           props.handleClose();
           dispatch(getUsers());
           getUsersList(true);
@@ -424,6 +448,9 @@ const userLocations2 = (props) => {
       dispatch(updateUser(payload))
         .unwrap()
         .then((response) => {
+          getUserName().then((res) => {
+              response && locationDropUpdate(res);
+          });
           setIsLoading(false);
           props.handleClose();
           getUsersList(true);
