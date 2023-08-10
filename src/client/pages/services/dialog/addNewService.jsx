@@ -279,6 +279,7 @@ const AddNewServiceDialog = ({
             setSelectedAddOnsList={setSelectedAddOnsList}
             addOnComplCheckedItems={selectedAddOnsList}
             checkedItems={selectedAddOnsList}
+            alterSelectedTabIds={selectedComplList}
           />
         </Box>
       </>
@@ -301,9 +302,10 @@ const AddNewServiceDialog = ({
         <Divider sx={ServiceStyles().createServiceDivider}></Divider>
         <GroupwiseCheckbox
           saveCheckBoxData={saveComplData}
-          type={SERVICE_TYPES.REGULAR}
+          type={SERVICE_TYPES.ADDONS}
           addOnComplCheckedItems={selectedComplList}
           setSelectedAddOnsList={setSelectedComplList}
+          alterSelectedTabIds={selectedAddOnsList}
         />
       </Box>
     )
