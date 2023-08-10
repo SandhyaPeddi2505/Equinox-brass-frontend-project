@@ -97,7 +97,7 @@ export function convertDateToUTC(localDateTime, timeZone) {
   if (!isEmpty(localStorage.getItem("selectedSpaLocation"))) {
     selectedSpaLocaion = decryptBase64ToJSONArray(localStorage.getItem("selectedSpaLocation")) || [];
   }
-  // return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
+
   return moment(localDateTime).format(DATE_CONFIG.YEAR_DATE_FORMAT);
 }
 

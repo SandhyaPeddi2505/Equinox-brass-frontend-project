@@ -114,8 +114,8 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
           effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff: data.isDayOff,
-          startTime: convertTimeToUTC(timeSlots.start, timezone),
-          endTime: convertTimeToUTC(timeSlots.end, timezone),
+          startTime: timeSlots.start ? convertTimeToUTC(timeSlots.start, timezone) : "",
+          endTime: timeSlots.end ? convertTimeToUTC(timeSlots.end, timezone) : "",
           note: data.note
         }
       ]
