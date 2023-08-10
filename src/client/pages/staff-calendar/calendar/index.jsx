@@ -10,7 +10,7 @@ import CustomPickersDay, {
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-import { getFullName, getInitials, getTrainerPrefColors } from "@utils/appointment";
+import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment"
 import { getResourcesList, getWeeklyEventsList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -38,8 +38,7 @@ import withDragAndDrop from "react-big-calendar/lib/addons/dragAndDrop";
 import ShowAddEventPopover from "@pages/calendar/components/popover/showAddEventPopover";
 import leftScroll from "@assets/images/svg/left-scroll-purple.svg";
 import rightScroll from "@assets/images/svg/right-scroll-purple.svg";
-
-const AppointmentPopover = lazy(() => import("./components/appointmentPopover"));
+import AppointmentPopover from "./components/appointmentPopover";
 const CustomFirstFlag = lazy(() => import("@pages/calendar/components/customFirstFlag"));
 const DragAndDropCalendar = withDragAndDrop(Calendar);
 const localizer = momentLocalizer(moment);
@@ -168,12 +167,12 @@ const CalenderView = ({
 
   const eventStyleGetter = (event, start, end, isSelected) => {
     const style = {
-      background: getTrainerPrefColors(event.trainerPref).primaryColor,
+      background: getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).primaryColor,
       borderRadius: "4px",
       border: "none",
       margin: "3px",
       padding: "0px 6px 4px 0px",
-      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref).secondaryColor}`
+      borderLeft: `3px solid ${getTrainerPrefColors(event.trainerPref, event.otherAppointmentTypeId).secondaryColor}`
     };
 
     return {
@@ -283,10 +282,16 @@ const CalenderView = ({
         >
           <Box
             component="div"
-            sx={event?.isPaid ? CalendarStyles().paidClientDetailsBox : CalendarStyles().clientDetailsBox}
+            sx={
+              event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0
+                ? CalendarStyles().paidClientDetailsBox
+                : CalendarStyles().clientDetailsBox
+            }
           >
-            {event?.isPaid && <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />}
-            {event?.isFirstAppointment ? (
+            {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
+              <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
+            )}
+            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -302,12 +307,14 @@ const CalenderView = ({
                   lineHeight: "18px",
                   paddingTop: "5px",
                   textIndent: 0, // Adjust this value based on the desired leading
-                  color: getTrainerPrefColors(event?.trainerPref).secondaryColor
+                  color: getTrainerPrefColors(event?.trainerPref, event.otherAppointmentTypeId).secondaryColor
                 }}
               >
-                {getFullName(event?.clientFirstName, event?.clientLastName)}
+                {!event?.otherAppointmentName
+                  ? getFullName(event?.clientFirstName, event?.clientLastName)
+                  : getOtherAppointmentName(event.otherAppointmentName, event.otherAppointmentName)}
               </Typography>
-              {event?.trainerPref ? (
+              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -316,17 +323,21 @@ const CalenderView = ({
               )}
             </Box>
 
-            <Typography component="span" sx={CalendarStyles().clientTypeText}>
-              {event?.clientType}
-            </Typography>
-            <Typography sx={CalendarStyles().eventServiceText}>
-              {getEventServicesFormatted(event?.services, language)}
-            </Typography>
+            {!event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
+              <>
+                <Typography component="span" sx={CalendarStyles().clientTypeText}>
+                  {event?.clientType}
+                </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>
+                  {getEventServicesFormatted(event?.services, language)}
+                </Typography>
+              </>
+            )}
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          {event?.isRecurring && (
+          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
@@ -807,7 +818,9 @@ const CalenderView = ({
               selectable
               resizable
               onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              onSelectEvent={(event, e) => {
+                event?.otherAppointmentName === null && handleSelectedEvent(event, e);
+              }}
               components={{
                 event: CustomEvent // Override the default Event component
               }}
@@ -836,7 +849,9 @@ const CalenderView = ({
               selectable
               resizable
               onSelectSlot={(event, e) => handleSelectSlot(event, e)}
-              onSelectEvent={(event, e) => handleSelectedEvent(event, e)}
+              onSelectEvent={(event, e) => {
+                event?.otherAppointmentName === null && handleSelectedEvent(event, e);
+              }}
               components={{
                 event: CustomEvent, // Override the default Event component
 

@@ -114,8 +114,10 @@ export function getUniqueObjects(arr, propertiesToCheck = []) {
   });
 }
 
-export const getTrainerPrefColors = (genderPreference) => {
-  switch (genderPreference?.toLowerCase()) {
+export const getTrainerPrefColors = (genderPreference, otherAppointmentTypeId) => {
+  const temp =
+    otherAppointmentTypeId && otherAppointmentTypeId !== 0 ? otherAppointmentTypeId : genderPreference?.toLowerCase();
+  switch (temp) {
     case "male":
       return { primaryColor: "#EDF2FA", secondaryColor: "#4F7BD0" };
     case "female":
@@ -124,14 +126,28 @@ export const getTrainerPrefColors = (genderPreference) => {
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "non binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
-      case "non-binary":
+    case "non-binary":
       return { primaryColor: "#F3F1FC", secondaryColor: "#8C71DF" };
     case "any":
       return { primaryColor: "#E4FAF4", secondaryColor: "#56D8B7" };
     case "request":
       return { primaryColor: "#FFDBDC", secondaryColor: "#F26469" };
+    case 2:
+      return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+    case 1:
+      return { primaryColor: "#EDEDED", secondaryColor: "#737485" };
+    case 3:
+      return { primaryColor: "#EDEDED", secondaryColor: "#737485" };
     default:
       return { primaryColor: "#FFF2DA", secondaryColor: "#FFBF45" };
+  }
+};
+export const getOtherAppointmentName = (id, name) => {
+  switch (id) {
+    case 2:
+      return name;
+    default:
+      return "Time Blocked";
   }
 };
 export const getSelectedKeyValue = (data, employeeId, serviceId) => {
