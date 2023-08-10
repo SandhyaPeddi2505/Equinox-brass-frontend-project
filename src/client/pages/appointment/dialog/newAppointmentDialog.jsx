@@ -22,7 +22,8 @@ import {
   getCustomerName,
   getLocationName,
   getPractionerNames,
-  getServicesNames
+  getServicesNames,
+  hasPractitionerData
 } from "@utils/appointmentTabs";
 import AppointmentStyles from "../AppointmentStyleConstants";
 const NewAppointmentDialog = ({
@@ -384,16 +385,6 @@ const NewAppointmentDialog = ({
     setIsShowBookingSummary(false);
   };
 
-  const hasPractitionerData =
-    serviceSelectionGrouped?.length &&
-    serviceSelectionGrouped.some((group) => {
-      if (group.services?.length) {
-        return group.services.some((service) => {
-          return service.practitioner;
-        });
-      }
-    });
-
   const isShowNextButton = (step) => {
     switch (step) {
       case 0:
@@ -405,7 +396,9 @@ const NewAppointmentDialog = ({
       case 2:
         return serviceSelectionGrouped?.length > 0;
       case 4:
-        return Boolean(anyPractitioner.length > 0 || hasPractitionerData);
+        return Boolean(
+          anyPractitioner.length + hasPractitionerData(serviceSelectionGrouped)?.length === serviceSelection?.length
+        );
       case 5:
         return (
           !recurringCheckState?.data &&

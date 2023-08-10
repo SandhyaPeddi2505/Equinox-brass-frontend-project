@@ -31,3 +31,17 @@ export const getPractionerNames = (practitionerDetails) => {
     return additionalCount > 0 ? `${response}, + ${additionalCount}` : response || "";
   });
 };
+export const hasPractitionerData = (serviceSelectionGrouped) => {
+  let practitioners = [];
+  serviceSelectionGrouped?.length &&
+    serviceSelectionGrouped.forEach((group) => {
+      if (group.services?.length) {
+        group.services?.forEach((service) => {
+          if (service.practitioner) {
+            practitioners.push(service.practitioner);
+          }
+        });
+      }
+    });
+  return practitioners;
+};
