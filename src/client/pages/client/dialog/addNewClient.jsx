@@ -273,7 +273,7 @@ const AddNewClient = (props) => {
                         control={control}
                         rules={{
                           required: locales[language].LASTNAME,
-                          pattern: { value: REGEX.ALPHABATES, message: locales[language].LASTNAMEPATTERN },
+                          pattern: { value: REGEX.NAME, message: locales[language].LASTNAMEPATTERN },
                           minLength: { value: 3, message: locales[language].MINLASTNAMEPATTERN },
                           maxLength: { value: 50, message: locales[language].MAXLASTNAMEPATTERN }
                         }}
