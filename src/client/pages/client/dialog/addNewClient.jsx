@@ -464,11 +464,6 @@ const AddNewClient = (props) => {
                       <Controller
                         name="city"
                         control={control}
-                        rules={{
-                          required: locales[language].CITYREQUIRED,
-                          minLength: { value: 2, message: locales[language].MINCITYPATTERN },
-                          maxLength: { value: 15, message: locales[language].MAXCITYPATTERN }
-                        }} 
                         defaultValue=""
                         render={({ field }) => (
                           <TextField

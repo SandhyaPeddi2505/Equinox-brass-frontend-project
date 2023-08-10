@@ -266,7 +266,7 @@
   "MINLOCATIONPATTERN": "Location must be at least 2 characters",
   "MINCITYPATTERN": "City must be at least 2 characters",
   "MAXLOCATIONPATTERN": "Location must not exceed 15 characters",
-  "MAXCITYPATTERN": "City must not exceed 15 characters",
+  "MAXCITYPATTERN": "City must not exceed 50 characters",
   "ADDRESS1": "Address line 1 is required",
   "MINADDRESS1PATTERN": "Address line 1 must be at least 3 characters",
   "MAXADDRESS1PATTERN": "Address line 1 must not exceed 50 characters",
