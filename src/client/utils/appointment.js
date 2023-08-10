@@ -271,7 +271,7 @@ export function getSpecificPractioners(practitionerData, idList) {
 }
 
 export const getSumOfDuration = (addOns) => {
-  return `${addOns?.reduce((sum, x) => sum + Number(x?.duration || 0) + Number(x?.cleanupTime || 0), 0)}`;
+  return `${addOns?.reduce((sum, x) => sum + Number(x?.duration || 0), 0)}`;
 };
 
 export const getCapitalizedText = (text) => {
@@ -297,7 +297,9 @@ export const getAllValidServices = (allTabsPayload, serviceAddOns, list = [], ig
                   id: item.id,
                   name: item.name,
                   rate: item.rate,
-                  tax: item.tax
+                  tax: item.taxdetails,
+                  cleanupTime: item.cleanupTime,
+                  duration: item.duration
                 };
               });
             }
@@ -397,6 +399,7 @@ export const getAllParentServiceNames = (services, parentServiceIdList, list = [
 
 export const getFullServiceName = (service) => {
   return (
-    service && (service?.parentServiceName ? service?.parentServiceName + " - " + service?.name : "" + service?.name)
+    service &&
+    (service?.parentServiceName ? service?.parentServiceName + " - " + service?.name : "" + service?.name || "")
   );
 };

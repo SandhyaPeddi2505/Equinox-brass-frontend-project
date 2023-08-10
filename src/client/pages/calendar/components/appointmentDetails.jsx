@@ -18,7 +18,7 @@ import TabContext from "@mui/lab/TabContext";
 import TabPanel from "@mui/lab/TabPanel";
 import dialogUserImg from "@assets/images/user-img.png";
 import { getCachedUser } from "@config/msal-auth";
-import { getCapitalizedText } from "@utils/appointment";
+import { getCapitalizedText, getFullServiceName } from "@utils/appointment";
 import { getEventDetails, updateCheckIn } from "@redux/slices/universalCalendar.slice";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
@@ -236,7 +236,12 @@ const AppointmentDetails = () => {
                   </Tabs>
                 </Box>
                 <TabPanel value="1">
-                  <Typography sx={CalendarStyles().notesListTitle}>{customerData?.serviceDetail?.name}</Typography>
+                  <Typography sx={CalendarStyles().notesListTitle}>
+                    {getFullServiceName({
+                      parentServiceName: updateAppointmentData?.parentServiceName,
+                      name: customerData?.serviceDetail?.name
+                    })}
+                  </Typography>
                   <ServiceDetails service={customerData?.serviceDetail} selectedEvent={selectedEvent} />
                 </TabPanel>
                 <TabPanel value="2">

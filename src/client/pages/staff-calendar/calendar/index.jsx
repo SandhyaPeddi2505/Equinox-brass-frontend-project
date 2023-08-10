@@ -307,8 +307,9 @@ const CalenderView = () => {
               {event?.clientType}
             </Typography>
             <Typography sx={CalendarStyles().eventServiceText}>
-              {getEventServicesFormatted(event?.services, language)}
+              {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
             </Typography>
+            <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
             <Typography sx={CalendarStyles().eventDurationText}>
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
