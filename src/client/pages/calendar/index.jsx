@@ -303,7 +303,7 @@ const CalenderView = ({
             {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
+            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -326,7 +326,7 @@ const CalenderView = ({
                   ? getFullName(event?.clientFirstName, event?.clientLastName)
                   : getOtherAppointmentName(event.otherAppointmentTypeId, event.otherAppointmentName)}
               </Typography>
-              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
+              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -335,7 +335,7 @@ const CalenderView = ({
               )}
             </Box>
 
-            {!event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
+            {!event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
@@ -349,7 +349,7 @@ const CalenderView = ({
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
+          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>

@@ -10,7 +10,7 @@ import CustomPickersDay, {
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import React, { lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { getEventServicesFormatted, getTimeDurationFormatted } from "@utils/calender";
-import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment"
+import { getFullName, getInitials, getTrainerPrefColors, getOtherAppointmentName } from "@utils/appointment";
 import { getResourcesList, getWeeklyEventsList, calendarFilter } from "@redux/slices/universalCalendar.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -291,7 +291,7 @@ const CalenderView = ({
             {event?.isPaid && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
               <img src={paidFlag} alt="Paid Flag" style={CalendarStyles().paidFlag} />
             )}
-            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
+            {event?.isFirstAppointment && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
               <Box sx={CalendarStyles().redFlag}>
                 <CustomFirstFlag color={getTrainerPrefColors(event?.trainerPref).secondaryColor} />
               </Box>
@@ -312,9 +312,9 @@ const CalenderView = ({
               >
                 {!event?.otherAppointmentName
                   ? getFullName(event?.clientFirstName, event?.clientLastName)
-                  : getOtherAppointmentName(event.otherAppointmentName, event.otherAppointmentName)}
+                  : getOtherAppointmentName(event.otherAppointmentTypeId, event.otherAppointmentName)}
               </Typography>
-              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 ? (
+              {event?.trainerPref && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 ? (
                 <Typography component="span" sx={CalendarStyles().trainerPrefText}>
                   {event?.trainerPref}
                 </Typography>
@@ -323,7 +323,7 @@ const CalenderView = ({
               )}
             </Box>
 
-            {!event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
+            {!event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
               <>
                 <Typography component="span" sx={CalendarStyles().clientTypeText}>
                   {event?.clientType}
@@ -337,7 +337,7 @@ const CalenderView = ({
               {getTimeDurationFormatted(event?.start, event?.end)}
             </Typography>
           </Box>
-          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId !== 0 && (
+          {event?.isRecurring && !event?.otherAppointmentName && event?.otherAppointmentTypeId === 0 && (
             <Box sx={CalendarStyles().shuffelIcon}>
               <img style={CalendarStyles().recurringIcon} src={shuffleIcon} />
             </Box>
