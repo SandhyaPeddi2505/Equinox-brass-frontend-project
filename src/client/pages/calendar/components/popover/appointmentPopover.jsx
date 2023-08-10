@@ -33,6 +33,7 @@ import { getCachedUser } from "@config/msal-auth";
 import warningIcon from "@assets/images/svg/exclaimation-icon.svg";
 import { first as _first } from "lodash";
 import SuspenseLoader from "@components/loaders/SuspenseLoader";
+import { decryptData } from "@utils/common";
 
 export default function AppointmentPopover({ selectedEvent, onClose, isAppointmentUpdated, isAppointmentCheckedIn }) {
   const globalReducer = useSelector((state) => state.globalReducer);
@@ -364,7 +365,7 @@ export default function AppointmentPopover({ selectedEvent, onClose, isAppointme
                 {locales[language].NOTES}
               </Typography>
               <Typography component="div" sx={CalendarStyles().serviceTextNotes}>
-                {selectedEvent?.appointmentNotes && selectedEvent?.appointmentNotes?.notes}
+                {selectedEvent?.appointmentNotes?.notes && decryptData(selectedEvent?.appointmentNotes?.notes)}
               </Typography>
             </Box>
             <Box sx={CalendarStyles().footerButtons}>

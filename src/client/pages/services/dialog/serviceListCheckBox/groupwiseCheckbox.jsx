@@ -31,7 +31,8 @@ const GroupwiseCheckbox = ({
   currentDataID,
   editable,
   setSelectedAddOnsList,
-  addOnComplCheckedItems
+  addOnComplCheckedItems,
+  alterSelectedTabIds
 }) => {
   const dispatch = useDispatch();
 
@@ -40,10 +41,17 @@ const GroupwiseCheckbox = ({
   const { language } = globalReducer;
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
-  const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
-  const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
-
+    const filterServices = () => {
+         const filteredServices = servicesData.map((group) => ({
+           ...group,
+           services: group.services.filter(
+             (service) => !alterSelectedTabIds.includes(service.serviceId)
+           ),
+         }));
+         return filteredServices;
+       };
+  const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(filterServices());
+  const [checkBoxDataList, setCheckBoxDataList] = useState(filterServices());
   useEffect(() => {
     if (!servicesData.length) {
       dispatch(getServicesData())
@@ -54,8 +62,8 @@ const GroupwiseCheckbox = ({
           setCheckBoxDataList(resp);
         });
     } else {
-      setCheckBoxDataList(servicesData);
-      setCheckBoxDataListInit(servicesData);
+      setCheckBoxDataList(filterServices());
+      setCheckBoxDataListInit(filterServices());
     }
   }, []);
 

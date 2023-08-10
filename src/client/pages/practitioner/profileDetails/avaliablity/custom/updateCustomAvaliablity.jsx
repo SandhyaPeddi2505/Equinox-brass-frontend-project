@@ -20,8 +20,7 @@ import {
   getDateTime,
   getDurationBetweenTime,
   convertDateToUTC,
-  convertTimeToUTC,
-  getYearMonthDateFormat
+  convertTimeToUTC
 } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -112,15 +111,11 @@ const UpdateCustomAvaliablity = ({ setCustomUpdateView, customUpdateView, locati
           workinghoursId: customUpdateView.data.id,
           employeeId,
           locationId,
-          effectiveStartDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.fromDate).format("YYYY-MM-DD"), timezone)
-          ),
-          effectiveEndDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.toDate).format("YYYY-MM-DD"), timezone)
-          ),
+          effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
+          effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff: data.isDayOff,
-          startTime: convertTimeToUTC(timeSlots.start, timezone),
-          endTime: convertTimeToUTC(timeSlots.end, timezone),
+          startTime: timeSlots.start ? convertTimeToUTC(timeSlots.start, timezone) : "",
+          endTime: timeSlots.end ? convertTimeToUTC(timeSlots.end, timezone) : "",
           note: data.note
         }
       ]

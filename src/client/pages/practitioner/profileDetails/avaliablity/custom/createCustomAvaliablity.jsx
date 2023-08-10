@@ -19,8 +19,7 @@ import {
   formatDateDDMMMYYYY,
   getDurationBetweenTime,
   convertDateToUTC,
-  convertTimeToUTC,
-  getYearMonthDateFormat
+  convertTimeToUTC
 } from "@utils/date";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -95,12 +94,8 @@ const CreateCustomAvaliablity = ({ setCustomCreateView, locationId, employeeId, 
           workinghoursId: 0,
           employeeId,
           locationId,
-          effectiveStartDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.fromDate).format("YYYY-MM-DD"), timezone)
-          ),
-          effectiveEndDate: getYearMonthDateFormat(
-            convertDateToUTC(moment(data.toDate).format("YYYY-MM-DD"), timezone)
-          ),
+          effectiveStartDate: convertDateToUTC(data.fromDate, timezone),
+          effectiveEndDate: convertDateToUTC(data.toDate, timezone),
           isDayOff,
           startTime: convertTimeToUTC(data.startTime, timezone),
           endTime: convertTimeToUTC(data.endTime, timezone),
