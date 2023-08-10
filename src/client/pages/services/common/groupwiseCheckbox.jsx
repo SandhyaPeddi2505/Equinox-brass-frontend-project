@@ -25,7 +25,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import { isEmpty } from "lodash";
 import { locales } from "@translations";
 
-const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable }) => {
+const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDataID, editable, alterSelectedTabIds }) => {
   const dispatch = useDispatch();
 
   // LOCALIZATION
@@ -35,9 +35,17 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
   const serviceCurrentState = useSelector((state) => state[REDUX_KEYS.SERVICES].serviceCurrentState);
 
   const servicesData = useSelector((state) => state[REDUX_KEYS.SERVICES]).setData.data;
-
-  const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(servicesData);
-  const [checkBoxDataList, setCheckBoxDataList] = useState(servicesData);
+  const filterServices = () => {
+    const filteredServices = servicesData.map((group) => ({
+      ...group,
+      services: group.services.filter(
+        (service) => !alterSelectedTabIds.includes(service.serviceId)
+      ),
+    }));
+    return filteredServices;
+  };
+  const [checkBoxDataListInit, setCheckBoxDataListInit] = useState(filterServices());
+  const [checkBoxDataList, setCheckBoxDataList] = useState(filterServices());
   const [submitInProgress, setSubmitInProgress] = useState(false);
   useEffect(() => {
     if (!servicesData.length) {
@@ -49,8 +57,8 @@ const GroupwiseCheckbox = ({ selectedDataIDs, saveCheckBoxData, type, currentDat
           setCheckBoxDataList(resp);
         });
     } else {
-      setCheckBoxDataList(servicesData);
-      setCheckBoxDataListInit(servicesData);
+      setCheckBoxDataList(filterServices());
+      setCheckBoxDataListInit(filterServices());
     }
   }, []);
 
