@@ -3,8 +3,15 @@ import { Chip } from "@mui/material";
 import { locales } from "@translations";
 import AppointmentStyles from "@pages/appointment/AppointmentStyleConstants";
 import { toLower as _toLower, trim as _trim, toUpper as _toUpper } from "lodash";
-import { MEMBERSHIP_TYPE } from "@config/app-config";
+import { MEMBERSHIP_TYPE, DATE_CONFIG } from "@config/app-config";
 import { getFullServiceName } from "./appointment";
+import moment from "moment";
+
+export const calculateServiceDuration = (service) => {
+  return moment(service?.timeSlots?.end, DATE_CONFIG.HOUR_MINUTE)
+    .add(service?.cleanupTime, DATE_CONFIG.ADD_MINUTES)
+    .format(DATE_CONFIG.HOUR_MINUTE);
+};
 
 export const getEventServicesFormatted = (services, language, parentServiceName) => {
   let serviceName = "";
