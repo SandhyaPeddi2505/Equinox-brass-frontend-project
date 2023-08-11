@@ -175,12 +175,16 @@ const AppointmentStyles = () => {
   };
   const otherAppointmentTabButtonActive = {
     width: "152px",
-    color: "#84858F",
+    color: (theme) => theme.palette.button.contrastText,
     fontSize: "14px",
     fontWeight: "500",
     padding: "8px 20px",
     border: "0.50px #84858F solid",
-    textTransform: "capitalize"
+    textTransform: "capitalize",
+    bgcolor: (theme) => theme.palette.button.main,
+    "&:hover": {
+      bgcolor: (theme) => theme.palette.button.main
+    },
   };
   const otherAppointmentSubmitButton = {
     bgcolor: (theme) => theme.palette.button.main,

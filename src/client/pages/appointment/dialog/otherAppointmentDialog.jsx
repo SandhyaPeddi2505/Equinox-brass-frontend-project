@@ -11,116 +11,95 @@ import {
   FormControl,
   InputLabel,
   MenuItem,
-  Select
+  Select,
+  CircularProgress
 } from "@mui/material";
-import { REGEX, errorMessage } from "@config/app-config";
 import React, { useState } from "react";
-import { createUserRolesData, getUserRolesData } from "@redux/slices/userRoleData";
 import AppointmentStyles from "../AppointmentStyleConstants";
-import { useDispatch, useSelector } from "react-redux";
-
+import { getCachedUser } from "@config/msal-auth";
 import CloseIcon from "@mui/icons-material/Close";
 import CalendarIcon from "@assets/images/svg/calendar-dark-icon.svg";
 import ClockIcon from "@assets/images/svg/clock-dark-icon.svg";
-import RolesStyles from "../main/rolesStyleConstants";
-import TextFieldInput from "@components/textField";
-import { getCachedUser } from "@config/msal-auth";
-import { isUndefined } from "lodash";
-import { locales } from "@translations";
+import moment from "moment";
+import { addOtherAppointment } from "@redux/slices/universalCalendar.slice";
+import { useDispatch } from "react-redux";
+import { DATE_CONFIG, DURATIONS, OTHER_MEETINGS, errorMessage } from "@config/app-config";
+import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
+import { get } from "lodash";
 import { showSnackBar } from "@redux/slices/global";
-import { useForm } from "react-hook-form";
-import UserStyles from "../../users/dialog/userStyleConstants";
-
-export default function AddNewRoleDialog(props) {
-  const [age, setAge] = React.useState("");
-
-  const handleChange = (event) => {
-    setAge(event.target.value);
-  };
-  const globalReducer = useSelector((state) => state.globalReducer);
-  const { language } = globalReducer;
-
+export default function AddOtherDialog(props) {
   const dispatch = useDispatch();
-  const { open, setopen, setIsLoading } = props;
-  const [message, setMessage] = useState(false);
-
-  const closeDialog = () => {
-    setopen(false);
-    reset();
-    setMessage();
-  };
-
-  const { handleSubmit, control, reset } = useForm({
-    defaultValues: {
-      roleName: "",
-      roleDescription: ""
-    }
+  const { event } = props;
+  const [endTime, setEndTime] = useState(() => {
+    const initialState = get(event, "end");
+    return initialState;
   });
-
-  const [selectedRoles, setSelectedRoles] = useState();
-
-  const handleSelectPermission = (dt) => {
-    setSelectedRoles((pdt) => [...dt]);
+  const [startTime, setStartTime] = useState(() => {
+    const initialState = get(event, "start");
+    return initialState;
+  });
+  const [selectedMeetingType, setMeetingType] = useState(null);
+  const [showError, setShowError] = useState(false);
+  const [appointmentId, setAppointmentId] = useState();
+  const [selectedDurationId, setDurationId] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const setDuration = (id) => {
+    setDurationId(id);
+    if (id === 1 || id === 2) {
+      const durationToAdd = DURATIONS[id].duration;
+      const start = get(event, "start");
+      const time = moment(startTime).add(durationToAdd, "minutes");
+      setStartTime(start);
+      setEndTime(time);
+    } else {
+      const start = moment(startTime).startOf("day");
+      const end = moment(startTime).endOf("day");
+      setStartTime(start);
+      setEndTime(end);
+    }
+  };
+  const handleChangeSelect = (event) => {
+    const selected = event.target.value;
+    setShowError(false);
+    const selectedMeeting = OTHER_MEETINGS.find((m) => {
+      if (m.id === selected) {
+        return m;
+      }
+    });
+    setMeetingType(selectedMeeting?.name);
+    setAppointmentId(selected);
   };
 
-  const onSubmit = (data) => {
-    const userId = getCachedUser().username;
-    const accessIds = selectedRoles.map(({ key: accessId, value: accessName }) => ({
-      accessId,
-      accessName,
-      accessDescription: "",
-      applicationId: 1,
-      active: true
-    }));
-    const rolesData = {
-      role: {
-        roleId: 1,
-        roleName: data.roleName,
-        roleDescription: data.roleDescription,
-        accessDetails: [...accessIds],
-        applicationId: 1
-      },
-      createdBy: {
-        userId,
-        role: "MEMBER"
-      },
-      asyncRequest: true
-    };
-
-    if (selectedRoles.length === 0) return;
-
-    setIsLoading(true);
-    dispatch(createUserRolesData(rolesData))
-      .unwrap()
-      .then((resp) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: locales[language].ROLE.concat(" ", locales[language].CREATED, " ", locales[language].SUCCESSFULLY),
-            type: "success"
-          })
-        );
-        dispatch(getUserRolesData());
-        reset();
-        closeDialog();
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        dispatch(
-          showSnackBar({
-            open: true,
-            message: err.message,
-            type: "error"
-          })
-        );
-        dispatch(getUserRolesData());
-        setIsLoading(false);
-      });
-  };
-
-  const validationMessage = () => {
-    if (isUndefined(selectedRoles)) {
-      setSelectedRoles([]);
+  const submitDetails = () => {
+    if (!selectedMeetingType) setShowError(!showError);
+    else {
+      setIsLoading(true);
+      const payload = {
+        date: convertDateToUTC(startTime),
+        startTime: convertTimeToUTC(startTime),
+        endTime: convertTimeToUTC(endTime),
+        trainerId: event?.resourceId || props?.trainerId,
+        otherAppointentType: selectedMeetingType,
+        otherAppointmentId: appointmentId,
+        locationId: props?.selectedLocation,
+        createdBy: getCachedUser().username
+      };
+      dispatch(addOtherAppointment(payload))
+        .then(() => {
+          props.handleOtherClose();
+          setIsLoading(false);
+          props.fetchEvents();
+        })
+        .catch((err) => {
+          dispatch(
+            showSnackBar({
+              open: true,
+              message: err.message,
+              type: "error"
+            })
+          );
+          setIsLoading(false);
+        });
     }
   };
 
@@ -134,14 +113,14 @@ export default function AddNewRoleDialog(props) {
         sx={AppointmentStyles().otherAppointmentDialog}
       >
         <Paper variant="outlined" sx={AppointmentStyles().otherAppointmentDialogPaper}>
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form>
             <Box>
               <DialogTitle id="responsive-dialog-title" sx={AppointmentStyles().otherAppointmentDialogTitleWrapper}>
                 <Box sx={AppointmentStyles().otherAppointmentDialogWrapper}>
                   <Typography component="span" sx={AppointmentStyles().otherAppointmentDialogTitle}>
                     Block
                   </Typography>
-                  <CloseIcon sx={AppointmentStyles().otherAppointmentDialogClose} onClick={closeDialog}></CloseIcon>
+                  <CloseIcon sx={AppointmentStyles().otherAppointmentDialogClose} onClick={props.close}></CloseIcon>
                 </Box>
               </DialogTitle>
               <Box sx={{ marginLeft: "10px", marginRight: "10px" }}>
@@ -151,17 +130,29 @@ export default function AddNewRoleDialog(props) {
                 <Box sx={AppointmentStyles().otherAppointmentDialogContent}>
                   <Typography sx={AppointmentStyles().otherAppointmentDate}>
                     <img src={CalendarIcon} style={{ marginRight: "16px" }} />
-                    Mon, 10 April 2023
+                    {startTime ? moment(startTime).format(DATE_CONFIG.DAY_DATE_FORMAT) : ""}
                   </Typography>
                   <Typography sx={AppointmentStyles().otherAppointmentDate}>
                     <img src={ClockIcon} style={{ marginRight: "16px" }} />
-                    07:30 AM - 08:30 AM
+                    {startTime ? moment(startTime).format(DATE_CONFIG.TIME_FORMAT_AM_PM) : ""} {"- "}
+                    {endTime ? moment(endTime).format(DATE_CONFIG.TIME_FORMAT_AM_PM) : ""}
                   </Typography>
                 </Box>
                 <Box sx={AppointmentStyles().otherAppointmentTabSection}>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButton}>All Day</Button>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButton}>30 Min</Button>
-                  <Button sx={AppointmentStyles().otherAppointmentTabButtonActive}>31Hr</Button>
+                  {Object.values(DURATIONS).map((d, index) => {
+                    return (
+                      <Button
+                        sx={
+                          d.id === selectedDurationId
+                            ? AppointmentStyles().otherAppointmentTabButtonActive
+                            : AppointmentStyles().otherAppointmentTabButton
+                        }
+                        onClick={() => setDuration(d.id)}
+                      >
+                        {d.displayText}
+                      </Button>
+                    );
+                  })}
                 </Box>
                 <Box sx={{ marginBottom: "15px" }}>
                   <FormControl fullWidth>
@@ -169,25 +160,34 @@ export default function AddNewRoleDialog(props) {
                     <Select
                       labelId="demo-simple-select-label"
                       id="demo-simple-select"
-                      value={age}
+                      onChange={handleChangeSelect}
                       label="Select Reason"
-                      onChange={handleChange}
                     >
-                      <MenuItem value={10}>Ten</MenuItem>
-                      <MenuItem value={20}>Twenty</MenuItem>
-                      <MenuItem value={30}>Thirty</MenuItem>
+                      {OTHER_MEETINGS.map((m) => {
+                        return (
+                          <MenuItem selected={m.id === appointmentId} value={m.id}>
+                            {m.name}
+                          </MenuItem>
+                        );
+                      })}
                     </Select>
+                    {showError && (
+                      <Typography
+                        sx={{
+                          color: (theme) => theme.palette.error.main,
+                          fontWight: "400",
+                          fontSize: "0.75rem"
+                        }}
+                      >
+                        {errorMessage.selectReason}
+                      </Typography>
+                    )}
                   </FormControl>
                 </Box>
               </DialogContent>
               <DialogActions sx={{ justifyContent: "center" }}>
-                <Button
-                  type="submit"
-                  onClick={validationMessage}
-                  autoFocus
-                  sx={AppointmentStyles().otherAppointmentSubmitButton}
-                >
-                  Submit
+                <Button autoFocus sx={AppointmentStyles().otherAppointmentSubmitButton} onClick={submitDetails}>
+                  {isLoading ? <CircularProgress color="inherit" size={16} /> : "Submit"}
                 </Button>
               </DialogActions>
             </Box>
