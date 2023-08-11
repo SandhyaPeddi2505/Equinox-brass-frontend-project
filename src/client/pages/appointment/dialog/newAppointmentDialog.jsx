@@ -64,10 +64,9 @@ const NewAppointmentDialog = ({
   const [selectedGender, setSelectedGender] = useState({});
   const [anyPractitioner, setAnyPractitioner] = useState([]);
   const [selectedPractitionerId, setSelectedPractitionerId] = useState(() => {
-    const initialState = trainerId?.toString() || null;
+    const initialState = (trainerId && String(trainerId)) || null;
     return initialState;
   });
-
   /* -----Select date and time tab utils----- */
   const [selectedSlots, setSelectedSlots] = useState([]);
   const [selectedDate, setSelectedDate] = useState(new Date());

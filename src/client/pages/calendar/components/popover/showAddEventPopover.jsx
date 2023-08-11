@@ -33,10 +33,15 @@ export default function ShowAddEventPopover({
   };
 
   const handleDialogOpen = (service) => {
-    setAppointmentOpen(!isAppointmentOpen);
+    setAppointmentOpen(true);
     if (service) {
       setSelectedService(service);
     }
+  };
+  const handleDialogClose = () => {
+    setAppointmentOpen(false);
+    handleCloseShowAddEvent();
+    fetchEvents();
   };
   const handleAppointmentSuccess = () => {
     setIsOpenSuccessPopup(true);
@@ -66,12 +71,11 @@ export default function ShowAddEventPopover({
       {isAppointmentOpen && (
         <NewAppointmentDialog
           isOpen={isAppointmentOpen}
-          onClose={handleDialogOpen}
+          onClose={handleDialogClose}
           defaultServiceGroup={selectedService}
           handleAppointmentSuccess={handleAppointmentSuccess}
           setSuccessData={(data) => setSuccessData(data)}
-          // trainerId={event?.resourceId || props?.trainerId}
-          trainerId={"111113"}
+          trainerId={event?.resourceId || trainerId}
         />
       )}
       <Box>

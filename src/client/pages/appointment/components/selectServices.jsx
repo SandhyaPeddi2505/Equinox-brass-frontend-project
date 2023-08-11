@@ -70,7 +70,8 @@ const SelectServices = ({
     }
     if (locationId) {
       if (trainerId) {
-        dispatch(fetchServicesByLocationIdAndTrainer(locationId, trainerId));
+        const payload={locationId, trainerId}
+        dispatch(fetchServicesByLocationIdAndTrainer(payload));
       } else dispatch(fetchServicesByLocationId(locationId));
     }
   }, [locationId]);
