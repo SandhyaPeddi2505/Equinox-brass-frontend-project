@@ -785,7 +785,7 @@ const CalenderView = ({
 
       <Box sx={CalendarStyles().calendarContainer}>
         {!showMyCalendar && (
-          <>
+          <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
             <Box>
               {scrollToLeft > 0 && (
                 <Button
@@ -837,7 +837,7 @@ const CalenderView = ({
               step={30}
               eventPropGetter={eventStyleGetter}
             />
-          </>
+          </div>
         )}
         {showMyCalendar && (
           <div className={calendarView === "day" ? "staffDayView" : "staffWeekView"}>
