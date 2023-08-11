@@ -109,7 +109,7 @@ const SelectServices = ({
         delete service.services;
       }
       const getPrevData = (prevSelectedNodes, service) => {
-        let services = [];
+        const services = [];
         prevSelectedNodes.forEach((eachService) => {
           const serviceData = checkPractitionerData(serviceSelectionGrouped, eachService.id);
           const serviceWithPractitioner = checkPractitionerData(allTabsPayload, eachService.id);

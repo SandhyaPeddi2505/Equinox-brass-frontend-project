@@ -91,7 +91,7 @@ export default function profile() {
       moment(personalDetails.birthDate).format(DATE_CONFIG.DATE_FORMAT),
     gender: personalDetails.gender,
     addressLine1: personalDetails.addressLine1 || "",
-    city: personalDetails.cityId,
+    city: personalDetails.city,
     state: personalDetails.stateId,
     country: personalDetails.countryId,
     zipCode: personalDetails.zip
@@ -137,7 +137,7 @@ export default function profile() {
       membershipData: null,
       cardOnFile: [],
       addressLine1: data?.addressLine1 || "",
-      cityId: data?.city,
+      city: data?.city,
       stateId: data?.state,
       countryId: data?.country,
       zip: dataZip

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { convertDateToUTC, convertTimeToUTC, getYearMonthDateFormat } from "@utils/date";
 import { getPriceFormat, getServicesTotalAmount, getServicesTotalTax } from "@utils/appointment";
 import { useDispatch, useSelector } from "react-redux";
-
+import { calculateServiceDuration } from "@utils/calender";
 import AppointmentStyles from "../AppointmentStyleConstants";
 import Backdrop from "@components/loader";
 import BookingSummaryLeftPanel from "./bookingSummaryLeftPanel";
@@ -12,12 +12,12 @@ import BookingSummaryRightPanel from "./bookingSummaryRightPanel";
 import { Close } from "@mui/icons-material";
 import NotesIcon from "@assets/images/svg/notesIcon.svg";
 import PaymentDetails from "./paymentDetails";
-import { createAppointment } from "@redux/slices/appointmentSlice";
+import { createAppointment, updateAppointment } from "@redux/slices/appointmentSlice";
 import { getCachedUser } from "@config/msal-auth";
 import { getNumberOfAppointments } from "@utils/recurringAppointment";
 import { locales } from "@translations";
 import { showSnackBar } from "@redux/slices/global";
-import { updateAppointment } from "../../../redux/slices/appointmentSlice";
+import { encryptData } from "@utils/common";
 
 const BookingSummaryDialog = ({
   open,
@@ -168,7 +168,7 @@ const BookingSummaryDialog = ({
                 timeSlots: [
                   {
                     start: convertTimeToUTC(service.timeSlots?.start),
-                    end: convertTimeToUTC(service.timeSlots?.end),
+                    end: convertTimeToUTC(calculateServiceDuration(service)),
                     isRecurring: Boolean(serviceRecurring),
                     recurring: recurringData
                       ? {
@@ -208,7 +208,7 @@ const BookingSummaryDialog = ({
         grandTotal: calculateGrandTotal()
       }
     },
-    notes,
+    notes: encryptData(notes),
     createdBy
   };
 

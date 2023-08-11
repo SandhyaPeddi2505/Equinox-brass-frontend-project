@@ -89,7 +89,7 @@ const CalenderView = ({
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date ? date : defaultDate;
+    const dates = date || defaultDate;
     const params = {
       date: convertDateToUTC(dates)
     };
@@ -326,8 +326,9 @@ const CalenderView = ({
                   {event?.clientType}
                 </Typography>
                 <Typography sx={CalendarStyles().eventServiceText}>
-                  {getEventServicesFormatted(event?.services, language)}
+                  {getEventServicesFormatted(event?.services, language, event?.parentServiceName)}
                 </Typography>
+                <Typography sx={CalendarStyles().eventServiceText}>{event?.locationName || ""}</Typography>
               </>
             )}
             <Typography sx={CalendarStyles().eventDurationText}>
@@ -528,12 +529,12 @@ const CalenderView = ({
   const fetchFilteredEvents = (request) => {
     // utc
     const reqParam = {
-      customerId: request.customerId,
-      date: getYearMonthDateFormat(convertDateToUTC(request.date)),
+      customerId: request?.customerId?.clientId,
+      date: convertDateToUTC(request.date),
       gender: request.gender,
       locationId: request.locationId,
       practitionerIds: request.practitionerIds,
-      service: request.service
+      service: [...new Set(request.service)]
     };
     setIsLoading(true);
     const tempEvents = [];
@@ -727,7 +728,7 @@ const CalenderView = ({
           <Select
             sx={{
               backgroundColor: "#F5F6FA",
-              width: "145px",
+              width: { xl: "145px", lg: "145px", md: "79px", sm: "65px" },
               height: "38px",
               justifyContent: "space-between",
               alignItems: "center",

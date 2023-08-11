@@ -541,7 +541,6 @@ const CalendarStyles = () => {
     height: "100%",
     maxHeight: "100vh",
     overflowY: "auto",
-
     postition: "absolute"
   };
 

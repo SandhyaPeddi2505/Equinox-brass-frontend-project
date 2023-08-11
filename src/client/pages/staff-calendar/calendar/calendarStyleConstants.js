@@ -293,7 +293,7 @@ const CalendarStyles = () => {
 
   const totalAppointmentsText = {
     fontWeight: "700",
-    fontSize: "18px",
+    fontSize: { lg: "18px", md: "11px" },
     lineHeight: "22px",
     textTransform: "capitalize",
     color: "#E56D8D"
@@ -306,11 +306,12 @@ const CalendarStyles = () => {
     display: "flex",
     width: "216px",
     lineHeight: "20px",
-    minWidth: "250px",cursor:"pointer"
+    minWidth: { xl: "250px", lg: "250px", md: "213px", sm: "200px" },
+    cursor: "pointer"
   };
 
-  const leftArrowImg = { marginRight: "8px", height: "20px",cursor:"pointer" };
-  const RightArrowImg = { marginLeft: "8px", height: "20px",cursor:"pointer" };
+  const leftArrowImg = { marginRight: "8px", height: "20px", cursor: "pointer" };
+  const RightArrowImg = { marginLeft: "8px", height: "20px", cursor: "pointer" };
 
   const customerIdContainer = { display: "flex", mt: 1 };
   const customerIdText = { color: "rgba(35, 36, 41, 1)" };

@@ -501,7 +501,7 @@ const AppointmentStyles = () => {
     marginRight: "8px",
     verticalAlign: "sub"
   };
-  const newAppointmentBox = { margin: "60px", marginTop: "28px" };
+  const newAppointmentBox = { margin: { lg: "60px", md: "6px" }, marginTop: "28px" };
   const dividerStyle = { margin: "18px 0" };
   const flexSpaceBetween = { display: "flex", justifyContent: "space-between" };
   const widthFull = { width: "100%" };
@@ -821,7 +821,11 @@ const AppointmentStyles = () => {
     "&:hover": { backgroundColor: "transparent" }
   };
   const appointmentClose = { color: (theme) => theme.palette.secondary.main, fontSize: 25 };
-  const titleCloseBoxAppointment = { display: "flex", justifyContent: "space-between" };
+  const titleCloseBoxAppointment = {
+    display: "flex",
+    justifyContent: "space-between",
+    width: { lg: "100%", md: "94%" }
+  };
   const memberChip = {
     backgroundColor: (theme) => theme.palette.error.contrastText,
     color: (theme) => theme.palette.success.vividCyan,

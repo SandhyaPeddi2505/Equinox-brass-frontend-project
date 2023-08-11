@@ -36,7 +36,6 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   const globalReducer = useSelector((state) => state.globalReducer);
   const { language } = globalReducer;
   const createdBy = getCachedUser().username;
-
   const dispatch = useDispatch();
 
   const [isLoading, setLoading] = useState(false);
@@ -60,7 +59,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
   }, [data, listStates]);
 
   useEffect(() => {
-    handleCityChange({ target: { value: data.cityId } });
+    handleCityChange({ target: { value: data.city } });
   }, [data]);
 
   // TO EDIT COUNTRY,STATE AND CITY
@@ -106,7 +105,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       address2Line: data.addressLine2,
       countryId: data.countryId,
       stateId: data.stateId,
-      cityId: data.cityId,
+      city: data.city,
       locationCode: data.code,
       zip: data.zip,
       notes: data.notes
@@ -119,7 +118,7 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
       addressLine2: data.addressLine2,
       countryId: data.countryId,
       stateId: data.state,
-      cityId: data.city,
+      city: data.city,
       locationCode: data.locationCode,
       zip: data.zip,
       notes: data.notes
@@ -300,33 +299,13 @@ const EditLocation = ({ isOpen, onClose, data, isDataLoading, setIsLoading }) =>
                     />
                   </Grid>
                   <Grid item lg={3} md={3}>
-                    <Controller
-                      name="cityId"
+                    <TextFieldInput
+                      isRequired
+                      id="city"
+                      label={locales[language].CITY}
+                      variant="outlined"
+                      fullWidth
                       control={control}
-                      rules={{ required: "City Required" }}
-                      defaultValue={data.cityId}
-                      render={({ field: { onChange, value } }) => (
-                        <FormControl fullWidth>
-                          <InputLabel id="demo-simple-select-label">{locales[language].CITY}</InputLabel>
-                          <Select
-                            fullWidth
-                            value={value}
-                            onChange={(value) => {
-                              onChange(value);
-                              handleCityChange(value);
-                            }}
-                            label="City Location"
-                            labelId="cityLocation"
-                            MenuProps={CommonStyleConstants().selectDropDownBG}
-                          >
-                            {Object.values(listCities).map((city) => (
-                              <MenuItem key={city.id} value={city.id} sx={CommonStyleConstants().selectListItem}>
-                                {city.name}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-                      )}
                     />
                   </Grid>
                   <Grid item lg={3} md={3}>

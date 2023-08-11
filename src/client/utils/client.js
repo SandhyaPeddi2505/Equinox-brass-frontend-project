@@ -3,6 +3,7 @@ import amexIcon from "@assets/images/svg/AmericanExpress.svg";
 import masterIcon from "@assets/images/svg/Mastercard.svg";
 import discoverIcon from "@assets/images/svg/Discover.svg";
 import { CARD_TYPES } from "@config/app-config";
+import { decryptData } from "./common";
 
 export const renderCardIcon = (type) => {
   const cardType = type?.toUpperCase();
@@ -25,4 +26,17 @@ export const hasAccess = (accessId, userLocations) => {
   return userLocations.some((item) =>
     item.roles?.some((role) => role.accessDetails?.some((access) => access.accessId === accessId))
   );
+};
+
+export const modifyNotesList = (notesList) => {
+  if (notesList?.length) {
+    const updatedNotes = notesList.map((item) => {
+      return {
+        ...item,
+        description: item.description ? decryptData(item.description) : ""
+      };
+    });
+    return updatedNotes;
+  }
+  return [];
 };
