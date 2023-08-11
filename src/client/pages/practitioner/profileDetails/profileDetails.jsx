@@ -80,7 +80,7 @@ const ProfileDetails = (props) => {
               <Typography sx={styleData.profileDataLabel}>{locales[language].ALTERNATE_EMAIL}</Typography>
               <Typography sx={styleData.profileData}>{technicianDetails?.alternateEmail || "--"}</Typography>
             </Grid>
-            <Grid item lg={12}>
+            <Grid item lg={12} md={12}>
               <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "8px" }}>
                 <img src={ProfessionalInfoIcon} />
                 <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>

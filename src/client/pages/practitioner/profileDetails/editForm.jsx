@@ -112,7 +112,7 @@ const details = (props) => {
     <>
       <form onSubmit={handleSubmit(onSubmit, onError)}>
         <Grid container spacing={2} sx={{ marginBottom: "40px" }}>
-          <Grid item lg={12}>
+          <Grid item lg={12} md={12}>
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "30px" }}>
               <img src={PersonalInfoIcon} />
               <Typography sx={styleData.profileDataTitle}>{locales[language].PERSONAL_INFORMATION}</Typography>
@@ -312,7 +312,7 @@ const details = (props) => {
               )}
             />
           </Grid>
-          <Grid item lg={12}>
+          <Grid item lg={12} md={12}>
             <Box sx={{ display: "flex", direction: "row", gap: "0.5rem", marginTop: "20px" }}>
               <img src={ProfessionalInfoIcon} />
               <Typography sx={styleData.profileDataTitle}>{locales[language].PROFESSIONAL_INFORMATION}</Typography>

@@ -80,7 +80,7 @@ const CalenderView = () => {
   const fetchDayEvents = (date) => {
     setIsLoading(true);
     const tempEvents = [];
-    const dates = date ? date : defaultDate;
+    const dates = date || defaultDate;
     const params = {
       date: convertDateToUTC(dates)
     };
@@ -685,7 +685,7 @@ const CalenderView = () => {
           <Select
             sx={{
               backgroundColor: "#F5F6FA",
-              width: "145px",
+              width: { xl: "145px", lg: "145px", md: "79px", sm: "65px" },
               height: "38px",
               justifyContent: "space-between",
               alignItems: "center",
